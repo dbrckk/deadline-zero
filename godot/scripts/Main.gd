@@ -95,14 +95,14 @@ const BOSS_REVEAL_FOCUS := 0.58
 const BOSS_INTERVAL := 75.0
 const BOSS_RETRY_DELAY := 15.0
 const BOSS_REVEAL_FOV_DELTA := 5.5
-const CAMERA_BASE_HEIGHT := 12.0
-const CAMERA_BASE_TRAIL := 8.55
-const CAMERA_BASE_FOV := 45.0
-const CAMERA_LOOK_AHEAD_MAX := 1.25
+const CAMERA_BASE_HEIGHT := 19.0
+const CAMERA_BASE_TRAIL := 14.0
+const CAMERA_BASE_FOV := 60.0
+const CAMERA_LOOK_AHEAD_MAX := 0.9
 const CAMERA_LOOK_AHEAD_RESPONSE := 7.5
 const CAMERA_FOCUS_RESPONSE := 9.0
-const CAMERA_REVEAL_HEIGHT := 14.0
-const CAMERA_REVEAL_TRAIL := 10.4
+const CAMERA_REVEAL_HEIGHT := 21.0
+const CAMERA_REVEAL_TRAIL := 15.5
 const HUD_REFRESH_INTERVAL := 0.10
 const MUSIC_BASE_DB := -20.0
 const MUSIC_DUCK_DB := -27.0
@@ -399,7 +399,8 @@ func _unhandled_input(event: InputEvent) -> void:
         return
     if event is InputEventScreenTouch:
         var touch := event as InputEventScreenTouch
-        if touch.pressed and touch.position.x < get_viewport().get_visible_rect().size.x * 0.55 and touch_id < 0:
+        var visible_rect := get_viewport().get_visible_rect()
+        if touch.pressed and touch.position.x < visible_rect.size.x * 0.60 and touch.position.y > visible_rect.size.y * 0.20 and touch_id < 0:
             touch_id = touch.index
             touch_origin = touch.position
             if hud != null:

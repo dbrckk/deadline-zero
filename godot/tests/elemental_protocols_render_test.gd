@@ -95,8 +95,8 @@ func _capture() -> void:
         quit(1)
         return
     var image := texture.get_image()
-    if image == null or image.is_empty() or image.get_width() < 1280 or image.get_height() < 720:
-        push_error("Elemental visual QA did not produce a valid 1280x720 capture")
+    if image == null or image.is_empty() or image.get_width() < 720 or image.get_height() < 1280:
+        push_error("Elemental visual QA did not produce a valid 720x1280 capture")
         quit(1)
         return
 

@@ -367,7 +367,17 @@ func show_run_result(won: bool, kills: int, level: int, elapsed: float, scrap: i
         else:
             game_over_note.text = "+%d SCRAP // REDEPLOY WHEN READY" % scrap
 
+func _safe_top_px() -> float:
+    var screen := DisplayServer.screen_get_size()
+    if screen.y <= 0:
+        return 0.0
+    var safe := DisplayServer.get_display_safe_area()
+    if safe.size.y <= 0:
+        return 0.0
+    return maxf(0.0, float(safe.position.y) / float(screen.y) * 1280.0)
+
 func _build() -> void:
+    var safe_top := 16.0 + _safe_top_px()
     var root := Control.new()
     root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     add_child(root)
@@ -430,8 +440,8 @@ func _build() -> void:
     onboarding_panel = PanelContainer.new()
     onboarding_panel.name = "OnboardingHint"
     onboarding_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-    onboarding_panel.position = Vector2(-285.0, -166.0)
-    onboarding_panel.size = Vector2(570.0, 54.0)
+    onboarding_panel.position = Vector2(-310.0, -190.0)
+    onboarding_panel.size = Vector2(620.0, 54.0)
     onboarding_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
     onboarding_panel.visible = false
     root.add_child(onboarding_panel)
@@ -451,7 +461,7 @@ func _build() -> void:
 
     onboarding_label = Label.new()
     onboarding_label.name = "OnboardingLabel"
-    onboarding_label.text = "DRAG LEFT SIDE TO MOVE   •   AUTO-FIRE ONLINE"
+    onboarding_label.text = "DRAG LEFT TO MOVE   •   AUTO-FIRE ONLINE"
     onboarding_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     onboarding_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
     onboarding_label.add_theme_font_size_override("font_size", 16)
@@ -461,7 +471,7 @@ func _build() -> void:
 
     var vital_panel := PanelContainer.new()
     vital_panel.name = "VitalPanel"
-    vital_panel.position = Vector2(22, 18)
+    vital_panel.position = Vector2(16.0, safe_top)
     vital_panel.size = Vector2(360, 86)
     vital_panel.custom_minimum_size = Vector2(340, 82)
     vital_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -581,7 +591,7 @@ func _build() -> void:
     wave_panel = PanelContainer.new()
     wave_panel.name = "WavePanel"
     wave_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
-    wave_panel.position = Vector2(-170, 18)
+    wave_panel.position = Vector2(-170.0, 108.0 + safe_top)
     wave_panel.size = Vector2(340, 42)
     wave_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
     root.add_child(wave_panel)
@@ -606,7 +616,7 @@ func _build() -> void:
     pause_button.name = "PauseButton"
     pause_button.text = "Ⅱ"
     pause_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-    pause_button.position = Vector2(-68, 18)
+    pause_button.position = Vector2(-62.0, safe_top)
     pause_button.size = Vector2(46, 46)
     pause_button.add_theme_font_size_override("font_size", 18)
     var pause_normal := StyleBoxFlat.new()
@@ -630,8 +640,8 @@ func _build() -> void:
     pause_panel = PanelContainer.new()
     pause_panel.name = "PausePanel"
     pause_panel.set_anchors_preset(Control.PRESET_CENTER)
-    pause_panel.position = Vector2(-380, -235)
-    pause_panel.size = Vector2(760, 470)
+    pause_panel.position = Vector2(-320.0, -350.0)
+    pause_panel.size = Vector2(640.0, 700.0)
     pause_panel.visible = false
     add_child(pause_panel)
 
@@ -650,12 +660,12 @@ func _build() -> void:
     var settings_columns := HBoxContainer.new()
     settings_columns.name = "SettingsColumns"
     settings_columns.alignment = BoxContainer.ALIGNMENT_CENTER
-    settings_columns.add_theme_constant_override("separation", 34)
+    settings_columns.add_theme_constant_override("separation", 16)
     pause_box.add_child(settings_columns)
 
     var audio_column := VBoxContainer.new()
     audio_column.name = "AudioColumn"
-    audio_column.custom_minimum_size = Vector2(310, 0)
+    audio_column.custom_minimum_size = Vector2(280, 0)
     audio_column.add_theme_constant_override("separation", 8)
     settings_columns.add_child(audio_column)
 
@@ -669,7 +679,7 @@ func _build() -> void:
     master_volume.max_value = 1.0
     master_volume.step = 0.05
     master_volume.value = 0.85
-    master_volume.custom_minimum_size = Vector2(300, 48)
+    master_volume.custom_minimum_size = Vector2(260, 48)
     master_volume.value_changed.connect(func(value: float) -> void: master_volume_changed.emit(value))
     audio_column.add_child(master_volume)
 
@@ -683,7 +693,7 @@ func _build() -> void:
     sfx_volume.max_value = 1.0
     sfx_volume.step = 0.05
     sfx_volume.value = 0.90
-    sfx_volume.custom_minimum_size = Vector2(300, 48)
+    sfx_volume.custom_minimum_size = Vector2(260, 48)
     sfx_volume.value_changed.connect(func(value: float) -> void: sfx_volume_changed.emit(value))
     audio_column.add_child(sfx_volume)
 
@@ -697,13 +707,13 @@ func _build() -> void:
     music_volume.max_value = 1.0
     music_volume.step = 0.05
     music_volume.value = 0.62
-    music_volume.custom_minimum_size = Vector2(300, 48)
+    music_volume.custom_minimum_size = Vector2(260, 48)
     music_volume.value_changed.connect(func(value: float) -> void: music_volume_changed.emit(value))
     audio_column.add_child(music_volume)
 
     var comfort_column := VBoxContainer.new()
     comfort_column.name = "ComfortColumn"
-    comfort_column.custom_minimum_size = Vector2(310, 0)
+    comfort_column.custom_minimum_size = Vector2(280, 0)
     comfort_column.add_theme_constant_override("separation", 12)
     settings_columns.add_child(comfort_column)
 
@@ -717,7 +727,7 @@ func _build() -> void:
     haptics_toggle.name = "HapticsToggle"
     haptics_toggle.text = "HAPTICS"
     haptics_toggle.button_pressed = true
-    haptics_toggle.custom_minimum_size = Vector2(300, 48)
+    haptics_toggle.custom_minimum_size = Vector2(260, 48)
     haptics_toggle.add_theme_font_size_override("font_size", 16)
     haptics_toggle.toggled.connect(func(enabled: bool) -> void: haptics_changed.emit(enabled))
     comfort_column.add_child(haptics_toggle)
@@ -726,7 +736,7 @@ func _build() -> void:
     reduced_flashes_toggle.name = "ReducedFlashesToggle"
     reduced_flashes_toggle.text = "REDUCED FLASHES"
     reduced_flashes_toggle.button_pressed = false
-    reduced_flashes_toggle.custom_minimum_size = Vector2(300, 48)
+    reduced_flashes_toggle.custom_minimum_size = Vector2(260, 48)
     reduced_flashes_toggle.add_theme_font_size_override("font_size", 16)
     reduced_flashes_toggle.toggled.connect(func(enabled: bool) -> void:
         reduced_flashes = enabled
@@ -738,7 +748,7 @@ func _build() -> void:
     camera_shake_toggle.name = "CameraShakeToggle"
     camera_shake_toggle.text = "CAMERA SHAKE"
     camera_shake_toggle.button_pressed = true
-    camera_shake_toggle.custom_minimum_size = Vector2(300, 48)
+    camera_shake_toggle.custom_minimum_size = Vector2(260, 48)
     camera_shake_toggle.add_theme_font_size_override("font_size", 16)
     camera_shake_toggle.toggled.connect(func(enabled: bool) -> void: camera_shake_changed.emit(enabled))
     comfort_column.add_child(camera_shake_toggle)
@@ -747,7 +757,7 @@ func _build() -> void:
     hit_stop_toggle.name = "HitStopToggle"
     hit_stop_toggle.text = "HIT STOP"
     hit_stop_toggle.button_pressed = true
-    hit_stop_toggle.custom_minimum_size = Vector2(300, 48)
+    hit_stop_toggle.custom_minimum_size = Vector2(260, 48)
     hit_stop_toggle.add_theme_font_size_override("font_size", 16)
     hit_stop_toggle.toggled.connect(func(enabled: bool) -> void: hit_stop_changed.emit(enabled))
     comfort_column.add_child(hit_stop_toggle)
@@ -755,7 +765,7 @@ func _build() -> void:
     var resume_button := Button.new()
     resume_button.name = "ResumeButton"
     resume_button.text = "RESUME"
-    resume_button.custom_minimum_size = Vector2(300, 58)
+    resume_button.custom_minimum_size = Vector2(260, 58)
     resume_button.add_theme_font_size_override("font_size", 21)
     resume_button.pressed.connect(func() -> void: resume_requested.emit())
     pause_box.add_child(resume_button)
@@ -772,7 +782,7 @@ func _build() -> void:
     low_health_panel = PanelContainer.new()
     low_health_panel.name = "LowHealthPanel"
     low_health_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-    low_health_panel.position = Vector2(-210, -92)
+    low_health_panel.position = Vector2(-210.0, -286.0)
     low_health_panel.size = Vector2(420, 52)
     low_health_panel.visible = false
     low_health_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -921,7 +931,7 @@ func _build() -> void:
     boss_panel = PanelContainer.new()
     boss_panel.name = "BossPanel"
     boss_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
-    boss_panel.position = Vector2(-330, 76)
+    boss_panel.position = Vector2(-330.0, 160.0 + safe_top)
     boss_panel.size = Vector2(660, 78)
     boss_panel.visible = false
     root.add_child(boss_panel)
@@ -980,8 +990,8 @@ func _build() -> void:
     upgrade_panel = PanelContainer.new()
     upgrade_panel.name = "UpgradePanel"
     upgrade_panel.set_anchors_preset(Control.PRESET_CENTER)
-    upgrade_panel.position = Vector2(-535, -190)
-    upgrade_panel.size = Vector2(1070, 380)
+    upgrade_panel.position = Vector2(-320.0, -410.0)
+    upgrade_panel.size = Vector2(640.0, 820.0)
     upgrade_panel.visible = false
     root.add_child(upgrade_panel)
 
@@ -1020,21 +1030,21 @@ func _build() -> void:
     subtitle.add_theme_color_override("font_color", Color(0.36, 0.72, 0.86))
     box.add_child(subtitle)
 
-    var row := HBoxContainer.new()
+    var row := VBoxContainer.new()
     row.name = "UpgradeCardRow"
     row.alignment = BoxContainer.ALIGNMENT_CENTER
-    row.add_theme_constant_override("separation", 16)
+    row.add_theme_constant_override("separation", 10)
     box.add_child(row)
 
     for i in range(3):
         var card_panel := PanelContainer.new()
         card_panel.name = "UpgradeCard_%d" % i
-        card_panel.custom_minimum_size = Vector2(316, 245)
+        card_panel.custom_minimum_size = Vector2(600.0, 205.0)
         row.add_child(card_panel)
         upgrade_card_panels.append(card_panel)
 
         var card := VBoxContainer.new()
-        card.custom_minimum_size = Vector2(284, 216)
+        card.custom_minimum_size = Vector2(584.0, 189.0)
         card.add_theme_constant_override("separation", 6)
         card_panel.add_child(card)
         upgrade_cards.append(card)
@@ -1048,7 +1058,7 @@ func _build() -> void:
 
         var button := Button.new()
         button.name = "UpgradeGlyphButton_%d" % i
-        button.custom_minimum_size = Vector2(284, 90)
+        button.custom_minimum_size = Vector2(560.0, 64.0)
         button.text = "◆"
         button.add_theme_font_size_override("font_size", 42)
         button.focus_mode = Control.FOCUS_ALL
@@ -1066,7 +1076,7 @@ func _build() -> void:
 
         var detail := Label.new()
         detail.text = ""
-        detail.custom_minimum_size = Vector2(280, 42)
+        detail.custom_minimum_size = Vector2(560.0, 34.0)
         detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         detail.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
         detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

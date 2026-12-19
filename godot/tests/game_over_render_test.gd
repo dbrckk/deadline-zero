@@ -45,8 +45,8 @@ func _run_capture() -> void:
         return
     var width := image.get_width()
     var height := image.get_height()
-    if width <= height or width < 640 or height < 360:
-        push_error("Game-over frame must remain landscape, got %dx%d" % [width, height])
+    if width >= height or width < 360 or height < 640:
+        push_error("Game-over frame must remain portrait, got %dx%d" % [width, height])
         quit(1)
         return
 
