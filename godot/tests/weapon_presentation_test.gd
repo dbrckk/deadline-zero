@@ -47,6 +47,13 @@ func _init() -> void:
         ["TacticalShoulderR", "Player right shoulder presentation is missing"],
         ["TacticalCore", "Player tactical core presentation is missing"],
         ["WeaponAccent", "Weapon accent presentation is missing"],
+        ["WeaponKit", "Per-loadout weapon silhouette kit is missing"],
+        ["func _build_weapon_kit", "Weapon kit builder is missing"],
+        ["KitScatterBrace", "Scatter shotgun silhouette is missing"],
+        ["KitRailBarrel", "Rail long-barrel silhouette is missing"],
+        ["KitInfernoTank", "Inferno fuel-tank silhouette is missing"],
+        ["KitCryoCoolantL", "Cryo coolant canister silhouette is missing"],
+        ["KitArcCoilRear", "Arc coil silhouette is missing"],
         ["_trigger_rifle_recoil()", "Rifle recoil presentation is not triggered"]
     ]
     for requirement in player_contract:

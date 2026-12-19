@@ -32,6 +32,8 @@ var muzzle_flash: MeshInstance3D
 var muzzle_flash_material: StandardMaterial3D
 var muzzle_flash_tween: Tween
 var rifle_visual: Node3D
+var weapon_kit: Node3D
+var muzzle_local := Vector3(0.33, 0.98, -0.90)
 var rifle_rest_position := Vector3.ZERO
 var rifle_rest_rotation := Vector3.ZERO
 var rifle_recoil_tween: Tween
@@ -537,7 +539,7 @@ func _predicted_shot_direction(enemy: DZEnemy) -> Vector3:
 func _projectile_muzzle_origin(direction: Vector3) -> Vector3:
     # Shared barrel origin for all weapon protocols; the small forward offset
     # places the projectile just outside the transient 3D flash silhouette.
-    var muzzle_position := global_transform * Vector3(0.33, 0.98, -0.90)
+    var muzzle_position := global_transform * muzzle_local
     if muzzle_flash != null and is_instance_valid(muzzle_flash):
         muzzle_position = muzzle_flash.global_position
     return muzzle_position + direction * 0.12
@@ -567,6 +569,7 @@ func _build_visual() -> void:
             add_child(rifle_visual)
 
         _build_tactical_rig()
+        _build_weapon_kit()
         _build_player_contact_shadow()
         _build_player_marker()
         _build_target_lock_marker()
@@ -705,6 +708,152 @@ func _build_tactical_rig() -> void:
     weapon_accent.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     weapon_accent.material_override = weapon_accent_material
     add_child(weapon_accent)
+
+func _build_weapon_kit() -> void:
+    if rifle_visual == null or weapon_accent_material == null:
+        return
+    weapon_kit = Node3D.new()
+    weapon_kit.name = "WeaponKit"
+    rifle_visual.add_child(weapon_kit)
+    # Children are authored in survivor-local coordinates. The inverse rest
+    # transform keeps every attachment rigidly attached while the imported
+    # rifle kicks and recovers under recoil.
+    weapon_kit.transform = rifle_visual.transform.affine_inverse()
+    var gunmetal := StandardMaterial3D.new()
+    gunmetal.albedo_color = Color(0.16, 0.21, 0.24)
+    gunmetal.metallic = 0.65
+    gunmetal.roughness = 0.38
+    match weapon_profile:
+        "scatter":
+            muzzle_local = Vector3(0.33, 0.98, -1.13)
+            _build_scatter_kit(weapon_kit, gunmetal)
+        "rail":
+            muzzle_local = Vector3(0.33, 1.07, -1.60)
+            _build_rail_kit(weapon_kit, gunmetal)
+        "inferno":
+            muzzle_local = Vector3(0.33, 0.98, -1.15)
+            _build_inferno_kit(weapon_kit, gunmetal)
+        "cryo":
+            muzzle_local = Vector3(0.33, 1.04, -1.10)
+            _build_cryo_kit(weapon_kit, gunmetal)
+        "arc":
+            muzzle_local = Vector3(0.33, 1.02, -1.17)
+            _build_arc_kit(weapon_kit, gunmetal)
+        _:
+            _build_vanguard_kit(weapon_kit, gunmetal)
+
+func _kit_box(parent: Node3D, node_name: String, size: Vector3, at: Vector3, rot: Vector3, material: Material) -> MeshInstance3D:
+    var piece := MeshInstance3D.new()
+    piece.name = node_name
+    var mesh := BoxMesh.new()
+    mesh.size = size
+    piece.mesh = mesh
+    piece.position = at
+    piece.rotation_degrees = rot
+    piece.material_override = material
+    piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    parent.add_child(piece)
+    return piece
+
+func _kit_cylinder(parent: Node3D, node_name: String, radius: float, height: float, at: Vector3, rot: Vector3, material: Material, sides := 10) -> MeshInstance3D:
+    var piece := MeshInstance3D.new()
+    piece.name = node_name
+    var mesh := CylinderMesh.new()
+    mesh.top_radius = radius
+    mesh.bottom_radius = radius
+    mesh.height = height
+    mesh.radial_segments = sides
+    mesh.rings = 1
+    piece.mesh = mesh
+    piece.position = at
+    piece.rotation_degrees = rot
+    piece.material_override = material
+    piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    parent.add_child(piece)
+    return piece
+
+func _kit_ring(parent: Node3D, node_name: String, radius: float, tube: float, at: Vector3, rot: Vector3, material: Material) -> MeshInstance3D:
+    var piece := MeshInstance3D.new()
+    piece.name = node_name
+    var mesh := TorusMesh.new()
+    mesh.inner_radius = radius - tube
+    mesh.outer_radius = radius + tube
+    mesh.rings = 20
+    mesh.ring_segments = 6
+    piece.mesh = mesh
+    piece.position = at
+    piece.rotation_degrees = rot
+    piece.material_override = material
+    piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    parent.add_child(piece)
+    return piece
+
+func _build_vanguard_kit(parent: Node3D, gunmetal: Material) -> void:
+    _kit_box(parent, "KitVanguardRail", Vector3(0.034, 0.038, 0.40), Vector3(0.33, 1.075, -0.46), Vector3(-8, 0, 0), gunmetal)
+    _kit_box(parent, "KitVanguardSight", Vector3(0.050, 0.055, 0.11), Vector3(0.33, 1.13, -0.38), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitVanguardBrake", Vector3(0.13, 0.10, 0.12), Vector3(0.33, 0.95, -0.80), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitVanguardCell", Vector3(0.055, 0.085, 0.19), Vector3(0.41, 0.89, -0.28), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitVanguardStripe", Vector3(0.018, 0.028, 0.15), Vector3(0.442, 0.89, -0.28), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitVanguardSightDot", Vector3(0.024, 0.024, 0.045), Vector3(0.33, 1.16, -0.43), Vector3.ZERO, weapon_accent_material)
+
+func _build_scatter_kit(parent: Node3D, gunmetal: Material) -> void:
+    for side in [-1.0, 1.0]:
+        _kit_cylinder(
+            parent,
+            "KitScatterBarrelL" if side < 0.0 else "KitScatterBarrelR",
+            0.055, 0.82, Vector3(0.33 + side * 0.080, 0.965, -0.70), Vector3(90, 0, 0), gunmetal, 12
+        )
+    _kit_box(parent, "KitScatterRib", Vector3(0.27, 0.058, 0.12), Vector3(0.33, 1.07, -0.52), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitScatterBrace", Vector3(0.34, 0.095, 0.10), Vector3(0.33, 0.965, -1.04), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitScatterBraceLight", Vector3(0.29, 0.026, 0.032), Vector3(0.33, 1.02, -1.04), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitScatterShellPack", Vector3(0.11, 0.14, 0.26), Vector3(0.46, 0.88, -0.22), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitScatterShellLight", Vector3(0.024, 0.035, 0.19), Vector3(0.523, 0.92, -0.22), Vector3.ZERO, weapon_accent_material)
+
+func _build_rail_kit(parent: Node3D, gunmetal: Material) -> void:
+    _kit_box(parent, "KitRailBarrel", Vector3(0.075, 0.065, 1.35), Vector3(0.33, 1.07, -0.90), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitRailStripe", Vector3(0.026, 0.024, 1.25), Vector3(0.33, 1.108, -0.90), Vector3.ZERO, weapon_accent_material)
+    _kit_ring(parent, "KitRailCoilRear", 0.086, 0.018, Vector3(0.33, 1.07, -0.56), Vector3(90, 0, 0), gunmetal)
+    _kit_ring(parent, "KitRailCoilMid", 0.086, 0.018, Vector3(0.33, 1.07, -0.96), Vector3(90, 0, 0), weapon_accent_material)
+    _kit_ring(parent, "KitRailCoilFront", 0.086, 0.018, Vector3(0.33, 1.07, -1.38), Vector3(90, 0, 0), weapon_accent_material)
+    _kit_box(parent, "KitRailCapacitor", Vector3(0.10, 0.13, 0.30), Vector3(0.445, 0.93, -0.28), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitRailCapacitorCore", Vector3(0.050, 0.060, 0.10), Vector3(0.502, 0.975, -0.28), Vector3.ZERO, weapon_accent_material)
+
+func _build_inferno_kit(parent: Node3D, gunmetal: Material) -> void:
+    _kit_cylinder(parent, "KitInfernoTank", 0.075, 0.46, Vector3(0.46, 0.93, -0.34), Vector3(90, 0, 0), gunmetal, 12)
+    _kit_cylinder(parent, "KitInfernoBandA", 0.083, 0.045, Vector3(0.46, 0.93, -0.48), Vector3(90, 0, 0), weapon_accent_material, 12)
+    _kit_cylinder(parent, "KitInfernoBandB", 0.083, 0.045, Vector3(0.46, 0.93, -0.20), Vector3(90, 0, 0), weapon_accent_material, 12)
+    _kit_box(parent, "KitInfernoNozzle", Vector3(0.16, 0.12, 0.68), Vector3(0.33, 0.93, -0.80), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitInfernoVentL", Vector3(0.026, 0.045, 0.28), Vector3(0.235, 0.98, -0.84), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitInfernoVentR", Vector3(0.026, 0.045, 0.28), Vector3(0.425, 0.98, -0.84), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitInfernoPilot", Vector3(0.055, 0.07, 0.13), Vector3(0.33, 1.12, -0.34), Vector3.ZERO, weapon_accent_material)
+
+func _build_cryo_kit(parent: Node3D, gunmetal: Material) -> void:
+    for side in [-1.0, 1.0]:
+        _kit_cylinder(
+            parent,
+            "KitCryoCoolantL" if side < 0.0 else "KitCryoCoolantR",
+            0.070, 0.28, Vector3(0.33 + side * 0.10, 1.03, -0.28), Vector3.ZERO, gunmetal, 12
+        )
+        _kit_cylinder(
+            parent,
+            "KitCryoCapL" if side < 0.0 else "KitCryoCapR",
+            0.052, 0.050, Vector3(0.33 + side * 0.10, 1.19, -0.28), Vector3.ZERO, weapon_accent_material, 12
+        )
+    _kit_box(parent, "KitCryoHousing", Vector3(0.11, 0.07, 0.68), Vector3(0.33, 1.04, -0.72), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitCryoStripe", Vector3(0.042, 0.035, 0.60), Vector3(0.33, 1.085, -0.72), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitCryoVent", Vector3(0.21, 0.095, 0.10), Vector3(0.33, 0.95, -1.02), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitCryoVentLight", Vector3(0.17, 0.030, 0.04), Vector3(0.33, 1.01, -1.02), Vector3.ZERO, weapon_accent_material)
+
+func _build_arc_kit(parent: Node3D, gunmetal: Material) -> void:
+    for coil in [["KitArcCoilRear", -0.46], ["KitArcCoilMid", -0.70], ["KitArcCoilFront", -0.94]]:
+        _kit_ring(parent, String(coil[0]), 0.084, 0.018, Vector3(0.33, 1.02, float(coil[1])), Vector3(90, 0, 0), weapon_accent_material)
+    _kit_box(parent, "KitArcSpine", Vector3(0.045, 0.042, 0.78), Vector3(0.33, 1.07, -0.70), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitArcForkL", Vector3(0.032, 0.042, 0.20), Vector3(0.265, 1.02, -1.06), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitArcForkR", Vector3(0.032, 0.042, 0.20), Vector3(0.395, 1.02, -1.06), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitArcCapacitor", Vector3(0.095, 0.125, 0.24), Vector3(0.44, 0.92, -0.20), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitArcCapacitorLight", Vector3(0.058, 0.045, 0.12), Vector3(0.44, 1.00, -0.20), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitArcAntenna", Vector3(0.022, 0.24, 0.022), Vector3(0.225, 1.16, -0.26), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitArcAntennaTip", Vector3(0.036, 0.036, 0.036), Vector3(0.225, 1.29, -0.26), Vector3.ZERO, weapon_accent_material)
 
 func _weapon_feedback_profile() -> Dictionary:
     # Reuse immutable profile data rather than allocating a dictionary on
@@ -884,8 +1033,8 @@ func _update_player_marker_pressure(target: DZEnemy) -> void:
         player_marker_material.emission_energy_multiplier = 2.65
         player_marker_ring.scale = Vector3(1.10, 1.0, 1.10)
     else:
-        player_marker_material.albedo_color = Color(0.05, 0.72, 1.0, 0.78)
-        player_marker_material.emission = Color(0.025, 0.42, 0.72)
+        player_marker_material.albedo_color = Color(hero_accent.r, hero_accent.g, hero_accent.b, 0.78)
+        player_marker_material.emission = Color(hero_accent.r * 0.35, hero_accent.g * 0.35, hero_accent.b * 0.35)
         player_marker_material.emission_energy_multiplier = 1.9
         player_marker_ring.scale = Vector3.ONE
     var locator := get_node_or_null("PlayerPressureLocator") as Node3D
@@ -900,7 +1049,7 @@ func _build_muzzle_flash() -> void:
     flash_mesh.height = 0.21
     muzzle_flash.mesh = flash_mesh
     muzzle_flash.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    muzzle_flash.position = Vector3(0.33, 0.98, -0.90)
+    muzzle_flash.position = muzzle_local
     muzzle_flash.scale = Vector3(1.0, 0.70, 1.55)
     muzzle_flash.visible = false
 
