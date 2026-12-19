@@ -44,6 +44,17 @@ var hit_reaction_left := 0.0
 var reduced_flashes := false
 var combat_enabled := true
 var applied_protocols := {}
+var upgrade_stacks: Dictionary = {}
+var weapon_affinity := ""
+var bonus_pierce := 0
+var burn_ratio := 0.0
+var slow_ratio := 0.0
+var slow_duration_bonus := 0.0
+var bonus_chain_targets := 0
+var splash_radius_bonus := 0.0
+var splash_ratio_bonus := 0.0
+var giant_slayer_multiplier := 1.0
+var critical_chance := 0.08
 var current_target: DZEnemy
 var nearest_threat: DZEnemy
 var target_refresh_clock := 0.0
@@ -245,6 +256,10 @@ func heal_full() -> void:
     health_changed.emit(health, max_health)
 
 func can_apply_upgrade(id: String) -> bool:
+    if DZUpgradeCatalog.has_upgrade(id):
+        if id == "multishot" and weapon_profile == "rail":
+            return false
+        return int(upgrade_stacks.get(id, 0)) < int(DZUpgradeCatalog.entry(id)["max_stacks"])
     if id == "multishot" and weapon_profile == "rail":
         return false
     if not id.ends_with("_protocol"):
@@ -286,6 +301,10 @@ func _apply_weapon_profile_data(profile_id: String, data: Dictionary) -> void:
 
 func apply_upgrade(id: String) -> void:
     if not can_apply_upgrade(id):
+        return
+    if DZUpgradeCatalog.has_upgrade(id):
+        _apply_catalog_upgrade(id)
+        upgrade_stacks[id] = int(upgrade_stacks.get(id, 0)) + 1
         return
     if id.ends_with("_protocol"):
         if applied_protocols.has(id):
@@ -329,6 +348,45 @@ func apply_upgrade(id: String) -> void:
             _apply_weapon_profile_data("cryo", DZWeaponProfiles.profile("cryo"))
         "arc_protocol":
             _apply_weapon_profile_data("arc", DZWeaponProfiles.profile("arc"))
+
+func _apply_catalog_upgrade(id: String) -> void:
+    var mods := DZUpgradeCatalog.effective_mods(id, weapon_affinity)
+    var health_changed_now := false
+    for key in mods:
+        var value := float(mods[key])
+        match key:
+            "damage_mult":
+                weapon_damage *= value
+            "fire_interval_mult":
+                fire_interval = maxf(0.07, fire_interval * value)
+            "multishot_add":
+                multishot = mini(5, multishot + int(value))
+            "pierce_add":
+                bonus_pierce += int(value)
+            "burn_add":
+                burn_ratio += value
+            "slow_add":
+                slow_ratio = minf(0.6, slow_ratio + value)
+            "slow_duration_add":
+                slow_duration_bonus += value
+            "chain_add":
+                bonus_chain_targets += int(value)
+            "splash_radius_add":
+                splash_radius_bonus += value
+            "splash_ratio_add":
+                splash_ratio_bonus += value
+            "crit_add":
+                critical_chance = minf(0.75, critical_chance + value)
+            "giant_add":
+                giant_slayer_multiplier += value
+            "max_health_add":
+                max_health += value
+                health = minf(max_health, health + value)
+                health_changed_now = true
+            "move_mult":
+                move_speed *= value
+    if health_changed_now:
+        health_changed.emit(health, max_health)
 
 func _combat_target() -> DZEnemy:
     var max_target_d2 := TARGET_ACQUIRE_RADIUS * TARGET_ACQUIRE_RADIUS
@@ -409,6 +467,17 @@ func _fire_at(enemy: DZEnemy) -> void:
         # Every pellet starts on the same barrel, independent of spread angle.
         projectile.setup(_projectile_muzzle_origin(dir),
             dir, projectile_speed, weapon_damage, weapon_tint, weapon_profile)
+        projectile.pierce_remaining += bonus_pierce
+        projectile.chain_targets += bonus_chain_targets
+        projectile.critical_chance = critical_chance
+        projectile.burn_ratio += burn_ratio
+        projectile.giant_slayer_multiplier = giant_slayer_multiplier
+        if slow_ratio > 0.0:
+            projectile.slow_multiplier = minf(projectile.slow_multiplier, 1.0 - slow_ratio)
+            projectile.slow_duration = maxf(projectile.slow_duration, 1.6 + slow_duration_bonus)
+        if splash_ratio_bonus > 0.0:
+            projectile.splash_radius = maxf(projectile.splash_radius, 1.8 + splash_radius_bonus)
+            projectile.splash_damage_ratio += splash_ratio_bonus
 
         var projectile_parent: Node = get_tree().current_scene
         if projectile_parent == null:

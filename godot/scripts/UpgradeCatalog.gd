@@ -1,0 +1,120 @@
+class_name DZUpgradeCatalog
+extends RefCounted
+
+const RARITY_WEIGHT := {"common": 100.0, "rare": 42.0, "epic": 14.0}
+
+const UPGRADES := {
+    "damage": {
+        "title": "HEAVY ROUNDS", "detail": "Damage +18%", "family": "OFFENSE",
+        "rarity": "common", "max_stacks": 5, "mods": {"damage_mult": 1.18}
+    },
+    "rate": {
+        "title": "RAPID FIRE", "detail": "Fire rate +12%", "family": "CADENCE",
+        "rarity": "common", "max_stacks": 5, "mods": {"fire_interval_mult": 0.88}
+    },
+    "multishot": {
+        "title": "SPLIT BARREL", "detail": "+1 projectile", "family": "BARRAGE",
+        "rarity": "rare", "max_stacks": 2, "mods": {"multishot_add": 1}
+    },
+    "pierce": {
+        "title": "AP ROUNDS", "detail": "+1 pierced enemy", "family": "BARRAGE",
+        "rarity": "rare", "max_stacks": 3, "mods": {"pierce_add": 1}
+    },
+    "incendiary": {
+        "title": "INCENDIARY", "detail": "Hits burn for 12% damage/s", "family": "ELEMENTAL",
+        "rarity": "rare", "max_stacks": 2, "mods": {"burn_add": 0.12}
+    },
+    "cryo": {
+        "title": "CRYO COATING", "detail": "Hits slow enemies", "family": "ELEMENTAL",
+        "rarity": "rare", "max_stacks": 2, "mods": {"slow_add": 0.15, "slow_duration_add": 0.4}
+    },
+    "chain": {
+        "title": "ARC CONDUIT", "detail": "+1 chained target", "family": "ELEMENTAL",
+        "rarity": "epic", "max_stacks": 2, "mods": {"chain_add": 1}
+    },
+    "splash": {
+        "title": "FRAG ROUNDS", "detail": "Hits deal 20% splash damage", "family": "BARRAGE",
+        "rarity": "epic", "max_stacks": 2, "mods": {"splash_radius_add": 0.75, "splash_ratio_add": 0.20}
+    },
+    "crit": {
+        "title": "WEAK POINT", "detail": "+6% critical chance", "family": "PRECISION",
+        "rarity": "common", "max_stacks": 4, "mods": {"crit_add": 0.06}
+    },
+    "giant": {
+        "title": "GIANT SLAYER", "detail": "+20% damage to elites and bosses", "family": "OFFENSE",
+        "rarity": "rare", "max_stacks": 2, "mods": {"giant_add": 0.20}
+    },
+    "vitality": {
+        "title": "PLATE CARRIER", "detail": "+25 max HP and heal 25", "family": "SURVIVAL",
+        "rarity": "common", "max_stacks": 4, "mods": {"max_health_add": 25.0}
+    },
+    "fleet": {
+        "title": "LIGHT BOOTS", "detail": "+8% move speed", "family": "MOBILITY",
+        "rarity": "common", "max_stacks": 3, "mods": {"move_mult": 1.08}
+    }
+}
+
+static func has_upgrade(id: String) -> bool:
+    return UPGRADES.has(id)
+
+static func entry(id: String) -> Dictionary:
+    if not UPGRADES.has(id):
+        return {}
+    return (UPGRADES[id] as Dictionary).duplicate(true)
+
+static func effective_mods(id: String, affinity: String) -> Dictionary:
+    if not UPGRADES.has(id):
+        return {}
+    var mods: Dictionary = (UPGRADES[id]["mods"] as Dictionary).duplicate(true)
+    if affinity == "" or String(UPGRADES[id]["family"]) != affinity:
+        return mods
+    for key in mods:
+        if key in ["pierce_add", "multishot_add", "chain_add"]:
+            continue
+        var value := float(mods[key])
+        if key == "fire_interval_mult":
+            mods[key] = 1.0 - (1.0 - value) * 1.25
+        elif key.ends_with("_mult"):
+            mods[key] = 1.0 + (value - 1.0) * 1.25
+        else:
+            mods[key] = value * 1.25
+    return mods
+
+static func presentation(id: String, affinity: String) -> Dictionary:
+    var data := entry(id)
+    if data.is_empty():
+        return {}
+    data["id"] = id
+    data["boosted"] = String(data["family"]) == affinity and affinity != ""
+    return data
+
+static func roll_choices(level: int, rng: RandomNumberGenerator, stacks: Dictionary, affinity: String, count := 3) -> Array:
+    var ids: Array = []
+    var weights: Array[float] = []
+    for id in UPGRADES:
+        var data: Dictionary = UPGRADES[id]
+        if int(stacks.get(id, 0)) >= int(data["max_stacks"]):
+            continue
+        var rarity := String(data["rarity"])
+        var weight := float(RARITY_WEIGHT[rarity])
+        if level >= 6:
+            weight *= 1.3 if rarity == "rare" else (1.6 if rarity == "epic" else 1.0)
+        if affinity != "" and String(data["family"]) == affinity:
+            weight *= 1.25
+        ids.append(id)
+        weights.append(weight)
+    var chosen: Array = []
+    while chosen.size() < count and not ids.is_empty():
+        var total := 0.0
+        for weight in weights:
+            total += weight
+        var roll := rng.randf() * total
+        var cursor := 0.0
+        for i in range(ids.size()):
+            cursor += weights[i]
+            if roll <= cursor:
+                chosen.append(ids[i])
+                ids.remove_at(i)
+                weights.remove_at(i)
+                break
+    return chosen

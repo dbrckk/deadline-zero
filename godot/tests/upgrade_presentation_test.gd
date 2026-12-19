@@ -5,22 +5,24 @@ func _fail(message: String) -> void:
     quit(1)
 
 func _init() -> void:
-    var main_text := FileAccess.get_file_as_string("res://scripts/Main.gd")
+    var catalog_text := FileAccess.get_file_as_string("res://scripts/UpgradeCatalog.gd")
     var hud_text := FileAccess.get_file_as_string("res://scripts/Hud.gd")
 
-    var ids := ["damage", "rate", "speed", "health", "projectile", "multishot"]
+    var ids := [
+        "damage", "rate", "multishot", "pierce", "incendiary", "cryo",
+        "chain", "splash", "crit", "giant", "vitality", "fleet"
+    ]
     for id in ids:
-        if not main_text.contains("\"id\":\"" + id + "\""):
-            _fail("Upgrade pool is missing id: %s" % id)
+        if not catalog_text.contains("\"" + id + "\":"):
+            _fail("Upgrade catalog is missing id: %s" % id)
             return
         if not hud_text.contains("\"" + id + "\""):
             _fail("HUD presentation is missing id: %s" % id)
             return
 
-    var required_main := ["\"family\":\"OFFENSE\"", "\"family\":\"SURVIVAL\"", "\"family\":\"BARRAGE\""]
-    for token in required_main:
-        if not main_text.contains(token):
-            _fail("Upgrade presentation is missing family token: %s" % token)
+    for family in ["OFFENSE", "SURVIVAL", "BARRAGE", "CADENCE", "ELEMENTAL", "PRECISION", "MOBILITY"]:
+        if not catalog_text.contains("\"family\": \"" + family + "\""):
+            _fail("Upgrade catalog is missing family: %s" % family)
             return
 
     var required_hud := [

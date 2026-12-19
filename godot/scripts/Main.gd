@@ -2,23 +2,6 @@ extends Node3D
 
 const HAPTICS := preload("res://scripts/Haptics.gd")
 
-const UPGRADE_POOL := [
-    {"id":"damage", "title":"HEAVY PAYLOAD", "detail":"Damage +25%", "family":"OFFENSE"},
-    {"id":"rate", "title":"RAPID FIRE", "detail":"Fire rate +22%", "family":"CADENCE"},
-    {"id":"speed", "title":"SCOUT FRAME", "detail":"Move speed +14%", "family":"MOBILITY"},
-    {"id":"health", "title":"REACTIVE PLATING", "detail":"Max HP +30", "family":"SURVIVAL"},
-    {"id":"projectile", "title":"HYPER VELOCITY", "detail":"Projectile speed +20%", "family":"BALLISTIC"},
-    {"id":"multishot", "title":"MULTISHOT", "detail":"+1 projectile", "family":"BARRAGE"},
-    {"id":"berserker", "title":"BERSERKER CORE", "detail":"+45% damage / -15% max HP", "family":"RISK"},
-    {"id":"overclock", "title":"OVERCLOCK", "detail":"+28% fire speed / -10% damage", "family":"CADENCE"},
-    {"id":"fortress", "title":"FORTRESS FRAME", "detail":"+55 max HP / -6% move speed", "family":"SURVIVAL"},
-    {"id":"scatter_protocol", "title":"SCATTER PROTOCOL", "detail":"+2 projectiles / wider spread", "family":"WEAPON"},
-    {"id":"rail_protocol", "title":"RAIL PROTOCOL", "detail":"Heavy fast rounds / slower cadence", "family":"WEAPON"},
-    {"id":"inferno_protocol", "title":"INFERNO PROTOCOL", "detail":"+20% damage / slower cadence", "family":"ELEMENTAL"},
-    {"id":"cryo_protocol", "title":"CRYO PROTOCOL", "detail":"Faster rounds / tighter cadence", "family":"ELEMENTAL"},
-    {"id":"arc_protocol", "title":"ARC PROTOCOL", "detail":"+1 projectile / tight spread", "family":"ELEMENTAL"}
-]
-
 var player: DZPlayer
 var camera: Camera3D
 var hud: DZHud
@@ -597,14 +580,19 @@ func _offer_upgrade() -> void:
         player._clear_player_marker_pressure()
     if hud != null:
         hud.hide_touch_stick()
-    var available: Array = []
-    for upgrade in UPGRADE_POOL:
-        var id := String(upgrade["id"])
-        if player == null or player.can_apply_upgrade(id):
-            available.append(upgrade.duplicate(true))
-    available.shuffle()
-    for i in range(mini(3, available.size())):
-        pending_upgrades.append(available[i])
+        hud.hide_upgrade()
+    if player == null:
+        return
+    var chosen_ids: Array = DZUpgradeCatalog.roll_choices(
+        level, spawn_rng, player.upgrade_stacks, player.weapon_affinity, 3
+    )
+    for id in chosen_ids:
+        var item := DZUpgradeCatalog.presentation(String(id), player.weapon_affinity)
+        if bool(item.get("boosted", false)):
+            item["family"] = String(item["family"]) + " • BOOSTED"
+        pending_upgrades.append(item)
+    if pending_upgrades.is_empty():
+        return
     _dismiss_onboarding_hint()
     hud.show_upgrade(pending_upgrades)
     get_tree().paused = true
@@ -616,7 +604,7 @@ func _on_upgrade_chosen(index: int) -> void:
     _play_ui_audio("upgrade_confirm")
     pending_upgrades.clear()
     hud.hide_upgrade()
-    if _try_offer_banked_level_up():
+    if _try_offer_banked_level_up() and not pending_upgrades.is_empty():
         return
     get_tree().paused = false
 
