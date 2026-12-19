@@ -8,7 +8,7 @@ Status: active
 - **#424 merged (8/8 CI)**: 60Hz live-horde spatial separation reuses a caller-owned Array per zombie and recycles spatial cell buckets; no new per-frame neighbor arrays.
 - **#425 merged (8/8 CI)**: original 5,712-triangle glTF filtration reactor, seven CC0 PBR shared finishes and 4 real production arena instances, Godot rendering and native/legacy Android runtime checks successful.
 - **#426 merged (8/8 CI)**: real swept first-contact point drives a brief localized copper wound light on the existing shared opaque skinned enemy GLTF shader; per-instance contact uniform keeps idle hordes cheap.
-- **Local branch `feat/zombie-waves-parity` (not yet merged)**: portrait 720×1280 combat, three stages with unique boss names/palettes/titles, two survivors with distinct accents, six unlockable weapons, twelve catalog upgrades, JSON profile saves, camp scene, run-result `RETURN TO CAMP`, scrap rewards and capped offline salvage form a complete camp → run → result → camp loop.
+- **Local branch `feat/zombie-waves-parity` (not yet merged)**: portrait 720×1280 combat, three stages with distinct titles/palettes/enemy-roster traits and three visually distinct named bosses (body tint, phase aura and accessory/scale signatures), four survivors with unique stats/traits and accents, six unlockable weapons with distinct 3D barrel/muzzle silhouettes, twelve catalog upgrades, JSON profile saves, camp scene, run-result `RETURN TO CAMP`, scrap rewards and capped offline salvage form a complete camp → run → result → camp loop.
 - **Local verification (2026-12-19)**: 64/64 headless Godot tests and 5/5 render tests pass; disposable functional probes cover loadout, profile sanitize, meta rewards, camp flow, boss/run loop and offline salvage. Authentic 720×1280 renders were reviewed for camp, three stage moods, both survivors, upgrade choices and game over.
 
 ## Remaining blockers
@@ -28,7 +28,7 @@ Status: active
 ## Validation
 - #424 merged after 8/8 checks and existing Godot integration tests.
 - #425 and #426 both passed 8/8 CI and were merged. Real 1280×720 Godot render and pressure visual gate passed on each branch independently; combined main has no new CI check run yet.
-- Local branch `feat/zombie-waves-parity`: `python3 /opt/data/tools/dz_ci_run.py --jobs 4` -> 64/64 PASS; render suite 5/5 PASS; camp/loop/offline/loadout/save/meta probes -> OK; 720×1280 camp and stage renders reviewed.
+- Local branch `feat/zombie-waves-parity`: `python3 /opt/data/tools/dz_ci_run.py --jobs 4` -> 64/64 PASS; render suite 5/5 PASS; camp/loop/offline/loadout/save/meta probes -> OK; reviewed 720×1280 camp tabs (stages/survivors/weapons), stage ambiances, per-weapon gameplay crops and boss variant sheet.
 - Screenshots from Linux Godot and Android emulator must not be represented as physical-device fidelity or AAA certification.
 
 ## Last verified
