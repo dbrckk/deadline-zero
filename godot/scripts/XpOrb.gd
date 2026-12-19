@@ -139,8 +139,11 @@ func _process(delta: float) -> void:
     var flat_target := target.global_position
     flat_target.y = global_position.y
     var distance := global_position.distance_to(flat_target)
+    var magnet_radius := MAGNET_RADIUS
+    if target.has_method("xp_magnet_radius"):
+        magnet_radius = float(target.xp_magnet_radius())
     var forced_magnet := age >= FORCED_MAGNET_AGE
-    var magnetized := distance < MAGNET_RADIUS or forced_magnet
+    var magnetized := distance < magnet_radius or forced_magnet
     if halo_visual != null:
         var halo_pulse := 0.86 + (0.5 + 0.5 * sin(age * 7.2)) * 0.14
         var magnet_boost := 1.34 if magnetized else 1.0

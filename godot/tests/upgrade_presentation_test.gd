@@ -10,7 +10,8 @@ func _init() -> void:
 
     var ids := [
         "damage", "rate", "multishot", "pierce", "incendiary", "cryo",
-        "chain", "splash", "crit", "giant", "vitality", "fleet"
+        "chain", "splash", "crit", "giant", "vitality", "fleet",
+        "armor", "regen", "xp_gain", "magnet"
     ]
     for id in ids:
         if not catalog_text.contains("\"" + id + "\":"):
@@ -20,7 +21,7 @@ func _init() -> void:
             _fail("HUD presentation is missing id: %s" % id)
             return
 
-    for family in ["OFFENSE", "SURVIVAL", "BARRAGE", "CADENCE", "ELEMENTAL", "PRECISION", "MOBILITY"]:
+    for family in ["OFFENSE", "SURVIVAL", "BARRAGE", "CADENCE", "ELEMENTAL", "PRECISION", "MOBILITY", "UTILITY"]:
         if not catalog_text.contains("\"family\": \"" + family + "\""):
             _fail("Upgrade catalog is missing family: %s" % family)
             return

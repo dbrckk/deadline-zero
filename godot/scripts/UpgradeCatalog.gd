@@ -51,6 +51,22 @@ const UPGRADES := {
     "fleet": {
         "title": "LIGHT BOOTS", "detail": "+8% move speed", "family": "MOBILITY",
         "rarity": "common", "max_stacks": 3, "mods": {"move_mult": 1.08}
+    },
+    "armor": {
+        "title": "HARDENED PLATING", "detail": "Take 8% less damage", "family": "SURVIVAL",
+        "rarity": "rare", "max_stacks": 3, "mods": {"damage_taken_mult": 0.92}
+    },
+    "regen": {
+        "title": "NANO REPAIR", "detail": "Regenerate 1.5 HP/s", "family": "SURVIVAL",
+        "rarity": "rare", "max_stacks": 3, "mods": {"regen_per_second_add": 1.5}
+    },
+    "xp_gain": {
+        "title": "DATA FILTER", "detail": "XP gain +15%", "family": "UTILITY",
+        "rarity": "common", "max_stacks": 3, "mods": {"xp_gain_mult": 1.15}
+    },
+    "magnet": {
+        "title": "SALVAGE MAGNET", "detail": "Pickup range +25%", "family": "UTILITY",
+        "rarity": "common", "max_stacks": 3, "mods": {"xp_magnet_mult": 1.25}
     }
 }
 

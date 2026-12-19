@@ -59,6 +59,11 @@ var splash_radius_bonus := 0.0
 var splash_ratio_bonus := 0.0
 var giant_slayer_multiplier := 1.0
 var critical_chance := 0.08
+var damage_taken_multiplier := 1.0
+var health_regen_per_second := 0.0
+var regen_accumulator := 0.0
+var xp_gain_multiplier := 1.0
+var xp_magnet_multiplier := 1.0
 var current_target: DZEnemy
 var nearest_threat: DZEnemy
 var target_refresh_clock := 0.0
@@ -90,6 +95,7 @@ func _physics_process(delta: float) -> void:
         return
 
     invulnerability = max(0.0, invulnerability - delta)
+    _tick_regeneration(delta)
     hit_reaction_left = maxf(0.0, hit_reaction_left - maxf(delta, 0.0))
     fire_clock -= delta
     target_refresh_clock = maxf(0.0, target_refresh_clock - maxf(delta, 0.0))
@@ -242,7 +248,7 @@ func set_reduced_flashes(enabled: bool) -> void:
 func take_damage(amount: float) -> void:
     if invulnerability > 0.0 or health <= 0.0:
         return
-    health = max(0.0, health - amount)
+    health = max(0.0, health - amount * damage_taken_multiplier)
     invulnerability = 0.18
     health_changed.emit(health, max_health)
     _trigger_damage_feedback()
@@ -257,6 +263,19 @@ func take_damage(amount: float) -> void:
 
 func heal_full() -> void:
     health = max_health
+    health_changed.emit(health, max_health)
+
+func xp_magnet_radius() -> float:
+    return 5.0 * xp_magnet_multiplier
+
+func _tick_regeneration(delta: float) -> void:
+    if health_regen_per_second <= 0.0 or health <= 0.0 or health >= max_health:
+        return
+    regen_accumulator += maxf(delta, 0.0)
+    if regen_accumulator < 0.25:
+        return
+    regen_accumulator -= 0.25
+    health = minf(max_health, health + health_regen_per_second * 0.25)
     health_changed.emit(health, max_health)
 
 func can_apply_upgrade(id: String) -> bool:
@@ -389,6 +408,14 @@ func _apply_catalog_upgrade(id: String) -> void:
                 health_changed_now = true
             "move_mult":
                 move_speed *= value
+            "damage_taken_mult":
+                damage_taken_multiplier = maxf(0.55, damage_taken_multiplier * value)
+            "regen_per_second_add":
+                health_regen_per_second += value
+            "xp_gain_mult":
+                xp_gain_multiplier *= value
+            "xp_magnet_mult":
+                xp_magnet_multiplier *= value
     if health_changed_now:
         health_changed.emit(health, max_health)
 

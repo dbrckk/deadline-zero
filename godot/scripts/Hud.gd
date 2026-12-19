@@ -1147,6 +1147,10 @@ func _upgrade_glyph(id: String) -> String:
         "giant": return "♛"
         "vitality": return "+"
         "fleet": return "➤"
+        "armor": return "⬢"
+        "regen": return "⊕"
+        "xp_gain": return "✦"
+        "magnet": return "◉"
         _: return "◆"
 
 func _upgrade_color(id: String) -> Color:
@@ -1170,6 +1174,10 @@ func _upgrade_color(id: String) -> Color:
         "crit", "giant": return Color(1.0, 0.82, 0.36)
         "vitality": return Color(0.32, 0.94, 0.52)
         "fleet": return Color(0.18, 0.86, 1.0)
+        "armor": return Color(0.68, 0.78, 0.88)
+        "regen": return Color(0.42, 0.96, 0.64)
+        "xp_gain": return Color(0.45, 0.95, 0.78)
+        "magnet": return Color(0.92, 0.86, 0.32)
         _: return Color(0.58, 0.42, 1.0)
 
 func _style_upgrade_card(index: int, id: String) -> void:
