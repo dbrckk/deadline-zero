@@ -625,14 +625,17 @@ func _build_tactical_rig() -> void:
     add_child(rig)
 
     var armor_material := StandardMaterial3D.new()
-    armor_material.albedo_color = Color(0.045, 0.080, 0.105)
+    armor_material.albedo_color = Color(0.045, 0.080, 0.105).lerp(hero_accent, 0.16)
     armor_material.metallic = 0.72
     armor_material.roughness = 0.34
 
     var armor_edge_material := StandardMaterial3D.new()
-    armor_edge_material.albedo_color = Color(0.12, 0.20, 0.24)
+    armor_edge_material.albedo_color = Color(0.12, 0.20, 0.24).lerp(hero_accent, 0.42)
     armor_edge_material.metallic = 0.82
     armor_edge_material.roughness = 0.26
+    armor_edge_material.emission_enabled = true
+    armor_edge_material.emission = hero_accent
+    armor_edge_material.emission_energy_multiplier = 0.45
 
     weapon_accent_material = StandardMaterial3D.new()
     weapon_accent_material.albedo_color = weapon_tint
@@ -756,10 +759,10 @@ func _build_player_contact_shadow() -> void:
 
 func _build_player_marker() -> void:
     player_marker_material = StandardMaterial3D.new()
-    player_marker_material.albedo_color = Color(0.05, 0.72, 1.0, 0.78)
+    player_marker_material.albedo_color = Color(hero_accent.r, hero_accent.g, hero_accent.b, 0.78)
     player_marker_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
     player_marker_material.emission_enabled = true
-    player_marker_material.emission = Color(0.025, 0.42, 0.72)
+    player_marker_material.emission = Color(hero_accent.r * 0.35, hero_accent.g * 0.35, hero_accent.b * 0.35)
     player_marker_material.emission_energy_multiplier = 1.9
     player_marker_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
