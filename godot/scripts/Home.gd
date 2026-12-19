@@ -18,6 +18,12 @@ const TEXT_MUTED := Color(0.52, 0.64, 0.72)
 
 func _ready() -> void:
     profile = DZSaveProfile.load_profile()
+    var now := int(Time.get_unix_time_from_system())
+    var idle_scrap := DZMetaProgression.grant_idle(profile, now)
+    if idle_scrap > 0:
+        status_message = "OFFLINE SALVAGE +%d SCRAP" % idle_scrap
+        if not DZSaveProfile.save_profile(profile):
+            status_message = "SAVE FAILED"
     _build()
     _refresh()
 
