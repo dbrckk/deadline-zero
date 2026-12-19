@@ -1,0 +1,68 @@
+class_name DZStageCatalog
+extends RefCounted
+
+const ORDER := ["quarantine_yard", "cinder_foundry", "reactor_core"]
+
+const STAGES := {
+    "quarantine_yard": {
+        "title": "QUARANTINE YARD",
+        "boss_at": 330.0,
+        "boss_kind": "boss",
+        "boss_name": "REVENANT PRIME",
+        "difficulty_multiplier": 1.0,
+        "max_enemies": 54,
+        "reward": 80,
+        "ambient": Color(0.20, 0.30, 0.36),
+        "fog": Color(0.08, 0.16, 0.20),
+        "sun_color": Color(0.70, 0.84, 1.0)
+    },
+    "cinder_foundry": {
+        "title": "CINDER FOUNDRY",
+        "boss_at": 420.0,
+        "boss_kind": "boss",
+        "boss_name": "FORGE TYRANT",
+        "difficulty_multiplier": 1.20,
+        "max_enemies": 64,
+        "reward": 120,
+        "ambient": Color(0.29, 0.24, 0.18),
+        "fog": Color(0.17, 0.10, 0.06),
+        "sun_color": Color(1.0, 0.82, 0.62)
+    },
+    "reactor_core": {
+        "title": "REACTOR CORE",
+        "boss_at": 510.0,
+        "boss_kind": "boss",
+        "boss_name": "ZERO CORE",
+        "difficulty_multiplier": 1.45,
+        "max_enemies": 76,
+        "reward": 180,
+        "ambient": Color(0.16, 0.30, 0.24),
+        "fog": Color(0.05, 0.15, 0.11),
+        "sun_color": Color(0.72, 1.0, 0.84)
+    }
+}
+
+static func ordered_ids() -> Array:
+    return ORDER.duplicate()
+
+static func has_stage(stage_id: String) -> bool:
+    return STAGES.has(stage_id)
+
+static func stage(stage_id: String) -> Dictionary:
+    var key := stage_id if STAGES.has(stage_id) else ORDER[0]
+    return (STAGES[key] as Dictionary).duplicate(true)
+
+static func first_id() -> String:
+    return ORDER[0]
+
+static func next_id(stage_id: String) -> String:
+    var index := ORDER.find(stage_id)
+    if index < 0 or index + 1 >= ORDER.size():
+        return ""
+    return ORDER[index + 1]
+
+static func is_unlocked(stage_id: String, cleared: Array) -> bool:
+    var index := ORDER.find(stage_id)
+    if index < 0:
+        return false
+    return index == 0 or cleared.has(ORDER[index - 1])

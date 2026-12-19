@@ -40,6 +40,8 @@ var boss_hp_max := 1.0
 var boss_phase_tween: Tween
 var game_over_panel: PanelContainer
 var game_over_scrim: ColorRect
+var game_over_title: Label
+var game_over_note: Label
 var game_over_summary: Label
 var low_health_panel: PanelContainer
 var low_health_label: Label
@@ -334,6 +336,9 @@ func show_impact_flash(critical: bool, killed: bool, boss: bool) -> void:
 
 func show_game_over(kills: int, level: int, elapsed: float) -> void:
     wave_label.text = "RUN TERMINATED"
+    game_over_title.text = "SIGNAL LOST"
+    game_over_title.add_theme_color_override("font_color", Color(1.0, 0.31, 0.16))
+    game_over_note.text = "COMBAT LOG SEALED // REDEPLOY WHEN READY"
     upgrade_panel.visible = false
     boss_panel.visible = false
     pause_panel.visible = false
@@ -348,6 +353,19 @@ func show_game_over(kills: int, level: int, elapsed: float) -> void:
     if game_over_scrim != null:
         game_over_scrim.visible = true
     game_over_panel.visible = true
+
+func show_run_result(won: bool, kills: int, level: int, elapsed: float, scrap: int = 0) -> void:
+    show_game_over(kills, level, elapsed)
+    if won:
+        wave_label.text = "SECTOR CLEARED"
+        game_over_title.text = "SECTOR CLEARED"
+        game_over_title.add_theme_color_override("font_color", Color(0.32, 0.95, 0.72))
+        game_over_note.text = "BOSS NEUTRALIZED // SECTOR SECURED"
+    if scrap > 0:
+        if won:
+            game_over_note.text = "+%d SCRAP" % scrap
+        else:
+            game_over_note.text = "+%d SCRAP // REDEPLOY WHEN READY" % scrap
 
 func _build() -> void:
     var root := Control.new()
@@ -832,7 +850,7 @@ func _build() -> void:
     game_over_kicker.modulate = Color(0.42, 0.78, 0.90)
     game_over_box.add_child(game_over_kicker)
 
-    var game_over_title := Label.new()
+    game_over_title = Label.new()
     game_over_title.name = "GameOverTitle"
     game_over_title.text = "SIGNAL LOST"
     game_over_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -857,7 +875,7 @@ func _build() -> void:
     game_over_summary.modulate = Color(0.82, 0.90, 0.94)
     game_over_box.add_child(game_over_summary)
 
-    var game_over_note := Label.new()
+    game_over_note = Label.new()
     game_over_note.name = "GameOverNote"
     game_over_note.text = "COMBAT LOG SEALED // REDEPLOY WHEN READY"
     game_over_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

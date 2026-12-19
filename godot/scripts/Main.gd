@@ -33,6 +33,10 @@ var level := 1
 var xp := 0
 var xp_next := 10
 var game_over := false
+var stage_id := ""
+var stage: Dictionary = {}
+var stage_boss_spawned := false
+var run_won := false
 var pending_upgrades: Array = []
 var touch_id := -1
 var touch_origin := Vector2.ZERO
@@ -118,6 +122,9 @@ const DEBUG_FRAME_HITCH_THRESHOLD_US := 33333
 func _ready() -> void:
     randomize()
     spawn_rng.randomize()
+    stage_id = DZStageCatalog.first_id()
+    stage = DZStageCatalog.stage(stage_id)
+    run_director.configure_stage(stage)
     director_profile = run_director.profile(elapsed, level)
     max_enemies = int(director_profile["max_enemies"])
     _ensure_audio_buses()
@@ -353,20 +360,24 @@ func _physics_process(delta: float) -> void:
     boss_banner_timer = max(0.0, boss_banner_timer - delta)
     boss_defeat_relief_left = maxf(0.0, boss_defeat_relief_left - delta)
     _update_music_pressure(delta)
-    if elapsed >= next_boss_time:
-        if _has_active_boss():
-            next_boss_time = elapsed + BOSS_RETRY_DELAY
-        else:
-            _spawn_enemy("boss")
-            boss_banner_timer = 3.2
-            next_boss_time = elapsed + BOSS_INTERVAL
+    if elapsed >= next_boss_time and _has_active_boss():
+        next_boss_time = elapsed + BOSS_RETRY_DELAY
+    if not stage_boss_spawned and elapsed >= float(stage["boss_at"]):
+        stage_boss_spawned = true
+        spawn_clock = 999.0
+        boss_banner_timer = 3.2
+        _spawn_enemy(String(stage["boss_kind"]))
+    if stage_boss_spawned and current_boss != null and current_boss.dead:
+        _finish_run(true)
+        return
 
-    spawn_clock -= delta
-    if spawn_clock <= 0.0:
-        var batch := int(director_profile["batch_size"])
-        for i in range(batch):
-            _spawn_enemy()
-        spawn_clock = float(director_profile["spawn_interval"])
+    if not stage_boss_spawned:
+        spawn_clock -= delta
+        if spawn_clock <= 0.0:
+            var batch := int(director_profile["batch_size"])
+            for i in range(batch):
+                _spawn_enemy()
+            spawn_clock = float(director_profile["spawn_interval"])
     var enemies := get_tree().get_nodes_in_group("enemies")
     enemy_spatial_index.rebuild(enemies)
     hud_refresh_clock -= delta
@@ -485,7 +496,7 @@ func _spawn_enemy(forced_kind: String = "") -> void:
     # Avoid allocating a full live-horde Array on every spawn in a batch.
     if forced_kind != "boss" and get_tree().get_node_count_in_group("enemies") >= max_enemies:
         return
-    var radius := spawn_rng.randf_range(12.0, 18.0)
+    var radius := spawn_rng.randf_range(9.0, 13.0)
     var pos := _spawn_position_around_player(radius)
     var kind := forced_kind if not forced_kind.is_empty() else run_director.choose_enemy(elapsed, level, spawn_rng)
     var difficulty := float(director_profile.get("difficulty", 1.0))
@@ -502,7 +513,7 @@ func _spawn_enemy(forced_kind: String = "") -> void:
         boss_reveal_left = BOSS_REVEAL_DURATION
         enemy.health_changed.connect(_on_boss_health_changed)
         enemy.boss_phase_changed.connect(_on_boss_phase_changed)
-        hud.show_boss("REVENANT PRIME", enemy.max_health)
+        hud.show_boss(String(stage.get("boss_name", "REVENANT PRIME")), enemy.max_health)
 
 func _on_boss_health_changed(current: float, maximum: float) -> void:
     if hud:
@@ -735,20 +746,26 @@ func _on_resume_requested() -> void:
         _play_ui_audio("pause_toggle", 1.08)
 
 func _on_player_died() -> void:
+    _finish_run(false)
+
+func _finish_run(won: bool) -> void:
+    if game_over:
+        return
     _clear_hit_freeze()
     camera_kick = 0.0
     impact_fov_pulse = 0.0
     boss_reveal_left = 0.0
     boss_reveal_target = null
     game_over = true
-    _play_ui_audio("game_over")
+    run_won = won
+    _play_ui_audio("level_up" if won else "game_over")
     touch_id = -1
     if hud != null:
         hud.hide_touch_stick()
     _fade_music_for_run_end()
     _freeze_combat()
-    if hud:
-        hud.show_game_over(kills, level, elapsed)
+    if hud != null:
+        hud.show_run_result(won, kills, level, elapsed, 0)
 
 func _fade_music_for_run_end() -> void:
     if boss_audio != null:
@@ -814,7 +831,7 @@ func _build_world() -> void:
     # Real 720p phone captures showed imported survivor/enemy meshes too dark
     # against blue-black asphalt. Lift diffuse ambient bounce modestly while
     # keeping the authored warm emergency LEDs and hard key/shadow contrast.
-    env.ambient_light_color = Color(0.20, 0.30, 0.36)
+    env.ambient_light_color = stage.get("ambient", Color(0.20, 0.30, 0.36))
     env.ambient_light_energy = 0.88
     env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
     env.adjustment_enabled = true
@@ -822,7 +839,7 @@ func _build_world() -> void:
     env.adjustment_contrast = 1.08
     env.adjustment_saturation = 1.06
     env.fog_enabled = true
-    env.fog_light_color = Color(0.08, 0.16, 0.20)
+    env.fog_light_color = stage.get("fog", Color(0.08, 0.16, 0.20))
     env.fog_light_energy = 0.42
     env.fog_density = 0.010
     environment.environment = env
@@ -831,7 +848,7 @@ func _build_world() -> void:
     var sun := DirectionalLight3D.new()
     sun.name = "ColdKeyLight"
     sun.rotation_degrees = Vector3(-58.0, -28.0, 0.0)
-    sun.light_color = Color(0.70, 0.84, 1.0)
+    sun.light_color = stage.get("sun_color", Color(0.70, 0.84, 1.0))
     sun.light_energy = 1.42
     sun.shadow_enabled = true
     add_child(sun)

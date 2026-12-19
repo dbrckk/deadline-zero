@@ -17,6 +17,11 @@ var _draw_elapsed := -1.0
 var _draw_level := -1
 var _draw_weights: Dictionary = {}
 var _draw_total := 0.0
+var stage: Dictionary = {}
+
+func configure_stage(stage_data: Dictionary) -> void:
+    stage = stage_data.duplicate(true)
+    _draw_elapsed = -1.0
 
 func opening_roster() -> Array:
     # Establish immediate silhouette and movement contrast without introducing ranged or
@@ -36,12 +41,16 @@ func profile(elapsed: float, level: int) -> Dictionary:
     var phase_age: float = maxf(0.0, elapsed - float(phase["start"]))
     var interval: float = maxf(0.22, float(phase["interval"]) - minf(0.09, phase_age * 0.0009))
     var difficulty: float = 1.0 + elapsed / 210.0 + float(maxi(level - 1, 0)) * 0.035
+    var max_for_phase := int(phase["max_enemies"])
+    if not stage.is_empty():
+        difficulty *= float(stage.get("difficulty_multiplier", 1.0))
+        max_for_phase = mini(max_for_phase, int(stage.get("max_enemies", max_for_phase)))
     return {
         "phase": String(phase["name"]),
         "spawn_interval": interval,
         "batch_size": int(phase["batch"]),
         "difficulty": difficulty,
-        "max_enemies": int(phase["max_enemies"])
+        "max_enemies": max_for_phase
     }
 
 func choose_enemy(elapsed: float, level: int, rng: RandomNumberGenerator) -> String:
