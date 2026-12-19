@@ -494,7 +494,7 @@ func _spawn_enemy(forced_kind: String = "") -> void:
     var radius := spawn_rng.randf_range(9.0, 13.0)
     var pos := _spawn_position_around_player(radius)
     var kind := forced_kind if not forced_kind.is_empty() else run_director.choose_enemy(elapsed, level, spawn_rng)
-    var difficulty := float(director_profile.get("difficulty", 1.0))
+    var difficulty := float(director_profile["difficulty"])
     var enemy := DZEnemy.new()
     enemy.configure(kind, difficulty, player, stage_id if kind == "boss" else "")
     enemy.died.connect(_on_enemy_died)

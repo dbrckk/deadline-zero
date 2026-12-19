@@ -128,7 +128,7 @@ func _build() -> void:
 
     briefing_panel = PanelContainer.new()
     briefing_panel.name = "BriefingPanel"
-    briefing_panel.custom_minimum_size = Vector2(0, 150)
+    briefing_panel.custom_minimum_size = Vector2(0, 160)
     content_slot.add_child(briefing_panel)
     var briefing_box := VBoxContainer.new()
     briefing_box.add_theme_constant_override("separation", 5)
@@ -295,10 +295,11 @@ func _refresh_briefing() -> void:
         )
     )
     briefing_title.text = String(stage["title"])
-    briefing_body.text = "BOSS  %s  //  %s  //  +%d SCRAP\nTHREAT CAP  %d  //  DIFFICULTY  x%.2f\nLOADOUT  %s  //  %s" % [
+    briefing_body.text = "BOSS  %s  //  %s  //  +%d SCRAP\nSECTOR TRAIT  %s\nTHREAT CAP  %d  //  DIFFICULTY  x%.2f\nLOADOUT  %s  //  %s" % [
         String(stage["boss_name"]),
         _time_text(float(stage["boss_at"])),
         int(stage["reward"]),
+        String(stage.get("trait", "BALANCED HORDE")),
         int(stage["max_enemies"]),
         float(stage["difficulty_multiplier"]),
         String(hero["title"]),

@@ -105,4 +105,9 @@ func _weights(elapsed: float, level: int) -> Dictionary:
     weights["harrier"] += escalation * 0.07
     weights["brute"] += escalation * 0.06
     weights["elite"] += escalation * 0.04
+    if not stage.is_empty():
+        var bias: Dictionary = stage.get("enemy_bias", {})
+        for biased_kind in bias:
+            if weights.has(biased_kind):
+                weights[biased_kind] = float(weights[biased_kind]) * maxf(0.0, float(bias[biased_kind]))
     return weights
