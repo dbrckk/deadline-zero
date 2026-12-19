@@ -143,6 +143,7 @@ func _ready() -> void:
     add_child(hud)
     hud.upgrade_chosen.connect(_on_upgrade_chosen)
     hud.restart_requested.connect(_on_restart_requested)
+    hud.camp_requested.connect(_on_camp_requested)
     hud.pause_requested.connect(_on_pause_requested)
     hud.resume_requested.connect(_on_resume_requested)
     hud.master_volume_changed.connect(_on_master_volume_changed)
@@ -814,6 +815,12 @@ func _on_restart_requested() -> void:
     _clear_hit_freeze()
     get_tree().paused = false
     get_tree().reload_current_scene()
+
+func _on_camp_requested() -> void:
+    _clear_hit_freeze()
+    get_tree().paused = false
+    DZRunSession.clear()
+    get_tree().change_scene_to_file("res://scenes/Home.tscn")
 
 func _wave_name() -> String:
     if boss_defeat_relief_left > 0.0:

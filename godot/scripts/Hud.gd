@@ -3,6 +3,7 @@ extends CanvasLayer
 
 signal upgrade_chosen(index: int)
 signal restart_requested
+signal camp_requested
 signal pause_requested
 signal resume_requested
 signal master_volume_changed(value: float)
@@ -842,8 +843,8 @@ func _build() -> void:
     game_over_panel = PanelContainer.new()
     game_over_panel.name = "GameOverPanel"
     game_over_panel.set_anchors_preset(Control.PRESET_CENTER)
-    game_over_panel.position = Vector2(-310, -148)
-    game_over_panel.size = Vector2(620, 296)
+    game_over_panel.position = Vector2(-310, -215)
+    game_over_panel.size = Vector2(620, 430)
     game_over_panel.visible = false
     root.add_child(game_over_panel)
 
@@ -915,6 +916,24 @@ func _build() -> void:
     restart_button.add_theme_color_override("font_color", Color(0.82, 0.96, 1.0))
     restart_button.pressed.connect(func() -> void: restart_requested.emit())
     game_over_box.add_child(restart_button)
+
+    var camp_button := Button.new()
+    camp_button.name = "CampButton"
+    camp_button.text = "RETURN TO CAMP"
+    camp_button.custom_minimum_size = Vector2(300, 56)
+    camp_button.add_theme_font_size_override("font_size", 17)
+    var camp_normal := restart_normal.duplicate() as StyleBoxFlat
+    camp_normal.bg_color = Color(0.050, 0.038, 0.020, 0.98)
+    camp_normal.border_color = Color(1.0, 0.64, 0.20, 0.86)
+    var camp_hover := restart_hover.duplicate() as StyleBoxFlat
+    camp_hover.bg_color = Color(0.10, 0.075, 0.035, 1.0)
+    camp_hover.border_color = Color(1.0, 0.82, 0.38, 1.0)
+    camp_button.add_theme_stylebox_override("normal", camp_normal)
+    camp_button.add_theme_stylebox_override("hover", camp_hover)
+    camp_button.add_theme_stylebox_override("pressed", camp_hover)
+    camp_button.add_theme_color_override("font_color", Color(1.0, 0.90, 0.72))
+    camp_button.pressed.connect(func() -> void: camp_requested.emit())
+    game_over_box.add_child(camp_button)
 
     var game_over_style := StyleBoxFlat.new()
     game_over_style.bg_color = Color(0.024, 0.038, 0.050, 0.985)
