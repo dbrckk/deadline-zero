@@ -53,7 +53,7 @@ static func player() -> Node3D:
     _grade_mesh_tree(root, Color(0.74, 0.82, 0.86), 0.78, 0.02)
     return root
 
-static func enemy(kind: String, wear_seed: int = 3) -> Node3D:
+static func enemy(kind: String, wear_seed: int = 3, variant: String = "") -> Node3D:
     var root := instantiate_scene(ZOMBIE_CHUBBY if kind in ["brute", "elite", "boss"] else ZOMBIE_BASIC)
     var tint := Color(0.46, 0.58, 0.48)
     match kind:
@@ -63,8 +63,16 @@ static func enemy(kind: String, wear_seed: int = 3) -> Node3D:
         "regenerator": tint = Color(0.40, 0.72, 0.48)
         "brute": tint = Color(0.62, 0.34, 0.30)
         "elite": tint = Color(0.54, 0.42, 0.70)
-        "boss": tint = Color(0.68, 0.42, 0.26)
-    _grade_enemy_mesh_tree(root, tint, kind)
+        "boss":
+            tint = Color(0.68, 0.42, 0.26)
+            match variant:
+                "quarantine_yard":
+                    tint = Color(0.58, 0.44, 0.86)
+                "cinder_foundry":
+                    tint = Color(0.86, 0.34, 0.20)
+                "reactor_core":
+                    tint = Color(0.34, 0.74, 0.50)
+    _grade_enemy_mesh_tree(root, tint, kind, variant)
     _apply_enemy_wear_grade(root, wear_seed)
     return root
 
@@ -360,15 +368,15 @@ static func _apply_enemy_wear_grade(root: Node3D, seed: int) -> void:
     for node in root.find_children("*", "MeshInstance3D", true, false):
         (node as MeshInstance3D).set_instance_shader_parameter("wear_grade", wear_grade)
 
-static func _grade_enemy_mesh_tree(root: Node3D, tint: Color, kind := "shambler") -> void:
+static func _grade_enemy_mesh_tree(root: Node3D, tint: Color, kind := "shambler", variant := "") -> void:
     if root == null:
         return
     if root is MeshInstance3D:
-        _grade_enemy_mesh_instance(root as MeshInstance3D, tint, kind)
+        _grade_enemy_mesh_instance(root as MeshInstance3D, tint, kind, variant)
     for node in root.find_children("*", "MeshInstance3D", true, false):
-        _grade_enemy_mesh_instance(node as MeshInstance3D, tint, kind)
+        _grade_enemy_mesh_instance(node as MeshInstance3D, tint, kind, variant)
 
-static func _grade_enemy_mesh_instance(mesh_instance: MeshInstance3D, tint: Color, kind := "shambler") -> void:
+static func _grade_enemy_mesh_instance(mesh_instance: MeshInstance3D, tint: Color, kind := "shambler", variant := "") -> void:
     if mesh_instance == null or mesh_instance.mesh == null or mesh_instance.mesh.get_surface_count() == 0:
         return
 
@@ -396,8 +404,9 @@ static func _grade_enemy_mesh_instance(mesh_instance: MeshInstance3D, tint: Colo
         # Same archetype always uses the same imported model and grading
         # parameters. Mesh and material identities keep distinct GLTF atlas
         # surfaces from being accidentally merged.
-        var cache_key := "%s|%s|%s|%d|%s|%s" % [
+        var cache_key := "%s|%s|%s|%s|%d|%s|%s" % [
             kind,
+            variant,
             mesh_instance.mesh.resource_name,
             mesh_instance.name,
             surface_index,

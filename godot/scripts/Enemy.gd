@@ -8,6 +8,7 @@ signal boss_phase_changed(phase: int, at: Vector3)
 
 var target: Node3D
 var kind := "shambler"
+var variant := ""
 var max_health := 60.0
 var health := 60.0
 var move_speed := 2.1
@@ -77,8 +78,9 @@ const ARENA_HALF_EXTENT := 34.0
 # The broad-phase queries this upper bound; smaller actors retain tight hit areas.
 const MAX_PROJECTILE_HIT_RADIUS := 0.82
 
-func configure(enemy_kind: String, difficulty: float, chase_target: Node3D) -> void:
+func configure(enemy_kind: String, difficulty: float, chase_target: Node3D, variant_id := "") -> void:
     kind = enemy_kind
+    variant = variant_id
     target = chase_target
     match kind:
         "boss":
@@ -1079,7 +1081,7 @@ func _spawn_damage_number(amount: float, critical: bool, killed: bool) -> void:
 func _build_visual() -> void:
     # Seven subtle per-body PBR grades break up cloned horde silhouettes while
     # every imported atlas material stays shared across the entire swarm.
-    authored_visual = DZAssetLibrary.enemy(kind, int(get_instance_id()))
+    authored_visual = DZAssetLibrary.enemy(kind, int(get_instance_id()), variant)
     if authored_visual != null:
         authored_visual.name = "Visual"
         var scale_factor := 1.0
@@ -1090,7 +1092,7 @@ func _build_visual() -> void:
             "charger": scale_factor = 1.18
             "harrier": scale_factor = 0.94
             "regenerator": scale_factor = 1.10
-            "boss": scale_factor = 1.82
+            "boss": scale_factor = 1.82 + (0.12 if variant == "cinder_foundry" else (0.04 if variant == "reactor_core" else 0.0))
         authored_visual.scale = Vector3.ONE * scale_factor
         add_child(authored_visual)
         authored_anim = DZAssetLibrary.animation_player(authored_visual)
@@ -1174,8 +1176,9 @@ func _add_archetype_signature() -> void:
             accent = Color(0.18, 1.0, 0.48)
             _add_elite_crown(accent)
         "boss":
-            accent = Color(1.0, 0.62, 0.12)
+            accent = _boss_accent_color()
             _add_boss_frame(accent)
+            _add_boss_variant_signature()
         _:
             _add_eye_beacon(accent, Vector3(0.0, 1.62, -0.28), 0.055)
 
@@ -1197,6 +1200,7 @@ static func _signature_sphere_mesh(key: String, radius: float, height: float) ->
     mesh.rings = 5
     _signature_mesh_cache[key] = mesh
     return mesh
+
 
 func _signature_material(color: Color, energy := 2.2) -> StandardMaterial3D:
     var key := "%s|%.3f" % [color.to_html(true), energy]
@@ -1276,14 +1280,36 @@ func _add_elite_crown(color: Color) -> void:
         add_child(fin)
     _add_eye_beacon(color, Vector3(0.0, 1.70, -0.34), 0.075)
 
+func _boss_accent_color() -> Color:
+    match variant:
+        "cinder_foundry":
+            return Color(1.0, 0.32, 0.08)
+        "reactor_core":
+            return Color(0.20, 0.96, 0.54)
+        _:
+            return Color(0.74, 0.40, 1.0)
+
+func _boss_core_color() -> Color:
+    match variant:
+        "cinder_foundry":
+            return Color(1.0, 0.22, 0.025)
+        "reactor_core":
+            return Color(0.18, 0.95, 0.52)
+        _:
+            return Color(0.90, 0.76, 1.0)
+
 func _add_boss_frame(color: Color) -> void:
-    var mat := _signature_material(color, 3.7)
+    var mat := _signature_material(color, 1.55)
     for side in [-1.0, 1.0]:
         var wing := MeshInstance3D.new()
         wing.mesh = _signature_box_mesh("boss_wing_premium", Vector3(0.20, 0.34, 0.72))
         wing.name = "BossWingL" if side < 0.0 else "BossWingR"
         wing.position = Vector3(side * 0.84, 1.22, 0.04)
         wing.rotation_degrees = Vector3(0.0, side * 20.0, side * -17.0)
+        if variant == "cinder_foundry":
+            wing.scale = Vector3(1.28, 0.90, 1.02)
+        elif variant == "reactor_core":
+            wing.scale = Vector3(0.62, 1.25, 1.22)
         wing.material_override = mat
         add_child(wing)
 
@@ -1292,6 +1318,12 @@ func _add_boss_frame(color: Color) -> void:
         horn.name = "BossHornL" if side < 0.0 else "BossHornR"
         horn.position = Vector3(side * 0.60, 1.92, 0.05)
         horn.rotation_degrees.z = side * -34.0
+        if variant == "cinder_foundry":
+            horn.position.y = 1.82
+            horn.scale = Vector3(1.35, 0.62, 1.28)
+        elif variant == "reactor_core":
+            horn.position.y = 2.02
+            horn.scale = Vector3(0.74, 1.35, 0.74)
         horn.material_override = mat
         add_child(horn)
 
@@ -1299,10 +1331,44 @@ func _add_boss_frame(color: Color) -> void:
     core.mesh = _signature_sphere_mesh("boss_core_premium", 0.18, 0.36)
     core.name = "BossCore"
     core.position = Vector3(0.0, 1.40, -0.52)
-    core.material_override = _signature_material(Color(1.0, 0.30, 0.04), 5.0)
+    core.material_override = _signature_material(_boss_core_color(), 2.6)
     add_child(core)
     _add_eye_beacon(color, Vector3(0.0, 1.96, -0.50), 0.125)
     _build_boss_presence()
+
+func _add_boss_variant_signature() -> void:
+    if variant == "cinder_foundry":
+        var armor := _brute_armor_material()
+        var ember := _signature_material(Color(1.0, 0.26, 0.03), 2.0)
+        for side in [-1.0, 1.0]:
+            var stack := MeshInstance3D.new()
+            stack.name = "BossVariantForgeStackL" if side < 0.0 else "BossVariantForgeStackR"
+            stack.mesh = _signature_box_mesh("forge_stack", Vector3(0.38, 0.26, 0.38))
+            stack.position = Vector3(side * 2.15, 1.92, 0.04)
+            stack.material_override = armor
+            add_child(stack)
+            var vent := MeshInstance3D.new()
+            vent.name = "BossVariantForgeVentL" if side < 0.0 else "BossVariantForgeVentR"
+            vent.mesh = _signature_sphere_mesh("forge_vent_large", 0.23, 0.46)
+            vent.position = Vector3(side * 2.15, 2.25, 0.04)
+            vent.material_override = ember
+            add_child(vent)
+    elif variant == "reactor_core":
+        var armor := _brute_armor_material()
+        var zero := _signature_material(Color(0.10, 0.88, 0.42), 2.0)
+        for side in [-1.0, 1.0]:
+            var pylon := MeshInstance3D.new()
+            pylon.name = "BossVariantZeroPylonL" if side < 0.0 else "BossVariantZeroPylonR"
+            pylon.mesh = _signature_box_mesh("zero_pylon", Vector3(0.10, 0.98, 0.10))
+            pylon.position = Vector3(side * 2.15, 1.55, 0.04)
+            pylon.material_override = armor
+            add_child(pylon)
+            var orb := MeshInstance3D.new()
+            orb.name = "BossVariantZeroOrbL" if side < 0.0 else "BossVariantZeroOrbR"
+            orb.mesh = _signature_sphere_mesh("zero_orb_large", 0.22, 0.44)
+            orb.position = Vector3(side * 2.15, 2.30, 0.04)
+            orb.material_override = zero
+            add_child(orb)
 
 func _build_boss_presence() -> void:
     boss_aura_root = Node3D.new()
@@ -1348,14 +1414,31 @@ func _build_boss_presence() -> void:
 
     _refresh_boss_presence_style()
 
+func _boss_phase_color(phase: int) -> Color:
+    match variant:
+        "cinder_foundry":
+            if phase == 2:
+                return Color(1.0, 0.16, 0.02)
+            if phase >= 3:
+                return Color(1.0, 0.66, 0.12)
+            return Color(1.0, 0.40, 0.04)
+        "reactor_core":
+            if phase == 2:
+                return Color(0.08, 0.82, 0.92)
+            if phase >= 3:
+                return Color(0.86, 0.26, 1.0)
+            return Color(0.22, 1.0, 0.58)
+        _:
+            if phase == 2:
+                return Color(1.0, 0.28, 0.72)
+            if phase >= 3:
+                return Color(0.96, 0.96, 1.0)
+            return Color(0.72, 0.36, 1.0)
+
 func _refresh_boss_presence_style() -> void:
     if boss_aura_inner_material == null or boss_aura_outer_material == null:
         return
-    var phase_color := Color(1.0, 0.52, 0.06)
-    if boss_phase == 2:
-        phase_color = Color(1.0, 0.24, 0.035)
-    elif boss_phase >= 3:
-        phase_color = Color(1.0, 0.055, 0.12)
+    var phase_color := _boss_phase_color(boss_phase)
 
     var inner_color := phase_color
     inner_color.a = 0.78

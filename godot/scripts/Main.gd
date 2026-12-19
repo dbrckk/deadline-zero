@@ -496,7 +496,7 @@ func _spawn_enemy(forced_kind: String = "") -> void:
     var kind := forced_kind if not forced_kind.is_empty() else run_director.choose_enemy(elapsed, level, spawn_rng)
     var difficulty := float(director_profile.get("difficulty", 1.0))
     var enemy := DZEnemy.new()
-    enemy.configure(kind, difficulty, player)
+    enemy.configure(kind, difficulty, player, stage_id if kind == "boss" else "")
     enemy.died.connect(_on_enemy_died)
     enemy.impact.connect(_on_enemy_impact)
     add_child(enemy)
