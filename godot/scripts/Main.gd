@@ -105,7 +105,10 @@ const DEBUG_FRAME_HITCH_THRESHOLD_US := 33333
 func _ready() -> void:
     randomize()
     spawn_rng.randomize()
-    stage_id = DZStageCatalog.first_id()
+    if DZRunSession.active:
+        stage_id = DZRunSession.stage_id
+    else:
+        stage_id = DZStageCatalog.first_id()
     stage = DZStageCatalog.stage(stage_id)
     run_director.configure_stage(stage)
     director_profile = run_director.profile(elapsed, level)
@@ -114,6 +117,13 @@ func _ready() -> void:
     _build_world()
 
     player = DZPlayer.new()
+    if DZRunSession.active:
+        player.configure_loadout(
+            DZRunSession.hero_id,
+            DZRunSession.weapon_id,
+            DZRunSession.hero_level,
+            DZRunSession.weapon_level
+        )
     add_child(player)
     if player.shot_audio != null:
         player.shot_audio.bus = "SFX"
@@ -753,8 +763,16 @@ func _finish_run(won: bool) -> void:
         hud.hide_touch_stick()
     _fade_music_for_run_end()
     _freeze_combat()
+    var scrap := 0
+    if DZRunSession.active:
+        var stored := DZSaveProfile.load_profile()
+        var payout := DZMetaProgression.grant_run(stored, stage_id, won)
+        scrap = int(payout["scrap"])
+        stored["last_seen_unix"] = int(Time.get_unix_time_from_system())
+        if not DZSaveProfile.save_profile(stored):
+            push_error("DEADLINE_ZERO_PROFILE_SAVE_FAILED")
     if hud != null:
-        hud.show_run_result(won, kills, level, elapsed, 0)
+        hud.show_run_result(won, kills, level, elapsed, scrap)
 
 func _fade_music_for_run_end() -> void:
     if boss_audio != null:
@@ -1983,3 +2001,7 @@ func _update_offscreen_threat_indicator() -> void:
         direction = Vector2.RIGHT
 
     hud.set_offscreen_threat(direction.normalized(), best.kind, best_distance)
+
+func _notification(what: int) -> void:
+    if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST] and DZRunSession.active:
+        DZSaveProfile.touch_last_seen(int(Time.get_unix_time_from_system()))
