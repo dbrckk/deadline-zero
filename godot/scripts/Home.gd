@@ -223,8 +223,9 @@ func _build_hero_cards() -> void:
         var title := String(data["title"]) + ("  ·  SELECTED" if selected else "")
         var detail := ""
         if unlocked:
-            detail = "LV %d  ·  HP %d  ·  SPD %.1f" % [
-                int(hero_levels.get(hero_key, 0)), int(data["max_health"]), float(data["move_speed"])
+            detail = "LV %d  ·  HP %d  ·  SPD %.1f\n%s" % [
+                int(hero_levels.get(hero_key, 0)), int(data["max_health"]),
+                float(data["move_speed"]), String(data.get("trait", "FIELD STANDARD"))
             ]
         else:
             detail = "LOCKED  ·  UNLOCK %d SCRAP" % int(data["unlock_cost"])

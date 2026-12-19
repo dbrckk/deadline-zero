@@ -405,6 +405,8 @@ func configure_loadout(hero_choice: String, weapon_choice: String, hero_level: i
     weapon_damage = 26.0
     projectile_speed = 19.0
     fire_interval = 0.34
+    weapon_damage *= float(hero.get("damage_mult", 1.0))
+    fire_interval *= float(hero.get("fire_interval_mult", 1.0))
     multishot = 1
     spread_degrees = 7.0
     weapon_profile = "vanguard"
