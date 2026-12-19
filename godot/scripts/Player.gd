@@ -13,6 +13,8 @@ var projectile_speed := 19.0
 var multishot := 1
 var spread_degrees := 7.0
 var weapon_profile := "vanguard"
+var hero_id := "rook"
+var hero_accent := Color(0.18, 0.90, 1.0)
 var weapon_tint := Color(0.18, 0.90, 1.0)
 var touch_move := Vector2.ZERO
 var fire_clock := 0.0
@@ -387,6 +389,27 @@ func _apply_catalog_upgrade(id: String) -> void:
                 move_speed *= value
     if health_changed_now:
         health_changed.emit(health, max_health)
+
+func configure_loadout(hero_choice: String, weapon_choice: String, hero_level: int, weapon_level: int) -> void:
+    var hero := DZLoadoutCatalog.hero(hero_choice)
+    var weapon := DZLoadoutCatalog.weapon(weapon_choice)
+    hero_id = hero_choice if DZLoadoutCatalog.has_hero(hero_choice) else "rook"
+    hero_accent = Color(hero.get("accent", Color(0.18, 0.90, 1.0)))
+    upgrade_stacks.clear()
+    applied_protocols.clear()
+    max_health = float(hero["max_health"]) * (1.0 + 0.08 * float(hero_level))
+    health = max_health
+    move_speed = float(hero["move_speed"])
+    weapon_damage = 26.0
+    projectile_speed = 19.0
+    fire_interval = 0.34
+    multishot = 1
+    spread_degrees = 7.0
+    weapon_profile = "vanguard"
+    _apply_weapon_profile_data(String(weapon["profile"]), DZWeaponProfiles.profile(String(weapon["profile"])))
+    weapon_affinity = String(weapon["affinity"])
+    weapon_damage *= 1.0 + 0.08 * float(weapon_level)
+    health_changed.emit(health, max_health)
 
 func _combat_target() -> DZEnemy:
     var max_target_d2 := TARGET_ACQUIRE_RADIUS * TARGET_ACQUIRE_RADIUS
