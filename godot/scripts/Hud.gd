@@ -921,7 +921,7 @@ func _build() -> void:
     camp_button.name = "CampButton"
     camp_button.text = "RETURN TO CAMP"
     camp_button.custom_minimum_size = Vector2(300, 56)
-    camp_button.add_theme_font_size_override("font_size", 17)
+    camp_button.add_theme_font_size_override("font_size", 21)
     var camp_normal := restart_normal.duplicate() as StyleBoxFlat
     camp_normal.bg_color = Color(0.050, 0.038, 0.020, 0.98)
     camp_normal.border_color = Color(1.0, 0.64, 0.20, 0.86)

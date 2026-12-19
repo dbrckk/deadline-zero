@@ -9,6 +9,9 @@ var upgrade_button: Button
 var deploy_button: Button
 var scrap_label: Label
 var tab_buttons: Dictionary = {}
+var briefing_panel: PanelContainer
+var briefing_title: Label
+var briefing_body: Label
 
 const BACKGROUND := Color(0.020, 0.031, 0.042)
 const ACCENT_CYAN := Color(0.18, 0.82, 1.0)
@@ -111,16 +114,39 @@ func _build() -> void:
         tab_buttons[tab_id] = tab
         tabs.add_child(tab)
 
-    var scroll := ScrollContainer.new()
-    scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-    scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-    column.add_child(scroll)
+    var content_slot := VBoxContainer.new()
+    content_slot.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    content_slot.alignment = BoxContainer.ALIGNMENT_CENTER
+    content_slot.add_theme_constant_override("separation", 14)
+    column.add_child(content_slot)
 
     card_list = VBoxContainer.new()
     card_list.name = "CardList"
     card_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     card_list.add_theme_constant_override("separation", 10)
-    scroll.add_child(card_list)
+    content_slot.add_child(card_list)
+
+    briefing_panel = PanelContainer.new()
+    briefing_panel.name = "BriefingPanel"
+    briefing_panel.custom_minimum_size = Vector2(0, 150)
+    content_slot.add_child(briefing_panel)
+    var briefing_box := VBoxContainer.new()
+    briefing_box.add_theme_constant_override("separation", 5)
+    briefing_panel.add_child(briefing_box)
+    var briefing_kicker := Label.new()
+    briefing_kicker.text = "DEPLOYMENT BRIEFING"
+    briefing_kicker.add_theme_font_size_override("font_size", 11)
+    briefing_kicker.add_theme_color_override("font_color", Color(0.38, 0.72, 0.84))
+    briefing_box.add_child(briefing_kicker)
+    briefing_title = Label.new()
+    briefing_title.add_theme_font_size_override("font_size", 21)
+    briefing_title.add_theme_color_override("font_color", Color(0.94, 0.98, 1.0))
+    briefing_box.add_child(briefing_title)
+    briefing_body = Label.new()
+    briefing_body.add_theme_font_size_override("font_size", 14)
+    briefing_body.add_theme_color_override("font_color", Color(0.70, 0.81, 0.88))
+    briefing_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    briefing_box.add_child(briefing_body)
 
     status_label = Label.new()
     status_label.custom_minimum_size = Vector2(0, 32)
@@ -231,6 +257,7 @@ func _build_weapon_cards() -> void:
 
 func _refresh_controls() -> void:
     scrap_label.text = "SCRAP %d" % int(profile.get("scrap", 0))
+    _refresh_briefing()
     status_label.text = status_message
     status_label.add_theme_color_override(
         "font_color",
@@ -249,6 +276,34 @@ func _refresh_controls() -> void:
     else:
         upgrade_button.text = "UPGRADE  ·  %d SCRAP" % DZMetaProgression.upgrade_cost(level)
         upgrade_button.disabled = false
+
+func _refresh_briefing() -> void:
+    if briefing_panel == null:
+        return
+    var stage_id := String(profile.get("selected_stage", DZStageCatalog.first_id()))
+    var stage := DZStageCatalog.stage(stage_id)
+    var hero := DZLoadoutCatalog.hero(String(profile.get("selected_hero", "rook")))
+    var weapon := DZLoadoutCatalog.weapon(String(profile.get("selected_weapon", "vanguard")))
+    var accent: Color = stage["sun_color"]
+    briefing_panel.add_theme_stylebox_override(
+        "panel",
+        _style_box(
+            Color(0.020 + accent.r * 0.045, 0.028 + accent.g * 0.045, 0.036 + accent.b * 0.045, 0.96),
+            Color(accent.r, accent.g, accent.b, 0.45),
+            1,
+            12
+        )
+    )
+    briefing_title.text = String(stage["title"])
+    briefing_body.text = "BOSS  %s  //  %s  //  +%d SCRAP\nTHREAT CAP  %d  //  DIFFICULTY  x%.2f\nLOADOUT  %s  //  %s" % [
+        String(stage["boss_name"]),
+        _time_text(float(stage["boss_at"])),
+        int(stage["reward"]),
+        int(stage["max_enemies"]),
+        float(stage["difficulty_multiplier"]),
+        String(hero["title"]),
+        String(weapon["title"])
+    ]
 
 func _select_tab(tab_id: String) -> void:
     if not ["stages", "heroes", "weapons"].has(tab_id):
