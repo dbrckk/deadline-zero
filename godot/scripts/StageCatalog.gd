@@ -14,7 +14,12 @@ const STAGES := {
         "reward": 80,
         "ambient": Color(0.20, 0.30, 0.36),
         "fog": Color(0.08, 0.16, 0.20),
-        "sun_color": Color(0.70, 0.84, 1.0)
+        "sun_color": Color(0.70, 0.84, 1.0),
+        "background": Color(0.008, 0.014, 0.020),
+        "fog_density": 0.010,
+        "mote_color": Color(0.24, 0.66, 0.78, 0.16),
+        "fill_color": Color(0.04, 0.52, 0.92),
+        "rim_color": Color(1.0, 0.17, 0.045)
     },
     "cinder_foundry": {
         "title": "CINDER FOUNDRY",
@@ -26,7 +31,12 @@ const STAGES := {
         "reward": 120,
         "ambient": Color(0.29, 0.24, 0.18),
         "fog": Color(0.17, 0.10, 0.06),
-        "sun_color": Color(1.0, 0.82, 0.62)
+        "sun_color": Color(1.0, 0.82, 0.62),
+        "background": Color(0.024, 0.011, 0.007),
+        "fog_density": 0.014,
+        "mote_color": Color(1.0, 0.45, 0.16, 0.18),
+        "fill_color": Color(0.95, 0.32, 0.08),
+        "rim_color": Color(1.0, 0.22, 0.045)
     },
     "reactor_core": {
         "title": "REACTOR CORE",
@@ -38,7 +48,12 @@ const STAGES := {
         "reward": 180,
         "ambient": Color(0.16, 0.30, 0.24),
         "fog": Color(0.05, 0.15, 0.11),
-        "sun_color": Color(0.72, 1.0, 0.84)
+        "sun_color": Color(0.72, 1.0, 0.84),
+        "background": Color(0.004, 0.020, 0.014),
+        "fog_density": 0.016,
+        "mote_color": Color(0.28, 1.0, 0.62, 0.16),
+        "fill_color": Color(0.06, 0.88, 0.50),
+        "rim_color": Color(0.62, 1.0, 0.38)
     }
 }
 

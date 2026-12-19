@@ -827,20 +827,14 @@ func _wave_name() -> String:
         return "THREAT NEUTRALIZED // PRESSURE DROPPING"
     if boss_banner_timer > 0.0:
         return "BOSS INBOUND // ELIMINATE THE THREAT"
-    if elapsed < 45.0:
-        return "QUARANTINE YARD"
-    if elapsed < 90.0:
-        return "CINDER SURGE"
-    if elapsed < 150.0:
-        return "NULL SECTOR"
-    return "OVERRUN // THREAT ESCALATING"
+    return String(stage.get("title", "QUARANTINE YARD"))
 
 func _build_world() -> void:
     var environment := WorldEnvironment.new()
     environment.name = "QuarantineEnvironment"
     var env := Environment.new()
     env.background_mode = Environment.BG_COLOR
-    env.background_color = Color(0.008, 0.014, 0.020)
+    env.background_color = stage.get("background", Color(0.008, 0.014, 0.020))
     env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
     # Real 720p phone captures showed imported survivor/enemy meshes too dark
     # against blue-black asphalt. Lift diffuse ambient bounce modestly while
@@ -855,7 +849,7 @@ func _build_world() -> void:
     env.fog_enabled = true
     env.fog_light_color = stage.get("fog", Color(0.08, 0.16, 0.20))
     env.fog_light_energy = 0.42
-    env.fog_density = 0.010
+    env.fog_density = float(stage.get("fog_density", 0.010))
     environment.environment = env
     add_child(environment)
 
@@ -870,16 +864,17 @@ func _build_world() -> void:
     var fill := OmniLight3D.new()
     fill.name = "ContainmentFill"
     fill.position = Vector3(0.0, 7.5, 0.0)
-    fill.light_color = Color(0.04, 0.52, 0.92)
+    fill.light_color = stage.get("fill_color", Color(0.04, 0.52, 0.92))
     fill.light_energy = 1.7
     fill.omni_range = 24.0
     add_child(fill)
 
+    var rim_color: Color = stage.get("rim_color", Color(1.0, 0.17, 0.045))
     for side in [-1.0, 1.0]:
         var rim := OmniLight3D.new()
         rim.name = "EmergencyRimL" if side < 0.0 else "EmergencyRimR"
         rim.position = Vector3(side * 18.0, 3.2, -10.0)
-        rim.light_color = Color(1.0, 0.17, 0.045)
+        rim.light_color = rim_color
         rim.light_energy = 3.4
         rim.omni_range = 13.0
         add_child(rim)
@@ -913,6 +908,7 @@ func _build_world() -> void:
     _build_perimeter_beacons()
 
 func _build_ambient_motes() -> void:
+    var mote_color: Color = stage.get("mote_color", Color(0.24, 0.66, 0.78, 0.16))
     var particles := GPUParticles3D.new()
     particles.name = "AmbientMotes"
     particles.amount = 32
@@ -936,16 +932,16 @@ func _build_ambient_motes() -> void:
     process.scale_max = 1.45
     process.angle_min = -180.0
     process.angle_max = 180.0
-    process.color = Color(0.24, 0.66, 0.78, 0.16)
+    process.color = mote_color
     particles.process_material = process
 
     var mote_mesh := QuadMesh.new()
     mote_mesh.size = Vector2(0.028, 0.090)
     var mote_material := StandardMaterial3D.new()
-    mote_material.albedo_color = Color(0.30, 0.72, 0.82, 0.16)
+    mote_material.albedo_color = mote_color
     mote_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
     mote_material.emission_enabled = true
-    mote_material.emission = Color(0.10, 0.32, 0.38)
+    mote_material.emission = Color(mote_color.r, mote_color.g, mote_color.b)
     mote_material.emission_energy_multiplier = 0.55
     mote_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     mote_material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED

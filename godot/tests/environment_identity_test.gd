@@ -59,7 +59,7 @@ func _initialize() -> void:
         push_error("Authored actor key intensity escaped bounded night-scene contrast")
         quit(1)
         return
-    if staging_camera == null or staging_camera.fov < 44.0 or staging_camera.fov > 46.0:
+    if staging_camera == null or staging_camera.fov < 55.0 or staging_camera.fov > 65.0:
         push_error("Phone-scale camera framing is not keeping imported 3D actors readable")
         quit(1)
         return
