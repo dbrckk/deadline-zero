@@ -123,8 +123,20 @@ func configure(enemy_kind: String, difficulty: float, chase_target: Node3D, vari
             move_speed = 2.15
             contact_damage = 8.0
             xp_value = 2
+    _apply_boss_variant_modifiers()
     health = max_health
     health_changed.emit(health, max_health)
+
+func _apply_boss_variant_modifiers() -> void:
+    if kind != "boss":
+        return
+    match variant:
+        "cinder_foundry":
+            move_speed *= 0.94
+            contact_damage *= 1.16
+        "reactor_core":
+            move_speed *= 1.10
+            contact_damage *= 0.94
 
 func _ready() -> void:
     add_to_group("enemies")
@@ -432,28 +444,50 @@ func _update_boss_phase() -> void:
         _:
             move_speed = 1.38
             contact_damage = 24.0
+    _apply_boss_variant_modifiers()
 
 func _boss_slam_windup() -> float:
+    var windup := 0.68
     match boss_phase:
-        2: return 0.56
-        3: return 0.44
-        _: return 0.68
+        2: windup = 0.56
+        3: windup = 0.44
+    if variant == "cinder_foundry":
+        windup *= 0.88
+    elif variant == "reactor_core":
+        windup *= 1.06
+    return windup
 
 func _boss_slam_cooldown() -> float:
+    var cooldown := 4.1
     match boss_phase:
-        2: return 3.4
-        3: return 2.8
-        _: return 4.1
+        2: cooldown = 3.4
+        3: cooldown = 2.8
+    if variant == "cinder_foundry":
+        cooldown *= 0.86
+    elif variant == "reactor_core":
+        cooldown *= 1.08
+    return cooldown
 
 func _boss_aftershock_count() -> int:
-    return 2 if boss_phase >= 3 else (1 if boss_phase >= 2 else 0)
+    var count := 2 if boss_phase >= 3 else (1 if boss_phase >= 2 else 0)
+    if variant == "reactor_core" and count > 0:
+        count += 1
+    return count
 
 func _schedule_boss_aftershocks(at: Vector3) -> void:
     var count := _boss_aftershock_count()
+    var radius_scale := 1.0
+    var damage_multiplier := 1.0
+    if variant == "cinder_foundry":
+        radius_scale = 1.16
+        damage_multiplier = 1.08
+    elif variant == "reactor_core":
+        radius_scale = 0.82
+        damage_multiplier = 0.82
     for index in range(count):
         var delay := (0.30 + float(index) * 0.28) if boss_phase >= 3 else 0.36
-        var radius := 2.50 + float(index) * 0.66
-        var damage_scale := 0.42 if index == 0 else 0.32
+        var radius := (2.50 + float(index) * 0.66) * radius_scale
+        var damage_scale := (0.42 if index == 0 else 0.32) * damage_multiplier
         _show_boss_aftershock(at, radius, delay, damage_scale)
 
 func _show_boss_aftershock(at: Vector3, radius: float, delay: float, damage_scale: float) -> void:

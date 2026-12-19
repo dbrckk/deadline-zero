@@ -98,6 +98,8 @@ func _initialize() -> void:
         quit(1)
         return
 
+    var default_phase1_speed := phase1_speed
+    var default_phase1_damage := phase1_damage
     var variant_colors := {}
     var variant_required_nodes := {
         "quarantine_yard": [],
@@ -121,6 +123,22 @@ func _initialize() -> void:
             quit(1)
             return
         variant_colors[color_key] = String(variant_id)
+        if String(variant_id) == "cinder_foundry":
+            if variant_boss.contact_damage <= default_phase1_damage or variant_boss._boss_slam_cooldown() >= 4.1:
+                push_error("Forge Tyrant variant did not trade speed for heavier, faster slams")
+                quit(1)
+                return
+        elif String(variant_id) == "reactor_core":
+            if variant_boss.move_speed <= default_phase1_speed:
+                push_error("Zero Core variant did not gain chase speed")
+                quit(1)
+                return
+            variant_boss.health = variant_boss.max_health * 0.60
+            variant_boss._update_boss_phase()
+            if variant_boss._boss_aftershock_count() < 2:
+                push_error("Zero Core variant did not add an extra phase-II aftershock")
+                quit(1)
+                return
         for node_name in variant_required_nodes[variant_id]:
             if variant_boss.get_node_or_null(String(node_name)) == null:
                 push_error("Boss variant %s is missing %s" % [variant_id, node_name])
