@@ -6,7 +6,7 @@ func _initialize() -> void:
 
     var required_project := [
         'config/name="Deadline: Zero"',
-        'window/handheld/orientation=4',
+        'window/handheld/orientation=5',
         'renderer/rendering_method="mobile"'
     ]
     for token in required_project:
