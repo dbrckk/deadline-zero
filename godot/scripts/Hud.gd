@@ -66,6 +66,10 @@ var touch_stick_root: Control
 var touch_stick_knob: Control
 var onboarding_panel: PanelContainer
 var onboarding_label: Label
+var vital_style_ref: StyleBoxFlat
+var wave_style_ref: StyleBoxFlat
+var pause_normal_ref: StyleBoxFlat
+var pause_hover_ref: StyleBoxFlat
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
@@ -368,6 +372,16 @@ func show_run_result(won: bool, kills: int, level: int, elapsed: float, scrap: i
         else:
             game_over_note.text = "+%d SCRAP // REDEPLOY WHEN READY" % scrap
 
+func apply_stage_accent(accent: Color) -> void:
+    if vital_style_ref != null:
+        vital_style_ref.border_color = Color(accent.r * 0.62, accent.g * 0.66, accent.b * 0.74, 0.70)
+    if wave_style_ref != null:
+        wave_style_ref.border_color = Color(accent.r, accent.g, accent.b, 0.52)
+    if pause_normal_ref != null:
+        pause_normal_ref.border_color = Color(accent.r, accent.g, accent.b, 0.48)
+    if pause_hover_ref != null:
+        pause_hover_ref.border_color = Color(accent.r, accent.g, accent.b, 0.85)
+
 func _safe_top_px() -> float:
     var screen := DisplayServer.screen_get_size()
     if screen.y <= 0:
@@ -491,6 +505,7 @@ func _build() -> void:
     vital_style.content_margin_right = 11.0
     vital_style.content_margin_top = 6.0
     vital_style.content_margin_bottom = 6.0
+    vital_style_ref = vital_style
     vital_panel.add_theme_stylebox_override("panel", vital_style)
 
     var vital_stack := VBoxContainer.new()
@@ -602,6 +617,7 @@ func _build() -> void:
     wave_style.border_width_bottom = 2
     wave_style.corner_radius_bottom_left = 7
     wave_style.corner_radius_bottom_right = 7
+    wave_style_ref = wave_style
     wave_panel.add_theme_stylebox_override("panel", wave_style)
 
     wave_label = Label.new()
@@ -631,6 +647,8 @@ func _build() -> void:
     var pause_hover := pause_normal.duplicate()
     pause_hover.bg_color = Color(0.025, 0.075, 0.10, 0.96)
     pause_hover.border_color = Color(0.24, 0.78, 1.0, 0.78)
+    pause_normal_ref = pause_normal
+    pause_hover_ref = pause_hover as StyleBoxFlat
     pause_button.add_theme_stylebox_override("normal", pause_normal)
     pause_button.add_theme_stylebox_override("hover", pause_hover)
     pause_button.add_theme_stylebox_override("pressed", pause_hover)

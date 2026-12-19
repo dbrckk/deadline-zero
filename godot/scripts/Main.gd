@@ -141,6 +141,7 @@ func _ready() -> void:
 
     hud = DZHud.new()
     add_child(hud)
+    hud.apply_stage_accent(Color(stage.get("ui_accent", Color(0.18, 0.82, 1.0))))
     hud.upgrade_chosen.connect(_on_upgrade_chosen)
     hud.restart_requested.connect(_on_restart_requested)
     hud.camp_requested.connect(_on_camp_requested)

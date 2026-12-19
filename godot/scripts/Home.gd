@@ -206,7 +206,7 @@ func _build_stage_cards() -> void:
             detail = "CLEARED  ·  BOSS %s  ·  +%d SCRAP" % [_time_text(float(data["boss_at"])), int(data["reward"])]
         else:
             detail = "UNLOCKED  ·  BOSS %s  ·  +%d SCRAP" % [_time_text(float(data["boss_at"])), int(data["reward"])]
-        var accent: Color = data["sun_color"]
+        var accent: Color = data.get("ui_accent", data["sun_color"])
         var button := _make_card("%s\n%s" % [title, detail], accent, selected, not unlocked)
         button.name = "StageCard_%s" % stage_key
         button.pressed.connect(_select_stage.bind(stage_key))
@@ -285,7 +285,7 @@ func _refresh_briefing() -> void:
     var stage := DZStageCatalog.stage(stage_id)
     var hero := DZLoadoutCatalog.hero(String(profile.get("selected_hero", "rook")))
     var weapon := DZLoadoutCatalog.weapon(String(profile.get("selected_weapon", "vanguard")))
-    var accent: Color = stage["sun_color"]
+    var accent: Color = stage.get("ui_accent", stage["sun_color"])
     briefing_panel.add_theme_stylebox_override(
         "panel",
         _style_box(
