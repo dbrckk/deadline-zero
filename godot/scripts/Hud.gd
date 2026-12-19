@@ -70,6 +70,7 @@ var vital_style_ref: StyleBoxFlat
 var wave_style_ref: StyleBoxFlat
 var pause_normal_ref: StyleBoxFlat
 var pause_hover_ref: StyleBoxFlat
+var xp_bg_style_ref: StyleBoxFlat
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
@@ -381,6 +382,8 @@ func apply_stage_accent(accent: Color) -> void:
         pause_normal_ref.border_color = Color(accent.r, accent.g, accent.b, 0.48)
     if pause_hover_ref != null:
         pause_hover_ref.border_color = Color(accent.r, accent.g, accent.b, 0.85)
+    if xp_bg_style_ref != null:
+        xp_bg_style_ref.border_color = Color(accent.r, accent.g, accent.b, 0.62)
 
 func _safe_top_px() -> float:
     var screen := DisplayServer.screen_get_size()
@@ -579,14 +582,20 @@ func _build() -> void:
 
     xp_bar = ProgressBar.new()
     xp_bar.name = "XpBar"
-    xp_bar.custom_minimum_size = Vector2(320, 8)
+    xp_bar.custom_minimum_size = Vector2(320, 12)
     xp_bar.show_percentage = false
     var xp_bg := StyleBoxFlat.new()
     xp_bg.bg_color = Color(0.045, 0.055, 0.065, 0.90)
+    xp_bg.border_color = Color(0.18, 0.82, 1.0, 0.50)
+    xp_bg.border_width_left = 1
+    xp_bg.border_width_top = 1
+    xp_bg.border_width_right = 1
+    xp_bg.border_width_bottom = 1
     xp_bg.corner_radius_top_left = 2
     xp_bg.corner_radius_top_right = 2
     xp_bg.corner_radius_bottom_left = 2
     xp_bg.corner_radius_bottom_right = 2
+    xp_bg_style_ref = xp_bg
     var xp_fill := StyleBoxFlat.new()
     xp_fill.bg_color = Color(0.52, 0.36, 0.92, 0.96)
     xp_fill.corner_radius_top_left = 2
