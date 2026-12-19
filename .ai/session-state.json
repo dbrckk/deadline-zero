@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-18",
+  "updated_at": "2026-12-19",
   "repository": "dbrckk/deadline-zero",
-  "branch": "main",
+  "branch": "feat/zombie-waves-parity",
   "working_area": "Godot 4.7.2 native 3D",
   "completed": [
     {
@@ -198,7 +198,7 @@
       "change": "Localized per-instance skinned zombie ballistic copper hit pulse around actual world-space swept contact with existing shared opaque materials and no extra draw calls"
     }
   ],
-  "visual_qa": "Reviewed authentic first-playable and midrun-pressure Godot 1280x720 rendered screenshots from PR #413 CI. Six existing Blender-authored industrial GLB asset families now add real PBR geometry and licensed CC0 normal/packed ARM textures; scene remains readable but imported Quaternius characters are still stylized low poly and far from AAA certification. Physical Android Vulkan screenshot remains unverified. #414 adds low-cost per-skinned-zombie hit flash; no new physical screenshots.",
+  "visual_qa": "Reviewed authentic 720x1280 Godot renders on feat/zombie-waves-parity for the camp, Quarantine Yard (ROOK and VESPER), amber Cinder Foundry, green Reactor Core, upgrade choices and game-over result. Stage titles/palettes and survivor accents are coherent and readable; imported Quaternius characters and the shared arena remain stylized low poly and below commercial AAA art parity. Physical Android Vulkan screenshot remains unverified.",
   "android_apk": {
     "source_pr": 395,
     "package": "com.deadlinezero.godot",
@@ -207,12 +207,14 @@
     "sha256": "5b86ffcb72814fa7a7805d31871d71049c11f6f66423a80ccacc2a7d2d0d913e",
     "physical_device_tested": false
   },
-  "verification": "PRs #424, #425, #426 merged after all eight CI checks each. Native Linux Godot scene rendering, Godot integration and Android emulator pipelines green; physical Android Mobile/Vulkan FPS, p95, touch and sustained thermal remain unverified.",
+  "verification": "Local branch feat/zombie-waves-parity: 64/64 headless Godot tests and 5/5 720x1280 render tests pass; disposable functional probes cover loadout, profile sanitize, meta rewards, camp flow, run loop and offline salvage. Physical Android Mobile/Vulkan FPS, p95, touch and sustained thermal remain unverified.",
   "next": [
-    "Inspect composite main after merges #425 #426 and run/confirm main CI if GitHub scheduled it",
+    "Push and open a PR for feat/zombie-waves-parity, then confirm CI on the combined branch",
     "Collect real-phone player-controlled Godot Mobile/Vulkan graphics, sustained FPS/p95, heat, UI touch and lifecycle QA using tools/android/godot_capture_physical_qa.sh",
-    "Prioritize truly licensed high-fidelity rigged survivor and enemy model/animation assets; current imported stylized characters remain below target quality despite richer authored arena and localized hits",
+    "Plan the next art lot: licensed high-fidelity rigged survivor/enemy models and animations, unique boss silhouettes and distinct stage sets; current low-poly characters and shared arena remain below premium parity",
     "Complete Play billing/refund, process-death, Play closed testing and release gates #14 #16 #17"
   ],
-  "in_progress": []
+  "in_progress": [
+    "feat/zombie-waves-parity: complete camp/run/result loop, three-stage profiles, loadouts, catalog upgrades, save and offline salvage implemented and locally verified; awaiting review and PR"
+  ]
 }

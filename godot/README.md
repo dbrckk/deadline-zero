@@ -4,12 +4,12 @@ This is the active **Godot 4.7.2** native-3D first-playable lane in `dbrckk/dead
 
 ## Run the actual game
 
-Open `godot/project.godot` in Godot **4.7.2**, then run `res://scenes/Main.tscn`. The renderer is **Mobile**, with 3D MSAA, ETC2/ASTC import support, a 60 Hz physics tick and a landscape/mobile canvas layout.
+Open `godot/project.godot` in Godot **4.7.2**, then run the project: it starts on `res://scenes/Home.tscn` (camp → run → result → camp). The renderer is **Mobile**, with 3D MSAA, ETC2/ASTC import support, a 60 Hz physics tick and a portrait 720×1280 mobile canvas layout.
 
 - **Movement:** WASD/arrow keys or the left-hand Android touch-drag joystick. The player aims/fires automatically; target switching has hysteresis and bounded moving-enemy projectile lead.
 - **Combat:** six weapon protocols (Vanguard, Scatter, Rail, Inferno, Cryo and Arc); actual 3D muzzle/trail/impact feedback, status effects and swept shot collision with archetype-specific target footprints.
 - **Enemies:** eight authored zombie archetypes (Shambler, Runner, Charger, Harrier, Regenerator, Brute, Elite and Boss), with imported skinned Quaternius GLTF meshes/animations, unique silhouettes, colored material grades, attack tells and boss phases.
-- **Progression:** magnetized XP pickups with ordinary/elite/boss visual tiers, upgrade choices, wave pressure and game-over/restart UX.
+- **Progression:** three selectable stages ending on a named boss, two survivors and six unlockable weapons, a 12-entry catalog of run upgrades rolled three at a time, local JSON profile saves, scrap rewards, capped offline salvage, and a camp → run → result → camp loop. Magnetized XP pickups keep ordinary/elite/boss visual tiers; defeats and clears report a run result with `RETURN TO CAMP`.
 - **Arena:** authored industrial props, PBR atlas surfaces, decals, floor wear, low-cost contact shadows, distinct atmosphere and mobile-budgeted shadows. Four detailed project-owned filtration reactor machines add machined 3D rotors, coolant tubing, ventilation, hazard armor and physically textured panels as seven batched mesh finishes per model; all lighting remains within the existing mobile budget. Existing project-owned Blender emergency-light lenses and shadowless floor pools shift smoothly from cyan to copper as horde pressure rises; boss defeat cools the lighting again. Reduced-flashes disables its brightness pulse without suppressing the threat color cue. No additional lights, materials, meshes or render passes are created for this effect.
 
 ## Production art and licensing
