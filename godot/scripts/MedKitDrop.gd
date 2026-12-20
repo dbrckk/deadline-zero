@@ -118,45 +118,17 @@ func _build_visual() -> void:
     visual_root.name = "MedKitVisual"
     add_child(visual_root)
 
-    var body := MeshInstance3D.new()
-    body.name = "MedKitBody"
-    body.mesh = _box_mesh("body", Vector3(0.42, 0.26, 0.34))
-    body.position.y = 0.16
-    body.material_override = _body_material()
-    body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    visual_root.add_child(body)
-
-    var band := MeshInstance3D.new()
-    band.name = "MedKitBand"
-    band.mesh = _box_mesh("band", Vector3(0.45, 0.075, 0.12))
-    band.position.y = 0.16
-    band.material_override = _trim_material()
-    band.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    visual_root.add_child(band)
-
-    var lid := MeshInstance3D.new()
-    lid.name = "MedKitLid"
-    lid.mesh = _box_mesh("lid", Vector3(0.34, 0.035, 0.26))
-    lid.position.y = 0.305
-    lid.material_override = _trim_material()
-    lid.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    visual_root.add_child(lid)
-
-    var cross_long := MeshInstance3D.new()
-    cross_long.name = "MedKitCrossLong"
-    cross_long.mesh = _box_mesh("cross_long", Vector3(0.22, 0.032, 0.07))
-    cross_long.position = Vector3(0.0, 0.342, 0.0)
-    cross_long.material_override = _cross_material()
-    cross_long.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    visual_root.add_child(cross_long)
-
-    var cross_short := MeshInstance3D.new()
-    cross_short.name = "MedKitCrossShort"
-    cross_short.mesh = _box_mesh("cross_short", Vector3(0.07, 0.032, 0.22))
-    cross_short.position = Vector3(0.0, 0.346, 0.0)
-    cross_short.material_override = _cross_material()
-    cross_short.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    visual_root.add_child(cross_short)
+    var authored := DZAssetLibrary.medkit()
+    if authored != null:
+        authored.name = "AuthoredMedKit"
+        visual_root.add_child(authored)
+        for node in authored.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            if mesh == null:
+                continue
+            mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            if String(mesh.name).contains("Cross"):
+                mesh.material_override = _cross_material()
 
     halo_visual = MeshInstance3D.new()
     halo_visual.name = "MedKitHalo"

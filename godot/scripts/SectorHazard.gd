@@ -116,33 +116,26 @@ func _play_cue(key: String) -> void:
     audio.play()
 
 func _build_visual() -> void:
-    var grate := MeshInstance3D.new()
-    grate.name = "VentGrate"
-    grate.mesh = _get_grate_mesh()
-    grate.position.y = 0.038
-    grate.material_override = _grate_material()
-    grate.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    add_child(grate)
-
     core_material = StandardMaterial3D.new()
     core_material.albedo_color = accent
     core_material.emission_enabled = true
     core_material.emission = accent
     core_material.emission_energy_multiplier = 1.15
     core_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-    vent_core = MeshInstance3D.new()
-    vent_core.name = "VentCore"
-    var core_mesh := CylinderMesh.new()
-    core_mesh.top_radius = 0.42
-    core_mesh.bottom_radius = 0.48
-    core_mesh.height = 0.085
-    core_mesh.radial_segments = 14
-    core_mesh.rings = 1
-    vent_core.mesh = core_mesh
-    vent_core.position.y = 0.085
-    vent_core.material_override = core_material
-    vent_core.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    add_child(vent_core)
+    var authored_vent := DZAssetLibrary.sector_vent()
+    if authored_vent != null:
+        authored_vent.name = "AuthoredVent"
+        add_child(authored_vent)
+        vent_core = authored_vent.find_child("VentCore", true, false) as MeshInstance3D
+        var grate_node := authored_vent.find_child("VentGrate", true, false) as MeshInstance3D
+        if grate_node != null:
+            grate_node.name = "AuthoredVentGrate"
+        if vent_core != null:
+            vent_core.material_override = core_material
+            vent_core.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    else:
+        vent_core = null
+        push_warning("DZ sector vent GLB missing")
 
     ring_material = StandardMaterial3D.new()
     ring_material.albedo_color = Color(accent.r, accent.g, accent.b, 0.56)

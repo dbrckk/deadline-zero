@@ -12,6 +12,20 @@ const STREET_LIGHTS := "res://assets/third_party/quaternius/zombie_apocalypse/st
 const TRAFFIC_CONE := "res://assets/third_party/quaternius/zombie_apocalypse/trafficcone-1.gltf"
 const TRASH_BAG := "res://assets/third_party/quaternius/zombie_apocalypse/trashbag-1.gltf"
 const STREET_CRACK := "res://assets/third_party/quaternius/zombie_apocalypse/street-straight-crack1.gltf"
+const LANDMARK_CINDER_FURNACE := "res://assets/generated/landmarks/dz_cinder_furnace.glb"
+const LANDMARK_REACTOR_SPIRE := "res://assets/generated/landmarks/dz_reactor_spire.glb"
+const LANDMARK_QUARANTINE_CHECKPOINT := "res://assets/generated/landmarks/dz_quarantine_checkpoint.glb"
+const LANDMARK_TIDE_RELAY_TOWER := "res://assets/generated/landmarks/dz_tide_relay_tower.glb"
+const ARENA_FLOOR_PLATE := "res://assets/generated/arena/dz_floor_plate_cluster.glb"
+const ARENA_SERVICE_PYLON := "res://assets/generated/arena/dz_service_pylon.glb"
+const ARENA_OVERHEAD_GANTRY := "res://assets/generated/arena/dz_overhead_gantry.glb"
+const ARENA_CABLE_TRENCH := "res://assets/generated/arena/dz_cable_trench.glb"
+const ARENA_BULKHEAD_WALL := "res://assets/generated/arena/dz_bulkhead_wall.glb"
+const HOME_DIORAMA_PLINTH := "res://assets/generated/home/dz_diorama_plinth.glb"
+const HAZARD_SECTOR_VENT := "res://assets/generated/hazards/dz_sector_vent.glb"
+const PICKUP_MEDKIT := "res://assets/generated/pickups/dz_medkit.glb"
+const PICKUP_XP_ORB := "res://assets/generated/pickups/dz_xp_orb.glb"
+
 const INDUSTRIAL_FLOOR_GRATE := "res://assets/generated/industrial/dz_floor_grate.glb"
 const INDUSTRIAL_BULKHEAD := "res://assets/generated/industrial/dz_bulkhead_panel.glb"
 const INDUSTRIAL_CRATE := "res://assets/generated/industrial/dz_cargo_crate.glb"
@@ -38,6 +52,8 @@ static var _shared_barrier_hazard_material: StandardMaterial3D
 # the exporter ignores diffuse_color on non-node materials. Supply a small
 # authored, shared PBR palette at runtime so steel is never blown out.
 static var _industrial_kit_material_cache := {}
+static var _production_material_cache := {}
+static var _production_glow_cache := {}
 
 
 static func instantiate_scene(path: String) -> Node3D:
@@ -626,3 +642,192 @@ static func animation_player(root: Node) -> AnimationPlayer:
         return null
     var direct := root.find_child("AnimationPlayer", true, false)
     return direct as AnimationPlayer
+
+
+# --- Production authored kit (landmarks, arena modules, props) -----------------
+static func _production_asset(path: String) -> Node3D:
+    var root := instantiate_scene(path)
+    if root == null:
+        return null
+    _apply_production_materials(root)
+    return root
+
+static func _apply_pbr_set(mat: StandardMaterial3D, set_id: String, res_tag: String, tint: Color,
+        normal_scale: float = 0.7, rough: float = 0.6, metallic: float = 0.55) -> void:
+    var prefix := "res://assets/third_party/polyhaven/%s/%s" % [set_id, set_id]
+    mat.albedo_texture = load(prefix + "_diff_%s.jpg" % res_tag) as Texture2D
+    mat.normal_enabled = true
+    mat.normal_texture = load(prefix + "_nor_gl_%s.jpg" % res_tag) as Texture2D
+    mat.normal_scale = normal_scale
+    var arm := load(prefix + "_arm_%s.jpg" % res_tag) as Texture2D
+    mat.ao_enabled = true
+    mat.ao_texture = arm
+    mat.ao_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+    mat.roughness_texture = arm
+    mat.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+    mat.metallic_texture = arm
+    mat.metallic_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_BLUE
+    mat.albedo_color = tint
+    mat.roughness = rough
+    mat.metallic = metallic
+    mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+    mat.uv1_triplanar = true
+    mat.uv1_scale = Vector3(0.72, 0.72, 0.72)
+    mat.uv1_triplanar_sharpness = 2.0
+
+static func _production_glow(finish: String, color: Color) -> StandardMaterial3D:
+    if _production_glow_cache.has(finish):
+        return _production_glow_cache[finish] as StandardMaterial3D
+    var mat := StandardMaterial3D.new()
+    mat.albedo_color = color
+    mat.metallic = 0.0
+    mat.roughness = 0.30
+    mat.emission_enabled = true
+    mat.emission = color
+    mat.emission_energy_multiplier = 1.85
+    mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    _production_glow_cache[finish] = mat
+    return mat
+
+static func production_material(finish: String) -> StandardMaterial3D:
+    if _production_material_cache.has(finish):
+        return _production_material_cache[finish] as StandardMaterial3D
+    var mat := StandardMaterial3D.new()
+    mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+    match finish:
+        "steel_heat":
+            _apply_pbr_set(mat, "rusty_metal_04", "1k", Color(0.46, 0.40, 0.34), 0.75, 0.62, 0.78)
+        "rust_heat":
+            _apply_pbr_set(mat, "rusty_metal_04", "1k", Color(0.66, 0.34, 0.18), 0.90, 0.68, 0.42)
+        "steel_reactor":
+            _apply_pbr_set(mat, "factory_wall", "1k", Color(0.30, 0.46, 0.40), 0.70, 0.58, 0.74)
+        "steel_quarantine":
+            _apply_pbr_set(mat, "container_side", "2k", Color(0.34, 0.42, 0.50), 0.70, 0.58, 0.72)
+        "steel_tide":
+            _apply_pbr_set(mat, "container_side", "2k", Color(0.24, 0.30, 0.52), 0.70, 0.58, 0.72)
+        "steel_arena":
+            _apply_pbr_set(mat, "factory_wall", "1k", Color(0.26, 0.31, 0.35), 0.65, 0.60, 0.68)
+        "concrete_dark":
+            _apply_pbr_set(mat, "concrete_tiles_02", "2k", Color(0.42, 0.44, 0.46), 0.85, 0.88, 0.08)
+        "vent_collar":
+            _apply_pbr_set(mat, "concrete_tiles_02", "2k", Color(0.30, 0.30, 0.29), 0.85, 0.88, 0.10)
+        "vent_grate":
+            _apply_pbr_set(mat, "metal_grate_rusty", "1k", Color(0.22, 0.24, 0.26), 0.75, 0.66, 0.66)
+        "hazard_paint":
+            _apply_pbr_set(mat, "container_side", "2k", Color(0.58, 0.24, 0.035), 0.55, 0.66, 0.22)
+        "dark":
+            mat.albedo_color = Color(0.035, 0.045, 0.052)
+            mat.metallic = 0.30
+            mat.roughness = 0.82
+        "trim_dark":
+            mat.albedo_color = Color(0.055, 0.065, 0.075)
+            mat.metallic = 0.72
+            mat.roughness = 0.42
+        "case":
+            _apply_pbr_set(mat, "factory_wall", "1k", Color(0.16, 0.30, 0.26), 0.45, 0.55, 0.42)
+        "trim":
+            _apply_pbr_set(mat, "factory_wall", "1k", Color(0.30, 0.38, 0.36), 0.45, 0.48, 0.58)
+        "halo":
+            _apply_pbr_set(mat, "factory_wall", "1k", Color(0.30, 0.35, 0.40), 0.45, 0.48, 0.68)
+        "glow_ember":
+            return _production_glow(finish, Color(1.0, 0.30, 0.05))
+        "glow_mint":
+            return _production_glow(finish, Color(0.32, 1.0, 0.64))
+        "glow_cyan":
+            return _production_glow(finish, Color(0.30, 0.78, 1.0))
+        "glow_brine":
+            return _production_glow(finish, Color(0.50, 0.72, 1.0))
+        "glow_amber":
+            return _production_glow(finish, Color(1.0, 0.56, 0.12))
+        "glow_vent":
+            return _production_glow(finish, Color(1.0, 0.36, 0.08))
+        "glow_cross":
+            return _production_glow(finish, Color(0.20, 1.0, 0.58))
+        "signal_arena":
+            return _production_glow(finish, Color(0.08, 0.42, 0.56))
+        "hazard_amber":
+            _apply_pbr_set(mat, "container_side", "2k", Color(0.62, 0.28, 0.04), 0.55, 0.60, 0.22)
+        _:
+            mat.albedo_color = Color(0.10, 0.12, 0.14)
+            mat.metallic = 0.55
+            mat.roughness = 0.55
+    _production_material_cache[finish] = mat
+    return mat
+
+static func _finish_key(material_name: String) -> String:
+    var n := material_name.to_lower()
+    for prefix in ["m_", "dz_"]:
+        if n.begins_with(prefix):
+            n = n.substr(prefix.length())
+    return n
+
+static func _apply_production_materials(root: Node3D) -> Array[StandardMaterial3D]:
+    var glows: Array[StandardMaterial3D] = []
+    if root == null:
+        return glows
+    var meshes: Array[MeshInstance3D] = []
+    if root is MeshInstance3D:
+        meshes.append(root as MeshInstance3D)
+    for n in root.find_children("*", "MeshInstance3D", true, false):
+        meshes.append(n as MeshInstance3D)
+    for mesh in meshes:
+        if mesh == null or mesh.mesh == null:
+            continue
+        mesh.material_override = null
+        var is_ground := String(mesh.name).to_lower().contains("floor") or String(mesh.name).to_lower().contains("plate") or String(mesh.name).to_lower().contains("trench") or String(mesh.name).to_lower().contains("grate")
+        if is_ground:
+            mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        if String(mesh.name).to_lower().contains("glow") or String(mesh.name).to_lower().contains("beacon") or String(mesh.name).to_lower().contains("needle") or String(mesh.name).to_lower().contains("coreglobe"):
+            mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        for surf in range(mesh.mesh.get_surface_count()):
+            var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+            var key := _finish_key(src.resource_name if src != null else "")
+            var mat := production_material(key)
+            mesh.set_surface_override_material(surf, mat)
+            if key.begins_with("glow_") or key.begins_with("signal_") or key == "core":
+                if mat not in glows:
+                    glows.append(mat)
+    root.set_meta("dz_glow_materials", glows)
+    return glows
+
+static func landmark(variant: String) -> Node3D:
+    var paths := {
+        "cinder_foundry": LANDMARK_CINDER_FURNACE,
+        "reactor_core": LANDMARK_REACTOR_SPIRE,
+        "quarantine_yard": LANDMARK_QUARANTINE_CHECKPOINT,
+        "drowned_relay": LANDMARK_TIDE_RELAY_TOWER
+    }
+    var root := _production_asset(String(paths.get(variant, "")))
+    if root != null:
+        for node in root.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            if mesh != null:
+                mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    return root
+
+static func arena_floor_plate() -> Node3D:
+    return _production_asset(ARENA_FLOOR_PLATE)
+
+static func arena_service_pylon() -> Node3D:
+    return _production_asset(ARENA_SERVICE_PYLON)
+
+static func arena_overhead_gantry() -> Node3D:
+    return _production_asset(ARENA_OVERHEAD_GANTRY)
+
+static func arena_cable_trench() -> Node3D:
+    return _production_asset(ARENA_CABLE_TRENCH)
+
+static func arena_bulkhead_wall() -> Node3D:
+    return _production_asset(ARENA_BULKHEAD_WALL)
+
+static func diorama_plinth() -> Node3D:
+    return _production_asset(HOME_DIORAMA_PLINTH)
+
+static func sector_vent() -> Node3D:
+    return _production_asset(HAZARD_SECTOR_VENT)
+
+static func medkit() -> Node3D:
+    return _production_asset(PICKUP_MEDKIT)
+
+static func xp_orb() -> Node3D:
+    return _production_asset(PICKUP_XP_ORB)

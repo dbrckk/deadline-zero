@@ -398,40 +398,13 @@ func _build_diorama_panel(parent: HBoxContainer) -> void:
     diorama_rim_light.shadow_enabled = false
     diorama_world.add_child(diorama_rim_light)
 
-    diorama_floor_material = StandardMaterial3D.new()
-    diorama_floor_material.albedo_color = Color(0.20, 0.26, 0.32)
-    diorama_floor_material.metallic = 0.48
-    diorama_floor_material.roughness = 0.58
-    var platform := MeshInstance3D.new()
-    platform.name = "DioramaPlatform"
-    var platform_mesh := CylinderMesh.new()
-    platform_mesh.top_radius = 0.80
-    platform_mesh.bottom_radius = 0.90
-    platform_mesh.height = 0.08
-    platform_mesh.radial_segments = 32
-    platform_mesh.rings = 1
-    platform.mesh = platform_mesh
-    platform.position.y = -0.035
-    platform.material_override = diorama_floor_material
-    platform.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    diorama_world.add_child(platform)
-    var upper_plate := MeshInstance3D.new()
-    upper_plate.name = "DioramaUpperPlate"
-    var upper_mesh := CylinderMesh.new()
-    upper_mesh.top_radius = 0.68
-    upper_mesh.bottom_radius = 0.72
-    upper_mesh.height = 0.035
-    upper_mesh.radial_segments = 32
-    upper_mesh.rings = 1
-    upper_plate.mesh = upper_mesh
-    upper_plate.position.y = -0.004
-    var upper_material := StandardMaterial3D.new()
-    upper_material.albedo_color = Color(0.30, 0.38, 0.46)
-    upper_material.metallic = 0.50
-    upper_material.roughness = 0.44
-    upper_plate.material_override = upper_material
-    upper_plate.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    diorama_world.add_child(upper_plate)
+    var authored_plinth := DZAssetLibrary.diorama_plinth()
+    if authored_plinth != null:
+        authored_plinth.name = "DioramaPlatform"
+        authored_plinth.position.y = -0.03
+        authored_plinth.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        diorama_world.add_child(authored_plinth)
+    diorama_floor_material = null
     var contact := MeshInstance3D.new()
     contact.name = "DioramaContactShadow"
     var contact_mesh := CylinderMesh.new()

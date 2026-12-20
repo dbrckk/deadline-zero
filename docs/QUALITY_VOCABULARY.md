@@ -190,3 +190,14 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - [x] Déblocage de secteur sur le résultat : `NEXT SECTOR UNLOCKED // CINDER FOUNDRY`, `REACTOR CORE`, `DROWNED RELAY`, puis `CAMPAIGN COMPLETE // ALL SECTORS SECURED` ; ligne cyan/menthe 15 px coexistante avec `NEW BEST` ambre sans chevauchement.
 - [x] Diorama de camp : cadre 160×160 PBR-adjacent (plateau 2 niveaux, contact shadow, anneau fin, key/rim lights secteur), vrai `DZPlayer` configuré (kit + arme + maîtrise), balayage 3/4, mise à jour au changement de loadout/stage ; aucun shadow-caster dans le SubViewport.
 - [x] Beat de victoire : 1,05 s de combat figé après la mort du boss (joueur/ennemis/projectiles/dangers), bandeau `THREAT NEUTRALIZED // PRESSURE DROPPING` + `PRESSURE RELIEF`, relief timer ≥ 1,95 s, focus caméra doux (0,56 vers le point de mort, FOV +3,4°), HUD mis à jour, puis résultat/déblocage/record ; `current_boss` libéré géré proprement.
+
+
+## 9. Forme primitive interdite
+Un mesh visible en jeu ne peut pas être un BoxMesh/CylinderMesh/SphereMesh/TorusMesh/CapsuleMesh/PlaneMesh/QuadMesh nu.
+Les primitives sont réservées aux particules, décalques de VFX au sol, HUD et hitboxes invisibles.
+Un asset travaillé = silhouette + biseaux + panneaux + fixations + matière PBR + accent émissif unique.
+
+## 10. Mix audio
+Chaque son a transient + corps + texture + queue. Aucun clip au-dessus de -1 dBFS.
+Musique : -16 LUFS intégré, deux couches calées au sample. SFX : mono, 48 kHz, 16 bits.
+Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).

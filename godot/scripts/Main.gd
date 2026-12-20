@@ -1111,24 +1111,16 @@ func _build_world() -> void:
     floor.material_override = _build_quarantine_floor_material()
     add_child(floor)
 
-    _build_floor_panels()
     _build_floor_service_grates()
-    _build_midfield_inspection_panels()
-    _build_service_pylons()
-    _build_reinforced_utility_details()
     _build_decontamination_reactors()
+    _build_reinforced_utility_details()
     _build_sector_landmarks()
-    _build_floor_wear()
+    _build_production_dressing()
     _build_authored_floor_decals()
-    _build_floor_seams()
-    _build_light_pool_decals()
-    _build_ambient_motes()
-    _build_containment_lanes()
-    _build_perimeter_bulkheads()
     _build_authored_barrier_clusters()
     _build_authored_world_dressing()
-    _build_perimeter_street_lights()
-    _build_perimeter_beacons()
+    _build_light_pool_decals()
+    _build_ambient_motes()
 
 func _build_ambient_motes() -> void:
     var mote_color: Color = stage.get("mote_color", Color(0.24, 0.66, 0.78, 0.16))
@@ -1589,95 +1581,97 @@ func _build_sector_hazards() -> void:
         add_child(hazard)
 
 func _build_sector_landmarks() -> void:
-    if stage_id != "quarantine_yard" and stage_id != "cinder_foundry" and stage_id != "reactor_core" and stage_id != "drowned_relay":
+    if not (stage_id in ["quarantine_yard", "cinder_foundry", "reactor_core", "drowned_relay"]):
         return
-    var is_cinder := stage_id == "cinder_foundry"
-    var is_drowned := stage_id == "drowned_relay"
-    var is_reactor := stage_id == "reactor_core"
-    var is_quarantine := stage_id == "quarantine_yard"
-    var metal := StandardMaterial3D.new()
-    if is_drowned or is_quarantine:
-        metal.albedo_texture = load("res://assets/third_party/polyhaven/factory_wall/factory_wall_diff_1k.jpg") as Texture2D
-        metal.normal_texture = load("res://assets/third_party/polyhaven/factory_wall/factory_wall_nor_gl_1k.jpg") as Texture2D
-    else:
-        metal.albedo_texture = load("res://assets/third_party/polyhaven/rusty_metal_04/rusty_metal_04_diff_1k.jpg") as Texture2D
-        metal.normal_texture = load("res://assets/third_party/polyhaven/rusty_metal_04/rusty_metal_04_nor_gl_1k.jpg") as Texture2D
-    metal.normal_enabled = true
-    metal.normal_scale = 0.85
-    if is_cinder:
-        metal.albedo_color = Color(0.92, 0.86, 0.78)
-    elif is_reactor:
-        metal.albedo_color = Color(0.80, 0.92, 0.86)
-    elif is_drowned:
-        metal.albedo_color = Color(0.66, 0.74, 0.96)
-    else:
-        metal.albedo_color = Color(0.72, 0.82, 0.94)
-    metal.metallic = 0.52
-    metal.roughness = 0.62
-    metal.uv1_triplanar = true
-    metal.uv1_scale = Vector3(0.72, 0.72, 0.72)
-    metal.uv1_triplanar_sharpness = 2.0
-
-    var trim := StandardMaterial3D.new()
-    if is_cinder:
-        trim.albedo_color = Color(0.12, 0.13, 0.14)
-    elif is_reactor:
-        trim.albedo_color = Color(0.13, 0.20, 0.18)
-    elif is_drowned:
-        trim.albedo_color = Color(0.09, 0.11, 0.20)
-    else:
-        trim.albedo_color = Color(0.10, 0.13, 0.17)
-    trim.metallic = 0.74
-    trim.roughness = 0.40
-
-    var glow := StandardMaterial3D.new()
-    if is_cinder:
-        glow.albedo_color = Color(1.0, 0.36, 0.06)
-        glow.emission = Color(1.0, 0.22, 0.025)
-    elif is_reactor:
-        glow.albedo_color = Color(0.55, 1.0, 0.78)
-        glow.emission = Color(0.28, 1.0, 0.62)
-    elif is_drowned:
-        glow.albedo_color = Color(0.58, 0.68, 1.0)
-        glow.emission = Color(0.26, 0.40, 1.0)
-    else:
-        glow.albedo_color = Color(0.68, 0.90, 1.0)
-        glow.emission = Color(0.20, 0.62, 1.0)
-    glow.emission_enabled = true
-    glow.emission_energy_multiplier = SECTOR_LANDMARK_BASE_ENERGY
-    glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-    sector_landmark_materials.append(glow)
-
-    var hazard_amber := StandardMaterial3D.new()
-    hazard_amber.albedo_color = Color(1.0, 0.62, 0.12)
-    hazard_amber.emission_enabled = true
-    hazard_amber.emission = Color(1.0, 0.40, 0.04)
-    hazard_amber.emission_energy_multiplier = 1.35
-    hazard_amber.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-
     var flank_positions := [
         Vector3(-7.2, 0.0, -3.6), Vector3(7.2, 0.0, -3.6),
         Vector3(-6.1, 0.0, 4.0), Vector3(6.1, 0.0, 4.0)
     ]
+    var base_names := {
+        "cinder_foundry": "CinderFurnaceStack",
+        "reactor_core": "ReactorCoolantSpire",
+        "drowned_relay": "TideRelayTower",
+        "quarantine_yard": "QuarantineCheckpoint"
+    }
     for index in range(flank_positions.size()):
         var pos: Vector3 = flank_positions[index]
-        var landmark := Node3D.new()
+        var landmark := DZAssetLibrary.landmark(stage_id)
+        if landmark == null:
+            continue
+        landmark.name = "%s_%02d" % [String(base_names[stage_id]), index]
         landmark.add_to_group("sector_landmarks")
         landmark.position = pos
         landmark.rotation.y = atan2(pos.x, pos.z)
         add_child(landmark)
-        if is_cinder:
-            landmark.name = "CinderFurnaceStack_%02d" % index
-            _build_cinder_furnace(landmark, metal, trim, glow)
-        elif is_reactor:
-            landmark.name = "ReactorCoolantSpire_%02d" % index
-            _build_reactor_spire(landmark, metal, trim, glow)
-        elif is_drowned:
-            landmark.name = "TideRelayTower_%02d" % index
-            _build_tide_relay_tower(landmark, metal, trim, glow)
-        else:
-            landmark.name = "QuarantineCheckpoint_%02d" % index
-            _build_quarantine_checkpoint(landmark, metal, trim, glow, hazard_amber)
+        var glows: Array = landmark.get_meta("dz_glow_materials", [])
+        for glow_mat in glows:
+            if glow_mat is StandardMaterial3D and glow_mat not in sector_landmark_materials:
+                sector_landmark_materials.append(glow_mat)
+
+func _build_production_dressing() -> void:
+    # All visible arena dressing comes from authored Blender GLBs (no primitives).
+    var plate_spots := [
+        Vector3(-10.0, 0.012, -4.8), Vector3(-6.2, 0.012, -8.8),
+        Vector3(6.4, 0.012, -8.5), Vector3(10.2, 0.012, -4.4),
+        Vector3(-10.4, 0.012, 4.7), Vector3(-6.0, 0.012, 8.7),
+        Vector3(6.2, 0.012, 8.9), Vector3(10.5, 0.012, 4.5)
+    ]
+    for index in range(plate_spots.size()):
+        var plate := DZAssetLibrary.arena_floor_plate()
+        if plate == null:
+            continue
+        plate.name = "FloorPlate_%02d" % index
+        plate.position = plate_spots[index]
+        plate.rotation.y = deg_to_rad(float((index * 23) % 35 - 17))
+        add_child(plate)
+    var trench_spots := [
+        {"pos": Vector3(-10.8, 0.010, -8.1), "rot": 0.18},
+        {"pos": Vector3(10.7, 0.010, -8.0), "rot": -0.16},
+        {"pos": Vector3(-10.6, 0.010, 8.2), "rot": -0.20},
+        {"pos": Vector3(10.9, 0.010, 8.0), "rot": 0.15}
+    ]
+    for index in range(trench_spots.size()):
+        var trench := DZAssetLibrary.arena_cable_trench()
+        if trench == null:
+            continue
+        trench.name = "CableTrench_%02d" % index
+        trench.position = trench_spots[index]["pos"]
+        trench.rotation.y = float(trench_spots[index]["rot"])
+        trench.scale = Vector3(1.18, 1.0, 1.12)
+        add_child(trench)
+    var pylon_spots := [
+        Vector3(-12.2, 0.0, -3.9), Vector3(12.3, 0.0, 4.0),
+        Vector3(-4.0, 0.0, 12.1), Vector3(4.1, 0.0, -12.0),
+        Vector3(-11.0, 0.0, 8.6), Vector3(11.1, 0.0, -8.5)
+    ]
+    for index in range(pylon_spots.size()):
+        var pylon := DZAssetLibrary.arena_service_pylon()
+        if pylon == null:
+            continue
+        pylon.name = "ServicePylon_%02d" % index
+        pylon.position = pylon_spots[index]
+        pylon.rotation.y = deg_to_rad(float((index * 41 + 9) % 90 - 45))
+        add_child(pylon)
+    for index in range(2):
+        var gantry := DZAssetLibrary.arena_overhead_gantry()
+        if gantry == null:
+            continue
+        gantry.name = "OverheadGantry_%02d" % index
+        gantry.position = Vector3(0.0, 0.0, -13.6 if index == 0 else 13.6)
+        gantry.rotation.y = 0.0 if index == 0 else PI
+        add_child(gantry)
+    # Perimeter bulkhead ring: 12 authored modular wall sections facing inward.
+    for index in range(12):
+        var angle := TAU * float(index) / 12.0
+        var wall := DZAssetLibrary.arena_bulkhead_wall()
+        if wall == null:
+            continue
+        wall.name = "PerimeterBulkhead_%02d" % index
+        var radius := 25.0
+        wall.position = Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
+        wall.rotation.y = -angle + PI * 0.5
+        wall.scale = Vector3(2.6, 2.0, 1.0)
+        add_child(wall)
 
 func _add_sector_mesh(parent: Node3D, name_value: String, mesh: Mesh, y: float,
         material: Material, rotation_degrees_value: Vector3 = Vector3.ZERO) -> MeshInstance3D:
