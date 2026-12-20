@@ -1084,14 +1084,14 @@ func _build_world() -> void:
     env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
     env.adjustment_enabled = true
     env.adjustment_brightness = 1.0
-    env.adjustment_contrast = 1.06
-    env.adjustment_saturation = 1.04
+    env.adjustment_contrast = 1.08
+    env.adjustment_saturation = 1.06
     env.fog_enabled = true
     env.fog_light_color = visual_theme["fog_color"]
     env.fog_light_energy = 0.46
     env.fog_density = float(visual_theme["fog_density"])
     env.glow_enabled = true
-    env.glow_intensity = 0.52
+    env.glow_intensity = 0.64
     env.glow_strength = 0.90
     env.glow_bloom = 0.06
     env.glow_hdr_threshold = 1.0

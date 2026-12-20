@@ -28,8 +28,9 @@ def B(p):
 
 
 def gbox(name, size, loc, mat, bevel=0.012, rot=(0, 0, 0)):
+    r = [math.radians(v) for v in rot]
     return hs.box(name, (size[0], size[2], size[1]), B(loc), mat=mat,
-                  bevel=bevel, rot=(rot[0], -rot[2], rot[1]))
+                  bevel=bevel, rot=(r[0], -r[2], r[1]))
 
 
 def gcyl(name, r, depth, loc, mat, axis="z", vertices=12, bevel=0.008, r_top=None):
@@ -66,7 +67,36 @@ def gplate(name, pts, thick, loc, mat, bevel=0.008, rot=(0, 0, 0)):
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
     obj.location = B(loc)
-    obj.rotation_euler = (rot[0], -rot[2], rot[1])
+    r = [math.radians(v) for v in rot]
+    obj.rotation_euler = (r[0], -r[2], r[1])
+    if mat:
+        obj.data.materials.append(mat)
+    hs._finish(obj, bevel)
+    return obj
+
+
+def gside(name, pts_zy, thick, loc, mat, bevel=0.009):
+    """Extruded convex polygon in local Godot Y-Z plane, thickness along X."""
+    n = len(pts_zy)
+    half = thick * 0.5
+    verts = [(half, -z, y) for z, y in pts_zy] + [(-half, -z, y) for z, y in pts_zy]
+    faces = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))]
+    for i in range(n):
+        j = (i + 1) % n
+        faces.append((i, n + i, n + j, j))
+    mesh = bpy.data.meshes.new(name + "_Mesh")
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    r = [math.radians(v) for v in rot] if False else [0.0, 0.0, 0.0]
+    obj.location = B(loc)
+    obj.rotation_euler = (r[0], -r[2], r[1])
     if mat:
         obj.data.materials.append(mat)
     hs._finish(obj, bevel)
@@ -108,14 +138,15 @@ def export_weapon(asset_id, file_name, gun_parts, poly_parts, glow_parts, muzzle
 
 
 def add_grip(m, p, trigger_parts, metal, poly, glow, x=0.0, z=0.03, y=-0.05):
-    """Common pistol grip, trigger guard and trigger."""
-    p.append(gbox("Grip", (0.044, 0.132, 0.060), (x, y, z), poly, 0.012, rot=(-14, 0, 0)))
-    p.append(gbox("GripFront", (0.036, 0.085, 0.016), (x, y + 0.010, z - 0.024), poly, 0.005, rot=(-14, 0, 0)))
-    m.append(gbox("GripCap", (0.048, 0.016, 0.066), (x, y - 0.070, z + 0.022), metal, 0.005, rot=(-14, 0, 0)))
-    p.append(gbox("TriggerGuardFront", (0.016, 0.062, 0.014), (x, -0.040, z - 0.118), poly, 0.005))
-    p.append(gbox("TriggerGuardBottom", (0.016, 0.012, 0.098), (x, -0.070, z - 0.074), poly, 0.005))
-    trigger_parts.append(gbox("Trigger", (0.010, 0.042, 0.012), (x, -0.036, z - 0.066), metal, 0.003, rot=(16, 0, 0)))
-    trigger_parts.append(gbox("TriggerPin", (0.018, 0.032, 0.012), (x, -0.032, z - 0.012), metal, 0.003))
+    """Common pistol grip, trigger housing/guard and trigger seated under the receiver."""
+    gy = y + 0.030
+    p.append(gbox("Grip", (0.044, 0.145, 0.060), (x, gy, z), poly, 0.012, rot=(-14, 0, 0)))
+    p.append(gbox("GripFront", (0.036, 0.092, 0.016), (x, gy + 0.010, z - 0.026), poly, 0.005, rot=(-14, 0, 0)))
+    m.append(gbox("GripCap", (0.048, 0.016, 0.066), (x, gy - 0.074, z + 0.020), metal, 0.005, rot=(-14, 0, 0)))
+    m.append(gbox("TriggerHousing", (0.040, 0.032, 0.075), (x, 0.020, z - 0.090), metal, 0.006))
+    p.append(gbox("TriggerGuardFront", (0.016, 0.096, 0.014), (x, -0.015, z - 0.128), poly, 0.005))
+    p.append(gbox("TriggerGuardBottom", (0.016, 0.012, 0.150), (x, -0.062, z - 0.052), poly, 0.005))
+    trigger_parts.append(gbox("Trigger", (0.010, 0.058, 0.012), (x, -0.024, z - 0.070), metal, 0.003, rot=(16, 0, 0)))
 
 
 def build_vanguard():
@@ -131,7 +162,8 @@ def build_vanguard():
     m.append(gcyl("VanguardChargingKnob", 0.012, 0.032, (-0.068, 0.150, -0.015), metal, axis="x", vertices=6, bevel=0.0))
     p.append(gbox("VanguardLowerPanel", (0.014, 0.052, 0.150), (-0.039, 0.078, -0.080), poly, 0.005))
 
-    # handguard with cooling slots
+    # handguard with cooling slots and receiver collar
+    m.append(gbox("VanguardBarrelNut", (0.076, 0.098, 0.060), (0, 0.102, -0.210), metal, 0.010))
     m.append(gbox("VanguardHandguard", (0.070, 0.088, 0.260), (0, 0.105, -0.360), metal, 0.012))
     for sy in (-1, 1):
         p.append(gbox(f"VanguardHandPanel_{sy}", (0.010, 0.064, 0.210), (sy * 0.038, 0.105, -0.360), poly, 0.004))
@@ -139,7 +171,7 @@ def build_vanguard():
             m.append(gbox(f"VanguardSlot_{sy}_{i}", (0.008, 0.018, 0.140),
                           (sy * 0.044, 0.083 + i * 0.022, -0.360), metal, 0.003))
     # top rail + teeth
-    m.append(gbox("VanguardRail", (0.030, 0.018, 0.330), (0, 0.192, -0.150), metal, 0.004))
+    m.append(gbox("VanguardRail", (0.030, 0.018, 0.470), (0, 0.192, -0.220), metal, 0.004))
     for i in range(6):
         m.append(gbox(f"VanguardRailTooth_{i}", (0.032, 0.012, 0.022), (0, 0.206, -0.010 - i * 0.045), metal, 0.003))
 
@@ -153,8 +185,8 @@ def build_vanguard():
     m.append(gcyl("VanguardMuzzleRing", 0.021, 0.022, (0, 0.150, -0.722), metal))
 
     # iron sights
-    m.append(gbox("VanguardFrontSight", (0.026, 0.058, 0.030), (0, 0.206, -0.452), metal, 0.005))
-    g.append(gbox("VanguardFrontDot", (0.010, 0.012, 0.010), (0, 0.238, -0.452), glow, 0.003))
+    m.append(gbox("VanguardFrontSight", (0.026, 0.070, 0.030), (0, 0.198, -0.452), metal, 0.005))
+    g.append(gbox("VanguardFrontDot", (0.010, 0.012, 0.010), (0, 0.240, -0.452), glow, 0.003))
     m.append(gbox("VanguardRearSight", (0.036, 0.030, 0.048), (0, 0.206, 0.010), metal, 0.005))
     m.append(gcyl("VanguardRearAperture", 0.013, 0.028, (0, 0.226, 0.010), metal, axis="z", vertices=6, bevel=0.0))
     for sx in (-1, 1):
@@ -162,12 +194,9 @@ def build_vanguard():
 
     # magazine well + curved magazine (two angled polymer bodies)
     m.append(gbox("VanguardMagWell", (0.078, 0.058, 0.092), (0, 0.030, -0.160), metal, 0.010))
-    p.append(gbox("VanguardMagUpper", (0.048, 0.115, 0.078), (0, -0.038, -0.175), poly, 0.010, rot=(-8, 0, 0)))
-    p.append(gbox("VanguardMagLower", (0.048, 0.110, 0.074), (0, -0.138, -0.207), poly, 0.010, rot=(-22, 0, 0)))
-    m.append(gbox("VanguardMagBase", (0.054, 0.022, 0.082), (0, -0.196, -0.236), metal, 0.006, rot=(-22, 0, 0)))
-    for i in range(2):
-        p.append(gbox(f"VanguardMagRib_{i}", (0.054, 0.014, 0.062), (0, -0.070 - i * 0.080, -0.185 - i * 0.022),
-                      poly, 0.003, rot=(-8 - i * 14, 0, 0)))
+    mag_pts = [(-0.130, 0.040), (-0.205, 0.040), (-0.255, -0.190), (-0.206, -0.212), (-0.168, -0.212)]
+    p.append(gside("VanguardMagazine", mag_pts, 0.046, (0, 0, 0), poly, 0.010))
+    m.append(gbox("VanguardMagBase", (0.053, 0.020, 0.086), (0, -0.218, -0.224), metal, 0.006, rot=(-20, 0, 0)))
 
     # grip + trigger
     add_grip(m, p, m, metal, poly, glow)
@@ -185,8 +214,9 @@ def build_vanguard():
             gbolt(m, f"VanguardBolt_{sx}_{zz}", (sx * 0.036, 0.115, zz), metal)
     # emissive zones
     g.append(gbox("VanguardReceiverStrip", (0.010, 0.014, 0.150), (0.038, 0.104, -0.150), glow, 0.004))
-    g.append(gbox("VanguardMagIndicator", (0.012, 0.060, 0.010), (0.027, -0.090, -0.205), glow, 0.003))
-    g.append(gbox("VanguardTopIndicator", (0.018, 0.010, 0.034), (0, 0.192, -0.320), glow, 0.003))
+    g.append(gbox("VanguardMagIndicator", (0.008, 0.060, 0.012), (0.0250, -0.090, -0.190), glow, 0.003,
+                  rot=(-16, 0, 0)))
+    g.append(gbox("VanguardTopIndicator", (0.018, 0.010, 0.034), (0, 0.206, -0.320), glow, 0.003))
 
     tris = export_weapon("dz_weapon_vanguard", "dz_weapon_vanguard.glb", m, p, g, (0.0, 0.150, -0.742))
     print(f"WEAPON vanguard tris={tris}")
@@ -234,15 +264,16 @@ def build_scatter():
         p.append(gbox(f"ScatterPort_{sx}", (0.010, 0.016, 0.040), (sx * 0.030, 0.136, -0.700), poly, 0.003))
 
     # massive stock, recoil pad, comb and shell carrier
-    m.append(gbox("ScatterStock", (0.070, 0.150, 0.250), (0, 0.052, 0.160), metal, 0.020, rot=(5, 0, 0)))
-    p.append(gbox("ScatterStockPanel", (0.078, 0.090, 0.130), (0, 0.045, 0.170), poly, 0.010, rot=(5, 0, 0)))
-    p.append(gbox("ScatterComb", (0.060, 0.050, 0.170), (0, 0.128, 0.145), poly, 0.010, rot=(5, 0, 0)))
-    p.append(gbox("ScatterRecoilPad", (0.076, 0.168, 0.036), (0, 0.040, 0.298), poly, 0.012, rot=(5, 0, 0)))
-    m.append(gbox("ScatterShellHolder", (0.024, 0.078, 0.130), (-0.050, 0.092, 0.170), metal, 0.008, rot=(5, 0, 0)))
+    m.append(gbox("ScatterStockWrist", (0.064, 0.135, 0.090), (0, 0.068, 0.085), metal, 0.016))
+    m.append(gbox("ScatterStock", (0.070, 0.150, 0.235), (0, 0.052, 0.165), metal, 0.020, rot=(4, 0, 0)))
+    p.append(gbox("ScatterStockPanel", (0.078, 0.090, 0.120), (0, 0.048, 0.175), poly, 0.010, rot=(4, 0, 0)))
+    p.append(gbox("ScatterComb", (0.060, 0.050, 0.160), (0, 0.128, 0.150), poly, 0.010, rot=(4, 0, 0)))
+    p.append(gbox("ScatterRecoilPad", (0.078, 0.172, 0.036), (0, 0.040, 0.290), poly, 0.012, rot=(4, 0, 0)))
+    m.append(gbox("ScatterShellHolder", (0.024, 0.078, 0.130), (0.050, 0.092, 0.165), metal, 0.008, rot=(4, 0, 0)))
     for i in range(3):
-        zz = 0.128 + i * 0.042
-        m.append(gcyl(f"ScatterStockShell_{i}", 0.014, 0.068, (-0.064, 0.090, zz), metal, axis="y"))
-        g.append(gcyl(f"ScatterStockPrimer_{i}", 0.009, 0.012, (-0.064, 0.128, zz), glow, axis="y", vertices=6, bevel=0.0))
+        zz = 0.123 + i * 0.042
+        m.append(gcyl(f"ScatterStockShell_{i}", 0.014, 0.068, (0.064, 0.092, zz), metal, axis="y"))
+        g.append(gcyl(f"ScatterStockPrimer_{i}", 0.009, 0.012, (0.064, 0.130, zz), glow, axis="y", vertices=6, bevel=0.0))
     # side shell box on receiver
     m.append(gbox("ScatterShellBox", (0.032, 0.086, 0.136), (-0.060, 0.082, -0.070), metal, 0.010))
     for i in range(2):
@@ -425,7 +456,7 @@ def build_cryo():
     for i in range(4):
         m.append(gcyl(f"CryoFin_{i}", 0.068, 0.014, (0, 0.120, -0.250 - i * 0.045), metal, bevel=0.004))
     m.append(gcyl("CryoBarrel", 0.031, 0.560, (0, 0.120, -0.400), metal))
-    m.append(gcyl("CryoDiffuser", 0.034, 0.120, (0, 0.120, -0.715), metal, r_top=0.064))
+    m.append(gcyl("CryoDiffuser", 0.064, 0.120, (0, 0.120, -0.715), metal, r_top=0.034))
     m.append(gcyl("CryoNozzleRing", 0.068, 0.030, (0, 0.120, -0.775), metal, bevel=0.006))
     g.append(gcyl("CryoNozzleGlow", 0.040, 0.016, (0, 0.120, -0.778), glow, bevel=0.004))
     for sx in (-1, 1):

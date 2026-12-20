@@ -27,7 +27,8 @@ def B(p):
 
 
 def brot(rot):
-    return (rot[0], -rot[2], rot[1])
+    """Godot euler degrees -> Blender euler radians."""
+    return (math.radians(rot[0]), -math.radians(rot[2]), math.radians(rot[1]))
 
 
 def gbox(name, size, loc, mat, bevel=0.014, rot=(0, 0, 0)):
@@ -36,8 +37,8 @@ def gbox(name, size, loc, mat, bevel=0.014, rot=(0, 0, 0)):
 
 
 def gcyl(name, r, depth, loc, mat, axis="y", vertices=12, bevel=0.008, r_top=None, rot=(0, 0, 0)):
-    axis_rot = {"y": (0.0, 0.0, 0.0), "x": (0.0, 0.0, math.pi / 2),
-                "z": (math.pi / 2, 0.0, 0.0)}[axis]
+    axis_rot = {"y": (0.0, 0.0, 0.0), "x": (0.0, 0.0, 90.0),
+                "z": (90.0, 0.0, 0.0)}[axis]
     if axis == "y" and any(abs(v) > 1e-6 for v in rot):
         gr = rot
     else:
@@ -188,30 +189,27 @@ def build_runner_blades():
         g.append(gbox("CuffGlow", (0.018, 0.012, 0.092), (sx * 0.086, 0.022, -0.130), glow, 0.004))
         m.append(gcyl("Hub", 0.050, 0.058, (0, 0.0, -0.030), metal, axis="z"))
         m.append(gbox("Guard", (0.158, 0.056, 0.036), (sx * 0.012, 0.0, 0.006), metal, 0.010))
-        # curved serrated blade built from three overlapping convex prisms
-        seg_a = [(0.000, 0.000), (0.078, 0.020), (0.118, 0.160), (0.032, 0.142)]
-        seg_b = [(0.032, 0.142), (0.118, 0.160), (0.190, 0.340), (0.104, 0.322)]
-        seg_c = [(0.104, 0.322), (0.190, 0.340), (0.252, 0.560)]
-        m.append(gblade("BladeBase", [(sx * x, z) for x, z in seg_a], 0.050, (0, 0, 0), metal, 0.010))
-        m.append(gblade("BladeMid", [(sx * x, z) for x, z in seg_b], 0.046, (0, 0, 0), metal, 0.009))
-        m.append(gblade("BladeClaw", [(sx * x, z) for x, z in seg_c], 0.040, (0, 0, 0), metal, 0.008))
-        # inner-edge serration teeth
-        for i in range(2):
-            zz = 0.170 + i * 0.085
-            xx = 0.060 + i * 0.034
-            tooth = [(0.0, -0.030), (sx * 0.052, 0.0), (0.0, 0.030)]
-            m.append(gblade(f"Tooth_{i}", tooth, 0.042, (sx * xx, 0, zz), metal, 0.006))
-        # emissive edge channel and emitter tip
-        edge = [(0.056, 0.120), (0.084, 0.122), (0.152, 0.332), (0.124, 0.330)]
+        # single-piece curved serrated blade (concave polygon prism)
+        blade_pts = [
+            (0.000, -0.010), (0.095, 0.010), (0.155, 0.180), (0.255, 0.360), (0.335, 0.620),
+            (0.245, 0.555),
+            (0.220, 0.500), (0.119, 0.475), (0.174, 0.400),
+            (0.156, 0.360), (0.058, 0.335), (0.110, 0.260),
+            (0.092, 0.220), (-0.004, 0.195), (0.046, 0.120),
+            (0.022, 0.045),
+        ]
+        m.append(gblade("BladeCore", [(sx * x, z) for x, z in blade_pts], 0.056, (0, 0, 0), metal, 0.008))
+        # glowing inlaid edge channel and emitter tip on the blade face
+        edge = [(0.078, 0.140), (0.112, 0.140), (0.204, 0.350), (0.170, 0.350)]
         g.append(gblade("EdgeGlow", [(sx * x, z) for x, z in edge], 0.014, (0, 0.032, 0), glow, 0.004))
-        g.append(gblade("TipGlow", [(sx * 0.196, 0.372), (sx * 0.238, 0.392), (sx * 0.238, 0.520)],
-                        0.030, (0, 0, 0), glow, 0.006))
+        g.append(gblade("TipGlow", [(sx * 0.276, 0.470), (sx * 0.318, 0.480), (sx * 0.322, 0.590)],
+                        0.014, (0, 0.032, 0), glow, 0.004))
         for i, (bx, bz) in enumerate(((sx * 0.058, -0.110), (sx * 0.058, -0.180))):
             gbolt(m, f"CuffBolt_{i}", (bx, 0.092, bz), metal, r=0.014, depth=0.018, axis="y")
-        joined = finalize_at(m + g, f"RunnerBlade{side}",
-                             loc=(sx * 0.43, 0.82, 0.02),
-                             rot=(0, sx * 18, -sx * 20))
-        objects.append(joined)
+        anchor = (sx * 0.43, 0.82, 0.02)
+        orient = (0, sx * 16, 0)
+        objects.append(finalize_at(m, f"RunnerBlade{side}", loc=anchor, rot=orient))
+        objects.append(finalize_at(g, f"RunnerBladeGlow{side}", loc=anchor, rot=orient))
     objects.append(beacon_node((0.0, 1.54, -0.30), 0.070, glow, metal))
     export_asset("dz_enemy_runner_blades", "dz_enemy_runner_blades.glb", objects,
                  "enemy_signature", 600, 2500)
@@ -283,7 +281,8 @@ def build_charger_ram():
     # wedge horn with collar
     h = []
     h.append(gcyl("HornCollar", 0.105, 0.040, (0, 0.0, -0.060), metal, axis="z"))
-    h.append(gcyl("HornWedge", 0.085, 0.270, (0, 0.0, -0.215), metal, axis="z", r_top=0.012))
+    h.append(gcyl("HornWedge", 0.014, 0.300, (0, 0.0, -0.230), metal, axis="z", r_top=0.088))
+    h.append(gcyl("HornMidRing", 0.062, 0.032, (0, 0.0, -0.150), metal, axis="z", bevel=0.006))
     h.append(gbox("HornFinTop", (0.050, 0.120, 0.140), (0, 0.075, -0.120), metal, 0.010, rot=(-18, 0, 0)))
     for sx in (-1, 1):
         gbolt(h, f"HornBolt_{sx}", (sx * 0.072, 0.0, -0.082), metal, r=0.016, depth=0.020)
@@ -342,8 +341,10 @@ def build_harrier_wings():
         g.append(gbox("WingEdgeGlow", (0.340, 0.016, 0.014), (sx * 0.600, 0.300, 0.034), glow, 0.004,
                       rot=(0, 0, -sx * 13)))
         g.append(gbox("RootGlow", (0.040, 0.016, 0.014), (sx * 0.030, -0.050, 0.058), glow, 0.004))
-        objects.append(finalize_at(m + g, f"HarrierWing{side}", loc=(sx * 0.52, 1.30, 0.12),
-                                   rot=(0, -sx * 16, sx * 10)))
+        anchor = (sx * 0.52, 1.30, 0.12)
+        orient = (0, -sx * 16, sx * 10)
+        objects.append(finalize_at(m, f"HarrierWing{side}", loc=anchor, rot=orient))
+        objects.append(finalize_at(g, f"HarrierWingGlow{side}", loc=anchor, rot=orient))
     objects.append(beacon_node((0.0, 1.56, -0.28), 0.068, glow, metal))
     export_asset("dz_enemy_harrier_wings", "dz_enemy_harrier_wings.glb", objects,
                  "enemy_signature", 600, 2500)
@@ -378,11 +379,12 @@ def build_regenerator_sacs():
         if abs(phase) > 0.5 and abs(loc[0]) < 0.05:
             g.append(gbox(f"{node_name}_GlowNode", (0.050 * scale, 0.036 * scale, 0.028 * scale),
                           (0.0, -0.095 * scale, 0.086 * scale), glow, 0.006))
-        return finalize_at(s + g, node_name, loc=loc)
+        glow_name = node_name.replace("RegenSac", "SacGlow")
+        return [finalize_at(s, node_name, loc=loc), finalize_at(g, glow_name, loc=loc)]
 
-    objects.append(sac("RegenSacL", (-0.205, 1.035, 0.295), 0.95, 1))
-    objects.append(sac("RegenSacC", (0.000, 1.175, 0.330), 1.22, -1))
-    objects.append(sac("RegenSacR", (0.215, 1.010, 0.295), 0.88, 1))
+    objects.extend(sac("RegenSacL", (-0.205, 1.035, 0.295), 0.95, 1))
+    objects.extend(sac("RegenSacC", (0.000, 1.175, 0.330), 1.22, -1))
+    objects.extend(sac("RegenSacR", (0.215, 1.010, 0.295), 0.88, 1))
 
     # cage of tubes, mounting plate and rack
     c = []
@@ -412,7 +414,7 @@ def build_elite_crown():
                       B((0, 1.415, 0.060)), mat=metal, segments=10, bevel=0.008))
     c.append(gbox("CrownNeckPlate", (0.230, 0.070, 0.030), (0, 1.475, -0.150), metal, 0.012))
     c.append(gbox("CrownBrow", (0.215, 0.042, 0.085), (0, 1.690, -0.250), metal, 0.012, rot=(-14, 0, 0)))
-    c.append(gbox("CrownHousing", (0.165, 0.130, 0.075), (0, 1.585, -0.245), metal, 0.016))
+    c.append(gbox("CrownHousing", (0.165, 0.130, 0.075), (0, 1.500, -0.245), metal, 0.016))
     for sx in (-1, 1):
         for yy in (1.430, 1.520):
             gbolt(c, f"CollarBolt_{sx}_{yy}", (sx * 0.245, yy, -0.090), metal, r=0.015, depth=0.020)
@@ -420,8 +422,8 @@ def build_elite_crown():
 
     # emissive frontal lens
     lens = []
-    lens.append(gcyl("LensFace", 0.052, 0.022, (0, 1.585, -0.292), glow, axis="z", bevel=0.006))
-    lens.append(gring("LensRing", 0.060, 0.012, (0, 1.585, -0.286), glow, plane="xy",
+    lens.append(gcyl("LensFace", 0.052, 0.022, (0, 1.500, -0.292), glow, axis="z", bevel=0.006))
+    lens.append(gring("LensRing", 0.060, 0.012, (0, 1.500, -0.286), glow, plane="xy",
                       major_seg=10, minor_seg=4))
     objects.append(finalize(lens, "EliteLens"))
 
@@ -436,14 +438,15 @@ def build_elite_crown():
                          (width * 0.78, height * 0.80), (width * 0.44, height * 0.78)],
                         thick * 0.55, (0, 0, thick * 0.62), glow, 0.005))
         gbolt(m, node_name + "_Bolt", (0, 0.030, thick * 0.98), metal, r=0.012, depth=0.016)
-        return finalize_at(m + g, node_name, loc=loc, rot=(0, 0, lean))
+        return [finalize_at(m, node_name, loc=loc, rot=(0, 0, lean)),
+                finalize_at(g, node_name + "Glow", loc=loc, rot=(0, 0, lean))]
 
-    objects.append(fin("EliteFinL", (-0.235, 1.545, 0.045), 26.0, 0.420, 0.105, 0.045))
-    objects.append(fin("EliteFinR", (0.235, 1.545, 0.045), -26.0, 0.420, 0.105, 0.045))
-    objects.append(fin("EliteFinC", (0.0, 1.640, 0.105), 0.0, 0.460, 0.110, 0.050))
-    objects.append(fin("EliteFinBackL", (-0.110, 1.600, 0.185), 14.0, 0.320, 0.085, 0.040))
-    objects.append(fin("EliteFinBackR", (0.110, 1.600, 0.185), -14.0, 0.320, 0.085, 0.040))
-    objects.append(beacon_node((0.0, 1.70, -0.34), 0.078, glow, metal))
+    objects.extend(fin("EliteFinL", (-0.235, 1.545, 0.045), 26.0, 0.420, 0.105, 0.045))
+    objects.extend(fin("EliteFinR", (0.235, 1.545, 0.045), -26.0, 0.420, 0.105, 0.045))
+    objects.extend(fin("EliteFinC", (0.0, 1.640, 0.105), 0.0, 0.460, 0.110, 0.050))
+    objects.extend(fin("EliteFinBackL", (-0.110, 1.600, 0.185), 14.0, 0.320, 0.085, 0.040))
+    objects.extend(fin("EliteFinBackR", (0.110, 1.600, 0.185), -14.0, 0.320, 0.085, 0.040))
+    objects.append(beacon_node((0.0, 1.72, -0.34), 0.060, glow, metal))
     export_asset("dz_enemy_elite_crown", "dz_enemy_elite_crown.glb", objects,
                  "enemy_signature", 600, 2500)
 
@@ -465,14 +468,13 @@ def build_boss_frame():
     y.append(gbox("YokeLeftPlate", (0.330, 0.090, 0.230), (-0.640, 1.780, 0.100), trim, 0.020, rot=(0, 0, 8)))
     y.append(gbox("YokeRightBlock", (0.290, 0.170, 0.230), (0.585, 1.545, 0.140), metal, 0.022))
     y.append(gbox("YokeRightPlate", (0.230, 0.070, 0.170), (0.620, 1.650, 0.130), trim, 0.016, rot=(0, 0, -7)))
-    y.append(gbox("YokeSpine", (0.700, 0.085, 0.110), (-0.050, 1.705, 0.095), metal, 0.018))
     for sx in (-1, 1):
-        y.append(gbox(f"YokeTine_{sx}", (0.075, 0.260, 0.090), (sx * 0.300, 1.790, 0.100), trim, 0.014,
-                      rot=(0, 0, sx * -18)))
         y.append(gbox(f"YokeBackStrut_{sx}", (0.070, 0.300, 0.080), (sx * 0.420, 1.380, 0.200), metal, 0.014,
                       rot=(10, 0, sx * 10)))
-    for i, bx in enumerate((-0.520, -0.060, 0.420)):
-        gbolt(y, f"YokeBolt_{i}", (bx, 1.665, 0.030), metal, r=0.030, depth=0.040)
+        y.append(gbox(f"HornSocket_{sx}", (0.180, 0.240, 0.180), (sx * 0.585, 1.815, 0.080), metal, 0.024))
+        y.append(gbox(f"WingStrut_{sx}", (0.160, 0.230, 0.170), (sx * 0.780, 1.420, 0.095), metal, 0.022,
+                      rot=(0, 0, sx * -10)))
+    gbolt(y, "YokeBolt", (-0.060, 1.665, 0.030), metal, r=0.032, depth=0.042)
     objects.append(finalize(y, "BossYoke"))
 
     # --- ribcage around torso front ---
@@ -497,24 +499,26 @@ def build_boss_frame():
         w.append(gbox("WingHub", (0.180, 0.220, 0.230), (0, 0.0, 0.020), metal, 0.024))
         w.append(gcyl("WingPivot", 0.105, 0.170, (0, 0.0, 0.020), metal, axis="x"))
         # wing blades lie in local Y-Z plane (rotated about Y 90 from gplate XY plane)
-        pr = (0, math.pi / 2, 0)
+        pr = (0, 90.0, 0)
         w.append(gplate("WingLower", [(0.00, -0.130), (0.56, -0.050), (0.48, 0.130), (-0.02, 0.105)],
                         0.095, (0.010, 0, 0.0), metal, 0.018, rot=pr))
         w.append(gplate("WingUpper", [(0.48, 0.130), (0.56, -0.050), (0.84, 0.300), (0.42, 0.265)],
                         0.085, (0.010, 0, 0.0), trim, 0.016, rot=pr))
         w.append(gplate("WingOverlay", [(0.04, 0.020), (0.44, 0.070), (0.40, 0.170), (0.00, 0.140)],
                         0.060, (0.075, 0, 0.0), metal, 0.014, rot=pr))
-        w.append(gplate("WingGlowEdge", [(0.060, 0.160), (0.430, 0.290), (0.820, 0.330), (0.400, 0.305)],
-                        0.020, (0.060, 0, 0.0), glow, 0.004, rot=pr))
-        for i, (rz, ry) in enumerate(((0.160, 0.020), (0.400, -0.010), (0.660, -0.030))):
-            w.append(gbox(f"WingRib_{i}", (0.120, 0.055, 0.070), (0.020, ry, rz), metal, 0.010,
-                          rot=(-8, 0, 0)))
-        for i in range(3):
-            gbolt(w, f"WingBolt_{i}", (0.075, 0.080 - i * 0.080, 0.060), metal, r=0.024, depth=0.030, axis="x")
+        wg = []
+        wg.append(gplate("WingGlowEdge", [(0.060, 0.160), (0.430, 0.290), (0.820, 0.330), (0.400, 0.305)],
+                         0.020, (0.060, 0, 0.0), glow, 0.004, rot=pr))
+        w.append(gbox("WingRib", (0.120, 0.060, 0.080), (0.020, 0.010, 0.400), metal, 0.010,
+                      rot=(-8, 0, 0)))
+        for i in range(2):
+            gbolt(w, f"WingBolt_{i}", (0.075, 0.060 - i * 0.120, 0.060), metal, r=0.024, depth=0.030, axis="x")
         w.append(gcyl("WingTipSpike", 0.042, 0.260, (0.060, 0.300, 0.880), metal, axis="z",
                       r_top=0.006, bevel=0.006))
-        objects.append(finalize_at(w, f"BossWing{side}", loc=(sx * 0.84, 1.22, 0.04),
-                                   rot=(0, sx * 20, -sx * 17)))
+        wing_anchor = (sx * 0.84, 1.22, 0.04)
+        wing_orient = (0, sx * 20, -sx * 17)
+        objects.append(finalize_at(w, f"BossWing{side}", loc=wing_anchor, rot=wing_orient))
+        objects.append(finalize_at(wg, f"BossWingGlow{side}", loc=wing_anchor, rot=wing_orient))
 
     # --- curved segmented horns ---
     for side, sx in (("L", -1), ("R", 1)):
@@ -530,13 +534,16 @@ def build_boss_frame():
                        rot=(0, 0, -sx * 38)))
         hn.append(gplate("HornClaw", [(hx(0.250), 0.610), (hx(0.345), 0.585), (hx(0.455), 0.760),
                                       (hx(0.380), 0.800)], 0.075, (0, 0, 0), metal, 0.014))
-        hn.append(gcyl("HornGlowRing", 0.064, 0.022, (hx(0.110), 0.400, 0), glow,
-                       axis="y", bevel=0.005, rot=(0, 0, -sx * 20)))
+        hng = []
+        hng.append(gcyl("HornGlowRing", 0.064, 0.022, (hx(0.110), 0.400, 0), glow,
+                        axis="y", bevel=0.005, rot=(0, 0, -sx * 20)))
         for i in range(2):
             gbolt(hn, f"HornBolt_{i}", (hx(0.0) + sx * (0.045 if i == 0 else -0.045), 0.030, 0.075),
                   metal, r=0.024, depth=0.030)
-        objects.append(finalize_at(hn, f"BossHorn{side}", loc=(sx * 0.60, 1.92, 0.05),
-                                   rot=(0, 0, -sx * 34)))
+        horn_anchor = (sx * 0.60, 1.92, 0.05)
+        horn_orient = (0, 0, -sx * 34)
+        objects.append(finalize_at(hn, f"BossHorn{side}", loc=horn_anchor, rot=horn_orient))
+        objects.append(finalize_at(hng, f"BossHornGlow{side}", loc=horn_anchor, rot=horn_orient))
 
     # --- suspended core + cage ---
     core = []
@@ -554,20 +561,22 @@ def build_boss_frame():
     for i, yy in enumerate((1.245, 1.555)):
         cage.append(gring(f"CoreHalo_{i}", 0.235, 0.024, (0, yy, -0.52), metal, plane="xz",
                           major_seg=12, minor_seg=5))
-    cage.append(gring("CoreHaloGlow", 0.205, 0.016, (0, 1.400, -0.52), glow, plane="xz",
-                      major_seg=12, minor_seg=4))
-    cage.append(gpipe("CoreSuspension", [(0.0, 1.700, -0.240), (0.0, 1.560, -0.520)], 0.028, metal))
+    core_glow = [gring("CoreHaloGlow", 0.205, 0.016, (0, 1.400, -0.52), glow, plane="xz",
+                       major_seg=12, minor_seg=4)]
+    cage.append(gpipe("CoreSuspension", [(0.0, 1.700, 0.060), (0.0, 1.650, -0.200),
+                                         (0.0, 1.560, -0.520)], 0.028, metal))
     for sx in (-1, 1):
-        cage.append(gpipe(f"CoreCable_{sx}", [(sx * 0.150, 1.520, -0.380), (sx * 0.300, 1.120, -0.300)],
+        cage.append(gpipe(f"CoreCable_{sx}", [(sx * 0.150, 1.520, -0.380), (sx * 0.100, 1.260, -0.450)],
                           0.024, metal))
     objects.append(finalize(cage, "BossCage"))
+    objects.append(finalize(core_glow, "BossCoreGlow"))
 
     # pipes from yoke back to bosses and wings
     p = []
     for sx in (-1, 1):
-        p.append(gpipe(f"YokePipe_{sx}", [(sx * 0.360, 1.520, 0.200), (sx * 0.700, 1.300, 0.220)],
-                       0.030, metal))
-        p.append(gpipe(f"YokeCable_{sx}", [(sx * 0.460, 1.650, 0.080), (sx * 0.800, 1.560, 0.140)],
+        p.append(gpipe(f"YokePipe_{sx}", [(sx * 0.360, 1.520, 0.200), (sx * 0.620, 1.360, 0.180),
+                                          (sx * 0.780, 1.240, 0.100)], 0.030, metal))
+        p.append(gpipe(f"YokeCable_{sx}", [(sx * 0.460, 1.650, 0.080), (sx * 0.560, 1.700, 0.060)],
                        0.022, trim))
     objects.append(finalize(p, "BossPipes"))
     objects.append(beacon_node((0.0, 1.96, -0.50), 0.130, glow, metal))
@@ -592,7 +601,7 @@ def build_sigil_quarantine():
     # tilted halo rings stacked around a central spindle
     for i, (yy, rr, rz) in enumerate(((0.30, 0.52, 12), (0.58, 0.44, -8), (0.84, 0.36, 16))):
         h.append(gring(f"HaloRing_{i}", rr, 0.040, (0, yy, 0), metal, plane="xz",
-                       major_seg=12, minor_seg=5, rot=(rz, 0, 0)))
+                       major_seg=16, minor_seg=5, rot=(rz, 0, 0)))
         for k in range(2):
             a = math.tau * k / 2 + i * 0.4
             h.append(gbox(f"HaloClamp_{i}_{k}", (0.075, 0.085, 0.075),
@@ -612,7 +621,7 @@ def build_sigil_quarantine():
                        major_seg=12, minor_seg=4, rot=((12, -8, 16)[i], 0, 0)))
     g.append(gbox("HaloCore", (0.110, 0.240, 0.110), (0, 0.560, 0), glow, 0.012))
     objects.append(finalize(g, "SigilGlow"))
-    objects.append(beacon_node((0.0, 1.120, 0.0), 0.090, glow, metal))
+    objects.append(beacon_node((0.0, 1.060, 0.0), 0.085, glow, metal))
     export_asset("dz_boss_sigil_quarantine", "dz_boss_sigil_quarantine.glb", objects,
                  "boss_sigil", 800, 1800)
 
@@ -630,12 +639,11 @@ def build_sigil_cinder():
     # crown of six curved prongs around the stack
     for i in range(6):
         a = math.tau * i / 6.0
-        px, pz = math.cos(a) * 0.255, math.sin(a) * 0.255
+        px, pz = math.cos(a) * 0.228, math.sin(a) * 0.228
         c.append(gbox(f"CrownProng_{i}", (0.070, 0.270, 0.055), (px, 0.700, pz), metal, 0.010,
                       rot=(math.degrees(math.sin(a)) * 20, 0, -math.degrees(math.cos(a)) * 20)))
-        if i % 2 == 0:
-            c.append(gbox(f"CrownFoot_{i}", (0.085, 0.060, 0.070),
-                          (math.cos(a) * 0.290, 0.640, math.sin(a) * 0.290), trim, 0.010))
+        c.append(gbox(f"CrownFoot_{i}", (0.090, 0.070, 0.075),
+                      (math.cos(a) * 0.268, 0.640, math.sin(a) * 0.268), trim, 0.010))
     for i in range(4):
         a = math.tau * i / 4.0 + 0.5
         gbolt(c, f"BaseBolt_{i}", (math.cos(a) * 0.360, 0.075, math.sin(a) * 0.360), metal,
@@ -652,7 +660,7 @@ def build_sigil_cinder():
         g.append(gbox(f"EmberVent_{i}", (0.050, 0.160, 0.020), (math.cos(a) * 0.205, 0.360, math.sin(a) * 0.205),
                       glow, 0.004, rot=(0, 0, math.degrees(a))))
     objects.append(finalize(g, "SigilGlow"))
-    objects.append(beacon_node((0.0, 0.870, 0.0), 0.085, glow, metal))
+    objects.append(beacon_node((0.0, 0.830, 0.0), 0.080, glow, metal))
     export_asset("dz_boss_sigil_cinder", "dz_boss_sigil_cinder.glb", objects,
                  "boss_sigil", 800, 1800)
 
@@ -682,7 +690,7 @@ def build_sigil_reactor():
         g.append(gring(f"CoilGlow_{i}", 0.205, 0.020, (0, yy, 0), glow, plane="xz",
                        major_seg=12, minor_seg=4))
     objects.append(finalize(g, "SigilGlow"))
-    objects.append(beacon_node((0.0, 1.180, 0.0), 0.085, glow, metal))
+    objects.append(beacon_node((0.0, 1.120, 0.0), 0.082, glow, metal))
     export_asset("dz_boss_sigil_reactor", "dz_boss_sigil_reactor.glb", objects,
                  "boss_sigil", 800, 1800)
 
@@ -696,15 +704,15 @@ def build_sigil_drowned():
     f.append(gbox("SigilBaseRim", (0.700, 0.040, 0.470), (0, 0.015, 0), trim, 0.012))
     # three swept fins
     fin_shapes = [
-        ([(0.00, 0.00), (0.260, 0.060), (0.400, 0.360), (0.200, 0.280), (0.020, 0.140)], -0.17, 0.150),
-        ([(0.00, 0.00), (0.300, 0.080), (0.470, 0.440), (0.240, 0.330), (0.030, 0.170)], 0.00, 0.200),
-        ([(0.00, 0.00), (0.220, 0.050), (0.340, 0.300), (0.170, 0.240), (0.020, 0.110)], 0.17, 0.130),
+        ([(0.00, 0.00), (0.290, 0.055), (0.235, 0.330), (0.040, 0.190)], -0.180, 0.120),
+        ([(0.00, 0.00), (0.360, 0.075), (0.300, 0.430), (0.050, 0.245)], -0.020, 0.190),
+        ([(0.00, 0.00), (0.250, 0.050), (0.200, 0.280), (0.040, 0.160)], 0.140, 0.110),
     ]
     for i, (pts, zz, thick) in enumerate(fin_shapes):
         # fin profile in local Y-Z plane: use gplate XY plane rotated about Y 90
         f.append(gplate(f"DrownedFin_{i}", pts, thick, (0.0, 0.070, zz), metal, 0.014,
-                        rot=(0, math.pi / 2, 0)))
-        f.append(gbox(f"DrownedFinBase_{i}", (0.090, 0.070, 0.360), (0, 0.095, zz), trim, 0.010))
+                        rot=(0, 90.0, 0)))
+        f.append(gbox(f"DrownedFinBase_{i}", (thick + 0.080, 0.070, 0.150), (0, 0.095, zz), trim, 0.010))
     # two orb pedestals
     for sx in (-1, 1):
         f.append(gbox(f"OrbPedestal_{sx}", (0.160, 0.200, 0.160), (sx * 0.170, 0.170, -0.130), metal, 0.014))
@@ -717,12 +725,12 @@ def build_sigil_drowned():
         o.append(globe(f"DrownedOrb_{sx}", 0.105, (sx * 0.170, 0.355, -0.130), glow, segments=10))
     objects.append(finalize(o, "SigilOrbs"))
     g = []
-    g.append(gring("DrownedHalo", 0.180, 0.016, (0, 0.560, -0.130), glow, plane="xz",
-                   major_seg=12, minor_seg=4))
     for sx in (-1, 1):
-        g.append(gbox(f"FinGlow_{sx}", (0.030, 0.110, 0.020), (sx * 0.255, 0.230, 0.150), glow, 0.004))
+        g.append(gring(f"OrbHalo_{sx}", 0.118, 0.014, (sx * 0.170, 0.355, -0.130), glow, plane="xz",
+                       major_seg=12, minor_seg=4))
+        g.append(gbox(f"FinGlow_{sx}", (0.014, 0.095, 0.150), (sx * 0.100, 0.250, 0.020), glow, 0.004))
     objects.append(finalize(g, "SigilGlow"))
-    objects.append(beacon_node((0.0, 0.560, -0.130), 0.070, glow, metal))
+    objects.append(beacon_node((0.0, 0.500, -0.130), 0.068, glow, metal))
     export_asset("dz_boss_sigil_drowned", "dz_boss_sigil_drowned.glb", objects,
                  "boss_sigil", 800, 1800)
 

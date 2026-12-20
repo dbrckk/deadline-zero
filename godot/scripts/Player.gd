@@ -42,6 +42,7 @@ var rifle_rest_rotation := Vector3.ZERO
 var rifle_recoil_tween: Tween
 var weapon_accent_material: StandardMaterial3D
 var hero_edge_material: StandardMaterial3D
+var armor_main_material: StandardMaterial3D
 var weapon_accent_tween: Tween
 var player_marker_ring: MeshInstance3D
 var player_marker_material: StandardMaterial3D
@@ -720,11 +721,11 @@ func _build_visual() -> void:
         rifle_visual = DZAssetLibrary.weapon(weapon_profile)
         if rifle_visual != null:
             rifle_visual.name = "Rifle"
-            rifle_rest_position = Vector3(0.33, 0.98, -0.40)
+            rifle_rest_position = Vector3(0.35, 1.0, -0.42)
             rifle_visual.position = rifle_rest_position
             rifle_visual.rotation_degrees = Vector3(-8.0, 0.0, -4.0)
             rifle_rest_rotation = rifle_visual.rotation_degrees
-            rifle_visual.scale = Vector3.ONE * 0.95
+            rifle_visual.scale = Vector3.ONE * 1.08
             add_child(rifle_visual)
 
         _build_tactical_rig()
@@ -801,8 +802,11 @@ func _build_tactical_rig() -> void:
     armor_edge_material.roughness = 0.26
     armor_edge_material.emission_enabled = true
     armor_edge_material.emission = hero_accent
-    armor_edge_material.emission_energy_multiplier = 0.80
+    armor_edge_material.emission_energy_multiplier = 0.95
     hero_edge_material = armor_edge_material
+
+    armor_main_material = StandardMaterial3D.new()
+    DZAssetLibrary._apply_pbr_set(armor_main_material, "asphalt_04", "2k", Color(0.64, 0.74, 0.88).lerp(hero_accent, 0.16), 0.38, 0.34, 0.82)
 
     weapon_accent_material = StandardMaterial3D.new()
     weapon_accent_material.albedo_color = weapon_tint
@@ -882,8 +886,11 @@ func _mount_survivor_armor() -> void:
         mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         for surf in range(mesh.mesh.get_surface_count()):
             var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
-            if src != null and String(src.resource_name).to_lower().contains("glow"):
+            var source_name := String(src.resource_name).to_lower() if src != null else ""
+            if source_name.contains("glow"):
                 mesh.set_surface_override_material(surf, hero_edge_material)
+            elif source_name.contains("armor_main") and armor_main_material != null:
+                mesh.set_surface_override_material(surf, armor_main_material)
 
 func _build_weapon_kit() -> void:
     if rifle_visual == null or weapon_accent_material == null:

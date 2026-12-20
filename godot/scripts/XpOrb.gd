@@ -47,6 +47,8 @@ func _ready() -> void:
                 core_node = candidate as MeshInstance3D
                 break
         if core_node != null:
+            for node in authored.find_children("*", "", true, false):
+                node.owner = null
             var frames: Array[MeshInstance3D] = []
             for candidate in authored.find_children("*", "MeshInstance3D", true, false):
                 var mi := candidate as MeshInstance3D

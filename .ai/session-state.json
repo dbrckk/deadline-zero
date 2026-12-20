@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-20",
   "repository": "dbrckk/deadline-zero",
   "branch": "feat/zombie-waves-parity",
   "working_area": "Godot 4.7.2 native 3D",
@@ -196,9 +196,15 @@
       "status": "merged",
       "checks": "8/8 successful including real Godot 4.7.2 integration, 1280x720 render and Android runtime",
       "change": "Localized per-instance skinned zombie ballistic copper hit pulse around actual world-space swept contact with existing shared opaque materials and no extra draw calls"
+    },
+    {
+      "pr": null,
+      "status": "local branch (uncommitted PR)",
+      "checks": "64/64 local headless tests, 0 art-lint primitive violations, 720x1280 llvmpipe captures for 4 sectors + camp",
+      "change": "Production art/VFX/audio refonte: authored Blender GLB landmarks/arena kit/props/hero kits/weapons/enemy signatures/boss sigils/survivor armor, VisualTheme per-sector palette/lighting/fog/post, external floor/post-grade/hazard shaders, PBR Poly Haven concrete/container/road sets, 34 WAV 48kHz audio pack with Kenney CC0 samples, GeneralUser GS stems, sector ambiences and bus/limiter mix"
     }
   ],
-  "visual_qa": "Reviewed authentic 720x1280 Godot renders on feat/zombie-waves-parity for the camp tabs (stages, four survivors, six weapons), three stage ambiances, per-weapon gameplay crops and boss variant closeups, upgrade choices and game-over result. Stage titles/palettes/enemy traits, sector UI accents across camp/combat HUD, per-sector floor tints, stage-tinted light pools/mast lamps, high-threshold bloom, kill-chain HUD, reactor-core magenta enemy palette, per-weapon 3D barrel silhouettes, survivor accents and boss body tints/aura/accessory/combat-pattern identities are coherent and readable; 3D MEDKIT pickup visuals, magnet collection, green HP pulse and toast, the two-line sector banner with live threat-phase/boss-contact subtitle, directional dash burst/streak/ready-ring states plus onboarding hint, four distinct survivor hero kits, four flanking sector landmarks per advanced stage (Cinder furnace stacks, Reactor containment spires), six weapon masteries at level 5 (all six behavior bonuses verified by probe; mastered Vanguard card/briefing/button verified at 720x1280), boss victory beat (1.05 s frozen finish with relief banner/camera focus), sector-specific boss phase adds and pre-boss signature surges across four sectors (including Drowned Relay's Abyssal Warden, factory-wall tide relays/brine vents and Quarantine checkpoint towers), dedicated dash/medkit/chain/hazard/surge audio cues (23-asset generated pack), all six masteries, twenty run upgrades including dash-cooldown/kill-siphon/medkit-potency/shockwave-dash, sanitized per-sector best-run records, first-clear/campaign-complete result lines and a live 160 px camp 3D survivor/weapon diorama shown in camp/results, and telegraphed slag/coolant/brine sector vents verified by probes plus real captures. Imported Quaternius characters and the shared arena remain stylized low poly and below commercial AAA art parity. Physical Android Vulkan screenshot remains unverified.",
+  "visual_qa": "2026-12-20 production refonte reviewed on authentic 720x1280 Godot gl_compatibility llvmpipe renders (Main 4 sectors + Home camp): authored GLB environment/landmarks/errored fixed (diorama visible), per-sector warm/cold/green/indigo themes with fog/vignette/post grade, authored hero/weapon/enemy/boss silhouettes and armor overlays; remaining limitation: software Linux renderer, actors still read small in top-down phone frame, physical Android Vulkan capture unverified; audio measured -16.0 LUFS integrated / -3.8 dBTP for run and pressure music, SFX true-peak <= -1 dBFS.",
   "android_apk": {
     "source_pr": 395,
     "package": "com.deadlinezero.godot",
@@ -207,14 +213,14 @@
     "sha256": "5b86ffcb72814fa7a7805d31871d71049c11f6f66423a80ccacc2a7d2d0d913e",
     "physical_device_tested": false
   },
-  "verification": "Local branch feat/zombie-waves-parity: 64/64 headless Godot tests and 5/5 720x1280 render tests pass; disposable functional probes cover loadout, profile sanitize, meta rewards, camp flow, run loop and offline salvage. Physical Android Mobile/Vulkan FPS, p95, touch and sustained thermal remain unverified.",
+  "verification": "Local branch feat/zombie-waves-parity: 64/64 headless Godot tests pass (2026-12-20), art primitive lint violations=0 for Home.tscn and Main.tscn (after updating allowlist for decals/contact shadows/VFX), 720x1280 renders for Home + 4 sectors captured; physical Android Mobile/Vulkan FPS/p95/touch/thermal remain unverified.",
   "next": [
     "Push and open a PR for feat/zombie-waves-parity, then confirm CI on the combined branch",
     "Collect real-phone player-controlled Godot Mobile/Vulkan graphics, sustained FPS/p95, heat, UI touch and lifecycle QA using tools/android/godot_capture_physical_qa.sh",
-    "Plan the next art lot: licensed high-fidelity rigged survivor/enemy models and animations, unique boss silhouettes and distinct stage sets; current low-poly characters and shared arena remain below premium parity",
+    "Optional polish from rendered review: enlarge player/boss silhouette separation in phone framing, enrich floor macro detail and practical light pools, and refresh legacy store screenshots from new production build",
     "Complete Play billing/refund, process-death, Play closed testing and release gates #14 #16 #17"
   ],
   "in_progress": [
-    "feat/zombie-waves-parity: complete camp/run/result loop, three-stage profiles, loadouts, catalog upgrades, save and offline salvage implemented and locally verified; awaiting review and PR"
+    "feat/zombie-waves-parity: production art/VFX/audio refonte implemented and locally verified (64/64 tests, 0 art-lint violations); awaiting PR and physical Android Vulkan QA"
   ]
 }

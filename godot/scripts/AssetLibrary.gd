@@ -709,13 +709,13 @@ static func production_material(finish: String) -> StandardMaterial3D:
         "rust_heat":
             _apply_pbr_set(mat, "rusty_metal_04", "1k", Color(0.66, 0.34, 0.18), 0.90, 0.68, 0.42)
         "steel_reactor":
-            _apply_pbr_set(mat, "factory_wall", "1k", Color(0.30, 0.46, 0.40), 0.70, 0.58, 0.74)
+            _apply_pbr_set(mat, "concrete_tiles_02", "2k", Color(0.24, 0.44, 0.36), 0.55, 0.52, 0.72)
         "steel_quarantine":
-            _apply_pbr_set(mat, "container_side", "2k", Color(0.34, 0.42, 0.50), 0.70, 0.58, 0.72)
+            _apply_pbr_set(mat, "asphalt_04", "2k", Color(0.32, 0.44, 0.58), 0.50, 0.50, 0.72)
         "steel_tide":
-            _apply_pbr_set(mat, "container_side", "2k", Color(0.24, 0.30, 0.52), 0.70, 0.58, 0.72)
+            _apply_pbr_set(mat, "asphalt_04", "2k", Color(0.24, 0.34, 0.64), 0.50, 0.50, 0.72)
         "steel_arena":
-            _apply_pbr_set(mat, "factory_wall", "1k", Color(0.26, 0.31, 0.35), 0.65, 0.60, 0.68)
+            _apply_pbr_set(mat, "concrete_tiles_02", "2k", Color(0.30, 0.39, 0.48), 0.50, 0.52, 0.70)
         "concrete_dark":
             _apply_pbr_set(mat, "concrete_tiles_02", "2k", Color(0.42, 0.44, 0.46), 0.85, 0.88, 0.08)
         "vent_collar":
@@ -723,7 +723,7 @@ static func production_material(finish: String) -> StandardMaterial3D:
         "vent_grate":
             _apply_pbr_set(mat, "metal_grate_rusty", "1k", Color(0.22, 0.24, 0.26), 0.75, 0.66, 0.66)
         "hazard_paint":
-            _apply_pbr_set(mat, "container_side", "2k", Color(0.58, 0.24, 0.035), 0.55, 0.66, 0.22)
+            _apply_pbr_set(mat, "rusty_metal_04", "1k", Color(0.92, 0.42, 0.10), 0.50, 0.58, 0.24)
         "dark":
             mat.albedo_color = Color(0.035, 0.045, 0.052)
             mat.metallic = 0.30
@@ -735,9 +735,9 @@ static func production_material(finish: String) -> StandardMaterial3D:
         "case":
             _apply_pbr_set(mat, "factory_wall", "1k", Color(0.16, 0.30, 0.26), 0.45, 0.55, 0.42)
         "trim":
-            _apply_pbr_set(mat, "factory_wall", "1k", Color(0.30, 0.38, 0.36), 0.45, 0.48, 0.58)
+            _apply_pbr_set(mat, "asphalt_04", "2k", Color(0.38, 0.46, 0.54), 0.40, 0.42, 0.68)
         "halo":
-            _apply_pbr_set(mat, "factory_wall", "1k", Color(0.30, 0.35, 0.40), 0.45, 0.48, 0.68)
+            _apply_pbr_set(mat, "asphalt_04", "2k", Color(0.42, 0.50, 0.60), 0.40, 0.38, 0.78)
         "glow_ember":
             return _production_glow(finish, Color(1.0, 0.30, 0.05))
         "glow_mint":
@@ -755,23 +755,23 @@ static func production_material(finish: String) -> StandardMaterial3D:
         "signal_arena":
             return _production_glow(finish, Color(0.08, 0.42, 0.56))
         "kit_metal":
-            _apply_pbr_set(mat, "factory_wall", "1k", Color(0.28, 0.34, 0.40), 0.50, 0.48, 0.68)
+            _apply_pbr_set(mat, "asphalt_04", "2k", Color(0.46, 0.56, 0.70), 0.40, 0.38, 0.78)
         "gunmetal":
-            _apply_pbr_set(mat, "rusty_metal_04", "1k", Color(0.25, 0.28, 0.30), 0.55, 0.46, 0.78)
+            _apply_pbr_set(mat, "asphalt_04", "2k", Color(0.42, 0.48, 0.56), 0.40, 0.34, 0.82)
         "armor_main":
-            _apply_pbr_set(mat, "factory_wall", "1k", Color(0.30, 0.33, 0.36), 0.55, 0.48, 0.66)
+            _apply_pbr_set(mat, "asphalt_04", "2k", Color(0.48, 0.58, 0.72), 0.40, 0.40, 0.76)
         "rubber":
             mat.albedo_color = Color(0.040, 0.047, 0.055)
             mat.metallic = 0.10
             mat.roughness = 0.90
         "polymer":
-            mat.albedo_color = Color(0.045, 0.055, 0.062)
+            mat.albedo_color = Color(0.075, 0.085, 0.095)
             mat.metallic = 0.18
             mat.roughness = 0.86
         "boss_metal":
-            _apply_pbr_set(mat, "container_side", "2k", Color(0.24, 0.20, 0.22), 0.70, 0.54, 0.74)
+            _apply_pbr_set(mat, "rusty_metal_04", "1k", Color(0.44, 0.32, 0.40), 0.55, 0.50, 0.72)
         "signature_metal":
-            _apply_pbr_set(mat, "factory_wall", "1k", Color(0.24, 0.27, 0.30), 0.55, 0.52, 0.68)
+            _apply_pbr_set(mat, "asphalt_04", "2k", Color(0.38, 0.42, 0.46), 0.40, 0.48, 0.72)
         "signature_sac":
             mat.albedo_color = Color(0.10, 0.20, 0.13)
             mat.metallic = 0.05
@@ -782,7 +782,7 @@ static func production_material(finish: String) -> StandardMaterial3D:
         "kit_glow", "accent_glow", "boss_glow", "signature_glow":
             return _production_glow(finish, Color(0.55, 0.75, 0.95))
         "hazard_amber":
-            _apply_pbr_set(mat, "container_side", "2k", Color(0.62, 0.28, 0.04), 0.55, 0.60, 0.22)
+            _apply_pbr_set(mat, "rusty_metal_04", "1k", Color(0.98, 0.48, 0.12), 0.50, 0.56, 0.24)
         _:
             mat.albedo_color = Color(0.10, 0.12, 0.14)
             mat.metallic = 0.55

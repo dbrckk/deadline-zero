@@ -34,7 +34,8 @@ def armor_materials():
 
 
 def bbox(parts, name, size, loc, mat, bevel=0.014, rot=(0, 0, 0)):
-    parts.append(hs.box(name, size, loc, mat=mat, bevel=bevel, rot=rot))
+    r = [math.radians(v) for v in rot]
+    parts.append(hs.box(name, size, loc, mat=mat, bevel=bevel, rot=(r[0], r[1], r[2])))
 
 
 def bcyl(parts, name, r, depth, loc, mat, axis="z", vertices=12, bevel=0.008, r_top=None):

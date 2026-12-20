@@ -402,7 +402,10 @@ func _build_diorama_panel(parent: HBoxContainer) -> void:
     if authored_plinth != null:
         authored_plinth.name = "DioramaPlatform"
         authored_plinth.position.y = -0.03
-        authored_plinth.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        for plinth_node in authored_plinth.find_children("*", "MeshInstance3D", true, false):
+            var plinth_mesh := plinth_node as MeshInstance3D
+            if plinth_mesh != null:
+                plinth_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         diorama_world.add_child(authored_plinth)
     diorama_floor_material = null
     var contact := MeshInstance3D.new()

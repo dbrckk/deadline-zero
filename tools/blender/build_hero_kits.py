@@ -29,8 +29,9 @@ def B(p):
 
 
 def gbox(name, size, loc, mat, bevel=0.015, rot=(0, 0, 0)):
+    r = [math.radians(v) for v in rot]
     return hs.box(name, (size[0], size[2], size[1]), B(loc), mat=mat,
-                  bevel=bevel, rot=(rot[0], -rot[2], rot[1]))
+                  bevel=bevel, rot=(r[0], -r[2], r[1]))
 
 
 def gcyl(name, r, depth, loc, mat, axis="y", vertices=12, bevel=0.01, r_top=None):
@@ -74,7 +75,36 @@ def gplate(name, pts, thick, loc, mat, bevel=0.01, rot=(0, 0, 0)):
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
     obj.location = B(loc)
-    obj.rotation_euler = (rot[0], -rot[2], rot[1])
+    r = [math.radians(v) for v in rot]
+    obj.rotation_euler = (r[0], -r[2], r[1])
+    if mat:
+        obj.data.materials.append(mat)
+    hs._finish(obj, bevel)
+    return obj
+
+
+def gblade(name, pts, thick, loc, mat, bevel=0.008, rot=(0, 0, 0)):
+    """Convex polygon in local Godot X-Z plane, thickness along local Y."""
+    n = len(pts)
+    half = thick * 0.5
+    verts = [(x, -z, half) for x, z in pts] + [(x, -z, -half) for x, z in pts]
+    faces = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))]
+    for i in range(n):
+        j = (i + 1) % n
+        faces.append((i, n + i, n + j, j))
+    mesh = bpy.data.meshes.new(name + "_Mesh")
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.location = B(loc)
+    r = [math.radians(v) for v in rot]
+    obj.rotation_euler = (r[0], -r[2], r[1])
     if mat:
         obj.data.materials.append(mat)
     hs._finish(obj, bevel)
@@ -292,64 +322,63 @@ def build_wraith():
     for sx in (-1, 1):
         m.append(gbox(f"WraithCrossStrap_{sx}", (0.050, 0.350, 0.036), (0.0, 1.120, 0.236), metal, 0.010,
                       rot=(0, 0, sx * 32)))
-        m.append(gbox(f"WraithMount_{sx}", (0.105, 0.090, 0.095), (sx * 0.270, 1.100, 0.215), metal, 0.016))
-        m.append(gbox(f"WraithMountBracket_{sx}", (0.075, 0.170, 0.050), (sx * 0.160, 1.120, 0.208), metal, 0.010,
-                      rot=(0, 0, sx * 22)))
+        m.append(gbox(f"WraithMount_{sx}", (0.105, 0.090, 0.095), (sx * 0.165, 1.090, 0.212), metal, 0.016))
+        m.append(gbox(f"WraithMountBracket_{sx}", (0.135, 0.075, 0.050), (sx * 0.135, 1.135, 0.208), metal, 0.010))
     m.append(gcyl("WraithMountHub", 0.040, 0.060, (0.0, 1.120, 0.238), metal, axis="z", vertices=12))
     for sx in (-1, 1):
         for yy in (1.235, 1.005):
             gbolt(m, f"WraithBackBolt_{sx}_{yy}", (sx * 0.098, yy, 0.222), metal, r=0.011, depth=0.015)
-    m.append(gbox("WraithWaistClamp", (0.230, 0.052, 0.052), (0.0, 0.985, 0.200), metal, 0.010))
 
     # --- V-shaped plasma blade sheaths, serrated edges, emitters ---
+    rad = math.radians(30.0)
     for sx in (-1, 1):
-        ang = sx * 30.0
+        ang = -sx * 30.0
         cx, cy, cz = sx * 0.262, 1.332, 0.248
+        axis = (sx * math.sin(rad), math.cos(rad))       # center -> outward tip
+        perp = (-sx * math.cos(rad), math.sin(rad))      # center -> inner edge
         # sheath body
         m.append(gbox(f"WraithSheath_{sx}", (0.062, 0.560, 0.070), (cx, cy, cz), metal, 0.014, rot=(0, 0, ang)))
-        # spine rail and muzzle-side guard
+        # spine rail
         m.append(gbox(f"WraithRail_{sx}", (0.076, 0.360, 0.038), (cx + sx * 0.012, cy, cz + 0.036), metal, 0.010,
                       rot=(0, 0, ang)))
+        # blade-base guard
         m.append(gbox(f"WraithGuard_{sx}", (0.170, 0.050, 0.080), (sx * 0.118, 1.082, 0.250), metal, 0.012,
                       rot=(0, 0, ang)))
-        # glowing energy channel
-        g.append(gbox(f"WraithChannel_{sx}", (0.020, 0.420, 0.022), (cx - sx * 0.014, cy, cz + 0.038), glow, 0.006,
+        # glowing energy channel on the inner face
+        g.append(gbox(f"WraithChannel_{sx}", (0.020, 0.420, 0.022),
+                      (cx + perp[0] * 0.034, cy + perp[1] * 0.034, cz + 0.038), glow, 0.006,
                       rot=(0, 0, ang)))
-        # emitter tip
-        m.append(gbox(f"WraithEmitter_{sx}", (0.058, 0.070, 0.078), (sx * 0.402, 1.575, cz), metal, 0.014,
-                      rot=(0, 0, ang)))
-        g.append(gbox(f"WraithEmitterCore_{sx}", (0.036, 0.026, 0.036), (sx * 0.426, 1.618, cz), glow, 0.008,
-                      rot=(0, 0, ang)))
-        # serrated teeth along the inner edge (triangular prisms, blade-local orientation)
-        rad = math.radians(30.0)
-        axis = (-sx * math.sin(rad), math.cos(rad))
-        perp = (-sx * math.cos(rad), math.sin(rad))
-        if sx < 0:
-            tooth = [(0.0, -0.026), (0.040, 0.0), (0.0, 0.026)]
-        else:
-            tooth = [(0.0, -0.026), (-0.040, 0.0), (0.0, 0.026)]
-        for i in range(4):
-            t = -0.165 + i * 0.110
+        # emitter tip at the outer end of the V
+        m.append(gbox(f"WraithEmitter_{sx}", (0.058, 0.070, 0.078),
+                      (cx + axis[0] * 0.275, cy + axis[1] * 0.275, cz), metal, 0.014, rot=(0, 0, ang)))
+        g.append(gbox(f"WraithEmitterCore_{sx}", (0.036, 0.026, 0.036),
+                      (cx + axis[0] * 0.322, cy + axis[1] * 0.322, cz), glow, 0.008, rot=(0, 0, ang)))
+        # serrated teeth along the inner edge
+        tooth = [(0.0, -0.030), (-sx * 0.058, 0.0), (0.0, 0.030)]
+        for i in range(3):
+            t = -0.170 + i * 0.120
             tx = cx + axis[0] * t + perp[0] * 0.030
             ty = cy + axis[1] * t + perp[1] * 0.030
-            m.append(gplate(f"WraithTooth_{sx}_{i}", tooth, 0.060, (tx, ty, cz), metal, bevel=0.006,
+            m.append(gblade(f"WraithTooth_{sx}_{i}", tooth, 0.060, (tx, ty, cz), metal, bevel=0.006,
                             rot=(0, 0, ang)))
-        # mount collar around the rail
-        m.append(gcyl(f"WraithMountRing_{sx}", 0.040, 0.034, (sx * 0.296, 1.185, 0.232), metal,
+        # blade clamp ring seated on the sheath
+        m.append(gcyl(f"WraithMountRing_{sx}", 0.040, 0.034,
+                      (cx + axis[0] * -0.130, cy + axis[1] * -0.130, cz - 0.008), metal,
                       axis="z", vertices=12, bevel=0.006))
-        gbolt(m, f"WraithMountBolt_{sx}", (sx * 0.296, 1.185, 0.252), metal, r=0.010, depth=0.014)
+        gbolt(m, f"WraithMountBolt_{sx}",
+              (cx + axis[0] * -0.130, cy + axis[1] * -0.130, cz + 0.012), metal, r=0.010, depth=0.014)
 
-    # --- crossed attachment clamps and twisted cable ---
+    # --- crossed attachment clamps, core bridge and twisted cable ---
     m.append(gbox("WraithUpperClamp", (0.150, 0.036, 0.066), (0.0, 1.260, 0.226), metal, 0.008))
     m.append(gbox("WraithLowerClamp", (0.170, 0.036, 0.060), (0.0, 1.000, 0.226), metal, 0.008))
-    m.append(gpipe("WraithCable", [(-0.230, 1.095, 0.262), (-0.110, 0.985, 0.292),
-                                   (0.105, 0.990, 0.286), (0.230, 1.090, 0.258)], 0.016, metal))
-    m.append(gpipe("WraithCableShort", [(-0.180, 1.055, 0.252), (0.0, 1.160, 0.280),
-                                        (0.180, 1.055, 0.252)], 0.011, metal))
-    m.append(gbox("WraithClampBlockA", (0.050, 0.040, 0.042), (-0.190, 1.068, 0.256), metal, 0.006))
-    m.append(gbox("WraithClampBlockB", (0.050, 0.040, 0.042), (0.190, 1.068, 0.256), metal, 0.006))
-    g.append(gbox("WraithCoreGlow", (0.046, 0.088, 0.030), (0.0, 1.415, 0.250), glow, 0.008))
-    m.append(gbox("WraithCoreBracket", (0.110, 0.030, 0.044), (0.0, 1.415, 0.222), metal, 0.008))
+    m.append(gbox("WraithCoreBracket", (0.460, 0.050, 0.055), (0.0, 1.310, 0.222), metal, 0.010))
+    g.append(gbox("WraithCoreGlow", (0.050, 0.100, 0.034), (0.0, 1.360, 0.248), glow, 0.008))
+    m.append(gpipe("WraithCable", [(-0.200, 1.085, 0.262), (-0.100, 0.985, 0.292),
+                                   (0.105, 0.990, 0.286), (0.200, 1.085, 0.258)], 0.016, metal))
+    m.append(gpipe("WraithCableShort", [(-0.150, 1.060, 0.252), (0.0, 1.160, 0.280),
+                                        (0.150, 1.060, 0.252)], 0.011, metal))
+    m.append(gbox("WraithClampBlockA", (0.050, 0.040, 0.042), (-0.165, 1.065, 0.256), metal, 0.006))
+    m.append(gbox("WraithClampBlockB", (0.050, 0.040, 0.042), (0.165, 1.065, 0.256), metal, 0.006))
 
     tris = export_kit("dz_hero_kit_wraith", "dz_hero_kit_wraith.glb", m, g)
     print(f"HERO wraith tris={tris}")

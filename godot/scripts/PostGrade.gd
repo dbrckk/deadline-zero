@@ -23,7 +23,7 @@ func configure(theme: Dictionary) -> void:
     if material == null:
         return
     material.set_shader_parameter("tint", theme.get("post_tint", Color(1, 1, 1)))
-    material.set_shader_parameter("vignette_strength", float(theme.get("vignette", 0.26)))
+    material.set_shader_parameter("vignette_strength", clampf(float(theme.get("vignette", 0.26)) + 0.05, 0.0, 0.6))
     material.set_shader_parameter("grain_strength", float(theme.get("grain", 0.028)))
     material.set_shader_parameter("aberration", 0.0 if reduced_flashes else 0.35)
 
