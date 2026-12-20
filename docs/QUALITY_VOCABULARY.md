@@ -66,6 +66,9 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
   pression ; une manche complète doit avoir un début, une escalade et un boss.
 - **Télégraphe** : toute attaque dangereuse annonce sa zone et son timing avant l’impact ; la
   géométrie de la zone reste fixe après le lancement pour qu’un déplacement latéral soit juste.
+- **Zone dangereuse télégraphiée** : un danger environnemental montre d’abord sa zone exacte
+  (anneau + couronne de tirets clairs tournants + disque) pendant au moins 1,2 s, puis éclate
+  brièvement avec une colonne bornée ; couleur et forme la distinguent du décor passif.
 - **Récompense lisible** : le joueur voit immédiatement ce qu’il a gagné (XP, scrap, choix
   d’amélioration, déblocage) et pourquoi cela compte.
 - **Pickup lisible** : un objet ramassable a une forme, une couleur et un halo qui disent sa
@@ -154,3 +157,4 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - [x] Renforts de phase de boss par secteur : 1 add en phase II, 2 en phase III, archétypes propres à la manche, limités par `max_enemies`.
 - [x] Maîtrise d'arme au niveau 5 : Vanguard Apex (percement), Scatter Storm (pellet), Rail Lance (percement+vitesse), Inferno Core (brûlure+blast), Cryo Shatter (gel), Arc Tempest (chaîne+dégâts), affichée sur les cartes du camp et dans le briefing.
 - [x] Cues audio dédiés `ui_dash.wav` (whoosh descendant) et `ui_medkit.wav` (chime montant), pack original généré porté à 19 WAV.
+- [x] Vents de secteur télégraphiés : `SlagVent` (Cinder, braise) et `CoolantVent` (Reactor, menthe) — 4 par manche avancée, cycle 6,4 s décalé, alerte 1,25 s avec anneau + 8 tirets tournants, éruption 0,32 s, rayon 1,7 m, dégâts 12×difficulté, désactivés en fin de manche.
