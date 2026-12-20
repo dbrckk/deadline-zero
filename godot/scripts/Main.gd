@@ -135,6 +135,7 @@ func _ready() -> void:
             DZRunSession.weapon_level
         )
     add_child(player)
+    _build_sector_hazards()
     if player.shot_audio != null:
         player.shot_audio.bus = "SFX"
     player.global_position = Vector3.ZERO
@@ -908,6 +909,10 @@ func _freeze_combat() -> void:
         var kit := node as DZMedKitDrop
         if kit != null:
             kit.set_combat_enabled(false)
+    for node in get_tree().get_nodes_in_group("sector_hazards"):
+        var hazard := node as DZSectorHazard
+        if hazard != null:
+            hazard.set_combat_enabled(false)
 
 func _on_restart_requested() -> void:
     _clear_hit_freeze()
@@ -1448,6 +1453,29 @@ func _build_reinforced_utility_details() -> void:
                     kind == "cabinet" and mesh.name == "CabinetBody"
                 ) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         add_child(detail)
+
+func _build_sector_hazards() -> void:
+    if stage_id != "cinder_foundry" and stage_id != "reactor_core":
+        return
+    var is_cinder := stage_id == "cinder_foundry"
+    var positions := [
+        Vector3(-5.8, 0.0, -2.4), Vector3(5.8, 0.0, 2.4),
+        Vector3(-2.4, 0.0, 5.4), Vector3(3.0, 0.0, -5.2)
+    ]
+    if not is_cinder:
+        positions = [
+            Vector3(-5.2, 0.0, 2.8), Vector3(5.2, 0.0, -2.8),
+            Vector3(2.6, 0.0, 5.5), Vector3(-3.0, 0.0, -5.2)
+        ]
+    for index in range(positions.size()):
+        var hazard := DZSectorHazard.new()
+        hazard.name = ("SlagVent_%02d" if is_cinder else "CoolantVent_%02d") % index
+        hazard.target = player
+        hazard.accent = Color(1.0, 0.42, 0.08) if is_cinder else Color(0.32, 1.0, 0.64)
+        hazard.phase_offset = 1.6 * float(index)
+        hazard.difficulty = float(stage.get("difficulty_multiplier", 1.0))
+        hazard.position = positions[index]
+        add_child(hazard)
 
 func _build_sector_landmarks() -> void:
     if stage_id != "cinder_foundry" and stage_id != "reactor_core":
