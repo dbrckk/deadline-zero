@@ -102,10 +102,10 @@ func _initialize() -> void:
     var default_phase1_damage := phase1_damage
     var variant_colors := {}
     var variant_required_nodes := {
-        "quarantine_yard": [],
-        "cinder_foundry": ["BossVariantForgeStackL", "BossVariantForgeVentL", "BossVariantForgeVentR"],
-        "reactor_core": ["BossVariantZeroPylonL", "BossVariantZeroOrbL", "BossVariantZeroOrbR"],
-        "drowned_relay": ["BossVariantTideFinL", "BossVariantTideFinR", "BossVariantTideOrbL", "BossVariantTideOrbR"]
+        "quarantine_yard": ["SigilHalo", "SigilGlow"],
+        "cinder_foundry": ["SigilChimney", "SigilGlow"],
+        "reactor_core": ["SigilCoilCage", "SigilGlow"],
+        "drowned_relay": ["SigilFins", "SigilOrbs", "SigilGlow"]
     }
     for variant_id in variant_required_nodes.keys():
         var variant_boss := ENEMY_SCRIPT.new()

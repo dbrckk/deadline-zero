@@ -328,11 +328,12 @@ func _initialize() -> void:
         return
 
     var tactical_rig := main.player.get_node_or_null("TacticalRig") as Node3D
+    var survivor_armor := main.player.get_node_or_null("Visual/SurvivorArmor") as Node3D
     var hero_kit := main.player.get_node_or_null("TacticalRig/HeroKit") as Node3D
     var weapon_kit := main.player.get_node_or_null("Rifle/WeaponKit") as Node3D
     var authored_rifle := main.player.get_node_or_null("Rifle") as Node3D
-    if tactical_rig == null or hero_kit == null or weapon_kit == null or authored_rifle == null:
-        push_error("Player production presentation is missing authored hero kit/rifle identity")
+    if tactical_rig == null or survivor_armor == null or hero_kit == null or weapon_kit == null or authored_rifle == null:
+        push_error("Player production presentation is missing authored armor/hero kit/rifle identity")
         quit(1)
         return
     var hero_meshes := hero_kit.find_children("*", "MeshInstance3D", true, false)

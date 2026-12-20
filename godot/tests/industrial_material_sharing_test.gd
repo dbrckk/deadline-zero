@@ -58,22 +58,12 @@ func _initialize() -> void:
             total_textured_instances += surface_count
 
             if name == "barrier":
-                var front := root.find_child("BarrierHazardFront", true, false) as MeshInstance3D
-                var rear := root.find_child("BarrierHazardRear", true, false) as MeshInstance3D
-                if front == null or rear == null or front.material_override == null:
-                    push_error("Hazard material sharing fixture missing")
-                    quit(1)
-                    return
-                if rear.material_override != front.material_override:
-                    push_error("Barrier stripes did not share one emissive material")
-                    quit(1)
-                    return
-                if barrier_stripe_material == null:
-                    barrier_stripe_material = front.material_override
-                elif barrier_stripe_material != front.material_override:
-                    push_error("Different barriers allocated duplicate hazard stripe materials")
-                    quit(1)
-                    return
+                for marker in root.find_children("*", "MeshInstance3D", true, false):
+                    var marker_mesh := marker as MeshInstance3D
+                    if marker_mesh != null and marker_mesh.mesh is BoxMesh:
+                        push_error("Barrier reintroduced primitive hazard strips instead of shared authored atlas materials")
+                        quit(1)
+                        return
             root.free()
 
     if first_grades.size() != factories.size() or total_textured_instances < 30:

@@ -48,6 +48,9 @@ var impact_audio_voices: Array[AudioStreamPlayer] = []
 var impact_voice_index := 0
 var boss_audio: AudioStreamPlayer
 var ui_audio_voices: Array[AudioStreamPlayer] = []
+var extra_audio_voices: Array[AudioStreamPlayer] = []
+var extra_audio_index := 0
+var ambience_audio: AudioStreamPlayer
 var ui_audio_index := 0
 var ui_audio_streams := {}
 var music_audio: AudioStreamPlayer
@@ -624,6 +627,7 @@ func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
     _spawn_boss_phase_adds(phase)
 
 func _begin_victory_beat() -> void:
+    _play_extra_cue("ui_sector_clear", 0.96, -4.0)
     boss_banner_timer = 0.0
     boss_defeat_relief_left = maxf(boss_defeat_relief_left, VICTORY_BEAT_SECONDS + 0.90)
     _freeze_combat()
@@ -744,6 +748,8 @@ func _on_medkit_collected(healed: int) -> void:
     _play_ui_audio("medkit")
 
 func _on_xp_collected(amount: int) -> void:
+    if amount > 0:
+        _play_extra_cue("ui_xp_collect", randf_range(0.97, 1.05), -10.0)
     var gained := amount
     if player != null and is_instance_valid(player):
         gained = int(round(float(amount) * player.xp_gain_multiplier))
@@ -810,6 +816,7 @@ func _on_health_changed(current: float, maximum: float) -> void:
             hud.pulse_damage_screen()
         if post_grade != null:
             post_grade.pulse_damage(clampf(damage_taken / maxf(maximum * 0.20, 1.0), 0.30, 1.0))
+        _play_extra_cue("ui_hit_player", 1.0, -4.0)
     if hud:
         hud.set_health(current, maximum)
     last_player_health = current
@@ -1186,8 +1193,8 @@ func _build_quarantine_floor_material() -> ShaderMaterial:
     var theme: Dictionary = visual_theme if not visual_theme.is_empty() else DZVisualTheme.theme(stage_id)
     var material := ShaderMaterial.new()
     material.shader = load("res://shaders/floor_arena.gdshader")
-    material.set_shader_parameter("asphalt_repeat", 11.0)
-    material.set_shader_parameter("concrete_repeat", 7.0)
+    material.set_shader_parameter("asphalt_repeat", 14.0)
+    material.set_shader_parameter("concrete_repeat", 8.0)
     material.set_shader_parameter("asphalt_albedo", load("res://assets/third_party/polyhaven/asphalt_04/asphalt_04_diff_2k.jpg") as Texture2D)
     material.set_shader_parameter("asphalt_normal", load("res://assets/third_party/polyhaven/asphalt_04/asphalt_04_nor_gl_2k.jpg") as Texture2D)
     material.set_shader_parameter("asphalt_arm", load("res://assets/third_party/polyhaven/asphalt_04/asphalt_04_arm_2k.jpg") as Texture2D)
@@ -2344,6 +2351,37 @@ func _build_combat_audio() -> void:
     if music_pressure_audio.stream != null:
         music_pressure_audio.play()
 
+    ambience_audio = AudioStreamPlayer.new()
+    ambience_audio.name = "SectorAmbience"
+    ambience_audio.bus = "SFX"
+    ambience_audio.volume_db = -12.0
+    ambience_audio.stream = DZCombatAudio.ambience_stream(stage_id)
+    add_child(ambience_audio)
+    if ambience_audio.stream != null:
+        ambience_audio.play()
+
+    extra_audio_voices.clear()
+    for voice_index in range(4):
+        var extra_voice := AudioStreamPlayer.new()
+        extra_voice.name = "ExtraAudio" if voice_index == 0 else "ExtraAudio_%d" % voice_index
+        extra_voice.bus = "SFX"
+        extra_voice.volume_db = -7.5
+        add_child(extra_voice)
+        extra_audio_voices.append(extra_voice)
+
+func _play_extra_cue(key: String, pitch_scale := 1.0, volume_db := -7.5) -> void:
+    if extra_audio_voices.is_empty():
+        return
+    var stream := DZCombatAudio.extra_stream(key)
+    if stream == null:
+        return
+    var voice := extra_audio_voices[extra_audio_index % extra_audio_voices.size()]
+    extra_audio_index = (extra_audio_index + 1) % extra_audio_voices.size()
+    voice.stream = stream
+    voice.pitch_scale = pitch_scale
+    voice.volume_db = volume_db
+    voice.play()
+
 func _play_ui_audio(key: String, pitch_scale := 1.0) -> void:
     if ui_audio_voices.is_empty():
         return
@@ -2375,6 +2413,7 @@ func _play_impact_audio(critical: bool, killed: bool, boss: bool) -> void:
 func _play_boss_stinger() -> void:
     if boss_audio != null and boss_audio.stream != null:
         boss_audio.play()
+    _play_extra_cue("boss_roar", 0.95, -5.0)
     if music_audio != null and music_audio.playing:
         if music_duck_tween != null and music_duck_tween.is_valid():
             music_duck_tween.kill()

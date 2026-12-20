@@ -159,6 +159,8 @@ func _ready() -> void:
     _build_hit_flash()
     _apply_mobile_shadow_budget()
     _play_spawn_reveal()
+    if kind in ["boss", "elite", "brute"]:
+        _play_cue("enemy_growl", -9.5)
 
 func _cache_authored_skin_meshes() -> void:
     authored_skin_meshes.clear()
@@ -266,6 +268,7 @@ func _physics_process(delta: float) -> void:
         return
     if kind == "boss" and boss_slam_clock <= 0.0 and distance < 4.6:
         _begin_telegraphed_attack(_boss_slam_windup(), target.global_position)
+        _play_cue("boss_slam", -2.0)
         boss_slam_clock = _boss_slam_cooldown()
         return
 
@@ -433,6 +436,7 @@ func _update_boss_phase() -> void:
     var next_phase := 3 if ratio <= 0.30 else (2 if ratio <= 0.65 else 1)
     if next_phase != boss_phase:
         boss_phase = next_phase
+        _play_cue("boss_roar", -3.0)
         _refresh_boss_presence_style()
         boss_phase_changed.emit(boss_phase, global_position + Vector3(0.0, 0.78, 0.0))
     else:
@@ -609,6 +613,7 @@ func _resolve_telegraphed_attack() -> void:
         charge_left = clampf(direction.length() / 9.4, 0.28, 0.72)
         charge_active = true
         charge_hit = false
+        _play_cue("enemy_charge", -4.0)
         pending_special = ""
         return
     if pending_special == "harrier_shot":
@@ -1196,6 +1201,22 @@ func _build_visual() -> void:
     eye_mat.emission_energy_multiplier = 3.0
     eye.material_override = eye_mat
     root.add_child(eye)
+
+
+func _play_cue(key: String, volume_db := -4.0) -> void:
+    var stream := DZCombatAudio.extra_stream(key)
+    if stream == null:
+        return
+    var voice := AudioStreamPlayer3D.new()
+    voice.stream = stream
+    voice.bus = "SFX"
+    voice.volume_db = volume_db
+    voice.max_distance = 26.0
+    voice.unit_size = 4.5
+    voice.position = Vector3(0.0, 1.2, 0.0)
+    add_child(voice)
+    voice.finished.connect(voice.queue_free)
+    voice.play()
 
 func _add_archetype_signature() -> void:
     if authored_visual == null:

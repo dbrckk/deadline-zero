@@ -22,6 +22,12 @@ const WEAPON_RAIL := "res://assets/generated/weapons/dz_weapon_rail.glb"
 const WEAPON_INFERNO := "res://assets/generated/weapons/dz_weapon_inferno.glb"
 const WEAPON_CRYO := "res://assets/generated/weapons/dz_weapon_cryo.glb"
 const WEAPON_ARC := "res://assets/generated/weapons/dz_weapon_arc.glb"
+const SURVIVOR_ARMOR := {
+    "rook": "res://assets/generated/actors/dz_survivor_armor_rook.glb",
+    "vesper": "res://assets/generated/actors/dz_survivor_armor_vesper.glb",
+    "anvil": "res://assets/generated/actors/dz_survivor_armor_anvil.glb",
+    "wraith": "res://assets/generated/actors/dz_survivor_armor_wraith.glb"
+}
 const ENEMY_SIGNATURES := {
     "enemy_runner_blades": "res://assets/generated/enemies/dz_enemy_runner_blades.glb",
     "enemy_brute_shoulders": "res://assets/generated/enemies/dz_enemy_brute_shoulders.glb",
@@ -752,6 +758,12 @@ static func production_material(finish: String) -> StandardMaterial3D:
             _apply_pbr_set(mat, "factory_wall", "1k", Color(0.28, 0.34, 0.40), 0.50, 0.48, 0.68)
         "gunmetal":
             _apply_pbr_set(mat, "rusty_metal_04", "1k", Color(0.25, 0.28, 0.30), 0.55, 0.46, 0.78)
+        "armor_main":
+            _apply_pbr_set(mat, "factory_wall", "1k", Color(0.30, 0.33, 0.36), 0.55, 0.48, 0.66)
+        "rubber":
+            mat.albedo_color = Color(0.040, 0.047, 0.055)
+            mat.metallic = 0.10
+            mat.roughness = 0.90
         "polymer":
             mat.albedo_color = Color(0.045, 0.055, 0.062)
             mat.metallic = 0.18
@@ -887,6 +899,17 @@ static func enemy_signature(key: String) -> Node3D:
     var path := String(ENEMY_SIGNATURES.get(key, ""))
     if path.is_empty():
         return null
+    var root := _production_asset(path)
+    if root != null:
+        for node in root.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            if mesh != null:
+                mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    return root
+
+
+static func survivor_armor(hero_id: String) -> Node3D:
+    var path := String(SURVIVOR_ARMOR.get(hero_id, SURVIVOR_ARMOR["rook"]))
     var root := _production_asset(path)
     if root != null:
         for node in root.find_children("*", "MeshInstance3D", true, false):

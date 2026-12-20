@@ -23,6 +23,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Install audio DSP dependency
+        run: python3 -m pip install --user -r tools/audio/requirements.txt
+
       - name: Generate original authored audio
         run: python3 tools/audio/generate_deadline_zero_audio.py
 

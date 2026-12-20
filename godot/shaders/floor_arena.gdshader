@@ -7,8 +7,8 @@ uniform sampler2D asphalt_arm : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D concrete_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D concrete_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D concrete_arm : filter_linear_mipmap_anisotropic, repeat_enable;
-uniform float asphalt_repeat = 11.0;
-uniform float concrete_repeat = 7.0;
+uniform float asphalt_repeat = 14.0;
+uniform float concrete_repeat = 8.0;
 uniform vec3 center_tint : source_color = vec3(0.118, 0.086, 0.067);
 uniform vec3 perimeter_tint : source_color = vec3(0.141, 0.063, 0.039);
 uniform vec3 hazard_color : source_color = vec3(1.0, 0.42, 0.08);
@@ -57,12 +57,12 @@ void fragment() {
     vec3 asphalt_arm_tex = texture(asphalt_arm, auv).rgb;
     vec3 concrete = texture(concrete_albedo, cuv).rgb;
     vec3 concrete_arm_tex = texture(concrete_arm, cuv).rgb;
-    vec3 base_surface = mix(asphalt, concrete * vec3(1.05, 1.0, 0.94), patch_mask);
+    vec3 authored_surface = mix(asphalt, concrete * vec3(1.05, 1.0, 0.94), patch_mask);
     vec3 arm = mix(asphalt_arm_tex, concrete_arm_tex, patch_mask);
 
-    float luma = dot(base_surface, vec3(0.2126, 0.7152, 0.0722));
+    float luma = dot(authored_surface, vec3(0.2126, 0.7152, 0.0722));
     float stain = fbm(uv * 3.2 + 17.0);
-    vec3 tone = base_surface * 0.38 + vec3(luma) * 0.18;
+    vec3 tone = authored_surface * 0.38 + vec3(luma) * 0.18;
     tone *= 0.93 + panel_variation * 0.07;
     tone *= 0.95 + micro_variation * 0.05;
     tone *= 1.0 - panel_edge * 0.09;
