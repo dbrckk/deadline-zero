@@ -375,6 +375,8 @@ func can_apply_upgrade(id: String) -> bool:
     if DZUpgradeCatalog.has_upgrade(id):
         if id == "multishot" and weapon_profile == "rail":
             return false
+        if DZUpgradeCatalog.is_evolution(id) and not DZUpgradeCatalog.requirements_met(id, upgrade_stacks):
+            return false
         return int(upgrade_stacks.get(id, 0)) < int(DZUpgradeCatalog.entry(id)["max_stacks"])
     if id == "multishot" and weapon_profile == "rail":
         return false
@@ -479,6 +481,8 @@ func _apply_catalog_upgrade(id: String) -> void:
                 multishot = mini(5, multishot + int(value))
             "pierce_add":
                 bonus_pierce += int(value)
+            "projectile_speed_mult":
+                projectile_speed *= value
             "burn_add":
                 burn_ratio += value
             "slow_add":

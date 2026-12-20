@@ -83,6 +83,24 @@ const UPGRADES := {
     "shock_dash": {
         "title": "SHOCKWAVE DRIVE", "detail": "Dash ends in a stunning blast", "family": "MOBILITY",
         "rarity": "epic", "max_stacks": 2, "mods": {"dash_shock_damage_add": 16.0, "dash_shock_stun_add": 0.55}
+    },
+    "storm_cyclone": {
+        "title": "CYCLONE BREACH", "detail": "EVOLUTION // AP Rounds + Split Barrel maxed: +2 pierce, +30% damage, +15% projectile speed",
+        "family": "EVOLUTION", "rarity": "epic", "max_stacks": 1, "kind": "evolution",
+        "requires": {"multishot": 2, "pierce": 3},
+        "mods": {"damage_mult": 1.30, "pierce_add": 2, "projectile_speed_mult": 1.15}
+    },
+    "absolute_zero": {
+        "title": "ABSOLUTE ZERO", "detail": "EVOLUTION // Incendiary + Cryo maxed: burning frost bursts, stronger slow and splash",
+        "family": "EVOLUTION", "rarity": "epic", "max_stacks": 1, "kind": "evolution",
+        "requires": {"incendiary": 2, "cryo": 2},
+        "mods": {"burn_add": 0.20, "slow_add": 0.10, "slow_duration_add": 0.6, "splash_ratio_add": 0.15, "splash_radius_add": 0.4}
+    },
+    "arc_breaker": {
+        "title": "ARC BREAKER", "detail": "EVOLUTION // Shockwave Drive + Servo Sprint maxed: dash blast hits harder and recharges faster",
+        "family": "EVOLUTION", "rarity": "epic", "max_stacks": 1, "kind": "evolution",
+        "requires": {"shock_dash": 2, "dash_servo": 3},
+        "mods": {"dash_shock_damage_add": 24.0, "dash_shock_stun_add": 0.4, "dash_cooldown_mult": 0.80}
     }
 }
 
@@ -118,7 +136,19 @@ static func presentation(id: String, affinity: String) -> Dictionary:
         return {}
     data["id"] = id
     data["boosted"] = String(data["family"]) == affinity and affinity != ""
+    data["evolution"] = is_evolution(id)
     return data
+
+static func is_evolution(id: String) -> bool:
+    return String((UPGRADES.get(id, {}) as Dictionary).get("kind", "")) == "evolution"
+
+static func requirements_met(id: String, stacks: Dictionary) -> bool:
+    var data: Dictionary = UPGRADES.get(id, {})
+    var requires: Dictionary = data.get("requires", {})
+    for req in requires:
+        if int(stacks.get(req, 0)) < int(requires[req]):
+            return false
+    return true
 
 static func roll_choices(level: int, rng: RandomNumberGenerator, stacks: Dictionary, affinity: String, count := 3) -> Array:
     var ids: Array = []
@@ -126,6 +156,12 @@ static func roll_choices(level: int, rng: RandomNumberGenerator, stacks: Diction
     for id in UPGRADES:
         var data: Dictionary = UPGRADES[id]
         if int(stacks.get(id, 0)) >= int(data["max_stacks"]):
+            continue
+        if is_evolution(id):
+            if not requirements_met(id, stacks):
+                continue
+            ids.append(id)
+            weights.append(10000.0)
             continue
         var rarity := String(data["rarity"])
         var weight := float(RARITY_WEIGHT[rarity])
