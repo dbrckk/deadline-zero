@@ -22,6 +22,18 @@ var diorama_ring_material: StandardMaterial3D
 var diorama_floor_material: StandardMaterial3D
 var diorama_signature := ""
 var diorama_clock := 0.0
+var stats_label: Label
+var settings_button: Button
+var settings_overlay: Control
+var settings_panel: PanelContainer
+var camp_settings: Dictionary = {}
+var camp_settings_path := "user://deadline-zero-settings.cfg"
+var backdrop_material: ShaderMaterial
+var camp_ambience: AudioStreamPlayer
+var camp_ui_player: AudioStreamPlayer
+
+const DIORAMA_SIZE := 208
+const BRIEFING_MIN_HEIGHT := 250
 
 const BACKGROUND := Color(0.020, 0.031, 0.042)
 const ACCENT_CYAN := Color(0.18, 0.82, 1.0)
@@ -31,6 +43,7 @@ const TEXT_MUTED := Color(0.52, 0.64, 0.72)
 
 func _ready() -> void:
     profile = DZSaveProfile.load_profile()
+    camp_settings = DZGameSettings.load_settings(camp_settings_path)
     var now := int(Time.get_unix_time_from_system())
     var idle_scrap := DZMetaProgression.grant_idle(profile, now)
     if idle_scrap > 0:
@@ -39,13 +52,13 @@ func _ready() -> void:
             status_message = "SAVE FAILED"
     _ensure_home_audio_buses()
     _build()
+    _build_settings_overlay()
+    _apply_camp_audio_settings()
+    _start_camp_audio()
     _refresh()
 
 func _ensure_home_audio_buses() -> void:
-    for bus_name in ["SFX", "Music"]:
-        if AudioServer.get_bus_index(bus_name) < 0:
-            AudioServer.add_bus()
-            AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
+    DZAudioMix.ensure_buses()
 
 func _process(delta: float) -> void:
     if diorama_actor == null or not is_instance_valid(diorama_actor):
@@ -64,9 +77,11 @@ func _notification(what: int) -> void:
 func _build() -> void:
     var bg := ColorRect.new()
     bg.name = "CampBackground"
-    bg.color = BACKGROUND
     bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
     bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    backdrop_material = ShaderMaterial.new()
+    backdrop_material.shader = load("res://shaders/home_backdrop.gdshader")
+    bg.material = backdrop_material
     add_child(bg)
 
     var top_rule := ColorRect.new()
@@ -122,6 +137,15 @@ func _build() -> void:
     scrap_panel.add_child(scrap_label)
     header.add_child(scrap_panel)
 
+    settings_button = Button.new()
+    settings_button.name = "SettingsButton"
+    settings_button.text = "SETTINGS"
+    settings_button.custom_minimum_size = Vector2(104, 44)
+    settings_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    _style_button(settings_button, Color(0.34, 0.72, 0.86), 44.0, 13)
+    settings_button.pressed.connect(_toggle_settings)
+    header.add_child(settings_button)
+
     var tabs := HBoxContainer.new()
     tabs.add_theme_constant_override("separation", 10)
     column.add_child(tabs)
@@ -139,21 +163,30 @@ func _build() -> void:
         tab_buttons[tab_id] = tab
         tabs.add_child(tab)
 
+    stats_label = Label.new()
+    stats_label.name = "CampStatsLabel"
+    stats_label.add_theme_font_size_override("font_size", 14)
+    stats_label.add_theme_color_override("font_color", Color(0.68, 0.80, 0.88))
+    stats_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    column.add_child(stats_label)
+
     var content_slot := VBoxContainer.new()
     content_slot.size_flags_vertical = Control.SIZE_EXPAND_FILL
-    content_slot.alignment = BoxContainer.ALIGNMENT_CENTER
+    content_slot.alignment = BoxContainer.ALIGNMENT_BEGIN
     content_slot.add_theme_constant_override("separation", 14)
     column.add_child(content_slot)
 
     card_list = VBoxContainer.new()
     card_list.name = "CardList"
     card_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    card_list.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
     card_list.add_theme_constant_override("separation", 10)
     content_slot.add_child(card_list)
 
     briefing_panel = PanelContainer.new()
     briefing_panel.name = "BriefingPanel"
-    briefing_panel.custom_minimum_size = Vector2(0, 190)
+    briefing_panel.custom_minimum_size = Vector2(0, BRIEFING_MIN_HEIGHT)
+    briefing_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
     content_slot.add_child(briefing_panel)
     var briefing_row := HBoxContainer.new()
     briefing_row.add_theme_constant_override("separation", 12)
@@ -161,6 +194,7 @@ func _build() -> void:
     _build_diorama_panel(briefing_row)
     var briefing_box := VBoxContainer.new()
     briefing_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    briefing_box.alignment = BoxContainer.ALIGNMENT_CENTER
     briefing_box.add_theme_constant_override("separation", 5)
     briefing_row.add_child(briefing_box)
     var briefing_kicker := Label.new()
@@ -177,6 +211,13 @@ func _build() -> void:
     briefing_body.add_theme_color_override("font_color", Color(0.70, 0.81, 0.88))
     briefing_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     briefing_box.add_child(briefing_body)
+    var briefing_hint := Label.new()
+    briefing_hint.name = "BriefingHint"
+    briefing_hint.text = "HOLD THE LINE UNTIL BOSS CONTACT // DRAG TO MOVE, AUTO-FIRE LOCKS NEAREST THREAT"
+    briefing_hint.add_theme_font_size_override("font_size", 11)
+    briefing_hint.add_theme_color_override("font_color", Color(0.42, 0.66, 0.78))
+    briefing_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    briefing_box.add_child(briefing_hint)
 
     status_label = Label.new()
     status_label.custom_minimum_size = Vector2(0, 32)
@@ -306,6 +347,7 @@ func _build_weapon_cards() -> void:
 
 func _refresh_controls() -> void:
     scrap_label.text = "SCRAP %d" % int(profile.get("scrap", 0))
+    stats_label.text = _camp_stats_text()
     _refresh_briefing()
     status_label.text = status_message
     status_label.add_theme_color_override(
@@ -313,6 +355,7 @@ func _refresh_controls() -> void:
         ACCENT_DANGER if status_message.contains("FAILED") else TEXT_MUTED
     )
     _refresh_diorama()
+    _refresh_camp_ambience()
     upgrade_button.visible = active_tab in ["heroes", "weapons"]
     if not upgrade_button.visible:
         return
@@ -330,7 +373,7 @@ func _refresh_controls() -> void:
 func _build_diorama_panel(parent: HBoxContainer) -> void:
     var frame := PanelContainer.new()
     frame.name = "SurvivorDioramaFrame"
-    frame.custom_minimum_size = Vector2(160, 160)
+    frame.custom_minimum_size = Vector2(DIORAMA_SIZE + 12, DIORAMA_SIZE + 12)
     frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     frame.add_theme_stylebox_override(
         "panel", _style_box(Color(0.010, 0.022, 0.032, 0.98), Color(0.18, 0.82, 1.0, 0.55), 1, 6)
@@ -347,7 +390,7 @@ func _build_diorama_panel(parent: HBoxContainer) -> void:
     container.name = "DioramaViewportContainer"
     container.stretch = true
     container.stretch_shrink = 1
-    container.custom_minimum_size = Vector2(152, 152)
+    container.custom_minimum_size = Vector2(DIORAMA_SIZE, DIORAMA_SIZE)
     container.mouse_filter = Control.MOUSE_FILTER_IGNORE
     frame_margin.add_child(container)
 
@@ -356,7 +399,7 @@ func _build_diorama_panel(parent: HBoxContainer) -> void:
     diorama_viewport.own_world_3d = true
     diorama_viewport.transparent_bg = false
     diorama_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-    diorama_viewport.size = Vector2i(152, 152)
+    diorama_viewport.size = Vector2i(DIORAMA_SIZE, DIORAMA_SIZE)
     container.add_child(diorama_viewport)
 
     diorama_world = Node3D.new()
@@ -521,13 +564,175 @@ func _refresh_briefing() -> void:
         mastery_suffix
     ]
 
+func _camp_stats_text() -> String:
+    var cleared: Array = profile.get("cleared_stages", [])
+    var best_runs: Dictionary = profile.get("best_runs", {})
+    var total_kills := 0
+    var best_clear := 0.0
+    for stage_key in best_runs:
+        if not best_runs[stage_key] is Dictionary:
+            continue
+        var rec: Dictionary = best_runs[stage_key]
+        total_kills += maxi(0, int(rec.get("kills", 0)))
+        if bool(rec.get("won", false)):
+            var t := float(rec.get("time_sec", 0.0))
+            if t > 0.0 and (best_clear <= 0.0 or t < best_clear):
+                best_clear = t
+    var best_text := "--:--" if best_clear <= 0.0 else "%02d:%02d" % [int(best_clear) / 60, int(best_clear) % 60]
+    return "SECTORS %d/%d  ·  BEST CLEAR %s  ·  TOTAL KILLS %d" % [
+        cleared.size(), DZStageCatalog.ordered_ids().size(), best_text, total_kills
+    ]
+
+func _apply_camp_audio_settings() -> void:
+    DZAudioMix.ensure_buses()
+    _set_camp_bus("Master", float(camp_settings.get("master_volume", 0.85)))
+    _set_camp_bus("SFX", float(camp_settings.get("sfx_volume", 0.90)))
+    _set_camp_bus("Music", float(camp_settings.get("music_volume", 0.62)))
+
+func _set_camp_bus(bus_name: String, value: float) -> void:
+    var bus_index := AudioServer.get_bus_index(bus_name)
+    if bus_index < 0:
+        return
+    var linear := clampf(value, 0.0, 1.0)
+    AudioServer.set_bus_volume_db(bus_index, -80.0 if linear <= 0.0 else linear_to_db(linear))
+
+func _toggle_settings() -> void:
+    if settings_overlay == null:
+        return
+    settings_overlay.visible = not settings_overlay.visible
+    _play_camp_click()
+
+func _close_settings() -> void:
+    if settings_overlay != null:
+        settings_overlay.visible = false
+    _play_camp_click()
+
+func _on_camp_setting_changed(value, key: String) -> void:
+    camp_settings[key] = value
+    DZGameSettings.save(camp_settings_path, camp_settings)
+    _apply_camp_audio_settings()
+
+func _build_settings_overlay() -> void:
+    settings_overlay = Control.new()
+    settings_overlay.name = "CampSettingsOverlay"
+    settings_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    settings_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+    settings_overlay.visible = false
+    add_child(settings_overlay)
+
+    var scrim := ColorRect.new()
+    scrim.name = "CampSettingsScrim"
+    scrim.color = Color(0.002, 0.006, 0.010, 0.72)
+    scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    settings_overlay.add_child(scrim)
+
+    settings_panel = PanelContainer.new()
+    settings_panel.name = "CampSettingsPanel"
+    settings_panel.set_anchors_preset(Control.PRESET_CENTER)
+    settings_panel.position = Vector2(-310, -270)
+    settings_panel.size = Vector2(620, 540)
+    settings_panel.add_theme_stylebox_override(
+        "panel", _style_box(Color(0.018, 0.028, 0.038, 0.99), Color(0.20, 0.78, 1.0, 0.72), 2, 12)
+    )
+    settings_overlay.add_child(settings_panel)
+
+    var box := VBoxContainer.new()
+    box.add_theme_constant_override("separation", 10)
+    settings_panel.add_child(box)
+    var title := Label.new()
+    title.text = "FIELD SETTINGS"
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    title.add_theme_font_size_override("font_size", 26)
+    title.add_theme_color_override("font_color", Color(0.72, 0.92, 1.0))
+    box.add_child(title)
+
+    for spec in [
+        ["master_volume", "MASTER VOLUME"], ["sfx_volume", "SFX VOLUME"], ["music_volume", "MUSIC VOLUME"]
+    ]:
+        var key := String(spec[0])
+        var label := Label.new()
+        label.text = String(spec[1])
+        label.add_theme_font_size_override("font_size", 14)
+        box.add_child(label)
+        var slider := HSlider.new()
+        slider.name = "Camp_%s" % key
+        slider.min_value = 0.0
+        slider.max_value = 1.0
+        slider.step = 0.05
+        slider.value = float(camp_settings.get(key, DZGameSettings.DEFAULTS[key]))
+        slider.custom_minimum_size = Vector2(520, 44)
+        slider.value_changed.connect(_on_camp_setting_changed.bind(key))
+        box.add_child(slider)
+
+    for spec in [
+        ["haptics_enabled", "HAPTICS"], ["reduced_flashes", "REDUCED FLASHES"],
+        ["camera_shake_enabled", "CAMERA SHAKE"], ["hit_stop_enabled", "HIT STOP"]
+    ]:
+        var key := String(spec[0])
+        var toggle := CheckButton.new()
+        toggle.name = "Camp_%s" % key
+        toggle.text = String(spec[1])
+        toggle.button_pressed = bool(camp_settings.get(key, DZGameSettings.DEFAULTS[key]))
+        toggle.custom_minimum_size = Vector2(520, 44)
+        toggle.toggled.connect(_on_camp_setting_changed.bind(key))
+        box.add_child(toggle)
+
+    var close_button := Button.new()
+    close_button.name = "CampSettingsClose"
+    close_button.text = "CLOSE"
+    close_button.custom_minimum_size = Vector2(520, 54)
+    _style_button(close_button, ACCENT_CYAN, 54.0, 18)
+    close_button.pressed.connect(_close_settings)
+    box.add_child(close_button)
+
+func _start_camp_audio() -> void:
+    camp_ambience = AudioStreamPlayer.new()
+    camp_ambience.name = "CampAmbience"
+    camp_ambience.bus = "SFX"
+    camp_ambience.volume_db = -14.0
+    add_child(camp_ambience)
+    camp_ui_player = AudioStreamPlayer.new()
+    camp_ui_player.name = "CampUiPlayer"
+    camp_ui_player.bus = "UI"
+    camp_ui_player.volume_db = -11.0
+    add_child(camp_ui_player)
+
+func _refresh_camp_ambience() -> void:
+    if profile.is_empty():
+        return
+    var stage_id := String(profile.get("selected_stage", DZStageCatalog.first_id()))
+    var stage := DZStageCatalog.stage(stage_id)
+    var accent: Color = stage.get("ui_accent", ACCENT_CYAN)
+    if backdrop_material != null:
+        backdrop_material.set_shader_parameter("accent", accent)
+        backdrop_material.set_shader_parameter("background", stage.get("background", BACKGROUND))
+        backdrop_material.set_shader_parameter("fog_color", stage.get("fog", Color(0.08, 0.16, 0.20)))
+    if camp_ambience == null:
+        return
+    var stream := DZCombatAudio.ambience_stream(stage_id)
+    if stream != null and camp_ambience.stream != stream:
+        camp_ambience.stream = stream
+        camp_ambience.play()
+
+func _play_camp_click() -> void:
+    if camp_ui_player == null:
+        return
+    var stream := DZCombatAudio.ui_stream("upgrade_confirm")
+    if stream == null:
+        return
+    camp_ui_player.stream = stream
+    camp_ui_player.pitch_scale = 1.06
+    camp_ui_player.play()
+
 func _select_tab(tab_id: String) -> void:
     if not ["stages", "heroes", "weapons"].has(tab_id):
         return
+    _play_camp_click()
     active_tab = tab_id
     _refresh()
 
 func _select_stage(stage_to_select: String) -> void:
+    _play_camp_click()
     var cleared: Array = profile["cleared_stages"]
     if not DZStageCatalog.is_unlocked(stage_to_select, cleared):
         var ordered: Array = DZStageCatalog.ordered_ids()
@@ -545,6 +750,7 @@ func _select_stage(stage_to_select: String) -> void:
     _refresh()
 
 func _choose_loadout(kind: String, item_id: String) -> void:
+    _play_camp_click()
     var is_hero := kind == "hero"
     var unlocked_key := "unlocked_heroes" if is_hero else "unlocked_weapons"
     var selected_key := "selected_hero" if is_hero else "selected_weapon"
@@ -566,6 +772,7 @@ func _choose_loadout(kind: String, item_id: String) -> void:
     _refresh()
 
 func _upgrade_selected() -> void:
+    _play_camp_click()
     var is_hero := active_tab == "heroes"
     var kind := "hero" if is_hero else "weapon"
     var selected_id := String(profile["selected_hero"]) if is_hero else String(profile["selected_weapon"])
@@ -591,6 +798,7 @@ func _deploy() -> void:
         status_message = "SAVE FAILED"
         _refresh()
         return
+    _play_camp_click()
     DZRunSession.begin(profile)
     get_tree().change_scene_to_file("res://scenes/Main.tscn")
 
@@ -605,9 +813,9 @@ func _make_card(text: String, accent: Color, selected: bool, locked: bool) -> Bu
     button.text = text
     button.alignment = HORIZONTAL_ALIGNMENT_LEFT
     button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    button.custom_minimum_size = Vector2(0, 94)
+    button.custom_minimum_size = Vector2(0, 84)
     button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    button.add_theme_font_size_override("font_size", 18)
+    button.add_theme_font_size_override("font_size", 17)
     _style_card(button, accent, selected, locked)
     return button
 
