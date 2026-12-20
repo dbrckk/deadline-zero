@@ -52,6 +52,7 @@ var game_over_panel: PanelContainer
 var game_over_scrim: ColorRect
 var game_over_title: Label
 var game_over_note: Label
+var game_over_unlock: Label
 var game_over_summary: Label
 var low_health_panel: PanelContainer
 var low_health_label: Label
@@ -451,8 +452,10 @@ func show_game_over(kills: int, level: int, elapsed: float) -> void:
     game_over_panel.visible = true
 
 func show_run_result(won: bool, kills: int, level: int, elapsed: float, scrap: int = 0,
-        new_best: bool = false, best_record: Dictionary = {}) -> void:
+        new_best: bool = false, best_record: Dictionary = {}, unlock_title: String = "") -> void:
     show_game_over(kills, level, elapsed)
+    if game_over_unlock != null:
+        game_over_unlock.visible = false
     game_over_note.add_theme_font_size_override("font_size", 12)
     game_over_note.modulate = Color(0.44, 0.55, 0.62)
     if won:
@@ -478,6 +481,14 @@ func show_run_result(won: bool, kills: int, level: int, elapsed: float, scrap: i
             game_over_note.text = "%s  ·  +%d SCRAP" % [record_text, scrap]
         else:
             game_over_note.text = record_text
+    if not unlock_title.is_empty() and game_over_unlock != null:
+        if unlock_title.begins_with("CAMPAIGN COMPLETE"):
+            game_over_unlock.text = unlock_title
+            game_over_unlock.modulate = Color(0.46, 1.0, 0.78, 1.0)
+        else:
+            game_over_unlock.text = "NEXT SECTOR UNLOCKED  //  %s" % unlock_title
+            game_over_unlock.modulate = Color(0.46, 0.92, 1.0, 1.0)
+        game_over_unlock.visible = true
 
 func set_wave_phase(phase_text: String) -> void:
     if wave_phase_label == null or phase_text == current_wave_phase_text:
@@ -1093,6 +1104,15 @@ func _build() -> void:
     game_over_note.add_theme_font_size_override("font_size", 12)
     game_over_note.modulate = Color(0.44, 0.55, 0.62)
     game_over_box.add_child(game_over_note)
+
+    game_over_unlock = Label.new()
+    game_over_unlock.name = "GameOverUnlock"
+    game_over_unlock.text = ""
+    game_over_unlock.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    game_over_unlock.add_theme_font_size_override("font_size", 15)
+    game_over_unlock.modulate = Color(0.46, 0.92, 1.0, 1.0)
+    game_over_unlock.visible = false
+    game_over_box.add_child(game_over_unlock)
 
     var restart_button := Button.new()
     restart_button.name = "RestartButton"
