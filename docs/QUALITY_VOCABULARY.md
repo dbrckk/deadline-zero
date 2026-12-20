@@ -97,6 +97,10 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
   manche (28 s puis toutes les 46 s) entre par les bords, plafonnée par `max_enemies` ; le bandeau
   annonce `SECTOR SURGE // <trait>` + `SURGE INBOUND // PRIORITY PACK` pendant 2,4 s avec corne
   montante dédiée (`ui_surge.wav`) et micro-kick. Une vague thématique annoncée, jamais un spawn silencieux.
+- **Beat de victoire** : à la mort du boss, le combat se fige 1,05 s avant l’écran de résultat ;
+  le bandeau passe en `THREAT NEUTRALIZED // PRESSURE DROPPING` / `PRESSURE RELIEF`, la musique
+  redescend, la caméra s’incline brièvement vers le point de mort pour laisser jouer burst et
+  dissolution, puis la modale de résultat arrive. Jamais de résultat qui coupe l’impact final.
 - **Maîtrise d’arme** : au niveau maximal, l’arme gagne un nom de maîtrise, un bonus
   comportemental clair (percement, pellet, chaîne, gel, blast) affiché au camp et un accent
   émissif renforcé en jeu ; ce n’est pas un simple +chiffre.
@@ -185,3 +189,4 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - [x] Surges de secteur : 28 s puis toutes les 46 s avant le boss, 3 ennemis signature par manche (`runner/charger/harrier`, `charger/charger/brute`, `regenerator/regenerator/harrier`, `elite/harrier/charger`), bandeau `SECTOR SURGE // <trait>` + sous-titre `SURGE INBOUND // PRIORITY PACK` 2,4 s, corne montante dédiée `ui_surge.wav` (pack 23 WAV) et micro-kick, plafond `max_enemies` respecté.
 - [x] Déblocage de secteur sur le résultat : `NEXT SECTOR UNLOCKED // CINDER FOUNDRY`, `REACTOR CORE`, `DROWNED RELAY`, puis `CAMPAIGN COMPLETE // ALL SECTORS SECURED` ; ligne cyan/menthe 15 px coexistante avec `NEW BEST` ambre sans chevauchement.
 - [x] Diorama de camp : cadre 160×160 PBR-adjacent (plateau 2 niveaux, contact shadow, anneau fin, key/rim lights secteur), vrai `DZPlayer` configuré (kit + arme + maîtrise), balayage 3/4, mise à jour au changement de loadout/stage ; aucun shadow-caster dans le SubViewport.
+- [x] Beat de victoire : 1,05 s de combat figé après la mort du boss (joueur/ennemis/projectiles/dangers), bandeau `THREAT NEUTRALIZED // PRESSURE DROPPING` + `PRESSURE RELIEF`, relief timer ≥ 1,95 s, focus caméra doux (0,56 vers le point de mort, FOV +3,4°), HUD mis à jour, puis résultat/déblocage/record ; `current_boss` libéré géré proprement.
