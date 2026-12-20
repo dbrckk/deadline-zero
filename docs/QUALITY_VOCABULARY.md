@@ -65,6 +65,9 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
   géométrie de la zone reste fixe après le lancement pour qu’un déplacement latéral soit juste.
 - **Récompense lisible** : le joueur voit immédiatement ce qu’il a gagné (XP, scrap, choix
   d’amélioration, déblocage) et pourquoi cela compte.
+- **Pickup lisible** : un objet ramassable a une forme, une couleur et un halo qui disent sa
+  fonction en moins d’une seconde ; il glisse vers le joueur quand il est proche et ne se
+  consume pas à pleine santé.
 - **Choix significatif** : trois options distinctes en famille et en effet, avec un coût ou un
   arbitrage ; pas trois variantes du même chiffre.
 - **Montée de pression** : densité, vitesse, élites et palette évoluent avec le temps ; les
@@ -127,3 +130,4 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - [x] Pools de lumière et lampes périphériques teintés par l'accent de manche (cyan, ambre, vert).
 - [x] Ennemis Reactor Core décalés vers magenta/violet avec rim renforcé pour éviter le vert-sur-vert.
 - [x] Accents d'armure et émission d'arête du survivant renforcés pour la silhouette.
+- [x] Medkit 3D partagé (croix émissive, halo, caisse PBR) lâché par les gros ennemis quand le survivant est blessé, avec soin +22 HP, toast HUD et flash vert de la barre de vie.
