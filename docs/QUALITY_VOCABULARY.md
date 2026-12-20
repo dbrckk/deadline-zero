@@ -88,6 +88,10 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - **Renfort de phase** : chaque transition de boss (II, III) ajoute une petite escouade propre au
   secteur (coureurs, chargeurs, harriers, régénérateurs), plafonnée par le budget d’ennemis et
   annoncée par le burst de phase ; jamais un mur d’adds sans signal.
+- **Surge de secteur** : avant le boss, une escouade de trois archétypes signature du trait de
+  manche (28 s puis toutes les 46 s) entre par les bords, plafonnée par `max_enemies` ; le bandeau
+  annonce `SECTOR SURGE // <trait>` + `SURGE INBOUND // PRIORITY PACK` pendant 2,4 s avec cue
+  grave et micro-kick. Une vague thématique annoncée, jamais un spawn silencieux.
 - **Maîtrise d’arme** : au niveau maximal, l’arme gagne un nom de maîtrise, un bonus
   comportemental clair (percement, pellet, chaîne, gel, blast) affiché au camp et un accent
   émissif renforcé en jeu ; ce n’est pas un simple +chiffre.
@@ -170,3 +174,4 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - [x] Cues de danger/chaîne : `ui_hazard_warning.wav` (double bip), `ui_hazard_blast.wav` (grondement grave), `ui_chain.wav` (ping métallique de palier) ; pack porté à 22 WAV, routés en 3D pour les vents et en UI pour la chaîne.
 - [x] Quatre améliorations de mobilité/survie : `SERVO SPRINT` (cooldown dash -15 %), `SALVAGE SIPHON` (+1 PV par kill), `TRAUMA KIT` (medkits +30 %), `SHOCKWAVE DRIVE` (blast étourdissant en fin de dash, 16 dégâts + 0,55 s) — 20 entrées au catalogue, glyphes et couleurs propres vérifiés à 720×1280.
 - [x] Landmarks Quarantine Yard : quatre `QuarantineCheckpoint` PBR (`factory_wall`) avec bunker blindé, bande de danger ambre, mât, deux projecteurs cyan + deux balises de toit et pointe de signal ; HUD/noms hors compteurs du test d'environnement, aucun shadow-caster, matériaux partagés.
+- [x] Surges de secteur : 28 s puis toutes les 46 s avant le boss, 3 ennemis signature par manche (`runner/charger/harrier`, `charger/charger/brute`, `regenerator/regenerator/harrier`, `elite/harrier/charger`), bandeau `SECTOR SURGE // <trait>` + sous-titre `SURGE INBOUND // PRIORITY PACK` 2,4 s, cue grave et micro-kick, plafond `max_enemies` respecté.
