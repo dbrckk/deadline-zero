@@ -9,6 +9,10 @@ var spawn_clock := 0.0
 var next_boss_time := 75.0
 var boss_banner_timer := 0.0
 var boss_defeat_relief_left := 0.0
+var victory_pending := false
+var victory_beat_left := 0.0
+var victory_focus_position := Vector3.ZERO
+var victory_focus_valid := false
 var sector_surge_clock := SECTOR_SURGE_FIRST_DELAY
 var sector_surge_banner_left := 0.0
 var max_enemies := 110
@@ -108,6 +112,7 @@ const MUSIC_PRESSURE_BREACH_DB := -48.0
 const MUSIC_PRESSURE_BOSS_DB := -11.0
 const MUSIC_PRESSURE_RELIEF_DB := -34.0
 const BOSS_DEFEAT_RELIEF_DURATION := 2.2
+const VICTORY_BEAT_SECONDS := 1.05
 const MUSIC_GAME_OVER_DB := -32.0
 const SPAWN_ARENA_HALF_EXTENT := 34.0
 const THREAT_INDICATOR_REFRESH_INTERVAL := 0.10
@@ -232,7 +237,16 @@ func _process(delta: float) -> void:
         var desired := player.global_position + Vector3(0.0, CAMERA_BASE_HEIGHT, CAMERA_BASE_TRAIL) + movement_look_ahead * 0.42
         var target_fov := CAMERA_BASE_FOV
 
-        if boss_reveal_left > 0.0 and boss_reveal_target != null and is_instance_valid(boss_reveal_target) and not boss_reveal_target.dead:
+        if victory_pending and victory_focus_valid and victory_beat_left > 0.0:
+            boss_reveal_left = 0.0
+            boss_reveal_target = null
+            var victory_progress: float = 1.0 - clampf(victory_beat_left / VICTORY_BEAT_SECONDS, 0.0, 1.0)
+            var victory_envelope: float = sin(victory_progress * PI)
+            var victory_midpoint: Vector3 = player.global_position.lerp(victory_focus_position, 0.56)
+            focus_point = focus_point.lerp(victory_midpoint + Vector3(0.0, 0.66, 0.0), victory_envelope * 0.82)
+            desired = desired.lerp(victory_midpoint + Vector3(0.0, 17.4, 12.4), victory_envelope * 0.50)
+            target_fov = CAMERA_BASE_FOV + 3.4 * victory_envelope
+        elif boss_reveal_left > 0.0 and boss_reveal_target != null and is_instance_valid(boss_reveal_target) and not boss_reveal_target.dead:
             boss_reveal_left = max(0.0, boss_reveal_left - delta)
             var normalized: float = clampf(boss_reveal_left / BOSS_REVEAL_DURATION, 0.0, 1.0)
             var envelope: float = sin((1.0 - normalized) * PI)
@@ -396,8 +410,19 @@ func _physics_process(delta: float) -> void:
         spawn_clock = 999.0
         boss_banner_timer = 3.2
         _spawn_enemy(String(stage["boss_kind"]))
-    if stage_boss_spawned and current_boss != null and current_boss.dead:
-        _finish_run(true)
+    if victory_pending:
+        victory_beat_left = maxf(0.0, victory_beat_left - delta)
+        if victory_beat_left <= 0.0:
+            _finish_run(true)
+        return
+    if stage_boss_spawned and current_boss != null and is_instance_valid(current_boss) and current_boss.dead:
+        victory_pending = true
+        victory_beat_left = maxf(0.0, VICTORY_BEAT_SECONDS - delta)
+        victory_focus_position = current_boss.global_position
+        victory_focus_valid = true
+        _begin_victory_beat()
+        if victory_beat_left <= 0.0:
+            _finish_run(true)
         return
 
     if not stage_boss_spawned:
@@ -593,6 +618,15 @@ func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
         impact_fov_pulse = maxf(impact_fov_pulse, 0.82 if phase == 2 else 1.15)
         camera_kick = maxf(camera_kick, 0.095 if phase == 2 else 0.125)
     _spawn_boss_phase_adds(phase)
+
+func _begin_victory_beat() -> void:
+    boss_banner_timer = 0.0
+    boss_defeat_relief_left = maxf(boss_defeat_relief_left, VICTORY_BEAT_SECONDS + 0.90)
+    _freeze_combat()
+    if hud != null:
+        hud.set_progress(xp, xp_next, level, kills, elapsed, get_tree().get_node_count_in_group("enemies"))
+        hud.set_wave(_wave_name())
+        hud.set_wave_phase(_wave_phase_text())
 
 func _trigger_sector_surge() -> void:
     if game_over or player == null or stage_boss_spawned:
@@ -900,6 +934,9 @@ func _finish_run(won: bool) -> void:
     impact_fov_pulse = 0.0
     boss_reveal_left = 0.0
     boss_reveal_target = null
+    victory_pending = false
+    victory_beat_left = 0.0
+    victory_focus_valid = false
     game_over = true
     run_won = won
     _play_ui_audio("level_up" if won else "game_over")
