@@ -153,7 +153,7 @@ func _build() -> void:
     column.add_child(tabs)
 
     var tab_group := ButtonGroup.new()
-    for entry in [["stages", "STAGES"], ["heroes", "SURVIVORS"], ["weapons", "WEAPONS"]]:
+    for entry in [["stages", "STAGES"], ["heroes", "SURVIVORS"], ["weapons", "WEAPONS"], ["codex", "CODEX"]]:
         var tab_id := String(entry[0])
         var tab := Button.new()
         tab.name = "Tab_%s" % tab_id
@@ -261,6 +261,8 @@ func _refresh_cards() -> void:
             _build_hero_cards()
         "weapons":
             _build_weapon_cards()
+        "codex":
+            _build_codex_cards()
 
 func _build_stage_cards() -> void:
     var ordered: Array = DZStageCatalog.ordered_ids()
@@ -352,9 +354,130 @@ func _build_weapon_cards() -> void:
         button.pressed.connect(_choose_loadout.bind("weapon", weapon_key))
         card_list.add_child(button)
 
+func _build_codex_cards() -> void:
+    var heading := VBoxContainer.new()
+    heading.add_theme_constant_override("separation", 2)
+    var title := Label.new()
+    title.text = "EVOLUTION CODEX"
+    title.add_theme_font_size_override("font_size", 22)
+    title.add_theme_color_override("font_color", Color(1.0, 0.82, 0.36))
+    heading.add_child(title)
+    var subtitle := Label.new()
+    subtitle.text = "COMBINE TWO UPGRADE TYPES TO FORGE A LEGENDARY WEAPON PROTOCOL"
+    subtitle.add_theme_font_size_override("font_size", 12)
+    subtitle.add_theme_color_override("font_color", Color(0.52, 0.74, 0.84))
+    heading.add_child(subtitle)
+    card_list.add_child(heading)
+
+    var accent := Color(1.0, 0.78, 0.22)
+    for raw_id in DZUpgradeCatalog.UPGRADES:
+        var id := String(raw_id)
+        if not DZUpgradeCatalog.is_evolution(id):
+            continue
+        var data: Dictionary = DZUpgradeCatalog.UPGRADES[id]
+        var requirements: Array = []
+        var requires: Dictionary = data.get("requires", {})
+        for raw_requirement in requires:
+            var requirement_id := String(raw_requirement)
+            var requirement: Dictionary = DZUpgradeCatalog.UPGRADES.get(requirement_id, {})
+            requirements.append("%s  x%d" % [
+                String(requirement.get("title", requirement_id)),
+                int(requirement.get("max_stacks", requires[requirement_id]))
+            ])
+        var effect_text := String(data.get("detail", ""))
+        effect_text = effect_text.replace("EVOLUTION // ", "")
+        var marker := effect_text.find("maxed: ")
+        if marker >= 0:
+            effect_text = effect_text.substr(marker + 7)
+        var detail := "REQUIRES  %s\nEFFECT  %s" % [
+            "  +  ".join(requirements), effect_text
+        ]
+        card_list.add_child(_make_codex_card(String(data["title"]), detail, accent))
+
+    var note := PanelContainer.new()
+    var note_style := _style_box(
+        Color(0.028, 0.040, 0.050, 0.96), Color(0.34, 0.72, 0.86, 0.30), 1, 10
+    )
+    note_style.border_width_left = 3
+    note.add_theme_stylebox_override("panel", note_style)
+    var note_label := Label.new()
+    note_label.text = "FIELD NOTE\nReach LV 5 with any weapon, max both required upgrades, then take the glowing EVOLUTION card at the next level-up."
+    note_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    note_label.add_theme_font_size_override("font_size", 13)
+    note_label.add_theme_color_override("font_color", Color(0.64, 0.82, 0.90))
+    note.add_child(note_label)
+    card_list.add_child(note)
+
+    var mastery_heading := Label.new()
+    mastery_heading.text = "WEAPON MASTERY CODEX"
+    mastery_heading.add_theme_font_size_override("font_size", 16)
+    mastery_heading.add_theme_color_override("font_color", Color(0.42, 0.82, 0.94))
+    card_list.add_child(mastery_heading)
+
+    var mastery_rows: Array = []
+    for raw_weapon in DZLoadoutCatalog.weapon_ids():
+        var weapon_id := String(raw_weapon)
+        var weapon_data := DZLoadoutCatalog.weapon(weapon_id)
+        var mastery: Dictionary = weapon_data.get("mastery", {})
+        mastery_rows.append("%s  //  %s — %s" % [
+            String(weapon_data["title"]),
+            String(mastery.get("title", "MASTERY")),
+            String(mastery.get("detail", ""))
+        ])
+    var mastery_panel := PanelContainer.new()
+    var mastery_style := _style_box(
+        Color(0.022, 0.036, 0.046, 0.96), Color(0.34, 0.72, 0.86, 0.22), 1, 10
+    )
+    mastery_style.content_margin_left = 16.0
+    mastery_style.content_margin_right = 16.0
+    mastery_style.content_margin_top = 11.0
+    mastery_style.content_margin_bottom = 11.0
+    mastery_panel.add_theme_stylebox_override("panel", mastery_style)
+    var mastery_label := Label.new()
+    mastery_label.text = "\n".join(mastery_rows)
+    mastery_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    mastery_label.add_theme_font_size_override("font_size", 13)
+    mastery_label.add_theme_color_override("font_color", Color(0.72, 0.84, 0.92))
+    mastery_panel.add_child(mastery_label)
+    card_list.add_child(mastery_panel)
+
+func _make_codex_card(title_text: String, detail_text: String, accent: Color) -> PanelContainer:
+    var panel := PanelContainer.new()
+    panel.custom_minimum_size = Vector2(0, 124)
+    panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var style := _style_box(
+        Color(0.030 + accent.r * 0.025, 0.040 + accent.g * 0.018, 0.050, 0.98),
+        Color(accent.r, accent.g, accent.b, 0.58),
+        1,
+        12
+    )
+    style.border_width_left = 4
+    style.content_margin_left = 16.0
+    style.content_margin_right = 16.0
+    style.content_margin_top = 12.0
+    style.content_margin_bottom = 12.0
+    panel.add_theme_stylebox_override("panel", style)
+    var box := VBoxContainer.new()
+    box.alignment = BoxContainer.ALIGNMENT_CENTER
+    box.add_theme_constant_override("separation", 5)
+    var title := Label.new()
+    title.text = "%s  //  EVOLUTION" % title_text
+    title.add_theme_font_size_override("font_size", 18)
+    title.add_theme_color_override("font_color", accent.lightened(0.14))
+    box.add_child(title)
+    var detail := Label.new()
+    detail.text = detail_text
+    detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    detail.add_theme_font_size_override("font_size", 14)
+    detail.add_theme_color_override("font_color", Color(0.80, 0.88, 0.94))
+    box.add_child(detail)
+    panel.add_child(box)
+    return panel
+
 func _refresh_controls() -> void:
     scrap_label.text = "SCRAP %d" % int(profile.get("scrap", 0))
     stats_label.text = _camp_stats_text()
+    briefing_panel.visible = active_tab != "codex"
     _refresh_briefing()
     status_label.text = status_message
     status_label.add_theme_color_override(
@@ -732,7 +855,7 @@ func _play_camp_click() -> void:
     camp_ui_player.play()
 
 func _select_tab(tab_id: String) -> void:
-    if not ["stages", "heroes", "weapons"].has(tab_id):
+    if not ["stages", "heroes", "weapons", "codex"].has(tab_id):
         return
     _play_camp_click()
     active_tab = tab_id
