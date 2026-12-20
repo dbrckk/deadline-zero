@@ -162,6 +162,7 @@ func _ready() -> void:
     last_player_health = player.health
     hud.set_health(player.health, player.max_health)
     hud.set_progress(xp, xp_next, level, kills, elapsed, get_tree().get_node_count_in_group("enemies"))
+    hud.set_wave_phase(_wave_phase_text())
     hud.show_onboarding_hint()
     _build_combat_audio()
 
@@ -389,6 +390,7 @@ func _physics_process(delta: float) -> void:
         hud_refresh_clock = HUD_REFRESH_INTERVAL
         hud.set_progress(xp, xp_next, level, kills, elapsed, enemies.size())
         hud.set_wave(_wave_name())
+        hud.set_wave_phase(_wave_phase_text())
 
 func _dismiss_onboarding_hint() -> void:
     if not onboarding_hint_active:
@@ -874,6 +876,14 @@ func _wave_name() -> String:
     if boss_banner_timer > 0.0:
         return "BOSS INBOUND // ELIMINATE THE THREAT"
     return String(stage.get("title", "QUARANTINE YARD"))
+
+func _wave_phase_text() -> String:
+    if boss_defeat_relief_left > 0.0:
+        return "PRESSURE RELIEF"
+    if stage_boss_spawned:
+        return "BOSS CONTACT // %s" % String(stage.get("boss_name", "THREAT"))
+    var phase := String(director_profile.get("phase", "BREACH"))
+    return "THREAT PHASE %02d // %s" % [DZRunDirector.phase_index(phase), phase]
 
 func _build_world() -> void:
     var environment := WorldEnvironment.new()

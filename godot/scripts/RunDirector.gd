@@ -23,6 +23,12 @@ func configure_stage(stage_data: Dictionary) -> void:
     stage = stage_data.duplicate(true)
     _draw_elapsed = -1.0
 
+static func phase_index(phase_name: String) -> int:
+    for index in range(PHASES.size()):
+        if String(PHASES[index]["name"]) == phase_name:
+            return index + 1
+    return 1
+
 func opening_roster() -> Array:
     # Establish immediate silhouette and movement contrast without introducing ranged or
     # high-pressure specials before the player has settled into the controls.

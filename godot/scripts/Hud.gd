@@ -21,9 +21,12 @@ var xp_pulse_tween: Tween
 var status_label: Label
 var health_value_label: Label
 var wave_label: Label
+var wave_phase_label: Label
 var wave_panel: PanelContainer
 var wave_transition_tween: Tween
+var wave_phase_tween: Tween
 var current_wave_text := ""
+var current_wave_phase_text := ""
 var kill_chain_label: Label
 var kill_chain_tween: Tween
 var pickup_toast_label: Label
@@ -460,7 +463,23 @@ func show_run_result(won: bool, kills: int, level: int, elapsed: float, scrap: i
         else:
             game_over_note.text = "+%d SCRAP // REDEPLOY WHEN READY" % scrap
 
+func set_wave_phase(phase_text: String) -> void:
+    if wave_phase_label == null or phase_text == current_wave_phase_text:
+        return
+    var first := current_wave_phase_text.is_empty()
+    current_wave_phase_text = phase_text
+    wave_phase_label.text = phase_text
+    if not first:
+        if wave_phase_tween != null and wave_phase_tween.is_valid():
+            wave_phase_tween.kill()
+        wave_phase_label.modulate = Color(1.0, 1.0, 1.0, 0.45)
+        wave_phase_tween = wave_phase_label.create_tween()
+        wave_phase_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+        wave_phase_tween.tween_property(wave_phase_label, "modulate:a", 1.0, 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
 func apply_stage_accent(accent: Color) -> void:
+    if wave_phase_label != null:
+        wave_phase_label.add_theme_color_override("font_color", accent.lerp(Color(1.0, 1.0, 1.0), 0.30))
     if vital_style_ref != null:
         vital_style_ref.border_color = Color(accent.r * 0.62, accent.g * 0.66, accent.b * 0.74, 0.70)
     if wave_style_ref != null:
@@ -705,7 +724,7 @@ func _build() -> void:
     wave_panel.name = "WavePanel"
     wave_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
     wave_panel.position = Vector2(-170.0, 108.0 + safe_top)
-    wave_panel.size = Vector2(340, 42)
+    wave_panel.size = Vector2(340, 58)
     wave_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
     root.add_child(wave_panel)
     var wave_style := StyleBoxFlat.new()
@@ -714,8 +733,17 @@ func _build() -> void:
     wave_style.border_width_bottom = 2
     wave_style.corner_radius_bottom_left = 7
     wave_style.corner_radius_bottom_right = 7
+    wave_style.content_margin_top = 3.0
+    wave_style.content_margin_bottom = 4.0
+    wave_style.content_margin_left = 8.0
+    wave_style.content_margin_right = 8.0
     wave_style_ref = wave_style
     wave_panel.add_theme_stylebox_override("panel", wave_style)
+
+    var wave_stack := VBoxContainer.new()
+    wave_stack.name = "WaveStack"
+    wave_stack.add_theme_constant_override("separation", 0)
+    wave_panel.add_child(wave_stack)
 
     wave_label = Label.new()
     wave_label.name = "WaveLabel"
@@ -724,12 +752,22 @@ func _build() -> void:
     wave_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
     wave_label.add_theme_font_size_override("font_size", 21)
     wave_label.modulate = Color(0.90, 0.95, 0.98)
-    wave_panel.add_child(wave_label)
+    wave_stack.add_child(wave_label)
+
+    wave_phase_label = Label.new()
+    wave_phase_label.name = "WavePhaseLabel"
+    wave_phase_label.text = "THREAT PHASE 01 // BREACH"
+    wave_phase_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    wave_phase_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    wave_phase_label.add_theme_font_size_override("font_size", 11)
+    wave_phase_label.add_theme_color_override("font_color", Color(0.58, 0.88, 0.97))
+    wave_phase_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    wave_stack.add_child(wave_phase_label)
 
     kill_chain_label = Label.new()
     kill_chain_label.name = "KillChainLabel"
     kill_chain_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
-    kill_chain_label.position = Vector2(-160.0, 160.0 + safe_top)
+    kill_chain_label.position = Vector2(-160.0, 174.0 + safe_top)
     kill_chain_label.size = Vector2(320.0, 30.0)
     kill_chain_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     kill_chain_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
