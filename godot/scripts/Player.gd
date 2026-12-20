@@ -657,17 +657,17 @@ func _build_tactical_rig() -> void:
     add_child(rig)
 
     var armor_material := StandardMaterial3D.new()
-    armor_material.albedo_color = Color(0.045, 0.080, 0.105).lerp(hero_accent, 0.16)
+    armor_material.albedo_color = Color(0.045, 0.080, 0.105).lerp(hero_accent, 0.22)
     armor_material.metallic = 0.72
     armor_material.roughness = 0.34
 
     var armor_edge_material := StandardMaterial3D.new()
-    armor_edge_material.albedo_color = Color(0.12, 0.20, 0.24).lerp(hero_accent, 0.42)
+    armor_edge_material.albedo_color = Color(0.12, 0.20, 0.24).lerp(hero_accent, 0.50)
     armor_edge_material.metallic = 0.82
     armor_edge_material.roughness = 0.26
     armor_edge_material.emission_enabled = true
     armor_edge_material.emission = hero_accent
-    armor_edge_material.emission_energy_multiplier = 0.45
+    armor_edge_material.emission_energy_multiplier = 0.62
 
     weapon_accent_material = StandardMaterial3D.new()
     weapon_accent_material.albedo_color = weapon_tint

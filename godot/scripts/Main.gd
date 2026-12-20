@@ -506,7 +506,7 @@ func _spawn_enemy(forced_kind: String = "") -> void:
     var kind := forced_kind if not forced_kind.is_empty() else run_director.choose_enemy(elapsed, level, spawn_rng)
     var difficulty := float(director_profile["difficulty"])
     var enemy := DZEnemy.new()
-    enemy.configure(kind, difficulty, player, stage_id if kind == "boss" else "")
+    enemy.configure(kind, difficulty, player, stage_id)
     enemy.died.connect(_on_enemy_died)
     enemy.impact.connect(_on_enemy_impact)
     add_child(enemy)
@@ -1076,7 +1076,7 @@ void fragment() {
 
     var cool_material := ShaderMaterial.new()
     cool_material.shader = shader
-    cool_material.set_shader_parameter("tint", Color(0.04, 0.46, 0.78, 0.22))
+    cool_material.set_shader_parameter("tint", stage.get("pool_cool_tint", Color(0.04, 0.46, 0.78, 0.22)))
 
     var warm_material := ShaderMaterial.new()
     warm_material.shader = shader
@@ -1776,10 +1776,11 @@ func _build_perimeter_street_lights() -> void:
         fixture.scale = Vector3.ONE * 0.36
         add_child(fixture)
 
+        var accent_color: Color = stage.get("ui_accent", Color(0.18, 0.82, 1.0))
         var pool := OmniLight3D.new()
         pool.name = "StreetLightPool"
         pool.position = Vector3(0.0, 6.05, 2.28)
-        pool.light_color = Color(0.32, 0.56, 0.74)
+        pool.light_color = accent_color.darkened(0.16)
         pool.light_energy = 0.48
         pool.omni_range = 6.0
         pool.shadow_enabled = false
@@ -1797,10 +1798,11 @@ func _build_perimeter_street_lights() -> void:
     collar_material.emission_energy_multiplier = 0.28
     collar_material.roughness = 0.58
 
+    var accent_color: Color = stage.get("ui_accent", Color(0.18, 0.82, 1.0))
     var lamp_material := StandardMaterial3D.new()
-    lamp_material.albedo_color = Color(0.30, 0.72, 0.92)
+    lamp_material.albedo_color = accent_color.lerp(Color(1.0, 1.0, 1.0), 0.28)
     lamp_material.emission_enabled = true
-    lamp_material.emission = Color(0.08, 0.50, 0.82)
+    lamp_material.emission = accent_color
     lamp_material.emission_energy_multiplier = 2.25
     lamp_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 

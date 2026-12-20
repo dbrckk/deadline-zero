@@ -72,6 +72,22 @@ static func enemy(kind: String, wear_seed: int = 3, variant: String = "") -> Nod
                     tint = Color(0.86, 0.34, 0.20)
                 "reactor_core":
                     tint = Color(0.34, 0.74, 0.50)
+    if variant == "reactor_core" and kind != "boss":
+        match kind:
+            "runner":
+                tint = Color(1.0, 0.64, 0.22)
+            "charger":
+                tint = Color(0.96, 0.30, 0.14)
+            "harrier":
+                tint = Color(0.96, 0.42, 0.78)
+            "regenerator":
+                tint = Color(0.64, 0.42, 1.0)
+            "brute":
+                tint = Color(0.92, 0.34, 0.16)
+            "elite":
+                tint = Color(1.0, 0.76, 0.28)
+            _:
+                tint = Color(0.92, 0.34, 0.82)
     _grade_enemy_mesh_tree(root, tint, kind, variant)
     _apply_enemy_wear_grade(root, wear_seed)
     return root
@@ -415,15 +431,18 @@ static func _grade_enemy_mesh_instance(mesh_instance: MeshInstance3D, tint: Colo
         ]
         var graded := _enemy_surface_material_cache.get(cache_key) as ShaderMaterial
         if graded == null or graded.get_shader_parameter("albedo_tex") != source_material.albedo_texture:
-            graded = _enemy_surface_material(source_material, tint, kind)
+            graded = _enemy_surface_material(source_material, tint, kind, variant)
             _enemy_surface_material_cache[cache_key] = graded
         mesh_instance.set_surface_override_material(surface_index, graded)
 
-static func _enemy_surface_material(source_material: BaseMaterial3D, tint: Color, kind := "shambler") -> ShaderMaterial:
+static func _enemy_surface_material(source_material: BaseMaterial3D, tint: Color, kind := "shambler", variant := "") -> ShaderMaterial:
     var material := ShaderMaterial.new()
     material.shader = _get_enemy_grade_shader()
     material.set_shader_parameter("albedo_tex", source_material.albedo_texture)
     material.set_shader_parameter("body_tint", tint)
+    var reactor_palette := variant == "reactor_core" and kind != "boss"
+    material.set_shader_parameter("palette_gray_mix", 0.68 if reactor_palette else 0.0)
+    material.set_shader_parameter("palette_fill_emission", 0.09 if reactor_palette else 0.0)
     material.set_shader_parameter("highlight_start", 0.30)
     material.set_shader_parameter("highlight_end", 0.72)
     material.set_shader_parameter("highlight_floor", 0.42)
@@ -444,6 +463,9 @@ static func _enemy_surface_material(source_material: BaseMaterial3D, tint: Color
         "boss":
             rim_strength = 0.30
             rim_power = 2.65
+    if reactor_palette:
+        rim_strength = maxf(rim_strength, 0.42)
+        rim_power = 2.75
     material.set_shader_parameter("rim_strength", rim_strength)
     material.set_shader_parameter("rim_power", rim_power)
     if source_material.normal_enabled and source_material.normal_texture != null:
@@ -466,6 +488,8 @@ uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic;
 uniform bool use_normal_map = false;
 uniform float normal_scale = 1.0;
 uniform vec4 body_tint : source_color = vec4(0.5, 0.6, 0.5, 1.0);
+uniform float palette_gray_mix = 0.0;
+uniform float palette_fill_emission = 0.0;
 uniform float highlight_start = 0.34;
 uniform float highlight_end = 0.82;
 uniform float highlight_floor = 0.46;
@@ -491,7 +515,9 @@ void fragment() {
         dissolve_edge = 1.0 - smoothstep(0.0, 0.07, grain - death_dissolve);
     }
     vec4 authored = texture(albedo_tex, UV);
-    vec3 base = authored.rgb * body_tint.rgb;
+    float source_luma = dot(authored.rgb, vec3(0.2126, 0.7152, 0.0722));
+    vec3 graded_source = mix(authored.rgb, vec3(source_luma), palette_gray_mix);
+    vec3 base = graded_source * body_tint.rgb;
     float luma = dot(base, vec3(0.2126, 0.7152, 0.0722));
     float compression = mix(1.0, highlight_floor, smoothstep(highlight_start, highlight_end, luma));
     // Keep the real Quaternius texture atlas. Vary only final PBR grade on
@@ -517,6 +543,7 @@ void fragment() {
         ballistic_flash = hit_skin_flash * (0.12 + 0.88 * local_contact);
     }
     EMISSION = body_tint.rgb * rim * mix(0.88, 1.10, wear_grade)
+        + body_tint.rgb * palette_fill_emission
         + vec3(0.90, 0.22, 0.035) * dissolve_edge * 1.1
         + vec3(0.92, 0.23, 0.045) * ballistic_flash * 0.78;
     // Imported zombie_basic / zombie_chubby GLTF materials use default OPAQUE
