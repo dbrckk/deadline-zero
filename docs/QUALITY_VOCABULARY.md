@@ -99,6 +99,9 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
   rapide, sinon run avec le plus de kills) et l’affiche sur la carte (`BEST CLEAR 01:35 · 44 KILLS`) ;
   un nouveau record allume une ligne `NEW BEST` ambre agrandie sur le résultat. Un run sans
   kill ni victoire ne crée pas de record et une défaite n’efface jamais un clear.
+- **Déblocage de secteur** : au premier clear, le résultat ajoute une ligne cyan
+  `NEXT SECTOR UNLOCKED // <titre>` sous le record, sans remplacer la récompense ; le clear du
+  dernier secteur affiche `CAMPAIGN COMPLETE // ALL SECTORS SECURED` en vert menthe.
 
 ## 5. Game feel
 
@@ -175,3 +178,4 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - [x] Quatre améliorations de mobilité/survie : `SERVO SPRINT` (cooldown dash -15 %), `SALVAGE SIPHON` (+1 PV par kill), `TRAUMA KIT` (medkits +30 %), `SHOCKWAVE DRIVE` (blast étourdissant en fin de dash, 16 dégâts + 0,55 s) — 20 entrées au catalogue, glyphes et couleurs propres vérifiés à 720×1280.
 - [x] Landmarks Quarantine Yard : quatre `QuarantineCheckpoint` PBR (`factory_wall`) avec bunker blindé, bande de danger ambre, mât, deux projecteurs cyan + deux balises de toit et pointe de signal ; HUD/noms hors compteurs du test d'environnement, aucun shadow-caster, matériaux partagés.
 - [x] Surges de secteur : 28 s puis toutes les 46 s avant le boss, 3 ennemis signature par manche (`runner/charger/harrier`, `charger/charger/brute`, `regenerator/regenerator/harrier`, `elite/harrier/charger`), bandeau `SECTOR SURGE // <trait>` + sous-titre `SURGE INBOUND // PRIORITY PACK` 2,4 s, cue grave et micro-kick, plafond `max_enemies` respecté.
+- [x] Déblocage de secteur sur le résultat : `NEXT SECTOR UNLOCKED // CINDER FOUNDRY`, `REACTOR CORE`, `DROWNED RELAY`, puis `CAMPAIGN COMPLETE // ALL SECTORS SECURED` ; ligne cyan/menthe 15 px coexistante avec `NEW BEST` ambre sans chevauchement.
