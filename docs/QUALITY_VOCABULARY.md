@@ -91,6 +91,10 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - **Maîtrise d’arme** : au niveau maximal, l’arme gagne un nom de maîtrise, un bonus
   comportemental clair (percement, pellet, chaîne, gel, blast) affiché au camp et un accent
   émissif renforcé en jeu ; ce n’est pas un simple +chiffre.
+- **Record de manche** : le camp persiste le meilleur résultat par secteur (clear le plus
+  rapide, sinon run avec le plus de kills) et l’affiche sur la carte (`BEST CLEAR 01:35 · 44 KILLS`) ;
+  un nouveau record allume une ligne `NEW BEST` ambre agrandie sur le résultat. Un run sans
+  kill ni victoire ne crée pas de record et une défaite n’efface jamais un clear.
 
 ## 5. Game feel
 
@@ -162,4 +166,5 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - [x] Cues audio dédiés `ui_dash.wav` (whoosh descendant) et `ui_medkit.wav` (chime montant), pack original généré porté à 19 WAV.
 - [x] Vents de secteur télégraphiés : `SlagVent` (Cinder, braise), `CoolantVent` (Reactor, menthe) et `BrineVent` (Drowned Relay, bleu pâle) — 4 par manche avancée, cycle 6,4 s décalé, alerte 1,25 s avec anneau + 8 tirets tournants, éruption 0,32 s, rayon 1,7 m, dégâts 12×difficulté, désactivés en fin de manche.
 - [x] Quatrième secteur Drowned Relay : palette indigo/bleu nuit, quatre `TideRelayTower` PBR (`factory_wall`) avec mât, antenne/disque, balises et aiguille lumineuse ; ennemis non-boss cobalt/violet séparés du sol ; boss `ABYSSAL WARDEN` (échelle 1,90, ailerons + orbes, aura indigo, 3e onde de choc en phase III, 1 harrier puis elite+harrier en renfort) ; 4 cartes de manche au camp sans troncature.
+- [x] Records persistants par secteur (`best_runs`) : clear le plus rapide ou run avec plus de kills, assainissement des sauvegardes, ligne `BEST …` sur les 4 cartes du camp, ligne `NEW BEST` ambre agrandie sur le résultat, défaite sans kill ignorée.
 - [x] Cues de danger/chaîne : `ui_hazard_warning.wav` (double bip), `ui_hazard_blast.wav` (grondement grave), `ui_chain.wav` (ping métallique de palier) ; pack porté à 22 WAV, routés en 3D pour les vents et en UI pour la chaîne.
