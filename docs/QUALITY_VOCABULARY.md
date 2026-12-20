@@ -85,6 +85,9 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - **Renfort de phase** : chaque transition de boss (II, III) ajoute une petite escouade propre au
   secteur (coureurs, chargeurs, harriers, régénérateurs), plafonnée par le budget d’ennemis et
   annoncée par le burst de phase ; jamais un mur d’adds sans signal.
+- **Maîtrise d’arme** : au niveau maximal, l’arme gagne un nom de maîtrise, un bonus
+  comportemental clair (percement, pellet, chaîne, gel, blast) affiché au camp et un accent
+  émissif renforcé en jeu ; ce n’est pas un simple +chiffre.
 
 ## 5. Game feel
 
@@ -148,3 +151,4 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - [x] Quatre kits de héros montés : mât Rook, ailette unique Vesper, doubles réservoirs Anvil, lames en V Wraith — ancrage visible, tête dégagée, accent parcimonieux.
 - [x] Landmarks de secteur : quatre fours à cheminées texturés PBR pour Cinder Foundry, quatre spires à anneaux + globe pour Reactor Core, placés sur les flancs hors couloir central, matériaux partagés, émissions pulsées et sans shadow-caster.
 - [x] Renforts de phase de boss par secteur : 1 add en phase II, 2 en phase III, archétypes propres à la manche, limités par `max_enemies`.
+- [x] Maîtrise d'arme au niveau 5 : Vanguard Apex (percement), Scatter Storm (pellet), Rail Lance (percement+vitesse), Inferno Core (brûlure+blast), Cryo Shatter (gel), Arc Tempest (chaîne+dégâts), affichée sur les cartes du camp et dans le briefing.
