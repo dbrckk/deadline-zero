@@ -44,7 +44,7 @@ func _init() -> void:
     assert(pressure_music != null)
     assert(pressure_music.get_length() >= 11.5)
 
-    for key in ["level_up", "upgrade_confirm", "pause_toggle", "game_over", "dash", "medkit"]:
+    for key in ["level_up", "upgrade_confirm", "pause_toggle", "game_over", "dash", "medkit", "chain", "hazard_warning", "hazard_blast"]:
         var cue := DZCombatAudio.ui_stream(key)
         assert(cue != null)
         assert(cue.get_length() >= 0.14)

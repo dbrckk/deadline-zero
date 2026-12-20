@@ -14,6 +14,9 @@ var warning_ticks: Node3D
 var danger_disc: MeshInstance3D
 var eruption_column: MeshInstance3D
 var vent_core: MeshInstance3D
+var audio: AudioStreamPlayer3D
+var warning_audio_played := false
+var blast_audio_played := false
 var ring_material: StandardMaterial3D
 var tick_material: StandardMaterial3D
 var disc_material: StandardMaterial3D
@@ -94,7 +97,23 @@ static func _get_column_mesh() -> CylinderMesh:
 
 func _ready() -> void:
     add_to_group("sector_hazards")
+    audio = AudioStreamPlayer3D.new()
+    audio.name = "HazardAudio"
+    audio.bus = "SFX"
+    audio.unit_size = 5.0
+    audio.max_distance = 24.0
+    audio.volume_db = -5.0
+    add_child(audio)
     _build_visual()
+
+func _play_cue(key: String) -> void:
+    if audio == null:
+        return
+    var stream := DZCombatAudio.ui_stream(key)
+    if stream == null:
+        return
+    audio.stream = stream
+    audio.play()
 
 func _build_visual() -> void:
     var grate := MeshInstance3D.new()
@@ -203,6 +222,8 @@ func set_combat_enabled(enabled: bool) -> void:
         danger_disc.visible = false
         eruption_column.visible = false
         core_material.emission_energy_multiplier = 1.15
+        if audio != null:
+            audio.stop()
 
 func _process(delta: float) -> void:
     if not combat_enabled:
@@ -226,6 +247,10 @@ func _process(delta: float) -> void:
         disc_material.albedo_color.a = lerpf(0.06, 0.20, progress)
         eruption_column.visible = false
         core_material.emission_energy_multiplier = lerpf(1.25, 4.2, progress)
+        if not warning_audio_played:
+            warning_audio_played = true
+            blast_audio_played = false
+            _play_cue("hazard_warning")
     elif local < WARNING_SECONDS + BLAST_SECONDS:
         var progress := (local - WARNING_SECONDS) / BLAST_SECONDS
         warning_ring.visible = false
@@ -237,6 +262,9 @@ func _process(delta: float) -> void:
         eruption_column.scale = Vector3(column_scale, 1.0, column_scale)
         column_material.albedo_color.a = lerpf(0.52, 0.0, progress)
         core_material.emission_energy_multiplier = lerpf(4.8, 1.8, progress)
+        if not blast_audio_played:
+            blast_audio_played = true
+            _play_cue("hazard_blast")
         if not damage_applied:
             damage_applied = true
             _apply_blast_damage()
@@ -246,6 +274,8 @@ func _process(delta: float) -> void:
         danger_disc.visible = false
         eruption_column.visible = false
         core_material.emission_energy_multiplier = 1.15
+        warning_audio_played = false
+        blast_audio_played = false
 
 func _apply_blast_damage() -> void:
     if target == null or not is_instance_valid(target) or not target.has_method("take_damage"):

@@ -210,6 +210,20 @@ def ui_cue(name: str, f0: float, f1: float, seconds: float, noise_mix: float, bo
         elif name == "medkit":
             tone = math.sin(math.tau * (660.0 + 300.0 * min(1.0, t / max(seconds, 1e-4))) * t)
             samples[i] += (tone + 0.35 * math.sin(math.tau * 1320.0 * t)) * min(1.0, t / 0.03) * math.exp(-t * 5.5) * 0.20
+        elif name == "chain":
+            samples[i] += (
+                math.sin(math.tau * 1760.0 * t) * math.exp(-t * 13.0) * 0.14
+                + math.sin(math.tau * 880.0 * t) * math.exp(-t * 8.0) * 0.08
+            )
+        elif name == "hazard_warning":
+            beep_phase = t % 0.21
+            if beep_phase < 0.13:
+                samples[i] += math.sin(math.tau * 860.0 * t) * math.sin(math.pi * beep_phase / 0.13) * 0.34
+        elif name == "hazard_blast":
+            samples[i] += (
+                math.sin(math.tau * 58.0 * t) * math.exp(-t * 8.0) * 0.30
+                + math.sin(math.tau * 33.0 * t) * math.exp(-t * 5.0) * 0.16
+            )
     save_mono(f"ui_{name}", samples)
 
 
@@ -271,4 +285,7 @@ ui_cue("pause_toggle", 420.0, 260.0, 0.16, 0.10, 0.18, SEED + 1003)
 ui_cue("game_over", 260.0, 52.0, 0.92, 0.30, 0.48, SEED + 1004)
 ui_cue("dash", 560.0, 130.0, 0.24, 0.78, 0.32, SEED + 1005)
 ui_cue("medkit", 660.0, 1120.0, 0.36, 0.08, 0.24, SEED + 1006)
-print("Generated 19 original Deadline: Zero WAV assets in", OUT)
+ui_cue("chain", 1040.0, 1760.0, 0.22, 0.08, 0.22, SEED + 1009)
+ui_cue("hazard_warning", 420.0, 620.0, 0.48, 0.22, 0.24, SEED + 1007)
+ui_cue("hazard_blast", 210.0, 38.0, 0.48, 0.78, 0.62, SEED + 1008)
+print("Generated 22 original Deadline: Zero WAV assets in", OUT)

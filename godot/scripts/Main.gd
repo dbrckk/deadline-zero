@@ -621,8 +621,10 @@ func _on_enemy_died(xp_value: int, at: Vector3) -> void:
     kill_chain_left = KILL_CHAIN_WINDOW
     if hud != null and kill_chain >= 2:
         hud.show_kill_chain(kill_chain)
-    if kill_chain >= 5 and kill_chain % 5 == 0 and camera_shake_enabled:
-        camera_kick = maxf(camera_kick, 0.080 + minf(float(kill_chain), 25.0) * 0.002)
+    if kill_chain >= 5 and kill_chain % 5 == 0:
+        _play_ui_audio("chain")
+        if camera_shake_enabled:
+            camera_kick = maxf(camera_kick, 0.080 + minf(float(kill_chain), 25.0) * 0.002)
     # A quiet world-space stain gives kills lasting weight without stacking
     # additional combat particles or lights. Bosses leave larger scorch marks.
     DZCombatGroundMark.spawn_mark(self, at, xp_value >= 30)

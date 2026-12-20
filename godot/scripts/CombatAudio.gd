@@ -15,7 +15,10 @@ const UI_PATHS := {
     "pause_toggle": AUTHORED_AUDIO_ROOT + "ui_pause_toggle.wav",
     "game_over": AUTHORED_AUDIO_ROOT + "ui_game_over.wav",
     "dash": AUTHORED_AUDIO_ROOT + "ui_dash.wav",
-    "medkit": AUTHORED_AUDIO_ROOT + "ui_medkit.wav"
+    "medkit": AUTHORED_AUDIO_ROOT + "ui_medkit.wav",
+    "chain": AUTHORED_AUDIO_ROOT + "ui_chain.wav",
+    "hazard_warning": AUTHORED_AUDIO_ROOT + "ui_hazard_warning.wav",
+    "hazard_blast": AUTHORED_AUDIO_ROOT + "ui_hazard_blast.wav"
 }
 
 const SHOT_PATHS := {
@@ -71,6 +74,12 @@ static func ui_stream(key: String) -> AudioStream:
             return _chirp(620.0, 150.0, 0.22, 0.70, 0.56)
         "medkit":
             return _chirp(660.0, 1120.0, 0.34, 0.06, 0.56)
+        "chain":
+            return _chirp(1040.0, 1760.0, 0.20, 0.08, 0.64)
+        "hazard_warning":
+            return _chirp(420.0, 620.0, 0.44, 0.22, 0.44)
+        "hazard_blast":
+            return _chirp(210.0, 38.0, 0.44, 0.78, 0.86)
         _:
             return _chirp(420.0, 260.0, 0.10, 0.05, 0.52)
 
