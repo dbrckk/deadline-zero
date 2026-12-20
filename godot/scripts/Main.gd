@@ -409,7 +409,7 @@ func _try_player_dash(input_hint: Vector2 = Vector2.ZERO) -> bool:
         return false
     if camera_shake_enabled:
         camera_kick = maxf(camera_kick, 0.06)
-    _play_ui_audio("xp_collect", 0.72)
+    _play_ui_audio("dash")
     return true
 
 func _dismiss_onboarding_hint() -> void:
@@ -653,7 +653,7 @@ func _on_medkit_collected(healed: int) -> void:
         return
     if hud != null:
         hud.show_health_pickup(healed)
-    _play_ui_audio("xp_collect", 0.84)
+    _play_ui_audio("medkit")
 
 func _on_xp_collected(amount: int) -> void:
     var gained := amount

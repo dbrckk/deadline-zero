@@ -205,6 +205,11 @@ def ui_cue(name: str, f0: float, f1: float, seconds: float, noise_mix: float, bo
             samples[i] += math.sin(math.tau * 310.0 * t) * math.exp(-t * 18.0) * 0.11
         elif name == "game_over":
             samples[i] += math.sin(math.tau * 82.0 * t) * math.exp(-t * 2.8) * 0.22
+        elif name == "dash":
+            samples[i] += math.sin(math.tau * 88.0 * t) * math.exp(-t * 22.0) * 0.14
+        elif name == "medkit":
+            tone = math.sin(math.tau * (660.0 + 300.0 * min(1.0, t / max(seconds, 1e-4))) * t)
+            samples[i] += (tone + 0.35 * math.sin(math.tau * 1320.0 * t)) * min(1.0, t / 0.03) * math.exp(-t * 5.5) * 0.20
     save_mono(f"ui_{name}", samples)
 
 
@@ -264,4 +269,6 @@ ui_cue("level_up", 520.0, 1540.0, 0.46, 0.16, 0.26, SEED + 1001)
 ui_cue("upgrade_confirm", 980.0, 1260.0, 0.28, 0.12, 0.22, SEED + 1002)
 ui_cue("pause_toggle", 420.0, 260.0, 0.16, 0.10, 0.18, SEED + 1003)
 ui_cue("game_over", 260.0, 52.0, 0.92, 0.30, 0.48, SEED + 1004)
-print("Generated 17 original Deadline: Zero WAV assets in", OUT)
+ui_cue("dash", 560.0, 130.0, 0.24, 0.78, 0.32, SEED + 1005)
+ui_cue("medkit", 660.0, 1120.0, 0.36, 0.08, 0.24, SEED + 1006)
+print("Generated 19 original Deadline: Zero WAV assets in", OUT)

@@ -13,7 +13,9 @@ const UI_PATHS := {
     "level_up": AUTHORED_AUDIO_ROOT + "ui_level_up.wav",
     "upgrade_confirm": AUTHORED_AUDIO_ROOT + "ui_upgrade_confirm.wav",
     "pause_toggle": AUTHORED_AUDIO_ROOT + "ui_pause_toggle.wav",
-    "game_over": AUTHORED_AUDIO_ROOT + "ui_game_over.wav"
+    "game_over": AUTHORED_AUDIO_ROOT + "ui_game_over.wav",
+    "dash": AUTHORED_AUDIO_ROOT + "ui_dash.wav",
+    "medkit": AUTHORED_AUDIO_ROOT + "ui_medkit.wav"
 }
 
 const SHOT_PATHS := {
@@ -65,6 +67,10 @@ static func ui_stream(key: String) -> AudioStream:
             return _chirp(980.0, 1260.0, 0.16, 0.06, 0.62)
         "game_over":
             return _chirp(260.0, 52.0, 0.62, 0.24, 0.78)
+        "dash":
+            return _chirp(620.0, 150.0, 0.22, 0.70, 0.56)
+        "medkit":
+            return _chirp(660.0, 1120.0, 0.34, 0.06, 0.56)
         _:
             return _chirp(420.0, 260.0, 0.10, 0.05, 0.52)
 
