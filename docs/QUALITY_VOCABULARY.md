@@ -124,3 +124,6 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - [x] Bloom bas et seuil haut pour les émissions de combat.
 - [x] Chaîne de kills HUD avec pulse aux paliers (`KILL CHAIN xN`).
 - [x] Quatre améliorations de manche utilitaires : armure, régénération, gain d’XP, aimant.
+- [x] Pools de lumière et lampes périphériques teintés par l'accent de manche (cyan, ambre, vert).
+- [x] Ennemis Reactor Core décalés vers magenta/violet avec rim renforcé pour éviter le vert-sur-vert.
+- [x] Accents d'armure et émission d'arête du survivant renforcés pour la silhouette.
