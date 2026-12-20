@@ -95,6 +95,9 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
   l’écran ni demander une lecture précise.
 - **Contraste de mouvement** : accélération lissée, inclinaison légère, look-ahead de caméra borné,
   kick de caméra désactivable ; le mouvement doit être lisible, pas tremblant.
+- **Dash directionnel** : une ruée courte avec i-frames brèves, cooldown lisible par un anneau
+  extérieur, burst au sol et 2–3 traînées parallèles placées derrière l’axe du mouvement ;
+  déclenchée par double-tap dans la zone de déplacement (ou Espace), jamais par un drag normal.
 - **Audio / vibration** : chaque événement important a un signal sonore court et un retour haptique
   optionnel ; jamais un son continu qui masque les menaces.
 - **Feedback négatif** : dégâts reçus = vignette brève, secousse proportionnelle, jauge de vie
@@ -135,3 +138,4 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - [x] Accents d'armure et émission d'arête du survivant renforcés pour la silhouette.
 - [x] Medkit 3D partagé (croix émissive, halo, caisse PBR) lâché par les gros ennemis quand le survivant est blessé, avec soin +22 HP, toast HUD et flash vert de la barre de vie.
 - [x] Sous-titre de phase dans le bandeau de manche (`THREAT PHASE 0N // …`, `BOSS CONTACT // …`) avec pulse au changement et teinte d'accent de secteur.
+- [x] Dash directionnel : double-tap gauche ou Espace, 3,3 m, 0,24 s d'invulnérabilité, cooldown 2,2 s, anneau prêt + burst + trois traînées orientées, aide de contrôle mise à jour.
