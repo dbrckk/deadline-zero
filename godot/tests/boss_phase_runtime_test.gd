@@ -104,7 +104,8 @@ func _initialize() -> void:
     var variant_required_nodes := {
         "quarantine_yard": [],
         "cinder_foundry": ["BossVariantForgeStackL", "BossVariantForgeVentL", "BossVariantForgeVentR"],
-        "reactor_core": ["BossVariantZeroPylonL", "BossVariantZeroOrbL", "BossVariantZeroOrbR"]
+        "reactor_core": ["BossVariantZeroPylonL", "BossVariantZeroOrbL", "BossVariantZeroOrbR"],
+        "drowned_relay": ["BossVariantTideFinL", "BossVariantTideFinR", "BossVariantTideOrbL", "BossVariantTideOrbR"]
     }
     for variant_id in variant_required_nodes.keys():
         var variant_boss := ENEMY_SCRIPT.new()
@@ -137,6 +138,17 @@ func _initialize() -> void:
             variant_boss._update_boss_phase()
             if variant_boss._boss_aftershock_count() < 2:
                 push_error("Zero Core variant did not add an extra phase-II aftershock")
+                quit(1)
+                return
+        elif String(variant_id) == "drowned_relay":
+            if variant_boss.move_speed <= default_phase1_speed:
+                push_error("Abyssal Warden variant did not gain chase speed")
+                quit(1)
+                return
+            variant_boss.health = variant_boss.max_health * 0.25
+            variant_boss._update_boss_phase()
+            if variant_boss._boss_aftershock_count() < 3:
+                push_error("Abyssal Warden variant did not add a third phase-III aftershock")
                 quit(1)
                 return
         for node_name in variant_required_nodes[variant_id]:

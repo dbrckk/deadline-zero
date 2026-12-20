@@ -1,7 +1,7 @@
 class_name DZStageCatalog
 extends RefCounted
 
-const ORDER := ["quarantine_yard", "cinder_foundry", "reactor_core"]
+const ORDER := ["quarantine_yard", "cinder_foundry", "reactor_core", "drowned_relay"]
 
 const STAGES := {
     "quarantine_yard": {
@@ -72,6 +72,29 @@ const STAGES := {
         "floor_center_tint": Color(0.003, 0.014, 0.008),
         "floor_perimeter_tint": Color(0.003, 0.013, 0.006),
         "pool_cool_tint": Color(0.05, 0.58, 0.30, 0.22)
+    },
+    "drowned_relay": {
+        "title": "DROWNED RELAY",
+        "boss_at": 600.0,
+        "boss_kind": "boss",
+        "boss_name": "ABYSSAL WARDEN",
+        "difficulty_multiplier": 1.75,
+        "max_enemies": 88,
+        "reward": 240,
+        "trait": "ELITE WARBANDS",
+        "ui_accent": Color(0.52, 0.58, 1.0),
+        "enemy_bias": {"elite": 1.45, "brute": 1.25, "harrier": 1.15, "charger": 0.85, "regenerator": 0.85},
+        "ambient": Color(0.17, 0.20, 0.34),
+        "fog": Color(0.06, 0.07, 0.16),
+        "sun_color": Color(0.72, 0.78, 1.0),
+        "background": Color(0.007, 0.009, 0.018),
+        "fog_density": 0.017,
+        "mote_color": Color(0.50, 0.56, 1.0, 0.17),
+        "fill_color": Color(0.24, 0.30, 0.96),
+        "rim_color": Color(0.78, 0.56, 1.0),
+        "floor_center_tint": Color(0.006, 0.008, 0.016),
+        "floor_perimeter_tint": Color(0.009, 0.006, 0.020),
+        "pool_cool_tint": Color(0.22, 0.30, 0.88, 0.22)
     }
 }
 

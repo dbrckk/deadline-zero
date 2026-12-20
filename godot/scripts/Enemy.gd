@@ -137,6 +137,9 @@ func _apply_boss_variant_modifiers() -> void:
         "reactor_core":
             move_speed *= 1.10
             contact_damage *= 0.94
+        "drowned_relay":
+            move_speed *= 1.08
+            contact_damage *= 0.94
 
 func _ready() -> void:
     add_to_group("enemies")
@@ -455,6 +458,8 @@ func _boss_slam_windup() -> float:
         windup *= 0.88
     elif variant == "reactor_core":
         windup *= 1.06
+    elif variant == "drowned_relay":
+        windup *= 1.10
     return windup
 
 func _boss_slam_cooldown() -> float:
@@ -466,11 +471,15 @@ func _boss_slam_cooldown() -> float:
         cooldown *= 0.86
     elif variant == "reactor_core":
         cooldown *= 1.08
+    elif variant == "drowned_relay":
+        cooldown *= 1.12
     return cooldown
 
 func _boss_aftershock_count() -> int:
     var count := 2 if boss_phase >= 3 else (1 if boss_phase >= 2 else 0)
     if variant == "reactor_core" and count > 0:
+        count += 1
+    if variant == "drowned_relay" and boss_phase >= 3:
         count += 1
     return count
 
@@ -484,6 +493,9 @@ func _schedule_boss_aftershocks(at: Vector3) -> void:
     elif variant == "reactor_core":
         radius_scale = 0.82
         damage_multiplier = 0.82
+    elif variant == "drowned_relay":
+        radius_scale = 0.92
+        damage_multiplier = 1.25
     for index in range(count):
         var delay := (0.30 + float(index) * 0.28) if boss_phase >= 3 else 0.36
         var radius := (2.50 + float(index) * 0.66) * radius_scale
@@ -1126,7 +1138,7 @@ func _build_visual() -> void:
             "charger": scale_factor = 1.18
             "harrier": scale_factor = 0.94
             "regenerator": scale_factor = 1.10
-            "boss": scale_factor = 1.82 + (0.12 if variant == "cinder_foundry" else (0.04 if variant == "reactor_core" else 0.0))
+            "boss": scale_factor = 1.82 + (0.12 if variant == "cinder_foundry" else (0.04 if variant == "reactor_core" else (0.08 if variant == "drowned_relay" else 0.0)))
         authored_visual.scale = Vector3.ONE * scale_factor
         add_child(authored_visual)
         authored_anim = DZAssetLibrary.animation_player(authored_visual)
@@ -1320,6 +1332,8 @@ func _boss_accent_color() -> Color:
             return Color(1.0, 0.32, 0.08)
         "reactor_core":
             return Color(0.20, 0.96, 0.54)
+        "drowned_relay":
+            return Color(0.46, 0.64, 1.0)
         _:
             return Color(0.74, 0.40, 1.0)
 
@@ -1329,6 +1343,8 @@ func _boss_core_color() -> Color:
             return Color(1.0, 0.22, 0.025)
         "reactor_core":
             return Color(0.18, 0.95, 0.52)
+        "drowned_relay":
+            return Color(0.72, 0.88, 1.0)
         _:
             return Color(0.90, 0.76, 1.0)
 
@@ -1403,6 +1419,23 @@ func _add_boss_variant_signature() -> void:
             orb.position = Vector3(side * 2.15, 2.30, 0.04)
             orb.material_override = zero
             add_child(orb)
+    elif variant == "drowned_relay":
+        var armor := _brute_armor_material()
+        var tide := _signature_material(Color(0.30, 0.58, 1.0), 2.0)
+        for side in [-1.0, 1.0]:
+            var fin := MeshInstance3D.new()
+            fin.name = "BossVariantTideFinL" if side < 0.0 else "BossVariantTideFinR"
+            fin.mesh = _signature_box_mesh("tide_fin", Vector3(0.16, 0.92, 0.44))
+            fin.position = Vector3(side * 2.02, 1.62, 0.04)
+            fin.rotation_degrees.z = side * -14.0
+            fin.material_override = armor
+            add_child(fin)
+            var orb := MeshInstance3D.new()
+            orb.name = "BossVariantTideOrbL" if side < 0.0 else "BossVariantTideOrbR"
+            orb.mesh = _signature_sphere_mesh("tide_orb", 0.21, 0.42)
+            orb.position = Vector3(side * 2.15, 2.30, 0.04)
+            orb.material_override = tide
+            add_child(orb)
 
 func _build_boss_presence() -> void:
     boss_aura_root = Node3D.new()
@@ -1462,6 +1495,12 @@ func _boss_phase_color(phase: int) -> Color:
             if phase >= 3:
                 return Color(0.86, 0.26, 1.0)
             return Color(0.22, 1.0, 0.58)
+        "drowned_relay":
+            if phase == 2:
+                return Color(0.64, 0.42, 1.0)
+            if phase >= 3:
+                return Color(0.86, 0.92, 1.0)
+            return Color(0.42, 0.56, 1.0)
         _:
             if phase == 2:
                 return Color(1.0, 0.28, 0.72)

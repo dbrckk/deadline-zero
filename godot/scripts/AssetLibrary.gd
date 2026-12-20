@@ -72,6 +72,8 @@ static func enemy(kind: String, wear_seed: int = 3, variant: String = "") -> Nod
                     tint = Color(0.86, 0.34, 0.20)
                 "reactor_core":
                     tint = Color(0.34, 0.74, 0.50)
+                "drowned_relay":
+                    tint = Color(0.44, 0.56, 0.94)
     if variant == "reactor_core" and kind != "boss":
         match kind:
             "runner":
@@ -88,6 +90,22 @@ static func enemy(kind: String, wear_seed: int = 3, variant: String = "") -> Nod
                 tint = Color(1.0, 0.76, 0.28)
             _:
                 tint = Color(0.92, 0.34, 0.82)
+    elif variant == "drowned_relay" and kind != "boss":
+        match kind:
+            "runner":
+                tint = Color(0.50, 0.88, 1.0)
+            "charger":
+                tint = Color(0.34, 0.62, 1.0)
+            "harrier":
+                tint = Color(0.78, 0.54, 1.0)
+            "regenerator":
+                tint = Color(0.48, 0.96, 0.86)
+            "brute":
+                tint = Color(0.72, 0.42, 0.96)
+            "elite":
+                tint = Color(0.96, 0.82, 0.52)
+            _:
+                tint = Color(0.58, 0.74, 1.0)
     _grade_enemy_mesh_tree(root, tint, kind, variant)
     _apply_enemy_wear_grade(root, wear_seed)
     return root
@@ -441,8 +459,9 @@ static func _enemy_surface_material(source_material: BaseMaterial3D, tint: Color
     material.set_shader_parameter("albedo_tex", source_material.albedo_texture)
     material.set_shader_parameter("body_tint", tint)
     var reactor_palette := variant == "reactor_core" and kind != "boss"
-    material.set_shader_parameter("palette_gray_mix", 0.68 if reactor_palette else 0.0)
-    material.set_shader_parameter("palette_fill_emission", 0.09 if reactor_palette else 0.0)
+    var drowned_palette := variant == "drowned_relay" and kind != "boss"
+    material.set_shader_parameter("palette_gray_mix", 0.68 if reactor_palette else (0.60 if drowned_palette else 0.0))
+    material.set_shader_parameter("palette_fill_emission", 0.09 if reactor_palette else (0.08 if drowned_palette else 0.0))
     material.set_shader_parameter("highlight_start", 0.30)
     material.set_shader_parameter("highlight_end", 0.72)
     material.set_shader_parameter("highlight_floor", 0.42)
@@ -463,9 +482,9 @@ static func _enemy_surface_material(source_material: BaseMaterial3D, tint: Color
         "boss":
             rim_strength = 0.30
             rim_power = 2.65
-    if reactor_palette:
-        rim_strength = maxf(rim_strength, 0.42)
-        rim_power = 2.75
+    if reactor_palette or drowned_palette:
+        rim_strength = maxf(rim_strength, 0.42 if reactor_palette else 0.40)
+        rim_power = 2.75 if reactor_palette else 2.80
     material.set_shader_parameter("rim_strength", rim_strength)
     material.set_shader_parameter("rim_power", rim_power)
     if source_material.normal_enabled and source_material.normal_texture != null:

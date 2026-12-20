@@ -569,7 +569,12 @@ func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
         hud.pulse_boss_phase(phase)
     var fx := ImpactFx.new()
     fx.name = "BossPhaseBurst_%d" % phase
-    fx.color = Color(1.0, 0.24, 0.035) if phase == 2 else Color(1.0, 0.055, 0.12)
+    var phase_color := Color(1.0, 0.24, 0.035) if phase == 2 else Color(1.0, 0.055, 0.12)
+    if stage_id == "reactor_core":
+        phase_color = Color(0.16, 0.90, 0.52) if phase == 2 else Color(0.84, 0.28, 0.98)
+    elif stage_id == "drowned_relay":
+        phase_color = Color(0.38, 0.56, 1.0) if phase == 2 else Color(0.80, 0.88, 1.0)
+    fx.color = phase_color
     fx.scale_boost = 1.55 if phase == 2 else 1.95
     add_child(fx)
     fx.global_position = at
@@ -587,6 +592,8 @@ func _spawn_boss_phase_adds(phase: int) -> void:
             adds = ["charger"] if phase == 2 else ["charger", "charger"]
         "reactor_core":
             adds = ["harrier"] if phase == 2 else ["harrier", "regenerator"]
+        "drowned_relay":
+            adds = ["harrier"] if phase == 2 else ["elite", "harrier"]
         _:
             adds = ["runner"] if phase == 2 else ["runner", "runner"]
     for kind in adds:
@@ -1457,38 +1464,49 @@ func _build_reinforced_utility_details() -> void:
         add_child(detail)
 
 func _build_sector_hazards() -> void:
-    if stage_id != "cinder_foundry" and stage_id != "reactor_core":
+    if stage_id != "cinder_foundry" and stage_id != "reactor_core" and stage_id != "drowned_relay":
         return
     var is_cinder := stage_id == "cinder_foundry"
+    var is_drowned := stage_id == "drowned_relay"
     var positions := [
         Vector3(-5.8, 0.0, -2.4), Vector3(5.8, 0.0, 2.4),
         Vector3(-2.4, 0.0, 5.4), Vector3(3.0, 0.0, -5.2)
     ]
-    if not is_cinder:
+    if stage_id == "reactor_core":
         positions = [
             Vector3(-5.2, 0.0, 2.8), Vector3(5.2, 0.0, -2.8),
             Vector3(2.6, 0.0, 5.5), Vector3(-3.0, 0.0, -5.2)
         ]
+    elif is_drowned:
+        positions = [
+            Vector3(-5.5, 0.0, -2.2), Vector3(5.5, 0.0, 2.2),
+            Vector3(-2.0, 0.0, 5.3), Vector3(3.2, 0.0, -5.4)
+        ]
     for index in range(positions.size()):
         var hazard := DZSectorHazard.new()
-        hazard.name = ("SlagVent_%02d" if is_cinder else "CoolantVent_%02d") % index
+        hazard.name = "SlagVent_%02d" % index if is_cinder else ("CoolantVent_%02d" % index if not is_drowned else "BrineVent_%02d" % index)
         hazard.target = player
-        hazard.accent = Color(1.0, 0.42, 0.08) if is_cinder else Color(0.32, 1.0, 0.64)
+        hazard.accent = Color(1.0, 0.42, 0.08) if is_cinder else (Color(0.32, 1.0, 0.64) if not is_drowned else Color(0.48, 0.62, 1.0))
         hazard.phase_offset = 1.6 * float(index)
         hazard.difficulty = float(stage.get("difficulty_multiplier", 1.0))
         hazard.position = positions[index]
         add_child(hazard)
 
 func _build_sector_landmarks() -> void:
-    if stage_id != "cinder_foundry" and stage_id != "reactor_core":
+    if stage_id != "cinder_foundry" and stage_id != "reactor_core" and stage_id != "drowned_relay":
         return
     var is_cinder := stage_id == "cinder_foundry"
+    var is_drowned := stage_id == "drowned_relay"
     var metal := StandardMaterial3D.new()
-    metal.albedo_texture = load("res://assets/third_party/polyhaven/rusty_metal_04/rusty_metal_04_diff_1k.jpg") as Texture2D
+    if is_drowned:
+        metal.albedo_texture = load("res://assets/third_party/polyhaven/factory_wall/factory_wall_diff_1k.jpg") as Texture2D
+        metal.normal_texture = load("res://assets/third_party/polyhaven/factory_wall/factory_wall_nor_gl_1k.jpg") as Texture2D
+    else:
+        metal.albedo_texture = load("res://assets/third_party/polyhaven/rusty_metal_04/rusty_metal_04_diff_1k.jpg") as Texture2D
+        metal.normal_texture = load("res://assets/third_party/polyhaven/rusty_metal_04/rusty_metal_04_nor_gl_1k.jpg") as Texture2D
     metal.normal_enabled = true
-    metal.normal_texture = load("res://assets/third_party/polyhaven/rusty_metal_04/rusty_metal_04_nor_gl_1k.jpg") as Texture2D
     metal.normal_scale = 0.85
-    metal.albedo_color = Color(0.92, 0.86, 0.78) if is_cinder else Color(0.80, 0.92, 0.86)
+    metal.albedo_color = Color(0.92, 0.86, 0.78) if is_cinder else (Color(0.80, 0.92, 0.86) if not is_drowned else Color(0.66, 0.74, 0.96))
     metal.metallic = 0.52
     metal.roughness = 0.62
     metal.uv1_triplanar = true
@@ -1496,14 +1514,14 @@ func _build_sector_landmarks() -> void:
     metal.uv1_triplanar_sharpness = 2.0
 
     var trim := StandardMaterial3D.new()
-    trim.albedo_color = Color(0.12, 0.13, 0.14) if is_cinder else Color(0.13, 0.20, 0.18)
+    trim.albedo_color = Color(0.12, 0.13, 0.14) if is_cinder else (Color(0.13, 0.20, 0.18) if not is_drowned else Color(0.09, 0.11, 0.20))
     trim.metallic = 0.74
     trim.roughness = 0.40
 
     var glow := StandardMaterial3D.new()
-    glow.albedo_color = Color(1.0, 0.36, 0.06) if is_cinder else Color(0.55, 1.0, 0.78)
+    glow.albedo_color = Color(1.0, 0.36, 0.06) if is_cinder else (Color(0.55, 1.0, 0.78) if not is_drowned else Color(0.58, 0.68, 1.0))
     glow.emission_enabled = true
-    glow.emission = Color(1.0, 0.22, 0.025) if is_cinder else Color(0.28, 1.0, 0.62)
+    glow.emission = Color(1.0, 0.22, 0.025) if is_cinder else (Color(0.28, 1.0, 0.62) if not is_drowned else Color(0.26, 0.40, 1.0))
     glow.emission_energy_multiplier = SECTOR_LANDMARK_BASE_ENERGY
     glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     sector_landmark_materials.append(glow)
@@ -1522,9 +1540,12 @@ func _build_sector_landmarks() -> void:
         if is_cinder:
             landmark.name = "CinderFurnaceStack_%02d" % index
             _build_cinder_furnace(landmark, metal, trim, glow)
-        else:
+        elif not is_drowned:
             landmark.name = "ReactorCoolantSpire_%02d" % index
             _build_reactor_spire(landmark, metal, trim, glow)
+        else:
+            landmark.name = "TideRelayTower_%02d" % index
+            _build_tide_relay_tower(landmark, metal, trim, glow)
 
 func _add_sector_mesh(parent: Node3D, name_value: String, mesh: Mesh, y: float,
         material: Material, rotation_degrees_value: Vector3 = Vector3.ZERO) -> MeshInstance3D:
@@ -1577,6 +1598,49 @@ func _build_reactor_spire(parent: Node3D, metal: Material, trim: Material, glow:
     globe.rings = 7
     _add_sector_mesh(parent, "CoreGlobe", globe, 3.40, glow)
     _add_sector_mesh(parent, "SpireCrown", _sector_cylinder(0.20, 0.26, 0.12), 3.76, trim)
+
+func _build_tide_relay_tower(parent: Node3D, metal: Material, trim: Material, glow: Material) -> void:
+    _add_sector_mesh(parent, "RelayBase", _sector_cylinder(0.76, 0.94, 0.36), 0.18, metal)
+    _add_sector_mesh(parent, "RelayCabinet", _sector_cylinder(0.42, 0.56, 0.96, 16), 0.84, metal)
+    _add_sector_mesh(parent, "RelayCollarLow", _sector_cylinder(0.58, 0.58, 0.14), 0.46, trim)
+    _add_sector_mesh(parent, "RelayBand", _sector_cylinder(0.53, 0.55, 0.10, 18), 1.18, glow)
+    _add_sector_mesh(parent, "RelayCollarHigh", _sector_cylinder(0.22, 0.30, 0.12), 1.50, trim)
+    _add_sector_mesh(parent, "RelayMast", _sector_cylinder(0.10, 0.15, 2.55, 12), 2.78, metal)
+    var crossbar := BoxMesh.new()
+    crossbar.size = Vector3(1.06, 0.11, 0.14)
+    _add_sector_mesh(parent, "RelayCrossbar", crossbar, 2.30, trim)
+    for side in [-1.0, 1.0]:
+        var label := "L" if side < 0.0 else "R"
+        var pod := BoxMesh.new()
+        pod.size = Vector3(0.15, 0.38, 0.15)
+        var pod_node := _add_sector_mesh(parent, "RelayPod" + label, pod, 2.24, metal)
+        pod_node.position.x = side * 0.50
+        var beacon := SphereMesh.new()
+        beacon.radius = 0.10
+        beacon.height = 0.20
+        beacon.radial_segments = 12
+        beacon.rings = 6
+        var beacon_node := _add_sector_mesh(parent, "RelayBeacon" + label, beacon, 2.52, glow)
+        beacon_node.position.x = side * 0.50
+    var dish := TorusMesh.new()
+    dish.inner_radius = 0.36
+    dish.outer_radius = 0.48
+    dish.rings = 24
+    dish.ring_segments = 6
+    _add_sector_mesh(parent, "RelayDish", dish, 3.22, glow, Vector3(62.0, 0.0, 14.0))
+    var hub := SphereMesh.new()
+    hub.radius = 0.16
+    hub.height = 0.32
+    hub.radial_segments = 12
+    hub.rings = 6
+    _add_sector_mesh(parent, "RelayDishHub", hub, 3.20, trim)
+    _add_sector_mesh(parent, "RelayNeedle", _sector_cylinder(0.035, 0.07, 0.62), 4.16, metal)
+    var tip := SphereMesh.new()
+    tip.radius = 0.15
+    tip.height = 0.30
+    tip.radial_segments = 14
+    tip.rings = 7
+    _add_sector_mesh(parent, "RelayBeaconTip", tip, 4.54, glow)
 
 func _build_decontamination_reactors() -> void:
     # Genuine authored glTF 2.0 geometry, not a camera-facing image or
