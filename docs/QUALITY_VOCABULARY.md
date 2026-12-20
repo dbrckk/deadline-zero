@@ -113,6 +113,9 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - **Audio / vibration** : chaque événement important a un signal sonore court et un retour haptique
   optionnel ; jamais un son continu qui masque les menaces. **Cue dédié** : un dash et un soin
   ont leur propre timbre (whoosh descendant, chime montant), pas un cue de XP réutilisé.
+- **Cue de danger** : un télégraphe environnemental a son propre son d’alerte (double bip court)
+  et un impact distinct (grondement grave), positionnel et borné ; un palier de chaîne a son
+  ping dédié. Jamais un cue d’XP réutilisé pour un danger.
 - **Feedback négatif** : dégâts reçus = vignette brève, secousse proportionnelle, jauge de vie
   immédiatement lisible ; pas de clignotement agressif quand « flash réduit » est actif.
 
@@ -158,3 +161,4 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - [x] Maîtrise d'arme au niveau 5 : Vanguard Apex (percement), Scatter Storm (pellet), Rail Lance (percement+vitesse), Inferno Core (brûlure+blast), Cryo Shatter (gel), Arc Tempest (chaîne+dégâts), affichée sur les cartes du camp et dans le briefing.
 - [x] Cues audio dédiés `ui_dash.wav` (whoosh descendant) et `ui_medkit.wav` (chime montant), pack original généré porté à 19 WAV.
 - [x] Vents de secteur télégraphiés : `SlagVent` (Cinder, braise) et `CoolantVent` (Reactor, menthe) — 4 par manche avancée, cycle 6,4 s décalé, alerte 1,25 s avec anneau + 8 tirets tournants, éruption 0,32 s, rayon 1,7 m, dégâts 12×difficulté, désactivés en fin de manche.
+- [x] Cues de danger/chaîne : `ui_hazard_warning.wav` (double bip), `ui_hazard_blast.wav` (grondement grave), `ui_chain.wav` (ping métallique de palier) ; pack porté à 22 WAV, routés en 3D pour les vents et en UI pour la chaîne.
