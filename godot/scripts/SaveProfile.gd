@@ -16,6 +16,7 @@ static func defaults() -> Dictionary:
         "unlocked_weapons": ["vanguard"],
         "selected_weapon": "vanguard",
         "weapon_levels": {"vanguard": 0},
+        "best_runs": {},
         "last_seen_unix": 0
     }
 
@@ -73,6 +74,7 @@ static func sanitize(raw: Dictionary) -> Dictionary:
     out["unlocked_weapons"] = weapons
     out["selected_weapon"] = _selected(raw.get("selected_weapon", "vanguard"), weapons, "vanguard")
     out["weapon_levels"] = _levels(raw.get("weapon_levels", {}), weapons)
+    out["best_runs"] = _best_runs(raw.get("best_runs", {}))
 
     out["last_seen_unix"] = maxi(0, int(raw.get("last_seen_unix", 0)))
     return out
@@ -92,6 +94,22 @@ static func _unlocked(raw_value, valid_ids: Array, required: Array) -> Array:
 static func _selected(raw_value, unlocked: Array, fallback: String) -> String:
     var id := String(raw_value)
     return id if unlocked.has(id) else fallback
+
+static func _best_runs(raw_value) -> Dictionary:
+    var result := {}
+    if not raw_value is Dictionary:
+        return result
+    for id in DZStageCatalog.ordered_ids():
+        if not raw_value.has(id) or not raw_value[id] is Dictionary:
+            continue
+        var entry: Dictionary = raw_value[id]
+        result[String(id)] = {
+            "won": bool(entry.get("won", false)),
+            "kills": maxi(0, int(str(entry.get("kills", 0)))),
+            "time_sec": clampf(str(entry.get("time_sec", 0.0)).to_float(), 0.0, 86400.0),
+            "level": clampi(int(str(entry.get("level", 1))), 1, 999)
+        }
+    return result
 
 static func _levels(raw_value, unlocked: Array) -> Dictionary:
     var result := {}

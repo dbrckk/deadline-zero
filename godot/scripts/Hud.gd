@@ -450,8 +450,11 @@ func show_game_over(kills: int, level: int, elapsed: float) -> void:
         game_over_scrim.visible = true
     game_over_panel.visible = true
 
-func show_run_result(won: bool, kills: int, level: int, elapsed: float, scrap: int = 0) -> void:
+func show_run_result(won: bool, kills: int, level: int, elapsed: float, scrap: int = 0,
+        new_best: bool = false, best_record: Dictionary = {}) -> void:
     show_game_over(kills, level, elapsed)
+    game_over_note.add_theme_font_size_override("font_size", 12)
+    game_over_note.modulate = Color(0.44, 0.55, 0.62)
     if won:
         wave_label.text = "SECTOR CLEARED"
         game_over_title.text = "SECTOR CLEARED"
@@ -462,6 +465,19 @@ func show_run_result(won: bool, kills: int, level: int, elapsed: float, scrap: i
             game_over_note.text = "+%d SCRAP" % scrap
         else:
             game_over_note.text = "+%d SCRAP // REDEPLOY WHEN READY" % scrap
+    if new_best and not best_record.is_empty():
+        game_over_note.add_theme_font_size_override("font_size", 15)
+        game_over_note.modulate = Color(1.0, 0.86, 0.42, 1.0)
+        var record_seconds := maxi(0, int(round(float(best_record.get("time_sec", 0.0)))))
+        var qualifier := "CLEAR" if bool(best_record.get("won", false)) else "RUN"
+        var record_text := "NEW BEST  //  %s %02d:%02d  ·  %d KILLS" % [
+            qualifier, record_seconds / 60, record_seconds % 60,
+            int(best_record.get("kills", 0))
+        ]
+        if scrap > 0:
+            game_over_note.text = "%s  ·  +%d SCRAP" % [record_text, scrap]
+        else:
+            game_over_note.text = record_text
 
 func set_wave_phase(phase_text: String) -> void:
     if wave_phase_label == null or phase_text == current_wave_phase_text:

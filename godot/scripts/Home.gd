@@ -192,6 +192,7 @@ func _refresh_cards() -> void:
 func _build_stage_cards() -> void:
     var ordered: Array = DZStageCatalog.ordered_ids()
     var cleared: Array = profile["cleared_stages"]
+    var best_runs: Dictionary = profile.get("best_runs", {})
     for index in range(ordered.size()):
         var stage_key := String(ordered[index])
         var data := DZStageCatalog.stage(stage_key)
@@ -206,6 +207,14 @@ func _build_stage_cards() -> void:
             detail = "CLEARED  ·  BOSS %s  ·  +%d SCRAP" % [_time_text(float(data["boss_at"])), int(data["reward"])]
         else:
             detail = "UNLOCKED  ·  BOSS %s  ·  +%d SCRAP" % [_time_text(float(data["boss_at"])), int(data["reward"])]
+        if unlocked and best_runs.has(stage_key) and best_runs[stage_key] is Dictionary:
+            var best: Dictionary = best_runs[stage_key]
+            var best_seconds := maxi(0, int(round(float(best.get("time_sec", 0.0)))))
+            var best_qualifier := "CLEAR" if bool(best.get("won", false)) else "RUN"
+            detail += "\nBEST %s  %02d:%02d  ·  %d KILLS" % [
+                best_qualifier, best_seconds / 60, best_seconds % 60,
+                int(best.get("kills", 0))
+            ]
         var accent: Color = data.get("ui_accent", data["sun_color"])
         var button := _make_card("%s\n%s" % [title, detail], accent, selected, not unlocked)
         button.name = "StageCard_%s" % stage_key

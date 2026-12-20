@@ -7,7 +7,7 @@ const IDLE_SCRAP_PER_HOUR := 12
 static func upgrade_cost(level: int) -> int:
     return 60 * (level + 1)
 
-static func grant_run(profile: Dictionary, stage_id: String, won: bool) -> Dictionary:
+static func grant_run(profile: Dictionary, stage_id: String, won: bool, run_stats: Dictionary = {}) -> Dictionary:
     var stage := DZStageCatalog.stage(stage_id)
     var base_reward := int(stage["reward"])
     var scrap := base_reward if won else int(floor(float(base_reward) * 0.25))
@@ -26,10 +26,39 @@ static func grant_run(profile: Dictionary, stage_id: String, won: bool) -> Dicti
         if next_stage != "":
             profile["selected_stage"] = next_stage
 
+    var new_record := false
+    var best_runs: Dictionary = profile.get("best_runs", {})
+    var kills := maxi(0, int(run_stats.get("kills", 0)))
+    var time_sec := maxf(0.0, float(run_stats.get("time_sec", 0.0)))
+    var level := maxi(1, int(run_stats.get("level", 1)))
+    if won or kills > 0:
+        var previous: Dictionary = best_runs.get(stage_id, {})
+        var previous_won := bool(previous.get("won", false))
+        var previous_kills := int(previous.get("kills", 0))
+        var previous_time := float(previous.get("time_sec", 0.0))
+        if previous.is_empty():
+            new_record = true
+        elif won and not previous_won:
+            new_record = true
+        elif won and previous_won:
+            new_record = time_sec > 0.0 and (previous_time <= 0.0 or time_sec < previous_time)
+        elif not won and not previous_won:
+            new_record = kills > previous_kills or (kills == previous_kills and time_sec > previous_time)
+        if new_record:
+            best_runs[stage_id] = {
+                "won": won,
+                "kills": kills,
+                "time_sec": time_sec,
+                "level": level
+            }
+            profile["best_runs"] = best_runs
+
     return {
         "scrap": scrap,
         "first_clear": first_clear,
-        "next_stage": next_stage
+        "next_stage": next_stage,
+        "new_record": new_record,
+        "best_record": (best_runs.get(stage_id, {}) as Dictionary).duplicate(true)
     }
 
 static func unlock_or_select(profile: Dictionary, kind: String, id: String) -> bool:

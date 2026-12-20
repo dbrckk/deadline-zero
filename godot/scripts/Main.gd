@@ -869,15 +869,23 @@ func _finish_run(won: bool) -> void:
     _fade_music_for_run_end()
     _freeze_combat()
     var scrap := 0
+    var new_record := false
+    var best_record := {}
     if DZRunSession.active:
         var stored := DZSaveProfile.load_profile()
-        var payout := DZMetaProgression.grant_run(stored, stage_id, won)
+        var payout := DZMetaProgression.grant_run(stored, stage_id, won, {
+            "kills": kills,
+            "time_sec": elapsed,
+            "level": level
+        })
         scrap = int(payout["scrap"])
+        new_record = bool(payout.get("new_record", false))
+        best_record = payout.get("best_record", {})
         stored["last_seen_unix"] = int(Time.get_unix_time_from_system())
         if not DZSaveProfile.save_profile(stored):
             push_error("DEADLINE_ZERO_PROFILE_SAVE_FAILED")
     if hud != null:
-        hud.show_run_result(won, kills, level, elapsed, scrap)
+        hud.show_run_result(won, kills, level, elapsed, scrap, new_record, best_record)
 
 func _fade_music_for_run_end() -> void:
     if boss_audio != null:
