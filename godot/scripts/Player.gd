@@ -77,6 +77,11 @@ var health_regen_per_second := 0.0
 var regen_accumulator := 0.0
 var xp_gain_multiplier := 1.0
 var xp_magnet_multiplier := 1.0
+var dash_cooldown_multiplier := 1.0
+var heal_on_kill := 0.0
+var medkit_heal_multiplier := 1.0
+var dash_shock_damage := 0.0
+var dash_shock_stun := 0.0
 var current_target: DZEnemy
 var nearest_threat: DZEnemy
 var target_refresh_clock := 0.0
@@ -145,6 +150,7 @@ func _physics_process(delta: float) -> void:
     move_and_slide()
     if dash_ended:
         velocity = dash_direction * move_speed * 1.05
+        _trigger_dash_impact_shock()
     _constrain_to_arena()
     _update_movement_lean(delta)
     if hit_reaction_left <= 0.0:
@@ -277,6 +283,22 @@ func _constrain_to_arena() -> void:
     global_position.x = clamped_x
     global_position.z = clamped_z
 
+func _trigger_dash_impact_shock() -> void:
+    if dash_shock_damage <= 0.0 and dash_shock_stun <= 0.0:
+        return
+    for node in get_tree().get_nodes_in_group("enemies"):
+        var enemy := node as DZEnemy
+        if enemy == null or enemy.dead:
+            continue
+        var delta_pos := enemy.global_position - global_position
+        delta_pos.y = 0.0
+        if delta_pos.length_squared() > 2.4 * 2.4:
+            continue
+        if dash_shock_damage > 0.0:
+            enemy.take_damage(dash_shock_damage, false, false, enemy.global_position + Vector3(0.0, 0.70, 0.0))
+        if dash_shock_stun > 0.0 and not enemy.dead:
+            enemy.apply_shock(dash_shock_stun)
+
 func set_touch_move(value: Vector2) -> void:
     touch_move = value.limit_length(1.0)
 
@@ -297,7 +319,7 @@ func request_dash(input_dir: Vector2 = Vector2.ZERO) -> bool:
         direction = direction.normalized()
     dash_direction = direction
     dash_time_left = DASH_DURATION_SECONDS
-    dash_cooldown = DASH_COOLDOWN_SECONDS
+    dash_cooldown = DASH_COOLDOWN_SECONDS * dash_cooldown_multiplier
     invulnerability = maxf(invulnerability, DASH_INVULNERABILITY_SECONDS)
     _trigger_dash_feedback()
     return true
@@ -485,6 +507,16 @@ func _apply_catalog_upgrade(id: String) -> void:
                 xp_gain_multiplier *= value
             "xp_magnet_mult":
                 xp_magnet_multiplier *= value
+            "dash_cooldown_mult":
+                dash_cooldown_multiplier = maxf(0.45, dash_cooldown_multiplier * value)
+            "heal_on_kill_add":
+                heal_on_kill += value
+            "medkit_heal_mult":
+                medkit_heal_multiplier *= value
+            "dash_shock_damage_add":
+                dash_shock_damage += value
+            "dash_shock_stun_add":
+                dash_shock_stun += value
     if health_changed_now:
         health_changed.emit(health, max_health)
 
@@ -513,6 +545,11 @@ func configure_loadout(hero_choice: String, weapon_choice: String, hero_level: i
     slow_duration_bonus = 0.0
     splash_radius_bonus = 0.0
     giant_slayer_multiplier = 1.0
+    dash_cooldown_multiplier = 1.0
+    heal_on_kill = 0.0
+    medkit_heal_multiplier = 1.0
+    dash_shock_damage = 0.0
+    dash_shock_stun = 0.0
     weapon_mastery_unlocked = false
     weapon_mastery_title = ""
     _apply_weapon_profile_data(String(weapon["profile"]), DZWeaponProfiles.profile(String(weapon["profile"])))

@@ -624,6 +624,8 @@ func _spawn_kill_confirmation_fx(at: Vector3, boss: bool) -> void:
 
 func _on_enemy_died(xp_value: int, at: Vector3) -> void:
     kills += 1
+    if player != null and is_instance_valid(player) and player.heal_on_kill > 0.0:
+        player.heal(player.heal_on_kill)
     kill_chain = (kill_chain + 1) if kill_chain_left > 0.0 else 1
     kill_chain_left = KILL_CHAIN_WINDOW
     if hud != null and kill_chain >= 2:
@@ -654,6 +656,7 @@ func _maybe_spawn_medkit(xp_value: int, at: Vector3) -> void:
         return
     var kit := DZMedKitDrop.new()
     kit.target = player
+    kit.heal_amount = int(round(22.0 * player.medkit_heal_multiplier))
     kit.collected.connect(_on_medkit_collected)
     add_child(kit)
     kit.global_position = Vector3(at.x, 0.02, at.z)

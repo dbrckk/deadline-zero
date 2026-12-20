@@ -67,6 +67,22 @@ const UPGRADES := {
     "magnet": {
         "title": "SALVAGE MAGNET", "detail": "Pickup range +25%", "family": "UTILITY",
         "rarity": "common", "max_stacks": 3, "mods": {"xp_magnet_mult": 1.25}
+    },
+    "dash_servo": {
+        "title": "SERVO SPRINT", "detail": "Dash cooldown -15%", "family": "MOBILITY",
+        "rarity": "common", "max_stacks": 3, "mods": {"dash_cooldown_mult": 0.85}
+    },
+    "siphon": {
+        "title": "SALVAGE SIPHON", "detail": "Heal 1 HP per kill", "family": "SURVIVAL",
+        "rarity": "rare", "max_stacks": 3, "mods": {"heal_on_kill_add": 1.0}
+    },
+    "field_medic": {
+        "title": "TRAUMA KIT", "detail": "Medkits heal +30%", "family": "UTILITY",
+        "rarity": "rare", "max_stacks": 2, "mods": {"medkit_heal_mult": 1.30}
+    },
+    "shock_dash": {
+        "title": "SHOCKWAVE DRIVE", "detail": "Dash ends in a stunning blast", "family": "MOBILITY",
+        "rarity": "epic", "max_stacks": 2, "mods": {"dash_shock_damage_add": 16.0, "dash_shock_stun_add": 0.55}
     }
 }
 

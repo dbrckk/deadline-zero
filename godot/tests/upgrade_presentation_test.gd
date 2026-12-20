@@ -11,7 +11,8 @@ func _init() -> void:
     var ids := [
         "damage", "rate", "multishot", "pierce", "incendiary", "cryo",
         "chain", "splash", "crit", "giant", "vitality", "fleet",
-        "armor", "regen", "xp_gain", "magnet"
+        "armor", "regen", "xp_gain", "magnet",
+        "dash_servo", "siphon", "field_medic", "shock_dash"
     ]
     for id in ids:
         if not catalog_text.contains("\"" + id + "\":"):
