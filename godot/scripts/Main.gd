@@ -575,6 +575,21 @@ func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
     if camera_shake_enabled:
         impact_fov_pulse = maxf(impact_fov_pulse, 0.82 if phase == 2 else 1.15)
         camera_kick = maxf(camera_kick, 0.095 if phase == 2 else 0.125)
+    _spawn_boss_phase_adds(phase)
+
+func _spawn_boss_phase_adds(phase: int) -> void:
+    if current_boss == null or not is_instance_valid(current_boss) or current_boss.dead:
+        return
+    var adds: Array = []
+    match stage_id:
+        "cinder_foundry":
+            adds = ["charger"] if phase == 2 else ["charger", "charger"]
+        "reactor_core":
+            adds = ["harrier"] if phase == 2 else ["harrier", "regenerator"]
+        _:
+            adds = ["runner"] if phase == 2 else ["runner", "runner"]
+    for kind in adds:
+        _spawn_enemy(String(kind))
 
 func _on_enemy_impact(at: Vector3, critical: bool, killed: bool, boss: bool) -> void:
     if hit_stop_enabled:
