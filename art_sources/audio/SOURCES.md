@@ -48,9 +48,9 @@ All other sound layers (noise beds, sub bodies, industrial percussion, UI tones,
 IRs, ambience composition and mastering) are original Deadline: Zero DSP code in
 `tools/audio/generate_deadline_zero_audio.py`, deterministic seed `20261220`.
 
-## Manifest provenance addition (reported for parent update)
+## Manifest provenance
 
-`godot/assets/asset_manifest.json` should add a source entry alongside the existing Kenney entries:
+`godot/assets/asset_manifest.json` records the Kenney CC0 packs as source entry `kenney_cc0_audio`:
 
 ```json
 {
@@ -67,5 +67,7 @@ IRs, ambience composition and mastering) are original Deadline: Zero DSP code in
 }
 ```
 
-Also record the baked GeneralUser GS note stems (`art_sources/audio/soundfont`,
-GeneralUser GS License v2.0, roles `music`, `sfx`) if the manifest policy accepts that license.
+The baked GeneralUser GS note stems (`art_sources/audio/soundfont`) are render intermediates under
+GeneralUser GS License v2.0, not raw redistributed assets; the manifest records them under
+`reviewed_render_exceptions` because its shipped-source allowlist accepts only CC0-1.0 and
+Project-Owned entries. The resulting generated WAVs are project-owned arrangements and DSP.

@@ -1468,6 +1468,7 @@ func _play_authored(name: String) -> void:
     authored_anim.play(name, 0.12)
 
 func _build_audio() -> void:
+    DZAudioMix.ensure_buses()
     shot_audio_voices.clear()
     for voice_index in range(3):
         var voice := AudioStreamPlayer3D.new()

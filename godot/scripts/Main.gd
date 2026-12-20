@@ -2306,11 +2306,12 @@ func _build_perimeter_beacons() -> void:
         add_child(beacon)
 
 func _build_combat_audio() -> void:
+    DZAudioMix.ensure_buses()
     impact_audio_voices.clear()
     for voice_index in range(4):
         var voice := AudioStreamPlayer.new()
         voice.name = "ImpactAudio" if voice_index == 0 else "ImpactAudio_%d" % voice_index
-        voice.bus = "SFX"
+        voice.bus = "Impacts"
         voice.volume_db = -11.0
         add_child(voice)
         impact_audio_voices.append(voice)
@@ -2320,7 +2321,7 @@ func _build_combat_audio() -> void:
     for voice_index in range(2):
         var ui_voice := AudioStreamPlayer.new()
         ui_voice.name = "UiAudio" if voice_index == 0 else "UiAudio_%d" % voice_index
-        ui_voice.bus = "SFX"
+        ui_voice.bus = "UI"
         ui_voice.volume_db = -8.5
         ui_voice.process_mode = Node.PROCESS_MODE_ALWAYS
         add_child(ui_voice)
