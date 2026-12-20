@@ -16,6 +16,11 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
   disparaît à 360×640, il n’est pas prioritaire.
 - **Landmark de secteur** : un élément vertical ou lumineux identifiable par manche (cheminée,
   colonne, pylône, réacteur) qui donne une direction et une identité sans gêner la lecture du combat.
+- **Diorama de camp** : le briefing montre le vrai survivant 3D équipé (kit de héros + arme) dans
+  un `SubViewport` de 160 px, sur un plateau métallique propre à deux niveaux, anneau d’accent,
+  ombre de contact, key light + rim light teintés par le secteur, sans shadow map ni nouvelle
+  passe de rendu ; léger balayage 3/4 pour lire kit et arme, mise à jour au changement de
+  héros/arme/niveau et à la sélection de secteur.
 - **Accent focal** : une seule zone saturée/lumineuse par objet (lentille, bouche, joint, noyau) ;
   le reste sert de valeur sombre ou neutre.
 - **Budget mobile** : pas de nouveau matériau par instance, pas de shadow-caster inutile, pas de
