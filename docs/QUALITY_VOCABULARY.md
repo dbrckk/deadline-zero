@@ -1,0 +1,126 @@
+# Vocabulaire qualité — DEADLINE ZERO
+
+Document de travail pour toutes les passes 3D, textures, shaders, lumière, gameplay et game feel.
+Chaque revue doit nommer les défauts et les réussites avec ces termes, puis vérifier le résultat
+sur un rendu réel 720×1280 (pas seulement sur un test source).
+
+## 1. Forme & éléments 3D
+
+- **Silhouette lisible** : le sujet se reconnaît en moins d’une seconde à la distance de jeu, même
+  sans couleur. Un ennemi, un boss, une arme ou un prop doit avoir une forme dominante unique.
+- **Masse / contre-forme** : grandes masses d’abord, détails ensuite ; une forme secondaire doit
+  casser ou équilibrer la masse principale (épaulette, canon, ventilation, pylône).
+- **Ancrage** : tout élément a une base, un contact ou une ombre de contact crédible. Rien ne
+  flotte, ne traverse le sol ou ne paraît posé « devant » la scène.
+- **Lecture à 6 m** : détail utile à l’écran de jeu, pas seulement en gros plan. Si un détail
+  disparaît à 360×640, il n’est pas prioritaire.
+- **Landmark de secteur** : un élément vertical ou lumineux identifiable par manche (cheminée,
+  colonne, pylône, réacteur) qui donne une direction et une identité sans gêner la lecture du combat.
+- **Accent focal** : une seule zone saturée/lumineuse par objet (lentille, bouche, joint, noyau) ;
+  le reste sert de valeur sombre ou neutre.
+- **Budget mobile** : pas de nouveau matériau par instance, pas de shadow-caster inutile, pas de
+  particules ou lumières ajoutées sans plafond explicite.
+
+## 2. Textures & matériaux
+
+- **Micro-variation** : bruit fin, grain, taches ou rainures qui empêchent une surface de lire comme
+  un aplat plastique.
+- **Usure dirigée** : salissure et éclats placés selon un usage (bas des murs, arêtes de métal,
+  zones de passage), jamais un bruit uniforme sans intention.
+- **Échelle de rugosité** : contraste entre zones mates et zones légèrement polies ; la lumière doit
+  accrocher une arête ou une flaque, pas tout le panneau.
+- **Contraste de valeur** : regrouper les détails sombres, garder une valeur claire ou un accent
+  pour la lecture ; éviter le « gris partout ».
+- **Matériau partagé** : même aspect = même ressource et même shader ; les variantes passent par
+  des paramètres/uniformes ou des clés de cache, jamais par une copie par prop.
+- **PBR cohérent** : albedo, normal, roughness/métallic et AO racontent la même matière ; pas de
+  métal brillant sans reflet ni de tissu mat avec un pic spéculaire dur.
+
+## 3. Shaders & lumière
+
+- **Clé froide** : une directionnelle principale légèrement froide, avec une ombre lisible mais
+  bornée ; elle sculpte les volumes.
+- **Remplissage** : lumière ambiante ou omni douce qui décolle les acteurs du sol sans laver les
+  noirs.
+- **Rim de secteur** : lumière de contour colorée par la manche ; elle donne l’identité sans
+  remplacer la clé.
+- **Accent de secteur (`ui_accent`)** : couleur unique par manche, déclinée dans le HUD, les cartes
+  du camp, le briefing, les bordures et les rappels au sol.
+- **Brouillard de profondeur** : brume légère qui sépare le premier plan de la périphérie et
+  soutient l’ambiance ; jamais un voile qui baisse le contraste des combattants.
+- **Bloom maîtrisé** : halo court sur les émissions fortes, seuil haut, intensité basse ; le bloom
+  ne doit ni blanchir les textes ni manger les silhouettes.
+- **Pool de lumière** : tache additive au sol, sans ombre, pour situer une source ou une zone
+  dangereuse.
+- **Noir utile** : les zones sombres gardent une variation et une texture ; un noir plat est un
+  défaut, sauf pour une découpe volontaire.
+- **Lisibilité projectile** : le projectile et sa traînée se distinguent du sol, des ennemis et des
+  autres projectiles à la vitesse de jeu.
+
+## 4. Gameplay
+
+- **Boucle courte** : 20–40 secondes de combat lisible, puis une récompense ou une montée de
+  pression ; une manche complète doit avoir un début, une escalade et un boss.
+- **Télégraphe** : toute attaque dangereuse annonce sa zone et son timing avant l’impact ; la
+  géométrie de la zone reste fixe après le lancement pour qu’un déplacement latéral soit juste.
+- **Récompense lisible** : le joueur voit immédiatement ce qu’il a gagné (XP, scrap, choix
+  d’amélioration, déblocage) et pourquoi cela compte.
+- **Choix significatif** : trois options distinctes en famille et en effet, avec un coût ou un
+  arbitrage ; pas trois variantes du même chiffre.
+- **Montée de pression** : densité, vitesse, élites et palette évoluent avec le temps ; les
+  nouvelles menaces sont introduites avant d’être combinées.
+- **Roster lisible** : chaque archétype a un comportement, une couleur et une silhouette
+  reconnaissables ; le joueur peut anticiper sans lire l’interface.
+- **Objectif de manche** : survivre jusqu’au boss, le tuer, sécuriser le secteur ; l’objectif et
+  le temps restant sont compréhensibles depuis le camp et le HUD.
+
+## 5. Game feel
+
+- **Hit-stop** : gel de quelques centièmes de seconde à l’impact, proportionnel à la force du coup ;
+  jamais sur les tirs sans impact.
+- **Recul d’arme** : translation/rotation courte et retour amorti, propre à chaque arme ; le canon
+  arrière ne traverse pas le corps.
+- **Flash de bouche** : éclair court, directionnel, avec taille et teinte propres au protocole ;
+  option « flash réduit » respectée.
+- **Impact confirm** : anneau, cœur, éclat billboard et étincelles partagent la teinte de l’arme et
+  la position exacte du contact ; le kill ajoute une burst plus large.
+- **Chaîne de kills** : retour bref et cumulatif quand les éliminations s’enchaînent
+  (`KILL CHAIN xN`), avec un pulse plus fort aux paliers ; il récompense le rythme sans bloquer
+  l’écran ni demander une lecture précise.
+- **Contraste de mouvement** : accélération lissée, inclinaison légère, look-ahead de caméra borné,
+  kick de caméra désactivable ; le mouvement doit être lisible, pas tremblant.
+- **Audio / vibration** : chaque événement important a un signal sonore court et un retour haptique
+  optionnel ; jamais un son continu qui masque les menaces.
+- **Feedback négatif** : dégâts reçus = vignette brève, secousse proportionnelle, jauge de vie
+  immédiatement lisible ; pas de clignotement agressif quand « flash réduit » est actif.
+
+## 6. Anti-vocabulaire (à refuser en revue)
+
+- Aplat plastique sans variation de rugosité.
+- Prop ou accessoire flottant, traversant le corps ou coupé par le cadrage de jeu.
+- Bloom qui blanchit une surface ou un texte ; émission saturée sans forme lisible.
+- Objet ajouté sans intention de silhouette, de valeur ou de lecture.
+- Nouvelle lumière/particule sans budget ou sans test de rendu.
+- Choix d’amélioration qui ne change pas le comportement ou ne se voit pas.
+- HUD surchargé qui masque la zone de combat ou dépasse 720 px de large.
+- Régression silencieuse : test source vert mais capture réelle illisible.
+
+## 7. Checklist de revue
+
+1. `git diff` : périmètre court, aucun fichier généré ajouté.
+2. Import Godot : `Godot --headless --path godot --editor --quit`.
+3. Tests ciblés puis suite complète : `python3 /opt/data/tools/dz_ci_run.py --jobs 4`.
+4. Sondes jetables dans `/opt/data/cache/scratch/` si le comportement n’est pas couvert ; aucun
+   nouveau fichier de test unitaire dans le dépôt.
+5. Rendu réel 720×1280 via `/opt/data/tools/xrun.sh` ; inspection visuelle de l’image (pas
+   seulement des métriques).
+6. Vérifier au moins un cas calme, un cas de pression, un boss et un écran de camp.
+7. Mettre à jour `.ai/project-state.md` / `.ai/session-state.json` si l’état change.
+
+## 8. Emploi actuel
+
+- [x] Accents de secteur `ui_accent` : camp, HUD, barre d’XP, bordure de briefing.
+- [x] Teintes de sol par secteur : centre et périphérie du shader de sol.
+- [x] Bloom bas et seuil haut pour les émissions de combat.
+- [x] Chaîne de kills HUD avec pulse aux paliers (`KILL CHAIN xN`).
+- [x] Quatre améliorations de manche utilitaires : armure, régénération, gain d’XP, aimant.
