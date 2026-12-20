@@ -26,6 +26,10 @@ var wave_transition_tween: Tween
 var current_wave_text := ""
 var kill_chain_label: Label
 var kill_chain_tween: Tween
+var pickup_toast_label: Label
+var pickup_toast_tween: Tween
+var health_pickup_tween: Tween
+var hp_fill_style_ref: StyleBoxFlat
 var upgrade_panel: PanelContainer
 var upgrade_buttons: Array[Button] = []
 var upgrade_cards: Array[VBoxContainer] = []
@@ -383,8 +387,47 @@ func hide_kill_chain() -> void:
         kill_chain_label.visible = false
         kill_chain_label.modulate.a = 1.0
 
+func show_health_pickup(healed: int) -> void:
+    if pickup_toast_label != null:
+        if pickup_toast_tween != null and pickup_toast_tween.is_valid():
+            pickup_toast_tween.kill()
+        pickup_toast_label.text = "MEDKIT  +%d HP" % healed
+        pickup_toast_label.visible = true
+        pickup_toast_label.modulate.a = 1.0
+        pickup_toast_label.pivot_offset = Vector2(0.0, pickup_toast_label.size.y * 0.5)
+        pickup_toast_label.scale = Vector2(1.12, 1.12)
+        pickup_toast_tween = pickup_toast_label.create_tween()
+        pickup_toast_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+        pickup_toast_tween.tween_property(pickup_toast_label, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+        pickup_toast_tween.tween_interval(0.68)
+        pickup_toast_tween.tween_property(pickup_toast_label, "modulate:a", 0.0, 0.18)
+        pickup_toast_tween.tween_callback(func() -> void:
+            if pickup_toast_label != null:
+                pickup_toast_label.visible = false
+        )
+    if hp_fill_style_ref != null:
+        if health_pickup_tween != null and health_pickup_tween.is_valid():
+            health_pickup_tween.kill()
+        hp_fill_style_ref.bg_color = Color(0.30, 1.0, 0.60, 0.98)
+        health_pickup_tween = create_tween()
+        health_pickup_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+        health_pickup_tween.tween_interval(0.28)
+        health_pickup_tween.tween_property(hp_fill_style_ref, "bg_color", Color(0.16, 0.72, 0.88, 0.98), 0.48).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+func hide_health_pickup() -> void:
+    if pickup_toast_tween != null and pickup_toast_tween.is_valid():
+        pickup_toast_tween.kill()
+    if pickup_toast_label != null:
+        pickup_toast_label.visible = false
+        pickup_toast_label.modulate.a = 1.0
+    if health_pickup_tween != null and health_pickup_tween.is_valid():
+        health_pickup_tween.kill()
+    if hp_fill_style_ref != null:
+        hp_fill_style_ref.bg_color = Color(0.16, 0.72, 0.88, 0.98)
+
 func show_game_over(kills: int, level: int, elapsed: float) -> void:
     hide_kill_chain()
+    hide_health_pickup()
     wave_label.text = "RUN TERMINATED"
     game_over_title.text = "SIGNAL LOST"
     game_over_title.add_theme_color_override("font_color", Color(1.0, 0.31, 0.16))
@@ -605,6 +648,7 @@ func _build() -> void:
     hp_fill.corner_radius_top_right = 3
     hp_fill.corner_radius_bottom_left = 3
     hp_fill.corner_radius_bottom_right = 3
+    hp_fill_style_ref = hp_fill
     hp_bar.add_theme_stylebox_override("background", hp_bg)
     hp_bar.add_theme_stylebox_override("fill", hp_fill)
     vital_stack.add_child(hp_bar)
@@ -697,6 +741,21 @@ func _build() -> void:
     kill_chain_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
     kill_chain_label.visible = false
     root.add_child(kill_chain_label)
+
+    pickup_toast_label = Label.new()
+    pickup_toast_label.name = "PickupToast"
+    pickup_toast_label.position = Vector2(18.0, safe_top + 92.0)
+    pickup_toast_label.size = Vector2(168.0, 24.0)
+    pickup_toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+    pickup_toast_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    pickup_toast_label.add_theme_font_size_override("font_size", 15)
+    pickup_toast_label.add_theme_color_override("font_color", Color(0.46, 1.0, 0.72))
+    pickup_toast_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.88))
+    pickup_toast_label.add_theme_constant_override("shadow_offset_x", 1)
+    pickup_toast_label.add_theme_constant_override("shadow_offset_y", 1)
+    pickup_toast_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    pickup_toast_label.visible = false
+    root.add_child(pickup_toast_label)
 
     pause_button = Button.new()
     pause_button.name = "PauseButton"

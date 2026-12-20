@@ -579,6 +579,29 @@ func _on_enemy_died(xp_value: int, at: Vector3) -> void:
     orb.collected.connect(_on_xp_collected)
     add_child(orb)
     orb.global_position = at + Vector3(0.0, 0.18, 0.0)
+    _maybe_spawn_medkit(xp_value, at)
+
+func _maybe_spawn_medkit(xp_value: int, at: Vector3) -> void:
+    if game_over or player == null or not is_instance_valid(player):
+        return
+    if player.health <= 0.0 or player.health >= player.max_health * 0.78:
+        return
+    if xp_value < 5 or xp_value >= 30:
+        return
+    if not get_tree().get_nodes_in_group("pickups").is_empty():
+        return
+    var kit := DZMedKitDrop.new()
+    kit.target = player
+    kit.collected.connect(_on_medkit_collected)
+    add_child(kit)
+    kit.global_position = Vector3(at.x, 0.02, at.z)
+
+func _on_medkit_collected(healed: int) -> void:
+    if healed <= 0:
+        return
+    if hud != null:
+        hud.show_health_pickup(healed)
+    _play_ui_audio("xp_collect", 0.84)
 
 func _on_xp_collected(amount: int) -> void:
     var gained := amount
@@ -829,6 +852,10 @@ func _freeze_combat() -> void:
         var orb := node as DZXpOrb
         if orb != null:
             orb.set_combat_enabled(false)
+    for node in get_tree().get_nodes_in_group("pickups"):
+        var kit := node as DZMedKitDrop
+        if kit != null:
+            kit.set_combat_enabled(false)
 
 func _on_restart_requested() -> void:
     _clear_hit_freeze()

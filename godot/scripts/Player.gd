@@ -261,6 +261,15 @@ func take_damage(amount: float) -> void:
         hit_reaction_left = 0.12
         _play_authored("HitReact")
 
+func heal(amount: float) -> float:
+    if health <= 0.0 or amount <= 0.0:
+        return 0.0
+    var before := health
+    health = minf(max_health, health + amount)
+    if health > before:
+        health_changed.emit(health, max_health)
+    return health - before
+
 func heal_full() -> void:
     health = max_health
     health_changed.emit(health, max_health)
