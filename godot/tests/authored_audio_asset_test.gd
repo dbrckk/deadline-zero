@@ -22,7 +22,8 @@ const EXPECTED := [
     "res://assets/audio/authored/ui_medkit.wav",
     "res://assets/audio/authored/ui_chain.wav",
     "res://assets/audio/authored/ui_hazard_warning.wav",
-    "res://assets/audio/authored/ui_hazard_blast.wav"
+    "res://assets/audio/authored/ui_hazard_blast.wav",
+    "res://assets/audio/authored/ui_surge.wav"
 ]
 
 func _init() -> void:
@@ -53,7 +54,7 @@ func _init() -> void:
         quit(1)
         return
 
-    for key in ["level_up", "upgrade_confirm", "pause_toggle", "game_over", "dash", "medkit", "chain", "hazard_warning", "hazard_blast"]:
+    for key in ["level_up", "upgrade_confirm", "pause_toggle", "game_over", "dash", "medkit", "chain", "hazard_warning", "hazard_blast", "surge"]:
         var cue := DZCombatAudio.ui_stream(key)
         if cue == null or cue.get_length() < 0.14:
             push_error("Authored UI/progression cue is missing or too short: %s" % key)

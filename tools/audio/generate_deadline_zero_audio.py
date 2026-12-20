@@ -224,6 +224,10 @@ def ui_cue(name: str, f0: float, f1: float, seconds: float, noise_mix: float, bo
                 math.sin(math.tau * 58.0 * t) * math.exp(-t * 8.0) * 0.30
                 + math.sin(math.tau * 33.0 * t) * math.exp(-t * 5.0) * 0.16
             )
+        elif name == "surge":
+            swell = min(1.0, t / 0.10) * max(0.0, 1.0 - t / max(seconds, 1e-4)) ** 0.65
+            throb = 0.72 + 0.28 * math.sin(math.tau * 5.5 * t)
+            samples[i] += math.sin(math.tau * (92.0 + 80.0 * min(1.0, t / max(seconds, 1e-4))) * t) * swell * throb * 0.28
     save_mono(f"ui_{name}", samples)
 
 
@@ -288,4 +292,5 @@ ui_cue("medkit", 660.0, 1120.0, 0.36, 0.08, 0.24, SEED + 1006)
 ui_cue("chain", 1040.0, 1760.0, 0.22, 0.08, 0.22, SEED + 1009)
 ui_cue("hazard_warning", 420.0, 620.0, 0.48, 0.22, 0.24, SEED + 1007)
 ui_cue("hazard_blast", 210.0, 38.0, 0.48, 0.78, 0.62, SEED + 1008)
-print("Generated 22 original Deadline: Zero WAV assets in", OUT)
+ui_cue("surge", 180.0, 420.0, 0.85, 0.26, 0.46, SEED + 1010)
+print("Generated 23 original Deadline: Zero WAV assets in", OUT)

@@ -613,7 +613,7 @@ func _trigger_sector_surge() -> void:
     if get_tree().get_node_count_in_group("enemies") <= before_count:
         return
     sector_surge_banner_left = SECTOR_SURGE_BANNER_SECONDS
-    _play_ui_audio("chain", 0.80)
+    _play_ui_audio("surge")
     if camera_shake_enabled:
         camera_kick = maxf(camera_kick, 0.055)
     if hud != null:

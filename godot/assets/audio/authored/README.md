@@ -19,6 +19,6 @@ Music: a 12-second loopable dark-industrial base score plus a synchronized 12-se
 
 Boss: a 2.4-second authored encounter stinger.
 
-UI/progression: level-up, upgrade confirmation, pause/resume toggle, game-over, directional dash, medkit pickup, kill-chain milestone, hazard warning and hazard eruption cues.
+UI/progression: level-up, upgrade confirmation, pause/resume toggle, game-over, directional dash, medkit pickup, kill-chain milestone, hazard warning, hazard eruption and sector-surge horn cues.
 
-The generator currently produces 22 WAV assets. The generated WAV files are build artifacts and are intentionally git-ignored. Official Godot CI/release workflows run the generator before the first Godot import so the exact deterministic audio is packaged into APK/AAB builds.
+The generator currently produces 23 WAV assets. The generated WAV files are build artifacts and are intentionally git-ignored. Official Godot CI/release workflows run the generator before the first Godot import so the exact deterministic audio is packaged into APK/AAB builds.
