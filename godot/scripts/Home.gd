@@ -275,7 +275,12 @@ func _build_stage_cards() -> void:
             var previous_data := DZStageCatalog.stage(String(ordered[index - 1]))
             detail = "LOCKED  ·  CLEAR %s FIRST" % String(previous_data["title"])
         elif cleared.has(stage_key):
-            detail = "CLEARED  ·  BOSS %s  ·  +%d SCRAP" % [_time_text(float(data["boss_at"])), int(data["reward"])]
+            var best_entry: Dictionary = best_runs.get(stage_key, {}) if best_runs.has(stage_key) else {}
+            var best_time := float(best_entry.get("time_sec", 0.0)) if bool(best_entry.get("won", false)) else 0.0
+            var rank := DZStageCatalog.clear_rank(stage_key, best_time)
+            detail = "CLEARED  ·  RANK %s  ·  BOSS %s  ·  +%d SCRAP" % [
+                rank, _time_text(float(data["boss_at"])), int(data["reward"])
+            ]
         else:
             detail = "UNLOCKED  ·  BOSS %s  ·  +%d SCRAP" % [_time_text(float(data["boss_at"])), int(data["reward"])]
         if unlocked and best_runs.has(stage_key) and best_runs[stage_key] is Dictionary:

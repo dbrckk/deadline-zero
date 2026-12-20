@@ -122,3 +122,20 @@ static func is_unlocked(stage_id: String, cleared: Array) -> bool:
     if index < 0:
         return false
     return index == 0 or cleared.has(ORDER[index - 1])
+
+
+static func clear_rank(stage_id: String, time_sec: float) -> String:
+    if time_sec <= 0.0:
+        return "B"
+    var boss_at := float(stage(stage_id).get("boss_at", 300.0))
+    if time_sec <= boss_at + 60.0:
+        return "S"
+    if time_sec <= boss_at + 180.0:
+        return "A"
+    return "B"
+
+static func rank_color(rank: String) -> Color:
+    match rank:
+        "S": return Color(1.0, 0.82, 0.28)
+        "A": return Color(0.36, 0.94, 0.72)
+        _: return Color(0.62, 0.78, 0.88)

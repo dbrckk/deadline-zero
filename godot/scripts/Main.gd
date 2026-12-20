@@ -171,6 +171,7 @@ func _ready() -> void:
     hud.apply_stage_accent(Color(stage.get("ui_accent", Color(0.18, 0.82, 1.0))))
     hud.upgrade_chosen.connect(_on_upgrade_chosen)
     hud.restart_requested.connect(_on_restart_requested)
+    hud.next_sector_requested.connect(_on_next_sector_requested)
     hud.camp_requested.connect(_on_camp_requested)
     hud.pause_requested.connect(_on_pause_requested)
     hud.resume_requested.connect(_on_resume_requested)
@@ -985,8 +986,12 @@ func _finish_run(won: bool) -> void:
         stored["last_seen_unix"] = int(Time.get_unix_time_from_system())
         if not DZSaveProfile.save_profile(stored):
             push_error("DEADLINE_ZERO_PROFILE_SAVE_FAILED")
+    var clear_rank := ""
+    if won and DZRunSession.active:
+        var rank_record: Dictionary = best_record if not best_record.is_empty() else {"time_sec": elapsed}
+        clear_rank = DZStageCatalog.clear_rank(stage_id, float(rank_record.get("time_sec", elapsed)))
     if hud != null:
-        hud.show_run_result(won, kills, level, elapsed, scrap, new_record, best_record, unlocked_title)
+        hud.show_run_result(won, kills, level, elapsed, scrap, new_record, best_record, unlocked_title, clear_rank)
 
 func _fade_music_for_run_end() -> void:
     if boss_audio != null:
@@ -1042,6 +1047,22 @@ func _on_camp_requested() -> void:
     get_tree().paused = false
     DZRunSession.clear()
     get_tree().change_scene_to_file("res://scenes/Home.tscn")
+
+func _on_next_sector_requested() -> void:
+    var next_id := DZStageCatalog.next_id(stage_id)
+    if next_id.is_empty():
+        return
+    var stored := DZSaveProfile.load_profile()
+    if not (stored["cleared_stages"] as Array).has(stage_id):
+        return
+    stored["selected_stage"] = next_id
+    if not DZSaveProfile.save_profile(stored):
+        push_error("DEADLINE_ZERO_PROFILE_SAVE_FAILED")
+        return
+    _clear_hit_freeze()
+    get_tree().paused = false
+    DZRunSession.begin(stored)
+    get_tree().reload_current_scene()
 
 func _wave_name() -> String:
     if boss_defeat_relief_left > 0.0:

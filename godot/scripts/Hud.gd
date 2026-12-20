@@ -4,6 +4,7 @@ extends CanvasLayer
 signal upgrade_chosen(index: int)
 signal restart_requested
 signal camp_requested
+signal next_sector_requested
 signal pause_requested
 signal resume_requested
 signal master_volume_changed(value: float)
@@ -54,6 +55,7 @@ var game_over_title: Label
 var game_over_note: Label
 var game_over_unlock: Label
 var game_over_summary: Label
+var next_sector_button: Button
 var low_health_panel: PanelContainer
 var low_health_label: Label
 var threat_panel: PanelContainer
@@ -452,7 +454,8 @@ func show_game_over(kills: int, level: int, elapsed: float) -> void:
     game_over_panel.visible = true
 
 func show_run_result(won: bool, kills: int, level: int, elapsed: float, scrap: int = 0,
-        new_best: bool = false, best_record: Dictionary = {}, unlock_title: String = "") -> void:
+        new_best: bool = false, best_record: Dictionary = {}, unlock_title: String = "",
+        rank: String = "") -> void:
     show_game_over(kills, level, elapsed)
     if game_over_unlock != null:
         game_over_unlock.visible = false
@@ -489,6 +492,10 @@ func show_run_result(won: bool, kills: int, level: int, elapsed: float, scrap: i
             game_over_unlock.text = "NEXT SECTOR UNLOCKED  //  %s" % unlock_title
             game_over_unlock.modulate = Color(0.46, 0.92, 1.0, 1.0)
         game_over_unlock.visible = true
+    if won and not rank.is_empty():
+        game_over_summary.text += "   •   RANK %s" % rank
+    if next_sector_button != null:
+        next_sector_button.visible = won and not unlock_title.is_empty() and not unlock_title.begins_with("CAMPAIGN COMPLETE")
 
 func set_wave_phase(phase_text: String) -> void:
     if wave_phase_label == null or phase_text == current_wave_phase_text:
@@ -1154,6 +1161,30 @@ func _build() -> void:
     camp_button.add_theme_color_override("font_color", Color(1.0, 0.90, 0.72))
     camp_button.pressed.connect(func() -> void: camp_requested.emit())
     game_over_box.add_child(camp_button)
+
+    next_sector_button = Button.new()
+    next_sector_button.name = "NextSectorButton"
+    next_sector_button.text = "DEPLOY NEXT"
+    next_sector_button.custom_minimum_size = Vector2(300, 56)
+    next_sector_button.add_theme_font_size_override("font_size", 21)
+    var next_normal := StyleBoxFlat.new()
+    next_normal.bg_color = Color(0.020, 0.075, 0.055, 0.98)
+    next_normal.border_color = Color(0.26, 0.95, 0.68, 0.92)
+    next_normal.set_border_width_all(2)
+    next_normal.corner_radius_top_left = 6
+    next_normal.corner_radius_top_right = 6
+    next_normal.corner_radius_bottom_left = 6
+    next_normal.corner_radius_bottom_right = 6
+    var next_hover := next_normal.duplicate() as StyleBoxFlat
+    next_hover.bg_color = Color(0.035, 0.14, 0.10, 1.0)
+    next_hover.border_color = Color(0.46, 1.0, 0.78, 1.0)
+    next_sector_button.add_theme_stylebox_override("normal", next_normal)
+    next_sector_button.add_theme_stylebox_override("hover", next_hover)
+    next_sector_button.add_theme_stylebox_override("pressed", next_hover)
+    next_sector_button.add_theme_color_override("font_color", Color(0.82, 1.0, 0.92))
+    next_sector_button.pressed.connect(func() -> void: next_sector_requested.emit())
+    next_sector_button.visible = false
+    game_over_box.add_child(next_sector_button)
 
     var game_over_style := StyleBoxFlat.new()
     game_over_style.bg_color = Color(0.024, 0.038, 0.050, 0.985)
