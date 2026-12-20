@@ -33,7 +33,7 @@ var camp_ambience: AudioStreamPlayer
 var camp_ui_player: AudioStreamPlayer
 
 const DIORAMA_SIZE := 208
-const BRIEFING_MIN_HEIGHT := 250
+const BRIEFING_MIN_HEIGHT := 282
 
 const BACKGROUND := Color(0.020, 0.031, 0.042)
 const ACCENT_CYAN := Color(0.18, 0.82, 1.0)
@@ -113,7 +113,7 @@ func _build() -> void:
     header.add_child(titles)
 
     var kicker := Label.new()
-    kicker.text = "FIELD CAMP // OFFLINE"
+    kicker.text = "FIELD CAMP // STANDING BY"
     kicker.add_theme_font_size_override("font_size", 12)
     kicker.add_theme_color_override("font_color", Color(0.34, 0.72, 0.86))
     titles.add_child(kicker)
@@ -139,10 +139,12 @@ func _build() -> void:
 
     settings_button = Button.new()
     settings_button.name = "SettingsButton"
-    settings_button.text = "SETTINGS"
-    settings_button.custom_minimum_size = Vector2(104, 44)
+    settings_button.text = "⚙"
+    settings_button.tooltip_text = "Settings"
     settings_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-    _style_button(settings_button, Color(0.34, 0.72, 0.86), 44.0, 13)
+    _style_button(settings_button, Color(0.34, 0.72, 0.86), 44.0, 22)
+    settings_button.custom_minimum_size = Vector2(50, 44)
+    settings_button.size_flags_horizontal = Control.SIZE_SHRINK_END
     settings_button.pressed.connect(_toggle_settings)
     header.add_child(settings_button)
 
@@ -165,14 +167,14 @@ func _build() -> void:
 
     stats_label = Label.new()
     stats_label.name = "CampStatsLabel"
-    stats_label.add_theme_font_size_override("font_size", 14)
-    stats_label.add_theme_color_override("font_color", Color(0.68, 0.80, 0.88))
+    stats_label.add_theme_font_size_override("font_size", 15)
+    stats_label.add_theme_color_override("font_color", Color(0.74, 0.85, 0.92))
     stats_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     column.add_child(stats_label)
 
     var content_slot := VBoxContainer.new()
     content_slot.size_flags_vertical = Control.SIZE_EXPAND_FILL
-    content_slot.alignment = BoxContainer.ALIGNMENT_BEGIN
+    content_slot.alignment = BoxContainer.ALIGNMENT_CENTER
     content_slot.add_theme_constant_override("separation", 14)
     column.add_child(content_slot)
 
@@ -186,7 +188,7 @@ func _build() -> void:
     briefing_panel = PanelContainer.new()
     briefing_panel.name = "BriefingPanel"
     briefing_panel.custom_minimum_size = Vector2(0, BRIEFING_MIN_HEIGHT)
-    briefing_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    briefing_panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
     content_slot.add_child(briefing_panel)
     var briefing_row := HBoxContainer.new()
     briefing_row.add_theme_constant_override("separation", 12)
@@ -207,15 +209,15 @@ func _build() -> void:
     briefing_title.add_theme_color_override("font_color", Color(0.94, 0.98, 1.0))
     briefing_box.add_child(briefing_title)
     briefing_body = Label.new()
-    briefing_body.add_theme_font_size_override("font_size", 14)
+    briefing_body.add_theme_font_size_override("font_size", 15)
     briefing_body.add_theme_color_override("font_color", Color(0.70, 0.81, 0.88))
     briefing_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     briefing_box.add_child(briefing_body)
     var briefing_hint := Label.new()
     briefing_hint.name = "BriefingHint"
-    briefing_hint.text = "HOLD THE LINE UNTIL BOSS CONTACT // DRAG TO MOVE, AUTO-FIRE LOCKS NEAREST THREAT"
-    briefing_hint.add_theme_font_size_override("font_size", 11)
-    briefing_hint.add_theme_color_override("font_color", Color(0.42, 0.66, 0.78))
+    briefing_hint.text = "DRAG TO MOVE  ·  AUTO-FIRE LOCKS THE NEAREST THREAT\nHOLD THE LINE UNTIL BOSS CONTACT"
+    briefing_hint.add_theme_font_size_override("font_size", 12)
+    briefing_hint.add_theme_color_override("font_color", Color(0.50, 0.74, 0.86))
     briefing_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     briefing_box.add_child(briefing_hint)
 
@@ -236,7 +238,7 @@ func _build() -> void:
     deploy_button = Button.new()
     deploy_button.name = "DeployButton"
     deploy_button.text = "DEPLOY"
-    _style_button(deploy_button, ACCENT_CYAN, 78.0, 26)
+    _style_primary_button(deploy_button, ACCENT_CYAN, 78.0, 26)
     deploy_button.pressed.connect(_deploy)
     column.add_child(deploy_button)
 
@@ -269,7 +271,7 @@ func _build_stage_cards() -> void:
         var data := DZStageCatalog.stage(stage_key)
         var unlocked := DZStageCatalog.is_unlocked(stage_key, cleared)
         var selected := String(profile["selected_stage"]) == stage_key
-        var title := String(data["title"]) + ("  ·  SELECTED" if selected else "")
+        var title := "%02d  ·  %s%s" % [index + 1, String(data["title"]), "  ·  SELECTED" if selected else ""]
         var detail := ""
         if not unlocked:
             var previous_data := DZStageCatalog.stage(String(ordered[index - 1]))
@@ -278,11 +280,11 @@ func _build_stage_cards() -> void:
             var best_entry: Dictionary = best_runs.get(stage_key, {}) if best_runs.has(stage_key) else {}
             var best_time := float(best_entry.get("time_sec", 0.0)) if bool(best_entry.get("won", false)) else 0.0
             var rank := DZStageCatalog.clear_rank(stage_key, best_time)
-            detail = "CLEARED  ·  RANK %s  ·  BOSS %s  ·  +%d SCRAP" % [
+            detail = "CLEARED  ·  RANK %s  ·  BOSS ETA %s  ·  +%d SCRAP" % [
                 rank, _time_text(float(data["boss_at"])), int(data["reward"])
             ]
         else:
-            detail = "UNLOCKED  ·  BOSS %s  ·  +%d SCRAP" % [_time_text(float(data["boss_at"])), int(data["reward"])]
+            detail = "UNLOCKED  ·  BOSS ETA %s  ·  +%d SCRAP" % [_time_text(float(data["boss_at"])), int(data["reward"])]
         if unlocked and best_runs.has(stage_key) and best_runs[stage_key] is Dictionary:
             var best: Dictionary = best_runs[stage_key]
             var best_seconds := maxi(0, int(round(float(best.get("time_sec", 0.0)))))
@@ -292,7 +294,7 @@ func _build_stage_cards() -> void:
                 int(best.get("kills", 0))
             ]
         var accent: Color = data.get("ui_accent", data["sun_color"])
-        var button := _make_card("%s\n%s" % [title, detail], accent, selected, not unlocked)
+        var button := _make_card("%s\n%s" % [title, detail], accent, selected, not unlocked, 96.0)
         button.name = "StageCard_%s" % stage_key
         button.pressed.connect(_select_stage.bind(stage_key))
         card_list.add_child(button)
@@ -315,7 +317,7 @@ func _build_hero_cards() -> void:
         else:
             detail = "LOCKED  ·  UNLOCK %d SCRAP" % int(data["unlock_cost"])
         var accent: Color = data["accent"]
-        var button := _make_card("%s\n%s" % [title, detail], accent, selected, not unlocked)
+        var button := _make_card("%s\n%s" % [title, detail], accent, selected, not unlocked, 96.0)
         button.name = "HeroCard_%s" % hero_key
         button.pressed.connect(_choose_loadout.bind("hero", hero_key))
         card_list.add_child(button)
@@ -557,7 +559,7 @@ func _refresh_briefing() -> void:
     var selected_weapon_id := String(profile.get("selected_weapon", "vanguard"))
     var weapon_levels: Dictionary = profile.get("weapon_levels", {})
     var mastery_suffix := "  //  MASTERED" if int(weapon_levels.get(selected_weapon_id, 0)) >= DZLoadoutCatalog.MAX_LEVEL else ""
-    briefing_body.text = "BOSS  %s  //  %s  //  +%d SCRAP\nSECTOR TRAIT  %s\nTHREAT CAP  %d  //  DIFFICULTY  x%.2f\nLOADOUT  %s  //  %s%s" % [
+    briefing_body.text = "BOSS  %s  //  ETA %s  //  +%d SCRAP\nSECTOR TRAIT  %s\nTHREAT CAP  %d  //  DIFFICULTY  x%.2f\nLOADOUT  %s  //  %s%s" % [
         String(stage["boss_name"]),
         _time_text(float(stage["boss_at"])),
         int(stage["reward"]),
@@ -813,12 +815,12 @@ func _save_or_error() -> bool:
     status_message = "SAVE FAILED"
     return false
 
-func _make_card(text: String, accent: Color, selected: bool, locked: bool) -> Button:
+func _make_card(text: String, accent: Color, selected: bool, locked: bool, min_height := 84.0) -> Button:
     var button := Button.new()
     button.text = text
     button.alignment = HORIZONTAL_ALIGNMENT_LEFT
     button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    button.custom_minimum_size = Vector2(0, 84)
+    button.custom_minimum_size = Vector2(0, min_height)
     button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     button.add_theme_font_size_override("font_size", 17)
     _style_card(button, accent, selected, locked)
@@ -885,6 +887,41 @@ func _style_button(button: Button, accent: Color, min_height: float, font_size: 
     button.add_theme_color_override("font_color", Color(0.88, 0.95, 0.99))
     button.add_theme_color_override("font_hover_color", Color.WHITE)
     button.add_theme_color_override("font_pressed_color", Color.WHITE)
+    button.add_theme_color_override("font_disabled_color", Color(0.42, 0.48, 0.52))
+
+func _style_primary_button(button: Button, accent: Color, min_height: float, font_size: int) -> void:
+    button.custom_minimum_size = Vector2(0, min_height)
+    button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    button.add_theme_font_size_override("font_size", font_size)
+    var normal := _style_box(
+        Color(accent.r * 0.42, accent.g * 0.68, accent.b * 0.78, 1.0),
+        accent.lightened(0.26),
+        2,
+        14
+    )
+    normal.border_width_bottom = 3
+    normal.shadow_color = Color(accent.r, accent.g, accent.b, 0.22)
+    normal.shadow_size = 10
+    normal.content_margin_top = 10.0
+    normal.content_margin_bottom = 12.0
+    var hover := normal.duplicate() as StyleBoxFlat
+    hover.bg_color = Color(
+        accent.r * 0.55, accent.g * 0.82, accent.b * 0.92, 1.0
+    )
+    hover.border_color = Color(0.86, 0.98, 1.0, 1.0)
+    var pressed := normal.duplicate() as StyleBoxFlat
+    pressed.bg_color = Color(accent.r * 0.32, accent.g * 0.54, accent.b * 0.64, 1.0)
+    var disabled := _style_box(
+        Color(0.022, 0.030, 0.038, 0.96), Color(0.20, 0.26, 0.30, 0.45), 1, 14
+    )
+    button.add_theme_stylebox_override("normal", normal)
+    button.add_theme_stylebox_override("hover", hover)
+    button.add_theme_stylebox_override("pressed", pressed)
+    button.add_theme_stylebox_override("focus", hover)
+    button.add_theme_stylebox_override("disabled", disabled)
+    button.add_theme_color_override("font_color", Color(0.015, 0.055, 0.075))
+    button.add_theme_color_override("font_hover_color", Color(0.005, 0.025, 0.040))
+    button.add_theme_color_override("font_pressed_color", Color(0.005, 0.025, 0.040))
     button.add_theme_color_override("font_disabled_color", Color(0.42, 0.48, 0.52))
 
 func _style_box(bg: Color, border: Color, border_width: int, radius: int) -> StyleBoxFlat:

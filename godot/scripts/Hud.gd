@@ -62,6 +62,7 @@ var threat_panel: PanelContainer
 var threat_label: Label
 var pause_panel: PanelContainer
 var pause_button: Button
+var pause_build_label: Label
 var master_volume: HSlider
 var sfx_volume: HSlider
 var music_volume: HSlider
@@ -317,7 +318,9 @@ func hide_upgrade() -> void:
     upgrade_panel.scale = Vector2.ONE
     upgrade_panel.modulate = Color.WHITE
 
-func show_pause_settings() -> void:
+func show_pause_settings(build_summary: String = "") -> void:
+    if pause_build_label != null and not build_summary.is_empty():
+        pause_build_label.text = build_summary
     pause_panel.visible = true
 
 func hide_pause_settings() -> void:
@@ -859,8 +862,8 @@ func _build() -> void:
     pause_panel = PanelContainer.new()
     pause_panel.name = "PausePanel"
     pause_panel.set_anchors_preset(Control.PRESET_CENTER)
-    pause_panel.position = Vector2(-320.0, -350.0)
-    pause_panel.size = Vector2(640.0, 700.0)
+    pause_panel.position = Vector2(-320.0, -310.0)
+    pause_panel.size = Vector2(640.0, 620.0)
     pause_panel.visible = false
     add_child(pause_panel)
 
@@ -875,6 +878,16 @@ func _build() -> void:
     pause_title.add_theme_font_size_override("font_size", 30)
     pause_title.modulate = Color(0.72, 0.92, 1.0)
     pause_box.add_child(pause_title)
+
+    pause_build_label = Label.new()
+    pause_build_label.name = "PauseBuildLabel"
+    pause_build_label.text = "BUILD // NO UPGRADES YET"
+    pause_build_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    pause_build_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    pause_build_label.custom_minimum_size = Vector2(600, 42)
+    pause_build_label.add_theme_font_size_override("font_size", 14)
+    pause_build_label.add_theme_color_override("font_color", Color(0.58, 0.80, 0.90))
+    pause_box.add_child(pause_build_label)
 
     var settings_columns := HBoxContainer.new()
     settings_columns.name = "SettingsColumns"

@@ -202,6 +202,12 @@
       "status": "local branch (uncommitted PR)",
       "checks": "64/64 local headless tests, 0 art-lint primitive violations, 720x1280 llvmpipe captures for 4 sectors + camp",
       "change": "Production art/VFX/audio refonte: authored Blender GLB landmarks/arena kit/props/hero kits/weapons/enemy signatures/boss sigils/survivor armor, VisualTheme per-sector palette/lighting/fog/post, external floor/post-grade/hazard shaders, PBR Poly Haven concrete/container/road sets, 34 WAV 48kHz audio pack with Kenney CC0 samples, GeneralUser GS stems, sector ambiences and bus/limiter mix"
+    },
+    {
+      "pr": null,
+      "status": "local branch (no PR yet)",
+      "checks": "64/64 headless Godot tests, 0 art-lint primitive violations, evolution/rank probes pass, 720x1280 Home/Main captures reviewed",
+      "change": "Global improvement pass: camp layout/stats/settings/ambience/backdrop shader, 3 maxed-pair upgrade evolutions, derived sector rank S/A/B, DEPLOY NEXT result CTA, boss/surge preparation phase warnings, dead primitive builder cleanup in Main.gd"
     }
   ],
   "visual_qa": "2026-12-20 production refonte reviewed on authentic 720x1280 Godot gl_compatibility llvmpipe renders (Main 4 sectors + Home camp): authored GLB environment/landmarks/errored fixed (diorama visible), per-sector warm/cold/green/indigo themes with fog/vignette/post grade, authored hero/weapon/enemy/boss silhouettes and armor overlays; remaining limitation: software Linux renderer, actors still read small in top-down phone frame, physical Android Vulkan capture unverified; audio measured -16.0 LUFS integrated / -3.8 dBTP for run and pressure music, SFX true-peak <= -1 dBFS.",
@@ -213,14 +219,14 @@
     "sha256": "5b86ffcb72814fa7a7805d31871d71049c11f6f66423a80ccacc2a7d2d0d913e",
     "physical_device_tested": false
   },
-  "verification": "Local branch feat/zombie-waves-parity: 64/64 headless Godot tests pass (2026-12-20), art primitive lint violations=0 for Home.tscn and Main.tscn (after updating allowlist for decals/contact shadows/VFX), 720x1280 renders for Home + 4 sectors captured; physical Android Mobile/Vulkan FPS/p95/touch/thermal remain unverified.",
+  "verification": "Local branch feat/zombie-waves-parity: 64/64 headless Godot tests pass (2026-12-20 after global pass); art-lint violations=0 on Home.tscn and Main.tscn; evolution probe EVOLUTION_PROBE_OK and rank/next CTA probe RANK_NEXT_PROBE_OK; 720x1280 captures reviewed on Linux llvmpipe gl_compatibility. Render suite: 4/5 pass sequentially in local dz_ci_run --render --jobs 1; rendered_frame_smoke_test hits the local 150s timeout under llvmpipe but passes direct with extended timeout (GODOT_RENDERED_FRAME_OK 720x1280). Physical Android Mobile/Vulkan QA remains unverified.",
   "next": [
     "Push and open a PR for feat/zombie-waves-parity, then confirm CI on the combined branch",
     "Collect real-phone player-controlled Godot Mobile/Vulkan graphics, sustained FPS/p95, heat, UI touch and lifecycle QA using tools/android/godot_capture_physical_qa.sh",
-    "Optional polish from rendered review: enlarge player/boss silhouette separation in phone framing, enrich floor macro detail and practical light pools, and refresh legacy store screenshots from new production build",
+    "Keep local render-suite runs sequential (shared Xvfb :97); raise rendered_frame_smoke_test timeout only in local harness if needed, not to mask real device perf",
     "Complete Play billing/refund, process-death, Play closed testing and release gates #14 #16 #17"
   ],
   "in_progress": [
-    "feat/zombie-waves-parity: production art/VFX/audio refonte implemented and locally verified (64/64 tests, 0 art-lint violations); awaiting PR and physical Android Vulkan QA"
+    "feat/zombie-waves-parity: production art/audio refonte + global improvement pass implemented locally (64/64 headless tests, art-lint 0); awaiting PR and physical Android Vulkan QA"
   ]
 }

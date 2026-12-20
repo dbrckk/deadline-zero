@@ -931,9 +931,25 @@ func _on_pause_requested() -> void:
     if hud != null:
         hud.hide_touch_stick()
         _dismiss_onboarding_hint()
-    hud.show_pause_settings()
+    hud.show_pause_settings(_pause_build_summary())
     _play_ui_audio("pause_toggle", 0.92)
     get_tree().paused = true
+
+func _pause_build_summary() -> String:
+    if player == null or not is_instance_valid(player):
+        return "BUILD // NO UPGRADES YET"
+    var weapon := DZLoadoutCatalog.weapon(player.weapon_profile)
+    var parts: Array = []
+    for raw_id in DZUpgradeCatalog.UPGRADES:
+        var id := String(raw_id)
+        var count := int(player.upgrade_stacks.get(id, 0))
+        if count <= 0:
+            continue
+        var title := String((DZUpgradeCatalog.UPGRADES[id] as Dictionary).get("title", id))
+        parts.append(title if count == 1 else "%s x%d" % [title, count])
+    if parts.is_empty():
+        return "BUILD // %s // NO UPGRADES YET" % String(weapon["title"])
+    return "BUILD // %s // %s" % [String(weapon["title"]), "  ·  ".join(parts)]
 
 func _on_resume_requested() -> void:
     hud.hide_pause_settings()
