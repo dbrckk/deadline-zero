@@ -63,6 +63,8 @@ var threat_label: Label
 var pause_panel: PanelContainer
 var pause_button: Button
 var pause_build_label: Label
+var pause_abandon_button: Button
+var pause_abandon_confirmed := false
 var master_volume: HSlider
 var sfx_volume: HSlider
 var music_volume: HSlider
@@ -321,10 +323,25 @@ func hide_upgrade() -> void:
 func show_pause_settings(build_summary: String = "") -> void:
     if pause_build_label != null and not build_summary.is_empty():
         pause_build_label.text = build_summary
+    _reset_pause_abandon()
     pause_panel.visible = true
 
 func hide_pause_settings() -> void:
+    _reset_pause_abandon()
     pause_panel.visible = false
+
+func _reset_pause_abandon() -> void:
+    pause_abandon_confirmed = false
+    if pause_abandon_button != null:
+        pause_abandon_button.text = "ABANDON RUN"
+
+func _on_pause_abandon_pressed() -> void:
+    if not pause_abandon_confirmed:
+        pause_abandon_confirmed = true
+        pause_abandon_button.text = "TAP AGAIN TO ABANDON"
+        return
+    _reset_pause_abandon()
+    camp_requested.emit()
 
 func show_impact_flash(critical: bool, killed: bool, boss: bool) -> void:
     if impact_flash == null:
@@ -1001,6 +1018,30 @@ func _build() -> void:
     resume_button.add_theme_font_size_override("font_size", 21)
     resume_button.pressed.connect(func() -> void: resume_requested.emit())
     pause_box.add_child(resume_button)
+
+    pause_abandon_button = Button.new()
+    pause_abandon_button.name = "AbandonRunButton"
+    pause_abandon_button.text = "ABANDON RUN"
+    pause_abandon_button.custom_minimum_size = Vector2(220, 44)
+    pause_abandon_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+    pause_abandon_button.add_theme_font_size_override("font_size", 14)
+    var abandon_normal := StyleBoxFlat.new()
+    abandon_normal.bg_color = Color(0.060, 0.022, 0.020, 0.98)
+    abandon_normal.border_color = Color(1.0, 0.42, 0.28, 0.62)
+    abandon_normal.set_border_width_all(1)
+    abandon_normal.corner_radius_top_left = 8
+    abandon_normal.corner_radius_top_right = 8
+    abandon_normal.corner_radius_bottom_left = 8
+    abandon_normal.corner_radius_bottom_right = 8
+    var abandon_hover := abandon_normal.duplicate() as StyleBoxFlat
+    abandon_hover.bg_color = Color(0.115, 0.040, 0.032, 1.0)
+    abandon_hover.border_color = Color(1.0, 0.58, 0.40, 0.95)
+    pause_abandon_button.add_theme_stylebox_override("normal", abandon_normal)
+    pause_abandon_button.add_theme_stylebox_override("hover", abandon_hover)
+    pause_abandon_button.add_theme_stylebox_override("pressed", abandon_hover)
+    pause_abandon_button.add_theme_color_override("font_color", Color(1.0, 0.72, 0.58))
+    pause_abandon_button.pressed.connect(_on_pause_abandon_pressed)
+    pause_box.add_child(pause_abandon_button)
     var pause_style := StyleBoxFlat.new()
     pause_style.bg_color = Color(0.018, 0.028, 0.038, 0.98)
     pause_style.border_color = Color(0.20, 0.78, 1.0, 0.72)
