@@ -9,6 +9,8 @@ var spawn_clock := 0.0
 var next_boss_time := 75.0
 var boss_banner_timer := 0.0
 var boss_defeat_relief_left := 0.0
+var sector_surge_clock := SECTOR_SURGE_FIRST_DELAY
+var sector_surge_banner_left := 0.0
 var max_enemies := 110
 var elapsed := 0.0
 var kills := 0
@@ -96,6 +98,9 @@ const CAMERA_FOCUS_RESPONSE := 9.0
 const CAMERA_REVEAL_HEIGHT := 21.0
 const CAMERA_REVEAL_TRAIL := 15.5
 const KILL_CHAIN_WINDOW := 1.8
+const SECTOR_SURGE_FIRST_DELAY := 28.0
+const SECTOR_SURGE_INTERVAL := 46.0
+const SECTOR_SURGE_BANNER_SECONDS := 2.4
 const HUD_REFRESH_INTERVAL := 0.10
 const MUSIC_BASE_DB := -20.0
 const MUSIC_DUCK_DB := -27.0
@@ -377,6 +382,12 @@ func _physics_process(delta: float) -> void:
         max_enemies = int(director_profile["max_enemies"])
     boss_banner_timer = max(0.0, boss_banner_timer - delta)
     boss_defeat_relief_left = maxf(0.0, boss_defeat_relief_left - delta)
+    sector_surge_banner_left = maxf(0.0, sector_surge_banner_left - delta)
+    if not stage_boss_spawned:
+        sector_surge_clock -= delta
+        if sector_surge_clock <= 0.0:
+            sector_surge_clock += SECTOR_SURGE_INTERVAL
+            _trigger_sector_surge()
     _update_music_pressure(delta)
     if elapsed >= next_boss_time and _has_active_boss():
         next_boss_time = elapsed + BOSS_RETRY_DELAY
@@ -582,6 +593,32 @@ func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
         impact_fov_pulse = maxf(impact_fov_pulse, 0.82 if phase == 2 else 1.15)
         camera_kick = maxf(camera_kick, 0.095 if phase == 2 else 0.125)
     _spawn_boss_phase_adds(phase)
+
+func _trigger_sector_surge() -> void:
+    if game_over or player == null or stage_boss_spawned:
+        return
+    var pack: Array = []
+    match stage_id:
+        "cinder_foundry":
+            pack = ["charger", "charger", "brute"]
+        "reactor_core":
+            pack = ["regenerator", "regenerator", "harrier"]
+        "drowned_relay":
+            pack = ["elite", "harrier", "charger"]
+        _:
+            pack = ["runner", "charger", "harrier"]
+    var before_count := get_tree().get_node_count_in_group("enemies")
+    for kind in pack:
+        _spawn_enemy(String(kind))
+    if get_tree().get_node_count_in_group("enemies") <= before_count:
+        return
+    sector_surge_banner_left = SECTOR_SURGE_BANNER_SECONDS
+    _play_ui_audio("chain", 0.80)
+    if camera_shake_enabled:
+        camera_kick = maxf(camera_kick, 0.055)
+    if hud != null:
+        hud.set_wave(_wave_name())
+        hud.set_wave_phase(_wave_phase_text())
 
 func _spawn_boss_phase_adds(phase: int) -> void:
     if current_boss == null or not is_instance_valid(current_boss) or current_boss.dead:
@@ -950,6 +987,8 @@ func _wave_name() -> String:
         return "THREAT NEUTRALIZED // PRESSURE DROPPING"
     if boss_banner_timer > 0.0:
         return "BOSS INBOUND // ELIMINATE THE THREAT"
+    if sector_surge_banner_left > 0.0 and not stage_boss_spawned:
+        return "SECTOR SURGE // %s" % String(stage.get("trait", "HOSTILE PACK"))
     return String(stage.get("title", "QUARANTINE YARD"))
 
 func _wave_phase_text() -> String:
@@ -957,6 +996,8 @@ func _wave_phase_text() -> String:
         return "PRESSURE RELIEF"
     if stage_boss_spawned:
         return "BOSS CONTACT // %s" % String(stage.get("boss_name", "THREAT"))
+    if sector_surge_banner_left > 0.0:
+        return "SURGE INBOUND // PRIORITY PACK"
     var phase := String(director_profile.get("phase", "BREACH"))
     return "THREAT PHASE %02d // %s" % [DZRunDirector.phase_index(phase), phase]
 
