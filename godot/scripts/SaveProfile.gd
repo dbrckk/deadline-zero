@@ -17,6 +17,7 @@ static func defaults() -> Dictionary:
         "selected_weapon": "vanguard",
         "weapon_levels": {"vanguard": 0},
         "best_runs": {},
+        "workshop_levels": _default_workshop_levels(),
         "last_seen_unix": 0
     }
 
@@ -75,6 +76,7 @@ static func sanitize(raw: Dictionary) -> Dictionary:
     out["selected_weapon"] = _selected(raw.get("selected_weapon", "vanguard"), weapons, "vanguard")
     out["weapon_levels"] = _levels(raw.get("weapon_levels", {}), weapons)
     out["best_runs"] = _best_runs(raw.get("best_runs", {}))
+    out["workshop_levels"] = _workshop_levels(raw.get("workshop_levels", {}))
 
     out["last_seen_unix"] = maxi(0, int(raw.get("last_seen_unix", 0)))
     return out
@@ -118,4 +120,19 @@ static func _levels(raw_value, unlocked: Array) -> Dictionary:
         if raw_value is Dictionary:
             level = int(raw_value.get(id, 0))
         result[id] = clampi(level, 0, DZLoadoutCatalog.MAX_LEVEL)
+    return result
+
+
+static func _default_workshop_levels() -> Dictionary:
+    var levels := {}
+    for id in DZWorkshopCatalog.ids():
+        levels[String(id)] = 0
+    return levels
+
+static func _workshop_levels(raw_value) -> Dictionary:
+    var result := _default_workshop_levels()
+    if not raw_value is Dictionary:
+        return result
+    for id in result:
+        result[id] = clampi(int(raw_value.get(id, 0)), 0, DZWorkshopCatalog.MAX_RANK)
     return result

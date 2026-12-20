@@ -148,7 +148,8 @@ func _ready() -> void:
             DZRunSession.hero_id,
             DZRunSession.weapon_id,
             DZRunSession.hero_level,
-            DZRunSession.weapon_level
+            DZRunSession.weapon_level,
+            DZRunSession.workshop_levels
         )
     add_child(player)
     _build_sector_hazards()

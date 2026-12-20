@@ -526,7 +526,8 @@ func _apply_catalog_upgrade(id: String) -> void:
     if health_changed_now:
         health_changed.emit(health, max_health)
 
-func configure_loadout(hero_choice: String, weapon_choice: String, hero_level: int, weapon_level: int) -> void:
+func configure_loadout(hero_choice: String, weapon_choice: String, hero_level: int, weapon_level: int,
+        workshop: Dictionary = {}) -> void:
     var hero := DZLoadoutCatalog.hero(hero_choice)
     var weapon := DZLoadoutCatalog.weapon(weapon_choice)
     hero_id = hero_choice if DZLoadoutCatalog.has_hero(hero_choice) else "rook"
@@ -534,6 +535,8 @@ func configure_loadout(hero_choice: String, weapon_choice: String, hero_level: i
     upgrade_stacks.clear()
     applied_protocols.clear()
     max_health = float(hero["max_health"]) * (1.0 + 0.08 * float(hero_level))
+    var plating_rank := clampi(int(workshop.get("plating", 0)), 0, DZWorkshopCatalog.MAX_RANK)
+    max_health += DZWorkshopCatalog.PLATING_HP_PER_RANK * float(plating_rank)
     health = max_health
     move_speed = float(hero["move_speed"])
     weapon_damage = 26.0
@@ -575,6 +578,8 @@ func configure_loadout(hero_choice: String, weapon_choice: String, hero_level: i
         slow_ratio = minf(0.60, slow_ratio + float(bonus.get("slow_add", 0.0)))
         slow_duration_bonus += float(bonus.get("slow_duration_add", 0.0))
         splash_radius_bonus += float(bonus.get("splash_radius_add", 0.0))
+    var ballistics_rank := clampi(int(workshop.get("ballistics", 0)), 0, DZWorkshopCatalog.MAX_RANK)
+    weapon_damage *= 1.0 + DZWorkshopCatalog.BALLISTICS_DAMAGE_PER_RANK * float(ballistics_rank)
     health_changed.emit(health, max_health)
 
 func _combat_target() -> DZEnemy:

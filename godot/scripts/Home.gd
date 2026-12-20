@@ -153,7 +153,7 @@ func _build() -> void:
     column.add_child(tabs)
 
     var tab_group := ButtonGroup.new()
-    for entry in [["stages", "STAGES"], ["heroes", "SURVIVORS"], ["weapons", "WEAPONS"], ["codex", "CODEX"]]:
+    for entry in [["stages", "STAGES"], ["heroes", "SURVIVORS"], ["weapons", "WEAPONS"], ["codex", "CODEX"], ["workshop", "WORKSHOP"]]:
         var tab_id := String(entry[0])
         var tab := Button.new()
         tab.name = "Tab_%s" % tab_id
@@ -263,6 +263,8 @@ func _refresh_cards() -> void:
             _build_weapon_cards()
         "codex":
             _build_codex_cards()
+        "workshop":
+            _build_workshop_cards()
 
 func _build_stage_cards() -> void:
     var ordered: Array = DZStageCatalog.ordered_ids()
@@ -352,6 +354,39 @@ func _build_weapon_cards() -> void:
         var button := _make_card("%s\n%s" % [title, detail], accent, selected, not unlocked)
         button.name = "WeaponCard_%s" % weapon_key
         button.pressed.connect(_choose_loadout.bind("weapon", weapon_key))
+        card_list.add_child(button)
+
+func _build_workshop_cards() -> void:
+    var heading := VBoxContainer.new()
+    heading.add_theme_constant_override("separation", 2)
+    var title := Label.new()
+    title.text = "FIELD WORKSHOP"
+    title.add_theme_font_size_override("font_size", 22)
+    title.add_theme_color_override("font_color", Color(0.52, 0.90, 1.0))
+    heading.add_child(title)
+    var subtitle := Label.new()
+    subtitle.text = "PERMANENT ACCOUNT UPGRADES // PURCHASED WITH SCRAP"
+    subtitle.add_theme_font_size_override("font_size", 12)
+    subtitle.add_theme_color_override("font_color", Color(0.52, 0.74, 0.84))
+    heading.add_child(subtitle)
+    card_list.add_child(heading)
+
+    var levels: Dictionary = profile.get("workshop_levels", {})
+    for raw_id in DZWorkshopCatalog.ids():
+        var id := String(raw_id)
+        var data := DZWorkshopCatalog.entry(id)
+        var level := clampi(int(levels.get(id, 0)), 0, DZWorkshopCatalog.MAX_RANK)
+        var card_title := "%s  ·  RANK %d/%d" % [String(data["title"]), level, DZWorkshopCatalog.MAX_RANK]
+        var cost_line := "MAX RANK"
+        if level < DZWorkshopCatalog.MAX_RANK:
+            cost_line = "UPGRADE  ·  %d SCRAP" % DZWorkshopCatalog.cost(level)
+        var detail := "%s\nCURRENT EFFECT  %s  ·  %s" % [
+            String(data["detail"]), DZWorkshopCatalog.effect_text(id, level), cost_line
+        ]
+        var accent: Color = data.get("accent", ACCENT_CYAN)
+        var button := _make_card("%s\n%s" % [card_title, detail], accent, level > 0, false, 104.0)
+        button.name = "WorkshopCard_%s" % id
+        button.pressed.connect(_buy_workshop.bind(id))
         card_list.add_child(button)
 
 func _build_codex_cards() -> void:
@@ -477,7 +512,7 @@ func _make_codex_card(title_text: String, detail_text: String, accent: Color) ->
 func _refresh_controls() -> void:
     scrap_label.text = "SCRAP %d" % int(profile.get("scrap", 0))
     stats_label.text = _camp_stats_text()
-    briefing_panel.visible = active_tab != "codex"
+    briefing_panel.visible = not (active_tab in ["codex", "workshop"])
     _refresh_briefing()
     status_label.text = status_message
     status_label.add_theme_color_override(
@@ -642,7 +677,13 @@ func _refresh_diorama() -> void:
     var weapon_levels: Dictionary = profile.get("weapon_levels", {})
     var hero_level := int(hero_levels.get(hero_id, 0))
     var weapon_level := int(weapon_levels.get(weapon_id, 0))
-    var signature := "%s|%d|%s|%d" % [hero_id, hero_level, weapon_id, weapon_level]
+    var workshop_levels: Dictionary = profile.get("workshop_levels", {})
+    var signature := "%s|%d|%s|%d|%d|%d|%d" % [
+        hero_id, hero_level, weapon_id, weapon_level,
+        int(workshop_levels.get("plating", 0)),
+        int(workshop_levels.get("ballistics", 0)),
+        int(workshop_levels.get("salvage", 0))
+    ]
     if signature == diorama_signature:
         return
     diorama_signature = signature
@@ -650,7 +691,7 @@ func _refresh_diorama() -> void:
         diorama_actor.queue_free()
         diorama_actor = null
     var actor := DZPlayer.new()
-    actor.configure_loadout(hero_id, weapon_id, hero_level, weapon_level)
+    actor.configure_loadout(hero_id, weapon_id, hero_level, weapon_level, workshop_levels)
     diorama_actor_root.add_child(actor)
     actor.remove_from_group("player")
     actor.set_physics_process(false)
@@ -855,7 +896,7 @@ func _play_camp_click() -> void:
     camp_ui_player.play()
 
 func _select_tab(tab_id: String) -> void:
-    if not ["stages", "heroes", "weapons", "codex"].has(tab_id):
+    if not ["stages", "heroes", "weapons", "codex", "workshop"].has(tab_id):
         return
     _play_camp_click()
     active_tab = tab_id
@@ -920,6 +961,24 @@ func _upgrade_selected() -> void:
         status_message = "SAVE FAILED"
     else:
         status_message = ""
+    _refresh()
+
+func _buy_workshop(id: String) -> void:
+    _play_camp_click()
+    var levels: Dictionary = profile.get("workshop_levels", {})
+    var level := int(levels.get(id, 0))
+    if level >= DZWorkshopCatalog.MAX_RANK:
+        status_message = "MAX RANK"
+        _refresh()
+        return
+    if not DZMetaProgression.buy_workshop_upgrade(profile, id):
+        status_message = "NOT ENOUGH SCRAP"
+        _refresh()
+        return
+    if not DZSaveProfile.save_profile(profile):
+        status_message = "SAVE FAILED"
+    else:
+        status_message = "WORKSHOP UPGRADED // %s" % String(DZWorkshopCatalog.entry(id).get("title", id))
     _refresh()
 
 func _deploy() -> void:

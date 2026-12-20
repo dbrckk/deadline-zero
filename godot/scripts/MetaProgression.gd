@@ -11,6 +11,9 @@ static func grant_run(profile: Dictionary, stage_id: String, won: bool, run_stat
     var stage := DZStageCatalog.stage(stage_id)
     var base_reward := int(stage["reward"])
     var scrap := base_reward if won else int(floor(float(base_reward) * 0.25))
+    var workshop: Dictionary = profile.get("workshop_levels", {})
+    var salvage_rank := clampi(int(workshop.get("salvage", 0)), 0, DZWorkshopCatalog.MAX_RANK)
+    scrap = int(floor(float(scrap) * (1.0 + DZWorkshopCatalog.SALVAGE_SCRAP_PER_RANK * float(salvage_rank))))
     profile["scrap"] = int(profile.get("scrap", 0)) + scrap
 
     var first_clear := false
@@ -97,6 +100,21 @@ static func buy_upgrade(profile: Dictionary, kind: String, id: String) -> bool:
     profile["scrap"] = int(profile["scrap"]) - cost
     levels[id] = level + 1
     profile[levels_key] = levels
+    return true
+
+static func buy_workshop_upgrade(profile: Dictionary, id: String) -> bool:
+    if not DZWorkshopCatalog.has_upgrade(id):
+        return false
+    var levels: Dictionary = profile.get("workshop_levels", {})
+    var level := int(levels.get(id, 0))
+    if level >= DZWorkshopCatalog.MAX_RANK:
+        return false
+    var cost := DZWorkshopCatalog.cost(level)
+    if int(profile.get("scrap", 0)) < cost:
+        return false
+    profile["scrap"] = int(profile.get("scrap", 0)) - cost
+    levels[id] = level + 1
+    profile["workshop_levels"] = levels
     return true
 
 static func grant_idle(profile: Dictionary, now_unix: int) -> int:

@@ -7,6 +7,7 @@ static var hero_id := "rook"
 static var weapon_id := "vanguard"
 static var hero_level := 0
 static var weapon_level := 0
+static var workshop_levels: Dictionary = {}
 
 static func begin(profile: Dictionary) -> void:
     active = true
@@ -17,6 +18,8 @@ static func begin(profile: Dictionary) -> void:
     var weapon_levels: Dictionary = profile.get("weapon_levels", {})
     hero_level = int(hero_levels.get(hero_id, 0))
     weapon_level = int(weapon_levels.get(weapon_id, 0))
+    var raw_workshop = profile.get("workshop_levels", {})
+    workshop_levels = raw_workshop.duplicate(true) if raw_workshop is Dictionary else {}
 
 static func clear() -> void:
     active = false
@@ -25,3 +28,4 @@ static func clear() -> void:
     weapon_id = "vanguard"
     hero_level = 0
     weapon_level = 0
+    workshop_levels = {}
