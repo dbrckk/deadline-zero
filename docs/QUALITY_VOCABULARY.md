@@ -108,7 +108,8 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
   extérieur, burst au sol et 2–3 traînées parallèles placées derrière l’axe du mouvement ;
   déclenchée par double-tap dans la zone de déplacement (ou Espace), jamais par un drag normal.
 - **Audio / vibration** : chaque événement important a un signal sonore court et un retour haptique
-  optionnel ; jamais un son continu qui masque les menaces.
+  optionnel ; jamais un son continu qui masque les menaces. **Cue dédié** : un dash et un soin
+  ont leur propre timbre (whoosh descendant, chime montant), pas un cue de XP réutilisé.
 - **Feedback négatif** : dégâts reçus = vignette brève, secousse proportionnelle, jauge de vie
   immédiatement lisible ; pas de clignotement agressif quand « flash réduit » est actif.
 
@@ -152,3 +153,4 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - [x] Landmarks de secteur : quatre fours à cheminées texturés PBR pour Cinder Foundry, quatre spires à anneaux + globe pour Reactor Core, placés sur les flancs hors couloir central, matériaux partagés, émissions pulsées et sans shadow-caster.
 - [x] Renforts de phase de boss par secteur : 1 add en phase II, 2 en phase III, archétypes propres à la manche, limités par `max_enemies`.
 - [x] Maîtrise d'arme au niveau 5 : Vanguard Apex (percement), Scatter Storm (pellet), Rail Lance (percement+vitesse), Inferno Core (brûlure+blast), Cryo Shatter (gel), Arc Tempest (chaîne+dégâts), affichée sur les cartes du camp et dans le briefing.
+- [x] Cues audio dédiés `ui_dash.wav` (whoosh descendant) et `ui_medkit.wav` (chime montant), pack original généré porté à 19 WAV.
