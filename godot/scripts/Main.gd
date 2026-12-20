@@ -74,6 +74,8 @@ var alert_warm_pool_material: ShaderMaterial
 var alert_beacon_material: StandardMaterial3D
 var emergency_rim_lights: Array[OmniLight3D] = []
 var alert_refresh_clock := 0.0
+var sector_landmark_materials: Array[StandardMaterial3D] = []
+const SECTOR_LANDMARK_BASE_ENERGY := 2.15
 
 const SETTINGS_PATH := "user://deadline-zero-settings.cfg"
 const TOUCH_STICK_RADIUS := 90.0
@@ -282,6 +284,11 @@ func _update_world_alert_lighting() -> void:
     for rim in emergency_rim_lights:
         if rim != null:
             rim.light_energy = lerpf(3.1, 3.55, pressure) * pulse
+    for index in range(sector_landmark_materials.size()):
+        var landmark_material := sector_landmark_materials[index]
+        if landmark_material != null:
+            var landmark_pulse := 1.0 if reduced_flashes else 0.90 + 0.10 * (0.5 + 0.5 * sin(elapsed * 2.3 + float(index) * 1.7))
+            landmark_material.emission_energy_multiplier = SECTOR_LANDMARK_BASE_ENERGY * landmark_pulse
 
 func _camera_smooth_vector(previous: Vector3, desired: Vector3, delta: float, response: float) -> Vector3:
     return previous.lerp(desired, 1.0 - exp(-maxf(delta, 0.0) * response))
@@ -985,6 +992,7 @@ func _build_world() -> void:
     _build_service_pylons()
     _build_reinforced_utility_details()
     _build_decontamination_reactors()
+    _build_sector_landmarks()
     _build_floor_wear()
     _build_authored_floor_decals()
     _build_floor_seams()
@@ -1425,6 +1433,105 @@ func _build_reinforced_utility_details() -> void:
                     kind == "cabinet" and mesh.name == "CabinetBody"
                 ) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         add_child(detail)
+
+func _build_sector_landmarks() -> void:
+    if stage_id != "cinder_foundry" and stage_id != "reactor_core":
+        return
+    var is_cinder := stage_id == "cinder_foundry"
+    var metal := StandardMaterial3D.new()
+    metal.albedo_texture = load("res://assets/third_party/polyhaven/rusty_metal_04/rusty_metal_04_diff_1k.jpg") as Texture2D
+    metal.normal_enabled = true
+    metal.normal_texture = load("res://assets/third_party/polyhaven/rusty_metal_04/rusty_metal_04_nor_gl_1k.jpg") as Texture2D
+    metal.normal_scale = 0.85
+    metal.albedo_color = Color(0.92, 0.86, 0.78) if is_cinder else Color(0.80, 0.92, 0.86)
+    metal.metallic = 0.52
+    metal.roughness = 0.62
+    metal.uv1_triplanar = true
+    metal.uv1_scale = Vector3(0.72, 0.72, 0.72)
+    metal.uv1_triplanar_sharpness = 2.0
+
+    var trim := StandardMaterial3D.new()
+    trim.albedo_color = Color(0.12, 0.13, 0.14) if is_cinder else Color(0.13, 0.20, 0.18)
+    trim.metallic = 0.74
+    trim.roughness = 0.40
+
+    var glow := StandardMaterial3D.new()
+    glow.albedo_color = Color(1.0, 0.36, 0.06) if is_cinder else Color(0.55, 1.0, 0.78)
+    glow.emission_enabled = true
+    glow.emission = Color(1.0, 0.22, 0.025) if is_cinder else Color(0.28, 1.0, 0.62)
+    glow.emission_energy_multiplier = SECTOR_LANDMARK_BASE_ENERGY
+    glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    sector_landmark_materials.append(glow)
+
+    var flank_positions := [
+        Vector3(-7.2, 0.0, -3.6), Vector3(7.2, 0.0, -3.6),
+        Vector3(-6.1, 0.0, 4.0), Vector3(6.1, 0.0, 4.0)
+    ]
+    for index in range(flank_positions.size()):
+        var pos: Vector3 = flank_positions[index]
+        var landmark := Node3D.new()
+        landmark.add_to_group("sector_landmarks")
+        landmark.position = pos
+        landmark.rotation.y = atan2(pos.x, pos.z)
+        add_child(landmark)
+        if is_cinder:
+            landmark.name = "CinderFurnaceStack_%02d" % index
+            _build_cinder_furnace(landmark, metal, trim, glow)
+        else:
+            landmark.name = "ReactorCoolantSpire_%02d" % index
+            _build_reactor_spire(landmark, metal, trim, glow)
+
+func _add_sector_mesh(parent: Node3D, name_value: String, mesh: Mesh, y: float,
+        material: Material, rotation_degrees_value: Vector3 = Vector3.ZERO) -> MeshInstance3D:
+    var part := MeshInstance3D.new()
+    part.name = name_value
+    part.mesh = mesh
+    part.position = Vector3(0.0, y, 0.0)
+    part.rotation_degrees = rotation_degrees_value
+    part.material_override = material
+    part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    parent.add_child(part)
+    return part
+
+func _sector_cylinder(top_radius: float, bottom_radius: float, height: float, segments: int = 14) -> CylinderMesh:
+    var mesh := CylinderMesh.new()
+    mesh.top_radius = top_radius
+    mesh.bottom_radius = bottom_radius
+    mesh.height = height
+    mesh.radial_segments = segments
+    mesh.rings = 1
+    return mesh
+
+func _build_cinder_furnace(parent: Node3D, metal: Material, trim: Material, glow: Material) -> void:
+    _add_sector_mesh(parent, "FurnaceBase", _sector_cylinder(0.84, 0.98, 0.38), 0.19, metal)
+    _add_sector_mesh(parent, "FurnaceBody", _sector_cylinder(0.50, 0.68, 3.20, 18), 1.98, metal)
+    _add_sector_mesh(parent, "FurnaceCollarLow", _sector_cylinder(0.70, 0.70, 0.20), 0.58, trim)
+    _add_sector_mesh(parent, "FurnaceCollarHigh", _sector_cylinder(0.58, 0.58, 0.15), 2.24, trim)
+    _add_sector_mesh(parent, "FurnaceEmberLow", _sector_cylinder(0.65, 0.67, 0.15, 18), 1.02, glow)
+    _add_sector_mesh(parent, "FurnaceEmberHigh", _sector_cylinder(0.54, 0.56, 0.12, 18), 2.96, glow)
+    _add_sector_mesh(parent, "FurnaceChimney", _sector_cylinder(0.36, 0.46, 0.82), 3.99, metal)
+    _add_sector_mesh(parent, "FurnaceLip", _sector_cylinder(0.45, 0.39, 0.14), 4.44, trim)
+    _add_sector_mesh(parent, "FurnaceMaw", _sector_cylinder(0.31, 0.31, 0.07), 4.515, glow)
+
+func _build_reactor_spire(parent: Node3D, metal: Material, trim: Material, glow: Material) -> void:
+    _add_sector_mesh(parent, "SpireBase", _sector_cylinder(0.62, 0.82, 0.32), 0.16, metal)
+    _add_sector_mesh(parent, "SpireColumn", _sector_cylinder(0.17, 0.30, 2.90, 16), 1.74, metal)
+    _add_sector_mesh(parent, "SpireCollarLow", _sector_cylinder(0.36, 0.36, 0.14), 0.46, trim)
+    for ring_index in range(3):
+        var ring := TorusMesh.new()
+        ring.inner_radius = 0.36 - float(ring_index) * 0.055
+        ring.outer_radius = 0.45 - float(ring_index) * 0.065
+        ring.rings = 24
+        ring.ring_segments = 6
+        _add_sector_mesh(parent, "ContainmentRing_%d" % ring_index, ring, 1.00 + float(ring_index) * 0.66, glow)
+    _add_sector_mesh(parent, "SpireCollarHigh", _sector_cylinder(0.28, 0.32, 0.14), 3.08, trim)
+    var globe := SphereMesh.new()
+    globe.radius = 0.26
+    globe.height = 0.52
+    globe.radial_segments = 14
+    globe.rings = 7
+    _add_sector_mesh(parent, "CoreGlobe", globe, 3.40, glow)
+    _add_sector_mesh(parent, "SpireCrown", _sector_cylinder(0.20, 0.26, 0.12), 3.76, trim)
 
 func _build_decontamination_reactors() -> void:
     # Genuine authored glTF 2.0 geometry, not a camera-facing image or
