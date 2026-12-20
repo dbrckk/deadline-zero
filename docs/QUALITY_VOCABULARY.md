@@ -76,6 +76,9 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
   reconnaissables ; le joueur peut anticiper sans lire l’interface.
 - **Objectif de manche** : survivre jusqu’au boss, le tuer, sécuriser le secteur ; l’objectif et
   le temps restant sont compréhensibles depuis le camp et le HUD.
+- **Palier de menace lisible** : le HUD nomme la phase courante (`THREAT PHASE 05 // EXTINCTION`)
+  et bascule en `BOSS CONTACT // <nom>` quand le boss arrive ; le pulse de changement de phase
+  signale l’escalade sans voler le focus du combat.
 
 ## 5. Game feel
 
@@ -131,3 +134,4 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - [x] Ennemis Reactor Core décalés vers magenta/violet avec rim renforcé pour éviter le vert-sur-vert.
 - [x] Accents d'armure et émission d'arête du survivant renforcés pour la silhouette.
 - [x] Medkit 3D partagé (croix émissive, halo, caisse PBR) lâché par les gros ennemis quand le survivant est blessé, avec soin +22 HP, toast HUD et flash vert de la barre de vie.
+- [x] Sous-titre de phase dans le bandeau de manche (`THREAT PHASE 0N // …`, `BOSS CONTACT // …`) avec pulse au changement et teinte d'accent de secteur.
