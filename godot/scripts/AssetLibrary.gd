@@ -12,6 +12,30 @@ const STREET_LIGHTS := "res://assets/third_party/quaternius/zombie_apocalypse/st
 const TRAFFIC_CONE := "res://assets/third_party/quaternius/zombie_apocalypse/trafficcone-1.gltf"
 const TRASH_BAG := "res://assets/third_party/quaternius/zombie_apocalypse/trashbag-1.gltf"
 const STREET_CRACK := "res://assets/third_party/quaternius/zombie_apocalypse/street-straight-crack1.gltf"
+const HERO_KIT_ROOK := "res://assets/generated/heroes/dz_hero_kit_rook.glb"
+const HERO_KIT_VESPER := "res://assets/generated/heroes/dz_hero_kit_vesper.glb"
+const HERO_KIT_ANVIL := "res://assets/generated/heroes/dz_hero_kit_anvil.glb"
+const HERO_KIT_WRAITH := "res://assets/generated/heroes/dz_hero_kit_wraith.glb"
+const WEAPON_VANGUARD := "res://assets/generated/weapons/dz_weapon_vanguard.glb"
+const WEAPON_SCATTER := "res://assets/generated/weapons/dz_weapon_scatter.glb"
+const WEAPON_RAIL := "res://assets/generated/weapons/dz_weapon_rail.glb"
+const WEAPON_INFERNO := "res://assets/generated/weapons/dz_weapon_inferno.glb"
+const WEAPON_CRYO := "res://assets/generated/weapons/dz_weapon_cryo.glb"
+const WEAPON_ARC := "res://assets/generated/weapons/dz_weapon_arc.glb"
+const ENEMY_SIGNATURES := {
+    "enemy_runner_blades": "res://assets/generated/enemies/dz_enemy_runner_blades.glb",
+    "enemy_brute_shoulders": "res://assets/generated/enemies/dz_enemy_brute_shoulders.glb",
+    "enemy_charger_ram": "res://assets/generated/enemies/dz_enemy_charger_ram.glb",
+    "enemy_harrier_wings": "res://assets/generated/enemies/dz_enemy_harrier_wings.glb",
+    "enemy_regenerator_sacs": "res://assets/generated/enemies/dz_enemy_regenerator_sacs.glb",
+    "enemy_elite_crown": "res://assets/generated/enemies/dz_enemy_elite_crown.glb",
+    "boss_frame": "res://assets/generated/enemies/dz_boss_frame.glb",
+    "boss_sigil_quarantine": "res://assets/generated/enemies/dz_boss_sigil_quarantine.glb",
+    "boss_sigil_cinder": "res://assets/generated/enemies/dz_boss_sigil_cinder.glb",
+    "boss_sigil_reactor": "res://assets/generated/enemies/dz_boss_sigil_reactor.glb",
+    "boss_sigil_drowned": "res://assets/generated/enemies/dz_boss_sigil_drowned.glb"
+}
+
 const LANDMARK_CINDER_FURNACE := "res://assets/generated/landmarks/dz_cinder_furnace.glb"
 const LANDMARK_REACTOR_SPIRE := "res://assets/generated/landmarks/dz_reactor_spire.glb"
 const LANDMARK_QUARANTINE_CHECKPOINT := "res://assets/generated/landmarks/dz_quarantine_checkpoint.glb"
@@ -384,31 +408,10 @@ static func _apply_barrier_industrial_material(root: Node3D) -> void:
     _grade_mesh_tree(root, Color(0.58, 0.70, 0.78), 0.84, 0.34, "barrier")
 
 static func _add_barrier_hazard_signature(root: Node3D) -> void:
-    if root == null:
-        return
-    if _shared_barrier_hazard_material == null:
-        _shared_barrier_hazard_material = StandardMaterial3D.new()
-        _shared_barrier_hazard_material.albedo_color = Color(0.92, 0.26, 0.035)
-        _shared_barrier_hazard_material.emission_enabled = true
-        _shared_barrier_hazard_material.emission = Color(0.68, 0.10, 0.01)
-        _shared_barrier_hazard_material.emission_energy_multiplier = 0.72
-        _shared_barrier_hazard_material.roughness = 0.54
-    var material := _shared_barrier_hazard_material
+    # The authored barrier atlas carries the warning silhouette; no extra primitive strips.
+    if root != null:
+        root.set_meta("barrier_hazard_signature", true)
 
-    for side in [-1.0, 1.0]:
-        var strip := MeshInstance3D.new()
-        strip.name = "BarrierHazardFront" if side < 0.0 else "BarrierHazardRear"
-        var mesh := BoxMesh.new()
-        mesh.size = Vector3(0.74, 0.075, 0.018)
-        strip.mesh = mesh
-        strip.position = Vector3(0.0, 0.42, side * 0.176)
-        strip.material_override = material
-        strip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-        root.add_child(strip)
-
-# Changing the instance uniform keeps one atlas shader material per enemy type.
-# Seven small cool-to-warm grime grades prevent an entire mobile horde from
-# looking cloned, with zero duplicate textures, materials, meshes or lights.
 static func _apply_enemy_wear_grade(root: Node3D, seed: int) -> void:
     if root == null:
         return
@@ -745,6 +748,27 @@ static func production_material(finish: String) -> StandardMaterial3D:
             return _production_glow(finish, Color(0.20, 1.0, 0.58))
         "signal_arena":
             return _production_glow(finish, Color(0.08, 0.42, 0.56))
+        "kit_metal":
+            _apply_pbr_set(mat, "factory_wall", "1k", Color(0.28, 0.34, 0.40), 0.50, 0.48, 0.68)
+        "gunmetal":
+            _apply_pbr_set(mat, "rusty_metal_04", "1k", Color(0.25, 0.28, 0.30), 0.55, 0.46, 0.78)
+        "polymer":
+            mat.albedo_color = Color(0.045, 0.055, 0.062)
+            mat.metallic = 0.18
+            mat.roughness = 0.86
+        "boss_metal":
+            _apply_pbr_set(mat, "container_side", "2k", Color(0.24, 0.20, 0.22), 0.70, 0.54, 0.74)
+        "signature_metal":
+            _apply_pbr_set(mat, "factory_wall", "1k", Color(0.24, 0.27, 0.30), 0.55, 0.52, 0.68)
+        "signature_sac":
+            mat.albedo_color = Color(0.10, 0.20, 0.13)
+            mat.metallic = 0.05
+            mat.roughness = 0.42
+            mat.emission_enabled = true
+            mat.emission = Color(0.20, 0.56, 0.26)
+            mat.emission_energy_multiplier = 0.55
+        "kit_glow", "accent_glow", "boss_glow", "signature_glow":
+            return _production_glow(finish, Color(0.55, 0.75, 0.95))
         "hazard_amber":
             _apply_pbr_set(mat, "container_side", "2k", Color(0.62, 0.28, 0.04), 0.55, 0.60, 0.22)
         _:
@@ -831,3 +855,42 @@ static func medkit() -> Node3D:
 
 static func xp_orb() -> Node3D:
     return _production_asset(PICKUP_XP_ORB)
+
+
+static func hero_kit(hero_id: String) -> Node3D:
+    var paths := {
+        "rook": HERO_KIT_ROOK, "vesper": HERO_KIT_VESPER,
+        "anvil": HERO_KIT_ANVIL, "wraith": HERO_KIT_WRAITH
+    }
+    var root := _production_asset(String(paths.get(hero_id, HERO_KIT_ROOK)))
+    if root != null:
+        for node in root.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            if mesh != null:
+                mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    return root
+
+static func weapon(profile: String) -> Node3D:
+    var paths := {
+        "vanguard": WEAPON_VANGUARD, "scatter": WEAPON_SCATTER, "rail": WEAPON_RAIL,
+        "inferno": WEAPON_INFERNO, "cryo": WEAPON_CRYO, "arc": WEAPON_ARC
+    }
+    var root := _production_asset(String(paths.get(profile, WEAPON_VANGUARD)))
+    if root != null:
+        for node in root.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            if mesh != null:
+                mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    return root
+
+static func enemy_signature(key: String) -> Node3D:
+    var path := String(ENEMY_SIGNATURES.get(key, ""))
+    if path.is_empty():
+        return null
+    var root := _production_asset(path)
+    if root != null:
+        for node in root.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            if mesh != null:
+                mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    return root

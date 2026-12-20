@@ -22,6 +22,9 @@ var tick_material: StandardMaterial3D
 var disc_material: StandardMaterial3D
 var column_material: StandardMaterial3D
 var core_material: StandardMaterial3D
+var telegraph: MeshInstance3D
+var telegraph_material: ShaderMaterial
+var eruption_flash_material: ShaderMaterial
 
 const CYCLE_SECONDS := 6.4
 const WARNING_SECONDS := 1.25
@@ -135,74 +138,52 @@ func _build_visual() -> void:
             vent_core.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     else:
         vent_core = null
-        push_warning("DZ sector vent GLB missing")
 
-    ring_material = StandardMaterial3D.new()
-    ring_material.albedo_color = Color(accent.r, accent.g, accent.b, 0.56)
-    ring_material.emission_enabled = true
-    ring_material.emission = accent
-    ring_material.emission_energy_multiplier = 2.1
-    ring_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-    ring_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-    ring_material.cull_mode = BaseMaterial3D.CULL_DISABLED
-    warning_ring = MeshInstance3D.new()
-    warning_ring.name = "WarningRing"
-    warning_ring.mesh = _get_ring_mesh()
-    warning_ring.position.y = 0.052
-    warning_ring.material_override = ring_material
-    warning_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    warning_ring.visible = false
-    add_child(warning_ring)
-
-    var tick_tint: Color = accent.lerp(Color(1.0, 1.0, 1.0), 0.42)
-    tick_material = StandardMaterial3D.new()
-    tick_material.albedo_color = tick_tint
-    tick_material.emission_enabled = true
-    tick_material.emission = tick_tint
-    tick_material.emission_energy_multiplier = 2.2
-    tick_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-    warning_ticks = Node3D.new()
-    warning_ticks.name = "WarningTicks"
-    warning_ticks.visible = false
-    add_child(warning_ticks)
-    for index in range(8):
-        var angle := TAU * float(index) / 8.0
-        var tick := MeshInstance3D.new()
-        tick.name = "Tick%d" % index
-        tick.mesh = _get_tick_mesh()
-        tick.position = Vector3(cos(angle) * 1.82, 0.064, sin(angle) * 1.82)
-        tick.rotation.y = -angle
-        tick.material_override = tick_material
-        tick.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-        warning_ticks.add_child(tick)
-
-    disc_material = StandardMaterial3D.new()
-    disc_material.albedo_color = Color(accent.r, accent.g, accent.b, 0.12)
-    disc_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-    disc_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-    disc_material.cull_mode = BaseMaterial3D.CULL_DISABLED
-    danger_disc = MeshInstance3D.new()
-    danger_disc.name = "DangerDisc"
-    danger_disc.mesh = _get_disc_mesh()
-    danger_disc.position.y = 0.032
-    danger_disc.material_override = disc_material
-    danger_disc.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    danger_disc.visible = false
-    add_child(danger_disc)
+    telegraph = MeshInstance3D.new()
+    telegraph.name = "HazardTelegraph"
+    var quad := QuadMesh.new()
+    quad.size = Vector2(4.4, 4.4)
+    telegraph.mesh = quad
+    telegraph.position.y = 0.046
+    telegraph.rotation_degrees.x = -90.0
+    telegraph.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    telegraph_material = ShaderMaterial.new()
+    telegraph_material.shader = load("res://shaders/hazard_telegraph.gdshader")
+    telegraph_material.set_shader_parameter("accent", accent)
+    telegraph_material.set_shader_parameter("radius_ratio", BLAST_RADIUS / 4.4)
+    telegraph.material_override = telegraph_material
+    telegraph.visible = false
+    add_child(telegraph)
 
     column_material = StandardMaterial3D.new()
     column_material.albedo_color = Color(accent.r, accent.g, accent.b, 0.42)
     column_material.emission_enabled = true
     column_material.emission = accent
-    column_material.emission_energy_multiplier = 1.35
-    column_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-    column_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-    column_material.cull_mode = BaseMaterial3D.CULL_DISABLED
     eruption_column = MeshInstance3D.new()
     eruption_column.name = "EruptionColumn"
-    eruption_column.mesh = _get_column_mesh()
-    eruption_column.position.y = 1.10
-    eruption_column.material_override = column_material
+    var cross := ArrayMesh.new()
+    var st := SurfaceTool.new()
+    st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    for plane in [0.0, 90.0]:
+        var ang := deg_to_rad(plane)
+        var xdir := Vector3(cos(ang), 0.0, sin(ang)) * 1.15
+        var a := -xdir + Vector3(0, 0, 0)
+        var b := xdir
+        var c := xdir + Vector3(0, 2.4, 0)
+        var d := -xdir + Vector3(0, 2.4, 0)
+        st.set_uv(Vector2(0, 1)); st.add_vertex(a)
+        st.set_uv(Vector2(1, 1)); st.add_vertex(b)
+        st.set_uv(Vector2(1, 0)); st.add_vertex(c)
+        st.set_uv(Vector2(0, 1)); st.add_vertex(a)
+        st.set_uv(Vector2(1, 0)); st.add_vertex(c)
+        st.set_uv(Vector2(0, 0)); st.add_vertex(d)
+    eruption_column.mesh = st.commit()
+    var eruption_mat := ShaderMaterial.new()
+    eruption_mat.shader = load("res://shaders/hazard_eruption.gdshader")
+    eruption_mat.set_shader_parameter("accent", Color(accent.r, accent.g, accent.b, 0.82))
+    eruption_flash_material = eruption_mat
+    eruption_column.material_override = eruption_mat
+    eruption_column.position.y = 0.05
     eruption_column.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     eruption_column.visible = false
     add_child(eruption_column)
@@ -210,10 +191,10 @@ func _build_visual() -> void:
 func set_combat_enabled(enabled: bool) -> void:
     combat_enabled = enabled
     if not enabled:
-        warning_ring.visible = false
-        warning_ticks.visible = false
-        danger_disc.visible = false
-        eruption_column.visible = false
+        if telegraph != null:
+            telegraph.visible = false
+        if eruption_column != null:
+            eruption_column.visible = false
         core_material.emission_energy_multiplier = 1.15
         if audio != null:
             audio.stop()
@@ -226,18 +207,10 @@ func _process(delta: float) -> void:
     if local < WARNING_SECONDS:
         damage_applied = false
         var progress := local / WARNING_SECONDS
-        warning_ring.visible = true
-        var ring_scale := lerpf(0.80, 1.0, progress)
-        warning_ring.scale = Vector3(ring_scale, 1.0, ring_scale)
-        ring_material.albedo_color.a = lerpf(0.34, 0.78, progress)
-        ring_material.emission_energy_multiplier = lerpf(1.55, 2.7, progress)
-        warning_ticks.visible = true
-        warning_ticks.rotation.y = age * 1.35
-        var tick_scale := lerpf(0.78, 1.0, progress)
-        warning_ticks.scale = Vector3(tick_scale, 1.0, tick_scale)
-        tick_material.emission_energy_multiplier = lerpf(1.6, 3.0, progress)
-        danger_disc.visible = true
-        disc_material.albedo_color.a = lerpf(0.06, 0.20, progress)
+        telegraph.visible = true
+        telegraph_material.set_shader_parameter("progress", progress)
+        telegraph_material.set_shader_parameter("blast", 0.0)
+        telegraph_material.set_shader_parameter("clock", age)
         eruption_column.visible = false
         core_material.emission_energy_multiplier = lerpf(1.25, 4.2, progress)
         if not warning_audio_played:
@@ -246,14 +219,15 @@ func _process(delta: float) -> void:
             _play_cue("hazard_warning")
     elif local < WARNING_SECONDS + BLAST_SECONDS:
         var progress := (local - WARNING_SECONDS) / BLAST_SECONDS
-        warning_ring.visible = false
-        warning_ticks.visible = false
-        danger_disc.visible = true
-        disc_material.albedo_color.a = lerpf(0.40, 0.0, progress)
+        telegraph.visible = true
+        telegraph_material.set_shader_parameter("progress", 1.0)
+        telegraph_material.set_shader_parameter("blast", 1.0 - progress * 0.75)
+        telegraph_material.set_shader_parameter("clock", age)
         eruption_column.visible = true
         var column_scale := lerpf(0.72, 1.18, progress)
         eruption_column.scale = Vector3(column_scale, 1.0, column_scale)
-        column_material.albedo_color.a = lerpf(0.52, 0.0, progress)
+        eruption_flash_material.set_shader_parameter("progress", progress)
+        eruption_flash_material.set_shader_parameter("clock", age)
         core_material.emission_energy_multiplier = lerpf(4.8, 1.8, progress)
         if not blast_audio_played:
             blast_audio_played = true
@@ -262,9 +236,7 @@ func _process(delta: float) -> void:
             damage_applied = true
             _apply_blast_damage()
     else:
-        warning_ring.visible = false
-        warning_ticks.visible = false
-        danger_disc.visible = false
+        telegraph.visible = false
         eruption_column.visible = false
         core_material.emission_energy_multiplier = 1.15
         warning_audio_played = false

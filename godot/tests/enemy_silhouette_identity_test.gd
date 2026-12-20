@@ -217,8 +217,9 @@ func _initialize() -> void:
         shadow_radii[kind] = shadow_mesh.size.x * 0.5
         if kind == "runner":
             var blade := enemy.get_node_or_null("RunnerBladeL") as MeshInstance3D
-            var blade_mesh := blade.mesh as BoxMesh if blade != null else null
-            if blade_mesh == null or blade_mesh.size.z < 0.35 or absf(blade.position.x) < 0.40:
+            var blade_mesh := blade.mesh if blade != null else null
+            var blade_bounds := blade_mesh.get_aabb() if blade_mesh != null else AABB()
+            if blade_mesh == null or blade_bounds.size.z < 0.35 or absf(blade.position.x) < 0.40:
                 push_error("Runner signature must remain wide and readable in top-down projection")
                 quit(1)
                 return
@@ -237,9 +238,10 @@ func _initialize() -> void:
                 return
         if kind == "boss":
             var wing := enemy.get_node_or_null("BossWingL") as MeshInstance3D
-            var wing_mesh := wing.mesh as BoxMesh if wing != null else null
+            var wing_mesh := wing.mesh if wing != null else null
+            var wing_bounds := wing_mesh.get_aabb() if wing_mesh != null else AABB()
             var boss_visual := enemy.get_node_or_null("Visual") as Node3D
-            if wing_mesh == null or wing_mesh.size.z < 0.68 or absf(wing.position.x) < 0.80:
+            if wing_mesh == null or wing_bounds.size.z < 0.68 or absf(wing.position.x) < 0.80:
                 push_error("Boss signature must remain broad and dominant in top-down projection")
                 quit(1)
                 return

@@ -716,14 +716,14 @@ func _build_visual() -> void:
             if hidden is GeometryInstance3D:
                 (hidden as GeometryInstance3D).visible = false
 
-        rifle_visual = DZAssetLibrary.rifle()
+        rifle_visual = DZAssetLibrary.weapon(weapon_profile)
         if rifle_visual != null:
             rifle_visual.name = "Rifle"
-            rifle_rest_position = Vector3(0.33, 0.93, -0.38)
+            rifle_rest_position = Vector3(0.33, 0.98, -0.40)
             rifle_visual.position = rifle_rest_position
-            rifle_visual.rotation_degrees = Vector3(-8.0, 180.0, -4.0)
+            rifle_visual.rotation_degrees = Vector3(-8.0, 0.0, -4.0)
             rifle_rest_rotation = rifle_visual.rotation_degrees
-            rifle_visual.scale = Vector3.ONE * 0.92
+            rifle_visual.scale = Vector3.ONE * 0.95
             add_child(rifle_visual)
 
         _build_tactical_rig()
@@ -798,7 +798,7 @@ func _build_tactical_rig() -> void:
     armor_edge_material.roughness = 0.26
     armor_edge_material.emission_enabled = true
     armor_edge_material.emission = hero_accent
-    armor_edge_material.emission_energy_multiplier = 0.62
+    armor_edge_material.emission_energy_multiplier = 0.80
 
     weapon_accent_material = StandardMaterial3D.new()
     weapon_accent_material.albedo_color = weapon_tint
@@ -808,178 +808,28 @@ func _build_tactical_rig() -> void:
     weapon_accent_material.emission_energy_multiplier = weapon_accent_base_emission
     weapon_accent_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
-    var backplate := MeshInstance3D.new()
-    backplate.name = "TacticalBackplate"
-    var backplate_mesh := BoxMesh.new()
-    backplate_mesh.size = Vector3(0.48, 0.075, 0.34)
-    backplate.mesh = backplate_mesh
-    backplate.position = Vector3(0.0, 1.17, 0.10)
-    backplate.rotation_degrees.x = -7.0
-    backplate.material_override = armor_material
-    rig.add_child(backplate)
-
-    var spine := MeshInstance3D.new()
-    spine.name = "TacticalSpine"
-    var spine_mesh := BoxMesh.new()
-    spine_mesh.size = Vector3(0.12, 0.055, 0.42)
-    spine.mesh = spine_mesh
-    spine.position = Vector3(0.0, 1.22, 0.12)
-    spine.material_override = armor_edge_material
-    rig.add_child(spine)
-
-    var shoulder_edge_mesh := BoxMesh.new()
-    shoulder_edge_mesh.size = Vector3(0.045, 0.030, 0.255)
-    for side in [-1.0, 1.0]:
-        var shoulder := MeshInstance3D.new()
-        shoulder.name = "TacticalShoulderL" if side < 0.0 else "TacticalShoulderR"
-        var shoulder_mesh := BoxMesh.new()
-        shoulder_mesh.size = Vector3(0.23, 0.09, 0.31)
-        shoulder.mesh = shoulder_mesh
-        shoulder.position = Vector3(side * 0.33, 1.12, 0.035)
-        shoulder.rotation_degrees = Vector3(-5.0, side * -8.0, side * -13.0)
-        shoulder.material_override = armor_material
-        rig.add_child(shoulder)
-
-        var shoulder_edge := MeshInstance3D.new()
-        shoulder_edge.name = "TacticalShoulderEdgeL" if side < 0.0 else "TacticalShoulderEdgeR"
-        shoulder_edge.mesh = shoulder_edge_mesh
-        shoulder_edge.position = Vector3(side * 0.415, 1.155, 0.015)
-        shoulder_edge.rotation_degrees = shoulder.rotation_degrees
-        shoulder_edge.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-        shoulder_edge.material_override = weapon_accent_material
-        rig.add_child(shoulder_edge)
-
-    var core := MeshInstance3D.new()
-    core.name = "TacticalCore"
-    var core_mesh := BoxMesh.new()
-    core_mesh.size = Vector3(0.24, 0.025, 0.055)
-    core.mesh = core_mesh
-    core.position = Vector3(0.0, 1.225, -0.085)
-    core.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    core.material_override = weapon_accent_material
-    rig.add_child(core)
-
-    var weapon_accent := MeshInstance3D.new()
-    weapon_accent.name = "WeaponAccent"
-    var accent_mesh := BoxMesh.new()
-    accent_mesh.size = Vector3(0.038, 0.030, 0.44)
-    weapon_accent.mesh = accent_mesh
-    weapon_accent.position = Vector3(0.33, 1.015, -0.59)
-    weapon_accent.rotation_degrees.x = -8.0
-    weapon_accent.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    weapon_accent.material_override = weapon_accent_material
-    add_child(weapon_accent)
     _build_hero_kit(rig, armor_material, armor_edge_material)
 
-func _build_hero_kit(rig: Node3D, armor_material: StandardMaterial3D, edge_material: StandardMaterial3D) -> void:
+func _build_hero_kit(rig: Node3D, _armor_material: StandardMaterial3D, edge_material: StandardMaterial3D) -> void:
     if rig == null:
         return
     var kit_root := Node3D.new()
     kit_root.name = "HeroKit"
     rig.add_child(kit_root)
-    var kit_metal := StandardMaterial3D.new()
-    kit_metal.albedo_color = Color(0.31, 0.37, 0.41).lerp(hero_accent, 0.15)
-    kit_metal.metallic = 0.62
-    kit_metal.roughness = 0.36
-    var kit_glow := StandardMaterial3D.new()
-    kit_glow.albedo_color = hero_accent.lerp(Color(1.0, 1.0, 1.0), 0.16)
-    kit_glow.emission_enabled = true
-    kit_glow.emission = hero_accent
-    kit_glow.emission_energy_multiplier = 1.45
-    kit_glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-    match hero_id:
-        "vesper":
-            _add_hero_kit_box(kit_root, "HeroKitVesperYoke", Vector3(0.30, 0.055, 0.070),
-                Vector3(0.0, 1.13, 0.210), Vector3(4.0, 0.0, 0.0), kit_metal)
-            var fin := _add_hero_kit_box(kit_root, "HeroKitVesperFinL",
-                Vector3(0.075, 0.050, 0.46),
-                Vector3(-0.30, 1.23, 0.260),
-                Vector3(-14.0, -30.0, -6.0),
-                kit_metal)
-            var fin_tip := MeshInstance3D.new()
-            fin_tip.name = "Tip"
-            var tip_mesh := BoxMesh.new()
-            tip_mesh.size = Vector3(0.045, 0.038, 0.18)
-            fin_tip.mesh = tip_mesh
-            fin_tip.position = Vector3(0.0, 0.0, 0.14)
-            fin_tip.material_override = kit_glow
-            fin_tip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-            fin.add_child(fin_tip)
-            _add_hero_kit_box(kit_root, "HeroKitVesperSensor", Vector3(0.15, 0.10, 0.09),
-                Vector3(0.20, 1.18, 0.235), Vector3(0.0, 8.0, 0.0), kit_metal)
-            _add_hero_kit_box(kit_root, "HeroKitVesperSensorLens", Vector3(0.04, 0.05, 0.026),
-                Vector3(0.20, 1.19, 0.285), Vector3(0.0, 8.0, 0.0), kit_glow)
-        "anvil":
-            _add_hero_kit_box(kit_root, "HeroKitAnvilYoke", Vector3(0.48, 0.075, 0.105),
-                Vector3(0.0, 1.15, 0.250), Vector3(4.0, 0.0, 0.0), kit_metal)
-            _add_hero_kit_box(kit_root, "HeroKitAnvilHandle", Vector3(0.20, 0.045, 0.060),
-                Vector3(0.0, 1.205, 0.250), Vector3(4.0, 0.0, 0.0), armor_material)
-            for side in [-1.0, 1.0]:
-                var canister := _add_hero_kit_cylinder(kit_root,
-                    "HeroKitAnvilCanisterL" if side < 0.0 else "HeroKitAnvilCanisterR",
-                    0.092, 0.100, 0.36,
-                    Vector3(side * 0.235, 0.98, 0.280),
-                    Vector3(0.0, 0.0, 0.0),
-                    kit_metal)
-                var band := MeshInstance3D.new()
-                band.name = "Band"
-                var band_mesh := CylinderMesh.new()
-                band_mesh.top_radius = 0.102
-                band_mesh.bottom_radius = 0.106
-                band_mesh.height = 0.045
-                band_mesh.radial_segments = 10
-                band_mesh.rings = 1
-                band.mesh = band_mesh
-                band.position = Vector3(0.0, 0.03, 0.0)
-                band.material_override = kit_glow
-                band.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-                canister.add_child(band)
-        "wraith":
-            _add_hero_kit_box(kit_root, "HeroKitWraithBackplate", Vector3(0.26, 0.05, 0.06),
-                Vector3(0.0, 1.11, 0.210), Vector3(4.0, 0.0, 0.0), kit_metal)
-            for side in [-1.0, 1.0]:
-                _add_hero_kit_box(kit_root,
-                    "HeroKitWraithMountL" if side < 0.0 else "HeroKitWraithMountR",
-                    Vector3(0.10, 0.075, 0.095),
-                    Vector3(side * 0.27, 1.10, 0.205),
-                    Vector3(0.0, 0.0, side * 8.0),
-                    kit_metal)
-                var blade := _add_hero_kit_box(kit_root,
-                    "HeroKitWraithBladeL" if side < 0.0 else "HeroKitWraithBladeR",
-                    Vector3(0.042, 0.42, 0.040),
-                    Vector3(side * 0.30, 1.325, 0.200),
-                    Vector3(-8.0, 0.0, side * 16.0),
-                    kit_metal)
-                var blade_tip := MeshInstance3D.new()
-                blade_tip.name = "Tip"
-                var tip_mesh := BoxMesh.new()
-                tip_mesh.size = Vector3(0.052, 0.060, 0.046)
-                blade_tip.mesh = tip_mesh
-                blade_tip.position = Vector3(0.0, 0.220, 0.0)
-                blade_tip.material_override = kit_glow
-                blade_tip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-                blade.add_child(blade_tip)
-        _:
-            _add_hero_kit_box(kit_root, "HeroKitRookMount", Vector3(0.13, 0.080, 0.13),
-                Vector3(-0.285, 1.10, 0.210), Vector3(0.0, 0.0, 6.0), kit_metal)
-            var antenna := _add_hero_kit_box(kit_root, "HeroKitRookAntenna",
-                Vector3(0.028, 0.42, 0.032),
-                Vector3(-0.295, 1.34, 0.210),
-                Vector3(-6.0, 0.0, -4.0),
-                kit_metal)
-            var beacon := MeshInstance3D.new()
-            beacon.name = "Beacon"
-            var beacon_mesh := BoxMesh.new()
-            beacon_mesh.size = Vector3(0.052, 0.052, 0.052)
-            beacon.mesh = beacon_mesh
-            beacon.position = Vector3(0.0, 0.235, 0.0)
-            beacon.material_override = kit_glow
-            beacon.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-            antenna.add_child(beacon)
-            _add_hero_kit_box(kit_root, "HeroKitRookTelemetry", Vector3(0.16, 0.11, 0.070),
-                Vector3(-0.14, 1.20, 0.255), Vector3(-4.0, -8.0, 0.0), kit_metal)
-            _add_hero_kit_box(kit_root, "HeroKitRookTelemetryStrip", Vector3(0.024, 0.070, 0.026),
-                Vector3(-0.232, 1.20, 0.292), Vector3(-4.0, -8.0, 0.0), kit_glow)
+    var authored := DZAssetLibrary.hero_kit(hero_id)
+    if authored == null:
+        return
+    authored.name = "HeroKitAsset"
+    kit_root.add_child(authored)
+    for node in authored.find_children("*", "MeshInstance3D", true, false):
+        var mesh := node as MeshInstance3D
+        if mesh == null or mesh.mesh == null:
+            continue
+        mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        for surf in range(mesh.mesh.get_surface_count()):
+            var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+            if src != null and String(src.resource_name).to_lower().contains("glow"):
+                mesh.set_surface_override_material(surf, edge_material)
 
 func _add_hero_kit_box(parent: Node3D, name_value: String, size: Vector3, position_value: Vector3,
         rotation_degrees_value: Vector3, material: Material) -> MeshInstance3D:
@@ -1019,32 +869,20 @@ func _build_weapon_kit() -> void:
     weapon_kit = Node3D.new()
     weapon_kit.name = "WeaponKit"
     rifle_visual.add_child(weapon_kit)
-    # Children are authored in survivor-local coordinates. The inverse rest
-    # transform keeps every attachment rigidly attached while the imported
-    # rifle kicks and recovers under recoil.
-    weapon_kit.transform = rifle_visual.transform.affine_inverse()
-    var gunmetal := StandardMaterial3D.new()
-    gunmetal.albedo_color = Color(0.16, 0.21, 0.24)
-    gunmetal.metallic = 0.65
-    gunmetal.roughness = 0.38
-    match weapon_profile:
-        "scatter":
-            muzzle_local = Vector3(0.33, 0.98, -1.13)
-            _build_scatter_kit(weapon_kit, gunmetal)
-        "rail":
-            muzzle_local = Vector3(0.33, 1.07, -1.60)
-            _build_rail_kit(weapon_kit, gunmetal)
-        "inferno":
-            muzzle_local = Vector3(0.33, 0.98, -1.15)
-            _build_inferno_kit(weapon_kit, gunmetal)
-        "cryo":
-            muzzle_local = Vector3(0.33, 1.04, -1.10)
-            _build_cryo_kit(weapon_kit, gunmetal)
-        "arc":
-            muzzle_local = Vector3(0.33, 1.02, -1.17)
-            _build_arc_kit(weapon_kit, gunmetal)
-        _:
-            _build_vanguard_kit(weapon_kit, gunmetal)
+    for node in rifle_visual.find_children("*", "MeshInstance3D", true, false):
+        var mesh := node as MeshInstance3D
+        if mesh == null or mesh.mesh == null:
+            continue
+        mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        for surf in range(mesh.mesh.get_surface_count()):
+            var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+            if src != null and String(src.resource_name).to_lower().contains("glow"):
+                mesh.set_surface_override_material(surf, weapon_accent_material)
+    var muzzle_socket := rifle_visual.find_child("MuzzleSocket", true, false) as Node3D
+    if muzzle_socket != null:
+        muzzle_local = rifle_visual.transform * muzzle_socket.position
+    else:
+        muzzle_local = rifle_visual.transform * Vector3(0.0, 0.10, -0.85)
 
 func _kit_box(parent: Node3D, node_name: String, size: Vector3, at: Vector3, rot: Vector3, material: Material) -> MeshInstance3D:
     var piece := MeshInstance3D.new()

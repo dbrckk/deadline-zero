@@ -1200,33 +1200,75 @@ func _build_visual() -> void:
 func _add_archetype_signature() -> void:
     if authored_visual == null:
         return
-
     var accent := Color(0.82, 0.18, 0.10)
+    var signature_key := ""
     match kind:
         "runner":
             accent = Color(0.58, 1.0, 0.18)
-            _add_runner_blades(accent)
+            signature_key = "enemy_runner_blades"
         "brute":
             accent = Color(1.0, 0.28, 0.10)
-            _add_brute_shoulders(accent)
-        "elite":
-            accent = Color(0.72, 0.30, 1.0)
-            _add_elite_crown(accent)
+            signature_key = "enemy_brute_shoulders"
         "charger":
             accent = Color(1.0, 0.32, 0.08)
-            _add_brute_shoulders(accent)
+            signature_key = "enemy_charger_ram"
         "harrier":
             accent = Color(0.12, 0.82, 1.0)
-            _add_runner_blades(accent)
+            signature_key = "enemy_harrier_wings"
+        "elite":
+            accent = Color(0.72, 0.30, 1.0)
+            signature_key = "enemy_elite_crown"
         "regenerator":
             accent = Color(0.18, 1.0, 0.48)
-            _add_elite_crown(accent)
+            signature_key = "enemy_regenerator_sacs"
         "boss":
             accent = _boss_accent_color()
-            _add_boss_frame(accent)
-            _add_boss_variant_signature()
+            signature_key = "boss_frame"
         _:
-            _add_eye_beacon(accent, Vector3(0.0, 1.62, -0.28), 0.055)
+            accent = Color(0.82, 0.18, 0.10)
+    if signature_key.is_empty():
+        _add_eye_beacon(accent, Vector3(0.0, 1.62, -0.28), 0.055)
+        return
+    _attach_signature_glb(signature_key, accent, 2.1 if kind == "boss" else 1.85)
+    if kind == "boss":
+        var sigil_key := "boss_sigil_quarantine"
+        match variant:
+            "cinder_foundry": sigil_key = "boss_sigil_cinder"
+            "reactor_core": sigil_key = "boss_sigil_reactor"
+            "drowned_relay": sigil_key = "boss_sigil_drowned"
+            _: sigil_key = "boss_sigil_quarantine"
+        _attach_signature_glb(sigil_key, accent, 2.3)
+        _build_boss_presence()
+
+func _attach_signature_glb(key: String, accent: Color, energy: float) -> void:
+    var root := DZAssetLibrary.enemy_signature(key)
+    if root == null:
+        return
+    var meshes: Array[MeshInstance3D] = []
+    for node in root.find_children("*", "MeshInstance3D", true, false):
+        var mesh_node := node as MeshInstance3D
+        if mesh_node != null:
+            meshes.append(mesh_node)
+    var metal_finish := "boss_metal" if key.begins_with("boss") else "signature_metal"
+    for node in root.find_children("*", "", true, false):
+        node.owner = null
+    for mesh in meshes:
+        if mesh.get_parent() != null:
+            mesh.get_parent().remove_child(mesh)
+        var is_glow := false
+        if mesh.mesh != null:
+            for surf in range(mesh.mesh.get_surface_count()):
+                var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+                if src != null and String(src.resource_name).to_lower().contains("glow"):
+                    is_glow = true
+        mesh.material_override = _signature_material(accent, energy) if is_glow else DZAssetLibrary.production_material(metal_finish)
+        mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        add_child(mesh)
+    for child in get_children():
+        if child is MeshInstance3D and String(child.name) == "SignatureBeacon":
+            if get_node_or_null("SignatureBeacon") != child:
+                child.name = "SigilBeacon"
+    root.queue_free()
 
 static func _signature_box_mesh(key: String, size: Vector3) -> BoxMesh:
     if _signature_mesh_cache.has(key):

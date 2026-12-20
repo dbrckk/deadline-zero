@@ -81,6 +81,9 @@ var alert_beacon_material: StandardMaterial3D
 var emergency_rim_lights: Array[OmniLight3D] = []
 var alert_refresh_clock := 0.0
 var sector_landmark_materials: Array[StandardMaterial3D] = []
+var visual_theme: Dictionary = {}
+var lighting: DZLightingDirector
+var post_grade: DZPostGrade
 const SECTOR_LANDMARK_BASE_ENERGY := 2.15
 
 const SETTINGS_PATH := "user://deadline-zero-settings.cfg"
@@ -301,9 +304,10 @@ func _update_world_alert_lighting() -> void:
         ))
     if alert_beacon_material != null:
         alert_beacon_material.emission_energy_multiplier = lerpf(3.2, 4.0, pressure) * pulse
-    for rim in emergency_rim_lights:
-        if rim != null:
-            rim.light_energy = lerpf(3.1, 3.55, pressure) * pulse
+    if lighting != null:
+        lighting.update(elapsed, pressure, _has_active_boss(), boss_defeat_relief_left)
+    if post_grade != null:
+        post_grade.set_pressure(pressure)
     for index in range(sector_landmark_materials.size()):
         var landmark_material := sector_landmark_materials[index]
         if landmark_material != null:
@@ -804,6 +808,8 @@ func _on_health_changed(current: float, maximum: float) -> void:
             camera_kick = max(camera_kick, DZCombatFeel.damage_received_camera_kick(damage_taken, maximum))
         if hud:
             hud.pulse_damage_screen()
+        if post_grade != null:
+            post_grade.pulse_damage(clampf(damage_taken / maxf(maximum * 0.20, 1.0), 0.30, 1.0))
     if hud:
         hud.set_health(current, maximum)
     last_player_health = current
@@ -882,6 +888,10 @@ func _on_reduced_flashes_changed(enabled: bool) -> void:
         hud.set_reduced_flashes(enabled)
     if player != null:
         player.set_reduced_flashes(enabled)
+    if lighting != null:
+        lighting.set_reduced_flashes(enabled)
+    if post_grade != null:
+        post_grade.set_reduced_flashes(enabled)
     _update_world_alert_lighting()
     _save_audio_settings()
 
@@ -1046,61 +1056,55 @@ func _wave_phase_text() -> String:
     return "THREAT PHASE %02d // %s" % [DZRunDirector.phase_index(phase), phase]
 
 func _build_world() -> void:
+    visual_theme = DZVisualTheme.theme(stage_id)
     var environment := WorldEnvironment.new()
     environment.name = "QuarantineEnvironment"
     var env := Environment.new()
-    env.background_mode = Environment.BG_COLOR
-    env.background_color = stage.get("background", Color(0.008, 0.014, 0.020))
+    env.background_mode = Environment.BG_SKY
+    var sky := Sky.new()
+    var sky_mat := ProceduralSkyMaterial.new()
+    sky_mat.sky_top_color = visual_theme["sun_sky"]
+    sky_mat.sky_horizon_color = visual_theme["sun_horizon"]
+    sky_mat.ground_bottom_color = visual_theme["background"]
+    sky_mat.ground_horizon_color = visual_theme["sun_horizon"]
+    sky_mat.sun_angle_max = 18.0
+    sky_mat.sky_curve = 0.12
+    sky.sky_material = sky_mat
+    env.sky = sky
     env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-    # Real 720p phone captures showed imported survivor/enemy meshes too dark
-    # against blue-black asphalt. Lift diffuse ambient bounce modestly while
-    # keeping the authored warm emergency LEDs and hard key/shadow contrast.
-    env.ambient_light_color = stage.get("ambient", Color(0.20, 0.30, 0.36))
-    env.ambient_light_energy = 0.88
+    env.ambient_light_color = visual_theme["ambient"]
+    env.ambient_light_energy = float(visual_theme["ambient_energy"])
     env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
     env.adjustment_enabled = true
-    env.adjustment_brightness = 1.02
-    env.adjustment_contrast = 1.08
-    env.adjustment_saturation = 1.06
+    env.adjustment_brightness = 1.0
+    env.adjustment_contrast = 1.06
+    env.adjustment_saturation = 1.04
     env.fog_enabled = true
-    env.fog_light_color = stage.get("fog", Color(0.08, 0.16, 0.20))
-    env.fog_light_energy = 0.42
-    env.fog_density = float(stage.get("fog_density", 0.010))
+    env.fog_light_color = visual_theme["fog_color"]
+    env.fog_light_energy = 0.46
+    env.fog_density = float(visual_theme["fog_density"])
     env.glow_enabled = true
-    env.glow_intensity = 0.42
-    env.glow_strength = 0.82
-    env.glow_bloom = 0.035
-    env.glow_hdr_threshold = 1.05
+    env.glow_intensity = 0.52
+    env.glow_strength = 0.90
+    env.glow_bloom = 0.06
+    env.glow_hdr_threshold = 1.0
     env.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
     environment.environment = env
     add_child(environment)
 
-    var sun := DirectionalLight3D.new()
-    sun.name = "ColdKeyLight"
-    sun.rotation_degrees = Vector3(-58.0, -28.0, 0.0)
-    sun.light_color = stage.get("sun_color", Color(0.70, 0.84, 1.0))
-    sun.light_energy = 1.42
-    sun.shadow_enabled = true
-    add_child(sun)
+    lighting = DZLightingDirector.new()
+    lighting.name = "LightingDirector"
+    add_child(lighting)
+    lighting.build(visual_theme)
+    for light_node in lighting.get_children():
+        lighting.remove_child(light_node)
+        add_child(light_node)
+    emergency_rim_lights = lighting.rim_lights
 
-    var fill := OmniLight3D.new()
-    fill.name = "ContainmentFill"
-    fill.position = Vector3(0.0, 7.5, 0.0)
-    fill.light_color = stage.get("fill_color", Color(0.04, 0.52, 0.92))
-    fill.light_energy = 1.7
-    fill.omni_range = 24.0
-    add_child(fill)
-
-    var rim_color: Color = stage.get("rim_color", Color(1.0, 0.17, 0.045))
-    for side in [-1.0, 1.0]:
-        var rim := OmniLight3D.new()
-        rim.name = "EmergencyRimL" if side < 0.0 else "EmergencyRimR"
-        rim.position = Vector3(side * 18.0, 3.2, -10.0)
-        rim.light_color = rim_color
-        rim.light_energy = 3.4
-        rim.omni_range = 13.0
-        add_child(rim)
-        emergency_rim_lights.append(rim)
+    post_grade = DZPostGrade.new()
+    post_grade.name = "PostGrade"
+    add_child(post_grade)
+    post_grade.configure(visual_theme)
 
     var floor := MeshInstance3D.new()
     floor.name = "QuarantineFloor"
@@ -1123,7 +1127,8 @@ func _build_world() -> void:
     _build_ambient_motes()
 
 func _build_ambient_motes() -> void:
-    var mote_color: Color = stage.get("mote_color", Color(0.24, 0.66, 0.78, 0.16))
+    var mote_color: Color = visual_theme.get("motes_color", stage.get("mote_color", Color(0.24, 0.66, 0.78, 0.16)))
+    var motes_kind := String(visual_theme.get("motes_kind", "dust"))
     var particles := GPUParticles3D.new()
     particles.name = "AmbientMotes"
     particles.amount = 32
@@ -1138,11 +1143,24 @@ func _build_ambient_motes() -> void:
     var process := ParticleProcessMaterial.new()
     process.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
     process.emission_box_extents = Vector3(18.0, 0.75, 18.0)
-    process.direction = Vector3(0.0, 1.0, 0.0)
-    process.spread = 82.0
-    process.initial_velocity_min = 0.06
-    process.initial_velocity_max = 0.24
-    process.gravity = Vector3(0.0, 0.035, 0.0)
+    if motes_kind == "rain":
+        process.direction = Vector3(-0.22, -1.0, 0.12)
+        process.spread = 8.0
+        process.initial_velocity_min = 4.0
+        process.initial_velocity_max = 7.0
+        process.gravity = Vector3(0.0, -5.0, 0.0)
+    elif motes_kind == "embers":
+        process.direction = Vector3(0.12, 1.0, 0.06)
+        process.spread = 26.0
+        process.initial_velocity_min = 0.25
+        process.initial_velocity_max = 0.75
+        process.gravity = Vector3(0.0, 0.18, 0.0)
+    else:
+        process.direction = Vector3(0.0, 1.0, 0.0)
+        process.spread = 82.0
+        process.initial_velocity_min = 0.06
+        process.initial_velocity_max = 0.24
+        process.gravity = Vector3(0.0, 0.035, 0.0)
     process.scale_min = 0.55
     process.scale_max = 1.45
     process.angle_min = -180.0
@@ -1165,85 +1183,23 @@ func _build_ambient_motes() -> void:
     add_child(particles)
 
 func _build_quarantine_floor_material() -> ShaderMaterial:
-    # The existing Poly Haven CC0 asphalt maps give the arena physical
-    # roughness/normal and color variation under its authored containment
-    # graphics. This remains ONE draw call and ONE material on the broad floor.
-    # Procedural seams, grime, directional wear and scene decals are retained.
-    var shader := Shader.new()
-    shader.code = """
-shader_type spatial;
-render_mode diffuse_burley, specular_schlick_ggx;
-
-uniform vec3 base_tone = vec3(0.040, 0.052, 0.060);
-uniform sampler2D asphalt_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D asphalt_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D asphalt_arm : filter_linear_mipmap_anisotropic, repeat_enable;
-uniform float asphalt_repeat = 16.0;
-uniform vec3 center_tint = vec3(0.005, 0.011, 0.015);
-uniform vec3 perimeter_tint = vec3(0.010, 0.0025, 0.0010);
-
-float hash21(vec2 p) {
-    p = fract(p * vec2(123.34, 456.21));
-    p += dot(p, p + 45.32);
-    return fract(p.x * p.y);
-}
-
-void fragment() {
-    vec2 panel_uv = UV * 18.0;
-    vec2 panel_cell = floor(panel_uv);
-    vec2 local_uv = fract(panel_uv);
-    float panel_edge_distance = min(
-        min(local_uv.x, 1.0 - local_uv.x),
-        min(local_uv.y, 1.0 - local_uv.y)
-    );
-    float panel_edge = 1.0 - smoothstep(0.0, 0.030, panel_edge_distance);
-
-    float panel_variation = hash21(panel_cell);
-    float micro_variation = hash21(floor(UV * 240.0));
-    float macro_a = hash21(floor(UV * 11.0) + vec2(17.0, 9.0));
-    float macro_b = hash21(floor(UV * 23.0) + vec2(7.0, 19.0));
-    float macro_variation = macro_a * 0.68 + macro_b * 0.32;
-    float radial = distance(UV, vec2(0.5));
-    float center_lift = 1.0 - smoothstep(0.12, 0.72, radial);
-    float perimeter_heat = smoothstep(0.34, 0.70, radial);
-    float grime = smoothstep(0.70, 0.96, macro_variation + micro_variation * 0.10);
-
-    // Physically authored asphalt grain, not an arbitrary noise-only
-    // checkerboard. Keep the photograph subordinate to gameplay silhouettes
-    // using its luminance rather than reproducing any bright source hue.
-    vec2 asphalt_uv = UV * asphalt_repeat;
-    vec3 authored_surface = texture(asphalt_albedo, asphalt_uv).rgb;
-    vec3 authored_arm = texture(asphalt_arm, asphalt_uv).rgb;
-    float authored_luma = dot(authored_surface, vec3(0.2126, 0.7152, 0.0722));
-    float porous_stone = clamp(0.77 + authored_luma * 1.05, 0.76, 1.23);
-
-    vec3 tone = base_tone;
-    tone *= mix(1.0, porous_stone, 0.62);
-    tone *= 0.94 + panel_variation * 0.075;
-    tone *= 0.965 + micro_variation * 0.055;
-    tone *= 1.0 - panel_edge * 0.055;
-    tone *= 1.0 - grime * 0.055;
-    tone += center_tint * center_lift;
-    tone += perimeter_tint * perimeter_heat;
-
-    ALBEDO = tone;
-    float authored_roughness = clamp(authored_arm.g, 0.65, 1.0);
-    float procedural_roughness = clamp(0.83 + (micro_variation - 0.5) * 0.10 + panel_edge * 0.05 + grime * 0.04, 0.75, 0.97);
-    ROUGHNESS = clamp(mix(procedural_roughness, authored_roughness, 0.27), 0.72, 0.98);
-    METALLIC = 0.055 + panel_variation * 0.045 - grime * 0.012;
-    AO = clamp(mix(1.0, authored_arm.r, 0.24), 0.76, 1.0);
-    NORMAL_MAP = texture(asphalt_normal, asphalt_uv).rgb;
-    NORMAL_MAP_DEPTH = 0.27;
-}
-"""
+    var theme: Dictionary = visual_theme if not visual_theme.is_empty() else DZVisualTheme.theme(stage_id)
     var material := ShaderMaterial.new()
-    material.shader = shader
-    material.set_shader_parameter("asphalt_repeat", 16.0)
+    material.shader = load("res://shaders/floor_arena.gdshader")
+    material.set_shader_parameter("asphalt_repeat", 11.0)
+    material.set_shader_parameter("concrete_repeat", 7.0)
     material.set_shader_parameter("asphalt_albedo", load("res://assets/third_party/polyhaven/asphalt_04/asphalt_04_diff_2k.jpg") as Texture2D)
     material.set_shader_parameter("asphalt_normal", load("res://assets/third_party/polyhaven/asphalt_04/asphalt_04_nor_gl_2k.jpg") as Texture2D)
     material.set_shader_parameter("asphalt_arm", load("res://assets/third_party/polyhaven/asphalt_04/asphalt_04_arm_2k.jpg") as Texture2D)
-    material.set_shader_parameter("center_tint", stage.get("floor_center_tint", Color(0.005, 0.011, 0.015)))
-    material.set_shader_parameter("perimeter_tint", stage.get("floor_perimeter_tint", Color(0.010, 0.0025, 0.0010)))
+    material.set_shader_parameter("concrete_albedo", load("res://assets/third_party/polyhaven/concrete_tiles_02/concrete_tiles_02_diff_2k.jpg") as Texture2D)
+    material.set_shader_parameter("concrete_normal", load("res://assets/third_party/polyhaven/concrete_tiles_02/concrete_tiles_02_nor_gl_2k.jpg") as Texture2D)
+    material.set_shader_parameter("concrete_arm", load("res://assets/third_party/polyhaven/concrete_tiles_02/concrete_tiles_02_arm_2k.jpg") as Texture2D)
+    material.set_shader_parameter("center_tint", theme.get("floor_center", stage.get("floor_center_tint", Color(0.118, 0.086, 0.067))))
+    material.set_shader_parameter("perimeter_tint", theme.get("floor_perimeter", stage.get("floor_perimeter_tint", Color(0.141, 0.063, 0.039))))
+    material.set_shader_parameter("hazard_color", theme.get("hazard", Color(0.9, 0.38, 0.08)))
+    material.set_shader_parameter("puddle_amount", float(theme.get("puddle_amount", 0.12)))
+    material.set_shader_parameter("wetness", float(theme.get("wetness", 0.20)))
+    material.set_shader_parameter("accent_energy", 0.20)
     return material
 
 func _build_light_pool_decals() -> void:
@@ -1607,6 +1563,8 @@ func _build_sector_landmarks() -> void:
         for glow_mat in glows:
             if glow_mat is StandardMaterial3D and glow_mat not in sector_landmark_materials:
                 sector_landmark_materials.append(glow_mat)
+    if lighting != null:
+        lighting.register_landmark_glows(sector_landmark_materials)
 
 func _build_production_dressing() -> void:
     # All visible arena dressing comes from authored Blender GLBs (no primitives).
