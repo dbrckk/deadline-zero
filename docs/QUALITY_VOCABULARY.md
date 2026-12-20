@@ -82,6 +82,9 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - **Palier de menace lisible** : le HUD nomme la phase courante (`THREAT PHASE 05 // EXTINCTION`)
   et bascule en `BOSS CONTACT // <nom>` quand le boss arrive ; le pulse de changement de phase
   signale l’escalade sans voler le focus du combat.
+- **Renfort de phase** : chaque transition de boss (II, III) ajoute une petite escouade propre au
+  secteur (coureurs, chargeurs, harriers, régénérateurs), plafonnée par le budget d’ennemis et
+  annoncée par le burst de phase ; jamais un mur d’adds sans signal.
 
 ## 5. Game feel
 
@@ -144,3 +147,4 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - [x] Dash directionnel : double-tap gauche ou Espace, 3,3 m, 0,24 s d'invulnérabilité, cooldown 2,2 s, anneau prêt + burst + trois traînées orientées, aide de contrôle mise à jour.
 - [x] Quatre kits de héros montés : mât Rook, ailette unique Vesper, doubles réservoirs Anvil, lames en V Wraith — ancrage visible, tête dégagée, accent parcimonieux.
 - [x] Landmarks de secteur : quatre fours à cheminées texturés PBR pour Cinder Foundry, quatre spires à anneaux + globe pour Reactor Core, placés sur les flancs hors couloir central, matériaux partagés, émissions pulsées et sans shadow-caster.
+- [x] Renforts de phase de boss par secteur : 1 add en phase II, 2 en phase III, archétypes propres à la manche, limités par `max_enemies`.
