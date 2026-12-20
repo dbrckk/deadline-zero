@@ -1080,6 +1080,13 @@ func _wave_phase_text() -> String:
         return "BOSS CONTACT // %s" % String(stage.get("boss_name", "THREAT"))
     if sector_surge_banner_left > 0.0:
         return "SURGE INBOUND // PRIORITY PACK"
+    if not stage_boss_spawned:
+        var boss_at := float(stage.get("boss_at", 300.0))
+        var boss_in := boss_at - elapsed
+        if boss_in > 0.0 and boss_in <= 30.0:
+            return "BOSS INBOUND // PREPARE"
+        if sector_surge_clock > 0.0 and sector_surge_clock <= 8.0:
+            return "SURGE INBOUND // PREPARE"
     var phase := String(director_profile.get("phase", "BREACH"))
     return "THREAT PHASE %02d // %s" % [DZRunDirector.phase_index(phase), phase]
 
