@@ -246,7 +246,16 @@ func _build_weapon_cards() -> void:
         var title := String(data["title"]) + ("  ·  SELECTED" if selected else "")
         var detail := ""
         if unlocked:
-            detail = "%s  ·  LV %d" % [String(data["affinity"]), int(weapon_levels.get(weapon_key, 0))]
+            var weapon_level := int(weapon_levels.get(weapon_key, 0))
+            if weapon_level >= DZLoadoutCatalog.MAX_LEVEL:
+                var mastery: Dictionary = data.get("mastery", {})
+                detail = "%s  ·  LV %d  ·  MASTERED\n%s // %s" % [
+                    String(data["affinity"]), weapon_level,
+                    String(mastery.get("title", "MASTERED")),
+                    String(mastery.get("detail", ""))
+                ]
+            else:
+                detail = "%s  ·  LV %d" % [String(data["affinity"]), weapon_level]
         else:
             detail = "LOCKED  ·  UNLOCK %d SCRAP" % int(data["unlock_cost"])
         var weapon_data := DZWeaponProfiles.profile(String(data["profile"]))
@@ -272,7 +281,7 @@ func _refresh_controls() -> void:
     var levels: Dictionary = profile["hero_levels"] if is_hero else profile["weapon_levels"]
     var level := int(levels.get(selected_id, 0))
     if level >= DZLoadoutCatalog.MAX_LEVEL:
-        upgrade_button.text = "MAX LEVEL"
+        upgrade_button.text = "MASTERED" if not is_hero else "MAX LEVEL"
         upgrade_button.disabled = true
     else:
         upgrade_button.text = "UPGRADE  ·  %d SCRAP" % DZMetaProgression.upgrade_cost(level)
@@ -296,7 +305,10 @@ func _refresh_briefing() -> void:
         )
     )
     briefing_title.text = String(stage["title"])
-    briefing_body.text = "BOSS  %s  //  %s  //  +%d SCRAP\nSECTOR TRAIT  %s\nTHREAT CAP  %d  //  DIFFICULTY  x%.2f\nLOADOUT  %s  //  %s" % [
+    var selected_weapon_id := String(profile.get("selected_weapon", "vanguard"))
+    var weapon_levels: Dictionary = profile.get("weapon_levels", {})
+    var mastery_suffix := "  //  MASTERED" if int(weapon_levels.get(selected_weapon_id, 0)) >= DZLoadoutCatalog.MAX_LEVEL else ""
+    briefing_body.text = "BOSS  %s  //  %s  //  +%d SCRAP\nSECTOR TRAIT  %s\nTHREAT CAP  %d  //  DIFFICULTY  x%.2f\nLOADOUT  %s  //  %s%s" % [
         String(stage["boss_name"]),
         _time_text(float(stage["boss_at"])),
         int(stage["reward"]),
@@ -304,7 +316,8 @@ func _refresh_briefing() -> void:
         int(stage["max_enemies"]),
         float(stage["difficulty_multiplier"]),
         String(hero["title"]),
-        String(weapon["title"])
+        String(weapon["title"]),
+        mastery_suffix
     ]
 
 func _select_tab(tab_id: String) -> void:

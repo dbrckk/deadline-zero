@@ -13,6 +13,9 @@ var projectile_speed := 19.0
 var multishot := 1
 var spread_degrees := 7.0
 var weapon_profile := "vanguard"
+var weapon_mastery_unlocked := false
+var weapon_mastery_title := ""
+var weapon_accent_base_emission := 1.85
 var hero_id := "rook"
 var hero_accent := Color(0.18, 0.90, 1.0)
 var weapon_tint := Color(0.18, 0.90, 1.0)
@@ -503,9 +506,32 @@ func configure_loadout(hero_choice: String, weapon_choice: String, hero_level: i
     multishot = 1
     spread_degrees = 7.0
     weapon_profile = "vanguard"
+    bonus_pierce = 0
+    bonus_chain_targets = 0
+    burn_ratio = 0.0
+    slow_ratio = 0.0
+    slow_duration_bonus = 0.0
+    splash_radius_bonus = 0.0
+    giant_slayer_multiplier = 1.0
+    weapon_mastery_unlocked = false
+    weapon_mastery_title = ""
     _apply_weapon_profile_data(String(weapon["profile"]), DZWeaponProfiles.profile(String(weapon["profile"])))
     weapon_affinity = String(weapon["affinity"])
     weapon_damage *= 1.0 + 0.08 * float(weapon_level)
+    if weapon_level >= DZLoadoutCatalog.MAX_LEVEL:
+        weapon_mastery_unlocked = true
+        var mastery: Dictionary = weapon.get("mastery", {})
+        weapon_mastery_title = String(mastery.get("title", ""))
+        var bonus: Dictionary = mastery.get("bonus", {})
+        weapon_damage *= float(bonus.get("damage_mult", 1.0))
+        projectile_speed *= float(bonus.get("projectile_speed_mult", 1.0))
+        multishot = mini(5, multishot + int(bonus.get("multishot_add", 0)))
+        bonus_pierce += int(bonus.get("pierce_add", 0))
+        bonus_chain_targets += int(bonus.get("chain_add", 0))
+        burn_ratio += float(bonus.get("burn_add", 0.0))
+        slow_ratio = minf(0.60, slow_ratio + float(bonus.get("slow_add", 0.0)))
+        slow_duration_bonus += float(bonus.get("slow_duration_add", 0.0))
+        splash_radius_bonus += float(bonus.get("splash_radius_add", 0.0))
     health_changed.emit(health, max_health)
 
 func _combat_target() -> DZEnemy:
@@ -741,7 +767,8 @@ func _build_tactical_rig() -> void:
     weapon_accent_material.albedo_color = weapon_tint
     weapon_accent_material.emission_enabled = true
     weapon_accent_material.emission = weapon_tint
-    weapon_accent_material.emission_energy_multiplier = 1.85
+    weapon_accent_base_emission = 2.35 if weapon_mastery_unlocked else 1.85
+    weapon_accent_material.emission_energy_multiplier = weapon_accent_base_emission
     weapon_accent_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
     var backplate := MeshInstance3D.new()
@@ -1130,7 +1157,7 @@ func _trigger_weapon_accent_pulse() -> void:
         weapon_accent_tween.kill()
     weapon_accent_material.emission_energy_multiplier = 4.6
     weapon_accent_tween = create_tween()
-    weapon_accent_tween.tween_property(weapon_accent_material, "emission_energy_multiplier", 1.85, 0.085).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+    weapon_accent_tween.tween_property(weapon_accent_material, "emission_energy_multiplier", weapon_accent_base_emission, 0.085).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 func _build_dash_feedback() -> void:
     var ready_material := StandardMaterial3D.new()

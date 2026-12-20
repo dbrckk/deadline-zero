@@ -31,12 +31,34 @@ const HEROES := {
 }
 
 const WEAPONS := {
-    "vanguard": {"title": "VANGUARD", "profile": "vanguard", "affinity": "OFFENSE", "unlock_cost": 0},
-    "scatter": {"title": "SCATTER", "profile": "scatter", "affinity": "BARRAGE", "unlock_cost": 100},
-    "rail": {"title": "RAIL", "profile": "rail", "affinity": "PRECISION", "unlock_cost": 160},
-    "inferno": {"title": "INFERNO", "profile": "inferno", "affinity": "ELEMENTAL", "unlock_cost": 220},
-    "cryo": {"title": "CRYO", "profile": "cryo", "affinity": "ELEMENTAL", "unlock_cost": 220},
-    "arc": {"title": "ARC", "profile": "arc", "affinity": "ELEMENTAL", "unlock_cost": 280}
+    "vanguard": {
+        "title": "VANGUARD", "profile": "vanguard", "affinity": "OFFENSE", "unlock_cost": 0,
+        "mastery": {"title": "VANGUARD APEX", "detail": "Piercing shots +1", "bonus": {"pierce_add": 1}}
+    },
+    "scatter": {
+        "title": "SCATTER", "profile": "scatter", "affinity": "BARRAGE", "unlock_cost": 100,
+        "mastery": {"title": "SCATTER STORM", "detail": "One extra pellet", "bonus": {"multishot_add": 1}}
+    },
+    "rail": {
+        "title": "RAIL", "profile": "rail", "affinity": "PRECISION", "unlock_cost": 160,
+        "mastery": {"title": "RAIL LANCE", "detail": "Pierce +1, projectile speed +10%",
+            "bonus": {"pierce_add": 1, "projectile_speed_mult": 1.10}}
+    },
+    "inferno": {
+        "title": "INFERNO", "profile": "inferno", "affinity": "ELEMENTAL", "unlock_cost": 220,
+        "mastery": {"title": "INFERNO CORE", "detail": "Burn +8%, blast radius +30 cm",
+            "bonus": {"burn_add": 0.08, "splash_radius_add": 0.30}}
+    },
+    "cryo": {
+        "title": "CRYO", "profile": "cryo", "affinity": "ELEMENTAL", "unlock_cost": 220,
+        "mastery": {"title": "CRYO SHATTER", "detail": "Slow +8%, freeze +0.4 s",
+            "bonus": {"slow_add": 0.08, "slow_duration_add": 0.4}}
+    },
+    "arc": {
+        "title": "ARC", "profile": "arc", "affinity": "ELEMENTAL", "unlock_cost": 280,
+        "mastery": {"title": "ARC TEMPEST", "detail": "Chain +1, damage +8%",
+            "bonus": {"chain_add": 1, "damage_mult": 1.08}}
+    }
 }
 
 static func hero_ids() -> Array:
