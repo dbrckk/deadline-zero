@@ -24,6 +24,8 @@ var wave_label: Label
 var wave_panel: PanelContainer
 var wave_transition_tween: Tween
 var current_wave_text := ""
+var kill_chain_label: Label
+var kill_chain_tween: Tween
 var upgrade_panel: PanelContainer
 var upgrade_buttons: Array[Button] = []
 var upgrade_cards: Array[VBoxContainer] = []
@@ -340,7 +342,49 @@ func show_impact_flash(critical: bool, killed: bool, boss: bool) -> void:
             impact_flash.visible = false
     )
 
+func show_kill_chain(chain_count: int) -> void:
+    if kill_chain_label == null or chain_count < 2:
+        return
+    if kill_chain_tween != null and kill_chain_tween.is_valid():
+        kill_chain_tween.kill()
+    kill_chain_label.visible = true
+    kill_chain_label.text = "KILL CHAIN  x%d" % chain_count
+    var color := Color(1.0, 0.78, 0.30)
+    if chain_count >= 10:
+        color = Color(1.0, 0.50, 0.16)
+    if chain_count >= 20:
+        color = Color(1.0, 0.24, 0.12)
+    kill_chain_label.add_theme_color_override("font_color", color)
+    kill_chain_label.modulate.a = 1.0
+    kill_chain_label.pivot_offset = kill_chain_label.size * 0.5
+    var pop := 1.22 if chain_count % 5 == 0 else 1.08
+    kill_chain_label.scale = Vector2(pop, pop)
+    kill_chain_tween = kill_chain_label.create_tween()
+    kill_chain_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+    kill_chain_tween.tween_property(kill_chain_label, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func clear_kill_chain() -> void:
+    if kill_chain_label == null or not kill_chain_label.visible:
+        return
+    if kill_chain_tween != null and kill_chain_tween.is_valid():
+        kill_chain_tween.kill()
+    kill_chain_tween = kill_chain_label.create_tween()
+    kill_chain_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+    kill_chain_tween.tween_property(kill_chain_label, "modulate:a", 0.0, 0.22)
+    kill_chain_tween.tween_callback(func() -> void:
+        if kill_chain_label != null:
+            kill_chain_label.visible = false
+    )
+
+func hide_kill_chain() -> void:
+    if kill_chain_tween != null and kill_chain_tween.is_valid():
+        kill_chain_tween.kill()
+    if kill_chain_label != null:
+        kill_chain_label.visible = false
+        kill_chain_label.modulate.a = 1.0
+
 func show_game_over(kills: int, level: int, elapsed: float) -> void:
+    hide_kill_chain()
     wave_label.text = "RUN TERMINATED"
     game_over_title.text = "SIGNAL LOST"
     game_over_title.add_theme_color_override("font_color", Color(1.0, 0.31, 0.16))
@@ -637,6 +681,22 @@ func _build() -> void:
     wave_label.add_theme_font_size_override("font_size", 21)
     wave_label.modulate = Color(0.90, 0.95, 0.98)
     wave_panel.add_child(wave_label)
+
+    kill_chain_label = Label.new()
+    kill_chain_label.name = "KillChainLabel"
+    kill_chain_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
+    kill_chain_label.position = Vector2(-160.0, 160.0 + safe_top)
+    kill_chain_label.size = Vector2(320.0, 30.0)
+    kill_chain_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    kill_chain_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    kill_chain_label.add_theme_font_size_override("font_size", 20)
+    kill_chain_label.add_theme_color_override("font_color", Color(1.0, 0.78, 0.30))
+    kill_chain_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.88))
+    kill_chain_label.add_theme_constant_override("shadow_offset_x", 2)
+    kill_chain_label.add_theme_constant_override("shadow_offset_y", 2)
+    kill_chain_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    kill_chain_label.visible = false
+    root.add_child(kill_chain_label)
 
     pause_button = Button.new()
     pause_button.name = "PauseButton"

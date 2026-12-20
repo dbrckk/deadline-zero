@@ -22,7 +22,9 @@ const STAGES := {
         "fog_density": 0.010,
         "mote_color": Color(0.24, 0.66, 0.78, 0.16),
         "fill_color": Color(0.04, 0.52, 0.92),
-        "rim_color": Color(1.0, 0.17, 0.045)
+        "rim_color": Color(1.0, 0.17, 0.045),
+        "floor_center_tint": Color(0.005, 0.011, 0.015),
+        "floor_perimeter_tint": Color(0.010, 0.0025, 0.0010)
     },
     "cinder_foundry": {
         "title": "CINDER FOUNDRY",
@@ -42,7 +44,9 @@ const STAGES := {
         "fog_density": 0.014,
         "mote_color": Color(1.0, 0.45, 0.16, 0.18),
         "fill_color": Color(0.95, 0.32, 0.08),
-        "rim_color": Color(1.0, 0.22, 0.045)
+        "rim_color": Color(1.0, 0.22, 0.045),
+        "floor_center_tint": Color(0.014, 0.007, 0.003),
+        "floor_perimeter_tint": Color(0.014, 0.0035, 0.0010)
     },
     "reactor_core": {
         "title": "REACTOR CORE",
@@ -62,7 +66,9 @@ const STAGES := {
         "fog_density": 0.016,
         "mote_color": Color(0.28, 1.0, 0.62, 0.16),
         "fill_color": Color(0.06, 0.88, 0.50),
-        "rim_color": Color(0.62, 1.0, 0.38)
+        "rim_color": Color(0.62, 1.0, 0.38),
+        "floor_center_tint": Color(0.003, 0.014, 0.008),
+        "floor_perimeter_tint": Color(0.003, 0.013, 0.006)
     }
 }
 

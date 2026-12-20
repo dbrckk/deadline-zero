@@ -25,6 +25,8 @@ var touch_id := -1
 var touch_origin := Vector2.ZERO
 var camera_kick := 0.0
 var camera_kick_phase := 0.0
+var kill_chain := 0
+var kill_chain_left := 0.0
 var camera_look_ahead := Vector3.ZERO
 var camera_focus_position := Vector3(0.0, 0.65, 0.0)
 var impact_fov_pulse := 0.0
@@ -86,6 +88,7 @@ const CAMERA_LOOK_AHEAD_RESPONSE := 7.5
 const CAMERA_FOCUS_RESPONSE := 9.0
 const CAMERA_REVEAL_HEIGHT := 21.0
 const CAMERA_REVEAL_TRAIL := 15.5
+const KILL_CHAIN_WINDOW := 1.8
 const HUD_REFRESH_INTERVAL := 0.10
 const MUSIC_BASE_DB := -20.0
 const MUSIC_DUCK_DB := -27.0
@@ -190,6 +193,12 @@ func _process(delta: float) -> void:
     else:
         Engine.time_scale = 1.0
 
+    if kill_chain_left > 0.0:
+        kill_chain_left = maxf(0.0, kill_chain_left - maxf(delta, 0.0))
+        if kill_chain_left <= 0.0:
+            kill_chain = 0
+            if hud != null:
+                hud.clear_kill_chain()
     camera_kick = move_toward(camera_kick, 0.0, delta * 0.95)
     camera_kick_phase += delta * 38.0
     impact_fov_pulse = move_toward(impact_fov_pulse, 0.0, delta * 4.8)
@@ -555,6 +564,12 @@ func _spawn_kill_confirmation_fx(at: Vector3, boss: bool) -> void:
 
 func _on_enemy_died(xp_value: int, at: Vector3) -> void:
     kills += 1
+    kill_chain = (kill_chain + 1) if kill_chain_left > 0.0 else 1
+    kill_chain_left = KILL_CHAIN_WINDOW
+    if hud != null and kill_chain >= 2:
+        hud.show_kill_chain(kill_chain)
+    if kill_chain >= 5 and kill_chain % 5 == 0 and camera_shake_enabled:
+        camera_kick = maxf(camera_kick, 0.080 + minf(float(kill_chain), 25.0) * 0.002)
     # A quiet world-space stain gives kills lasting weight without stacking
     # additional combat particles or lights. Bosses leave larger scorch marks.
     DZCombatGroundMark.spawn_mark(self, at, xp_value >= 30)
@@ -854,6 +869,12 @@ func _build_world() -> void:
     env.fog_light_color = stage.get("fog", Color(0.08, 0.16, 0.20))
     env.fog_light_energy = 0.42
     env.fog_density = float(stage.get("fog_density", 0.010))
+    env.glow_enabled = true
+    env.glow_intensity = 0.42
+    env.glow_strength = 0.82
+    env.glow_bloom = 0.035
+    env.glow_hdr_threshold = 1.05
+    env.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
     environment.environment = env
     add_child(environment)
 
@@ -968,6 +989,8 @@ uniform sampler2D asphalt_albedo : source_color, filter_linear_mipmap_anisotropi
 uniform sampler2D asphalt_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D asphalt_arm : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float asphalt_repeat = 16.0;
+uniform vec3 center_tint = vec3(0.005, 0.011, 0.015);
+uniform vec3 perimeter_tint = vec3(0.010, 0.0025, 0.0010);
 
 float hash21(vec2 p) {
     p = fract(p * vec2(123.34, 456.21));
@@ -1010,8 +1033,8 @@ void fragment() {
     tone *= 0.965 + micro_variation * 0.055;
     tone *= 1.0 - panel_edge * 0.055;
     tone *= 1.0 - grime * 0.055;
-    tone += vec3(0.005, 0.011, 0.015) * center_lift;
-    tone += vec3(0.010, 0.0025, 0.0010) * perimeter_heat;
+    tone += center_tint * center_lift;
+    tone += perimeter_tint * perimeter_heat;
 
     ALBEDO = tone;
     float authored_roughness = clamp(authored_arm.g, 0.65, 1.0);
@@ -1029,6 +1052,8 @@ void fragment() {
     material.set_shader_parameter("asphalt_albedo", load("res://assets/third_party/polyhaven/asphalt_04/asphalt_04_diff_2k.jpg") as Texture2D)
     material.set_shader_parameter("asphalt_normal", load("res://assets/third_party/polyhaven/asphalt_04/asphalt_04_nor_gl_2k.jpg") as Texture2D)
     material.set_shader_parameter("asphalt_arm", load("res://assets/third_party/polyhaven/asphalt_04/asphalt_04_arm_2k.jpg") as Texture2D)
+    material.set_shader_parameter("center_tint", stage.get("floor_center_tint", Color(0.005, 0.011, 0.015)))
+    material.set_shader_parameter("perimeter_tint", stage.get("floor_perimeter_tint", Color(0.010, 0.0025, 0.0010)))
     return material
 
 func _build_light_pool_decals() -> void:
