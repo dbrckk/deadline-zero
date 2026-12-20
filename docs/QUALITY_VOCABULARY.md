@@ -20,6 +20,9 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
   le reste sert de valeur sombre ou neutre.
 - **Budget mobile** : pas de nouveau matériau par instance, pas de shadow-caster inutile, pas de
   particules ou lumières ajoutées sans plafond explicite.
+- **Kit de héros** : un accessoire porté (dos/épaules) qui donne une silhouette propre au
+  survivant indépendamment de la couleur — mât unique, ailette asymétrique, réservoirs bas ou
+  lames en V — monté sur une embase lisible, à l’écart du crâne, avec émission secondaire.
 
 ## 2. Textures & matériaux
 
@@ -139,3 +142,4 @@ sur un rendu réel 720×1280 (pas seulement sur un test source).
 - [x] Medkit 3D partagé (croix émissive, halo, caisse PBR) lâché par les gros ennemis quand le survivant est blessé, avec soin +22 HP, toast HUD et flash vert de la barre de vie.
 - [x] Sous-titre de phase dans le bandeau de manche (`THREAT PHASE 0N // …`, `BOSS CONTACT // …`) avec pulse au changement et teinte d'accent de secteur.
 - [x] Dash directionnel : double-tap gauche ou Espace, 3,3 m, 0,24 s d'invulnérabilité, cooldown 2,2 s, anneau prêt + burst + trois traînées orientées, aide de contrôle mise à jour.
+- [x] Quatre kits de héros montés : mât Rook, ailette unique Vesper, doubles réservoirs Anvil, lames en V Wraith — ancrage visible, tête dégagée, accent parcimonieux.
