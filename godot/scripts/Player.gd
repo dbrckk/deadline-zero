@@ -42,6 +42,16 @@ var weapon_accent_tween: Tween
 var player_marker_ring: MeshInstance3D
 var player_marker_material: StandardMaterial3D
 var player_marker_pressure := false
+var dash_ready_ring: MeshInstance3D
+var dash_burst: MeshInstance3D
+var dash_burst_material: StandardMaterial3D
+var dash_streaks: Node3D
+var dash_streak_mesh: BoxMesh
+var dash_streak_material: StandardMaterial3D
+var dash_cooldown := 0.0
+var dash_time_left := 0.0
+var dash_direction := Vector3.ZERO
+var last_move_input := Vector2.ZERO
 var target_lock_marker: MeshInstance3D
 var target_lock_enemy: DZEnemy
 var hit_reaction_left := 0.0
@@ -80,6 +90,10 @@ const MOVE_LEAN_PITCH_DEGREES := 2.4
 const COMBAT_TURN_RESPONSE := 17.0
 const LOCOMOTION_TURN_RESPONSE := 10.0
 const AIM_LEAD_MAX_SECONDS := 0.42
+const DASH_COOLDOWN_SECONDS := 2.2
+const DASH_DURATION_SECONDS := 0.16
+const DASH_SPEED := 18.0
+const DASH_INVULNERABILITY_SECONDS := 0.24
 const AIM_LEAD_MAX_DISTANCE := 1.8
 
 func _ready() -> void:
@@ -96,6 +110,9 @@ func _physics_process(delta: float) -> void:
 
     invulnerability = max(0.0, invulnerability - delta)
     _tick_regeneration(delta)
+    dash_cooldown = maxf(0.0, dash_cooldown - delta)
+    if dash_cooldown <= 0.0 and dash_ready_ring != null and not dash_ready_ring.visible:
+        dash_ready_ring.visible = true
     hit_reaction_left = maxf(0.0, hit_reaction_left - maxf(delta, 0.0))
     fire_clock -= delta
     target_refresh_clock = maxf(0.0, target_refresh_clock - maxf(delta, 0.0))
@@ -113,9 +130,18 @@ func _physics_process(delta: float) -> void:
         input = touch_move
     if input.length() > 1.0:
         input = input.normalized()
+    last_move_input = input
 
-    velocity = _smoothed_movement_velocity(input, delta)
+    var dash_ended := false
+    if dash_time_left > 0.0:
+        dash_time_left = maxf(0.0, dash_time_left - delta)
+        velocity = dash_direction * DASH_SPEED
+        dash_ended = dash_time_left <= 0.0
+    else:
+        velocity = _smoothed_movement_velocity(input, delta)
     move_and_slide()
+    if dash_ended:
+        velocity = dash_direction * move_speed * 1.05
     _constrain_to_arena()
     _update_movement_lean(delta)
     if hit_reaction_left <= 0.0:
@@ -199,9 +225,18 @@ func _pressure_target(fallback: DZEnemy) -> DZEnemy:
 func set_combat_enabled(enabled: bool) -> void:
     combat_enabled = enabled
     if enabled:
+        if dash_ready_ring != null:
+            dash_ready_ring.visible = dash_cooldown <= 0.0
         return
     velocity = Vector3.ZERO
     touch_move = Vector2.ZERO
+    dash_time_left = 0.0
+    if dash_ready_ring != null:
+        dash_ready_ring.visible = false
+    if dash_burst != null:
+        dash_burst.visible = false
+    if dash_streaks != null:
+        dash_streaks.visible = false
     fire_clock = max(fire_clock, fire_interval)
     current_target = null
     nearest_threat = null
@@ -241,6 +276,28 @@ func _constrain_to_arena() -> void:
 
 func set_touch_move(value: Vector2) -> void:
     touch_move = value.limit_length(1.0)
+
+func request_dash(input_dir: Vector2 = Vector2.ZERO) -> bool:
+    if not combat_enabled or health <= 0.0 or dash_time_left > 0.0 or dash_cooldown > 0.0:
+        return false
+    var dash_input := input_dir
+    if dash_input.length_squared() <= 0.02:
+        dash_input = touch_move if touch_move.length_squared() > 0.02 else last_move_input
+    var direction := Vector3.ZERO
+    if dash_input.length_squared() > 0.02:
+        direction = Vector3(dash_input.x, 0.0, dash_input.y).normalized()
+    else:
+        direction = -global_transform.basis.z
+        direction.y = 0.0
+        if direction.length_squared() < 0.01:
+            direction = Vector3(0.0, 0.0, -1.0)
+        direction = direction.normalized()
+    dash_direction = direction
+    dash_time_left = DASH_DURATION_SECONDS
+    dash_cooldown = DASH_COOLDOWN_SECONDS
+    invulnerability = maxf(invulnerability, DASH_INVULNERABILITY_SECONDS)
+    _trigger_dash_feedback()
+    return true
 
 func set_reduced_flashes(enabled: bool) -> void:
     reduced_flashes = enabled
@@ -610,6 +667,7 @@ func _build_visual() -> void:
         _build_weapon_kit()
         _build_player_contact_shadow()
         _build_player_marker()
+        _build_dash_feedback()
         _build_target_lock_marker()
         _build_muzzle_flash()
         _build_damage_feedback()
@@ -656,6 +714,7 @@ func _build_visual() -> void:
     _build_tactical_rig()
     _build_player_contact_shadow()
     _build_player_marker()
+    _build_dash_feedback()
     _build_target_lock_marker()
     _build_muzzle_flash()
     _build_damage_feedback()
@@ -929,6 +988,112 @@ func _trigger_weapon_accent_pulse() -> void:
     weapon_accent_material.emission_energy_multiplier = 4.6
     weapon_accent_tween = create_tween()
     weapon_accent_tween.tween_property(weapon_accent_material, "emission_energy_multiplier", 1.85, 0.085).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+func _build_dash_feedback() -> void:
+    var ready_material := StandardMaterial3D.new()
+    ready_material.albedo_color = Color(hero_accent.r, hero_accent.g, hero_accent.b, 0.36)
+    ready_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    ready_material.emission_enabled = true
+    ready_material.emission = hero_accent
+    ready_material.emission_energy_multiplier = 0.90
+    ready_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    dash_ready_ring = MeshInstance3D.new()
+    dash_ready_ring.name = "PlayerDashReadyRing"
+    var ready_mesh := TorusMesh.new()
+    ready_mesh.inner_radius = 0.665
+    ready_mesh.outer_radius = 0.705
+    ready_mesh.rings = 40
+    ready_mesh.ring_segments = 8
+    dash_ready_ring.mesh = ready_mesh
+    dash_ready_ring.position.y = 0.050
+    dash_ready_ring.material_override = ready_material
+    dash_ready_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    add_child(dash_ready_ring)
+
+    dash_burst_material = StandardMaterial3D.new()
+    dash_burst_material.albedo_color = Color(hero_accent.r, hero_accent.g, hero_accent.b, 0.58)
+    dash_burst_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    dash_burst_material.emission_enabled = true
+    dash_burst_material.emission = hero_accent
+    dash_burst_material.emission_energy_multiplier = 1.9
+    dash_burst_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    dash_burst = MeshInstance3D.new()
+    dash_burst.name = "PlayerDashBurst"
+    var burst_mesh := TorusMesh.new()
+    burst_mesh.inner_radius = 0.50
+    burst_mesh.outer_radius = 0.58
+    burst_mesh.rings = 32
+    burst_mesh.ring_segments = 8
+    dash_burst.mesh = burst_mesh
+    dash_burst.position.y = 0.058
+    dash_burst.material_override = dash_burst_material
+    dash_burst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    dash_burst.visible = false
+    add_child(dash_burst)
+
+    dash_streak_material = StandardMaterial3D.new()
+    var streak_tint: Color = hero_accent.lerp(Color(1.0, 1.0, 1.0), 0.40)
+    dash_streak_material.albedo_color = Color(streak_tint.r, streak_tint.g, streak_tint.b, 0.72)
+    dash_streak_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    dash_streak_material.emission_enabled = true
+    dash_streak_material.emission = streak_tint
+    dash_streak_material.emission_energy_multiplier = 1.85
+    dash_streak_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    dash_streak_mesh = BoxMesh.new()
+    dash_streak_mesh.size = Vector3(0.065, 0.016, 1.15)
+    dash_streaks = Node3D.new()
+    dash_streaks.name = "PlayerDashStreaks"
+    dash_streaks.position = Vector3(0.0, 0.065, 0.0)
+    dash_streaks.visible = false
+    add_child(dash_streaks)
+    for index in range(3):
+        var streak := MeshInstance3D.new()
+        streak.name = "DashStreak%d" % index
+        streak.mesh = dash_streak_mesh
+        streak.material_override = dash_streak_material
+        streak.position = Vector3((float(index) - 1.0) * 0.38, 0.0, 0.68 + float(index % 2) * 0.24)
+        streak.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        dash_streaks.add_child(streak)
+
+func _trigger_dash_feedback() -> void:
+    if dash_ready_ring != null:
+        dash_ready_ring.visible = false
+    if dash_streaks != null:
+        var local_dir := global_transform.basis.inverse() * dash_direction
+        dash_streaks.rotation.y = atan2(-local_dir.x, -local_dir.z)
+        dash_streaks.scale = Vector3(1.0, 1.0, 0.68)
+        dash_streaks.visible = true
+        if dash_streak_material != null:
+            dash_streak_material.albedo_color.a = 0.72
+            dash_streak_material.emission_energy_multiplier = 2.2
+        var streak_tween := create_tween()
+        streak_tween.set_parallel(true)
+        streak_tween.set_trans(Tween.TRANS_QUAD)
+        streak_tween.set_ease(Tween.EASE_OUT)
+        streak_tween.tween_property(dash_streaks, "scale", Vector3(1.20, 1.0, 1.34), 0.20)
+        if dash_streak_material != null:
+            streak_tween.tween_property(dash_streak_material, "albedo_color:a", 0.0, 0.30)
+        streak_tween.chain().tween_callback(func() -> void:
+            if dash_streaks != null and is_instance_valid(dash_streaks):
+                dash_streaks.visible = false
+        )
+    if dash_burst == null or dash_burst_material == null:
+        return
+    dash_burst.visible = true
+    dash_burst.scale = Vector3(0.72, 1.0, 0.72)
+    dash_burst_material.albedo_color.a = 0.58
+    dash_burst_material.emission_energy_multiplier = 1.9
+    var tween := create_tween()
+    tween.set_parallel(true)
+    tween.set_trans(Tween.TRANS_QUAD)
+    tween.set_ease(Tween.EASE_OUT)
+    tween.tween_property(dash_burst, "scale", Vector3(1.8, 1.0, 1.8), 0.22)
+    tween.tween_property(dash_burst_material, "albedo_color:a", 0.0, 0.22)
+    tween.tween_property(dash_burst_material, "emission_energy_multiplier", 0.5, 0.22)
+    tween.chain().tween_callback(func() -> void:
+        if dash_burst != null and is_instance_valid(dash_burst):
+            dash_burst.visible = false
+    )
 
 func _build_player_contact_shadow() -> void:
     # The survivor needs the same soft grounded 3D silhouette as the enemy

@@ -585,7 +585,7 @@ func _build() -> void:
 
     onboarding_label = Label.new()
     onboarding_label.name = "OnboardingLabel"
-    onboarding_label.text = "DRAG LEFT TO MOVE   •   AUTO-FIRE ONLINE"
+    onboarding_label.text = "DRAG LEFT TO MOVE   •   AUTO-FIRE ONLINE   •   DOUBLE-TAP DASH"
     onboarding_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     onboarding_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
     onboarding_label.add_theme_font_size_override("font_size", 16)

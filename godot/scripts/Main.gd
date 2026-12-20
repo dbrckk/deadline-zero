@@ -23,6 +23,9 @@ var run_won := false
 var pending_upgrades: Array = []
 var touch_id := -1
 var touch_origin := Vector2.ZERO
+var last_touch_direction := Vector2.ZERO
+var last_dash_tap_time := -10000
+var last_dash_tap_position := Vector2.ZERO
 var camera_kick := 0.0
 var camera_kick_phase := 0.0
 var kill_chain := 0
@@ -75,6 +78,8 @@ var alert_refresh_clock := 0.0
 const SETTINGS_PATH := "user://deadline-zero-settings.cfg"
 const TOUCH_STICK_RADIUS := 90.0
 const TOUCH_STICK_DEADZONE := 10.0
+const DASH_DOUBLE_TAP_WINDOW_MS := 270
+const DASH_DOUBLE_TAP_RADIUS := 64.0
 const BOSS_REVEAL_DURATION := 1.15
 const BOSS_REVEAL_FOCUS := 0.58
 const BOSS_INTERVAL := 75.0
@@ -392,6 +397,14 @@ func _physics_process(delta: float) -> void:
         hud.set_wave(_wave_name())
         hud.set_wave_phase(_wave_phase_text())
 
+func _try_player_dash(input_hint: Vector2 = Vector2.ZERO) -> bool:
+    if player == null or not player.request_dash(input_hint):
+        return false
+    if camera_shake_enabled:
+        camera_kick = maxf(camera_kick, 0.06)
+    _play_ui_audio("xp_collect", 0.72)
+    return true
+
 func _dismiss_onboarding_hint() -> void:
     if not onboarding_hint_active:
         return
@@ -403,10 +416,23 @@ func _dismiss_onboarding_hint() -> void:
 func _unhandled_input(event: InputEvent) -> void:
     if player == null or game_over or not pending_upgrades.is_empty() or get_tree().paused:
         return
+    if event is InputEventKey:
+        var key_event := event as InputEventKey
+        if key_event.pressed and not key_event.echo and key_event.keycode == KEY_SPACE:
+            if _try_player_dash():
+                get_viewport().set_input_as_handled()
+            return
     if event is InputEventScreenTouch:
         var touch := event as InputEventScreenTouch
         var visible_rect := get_viewport().get_visible_rect()
         if touch.pressed and touch.position.x < visible_rect.size.x * 0.60 and touch.position.y > visible_rect.size.y * 0.20 and touch_id < 0:
+            var now_msec := Time.get_ticks_msec()
+            if now_msec - last_dash_tap_time <= DASH_DOUBLE_TAP_WINDOW_MS and touch.position.distance_to(last_dash_tap_position) <= DASH_DOUBLE_TAP_RADIUS:
+                _try_player_dash(last_touch_direction)
+                last_dash_tap_time = -10000
+            else:
+                last_dash_tap_time = now_msec
+                last_dash_tap_position = touch.position
             touch_id = touch.index
             touch_origin = touch.position
             if hud != null:
@@ -423,6 +449,8 @@ func _unhandled_input(event: InputEvent) -> void:
             player.set_touch_move(vector)
             if vector.length_squared() > 0.04:
                 _dismiss_onboarding_hint()
+                last_touch_direction = vector
+                last_dash_tap_time = -10000
             if hud != null:
                 hud.update_touch_stick(touch_origin, vector)
 
