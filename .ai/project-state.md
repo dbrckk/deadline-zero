@@ -45,16 +45,20 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-21T23:17:55Z
+Generated: 2026-12-21T23:21:48Z
 
 ### Git
 - Branch: `main`
-- Head: `956fc5a8e717`
-- Commit date: 2026-12-21T23:17:29Z
-- Commit: docs(store): record final runtime 2e7d3546 asset approval
+- Head: `2577994772e8`
+- Commit date: 2026-12-21T23:21:25Z
+- Commit: feat(upgrade): add one-per-run reroll to upgrade choices
 - Tracked files: 1310
 
 ### Recently changed files
+- `docs/QUALITY_VOCABULARY.md`
+- `godot/README.md`
+- `godot/scripts/Hud.gd`
+- `godot/scripts/Main.gd`
 - `play/store/RELEASE_READINESS.md`
 - `play/store/VISUAL_APPROVAL.md`
 - `play/store/phone-screenshots/01-first-playable.png`
@@ -71,10 +75,6 @@ Generated: 2026-12-21T23:17:55Z
 - `godot/assets/generated/industrial/dz_filtration_reactor.gltf`
 - `godot/assets/generated/industrial/dz_floor_grate.glb`
 - `godot/assets/generated/industrial/dz_floor_hatch.glb`
-- `godot/assets/generated/industrial/dz_hazard_bollard.glb`
-- `godot/assets/generated/industrial/dz_pipe_rack.glb`
-- `godot/assets/generated/industrial/dz_service_pillar.glb`
-- `godot/assets/generated/industrial/dz_utility_cabinet.glb`
 
 ### Project signals
 - `build.gradle`
