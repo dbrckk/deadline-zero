@@ -833,6 +833,9 @@ func _on_health_changed(current: float, maximum: float) -> void:
         _play_extra_cue("ui_hit_player", 1.0, -4.0)
     if hud:
         hud.set_health(current, maximum)
+    if post_grade != null:
+        var ratio := clampf(current / maxf(maximum, 1.0), 0.0, 1.0)
+        post_grade.set_low_health(clampf((0.30 - ratio) / 0.30, 0.0, 1.0) if current > 0.0 else 0.0)
     last_player_health = current
 
 func _ensure_audio_buses() -> void:
@@ -986,6 +989,8 @@ func _finish_run(won: bool) -> void:
     victory_focus_valid = false
     game_over = true
     _sync_overdrive()
+    if post_grade != null:
+        post_grade.set_low_health(0.0)
     run_won = won
     _play_ui_audio("level_up" if won else "game_over")
     touch_id = -1

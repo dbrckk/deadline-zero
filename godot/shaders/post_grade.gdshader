@@ -6,6 +6,8 @@ uniform float grain_strength = 0.028;
 uniform float aberration = 0.0;
 uniform float damage_flash = 0.0;
 uniform float pressure = 0.0;
+uniform float low_health = 0.0;
+uniform float low_health_pulse = 1.0;
 uniform float time_offset = 0.0;
 
 float hash13(vec3 p) {
@@ -31,6 +33,9 @@ void fragment() {
     col = mix(vec3(luma), col, 1.0 - pressure * 0.12);
     col += vec3(0.55, 0.08, 0.04) * smoothstep(0.65, 1.6, edge) * pressure * 0.16;
     col = mix(col, vec3(0.85, 0.08, 0.04), clamp(damage_flash * smoothstep(0.15, 1.3, edge), 0.0, 0.55));
+    float critical_pulse = mix(1.0, 0.72 + 0.28 * sin(TIME * 4.6), low_health_pulse);
+    float critical_mask = smoothstep(0.55, 1.55, edge) * low_health * critical_pulse;
+    col = mix(col, vec3(0.78, 0.055, 0.025), clamp(critical_mask * 0.34, 0.0, 0.42));
     float g = hash13(vec3(FRAGCOORD.xy, floor((TIME + time_offset) * 24.0))) - 0.5;
     col += g * grain_strength * (1.0 - luma * 0.55);
     COLOR = vec4(clamp(col, vec3(0.0), vec3(1.0)), 1.0);

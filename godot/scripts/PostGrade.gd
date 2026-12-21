@@ -5,6 +5,7 @@ var rect: ColorRect
 var material: ShaderMaterial
 var _clock := 0.0
 var _damage_flash := 0.0
+var _low_health := 0.0
 var reduced_flashes := false
 
 func _ready() -> void:
@@ -26,11 +27,19 @@ func configure(theme: Dictionary) -> void:
     material.set_shader_parameter("vignette_strength", clampf(float(theme.get("vignette", 0.26)) + 0.05, 0.0, 0.6))
     material.set_shader_parameter("grain_strength", float(theme.get("grain", 0.028)))
     material.set_shader_parameter("aberration", 0.0 if reduced_flashes else 0.35)
+    material.set_shader_parameter("low_health", 0.0)
+    material.set_shader_parameter("low_health_pulse", 0.0 if reduced_flashes else 1.0)
 
 func set_reduced_flashes(enabled: bool) -> void:
     reduced_flashes = enabled
     if material != null:
         material.set_shader_parameter("aberration", 0.0 if enabled else 0.35)
+        material.set_shader_parameter("low_health_pulse", 0.0 if enabled else 1.0)
+
+func set_low_health(value: float) -> void:
+    _low_health = clampf(value, 0.0, 1.0)
+    if material != null:
+        material.set_shader_parameter("low_health", _low_health)
 
 func pulse_damage(amount: float) -> void:
     _damage_flash = maxf(_damage_flash, clampf(amount, 0.0, 1.0))
