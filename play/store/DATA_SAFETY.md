@@ -8,7 +8,7 @@ The current Godot runtime stores local game progress and preferences on the devi
 
 No Google Mobile Ads, UMP, Play Billing, Play Games Services, In-App Review, analytics, attribution, account, cloud-save, or crash-reporting SDK is currently integrated into the Godot project or its Play AAB export configuration.
 
-The current Godot export preset requests no custom Android permissions. Re-check the final merged manifest before submission because engine/runtime templates may contribute platform permissions.
+The current Godot export preset requests only the normal VIBRATE permission for haptics; no dangerous Android permissions are requested. Re-check the final merged manifest before submission because engine/runtime templates may contribute platform permissions.
 
 ## App-owned data
 

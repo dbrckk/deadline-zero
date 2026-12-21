@@ -38,11 +38,17 @@ keytool -printcert -jarfile "$AAB" > "$OUT_DIR/aab-certificate.txt"
 grep -q 'SHA256:' "$OUT_DIR/aab-certificate.txt"
 
 python3 - "$OUT_DIR/merged-manifest.xml" "$OUT_DIR/permissions.txt" <<'PY'
-import re
+import xml.etree.ElementTree as ET
 import sys
 
-xml = open(sys.argv[1], encoding="utf-8").read()
-perms = sorted(set(re.findall(r"android\.permission\.[A-Z0-9_]+", xml)))
+android_ns = "{http://schemas.android.com/apk/res/android}"
+root = ET.parse(sys.argv[1]).getroot()
+perms = sorted({
+    element.get(android_ns + "name")
+    for tag in ("uses-permission", "uses-permission-sdk-23")
+    for element in root.findall(tag)
+    if element.get(android_ns + "name")
+})
 open(sys.argv[2], "w", encoding="utf-8").write("\n".join(perms) + ("\n" if perms else ""))
 print("AAB_PERMISSIONS " + (", ".join(perms) if perms else "none"))
 PY
