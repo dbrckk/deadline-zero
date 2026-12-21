@@ -12,8 +12,12 @@ func _initialize() -> void:
         "8 enemy archetypes",
         "three-phase boss",
         "6 weapon profiles and protocols",
-        "14 run upgrades",
-        "Vanguard, Scatter, Rail, Inferno, Cryo, and Arc"
+        "Four sectors",
+        "Four survivors",
+        "20 run upgrades plus 3 forgeable evolutions",
+        "three persistent three-rank upgrades",
+        "Local JSON profile saves",
+        "Vanguard, Scatter, Rail, Inferno, Cryo and Arc"
     ]
     for token in required:
         if not listing.contains(token):
@@ -22,13 +26,11 @@ func _initialize() -> void:
             return
 
     var forbidden := [
-        "Multiple survivors",
         "12+ weapons",
         "50+ run upgrades",
         "5 biomes",
         "20+ enemy gameplay profiles",
-        "6 multi-phase bosses",
-        "Persistent progression"
+        "6 multi-phase bosses"
     ]
     for token in forbidden:
         if listing.contains(token):
@@ -46,6 +48,27 @@ func _initialize() -> void:
         push_error("Data Safety contract does not state the current no-ads SDK state")
         quit(1)
         return
+    if not data_safety.contains("local game progress") or not data_safety.contains("not transmitted"):
+        push_error("Data Safety contract is missing the local progression disclosure")
+        quit(1)
+        return
+    if data_safety.contains("session-local"):
+        push_error("Data Safety contract still incorrectly claims progression is session-local")
+        quit(1)
+        return
+
+    var privacy_md := FileAccess.get_file_as_string(
+        ProjectSettings.globalize_path("res://../play/store/PRIVACY_POLICY.md")
+    )
+    var privacy_html := FileAccess.get_file_as_string(
+        ProjectSettings.globalize_path("res://../public/privacy/index.html")
+    )
+    for path in ["PRIVACY_POLICY.md", "public/privacy/index.html"]:
+        var text := privacy_md if path == "PRIVACY_POLICY.md" else privacy_html
+        if not text.contains("local game progress") or not text.contains("not transmitted"):
+            push_error("Privacy policy is missing local progression disclosure: %s" % path)
+            quit(1)
+            return
 
     print("Deadline Zero Godot Play Store claims: OK")
     quit(0)

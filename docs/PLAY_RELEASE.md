@@ -54,7 +54,7 @@ Final authored listing assets are defined in `docs/STORE_RELEASE.md` and `play/s
 
 The `Godot Play Screenshots` workflow generates:
 
-- three 1920×1080 gameplay screenshot candidates;
+- three 1080×1920 portrait gameplay screenshot candidates;
 - a 512×512 authored 3D icon candidate;
 - a 1024×500 authored 3D feature-graphic candidate.
 

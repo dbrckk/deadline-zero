@@ -1,3 +1,5 @@
+> **Legacy notice:** this document describes the older libGDX Android lane. The active Google Play runtime is the Godot 4.7.2 project under `godot/` (package `com.deadlinezero.game`); do not use libGDX billing/ad/account status for the Godot Play submission. See `godot/PLAY_RELEASE.md`, `docs/PLAY_RELEASE.md` and `play/store/RELEASE_READINESS.md`.
+
 # Deadline Zero — Production Status
 
 This file is the operational source of truth for release progress. `docs/ROADMAP.md` remains the strategic roadmap.

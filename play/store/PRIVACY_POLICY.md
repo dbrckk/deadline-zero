@@ -1,26 +1,24 @@
 # Deadline: Zero — Privacy Policy
 
-**Last updated:** October 5, 2026
+**Last updated:** December 21, 2026
 
 Deadline: Zero is designed to work without creating a user account and without sending gameplay records to a developer-operated backend.
 
 ## Data handled by the app
 
-The current Godot release candidate stores only local app settings on the device, such as audio and comfort preferences.
+The current Godot release stores local game progress and audio/comfort preferences on the device. This includes scrap, cleared sectors, selected and unlocked survivors and weapons, hero and weapon levels, workshop ranks, per-sector best run records, and settings such as volume, haptics, reduced flashes, camera shake and hit stop.
 
-The current release does not intentionally collect or transmit personal information, gameplay telemetry, advertising identifiers, purchase records, precise location, contacts, photos, messages, health information, or account credentials to the developer.
+This local game progress is stored only on the device and is not transmitted to the developer or to third parties. The app does not intentionally collect or transmit personal information, gameplay telemetry, advertising identifiers, purchase records, precise location, contacts, photos, messages, health information, or account credentials.
 
 ## Third-party SDKs
 
-The current Godot release candidate does not include advertising SDKs, analytics SDKs, attribution SDKs, Play Billing, Play Games Services, cloud save, account/login SDKs, or crash-reporting SDKs.
+The current Godot release does not include advertising SDKs, analytics SDKs, attribution SDKs, Play Billing, Play Games Services, cloud-save, account/login SDKs, or crash-reporting SDKs.
 
-Google Play and the Android operating system may process information independently when the app is downloaded, updated, backed up, or used on an Android device. Those platform-level processing activities are governed by Google’s own terms and privacy policies.
+Google Play and the Android operating system may process information independently when the app is downloaded, updated, backed up, or used on an Android device. Those platform-level processing activities are governed by Google's own terms and privacy policies.
 
 ## Local storage
 
-Audio and comfort settings are stored locally so they can persist between app sessions.
-
-Deleting the app or clearing its app data may remove those settings, subject to Android device behavior and backup configuration.
+Local game progress and settings are stored on the device so they persist between sessions. Android cloud backup is disabled in the app's export configuration; deleting the app or clearing its app data removes this local state, subject to Android device behavior.
 
 ## Children
 
