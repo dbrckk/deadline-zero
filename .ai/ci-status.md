@@ -1,14 +1,18 @@
 # CI status
 
-Summary: 1 success / 0 failure / 5 active
+Summary: 0 success / 1 failure / 7 active
 
-- Godot 3D Verify: in_progress / pending (bf733c8e)
-- Verify: pending / pending (bf733c8e)
-- Responsive UI QA: in_progress / pending (bf733c8e)
-- Godot Android First Playable: in_progress / pending (c6a8a39e)
-- Godot Play AAB Verify: in_progress / pending (c6a8a39e)
-- Responsive UI QA: completed / cancelled (c6a8a39e)
-- Verify: completed / cancelled (c6a8a39e)
-- Godot Play Screenshots: completed / success (7095053e)
+- Verify: in_progress / pending (2e7d3546)
+- Godot 3D Verify: in_progress / pending (2e7d3546)
+- Godot Play AAB Verify: in_progress / pending (2e7d3546)
+- Godot Android First Playable: in_progress / pending (2e7d3546)
+- Build Industrial 3D Kit: in_progress / pending (2e7d3546)
+- Responsive UI QA: in_progress / pending (2e7d3546)
+- Godot Play Screenshots: in_progress / pending (2e7d3546)
+- Godot 3D Verify: completed / failure (bf733c8e)
+
+## Latest failed run structure
+- Job: verify
+  - Failed step: Validate environment identity
 
 > Generated summary only; inspect GitHub Actions for full logs when needed.

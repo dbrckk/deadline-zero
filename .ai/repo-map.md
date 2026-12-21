@@ -1470,11 +1470,11 @@ jobs:
           (cd build/industrial-kit && sha256sum -c SHA256SUMS.txt)
 
       - name: Promote validated industrial kit into Godot
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch'
         run: |
           set -euo pipefail
-          rm -rf godot/assets/generated/industrial
           mkdir -p godot/assets/generated/industrial
+          find godot/assets/generated/industrial -maxdepth 1 -name '*.glb' -delete
           cp build/industrial-kit/*.glb godot/assets/generated/industrial/
           cp build/industrial-kit/SHA256SUMS.txt godot/assets/generated/industrial/
           cat > godot/assets/generated/industrial/SOURCE.md <<'EOF'

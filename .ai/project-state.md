@@ -44,21 +44,19 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-21T23:07:43Z
+Generated: 2026-12-21T23:12:01Z
 
 ### Git
 - Branch: `main`
-- Head: `bf733c8e2d14`
-- Commit date: 2026-12-21T23:07:15Z
-- Commit: ci(godot): allow manual verification dispatch on release commits
-- Tracked files: 1308
+- Head: `2e7d35466b52`
+- Commit date: 2026-12-21T23:11:25Z
+- Commit: fix(assets): restore reactor glTF and stop auto-promotion deleting non-GLB files
+- Tracked files: 1310
 
 ### Recently changed files
-- `.github/workflows/godot-verify.yml`
-- `play/store/PLAY_CONSOLE.md`
+- `.github/workflows/build-industrial-kit.yml`
 - `play/store/RELEASE_READINESS.md`
 - `play/store/VISUAL_APPROVAL.md`
-- `play/store/feature-graphic.png`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
@@ -74,6 +72,8 @@ Generated: 2026-12-21T23:07:43Z
 - `godot/assets/generated/industrial/dz_floor_hatch.glb`
 - `godot/assets/generated/industrial/dz_hazard_bollard.glb`
 - `godot/assets/generated/industrial/dz_pipe_rack.glb`
+- `godot/assets/generated/industrial/dz_service_pillar.glb`
+- `godot/assets/generated/industrial/dz_utility_cabinet.glb`
 
 ### Project signals
 - `build.gradle`

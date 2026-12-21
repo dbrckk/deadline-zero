@@ -1,8 +1,8 @@
 # Repo Brain
 
-- Index mode: full
+- Index mode: incremental
 - Files indexed: 596
-- Files reparsed this run: 596
+- Files reparsed this run: 0
 - Symbols: 3456
 - Internal import edges: 828
 - Impacted files: 0
@@ -43,8 +43,8 @@
 
 ## ast-grep enrichment
 - ast-grep outline: available
-- AST index mode: full
-- AST files reparsed this run: 489
+- AST index mode: incremental
+- AST files reparsed this run: 0
 - outline files retained: 489
 - top-level items retained: 3382
 - direct members retained: 3472
