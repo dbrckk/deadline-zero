@@ -44,32 +44,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-10-18T12:29:05Z
+Generated: 2026-12-21T23:07:43Z
 
 ### Git
 - Branch: `main`
-- Head: `5ed6f25027b7`
-- Commit date: 2026-10-18T08:28:51-04:00
-- Commit: art(godot): ship original 3D industrial filtration reactors with shared CC0 PBR (#425)
-- Tracked files: 1069
+- Head: `bf733c8e2d14`
+- Commit date: 2026-12-21T23:07:15Z
+- Commit: ci(godot): allow manual verification dispatch on release commits
+- Tracked files: 1308
 
 ### Recently changed files
-- `godot/README.md`
-- `godot/assets/generated/industrial/REACTOR_ASSET.md`
-- `godot/assets/generated/industrial/dz_filtration_reactor.gltf`
-- `godot/scripts/AssetLibrary.gd`
-- `godot/scripts/Main.gd`
-- `godot/tests/environment_identity_test.gd`
+- `.github/workflows/godot-verify.yml`
+- `play/store/PLAY_CONSOLE.md`
+- `play/store/RELEASE_READINESS.md`
+- `play/store/VISUAL_APPROVAL.md`
+- `play/store/feature-graphic.png`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `godot/scripts/Enemy.gd`
-- `godot/scripts/SpatialHash.gd`
-- `godot/tests/first_playable_run_path_test.gd`
-- `godot/tests/spatial_hash_test.gd`
-- `godot/tests/attack_lane_gradient_test.gd`
+- `godot/assets/generated/industrial/REACTOR_ASSET.md`
+- `godot/assets/generated/industrial/SHA256SUMS.txt`
+- `godot/assets/generated/industrial/dz_bulkhead_panel.glb`
+- `godot/assets/generated/industrial/dz_cargo_crate.glb`
+- `godot/assets/generated/industrial/dz_emergency_light_bar.glb`
+- `godot/assets/generated/industrial/dz_filtration_reactor.gltf`
+- `godot/assets/generated/industrial/dz_floor_grate.glb`
+- `godot/assets/generated/industrial/dz_floor_hatch.glb`
+- `godot/assets/generated/industrial/dz_hazard_bollard.glb`
+- `godot/assets/generated/industrial/dz_pipe_rack.glb`
 
 ### Project signals
 - `build.gradle`

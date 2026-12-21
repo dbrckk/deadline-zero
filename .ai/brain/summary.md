@@ -1,29 +1,32 @@
 # Repo Brain
 
-- Index mode: incremental
-- Files indexed: 572
-- Files reparsed this run: 9
-- Symbols: 3147
-- Internal import edges: 808
-- Impacted files: 63
-- Selected tests: 38
+- Index mode: full
+- Files indexed: 596
+- Files reparsed this run: 596
+- Symbols: 3456
+- Internal import edges: 828
+- Impacted files: 0
+- Selected tests: 0
 
 ## Languages
 - java: 422 files
-- gdscript: 95 files
-- python: 55 files
+- gdscript: 110 files
+- python: 64 files
 
 ## Highest-density symbol files
-- godot/scripts/Main.gd: 76 symbols
+- godot/scripts/Main.gd: 85 symbols
 - core/src/main/java/com/deadlinezero/game/progression/Upgrade.java: 75 symbols
-- godot/scripts/Enemy.gd: 60 symbols
+- godot/scripts/Enemy.gd: 69 symbols
+- godot/scripts/Player.gd: 69 symbols
+- tools/audio/generate_deadline_zero_audio.py: 59 symbols
 - android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java: 55 symbols
+- godot/scripts/Hud.gd: 46 symbols
 - core/src/main/java/com/deadlinezero/game/screen/GameScreen.java: 45 symbols
-- godot/scripts/Player.gd: 42 symbols
+- godot/scripts/Home.gd: 40 symbols
 - core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java: 36 symbols
 - core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java: 36 symbols
 - core/src/main/java/com/deadlinezero/game/visual/GameArt.java: 34 symbols
-- godot/scripts/Hud.gd: 32 symbols
+- tools/blender/build_enemy_signatures.py: 32 symbols
 - core/src/main/java/com/deadlinezero/game/entities/Enemy.java: 31 symbols
 - core/src/main/java/com/deadlinezero/game/visual/DirectionalBootstrapArt.java: 31 symbols
 - core/src/main/java/com/deadlinezero/game/meta/RunModifierContext.java: 29 symbols
@@ -31,9 +34,6 @@
 - core/src/main/java/com/deadlinezero/game/visual/HighResDirectionalBootstrapArt.java: 28 symbols
 - godot/scripts/Projectile.gd: 27 symbols
 - core/src/main/java/com/deadlinezero/game/progression/LegendaryState.java: 26 symbols
-- core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java: 26 symbols
-- core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java: 25 symbols
-- core/src/main/java/com/deadlinezero/game/meta/PlayerProfile.java: 24 symbols
 
 ## Agent routing
 - Read impact.json first after project/change context.
@@ -43,10 +43,10 @@
 
 ## ast-grep enrichment
 - ast-grep outline: available
-- AST index mode: incremental
-- AST files reparsed this run: 0
-- outline files retained: 475
-- top-level items retained: 3097
+- AST index mode: full
+- AST files reparsed this run: 489
+- outline files retained: 489
+- top-level items retained: 3382
 - direct members retained: 3472
 - symbol shards: 27
 - route named symbols via ast-routing.json, then fetch one ast-symbols/<initial>.json shard

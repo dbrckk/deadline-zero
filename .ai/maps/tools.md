@@ -44,13 +44,23 @@ android/
   scan_runtime_log.py
   test_build_runtime_release_evidence.py
   test_scan_runtime_log.py
+  verify_play_aab.sh
 audio/
   generate_deadline_zero_audio.py
+  render_soundfont_stems.py
 blender/
   add_rex_rifle.py
+  build_arena_kit.py
+  build_enemy_signatures.py
+  build_hero_kits.py
   build_industrial_kit.py
+  build_landmarks.py
+  build_props.py
   build_rex_actions.py
+  build_survivor_armor.py
+  build_weapons.py
   catalog_blend_actions.py
+  dz_hard_surface.py
   inspect_actor_source.py
   optimize_game_asset.py
   prepare_meshy_actor.py
@@ -140,12 +150,14 @@ rendered = json.dumps(evidence, indent=2, sort_keys=True)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-PACKAGE="com.deadlinezero.godot"
+PACKAGE="${DZ_PACKAGE:-com.deadlinezero.godot}"
+SKIP_INSTALL="${DZ_SKIP_INSTALL:-0}"
 APK="${1:-}"
 OUTPUT="${2:-build/godot-physical-qa/$(date +%Y%m%d-%H%M%S)}"
 
-if [[ -z "$APK" || ! -s "$APK" ]]; then
-  echo "Usage: $0 /path/to/deadline-zero-godot-debug.apk [output-directory]" >&2
+if [[ "$SKIP_INSTALL" != "1" && ( -z "$APK" || ! -s "$APK" ) ]]; then
+  echo "Usage: $0 /path/to/app.apk [output-directory]" >&2
+  echo "       DZ_PACKAGE=com.deadlinezero.game DZ_SKIP_INSTALL=1 DZ_RELEASE_QA=1 $0 '' [output-directory]" >&2
   exit 2
 fi
 for command_name in adb python3; do
@@ -168,7 +180,10 @@ if [[ -n "${DZ_APK_COMMIT:-}" && ! "${DZ_APK_COMMIT}" =~ ^[0-9a-fA-F]{40}$ ]]; t
 fi
 
 mkdir -p "$OUTPUT"
-python3 - "$APK" "$OUTPUT/apk-sha256.txt" <<'PY'
+if [[ "$SKIP_INSTALL" == "1" ]]; then
+  printf 'N/A - already installed via Google Play internal testing\n' > "$OUTPUT/apk-sha256.txt"
+else
+  python3 - "$APK" "$OUTPUT/apk-sha256.txt" <<'PY'
 import hashlib
 import pathlib
 import sys
@@ -179,6 +194,7 @@ with apk.open("rb") as source:
         digest.update(block)
 pathlib.Path(sys.argv[2]).write_text(f"{digest.hexdigest()}  {apk.name}\n")
 PY
+fi
 
 {
   printf 'Package: %s\n' "$PACKAGE"
@@ -189,8 +205,12 @@ PY
   printf 'API level: %s\n' "$(adb shell getprop ro.build.version.sdk | tr -d '\r')"
 } > "$OUTPUT/device.txt"
 
-echo "Installing actual Godot Android APK on selected device..."
-adb install -r "$APK"
+if [[ "$SKIP_INSTALL" == "1" ]]; then
+  echo "Using the already installed Play build for package ${PACKAGE}..."
+else
+  echo "Installing actual Godot Android APK on selected device..."
+  adb install -r "$APK"
+fi
 adb shell pm path "$PACKAGE" | grep -q 'package:'
 adb shell am force-stop "$PACKAGE"
 # This clears the device's prior log buffer; only do this on an explicitly
@@ -220,13 +240,15 @@ adb exec-out screencap -p > "$OUTPUT/real-phone-screen.png"
 adb shell dumpsys thermalservice > "$OUTPUT/thermalservice.txt" 2>&1 || true
 adb shell dumpsys battery > "$OUTPUT/battery.txt" 2>&1 || true
 
-python3 "$ROOT/tools/android/scan_runtime_log.py" "$OUTPUT/logcat.txt" \
-  --package "$PACKAGE" --godot-perf \
-  --min-perf-snapshots "${DZ_MIN_SNAPSHOTS:-6}" \
-  --max-p95-ms "${DZ_MAX_P95_MS:-33.33}" \
-  --max-hitch-pct "${DZ_MAX_HITCH_PCT:-5}" \
-  --min-fps "${DZ_MIN_FPS:-25}" \
-  --json-out "$OUTPUT/godot-physical-qa.json"
+SCAN_ARGS=(--package "$PACKAGE" --json-out "$OUTPUT/godot-physical-qa.json")
+if [[ "${DZ_RELEASE_QA:-0}" != "1" ]]; then
+  SCAN_ARGS+=(--godot-perf
+    --min-perf-snapshots "${DZ_MIN_SNAPSHOTS:-6}"
+    --max-p95-ms "${DZ_MAX_P95_MS:-33.33}"
+    --max-hitch-pct "${DZ_MAX_HITCH_PCT:-5}"
+    --min-fps "${DZ_MIN_FPS:-25}")
+fi
+python3 "$ROOT/tools/android/scan_runtime_log.py" "$OUTPUT/logcat.txt" "${SCAN_ARGS[@]}"
 echo "Native physical Android evidence saved to: $OUTPUT"
 echo "Review on-phone touch, real GPU output and thermal behavior manually; a passing gate is not Play certification."
 ```
@@ -353,142 +375,1288 @@ log = """I DEBUG: Cmdline: com.deadlinezero.game
 def test_ignores_intentional_force_stop(self)
 ```
 
+## File: android/verify_play_aab.sh
+```bash
+#!/usr/bin/env bash
+# Verify the exact Godot Play AAB identity, manifest, ABI and signature.
+# Usage: verify_play_aab.sh <bundle.aab> <expected_version_code> <expected_version_name>
+set -euo pipefail
+AAB="${1:?usage: verify_play_aab.sh <bundle.aab> <version_code> <version_name>}"
+VERSION_CODE="${2:?missing version code}"
+VERSION_NAME="${3:?missing version name}"
+BUNDLETOOL_JAR="${BUNDLETOOL_JAR:-/tmp/bundletool.jar}"
+OUT_DIR="$(dirname "$AAB")"
+mkdir -p "$OUT_DIR"
+
+if [[ ! -s "$BUNDLETOOL_JAR" ]]; then
+  curl -fsSL -o "$BUNDLETOOL_JAR" \
+    "https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar"
+fi
+
+unzip -l "$AAB" > "$OUT_DIR/aab-contents.txt"
+grep -q 'base/lib/arm64-v8a/' "$OUT_DIR/aab-contents.txt"
+! grep -q 'base/lib/x86_64/' "$OUT_DIR/aab-contents.txt"
+! grep -q 'base/lib/armeabi-v7a/' "$OUT_DIR/aab-contents.txt"
+
+java -jar "$BUNDLETOOL_JAR" dump manifest --bundle "$AAB" > "$OUT_DIR/merged-manifest.xml"
+for needle in \
+  'package="com.deadlinezero.game"' \
+  'android:targetSdkVersion="36"' \
+  'android:minSdkVersion="26"' \
+  "android:versionCode=\"${VERSION_CODE}\"" \
+  "android:versionName=\"${VERSION_NAME}\""; do
+  if ! grep -Fq "$needle" "$OUT_DIR/merged-manifest.xml"; then
+    echo "PLAY_AAB_VERIFY_FAIL missing manifest token: $needle" >&2
+    exit 1
+  fi
+done
+
+jarsigner -verify "$AAB" > "$OUT_DIR/jarsigner-verify.txt"
+grep -q 'jar verified' "$OUT_DIR/jarsigner-verify.txt"
+keytool -printcert -jarfile "$AAB" > "$OUT_DIR/aab-certificate.txt"
+grep -q 'SHA256:' "$OUT_DIR/aab-certificate.txt"
+
+python3 - "$OUT_DIR/merged-manifest.xml" "$OUT_DIR/permissions.txt" <<'PY'
+import xml.etree.ElementTree as ET
+import sys
+
+android_ns = "{http://schemas.android.com/apk/res/android}"
+root = ET.parse(sys.argv[1]).getroot()
+perms = sorted({
+    element.get(android_ns + "name")
+    for tag in ("uses-permission", "uses-permission-sdk-23")
+    for element in root.findall(tag)
+    if element.get(android_ns + "name")
+})
+open(sys.argv[2], "w", encoding="utf-8").write("\n".join(perms) + ("\n" if perms else ""))
+print("AAB_PERMISSIONS " + (", ".join(perms) if perms else "none"))
+PY
+
+echo "PLAY_AAB_VERIFY_OK package=com.deadlinezero.game versionCode=${VERSION_CODE} versionName=${VERSION_NAME} targetSdk=36 minSdk=26 abi=arm64-v8a"
+```
+
 ## File: audio/generate_deadline_zero_audio.py
 ```python
 #!/usr/bin/env python3
-"""Generate Deadline: Zero's original deterministic audio pack.
+"""Deterministic production audio builder for Deadline Zero.
 
-No third-party samples or Python packages are required.
-The generated WAV files are build artifacts consumed by Godot's importer.
+Original project DSP + vendored CC0 Kenney one-shots + baked GeneralUser GS
+note stems. Outputs 48 kHz 16-bit WAV. Only stdlib wave + numpy are required
+at generation time (the soundfont stems are committed under art_sources/audio).
+
+Seed: 20261220.
 """
 ⋮----
-SR = 44_100
-SEED = 20_261_004
-OUT = Path(__file__).resolve().parents[2] / "godot" / "assets" / "audio" / "authored"
+SR = 48_000
+SEED = 20_261_220
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "godot" / "assets" / "audio" / "authored"
+KENNEY = ROOT / "art_sources" / "audio" / "third_party" / "kenney"
+SF_STEMS = ROOT / "art_sources" / "audio" / "soundfont"
 ⋮----
-def clamp(x: float, lo: float = -0.985, hi: float = 0.985) -> float
+CUE_PEAK_DB = -1.2
+MUSIC_LUFS = -16.0
+MUSIC_TP_DB = -1.05
+BPM = 96.0
+BEAT = 60.0 / BPM
+BAR = BEAT * 4.0
+MUSIC_SECONDS = 40.0
+N_MUSIC = int(round(MUSIC_SECONDS * SR))
 ⋮----
-def softclip(x: float) -> float
+_CACHE: dict[str, np.ndarray] = {}
 ⋮----
-def save_mono(name: str, samples: list[float]) -> None
+# ---------------------------------------------------------------------------
+# IO helpers
 ⋮----
-peak = max(1e-9, max(abs(v) for v in samples))
-pcm = array("h", (int(clamp(softclip(v / peak * 0.84)) * 32767.0) for v in samples))
+def read_wav(path: Path) -> np.ndarray
 ⋮----
-def save_stereo(name: str, left: list[float], right: list[float]) -> None
+key = str(path)
 ⋮----
-peak = max(1e-9, max(max(abs(v) for v in left), max(abs(v) for v in right)))
-pcm = array("h")
+ch = w.getnchannels()
+sw = w.getsampwidth()
+sr = w.getframerate()
+raw = w.readframes(w.getnframes())
 ⋮----
-def exp_chirp(f0: float, f1: float, seconds: float, noise_mix: float, body: float, seed: int) -> list[float]
+data = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768.0
 ⋮----
-rng = random.Random(seed)
-frames = max(128, int(seconds * SR))
-phase = 0.0
-sub_phase = 0.0
-prev_noise = 0.0
-result: list[float] = []
-ratio = max(1e-6, f1 / max(f0, 1e-6))
+data = data.reshape(-1, ch).mean(axis=1)
 ⋮----
-t = i / max(1, frames - 1)
-freq = f0 * (ratio ** t)
+n = int(round(len(data) * SR / sr))
+x_old = np.linspace(0.0, 1.0, len(data), endpoint=False)
+x_new = np.linspace(0.0, 1.0, n, endpoint=False)
+data = np.interp(x_new, x_old, data).astype(np.float32)
 ⋮----
-attack = min(1.0, t / 0.012)
-decay = max(0.0, 1.0 - t) ** 2.15
-envelope = attack * decay
-raw_noise = rng.uniform(-1.0, 1.0)
-bright_noise = raw_noise - prev_noise * 0.72
-prev_noise = raw_noise
-transient = bright_noise * (max(0.0, 1.0 - t / 0.18) ** 4.0)
-tonal = math.sin(phase) * 0.66 + math.sin(phase * 2.01 + 0.31) * 0.18
-sub = math.sin(sub_phase) * body
+def load_src(pack: str, name: str) -> np.ndarray
 ⋮----
-def weapon(name: str, spec: tuple[float, float, float, float, float], seed: int) -> None
+path = KENNEY / pack / "wav" / name
 ⋮----
-def impact(name: str, spec: tuple[float, float, float, float, float], seed: int) -> None
+def load_note(inst: str, midi: int) -> np.ndarray
 ⋮----
-samples = exp_chirp(f0, f1, seconds, noise_mix, body, seed)
+path = SF_STEMS / inst / f"{midi}.wav"
 ⋮----
-t = i / SR
+def save_wav(name: str, samples: np.ndarray) -> None
 ⋮----
-def snap_loop_frequency(freq: float, seconds: float) -> float
+samples = np.asarray(samples, dtype=np.float32)
 ⋮----
-def run_music() -> None
+ch = 1
+data = samples[:, None]
 ⋮----
-seconds = 12.0
-frames = int(seconds * SR)
-bpm = 120.0
-beat = 60.0 / bpm
-half_step = beat * 0.5
-notes = [55.0, 55.0, 65.406, 55.0, 73.416, 65.406, 49.0, 55.0]
-drone_freqs = [snap_loop_frequency(v, seconds) for v in (55.0, 82.5, 110.0)]
-left: list[float] = []
-right: list[float] = []
+ch = samples.shape[1]
+data = samples
+pcm = np.clip(data, -0.999, 0.999)
+pcm16 = (pcm * 32767.0).astype("<i2")
 ⋮----
-drone = sum(
-step_index = int(t / half_step)
-local_step = t - step_index * half_step
-bass_f = snap_loop_frequency(notes[step_index % len(notes)], seconds)
-bass_env = math.exp(-local_step * 5.6)
-bass = (
+pk = float(np.max(np.abs(data))) + 1e-12
+rms_v = float(np.sqrt(np.mean(np.square(data.astype(np.float64))))) + 1e-12
 ⋮----
-beat_index = int(t / beat)
-local_beat = t - beat_index * beat
-kick = 0.0
+# Basic DSP
 ⋮----
-kick_phase = math.tau * (42.0 * local_beat + 4.8 * (1.0 - math.exp(-15.0 * local_beat)))
-kick = math.sin(kick_phase) * math.exp(-local_beat * 18.0) * 0.42
+def db_to_gain(db: float) -> float
 ⋮----
-metal = 0.0
+def gain_to_db(g: float) -> float
 ⋮----
-metal = (
+def rms(x: np.ndarray) -> float
 ⋮----
-air = (
-sweep_local = t % 4.0
-sweep_env = math.sin(math.pi * sweep_local / 4.0) ** 2
-sweep = math.sin(math.tau * (410.0 + 95.0 * sweep_local) * t) * sweep_env * 0.022
+def peak(x: np.ndarray) -> float
 ⋮----
-mono = drone + bass + kick + metal + air + sweep
+def normalize_peak(x: np.ndarray, peak_db: float = -1.0) -> np.ndarray
 ⋮----
-def pressure_music() -> None
+def normalize_rms(x: np.ndarray, rms_db: float) -> np.ndarray
 ⋮----
-beat = 0.5
+def fade(x: np.ndarray, attack: float = 0.002, release: float = 0.02) -> np.ndarray
 ⋮----
-eighth = 0.25
-step_index = int(t / eighth)
-local_step = t - step_index * eighth
+n = len(x)
+out = np.array(x, dtype=np.float32, copy=True)
+a = min(n // 2, max(1, int(attack * SR)))
+r = min(n // 2, max(1, int(release * SR)))
+env = np.ones(n, dtype=np.float32)
 ⋮----
-pulse = 0.0
+env = env[:, None]
 ⋮----
-pulse_freq = 176.0 if step_index % 4 in (0, 3) else 132.0
-pulse = math.sin(math.tau * pulse_freq * t) * math.exp(-local_step * 19.0) * 0.22
+def exp_env(n: int, tau: float, attack: float = 0.001) -> np.ndarray
 ⋮----
-rotor = (
-alarm = math.sin(math.tau * snap_loop_frequency(219.5, seconds) * t) * (
+t = np.arange(n, dtype=np.float32) / SR
 ⋮----
-mono = pulse + metal + rotor + alarm
+def synth_noise(n: int, color: str = "white", seed_offset: int = 0, rng=None) -> np.ndarray
 ⋮----
-def ui_cue(name: str, f0: float, f1: float, seconds: float, noise_mix: float, body: float, seed: int) -> None
+rng = np.random.default_rng(SEED + seed_offset)
+white = rng.standard_normal(n).astype(np.float32)
 ⋮----
-def boss_stinger() -> None
+spec = np.fft.rfft(white)
+freqs = np.fft.rfftfreq(n, 1.0 / SR)
 ⋮----
-seconds = 2.4
+out = np.fft.irfft(spec, n=n).astype(np.float32)
 ⋮----
-rng = random.Random(SEED + 800)
+"""Zero-phase spectral filter (12 dB/oct with order=4). Works for mono/stereo."""
+is_mono = x.ndim == 1
 ⋮----
-progress = t / seconds
-freq = 128.0 * math.exp(-t * 1.25) + 30.0
+p = min(8192, max(256, 1 << int(math.ceil(math.log2(max(2, len(x) // 8))))))
+x = np.pad(x, (p, p) if is_mono else ((p, p), (0, 0)))
 ⋮----
-envelope = min(1.0, t / 0.010) * (max(0.0, 1.0 - progress) ** 1.35)
-sub = math.sin(phase) * 0.48
-horn = (
-noise = rng.uniform(-1.0, 1.0) * math.exp(-t * 8.5) * 0.13
-clang = math.sin(math.tau * 1470.0 * t) * math.exp(-t * 7.0) * 0.10
-rise = math.sin(math.tau * (235.0 + 410.0 * progress * progress) * t) * (progress ** 1.4) * 0.075
-mono = (sub + horn + noise + clang + rise) * envelope
+spec = np.fft.rfft(x, axis=0)
 ⋮----
-WEAPONS = {
-IMPACTS = {
+g = np.ones_like(freqs)
+⋮----
+g = g[:, None]
+out = np.fft.irfft(spec * g, n=n, axis=0).astype(np.float32)
+⋮----
+out = out[p:-p]
+⋮----
+def biquad_rbj(kind: str, f0: float, gain_db: float = 0.0, q: float = 0.7071) -> tuple[np.ndarray, np.ndarray]
+⋮----
+a = 10.0 ** (gain_db / 40.0)
+w0 = 2.0 * math.pi * f0 / SR
+⋮----
+alpha = sw / (2.0 * q)
+sA = math.sqrt(a)
+⋮----
+b = [(1 + cw) / 2, -(1 + cw), (1 + cw) / 2]
+aa = [1 + alpha, -2 * cw, 1 - alpha]
+⋮----
+b = [(1 - cw) / 2, 1 - cw, (1 - cw) / 2]
+⋮----
+b = [1 + alpha * a, -2 * cw, 1 - alpha * a]
+aa = [1 + alpha / a, -2 * cw, 1 - alpha / a]
+⋮----
+b = [
+aa = [
+⋮----
+def apply_biquad(x: np.ndarray, kind: str, f0: float, gain_db: float = 0.0, q: float = 0.7071) -> np.ndarray
+⋮----
+"""Spectral-domain evaluation of an RBJ biquad (zero-phase magnitude, circular)."""
+⋮----
+z = np.exp(-2j * np.pi * freqs / SR)
+h = (b[0] + b[1] * z + b[2] * z * z) / (a[0] + a[1] * z + a[2] * z * z)
+⋮----
+h = h[:, None]
+⋮----
+def saturate(x: np.ndarray, drive: float = 1.4) -> np.ndarray
+⋮----
+def pitch_shift(x: np.ndarray, semitones: float) -> np.ndarray
+⋮----
+ratio = 2.0 ** (semitones / 12.0)
+new_len = max(2, int(round(len(x) / ratio)))
+idx = np.arange(new_len, dtype=np.float64) * ratio
+idx = np.clip(idx, 0, len(x) - 1)
+i0 = np.floor(idx).astype(np.int64)
+i1 = np.minimum(i0 + 1, len(x) - 1)
+fr = (idx - i0).astype(np.float32)
+⋮----
+fr = fr[:, None]
+⋮----
+def resample_linear(x: np.ndarray, sr_in: int, sr_out: int = SR) -> np.ndarray
+⋮----
+new_len = int(round(len(x) * sr_out / sr_in))
+old = np.linspace(0.0, 1.0, len(x), endpoint=False)
+new = np.linspace(0.0, 1.0, new_len, endpoint=False)
+⋮----
+def ensure_stereo(x: np.ndarray, pan: float = 0.0) -> np.ndarray
+⋮----
+ang = (pan + 1.0) * math.pi / 4.0
+⋮----
+def mono(x: np.ndarray) -> np.ndarray
+⋮----
+def take(x: np.ndarray, seconds: float, start: float = 0.0) -> np.ndarray
+⋮----
+s = int(round(start * SR))
+e = min(len(x), s + int(round(seconds * SR)))
+⋮----
+out = x[s:e]
+target = int(round(seconds * SR))
+⋮----
+out = np.pad(out, (0, target - len(out)))
+⋮----
+def delay_copy(x: np.ndarray, delay_s: float, gain_db: float, repeats: int = 2) -> np.ndarray
+⋮----
+d = int(round(delay_s * SR))
+g = db_to_gain(gain_db)
+⋮----
+x = x * g
+⋮----
+def add_at(out: np.ndarray, sig: np.ndarray, start_s: float, gain_db: float = 0.0, pan: float = 0.0, wrap: bool = False) -> np.ndarray
+⋮----
+n = len(out)
+st = ensure_stereo(sig, pan) if out.ndim == 2 else sig
+s = int(round(start_s * SR))
+⋮----
+idx = (np.arange(len(st)) + s) % n
+⋮----
+e = min(n, s + len(st))
+⋮----
+def convolve_fft(a: np.ndarray, b: np.ndarray) -> np.ndarray
+⋮----
+n = len(a) + len(b) - 1
+nfft = 1 << int(math.ceil(math.log2(n)))
+⋮----
+def cyclic_convolve(a: np.ndarray, b: np.ndarray) -> np.ndarray
+⋮----
+n = len(a)
+bb = np.zeros(n, dtype=np.float32)
+m = min(n, len(b))
+⋮----
+def make_ir(seconds: float, decay: float, seed: int, brightness: float = 6500.0) -> np.ndarray
+⋮----
+rng = np.random.default_rng(seed)
+n = max(8, int(round(seconds * SR)))
+ir = rng.standard_normal(n).astype(np.float32)
+⋮----
+# soften direct high end
+ir = spectral_gain(ir, lp=brightness, hp=120.0, lp_order=2.0, hp_order=2.0)
+# short pre-delay smear
+pre = int(0.008 * SR)
+⋮----
+def reverb_mono(x: np.ndarray, seconds: float, decay: float, wet_db: float, seed: int, pre_pad: float = 0.0) -> np.ndarray
+⋮----
+ir = make_ir(seconds, decay, seed)
+wet = convolve_fft(x, ir)[:n]
+⋮----
+scale = rms(x) / (rms(wet) + 1e-9) * db_to_gain(wet_db)
+⋮----
+def reverb_stereo(x: np.ndarray, seconds: float, decay: float, wet_db: float, seed: int, cyclic: bool = False) -> np.ndarray
+⋮----
+st = ensure_stereo(x)
+ir_l = make_ir(seconds, decay, seed)
+ir_r = make_ir(seconds, decay, seed + 7)
+⋮----
+wl = cyclic_convolve(st[:, 0], ir_l)
+wr = cyclic_convolve(st[:, 1], ir_r)
+⋮----
+wl = convolve_fft(st[:, 0], ir_l)[:n]
+wr = convolve_fft(st[:, 1], ir_r)[:n]
+wet = np.stack([wl, wr], axis=1)
+scale = rms(st) / (rms(wet) + 1e-9) * db_to_gain(wet_db)
+⋮----
+# Oscillators / percussion
+⋮----
+def sweep_freq(f0: float, f1: float, n: int, curve: str = "exp") -> np.ndarray
+⋮----
+t = np.linspace(0.0, 1.0, n, dtype=np.float32)
+⋮----
+def osc(freq: np.ndarray | float, n: int, kind: str = "sine", phase0: float = 0.0) -> np.ndarray
+⋮----
+ph = 2.0 * math.pi * freq * t + phase0
+⋮----
+ph = 2.0 * math.pi * np.cumsum(freq.astype(np.float64)) / SR + phase0
+ph = ph.astype(np.float32)
+⋮----
+out = np.zeros(n, dtype=np.float32)
+⋮----
+max_f = float(np.max(freq)) if not np.isscalar(freq) else float(freq)
+kmax = int(max(1, min(20, 0.45 * SR / max(max_f, 1.0))))
+⋮----
+def sub_impulse(seconds: float, f_start: float, f_end: float, tau: float, attack: float = 0.0012) -> np.ndarray
+⋮----
+n = int(round(seconds * SR))
+f = sweep_freq(f_start, f_end, n, "exp")
+⋮----
+def kick_hit(f_hi: float = 155.0, f_lo: float = 47.0, tau: float = 0.16, seconds: float = 0.42, click: float = 0.35) -> np.ndarray
+⋮----
+f = f_lo + (f_hi - f_lo) * np.exp(-t / 0.032)
+body = osc(f, n, "sine") * exp_env(n, tau, 0.001)
+body = saturate(body * 1.35, 1.2)
+rng = np.random.default_rng(SEED + 9001)
+clk = rng.standard_normal(n).astype(np.float32)
+clk = spectral_gain(clk, lp=5500.0, hp=1200.0, lp_order=2.0, hp_order=2.0)
+⋮----
+def hat_hit(seconds: float = 0.055, bright: float = 7800.0, tau: float = 0.035, seed: int = 0) -> np.ndarray
+⋮----
+rng = np.random.default_rng(SEED + seed)
+x = rng.standard_normal(n).astype(np.float32)
+x = spectral_gain(x, lp=13000.0, hp=bright, lp_order=2.0, hp_order=4.0, pad=True)
+⋮----
+# subtle metallic ring
+⋮----
+# Mastering / loudness
+⋮----
+def oversample4_mono(x: np.ndarray) -> np.ndarray
+⋮----
+spec = np.fft.rfft(x.astype(np.float64))
+pad = np.zeros(n * 2 + 1, dtype=np.complex128)
+# Band-limited 4x interpolation: keep the same physical frequency grid.
+⋮----
+def true_peak_db(x: np.ndarray) -> float
+⋮----
+pk = 1e-12
+⋮----
+up = oversample4_mono(x[:, c])
+pk = max(pk, peak(up))
+⋮----
+def k_weight(x: np.ndarray) -> np.ndarray
+⋮----
+xx = x[:, None] if x.ndim == 1 else x
+n = len(xx)
+⋮----
+b1 = (1.53512485958697, -2.69169618940638, 1.19839281085285)
+a1 = (1.0, -1.69065929318241, 0.73248077421585)
+b2 = (1.0, -2.0, 1.0)
+a2 = (1.0, -1.99004745483398, 0.99007225036621)
+h1 = (b1[0] + b1[1] * z + b1[2] * z * z) / (a1[0] + a1[1] * z + a1[2] * z * z)
+h2 = (b2[0] + b2[1] * z + b2[2] * z * z) / (a2[0] + a2[1] * z + a2[2] * z * z)
+h = (h1 * h2)[:, None]
+y = np.fft.irfft(np.fft.rfft(xx, axis=0) * h, n=n, axis=0)
+⋮----
+def integrated_lufs(x: np.ndarray) -> float
+⋮----
+y = k_weight(x)
+n = len(y)
+block = int(0.4 * SR)
+step = int(0.1 * SR)
+⋮----
+y = np.pad(y, ((0, block - n), (0, 0)))
+n = block
+starts = np.arange(0, n - block + 1, step)
+ms = np.empty((len(starts), y.shape[1]), dtype=np.float64)
+⋮----
+seg = y[s : s + block]
+⋮----
+energy = ms.sum(axis=1)
+⋮----
+loud = -0.691 + 10.0 * np.log10(np.maximum(energy, 1e-12))
+abs_gate = loud > -70.0
+⋮----
+rel_thresh = -0.691 + 10.0 * math.log10(np.mean(energy[abs_gate])) - 10.0
+keep = abs_gate & (loud > rel_thresh)
+⋮----
+keep = abs_gate
+⋮----
+st = x[:, None] if x.ndim == 1 else x
+n = len(st)
+block = int(0.010 * SR)
+nb = max(1, n // block)
+usable = nb * block
+seg = st[:usable].reshape(nb, block, st.shape[1]).astype(np.float64)
+block_db = 10.0 * np.log10(np.mean(seg ** 2, axis=(1, 2)) + 1e-12)
+gr_target = np.clip((block_db - threshold_db) * (1.0 - 1.0 / ratio), 0.0, max_gr_db)
+env = np.zeros(nb, dtype=np.float64)
+g = 0.0
+att = math.exp(-block / SR / attack_s)
+rel = math.exp(-block / SR / release_s)
+⋮----
+tgt = gr_target[i]
+⋮----
+g = att * g + (1.0 - att) * tgt
+⋮----
+g = rel * g + (1.0 - rel) * tgt
+⋮----
+centers = (np.arange(nb, dtype=np.float64) + 0.5) * block
+idx = np.arange(n, dtype=np.float64)
+gain_db = -np.interp(idx, centers, env, left=env[0], right=env[-1])
+gain = (10.0 ** (gain_db / 20.0)).astype(np.float32)
+⋮----
+gain = gain[:, None]
+out = (st * gain).astype(np.float32)
+⋮----
+def limit_true_peak(x: np.ndarray, ceiling_db: float = -1.05) -> np.ndarray
+⋮----
+st = x[:, None] if is_mono else x
+⋮----
+peakenv = np.zeros(n, dtype=np.float32)
+⋮----
+up = oversample4_mono(st[:, c])
+peakenv = np.maximum(peakenv, np.abs(up).reshape(n, 4).max(axis=1))
+⋮----
+ceil_lin = db_to_gain(ceiling_db)
+req = np.minimum(1.0, ceil_lin / np.maximum(peakenv, 1e-9)).astype(np.float64)
+⋮----
+block = 240  # 5 ms
+nb = (n + block - 1) // block
+padded = np.ones(nb * block, dtype=np.float64)
+⋮----
+bmin = padded.reshape(nb, block).min(axis=1)
+bl = bmin.copy()
+# lookahead + lookbehind minima so interpolation stays under local requirement
+prev = np.concatenate([[1.0], bmin[:-1]])
+nxt = np.concatenate([bmin[1:], [1.0]])
+bl = np.minimum(bmin, np.minimum(prev, nxt))
+⋮----
+prev2 = np.concatenate([[1.0, 1.0], bmin[:-2]])
+nxt2 = np.concatenate([bmin[2:], [1.0, 1.0]])
+bl = np.minimum(bl, np.minimum(prev2, nxt2))
+# release smoothing (~110 ms)
+rel = math.exp(-block / SR / 0.110)
+g = 1.0
+⋮----
+tgt = bl[i]
+⋮----
+g = tgt
+⋮----
+gain = np.interp(idx, centers, bl, left=bl[0], right=bl[-1]).astype(np.float32)
+out = st * gain[:, None]
+tp = true_peak_db(out)
+⋮----
+out = out * db_to_gain(ceiling_db - tp)
+out = out.astype(np.float32)
+⋮----
+def master_stereo(x: np.ndarray, target_lufs: float = MUSIC_LUFS, tp_db: float = MUSIC_TP_DB) -> np.ndarray
+⋮----
+y = np.array(x, dtype=np.float32, copy=True)
+y = apply_biquad(y, "hp", 28.0, 0.0, 0.7071)
+y = apply_biquad(y, "lowshelf", 70.0, 2.0, 0.7071)
+y = apply_biquad(y, "peak", 300.0, -1.5, 0.9)
+y = apply_biquad(y, "highshelf", 8000.0, 1.0, 0.7071)
+y = compress_bus(y, -14.0, 2.5, 0.020, 0.180, 4.0)
+⋮----
+cur = integrated_lufs(y)
+y = (y * db_to_gain(target_lufs - cur)).astype(np.float32)
+tp = true_peak_db(y)
+⋮----
+y = limit_true_peak(y, tp_db)
+⋮----
+def finish_cue(name: str, x: np.ndarray, peak_db: float = CUE_PEAK_DB, fade_in: float = 0.001, fade_out: float = 0.01) -> None
+⋮----
+y = x.astype(np.float32)
+⋮----
+y = fade(y, fade_in, fade_out)
+# Keep one-shots band-limited for mobile speakers and to control intersample peaks.
+y = spectral_gain(y, lp=15000.0, lp_order=4.0, pad=True)
+# Normalize on sample peak to -1.0 dBFS, then tame intersample overshoot so
+# the true peak also stays at or below -1.0 dBTP without digital clipping.
+y = (y * (db_to_gain(-1.0) / peak(y))).astype(np.float32)
+⋮----
+y = limit_true_peak(y, -1.0)
+⋮----
+y = (y * db_to_gain(peak_db - tp)).astype(np.float32)
+y = np.clip(y, -0.999, 0.999).astype(np.float32)
+⋮----
+def finish_ambience(name: str, x: np.ndarray) -> None
+⋮----
+# smooth circular boundary with a short crossfade of the periodic signal
+y = st.astype(np.float32)
+# remove any DC
+y = y - y.mean(axis=0, keepdims=True)
+y = normalize_rms(y, -28.0)
+⋮----
+y = limit_true_peak(y, -1.5)
+⋮----
+# Weapons
+⋮----
+def build_weapons() -> None
+⋮----
+# vanguard 0.24 s
+n = int(0.24 * SR)
+tr = pitch_shift(load_src("impact-sounds", "impactPlate_heavy_000.wav"), 6)
+tr = spectral_gain(take(tr, 0.10), hp=2000.0, pad=True)
+tr = fade(tr, 0.0005, 0.02) * db_to_gain(-2.0)
+body = sub_impulse(0.20, 165, 70, 0.045) * db_to_gain(0.0)
+rng = np.random.default_rng(SEED + 11)
+clack = rng.standard_normal(n).astype(np.float32)
+clack = spectral_gain(clack, lp=6000.0, hp=900.0, lp_order=2.0, hp_order=2.0)
+⋮----
+clack = delay_copy(clack, 0.028, -12.0, repeats=1)
+out = add_at(np.zeros(n, dtype=np.float32), tr, 0.0, 0.0)
+out = add_at(out, take(body, 0.24), 0.0, -1.5)
+out = add_at(out, clack, 0.0, -3.0)
+⋮----
+# scatter 0.40 s
+n = int(0.40 * SR)
+⋮----
+smp = pitch_shift(load_src("impact-sounds", "impactMetal_heavy_000.wav"), -2.0 - i * 0.2)
+smp = spectral_gain(take(smp, 0.18), hp=220.0, lp=7500.0, pad=True)
+out = add_at(out, smp, off, g - 2.0)
+sub = sub_impulse(0.34, 120, 45, 0.09) + 0.6 * pitch_shift(sub_impulse(0.34, 118, 43, 0.11), 0)
+sub = sub * db_to_gain(-0.5)
+out = add_at(out, sub, 0.0, -1.5)
+rng = np.random.default_rng(SEED + 12)
+breath = synth_noise(n, "brown", rng=rng)
+breath = spectral_gain(breath, lp=900.0, hp=300.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+out = add_at(out, breath, 0.0, -5.0)
+⋮----
+# rail 0.46 s
+n = int(0.46 * SR)
+⋮----
+rng = np.random.default_rng(SEED + 13)
+crack = rng.standard_normal(n).astype(np.float32)
+crack = spectral_gain(crack, hp=3000.0, lp_order=2.0, pad=True)
+⋮----
+sub = sub_impulse(0.44, 90, 38, 0.11, 0.002)
+out = add_at(out, sub, 0.0, 0.0)
+f = sweep_freq(2800.0, 700.0, int(0.30 * SR), "exp")
+wh = osc(f, int(0.30 * SR), "saw") * exp_env(int(0.30 * SR), 0.085, 0.002)
+wh = spectral_gain(wh, lp=5200.0, hp=900.0, lp_order=2.0, hp_order=2.0, pad=True)
+wh = delay_copy(wh, 0.060, -9.0, repeats=2)
+out = add_at(out, wh, 0.015, -7.0)
+⋮----
+# inferno 0.34 s
+n = int(0.34 * SR)
+⋮----
+rng = np.random.default_rng(SEED + 14)
+whoosh = synth_noise(n, "brown", rng=rng)
+whoosh = spectral_gain(whoosh, lp=1400.0, hp=120.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+env = np.minimum(1.0, t / 0.012) * np.exp(-t / 0.13)
+⋮----
+out = add_at(out, sub_impulse(0.33, 70, 34, 0.10), 0.0, -3.5)
+# embers: random filtered bursts 1-3 kHz
+⋮----
+s = float(rng.uniform(0.005, 0.26))
+ln = int(rng.uniform(0.004, 0.018) * SR)
+burst = rng.standard_normal(ln).astype(np.float32)
+burst = spectral_gain(burst, lp=3200.0, hp=1000.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+out = add_at(out, burst, s, -4.0)
+breath = synth_noise(n, "pink", seed_offset=114)
+breath = spectral_gain(breath, lp=2000.0, hp=400.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+# cryo 0.28 s
+n = int(0.28 * SR)
+⋮----
+shard = pitch_shift(load_src("digital-audio", "highDown.wav"), 7)
+shard = spectral_gain(take(shard, 0.16), hp=1200.0, pad=True)
+out = add_at(out, fade(shard, 0.0004, 0.03), 0.0, -16.0)
+out = add_at(out, sub_impulse(0.27, 140, 60, 0.04), 0.0, 0.0)
+⋮----
+rng = np.random.default_rng(SEED + 15)
+frost = rng.standard_normal(n).astype(np.float32)
+frost = spectral_gain(frost, hp=4000.0, lp_order=2.0, pad=True)
+⋮----
+# arc 0.26 s
+n = int(0.26 * SR)
+⋮----
+zap = pitch_shift(load_src("digital-audio", "zap2.wav"), 2)
+zap = spectral_gain(take(zap, 0.15), hp=300.0, lp=9000.0, pad=True)
+out = add_at(out, fade(zap, 0.0003, 0.03), 0.0, -9.0)
+out = add_at(out, sub_impulse(0.25, 110, 50, 0.06), 0.0, -1.0)
+⋮----
+buzz = osc(100.0, n, "saw") * (0.55 + 0.45 * np.sin(2 * math.pi * 37.0 * t))
+buzz = spectral_gain(buzz, lp=2600.0, hp=90.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+rng = np.random.default_rng(SEED + 16)
+⋮----
+s = float(rng.uniform(0.0, 0.18))
+ln = int(rng.uniform(0.006, 0.022) * SR)
+b = rng.standard_normal(ln).astype(np.float32)
+b = spectral_gain(b, lp=5200.0, hp=1800.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+out = add_at(out, b, s, -6.0)
+⋮----
+# Impacts, UI, extra cues
+⋮----
+def build_impacts() -> None
+⋮----
+# hit 0.18
+n = int(0.18 * SR)
+⋮----
+smp = pitch_shift(load_src("impact-sounds", "impactPunch_medium_000.wav"), -1.0)
+smp = spectral_gain(take(smp, 0.16), hp=90.0, lp=6500.0, pad=True)
+out = add_at(out, fade(smp, 0.0005, 0.03), 0.0, -3.0)
+out = add_at(out, sub_impulse(0.17, 92, 52, 0.040), 0.0, -1.0)
+rng = np.random.default_rng(SEED + 21)
+click = rng.standard_normal(n).astype(np.float32)
+click = spectral_gain(click, lp=6000.0, hp=1500.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+# critical 0.26
+⋮----
+smp = pitch_shift(load_src("impact-sounds", "impactMetal_medium_000.wav"), 2.0)
+smp = spectral_gain(take(smp, 0.22), hp=150.0, lp=9000.0, pad=True)
+out = add_at(out, fade(smp, 0.0005, 0.04), 0.0, -5.0)
+out = add_at(out, sub_impulse(0.24, 110, 48, 0.055), 0.0, -2.0)
+⋮----
+ping = np.sin(2 * math.pi * 2400.0 * t) * np.exp(-t / 0.035) * 0.24
+⋮----
+rng = np.random.default_rng(SEED + 22)
+air = rng.standard_normal(n).astype(np.float32)
+air = spectral_gain(air, hp=2200.0, lp=9000.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+# kill 0.38
+n = int(0.38 * SR)
+⋮----
+smp = pitch_shift(load_src("impact-sounds", "impactPunch_heavy_000.wav"), -3.0)
+smp = spectral_gain(take(smp, 0.30), hp=70.0, lp=7000.0, pad=True)
+out = add_at(out, fade(smp, 0.0006, 0.06), 0.0, -4.0)
+out = add_at(out, sub_impulse(0.35, 84, 40, 0.09), 0.0, -2.0)
+rng = np.random.default_rng(SEED + 23)
+⋮----
+whoosh = spectral_gain(whoosh, lp=1800.0, hp=180.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+# boss 0.62
+n = int(0.62 * SR)
+⋮----
+smp = pitch_shift(load_src("impact-sounds", "impactPlate_heavy_000.wav"), -6.0)
+smp = spectral_gain(take(smp, 0.55), hp=50.0, lp=6000.0, pad=True)
+out = add_at(out, fade(smp, 0.0008, 0.08), 0.0, -6.0)
+out = add_at(out, sub_impulse(0.60, 55, 30, 0.16, 0.002), 0.0, -1.5)
+rng = np.random.default_rng(SEED + 24)
+rumble = rng.standard_normal(n).astype(np.float32)
+rumble = spectral_gain(rumble, lp=220.0, hp=30.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+out = out + reverb_mono(out, 0.5, 0.5, -10.0, SEED + 240)
+⋮----
+# extra: boss_slam 0.70
+n = int(0.70 * SR)
+⋮----
+smp = pitch_shift(load_src("impact-sounds", "impactPlate_heavy_000.wav"), -8.0)
+smp = spectral_gain(take(smp, 0.62), hp=45.0, lp=5200.0, pad=True)
+out = add_at(out, fade(smp, 0.0008, 0.09), 0.0, -5.0)
+out = add_at(out, sub_impulse(0.68, 70, 30, 0.18, 0.002), 0.0, -1.0)
+rng = np.random.default_rng(SEED + 25)
+debris = rng.standard_normal(n).astype(np.float32)
+debris = spectral_gain(debris, lp=3500.0, hp=400.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+out = out + reverb_mono(out, 0.45, 0.45, -11.0, SEED + 250)
+⋮----
+# extra: enemy_charge 0.45
+n = int(0.45 * SR)
+f = sweep_freq(72.0, 118.0, n, "exp")
+growl = osc(f, n, "saw") * (0.65 + 0.35 * np.sin(2 * math.pi * 21.0 * np.arange(n) / SR))
+growl = spectral_gain(growl, lp=900.0, hp=55.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+scrape = pitch_shift(load_src("rpg-audio", "creak1.wav"), -4.0)
+scrape = spectral_gain(take(scrape, 0.38), hp=250.0, lp=4200.0, pad=True)
+rng = np.random.default_rng(SEED + 26)
+hiss = synth_noise(n, "pink", rng=rng)
+hiss = spectral_gain(hiss, hp=700.0, lp=3800.0, lp_order=2.0, hp_order=2.0, pad=True) * exp_env(n, 0.16, 0.04) * 0.30
+out = growl + hiss
+out = add_at(out, fade(scrape, 0.002, 0.05), 0.02, -7.0)
+⋮----
+# extra: ui_hit_player 0.30
+n = int(0.30 * SR)
+⋮----
+smp = pitch_shift(load_src("impact-sounds", "impactPunch_medium_000.wav"), -3.0)
+smp = spectral_gain(take(smp, 0.27), hp=70.0, lp=5000.0, pad=True)
+out = add_at(out, fade(smp, 0.0006, 0.05), 0.0, -4.0)
+out = add_at(out, sub_impulse(0.28, 96, 48, 0.065), 0.0, -1.0)
+rng = np.random.default_rng(SEED + 27)
+cloth = synth_noise(n, "pink", rng=rng)
+cloth = spectral_gain(cloth, hp=400.0, lp=2800.0, lp_order=2.0, hp_order=2.0, pad=True) * exp_env(n, 0.045, 0.003) * 0.25
+⋮----
+# bonus cues (34-file production pack)
+# ui_xp_collect 0.28
+⋮----
+note = spectral_gain(take(load_note("arp", 86), 0.25), hp=800.0, pad=True)
+out = add_at(out, fade(note, 0.001, 0.05), 0.0, -6.0)
+clk = pitch_shift(load_src("ui-audio", "click1.wav"), 3.0)
+out = add_at(out, fade(take(clk, 0.08), 0.0005, 0.02), 0.0, -14.0)
+⋮----
+# enemy_growl 0.55
+n = int(0.55 * SR)
+f = sweep_freq(110.0, 62.0, n, "exp")
+growl = osc(f, n, "saw") * (0.6 + 0.4 * np.sin(2 * math.pi * 17.0 * np.arange(n) / SR))
+growl = spectral_gain(growl, lp=1100.0, hp=45.0, lp_order=2.0, hp_order=2.0, pad=True) * exp_env(n, 0.24, 0.04)
+rng = np.random.default_rng(SEED + 28)
+throat = synth_noise(n, "pink", rng=rng)
+throat = spectral_gain(throat, hp=300.0, lp=2600.0, lp_order=2.0, hp_order=2.0, pad=True) * exp_env(n, 0.20, 0.05) * 0.38
+⋮----
+# boss_roar 1.40
+n = int(1.40 * SR)
+f = sweep_freq(88.0, 38.0, n, "exp")
+roar = osc(f, n, "saw") + 0.5 * osc(f * 1.5, n, "saw")
+roar = spectral_gain(roar, lp=900.0, hp=30.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+scream = pitch_shift(load_src("sci-fi-sounds", "forceField_000.wav"), -7.0)
+scream = spectral_gain(take(scream, 1.1), hp=180.0, lp=4800.0, pad=True)
+rng = np.random.default_rng(SEED + 29)
+grit = synth_noise(n, "brown", rng=rng)
+grit = spectral_gain(grit, lp=1200.0, hp=90.0, lp_order=2.0, hp_order=2.0, pad=True) * exp_env(n, 0.35, 0.02) * 0.55
+out = roar.astype(np.float32) * 0.55 + grit
+out = add_at(out, fade(scream, 0.004, 0.15), 0.05, -8.0)
+out = add_at(out, sub_impulse(1.2, 60, 28, 0.35, 0.004), 0.0, -2.0)
+out = out + reverb_mono(out, 1.0, 1.0, -10.0, SEED + 290)
+⋮----
+# ui_sector_clear 0.80
+n = int(0.80 * SR)
+⋮----
+nt = spectral_gain(take(load_note("arp", midi), 0.42), hp=450.0, pad=True)
+out = add_at(out, fade(nt, 0.002, 0.08), off, -8.0 - i * 0.5)
+rng = np.random.default_rng(SEED + 30)
+sh = rng.standard_normal(n).astype(np.float32)
+sh = spectral_gain(sh, hp=5000.0, lp_order=2.0, pad=True) * exp_env(n, 0.22, 0.02) * 0.18
+⋮----
+def build_ui() -> None
+⋮----
+# level_up 0.90
+n = int(0.90 * SR)
+⋮----
+nt = spectral_gain(take(load_note("arp", midi), 0.55), hp=320.0, pad=True)
+out = add_at(out, fade(nt, 0.001, 0.10), i * 0.11, -5.0 - i * 0.5)
+⋮----
+shimmer = (np.sin(2 * math.pi * 3520.0 * t) + 0.6 * np.sin(2 * math.pi * 5280.0 * t + 0.4)) * np.exp(-t / 0.30) * 0.09
+rng = np.random.default_rng(SEED + 31)
+⋮----
+air = spectral_gain(air, hp=6000.0, lp_order=2.0, pad=True) * exp_env(n, 0.28, 0.03) * 0.14
+⋮----
+# upgrade_confirm 0.45
+⋮----
+clunk = pitch_shift(load_src("rpg-audio", "metalClick.wav"), -2.0)
+clunk = spectral_gain(take(clunk, 0.22), hp=120.0, lp=7500.0, pad=True)
+out = add_at(out, fade(clunk, 0.0004, 0.04), 0.0, -7.0)
+⋮----
+out = add_at(out, sub_impulse(0.4, 180, 90, 0.05), 0.0, -8.0)
+⋮----
+# pause_toggle 0.16
+n = int(0.16 * SR)
+⋮----
+sw = pitch_shift(load_src("interface-sounds", "toggle_001.wav"), 1.0)
+sw = spectral_gain(take(sw, 0.13), hp=150.0, lp=8500.0, pad=True)
+out = add_at(out, fade(sw, 0.0004, 0.03), 0.0, -10.0)
+⋮----
+# game_over 1.90
+n = int(1.90 * SR)
+⋮----
+imp = pitch_shift(load_src("impact-sounds", "impactSoft_heavy_000.wav"), -6.0)
+imp = spectral_gain(take(imp, 1.1), hp=45.0, lp=3800.0, pad=True)
+out = add_at(out, fade(imp, 0.001, 0.20), 0.0, -5.0)
+f = sweep_freq(230.0, 42.0, int(1.6 * SR), "exp")
+fall = osc(f, int(1.6 * SR), "saw") + 0.4 * osc(f * 0.5, int(1.6 * SR), "sine")
+fall = spectral_gain(fall, lp=850.0, hp=35.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+out = add_at(out, fall.astype(np.float32), 0.03, -9.0)
+out = add_at(out, sub_impulse(1.7, 62, 28, 0.65, 0.004), 0.0, -1.0)
+rng = np.random.default_rng(SEED + 32)
+⋮----
+rumble = spectral_gain(rumble, lp=320.0, hp=35.0, lp_order=2.0, hp_order=2.0, pad=True) * exp_env(n, 0.55, 0.04) * 0.26
+⋮----
+out = out + reverb_mono(out, 0.9, 0.9, -14.0, SEED + 320)
+⋮----
+# dash 0.32
+n = int(0.32 * SR)
+rng = np.random.default_rng(SEED + 33)
+wh = rng.standard_normal(n).astype(np.float32)
+wh = spectral_gain(wh, lp=3500.0, hp=250.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+f = sweep_freq(1400.0, 320.0, n, "exp")
+tone = osc(f, n, "saw") * exp_env(n, 0.06, 0.004)
+tone = spectral_gain(tone, lp=1800.0, hp=150.0, lp_order=2.0, hp_order=2.0, pad=True)
+out = wh * 0.8 + tone.astype(np.float32) * 0.22
+out = add_at(out, sub_impulse(0.30, 105, 46, 0.07), 0.0, -3.0)
+⋮----
+# medkit 0.55
+⋮----
+rng = np.random.default_rng(SEED + 34)
+breath = rng.standard_normal(n).astype(np.float32)
+breath = spectral_gain(breath, lp=4200.0, hp=450.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+tt = np.arange(int(0.3 * SR), dtype=np.float32) / SR
+bell = (np.sin(2 * math.pi * fq * tt) + 0.35 * np.sin(2 * math.pi * fq * 2.0 * tt) + 0.15 * np.sin(2 * math.pi * fq * 3.02 * tt)) * np.exp(-tt / 0.11)
+out = add_at(out, fade(bell.astype(np.float32), 0.001, 0.04), off, -11.0)
+click = pitch_shift(load_src("interface-sounds", "confirmation_001.wav"), 2.0)
+out = add_at(out, fade(take(click, 0.2), 0.0005, 0.04), 0.0, -17.0)
+⋮----
+# chain 0.40
+⋮----
+met = pitch_shift(load_src("rpg-audio", "metalPot1.wav"), 5.0)
+met = spectral_gain(take(met, 0.28), hp=400.0, lp=9000.0, pad=True)
+out = add_at(out, fade(met, 0.0005, 0.06), 0.0, -9.0)
+⋮----
+# hazard_warning 0.90
+⋮----
+ln = int(0.42 * SR)
+tt = np.arange(ln, dtype=np.float32) / SR
+beep = (np.sin(2 * math.pi * fq * tt) + 0.4 * np.sin(2 * math.pi * fq * 2.0 * tt) + 0.2 * np.sin(2 * math.pi * fq * 3.0 * tt))
+env = np.minimum(1.0, tt / 0.008) * np.exp(-tt / 0.18)
+beep = spectral_gain((beep * env).astype(np.float32), lp=4200.0, hp=220.0, lp_order=2.0, hp_order=2.0, pad=True)
+out = add_at(out, beep, start, -11.0)
+echo = delay_copy(beep, 0.12, -9.0, repeats=2)
+out = add_at(out, echo, start, -16.0)
+clk = pitch_shift(load_src("interface-sounds", "click_001.wav"), -1.0)
+out = add_at(out, fade(take(clk, 0.1), 0.0004, 0.03), 0.0, -18.0)
+⋮----
+# hazard_blast 0.65
+n = int(0.65 * SR)
+⋮----
+rumble = (np.sin(2 * math.pi * 45.0 * t) + 0.6 * np.sin(2 * math.pi * 90.0 * t + 0.3)) * exp_env(n, 0.22, 0.004)
+⋮----
+ex = pitch_shift(load_src("sci-fi-sounds", "explosionCrunch_000.wav"), -2.0)
+ex = spectral_gain(take(ex, 0.55), hp=60.0, lp=5200.0, pad=True)
+out = add_at(out, fade(ex, 0.001, 0.10), 0.0, -6.0)
+out = add_at(out, sub_impulse(0.6, 80, 32, 0.16, 0.002), 0.0, -2.0)
+rng = np.random.default_rng(SEED + 35)
+crackle = rng.standard_normal(n).astype(np.float32)
+crackle = spectral_gain(crackle, lp=4800.0, hp=900.0, lp_order=2.0, hp_order=2.0, pad=True) * exp_env(n, 0.15, 0.004) * 0.3
+⋮----
+# surge 1.20
+n = int(1.20 * SR)
+⋮----
+f = sweep_freq(140.0, 280.0, n, "exp")
+horn = osc(f, n, "saw") + 0.5 * osc(f * 0.5, n, "square") + 0.25 * osc(f * 1.5, n, "saw")
+horn = spectral_gain(horn, lp=1500.0, hp=55.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+env = np.minimum(1.0, t / 0.12) * np.minimum(1.0, (1.20 - t) / 0.35)
+⋮----
+growl = osc(f * 0.5, n, "saw") * (0.6 + 0.4 * np.sin(2 * math.pi * 5.5 * t))
+growl = spectral_gain(growl, lp=520.0, hp=35.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+rng = np.random.default_rng(SEED + 36)
+riser = rng.standard_normal(n).astype(np.float32)
+riser = spectral_gain(riser, hp=600.0, lp=6000.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+out = add_at(out, sub_impulse(1.1, 75, 36, 0.4, 0.01), 0.0, -3.0)
+⋮----
+# Music (96 BPM, D Phrygian, 40.000 s, two synchronized layers)
+⋮----
+CHORDS = [
+⋮----
+# (pad notes, arp notes, bass root, brass notes)
+([50, 53, 57], [62, 65, 69, 74, 77, 81], 38, [50, 53, 57]),      # Dm: D F A
+([46, 50, 53], [58, 62, 65, 70, 74, 77], 34, [46, 50, 53]),      # Bb: Bb D F
+([55, 58, 62], [55, 58, 62, 67, 70, 74], 43, [55, 58, 62]),      # Gm: G Bb D
+([45, 49, 52], [57, 61, 64, 69, 73, 76], 33, [45, 49, 52]),      # A: A C# E
+⋮----
+def _new_music_buf() -> np.ndarray
+⋮----
+def _rms_norm_stem(stem: np.ndarray, target_peak_db: float) -> np.ndarray
+⋮----
+"""Normalize a stem by peak level so sparse transients cannot blow up the bus."""
+pk = peak(stem)
+⋮----
+def _make_kick_music() -> np.ndarray
+⋮----
+def _make_snare_clank() -> np.ndarray
+⋮----
+smp = pitch_shift(load_src("impact-sounds", "impactMetal_heavy_000.wav"), -3.0)
+smp = spectral_gain(take(smp, 0.32), hp=160.0, lp=6800.0, pad=True)
+rng = np.random.default_rng(SEED + 300)
+noise = rng.standard_normal(n).astype(np.float32)
+noise = spectral_gain(noise, hp=900.0, lp=5200.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+body = np.sin(2 * math.pi * 170.0 * t) * exp_env(n, 0.035, 0.001) * 0.25
+out = smp * 0.8 + noise + body.astype(np.float32)
+⋮----
+def _build_run_layer() -> np.ndarray
+⋮----
+kick_smp = _make_kick_music()
+snare_smp = _make_snare_clank()
+hat_smp = normalize_peak(hat_hit(0.06, 7600.0, 0.030, 301), -9.0)
+hat_open = normalize_peak(hat_hit(0.14, 6800.0, 0.095, 302), -10.0)
+⋮----
+kick_stem = _new_music_buf()
+⋮----
+t0 = bar * BAR + beat * BEAT
+g = 0.0 if beat == 0 else -1.6
+⋮----
+snare_stem = _new_music_buf()
+⋮----
+g = -1.0 if bar in (8, 9) else 0.0
+⋮----
+# fill at end of bar 16
+⋮----
+hat_stem = _new_music_buf()
+⋮----
+t0 = bar * BAR + step * BEAT / 4
+⋮----
+g = -5.0 if step % 4 == 2 else -8.0
+⋮----
+# Bass: soundfont Synth Bass 1, 8th-note groove, lowpass, sidechain
+bass_stem = _new_music_buf()
+pattern = [0, 0, 12, 0, 0, 7, 0, 12]
+⋮----
+root = CHORDS[bar % 4][2]
+cutoff = 220.0 + 55.0 * ((bar % 4))
+⋮----
+midi = int(np.clip(root + semi, 33, 57))
+note = load_note("bass", midi)
+note = take(note, 0.31)
+note = fade(note, 0.002, 0.06)
+note = spectral_gain(note, lp=cutoff * 1.6, hp=32.0, lp_order=2.0, hp_order=2.0, pad=True)
+t0 = bar * BAR + i * BEAT / 2
+vel = -6.0 if i in (0, 4) else -8.5
+⋮----
+# sidechain kick (-3 dB)
+side = np.ones(N_MUSIC, dtype=np.float32)
+tt = np.arange(int(0.22 * SR), dtype=np.float32) / SR
+duck = 1.0 - 0.70 * np.exp(-tt / 0.075)
+⋮----
+s = int(round((bar * BAR + beat * BEAT) * SR)) % N_MUSIC
+idx = (s + np.arange(len(duck))) % N_MUSIC
+⋮----
+# Pad: Warm Pad chords, detuned +/-7 cents, stereo spread, bars 5-16 prominent
+pad_dry = _new_music_buf()
+⋮----
+notes = CHORDS[bar % 4][0]
+bar_gain = -8.0 if bar < 4 else (-4.0 if bar < 8 else 0.0)
+⋮----
+base = load_note("pad", midi)
+⋮----
+nt = pitch_shift(base, det)
+nt = take(nt, BAR + 0.35)
+nt = fade(nt, 0.12, 0.30)
+⋮----
+# Arp: Crystal plucks 16ths on off-beats from bar 5
+arp_dry = _new_music_buf()
+⋮----
+arp_notes = CHORDS[bar % 4][1]
+⋮----
+midi = arp_notes[(step // 2 + bar) % len(arp_notes)]
+nt = load_note("arp", midi)
+nt = take(nt, 0.28)
+nt = fade(nt, 0.001, 0.08)
+nt = spectral_gain(nt, hp=320.0, lp=9500.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+g = -3.0 if step % 4 == 1 else -6.0
+⋮----
+arp_delay = np.zeros_like(arp_dry)
+d = int(round(0.46875 * SR))
+⋮----
+arp_dry = arp_dry + arp_delay
+⋮----
+# Lead motif bars 9-12
+lead_dry = _new_music_buf()
+motif = [74, 77, 75, 74, 69, 72, 70, 69]
+⋮----
+nt = load_note("lead", midi)
+nt = take(nt, 1.10)
+nt = fade(nt, 0.015, 0.12)
+nt = spectral_gain(nt, hp=220.0, lp=6200.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+lead_echo = np.zeros_like(lead_dry)
+de = int(round(3 * BEAT / 4 * SR))
+⋮----
+lead_dry = lead_dry + lead_echo
+⋮----
+# Texture bed
+rng = np.random.default_rng(SEED + 310)
+tex_l = synth_noise(N_MUSIC, "pink", rng=rng)
+tex_r = synth_noise(N_MUSIC, "pink", rng=np.random.default_rng(SEED + 311))
+tex = np.stack([tex_l, tex_r], axis=1)
+tex = np.fft.irfft(np.fft.rfft(tex, axis=0) * (
+# circle-safe band filter
+freqs = np.fft.rfftfreq(N_MUSIC, 1.0 / SR)
+g = 1.0 / np.sqrt(1.0 + (freqs / 2400.0) ** 4) * 1.0 / np.sqrt(1.0 + (180.0 / np.maximum(freqs, 1e-6)) ** 4)
+tex = np.fft.irfft(np.fft.rfft(tex, axis=0) * g[:, None], n=N_MUSIC, axis=0).astype(np.float32)
+t = np.arange(N_MUSIC, dtype=np.float32) / SR
+mod = 0.65 + 0.25 * np.sin(2 * math.pi * t / 10.0) + 0.10 * np.sin(2 * math.pi * t / 2.5 + 0.8)
+⋮----
+# Risers into bar 13 and loop end (bars 13-16 build)
+riser = np.zeros((N_MUSIC, 2), dtype=np.float32)
+⋮----
+t_end = target_bar * BAR
+ln = int(1.6 * SR)
+rr = np.random.default_rng(SEED + 320 + target_bar)
+nz = rr.standard_normal(ln).astype(np.float32)
+nz = spectral_gain(nz, hp=350.0, lp=5200.0, lp_order=2.0, hp_order=2.0, pad=True)
+tt = np.linspace(0.0, 1.0, ln, dtype=np.float32)
+⋮----
+stems = [
+mix = _new_music_buf()
+⋮----
+stem = _rms_norm_stem(stem, target)
+⋮----
+wet = reverb_stereo(stem, 0.9, 0.9, -16.0, SEED + 330 + len(name), cyclic=True)
+stem = stem + wet
+⋮----
+def _build_pressure_layer() -> np.ndarray
+⋮----
+kick_smp = normalize_peak(kick_hit(175.0, 44.0, 0.14, 0.40, 0.42), -3.0)
+clank_smp = pitch_shift(load_src("sci-fi-sounds", "impactMetal_000.wav"), 3.0)
+clank_smp = normalize_peak(fade(spectral_gain(take(clank_smp, 0.22), hp=450.0, lp=8500.0, pad=True), 0.0004, 0.04), -6.0)
+hat_smp = normalize_peak(hat_hit(0.045, 8600.0, 0.020, 303), -10.0)
+shaker_smp = normalize_peak(hat_hit(0.085, 5600.0, 0.045, 304), -11.0)
+⋮----
+# industrial off-beat clank
+⋮----
+# Saturated bass one octave above run
+⋮----
+root = CHORDS[bar % 4][2] + 12
+⋮----
+note = take(note, 0.26)
+note = fade(note, 0.002, 0.05)
+note = spectral_gain(note, lp=620.0, hp=55.0, lp_order=2.0, hp_order=2.0, pad=True)
+note = saturate(note * 1.6, 1.5)
+⋮----
+vel = -4.0 if i in (0, 4) else -7.0
+⋮----
+lfo = (0.72 + 0.28 * np.sin(2 * math.pi * (1.0 / BEAT * 2) * t)).astype(np.float32)
+⋮----
+# sidechain
+⋮----
+tt = np.arange(int(0.20 * SR), dtype=np.float32) / SR
+duck = 1.0 - 0.65 * np.exp(-tt / 0.065)
+⋮----
+# Brass stabs on chord changes and syncopations
+brass_stem = _new_music_buf()
+⋮----
+chord = CHORDS[bar % 4][3]
+hits = [(0.0, 0.42, 0.0), (1.5, 0.32, -5.0), (2.5, 0.28, -6.0), (3.5, 0.22, -7.0)]
+⋮----
+nt = load_note("brass", midi)
+nt = take(nt, gate)
+nt = fade(nt, 0.006, 0.06)
+nt = spectral_gain(nt, hp=95.0, lp=3400.0, lp_order=2.0, hp_order=2.0, pad=True)
+t0 = bar * BAR + b_off * BEAT
+⋮----
+# Distant two-tone alarm every 2 bars (660/880 Hz)
+alarm_stem = _new_music_buf()
+⋮----
+ln = int(0.55 * SR)
+⋮----
+tone = np.sin(2 * math.pi * fq * tt) + 0.35 * np.sin(2 * math.pi * fq * 2.0 * tt) + 0.15 * np.sin(2 * math.pi * fq * 3.0 * tt)
+tone = spectral_gain(tone.astype(np.float32), lp=1700.0, hp=350.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+# Noise risers 1.5 s before bars 5/9/13 and loop end
+⋮----
+ln = int(1.5 * SR)
+rr = np.random.default_rng(SEED + 340 + target_bar)
+⋮----
+nz = spectral_gain(nz, hp=500.0, lp=6500.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+wet = reverb_stereo(stem, 0.9, 0.9, -16.0, SEED + 360, cyclic=True)
+⋮----
+def build_music() -> None
+⋮----
+run = master_stereo(_build_run_layer(), MUSIC_LUFS, MUSIC_TP_DB)
+⋮----
+pressure = master_stereo(_build_pressure_layer(), MUSIC_LUFS, MUSIC_TP_DB)
+⋮----
+# report combined headroom at gameplay faders (-18 dB run, -14 dB pressure)
+combo = run * db_to_gain(-18.0) + pressure * db_to_gain(-14.0)
+⋮----
+# Boss stinger + ambience loops
+⋮----
+def build_boss_stinger() -> None
+⋮----
+seconds = 2.8
+n = int(seconds * SR)
+out = np.zeros((n, 2), dtype=np.float32)
+⋮----
+# sub impact 42 Hz
+sub = sub_impulse(seconds, 120, 42, 0.75, 0.003)
+⋮----
+# low brass D1/A1 via soundfont brass (D2/A2) + saw low octave
+⋮----
+nt = load_note("bass", midi)
+nt = take(nt, 2.1)
+nt = fade(nt, 0.01, 0.5)
+nt = spectral_gain(nt, hp=30.0, lp=520.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+saw = osc(36.71, n, "saw") + 0.55 * osc(55.0, n, "saw")
+saw = spectral_gain(saw, lp=420.0, hp=28.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+# metallic scream CC0 pitched -5
+scream = pitch_shift(load_src("impact-sounds", "impactBell_heavy_000.wav"), -5.0)
+scream = pitch_shift(scream, 0.0)
+scream = spectral_gain(take(scream, 2.4), hp=120.0, lp=5200.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+screen2 = pitch_shift(load_src("sci-fi-sounds", "forceField_000.wav"), -5.0)
+screen2 = spectral_gain(take(screen2, 2.3), hp=150.0, lp=4200.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+# riser
+rng = np.random.default_rng(SEED + 400)
+ln = int(1.2 * SR)
+ris = rng.standard_normal(ln).astype(np.float32)
+ris = spectral_gain(ris, hp=300.0, lp=5000.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+# 1.4 s reverb
+wet = reverb_stereo(out, 1.4, 1.4, -12.0, SEED + 401)
+out = out + wet
+⋮----
+def _ambience_loop(name: str, kind: str, seed: int) -> None
+⋮----
+seconds = 24.0
+⋮----
+L = np.zeros(n, dtype=np.float32)
+R = np.zeros(n, dtype=np.float32)
+⋮----
+def add_st(sig: np.ndarray, start: float, gain_db: float, pan: float) -> None
+⋮----
+st = ensure_stereo(sig, pan)
+⋮----
+def circ_noise(seed_off: int, color: str, hp: float | None, lp: float | None) -> np.ndarray
+⋮----
+rng = np.random.default_rng(seed + seed_off)
+⋮----
+out = np.fft.irfft(spec * g, n=n).astype(np.float32)
+⋮----
+# stereo decorrelated base noises
+base_l = circ_noise(1, "brown" if kind in ("quarantine_yard", "cinder_foundry") else "pink", 30.0, 900.0)
+base_r = circ_noise(2, "brown" if kind in ("quarantine_yard", "cinder_foundry") else "pink", 30.0, 900.0)
+⋮----
+wind = 0.55 + 0.25 * np.sin(2 * math.pi * t / 12.0) + 0.20 * np.sin(2 * math.pi * t / 6.0 + 1.1)
+⋮----
+# gusts
+gust = circ_noise(3, "pink", 180.0, 1500.0)
+⋮----
+# droplets
+rng = np.random.default_rng(seed + 20)
+⋮----
+ln = int(rng.uniform(0.03, 0.07) * SR)
+⋮----
+fq = float(rng.uniform(1400.0, 3600.0))
+drop = np.sin(2 * math.pi * fq * tt * (1.0 - 0.15 * tt / (ln / SR))) * np.exp(-tt / 0.012)
+drop = fade(drop.astype(np.float32), 0.0006, 0.01)
+⋮----
+# distant gate creak
+creak = pitch_shift(load_src("rpg-audio", "creak1.wav"), -5.0)
+creak = fade(spectral_gain(take(creak, 1.2), hp=180.0, lp=2400.0, pad=True), 0.05, 0.2)
+⋮----
+rumble = 0.7 + 0.3 * np.sin(2 * math.pi * t / 6.0)
+⋮----
+# furnace roar band
+roar = circ_noise(3, "brown", 40.0, 220.0)
+⋮----
+# fire crackles
+rng = np.random.default_rng(seed + 30)
+⋮----
+ln = int(rng.uniform(0.004, 0.02) * SR)
+⋮----
+b = spectral_gain(b, hp=800.0, lp=3600.0, lp_order=2.0, hp_order=2.0, pad=True) * np.hanning(ln).astype(np.float32)
+⋮----
+# industrial bell every 8 s
+bell = pitch_shift(load_src("impact-sounds", "impactBell_heavy_000.wav"), -6.0)
+bell = fade(spectral_gain(take(bell, 2.0), hp=100.0, lp=2600.0, pad=True), 0.01, 0.5)
+⋮----
+hum = np.sin(2 * math.pi * 50.0 * t) * 0.8 + 0.4 * np.sin(2 * math.pi * 100.0 * t + 0.3) + 0.25 * np.sin(2 * math.pi * 150.0 * t + 0.7)
+⋮----
+# liquid bubbling
+rng = np.random.default_rng(seed + 40)
+⋮----
+ln = int(rng.uniform(0.05, 0.16) * SR)
+⋮----
+fq = float(rng.uniform(180.0, 520.0))
+f = fq * (1.0 + 0.8 * tt / (ln / SR))
+bub = np.sin(2 * math.pi * np.cumsum(f) / SR) * np.sin(math.pi * tt / (ln / SR))
+⋮----
+# pulse every 1 s
+⋮----
+ln = int(0.35 * SR)
+⋮----
+pulse = (np.sin(2 * math.pi * 58.0 * tt) + 0.4 * np.sin(2 * math.pi * 116.0 * tt)) * np.exp(-tt / 0.12)
+⋮----
+# mechanical electrical chirps
+chirp = pitch_shift(load_src("sci-fi-sounds", "forceField_000.wav"), -3.0)
+chirp = fade(spectral_gain(take(chirp, 1.1), hp=250.0, lp=2200.0, pad=True), 0.05, 0.3)
+⋮----
+# rain
+rain_l = circ_noise(5, "white", 1800.0, 8500.0)
+rain_r = circ_noise(6, "white", 1800.0, 8500.0)
+rainmod = 0.75 + 0.25 * np.sin(2 * math.pi * t / 8.0 + 0.2)
+⋮----
+# underground wave swells
+swell = 0.5 + 0.5 * np.sin(2 * math.pi * t / 12.0 - 1.0)
+⋮----
+# radio static bursts
+rng = np.random.default_rng(seed + 50)
+⋮----
+ln = int(rng.uniform(0.6, 1.2) * SR)
+st = rng.standard_normal(ln).astype(np.float32)
+st = spectral_gain(st, hp=700.0, lp=3200.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+# distant computer noise
+comp = pitch_shift(load_src("sci-fi-sounds", "computerNoise_000.wav"), -4.0)
+comp = fade(spectral_gain(take(comp, 1.0), hp=150.0, lp=1800.0, pad=True), 0.05, 0.3)
+⋮----
+y = np.stack([L, R], axis=1)
+⋮----
+def build_ambience() -> None
+⋮----
+# Entry point
+⋮----
+def main() -> None
+⋮----
+produced = sorted(p.name for p in OUT.glob("*.wav"))
+```
+
+## File: audio/render_soundfont_stems.py
+```python
+#!/usr/bin/env python3
+"""Render deterministic melodic note stems from GeneralUser GS using tinysoundfont.
+
+This is an offline authoring tool (not needed by the CI generator): it bakes a
+small set of mono note sources into art_sources/audio/soundfont/ so that
+generate_deadline_zero_audio.py can sequence sampled melodic layers using only
+stdlib wave + numpy.
+
+Usage:
+    /opt/data/venvs/audio/bin/python tools/audio/render_soundfont_stems.py \
+        --sf2 /opt/data/tools/sf2/GeneralUser-GS.sf2
+"""
+⋮----
+SR = 24_000
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "art_sources" / "audio" / "soundfont"
+⋮----
+# name -> (preset 0-based, midi_start, midi_end, hold_s, release_s, peak)
+INSTRUMENTS = {
+⋮----
+"bass": (38, 33, 57, 0.60, 0.55, 0.78),   # Synth Bass 1
+"pad": (89, 45, 65, 2.00, 0.90, 0.70),    # Warm Pad
+"arp": (98, 55, 86, 0.28, 0.70, 0.72),    # Crystal
+"lead": (81, 67, 81, 0.95, 0.60, 0.72),   # Saw Lead
+"brass": (62, 45, 64, 0.45, 0.65, 0.72),  # Synth Brass 1
+⋮----
+def save_mono(path: Path, samples: np.ndarray) -> None
+⋮----
+peak = float(np.max(np.abs(samples))) + 1e-9
+pcm = np.clip(samples / peak * 0.78, -0.999, 0.999)
+pcm16 = (pcm * 32767.0).astype("<i2")
+⋮----
+def render(sf2: Path) -> None
+⋮----
+synth = tinysoundfont.Synth(gain=0.0, samplerate=SR)
+sfid = synth.sfload(str(sf2))
+⋮----
+hold = np.frombuffer(synth.generate(int(hold_s * SR)), dtype=np.float32).reshape(-1, 2)
+⋮----
+rel = np.frombuffer(synth.generate(int(release_s * SR)), dtype=np.float32).reshape(-1, 2)
+mono = np.concatenate([hold, rel], axis=0).mean(axis=1).astype(np.float32)
+# Gentle edge fades so sequenced notes never click.
+a = min(len(mono) // 4, int(0.003 * SR))
+r = min(len(mono) // 4, int(0.03 * SR))
+⋮----
+p = float(np.max(np.abs(mono))) + 1e-9
+⋮----
+parser = argparse.ArgumentParser()
+⋮----
+args = parser.parse_args()
 ```
 
 ## File: blender/add_rex_rifle.py
@@ -556,6 +1724,541 @@ rot = direction.to_track_quat("X", "Z").to_matrix().to_4x4()
 desired = rot
 ⋮----
 grip_error = (rifle.matrix_world.translation - desired.translation).length
+```
+
+## File: blender/build_arena_kit.py
+```python
+#!/usr/bin/env python3
+"""Author modular arena kit GLBs for DEADLINE ZERO."""
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+OUT_ARENA = ROOT / "godot/assets/generated/arena"
+OUT_HOME = ROOT / "godot/assets/generated/home"
+⋮----
+def export_group(out_dir, asset_id, parts, hooks, budget=12000)
+⋮----
+groups = {}
+⋮----
+mat = p.data.materials[0] if p.data.materials else None
+⋮----
+exported = list(hooks)
+⋮----
+name = f"{asset_id}_{mat.name.replace('M_', '')}" if mat else f"{asset_id}_Part"
+⋮----
+uniq = []
+⋮----
+tris = hs.tri_budget(uniq)
+⋮----
+def build_floor_plate()
+⋮----
+steel = hs.material("M_Steel_Arena", (0.16, 0.19, 0.21), 0.68, 0.50)
+dark = hs.material("M_Dark", (0.035, 0.045, 0.052), 0.35, 0.80)
+rust = hs.material("M_Rust_Heat", (0.26, 0.10, 0.045), 0.32, 0.80)
+hazard = hs.material("M_Hazard_Paint", (0.55, 0.24, 0.035), 0.25, 0.62)
+signal = hs.material("M_Signal_Arena", (0.04, 0.28, 0.36), 0.20, 0.5, (0.02, 0.20, 0.28), 0.9)
+parts = []
+⋮----
+def build_service_pylon()
+⋮----
+a = math.pi / 4 + i * math.pi / 2
+⋮----
+def build_overhead_gantry()
+⋮----
+x = side * 3.0
+⋮----
+# truss beam
+⋮----
+x = -2.80 + i * 0.70
+⋮----
+# walkway
+⋮----
+# hoist + lamps
+⋮----
+def build_cable_trench()
+⋮----
+concrete = hs.material("M_Concrete_Dark", (0.25, 0.26, 0.27), 0.05, 0.90)
+⋮----
+yy = -0.26 + i * 0.26
+⋮----
+# removable grate sections laid over center
+⋮----
+def build_bulkhead_wall()
+⋮----
+# armored door frame (decorative, off-center)
+⋮----
+# pipe run + vent + hazard chevrons
+⋮----
+def build_diorama_plinth()
+⋮----
+steel = hs.material("M_Steel_Arena", (0.18, 0.23, 0.27), 0.68, 0.44)
+⋮----
+signal = hs.material("M_Signal_Arena", (0.04, 0.32, 0.42), 0.20, 0.5, (0.02, 0.24, 0.34), 1.0)
+⋮----
+a = math.tau * i / 8 + 0.2
+⋮----
+a = i * math.pi / 2 + 0.2
+```
+
+## File: blender/build_enemy_signatures.py
+```python
+#!/usr/bin/env python3
+"""Build Deadline: Zero enemy archetype signatures and boss frame/sigils.
+
+Run with Blender 4.5:
+  blender -b --factory-startup -P tools/blender/build_enemy_signatures.py
+
+Hook nodes keep the gameplay node names (RunnerBladeL/R, BrutePlateL/R,
+BruteEdgeL/R, EliteFinL/R, BossWingL/R, BossHornL/R, BossCore,
+SignatureBeacon) and are authored in enemy-local space (Godot axes: x right,
+y up, z back).
+"""
+⋮----
+import bpy  # noqa: E402
+import bmesh  # noqa: E402
+import dz_hard_surface as hs  # noqa: E402
+⋮----
+OUT = Path(__file__).resolve().parents[2] / "godot/assets/generated/enemies"
+⋮----
+def B(p)
+⋮----
+def brot(rot)
+⋮----
+"""Godot euler degrees -> Blender euler radians."""
+⋮----
+def gbox(name, size, loc, mat, bevel=0.014, rot=(0, 0, 0))
+⋮----
+def gcyl(name, r, depth, loc, mat, axis="y", vertices=12, bevel=0.008, r_top=None, rot=(0, 0, 0))
+⋮----
+axis_rot = {"y": (0.0, 0.0, 0.0), "x": (0.0, 0.0, 90.0),
+⋮----
+gr = rot
+⋮----
+gr = (axis_rot[0] + rot[0], axis_rot[1] + rot[1], axis_rot[2] + rot[2])
+⋮----
+def gbolt(parts, name, loc, mat, r=0.016, depth=0.02, axis="z")
+⋮----
+def gpipe(name, points, radius, mat, resolution=2)
+⋮----
+def _finish_mesh(name, verts, faces, loc, mat, bevel, rot)
+⋮----
+mesh = bpy.data.meshes.new(name + "_Mesh")
+⋮----
+bm = bmesh.new()
+⋮----
+obj = bpy.data.objects.new(name, mesh)
+⋮----
+def gplate(name, pts, thick, loc, mat, bevel=0.008, rot=(0, 0, 0))
+⋮----
+"""Convex polygon in local Godot X-Y plane, thickness along local Z."""
+n = len(pts)
+half = thick * 0.5
+verts = [(x, half, y) for x, y in pts] + [(x, -half, y) for x, y in pts]
+faces = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))]
+⋮----
+j = (i + 1) % n
+⋮----
+def gblade(name, pts, thick, loc, mat, bevel=0.008, rot=(0, 0, 0))
+⋮----
+"""Convex polygon in local Godot X-Z plane, thickness along local Y."""
+⋮----
+verts = [(x, -z, half) for x, z in pts] + [(x, -z, -half) for x, z in pts]
+⋮----
+def gring(name, major_r, minor_r, loc, mat, plane="xz", major_seg=12, minor_seg=5, rot=(0, 0, 0))
+⋮----
+a = math.tau * i / major_seg
+⋮----
+b = math.tau * j / minor_seg
+rr = major_r + minor_r * math.cos(b)
+⋮----
+p = (math.cos(a) * rr, minor_r * math.sin(b), math.sin(a) * rr)
+⋮----
+p = (math.cos(a) * rr, math.sin(a) * rr, minor_r * math.sin(b))
+⋮----
+a = i * minor_seg + j
+b = i * minor_seg + (j + 1) % minor_seg
+c = ((i + 1) % major_seg) * minor_seg + (j + 1) % minor_seg
+d = ((i + 1) % major_seg) * minor_seg + j
+⋮----
+obj = _finish_mesh(name, verts, faces, loc, mat, 0.0, rot)
+⋮----
+def globe(name, r, loc, mat, segments=8)
+⋮----
+prof = [(0.0, 0.0), (r * 0.58, r * 0.16), (r * 0.96, r * 0.52),
+⋮----
+def finalize_at(objs, name, loc=(0, 0, 0), rot=(0, 0, 0))
+⋮----
+obj = hs.join_objects(objs, name)
+⋮----
+def finalize(objs, name)
+⋮----
+def beacon_node(at, radius, glow, metal, name="SignatureBeacon")
+⋮----
+parts = [globe(name + "_Glow", radius, (0, 0, 0), glow, segments=8)]
+⋮----
+def strip_uvs(objects)
+⋮----
+"""Materials are untextured; drop UV layers so export stays byte-deterministic."""
+⋮----
+def export_asset(asset_id, file_name, objects, role, lo, hi)
+⋮----
+tris = hs.tri_budget(objects)
+⋮----
+def enemy_materials(glow_color=(0.80, 0.30, 0.12), metal_color=(0.095, 0.105, 0.115))
+⋮----
+metal = hs.material("M_Signature_Metal", metal_color, 0.76, 0.42)
+glow = hs.material("M_Signature_Glow", glow_color, 0.0, 0.32,
+⋮----
+# ---------------------------------------------------------------------------
+# 1. Runner blades
+⋮----
+def build_runner_blades()
+⋮----
+objects = []
+⋮----
+# forearm cuff, straps, wrist hub and guard
+⋮----
+# single-piece curved serrated blade (concave polygon prism)
+blade_pts = [
+⋮----
+# glowing inlaid edge channel and emitter tip on the blade face
+edge = [(0.078, 0.140), (0.112, 0.140), (0.204, 0.350), (0.170, 0.350)]
+⋮----
+anchor = (sx * 0.43, 0.82, 0.02)
+orient = (0, sx * 16, 0)
+⋮----
+# 2. Brute shoulders
+⋮----
+def build_brute_shoulders()
+⋮----
+plate_rot = (-4, 7, -12)
+⋮----
+m = []
+⋮----
+# twin short exhaust stacks with heat shields
+⋮----
+joined = finalize_at(m, f"BrutePlate{side}",
+⋮----
+# separate narrow emissive edge
+edge = gbox("BruteEdge", (0.048, 0.048, 0.270), (0, 0, 0), glow, 0.008)
+⋮----
+# 3. Charger ram
+⋮----
+def build_charger_ram()
+⋮----
+anchor = (0.0, 0.95, -0.40)
+# main armored front plate
+⋮----
+# wedge horn with collar
+h = []
+⋮----
+# emissive vent slits
+g = []
+⋮----
+# 4. Harrier wings
+⋮----
+def build_harrier_wings()
+⋮----
+# stretched membrane split into two convex panels
+inner = [(0.0, 0.05), (0.44, 0.35), (0.51, 0.09), (0.08, -0.07)]
+outer = [(0.51, 0.09), (0.44, 0.35), (0.79, 0.25), (0.58, -0.04)]
+⋮----
+# leading-edge spar, tip spar and ribs
+⋮----
+# root mount block + bolts
+⋮----
+# wingtip spike (cone points outward)
+⋮----
+# sensor pod with ringed lens
+⋮----
+anchor = (sx * 0.52, 1.30, 0.12)
+orient = (0, -sx * 16, sx * 10)
+⋮----
+# 5. Regenerator sacs
+⋮----
+def build_regenerator_sacs()
+⋮----
+sac_mat = hs.material("M_Signature_Sac", (0.20, 0.095, 0.075), 0.08, 0.62)
+glow = hs.material("M_Signature_Glow", (0.58, 1.0, 0.22), 0.0, 0.30, (0.55, 1.0, 0.18), 2.0)
+metal = hs.material("M_Signature_Metal", (0.11, 0.095, 0.085), 0.65, 0.50)
+⋮----
+def sac(node_name, loc, scale, phase)
+⋮----
+s = []
+⋮----
+prof = [(0.0, -0.170), (0.070, -0.150), (0.112, -0.070), (0.120, 0.020),
+prof = [(r * scale, z * scale) for r, z in prof]
+⋮----
+# ribbed band hugging the sac
+⋮----
+# vertical tendons
+⋮----
+# inner glow visible through front seam
+⋮----
+glow_name = node_name.replace("RegenSac", "SacGlow")
+⋮----
+# cage of tubes, mounting plate and rack
+c = []
+⋮----
+# 6. Elite crown
+⋮----
+def build_elite_crown()
+⋮----
+# collar ring with front housing and brow
+⋮----
+# emissive frontal lens
+lens = []
+⋮----
+def fin(node_name, loc, lean, height, width, thick, with_glow=True)
+⋮----
+pts = [(-width * 0.55, 0.0), (width * 0.55, 0.0), (width * 0.85, height * 0.78),
+⋮----
+# 7. Boss frame
+⋮----
+def build_boss_frame()
+⋮----
+metal = hs.material("M_Boss_Metal", (0.085, 0.090, 0.105), 0.82, 0.40)
+trim = hs.material("M_Boss_Trim", (0.32, 0.105, 0.050), 0.48, 0.56)
+glow = hs.material("M_Boss_Glow", (1.0, 0.34, 0.10), 0.0, 0.30, (1.0, 0.32, 0.08), 2.4)
+⋮----
+# --- asymmetric shoulder yoke ---
+y = []
+⋮----
+# --- ribcage around torso front ---
+rc = []
+⋮----
+w = 0.44 - i * 0.020
+⋮----
+# --- layered wings ---
+⋮----
+w = []
+⋮----
+# wing blades lie in local Y-Z plane (rotated about Y 90 from gplate XY plane)
+pr = (0, 90.0, 0)
+⋮----
+wg = []
+⋮----
+wing_anchor = (sx * 0.84, 1.22, 0.04)
+wing_orient = (0, sx * 20, -sx * 17)
+⋮----
+# --- curved segmented horns ---
+⋮----
+hn = []
+def hx(x)
+⋮----
+hng = []
+⋮----
+horn_anchor = (sx * 0.60, 1.92, 0.05)
+horn_orient = (0, 0, -sx * 34)
+⋮----
+# --- suspended core + cage ---
+core = []
+⋮----
+cage = []
+⋮----
+core_glow = [gring("CoreHaloGlow", 0.205, 0.016, (0, 1.400, -0.52), glow, plane="xz",
+⋮----
+# pipes from yoke back to bosses and wings
+p = []
+⋮----
+# 8-11. Boss sector sigils
+⋮----
+def sigil_materials(trim_color=(0.32, 0.105, 0.050))
+⋮----
+trim = hs.material("M_Boss_Trim", trim_color, 0.48, 0.56)
+glow = hs.material("M_Boss_Glow", (1.0, 0.40, 0.14), 0.0, 0.30, (1.0, 0.38, 0.12), 2.3)
+⋮----
+def build_sigil_quarantine()
+⋮----
+# tilted halo rings stacked around a central spindle
+⋮----
+a = math.tau * k / 2 + i * 0.4
+⋮----
+def build_sigil_cinder()
+⋮----
+# crown of six curved prongs around the stack
+⋮----
+a = math.tau * i / 6.0
+⋮----
+a = math.tau * i / 4.0 + 0.5
+⋮----
+a = math.tau * i / 3.0 + 0.3
+⋮----
+def build_sigil_reactor()
+⋮----
+# four-post coil cage
+⋮----
+def build_sigil_drowned()
+⋮----
+f = []
+⋮----
+# three swept fins
+fin_shapes = [
+⋮----
+# fin profile in local Y-Z plane: use gplate XY plane rotated about Y 90
+⋮----
+# two orb pedestals
+⋮----
+o = []
+```
+
+## File: blender/build_hero_kits.py
+```python
+#!/usr/bin/env python3
+"""Build Deadline: Zero hero hard-surface kits (4 GLB).
+
+Run with Blender 4.5:
+  blender -b --factory-startup -P tools/blender/build_hero_kits.py
+
+Both material finishes (M_Kit_Metal, M_Kit_Glow) are shared across the four
+kits. Geometry is authored in kit space: back mounts sit toward +Z (Godot) so
+the GLB can be dropped at the TacticalRig origin in place of the old primitive
+kit. Hook nodes: HeroKitRoot (metal mesh) and Glow (emissive mesh).
+"""
+⋮----
+import bpy  # noqa: E402
+import bmesh  # noqa: E402
+from mathutils import Matrix  # noqa: E402
+import dz_hard_surface as hs  # noqa: E402
+⋮----
+OUT = Path(__file__).resolve().parents[2] / "godot/assets/generated/heroes"
+⋮----
+def B(p)
+⋮----
+"""Godot (x right, y up, z back) -> Blender (x, -z, y)."""
+⋮----
+def gbox(name, size, loc, mat, bevel=0.015, rot=(0, 0, 0))
+⋮----
+r = [math.radians(v) for v in rot]
+⋮----
+def gcyl(name, r, depth, loc, mat, axis="y", vertices=12, bevel=0.01, r_top=None)
+⋮----
+rot_g = {"y": (0.0, 0.0, 0.0), "x": (0.0, 0.0, math.pi / 2),
+⋮----
+def gbolt(parts, name, loc, mat, r=0.014, depth=0.02, axis="z")
+⋮----
+def glathe(name, profile, loc, mat, segments=14, bevel=0.008)
+⋮----
+def gpipe(name, points, radius, mat, resolution=2)
+⋮----
+def gplate(name, pts, thick, loc, mat, bevel=0.01, rot=(0, 0, 0))
+⋮----
+"""Extruded convex polygon. pts are local Godot (x, y); thickness along z."""
+n = len(pts)
+half = thick * 0.5
+verts = [(x, half, y) for x, y in pts] + [(x, -half, y) for x, y in pts]
+faces = []
+⋮----
+j = (i + 1) % n
+⋮----
+mesh = bpy.data.meshes.new(name + "_Mesh")
+⋮----
+bm = bmesh.new()
+⋮----
+obj = bpy.data.objects.new(name, mesh)
+⋮----
+def gblade(name, pts, thick, loc, mat, bevel=0.008, rot=(0, 0, 0))
+⋮----
+"""Convex polygon in local Godot X-Z plane, thickness along local Y."""
+⋮----
+verts = [(x, -z, half) for x, z in pts] + [(x, -z, -half) for x, z in pts]
+faces = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))]
+⋮----
+def finalize(parts, name)
+⋮----
+def kit_materials()
+⋮----
+metal = hs.material("M_Kit_Metal", (0.20, 0.25, 0.30), 0.72, 0.36)
+glow = hs.material("M_Kit_Glow", (0.20, 0.80, 0.95), 0.0, 0.32,
+⋮----
+def strip_uvs(objects)
+⋮----
+"""Materials are untextured; drop UV layers so export stays byte-deterministic."""
+⋮----
+def export_kit(asset_id, file_name, metal_parts, glow_parts)
+⋮----
+metal_obj = finalize(metal_parts, "HeroKitRoot")
+glow_obj = finalize(glow_parts, "Glow")
+⋮----
+tris = hs.tri_budget([metal_obj, glow_obj])
+⋮----
+def build_rook()
+⋮----
+# --- bolted shoulder base + articulated comms mast (three segments) ---
+⋮----
+# mast side ribs and gusset
+⋮----
+# --- sensor pod with hooded lens ---
+⋮----
+# --- telemetry box with cooling fins ---
+⋮----
+# --- dorsal backplate, straps and cable ---
+⋮----
+tris = export_kit("dz_hero_kit_rook", "dz_hero_kit_rook.glb", m, g)
+⋮----
+def build_vesper()
+⋮----
+# --- asymmetric stabilizer fin (left) with beveled profile, rib, actuator ---
+fin_pts = [(-0.130, 1.145), (-0.335, 1.170), (-0.560, 1.545), (-0.470, 1.630), (-0.245, 1.330)]
+⋮----
+# fin actuator + piston rod
+⋮----
+# --- yoke, swivel gimbal and spine plate ---
+⋮----
+# --- side sensor pod with lens ---
+⋮----
+# --- small reservoir with straps, valve and hose ---
+⋮----
+# right-side counterweight vent block
+⋮----
+tris = export_kit("dz_hero_kit_vesper", "dz_hero_kit_vesper.glb", m, g)
+⋮----
+def build_anvil()
+⋮----
+# --- steel yoke with handle bar ---
+⋮----
+# --- twin pressurized tanks: domed lathe bodies, collars, stripes, valves ---
+⋮----
+tx = sx * 0.235
+⋮----
+# --- center pressure gauge and manifold ---
+⋮----
+# --- dorsal harness frame + waist clamp ---
+⋮----
+tris = export_kit("dz_hero_kit_anvil", "dz_hero_kit_anvil.glb", m, g)
+⋮----
+def build_wraith()
+⋮----
+# --- crossed back frame and mounts ---
+⋮----
+# --- V-shaped plasma blade sheaths, serrated edges, emitters ---
+rad = math.radians(30.0)
+⋮----
+ang = -sx * 30.0
+⋮----
+axis = (sx * math.sin(rad), math.cos(rad))       # center -> outward tip
+perp = (-sx * math.cos(rad), math.sin(rad))      # center -> inner edge
+# sheath body
+⋮----
+# spine rail
+⋮----
+# blade-base guard
+⋮----
+# glowing energy channel on the inner face
+⋮----
+# emitter tip at the outer end of the V
+⋮----
+# serrated teeth along the inner edge
+tooth = [(0.0, -0.030), (-sx * 0.058, 0.0), (0.0, 0.030)]
+⋮----
+t = -0.170 + i * 0.120
+tx = cx + axis[0] * t + perp[0] * 0.030
+ty = cy + axis[1] * t + perp[1] * 0.030
+⋮----
+# blade clamp ring seated on the sheath
+⋮----
+# --- crossed attachment clamps, core bridge and twisted cable ---
+⋮----
+tris = export_kit("dz_hero_kit_wraith", "dz_hero_kit_wraith.glb", m, g)
 ```
 
 ## File: blender/build_industrial_kit.py
@@ -660,6 +2363,171 @@ CYAN = material("DZ_SystemCyan", (0.015, 0.32, 0.42), 0.28, 0.40)
 RUST = material("DZ_PipeRust", (0.22, 0.070, 0.025), 0.62, 0.50)
 ```
 
+## File: blender/build_landmarks.py
+```python
+#!/usr/bin/env python3
+"""Author production landmark GLBs for DEADLINE ZERO (4 sectors)."""
+⋮----
+OUT = Path(__file__).resolve().parents[2] / "godot/assets/generated/landmarks"
+⋮----
+def group_export(asset_id, parts, hooks, mats)
+⋮----
+groups = {}
+⋮----
+mat = p.data.materials[0] if p.data.materials else None
+⋮----
+exported = list(hooks)
+⋮----
+name = f"{asset_id}_{mat.name.replace('M_', '')}" if mat else f"{asset_id}_Part"
+⋮----
+# dedupe while preserving order
+uniq = []
+⋮----
+tris = hs.tri_budget(uniq)
+⋮----
+def build_cinder_furnace()
+⋮----
+steel = hs.material("M_Steel_Heat", (0.16, 0.13, 0.11), 0.72, 0.42)
+rust = hs.material("M_Rust_Heat", (0.28, 0.10, 0.045), 0.35, 0.78)
+ember = hs.material("M_Glow_Ember", (0.9, 0.25, 0.03), 0.0, 0.4, (1.0, 0.22, 0.025), 2.2)
+paint = hs.material("M_Hazard_Paint", (0.55, 0.22, 0.03), 0.25, 0.62)
+parts = []
+⋮----
+body = hs.lathe("FurnaceBody", [(0.74, 0.56), (0.68, 1.20), (0.64, 2.40), (0.60, 3.30), (0.52, 3.72), (0.46, 3.82)], mat=steel, segments=18, bevel=0.014)
+⋮----
+maw = hs.lathe("EmberGlow_Main", [(0.0, 1.34), (0.36, 1.34), (0.44, 1.48), (0.40, 1.62), (0.0, 1.62)], mat=ember, segments=18, bevel=0.0)
+⋮----
+crown = hs.cylinder("ChimneyCrown", 0.44, 0.15, (0, 0, 4.75), mat=rust, vertices=20, bevel=0.02)
+⋮----
+top_glow = hs.cylinder("EmberGlow_Top", 0.29, 0.05, (0, 0, 4.84), mat=ember, vertices=18, bevel=0.0)
+⋮----
+a = i * math.pi / 2 + 0.4
+⋮----
+def build_reactor_spire()
+⋮----
+steel = hs.material("M_Steel_Reactor", (0.12, 0.22, 0.19), 0.72, 0.42)
+trim = hs.material("M_Trim_Dark", (0.055, 0.065, 0.065), 0.74, 0.40)
+glow = hs.material("M_Glow_Mint", (0.30, 1.0, 0.62), 0.0, 0.3, (0.25, 1.0, 0.58), 2.2)
+⋮----
+a = math.tau * i / 10
+⋮----
+rings = []
+⋮----
+ring = hs.lathe(f"RingGlow_{idx}", [(r - 0.045, z - 0.07), (r + 0.02, z - 0.05), (r + 0.025, z + 0.05), (r - 0.045, z + 0.07)], mat=glow, segments=28, bevel=0.0)
+⋮----
+a = math.tau * k / 8
+⋮----
+core = hs.cylinder("CoreGlobe", 0.29, 0.52, (0, 0, 3.38), mat=glow, vertices=20, bevel=0.0)
+⋮----
+a = math.tau * i / 6
+⋮----
+beacon = hs.cylinder("BeaconGlow_Top", 0.12, 0.26, (0, 0, 4.12), mat=glow, vertices=12, bevel=0.0)
+⋮----
+a = i * math.pi / 2 + 0.3
+⋮----
+def build_quarantine_checkpoint()
+⋮----
+steel = hs.material("M_Steel_Quarantine", (0.22, 0.27, 0.32), 0.72, 0.44)
+concrete = hs.material("M_Concrete_Dark", (0.25, 0.26, 0.27), 0.05, 0.90)
+amber = hs.material("M_Hazard_Amber", (0.58, 0.25, 0.04), 0.25, 0.6)
+glow = hs.material("M_Glow_Cyan", (0.28, 0.72, 1.0), 0.0, 0.3, (0.22, 0.64, 1.0), 2.2)
+⋮----
+bunker = hs.box("CheckpointBunker", (1.30, 0.94, 0.78), (0, 0, 0.82), steel, 0.05)
+⋮----
+lamps = []
+⋮----
+lamp = hs.cylinder(f"LampGlow_{'L' if side < 0 else 'R'}", 0.10, 0.08, (side * 0.42, -0.17, 3.30), (math.pi / 2, 0, 0), glow, vertices=14, bevel=0.0)
+⋮----
+def build_tide_relay_tower()
+⋮----
+steel = hs.material("M_Steel_Tide", (0.11, 0.16, 0.32), 0.72, 0.44)
+trim = hs.material("M_Trim_Dark", (0.045, 0.055, 0.10), 0.74, 0.40)
+glow = hs.material("M_Glow_Brine", (0.46, 0.66, 1.0), 0.0, 0.3, (0.38, 0.56, 1.0), 2.2)
+paint = hs.material("M_Hazard_Paint", (0.50, 0.25, 0.05), 0.25, 0.62)
+⋮----
+a = math.pi / 4 + i * math.pi / 2
+⋮----
+zz = 1.35 + k * 0.72
+rr = 0.28 - k * 0.035
+⋮----
+dish = hs.lathe("DishAssembly", [(0.0, 0.0), (0.18, 0.02), (0.34, 0.11), (0.44, 0.25), (0.46, 0.30), (0.44, 0.28), (0.32, 0.16), (0.16, 0.08)], mat=steel, segments=24, bevel=0.0)
+⋮----
+beacon = hs.cylinder("BeaconGlow_Top", 0.11, 0.22, (0, 0, 4.36), mat=glow, vertices=14, bevel=0.0)
+⋮----
+needle = hs.cylinder("NeedleGlow", 0.035, 0.66, (0, 0, 4.78), mat=glow, vertices=8, bevel=0.0)
+⋮----
+a = i * math.pi / 2 + 0.35
+⋮----
+def main()
+```
+
+## File: blender/build_props.py
+```python
+#!/usr/bin/env python3
+"""Author production vent, medkit and XP pickup GLBs for DEADLINE ZERO."""
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+OUT_HAZ = ROOT / "godot/assets/generated/hazards"
+OUT_PICK = ROOT / "godot/assets/generated/pickups"
+⋮----
+def export_group(out_dir, asset_id, parts, hooks, budget=6000)
+⋮----
+groups = {}
+⋮----
+mat = p.data.materials[0] if p.data.materials else None
+⋮----
+exported = list(hooks)
+⋮----
+name = f"{asset_id}_{mat.name.replace('M_', '')}" if mat else f"{asset_id}_Part"
+⋮----
+uniq = []
+⋮----
+tris = hs.tri_budget(uniq)
+⋮----
+def build_sector_vent()
+⋮----
+collar = hs.material("M_Vent_Collar", (0.24, 0.25, 0.26), 0.25, 0.86)
+grate = hs.material("M_Vent_Grate", (0.13, 0.15, 0.17), 0.65, 0.62)
+glow = hs.material("M_Glow_Vent", (0.9, 0.32, 0.05), 0.0, 0.35, (1.0, 0.28, 0.04), 2.2)
+rust = hs.material("M_Rust_Heat", (0.26, 0.10, 0.045), 0.32, 0.80)
+parts = []
+⋮----
+a = math.tau * i / 8 + 0.2
+⋮----
+# separate hook VentGrate: slatted cross grate
+slats = []
+⋮----
+grate_obj = hs.join_objects(slats, "VentGrate")
+core = hs.cylinder("VentCore", 0.36, 0.055, (0, 0, 0.115), mat=glow, vertices=18, bevel=0.0)
+⋮----
+a = math.tau * i / 6 + 0.25
+⋮----
+a = i * math.pi / 2 + 0.4
+⋮----
+def build_medkit()
+⋮----
+case = hs.material("M_Case", (0.08, 0.16, 0.13), 0.48, 0.46)
+trim = hs.material("M_Trim", (0.18, 0.24, 0.22), 0.62, 0.38)
+rub = hs.material("M_Dark", (0.035, 0.045, 0.05), 0.20, 0.86)
+glow = hs.material("M_Glow_Cross", (0.32, 1.0, 0.66), 0.0, 0.3, (0.16, 1.0, 0.54), 2.4)
+⋮----
+body = hs.box("MedKitBody", (0.42, 0.32, 0.24), (0, 0, 0.16), case, 0.028)
+⋮----
+cross_a = hs.box("MedKitCrossLong", (0.20, 0.032, 0.05), (0, 0, 0.335), glow, 0.008)
+cross_b = hs.box("MedKitCrossShort", (0.05, 0.032, 0.18), (0, 0, 0.335), glow, 0.008)
+cross = hs.join_objects([cross_a, cross_b], "MedKitCross")
+⋮----
+def build_xp_orb()
+⋮----
+core = hs.material("M_Core", (0.12, 0.75, 0.70), 0.35, 0.25, (0.08, 0.85, 0.76), 2.2)
+metal = hs.material("M_Halo", (0.20, 0.24, 0.28), 0.75, 0.38)
+⋮----
+# faceted data capsule generated by lathe (not a raw sphere)
+orb = hs.lathe("XpOrbVisual", [(0.0, -0.17), (0.075, -0.14), (0.13, -0.06), (0.14, 0.02), (0.105, 0.11), (0.055, 0.16), (0.0, 0.18)], mat=core, segments=6, bevel=0.0)
+⋮----
+a = math.tau * i / 3 + 0.3
+```
+
 ## File: blender/build_rex_actions.py
 ```python
 #!/usr/bin/env python3
@@ -758,6 +2626,353 @@ expected = {"idle", "run", "attack", "hit", "death"}
 missing = expected - set(bpy.data.actions.keys())
 ```
 
+## File: blender/build_survivor_armor.py
+```python
+#!/usr/bin/env python3
+"""Build Deadline: Zero survivor armor overlays (4 GLB).
+
+Run with Blender 4.5:
+  blender -b --factory-startup -P tools/blender/build_survivor_armor.py
+
+Geometry is authored in the rest-pose space of
+godot/assets/third_party/quaternius/zombie_apocalypse/player_matt.gltf
+(Blender axes: +X = character left, -Y = front, +Z = up, T-pose arms along X),
+so the exported GLB overlays the imported survivor at rest pose. Every rigid
+piece is a separate named hook node carrying a `dz_bone` extra (exact
+player_matt bone name) plus `dz_bone_role`; soft scarf/hood pieces carry
+`dz_bone` + `dz_secondary_bone` (2-bone weight contract).
+Materials: M_Armor_Main, M_Rubber, M_Accent_Glow.
+"""
+⋮----
+import bpy  # noqa: E402
+import dz_hard_surface as hs  # noqa: E402
+⋮----
+OUT = Path(__file__).resolve().parents[2] / "godot/assets/generated/actors"
+⋮----
+def armor_materials()
+⋮----
+main = hs.material("M_Armor_Main", (0.075, 0.105, 0.125), 0.78, 0.36)
+rubber = hs.material("M_Rubber", (0.022, 0.024, 0.028), 0.0, 0.86)
+glow = hs.material("M_Accent_Glow", (0.55, 0.88, 0.98), 0.0, 0.30,
+⋮----
+def bbox(parts, name, size, loc, mat, bevel=0.014, rot=(0, 0, 0))
+⋮----
+r = [math.radians(v) for v in rot]
+⋮----
+def bcyl(parts, name, r, depth, loc, mat, axis="z", vertices=12, bevel=0.008, r_top=None)
+⋮----
+rot = {"z": (0.0, 0.0, 0.0), "x": (0.0, math.pi / 2, 0.0),
+⋮----
+def hexbolt(parts, name, loc, mat, r=0.017, depth=0.02, axis="z")
+⋮----
+def dome_lathe(name, profile, loc, mat, segments=12, scale=(1.0, 1.0, 1.0))
+⋮----
+obj = hs.lathe(name, profile, loc, mat=mat, segments=segments, bevel=0.008)
+⋮----
+def strip_uvs(objects)
+⋮----
+"""Materials are untextured; drop UV layers so export stays byte-deterministic."""
+⋮----
+def piece(objs, name, bone, secondary=None, kind="rigid")
+⋮----
+obj = hs.join_objects(objs, name)
+⋮----
+# ---------------------------------------------------------------------------
+# Shared piece builders (Blender rest-pose coordinates)
+⋮----
+def helmet_shell(m, main, scale=1.0, base=1.02, segments=12)
+⋮----
+prof = [(0.235, 0.0), (0.295, 0.055), (0.322, 0.14), (0.318, 0.25),
+prof = [(r * scale, z * scale) for r, z in prof]
+⋮----
+def ear_pods(m, g, main, glow, y=0.10, z=1.235, r=0.075, x=0.300, glow_dot=True)
+⋮----
+def make_shoulder(m, g, sx, main, glow, style)
+⋮----
+tag = "L" if sx > 0 else "R"
+⋮----
+else:  # cloth cap with a small plate
+⋮----
+def make_forearm(m, g, sx, main, rubber, glow)
+⋮----
+def make_thigh(m, main, glow, sx)
+⋮----
+def make_greave(m, g, sx, main, rubber, glow)
+⋮----
+def make_boot(m, sx, main, glow)
+⋮----
+def make_pouch(m, g, sx, main, rubber, glow, tag)
+⋮----
+# Hero-specific helmets
+⋮----
+def helmet_rook(m, r, g, main, rubber, glow)
+⋮----
+# sealed filter canister on the right cheek
+⋮----
+def helmet_vesper(m, r, g, main, rubber, glow)
+⋮----
+def helmet_anvil(m, r, g, main, rubber, glow)
+⋮----
+def helmet_wraith(m, r, g, main, rubber, glow)
+⋮----
+def hood_wraith(m, rubber, main)
+⋮----
+# soft cowl + draped hood: weighted to Head with Neck secondary (2 groups max)
+⋮----
+def scarf_vesper(m, rubber, main, glow)
+⋮----
+# short scarf/cowl: soft, weighted Head + Neck
+⋮----
+# Torso, belt and pouch builders
+⋮----
+def chest_builder(hero, m, r, g, main, rubber, glow)
+⋮----
+thick = 0.075 if hero == "rook" else 0.066
+⋮----
+else:  # vesper: asymmetric strap and vent slits
+⋮----
+def back_builder(hero, m, g, main, rubber, glow)
+⋮----
+def belt_builder(hero, m, g, main, rubber, glow)
+⋮----
+# Assemble an armor asset
+⋮----
+def build_armor(hero, shoulder_style, soft_kind)
+⋮----
+objects = []
+⋮----
+# helmet
+⋮----
+# soft piece (Vesper scarf / Wraith hood)
+⋮----
+sm = []
+⋮----
+hm = []
+⋮----
+# chest + back
+⋮----
+# belt + pouches
+⋮----
+# shoulders
+⋮----
+# forearms
+⋮----
+# thighs, greaves, boots
+⋮----
+tris = hs.tri_budget(objects)
+⋮----
+asset_id = f"dz_survivor_armor_{hero}"
+```
+
+## File: blender/build_weapons.py
+```python
+#!/usr/bin/env python3
+"""Build Deadline: Zero weapon hard-surface models (6 GLB).
+
+Run with Blender 4.5:
+  blender -b --factory-startup -P tools/blender/build_weapons.py
+
+Convention: origin at the grip, long axis toward -Z (Godot forward), an empty
+named MuzzleSocket sits at the muzzle. Materials: M_Gunmetal, M_Polymer,
+M_Accent_Glow. Mesh hook nodes: WeaponGunmetal, WeaponPolymer, WeaponGlow.
+"""
+⋮----
+import bpy  # noqa: E402
+import bmesh  # noqa: E402
+from mathutils import Matrix  # noqa: E402
+import dz_hard_surface as hs  # noqa: E402
+⋮----
+OUT = Path(__file__).resolve().parents[2] / "godot/assets/generated/weapons"
+⋮----
+def B(p)
+⋮----
+"""Godot (x right, y up, z backward) -> Blender (x, -z, y)."""
+⋮----
+def gbox(name, size, loc, mat, bevel=0.012, rot=(0, 0, 0))
+⋮----
+r = [math.radians(v) for v in rot]
+⋮----
+def gcyl(name, r, depth, loc, mat, axis="z", vertices=12, bevel=0.008, r_top=None)
+⋮----
+rot_g = {"y": (0.0, 0.0, 0.0), "x": (0.0, 0.0, math.pi / 2),
+⋮----
+def gbolt(parts, name, loc, mat, r=0.011, depth=0.014, axis="x")
+⋮----
+def gpipe(name, points, radius, mat, resolution=2)
+⋮----
+def gplate(name, pts, thick, loc, mat, bevel=0.008, rot=(0, 0, 0))
+⋮----
+n = len(pts)
+half = thick * 0.5
+verts = [(x, half, y) for x, y in pts] + [(x, -half, y) for x, y in pts]
+faces = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))]
+⋮----
+j = (i + 1) % n
+⋮----
+mesh = bpy.data.meshes.new(name + "_Mesh")
+⋮----
+bm = bmesh.new()
+⋮----
+obj = bpy.data.objects.new(name, mesh)
+⋮----
+def gside(name, pts_zy, thick, loc, mat, bevel=0.009)
+⋮----
+"""Extruded convex polygon in local Godot Y-Z plane, thickness along X."""
+n = len(pts_zy)
+⋮----
+verts = [(half, -z, y) for z, y in pts_zy] + [(-half, -z, y) for z, y in pts_zy]
+⋮----
+r = [math.radians(v) for v in rot] if False else [0.0, 0.0, 0.0]
+⋮----
+def weapon_materials()
+⋮----
+gun = hs.material("M_Gunmetal", (0.115, 0.135, 0.155), 0.82, 0.38)
+poly = hs.material("M_Polymer", (0.040, 0.046, 0.052), 0.05, 0.72)
+glow = hs.material("M_Accent_Glow", (0.95, 0.36, 0.08), 0.0, 0.30,
+⋮----
+def strip_uvs(objects)
+⋮----
+"""Materials are untextured; drop UV layers so export stays byte-deterministic."""
+⋮----
+def export_weapon(asset_id, file_name, gun_parts, poly_parts, glow_parts, muzzle)
+⋮----
+gun_obj = hs.join_objects(gun_parts, "WeaponGunmetal")
+poly_obj = hs.join_objects(poly_parts, "WeaponPolymer")
+glow_obj = hs.join_objects(glow_parts, "WeaponGlow")
+socket = bpy.data.objects.new("MuzzleSocket", None)
+⋮----
+tris = hs.tri_budget([gun_obj, poly_obj, glow_obj])
+⋮----
+def add_grip(m, p, trigger_parts, metal, poly, glow, x=0.0, z=0.03, y=-0.05)
+⋮----
+"""Common pistol grip, trigger housing/guard and trigger seated under the receiver."""
+gy = y + 0.030
+⋮----
+def build_vanguard()
+⋮----
+# receiver group
+⋮----
+# handguard with cooling slots and receiver collar
+⋮----
+# top rail + teeth
+⋮----
+# barrel, gas block, muzzle brake
+⋮----
+# iron sights
+⋮----
+# magazine well + curved magazine (two angled polymer bodies)
+⋮----
+mag_pts = [(-0.130, 0.040), (-0.205, 0.040), (-0.255, -0.190), (-0.206, -0.212), (-0.168, -0.212)]
+⋮----
+# grip + trigger
+⋮----
+# folding stock: hinge, twin bars, cheek pad, butt plate
+⋮----
+# bolts
+⋮----
+# emissive zones
+⋮----
+tris = export_weapon("dz_weapon_vanguard", "dz_weapon_vanguard.glb", m, p, g, (0.0, 0.150, -0.742))
+⋮----
+def build_scatter()
+⋮----
+# heavy receiver
+⋮----
+# double tube: barrel + magazine tube with clamps and heat shield
+⋮----
+# ribbed pump forend + action bars
+⋮----
+# ribbed muzzle brake / heat cage
+⋮----
+# massive stock, recoil pad, comb and shell carrier
+⋮----
+zz = 0.123 + i * 0.042
+⋮----
+# side shell box on receiver
+⋮----
+# bead sight, trigger group
+⋮----
+tris = export_weapon("dz_weapon_scatter", "dz_weapon_scatter.glb", m, p, g, (0.0, 0.136, -0.762))
+⋮----
+def build_rail()
+⋮----
+# breech receiver + side armor plates
+⋮----
+# twin accelerator rails and spacers
+⋮----
+# four tight coils (bobine = outer drum + rib + emissive core)
+⋮----
+# muzzle end cap with twin tips
+⋮----
+# scope: tube, bell, eyepiece, lenses, turrets, mount rings
+⋮----
+# skeleton precision stock
+⋮----
+# folded bipod under the rails
+⋮----
+# side capacitor pack and cables
+⋮----
+tris = export_weapon("dz_weapon_rail", "dz_weapon_rail.glb", m, p, g, (0.0, 0.102, -0.952))
+⋮----
+def build_inferno()
+⋮----
+# receiver + side plates + heat shield
+⋮----
+# ringed fuel bottle with tapered ends, collars, valve and wheel
+⋮----
+# braided hose from tank front to lance with clamps
+⋮----
+# lance barrel + perforated heat shroud
+⋮----
+# annular nozzle: ring, collar, orbit jets, glow orifice
+⋮----
+a = math.tau * i / 6.0
+⋮----
+# pilot light (veilleuse) under the muzzle with cage bars
+⋮----
+# carry handle
+⋮----
+# fuel gauge dial, igniter box, rear grip and butt rest
+⋮----
+tris = export_weapon("dz_weapon_inferno", "dz_weapon_inferno.glb", m, p, g, (0.0, 0.125, -0.760))
+⋮----
+def build_cryo()
+⋮----
+# receiver
+⋮----
+# twin frosted tanks with domed ends, collars, frost strips and valves
+⋮----
+tx = sx * 0.072
+⋮----
+# cooling fin stack, barrel, diffuser nozzle
+⋮----
+# feed pipes from tanks to receiver
+⋮----
+# manometer on the left side of the receiver
+⋮----
+# top rail + rear aperture, compact stock with padded butt
+⋮----
+tris = export_weapon("dz_weapon_cryo", "dz_weapon_cryo.glb", m, p, g, (0.0, 0.120, -0.792))
+⋮----
+def build_arc()
+⋮----
+# receiver + side plates
+⋮----
+# coil cage frame
+⋮----
+# three copper coils: drum + winding ring + glowing core
+⋮----
+# twin discharge prongs on insulator bases with glowing points
+⋮----
+# rear capacitor bank
+⋮----
+# cables from capacitor bank to the coils
+⋮----
+# optic with lit rear lens
+⋮----
+tris = export_weapon("dz_weapon_arc", "dz_weapon_arc.glb", m, p, g, (0.0, 0.130, -0.910))
+```
+
 ## File: blender/catalog_blend_actions.py
 ```python
 #!/usr/bin/env python3
@@ -779,6 +2994,86 @@ meshes = []
 ⋮----
 payload = {
 output = Path(args.output)
+```
+
+## File: blender/dz_hard_surface.py
+```python
+#!/usr/bin/env python3
+"""Shared deterministic hard-surface authoring helpers for Deadline Zero assets."""
+⋮----
+FPS = 24
+⋮----
+def reset_scene() -> None
+⋮----
+mat = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+⋮----
+bsdf = mat.node_tree.nodes.get("Principled BSDF")
+⋮----
+def _finish(obj, bevel=0.0, segments=1, weighted=True)
+⋮----
+mod = obj.modifiers.new("DZ_Bevel", "BEVEL")
+⋮----
+mod = obj.modifiers.new("DZ_WeightedNormals", "WEIGHTED_NORMAL")
+⋮----
+def box(name, size, loc=(0, 0, 0), mat=None, bevel=0.02, rot=(0, 0, 0))
+⋮----
+obj = bpy.context.active_object
+⋮----
+top_z = max(v.co.z for v in obj.data.vertices)
+⋮----
+def lathe(name, profile, loc=(0, 0, 0), mat=None, segments=28, bevel=0.01)
+⋮----
+"""profile = [(radius, z), ...] du bas vers le haut ; objet centré en XY."""
+⋮----
+a = math.tau * i / segments
+⋮----
+rings = len(profile)
+⋮----
+a = j * segments + i
+b = j * segments + (i + 1) % segments
+c = (j + 1) * segments + (i + 1) % segments
+d = (j + 1) * segments + i
+⋮----
+bottom = len(verts); verts.append((0, 0, profile[0][1]))
+⋮----
+top = len(verts); verts.append((0, 0, profile[-1][1]))
+base = (rings - 1) * segments
+⋮----
+mesh = bpy.data.meshes.new(name + "_Mesh")
+⋮----
+obj = bpy.data.objects.new(name, mesh)
+⋮----
+def pipe(name, points, radius, mat, resolution=4)
+⋮----
+curve = bpy.data.curves.new(name + "_Curve", "CURVE")
+⋮----
+spline = curve.splines.new("BEZIER")
+⋮----
+obj = bpy.data.objects.new(name, curve)
+⋮----
+def bolt_ring(prefix, radius, z, count, mat, bolt_radius=0.028, bolt_depth=0.03, axis="Z")
+⋮----
+objs = []
+⋮----
+a = math.tau * i / count
+⋮----
+def join_objects(objs, name)
+⋮----
+objs = [o for o in objs if o is not None]
+⋮----
+joined = bpy.context.active_object
+⋮----
+def tri_budget(objects) -> int
+⋮----
+total = 0
+⋮----
+def export_glb(path: Path, objects, asset_id: str, role: str)
+⋮----
+path = Path(path)
+⋮----
+root = bpy.data.objects.new(asset_id, None)
+⋮----
+tris = tri_budget(objects)
 ```
 
 ## File: blender/inspect_actor_source.py

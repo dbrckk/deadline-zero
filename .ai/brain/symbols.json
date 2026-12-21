@@ -16367,6 +16367,13 @@
       "line": 1
     },
     {
+      "file": "godot/scripts/AudioMix.gd",
+      "language": "gdscript",
+      "kind": "class",
+      "name": "DZAudioMix",
+      "line": 1
+    },
+    {
       "file": "godot/scripts/BurnStatusFx.gd",
       "language": "gdscript",
       "kind": "class",
@@ -16451,6 +16458,48 @@
       "line": 117
     },
     {
+      "file": "godot/scripts/DamageDirectionArc.gd",
+      "language": "gdscript",
+      "kind": "class",
+      "name": "DZDamageDirectionArc",
+      "line": 1
+    },
+    {
+      "file": "godot/scripts/DamageDirectionArc.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_ready",
+      "line": 7
+    },
+    {
+      "file": "godot/scripts/DamageDirectionArc.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "flash",
+      "line": 12
+    },
+    {
+      "file": "godot/scripts/DamageDirectionArc.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "clear",
+      "line": 21
+    },
+    {
+      "file": "godot/scripts/DamageDirectionArc.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_process",
+      "line": 26
+    },
+    {
+      "file": "godot/scripts/DamageDirectionArc.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_draw",
+      "line": 34
+    },
+    {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "class",
@@ -16462,413 +16511,476 @@
       "language": "gdscript",
       "kind": "function",
       "name": "configure",
-      "line": 79
+      "line": 85
+    },
+    {
+      "file": "godot/scripts/Enemy.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_apply_boss_variant_modifiers",
+      "line": 134
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_ready",
-      "line": 126
+      "line": 148
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_cache_authored_skin_meshes",
-      "line": 145
+      "line": 169
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_set_hit_skin_flash",
-      "line": 154
+      "line": 178
+    },
+    {
+      "file": "godot/scripts/Enemy.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_set_hit_skin_contact",
+      "line": 184
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_apply_mobile_shadow_budget",
-      "line": 160
+      "line": 191
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_physics_process",
-      "line": 177
+      "line": 208
+    },
+    {
+      "file": "godot/scripts/Enemy.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_strike_target",
+      "line": 340
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_update_locomotion_facing",
-      "line": 298
+      "line": 349
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_constrain_to_arena",
-      "line": 317
+      "line": 368
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_melee_standoff_distance",
-      "line": 327
+      "line": 378
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "projectile_hit_radius",
-      "line": 342
+      "line": 393
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_contact_attack_range",
-      "line": 361
+      "line": 412
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_nearby_enemies_for_separation",
-      "line": 364
+      "line": 415
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "separation_vector",
-      "line": 374
+      "line": 425
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_update_boss_phase",
-      "line": 404
+      "line": 455
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_boss_slam_windup",
-      "line": 426
+      "line": 479
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_boss_slam_cooldown",
-      "line": 432
+      "line": 492
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_boss_aftershock_count",
-      "line": 438
+      "line": 505
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_schedule_boss_aftershocks",
-      "line": 441
+      "line": 513
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_show_boss_aftershock",
-      "line": 449
+      "line": 532
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_resolve_boss_aftershock",
-      "line": 477
+      "line": 560
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_process_charge",
-      "line": 487
+      "line": 570
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "set_combat_enabled",
-      "line": 507
+      "line": 590
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_begin_telegraphed_attack",
-      "line": 528
+      "line": 612
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_resolve_telegraphed_attack",
-      "line": 544
+      "line": 629
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_show_telegraph",
-      "line": 577
+      "line": 673
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_add_directional_telegraph_lane",
-      "line": 632
+      "line": 728
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_spawn_attack_impact",
-      "line": 711
+      "line": 807
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_begin_regeneration",
-      "line": 730
+      "line": 826
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_process_regeneration",
-      "line": 756
+      "line": 852
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_regenerate",
-      "line": 769
+      "line": 865
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "apply_slow",
-      "line": 776
+      "line": 872
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "apply_burn",
-      "line": 780
-    },
-    {
-      "file": "godot/scripts/Enemy.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "apply_shock",
-      "line": 786
-    },
-    {
-      "file": "godot/scripts/Enemy.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_process_status_effects",
-      "line": 793
-    },
-    {
-      "file": "godot/scripts/Enemy.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "take_damage",
-      "line": 811
-    },
-    {
-      "file": "godot/scripts/Enemy.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_begin_death_dissolve",
-      "line": 843
-    },
-    {
-      "file": "godot/scripts/Enemy.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_set_death_shadow_opacity",
-      "line": 856
-    },
-    {
-      "file": "godot/scripts/Enemy.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_set_death_dissolve",
-      "line": 861
-    },
-    {
-      "file": "godot/scripts/Enemy.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "hit_reaction_profile",
-      "line": 869
-    },
-    {
-      "file": "godot/scripts/Enemy.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_play_hit_reaction",
       "line": 876
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
+      "name": "apply_shock",
+      "line": 882
+    },
+    {
+      "file": "godot/scripts/Enemy.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_process_status_effects",
+      "line": 889
+    },
+    {
+      "file": "godot/scripts/Enemy.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "take_damage",
+      "line": 907
+    },
+    {
+      "file": "godot/scripts/Enemy.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_begin_death_dissolve",
+      "line": 939
+    },
+    {
+      "file": "godot/scripts/Enemy.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_set_death_shadow_opacity",
+      "line": 952
+    },
+    {
+      "file": "godot/scripts/Enemy.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_set_death_dissolve",
+      "line": 957
+    },
+    {
+      "file": "godot/scripts/Enemy.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "hit_reaction_profile",
+      "line": 965
+    },
+    {
+      "file": "godot/scripts/Enemy.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_play_hit_reaction",
+      "line": 972
+    },
+    {
+      "file": "godot/scripts/Enemy.gd",
+      "language": "gdscript",
+      "kind": "function",
       "name": "_build_contact_shadow",
-      "line": 927
+      "line": 1025
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_play_spawn_reveal",
-      "line": 954
+      "line": 1052
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build_hit_flash",
-      "line": 1021
+      "line": 1119
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_spawn_damage_number",
-      "line": 1041
+      "line": 1139
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build_visual",
-      "line": 1069
+      "line": 1167
+    },
+    {
+      "file": "godot/scripts/Enemy.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_play_cue",
+      "line": 1240
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_add_archetype_signature",
-      "line": 1142
+      "line": 1256
+    },
+    {
+      "file": "godot/scripts/Enemy.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_attach_signature_glb",
+      "line": 1299
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_signature_material",
-      "line": 1191
+      "line": 1348
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_add_eye_beacon",
-      "line": 1205
+      "line": 1363
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_add_runner_blades",
-      "line": 1213
+      "line": 1371
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_add_brute_shoulders",
-      "line": 1236
+      "line": 1394
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_add_elite_crown",
-      "line": 1257
+      "line": 1415
+    },
+    {
+      "file": "godot/scripts/Enemy.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_boss_accent_color",
+      "line": 1427
+    },
+    {
+      "file": "godot/scripts/Enemy.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_boss_core_color",
+      "line": 1438
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_add_boss_frame",
-      "line": 1269
+      "line": 1449
+    },
+    {
+      "file": "godot/scripts/Enemy.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_add_boss_variant_signature",
+      "line": 1487
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build_boss_presence",
-      "line": 1297
+      "line": 1538
+    },
+    {
+      "file": "godot/scripts/Enemy.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_boss_phase_color",
+      "line": 1582
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_refresh_boss_presence_style",
-      "line": 1341
+      "line": 1609
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_update_boss_presence",
-      "line": 1362
+      "line": 1626
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_melee_attack_animation_range",
-      "line": 1379
+      "line": 1643
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_update_authored_animation",
-      "line": 1382
+      "line": 1646
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_play_authored",
-      "line": 1403
+      "line": 1667
     },
     {
       "file": "godot/scripts/Enemy.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_flash",
-      "line": 1413
+      "line": 1677
     },
     {
       "file": "godot/scripts/EnemyProjectile.gd",
@@ -16917,7 +17029,7 @@
       "language": "gdscript",
       "kind": "function",
       "name": "_build_visual",
-      "line": 121
+      "line": 124
     },
     {
       "file": "godot/scripts/GameSettings.gd",
@@ -16925,6 +17037,286 @@
       "kind": "class",
       "name": "DZGameSettings",
       "line": 1
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_ready",
+      "line": 43
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_ensure_home_audio_buses",
+      "line": 59
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_process",
+      "line": 62
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_notification",
+      "line": 70
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build",
+      "line": 76
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_refresh",
+      "line": 244
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_refresh_cards",
+      "line": 251
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_stage_cards",
+      "line": 268
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_hero_cards",
+      "line": 305
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_weapon_cards",
+      "line": 341
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_workshop_cards",
+      "line": 371
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_codex_cards",
+      "line": 404
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_make_codex_card",
+      "line": 491
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_refresh_controls",
+      "line": 524
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_diorama_panel",
+      "line": 550
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_refresh_diorama",
+      "line": 672
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_refresh_briefing",
+      "line": 717
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_camp_stats_text",
+      "line": 762
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_apply_camp_audio_settings",
+      "line": 781
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_set_camp_bus",
+      "line": 787
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_toggle_settings",
+      "line": 794
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_close_settings",
+      "line": 800
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_on_camp_setting_changed",
+      "line": 805
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_settings_overlay",
+      "line": 810
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_start_camp_audio",
+      "line": 883
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_refresh_camp_ambience",
+      "line": 895
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_play_camp_click",
+      "line": 912
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_select_tab",
+      "line": 922
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_select_stage",
+      "line": 929
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_choose_loadout",
+      "line": 947
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_upgrade_selected",
+      "line": 969
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_buy_workshop",
+      "line": 990
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_deploy",
+      "line": 1008
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_save_or_error",
+      "line": 1018
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_make_card",
+      "line": 1024
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_style_card",
+      "line": 1035
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_style_button",
+      "line": 1067
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_style_primary_button",
+      "line": 1098
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_style_box",
+      "line": 1133
+    },
+    {
+      "file": "godot/scripts/Home.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_time_text",
+      "line": 1148
     },
     {
       "file": "godot/scripts/Hud.gd",
@@ -16938,217 +17330,315 @@
       "language": "gdscript",
       "kind": "function",
       "name": "_ready",
-      "line": 66
-    },
-    {
-      "file": "godot/scripts/Hud.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "pulse_damage_screen",
-      "line": 70
-    },
-    {
-      "file": "godot/scripts/Hud.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "set_health",
-      "line": 86
-    },
-    {
-      "file": "godot/scripts/Hud.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "set_progress",
       "line": 96
     },
     {
       "file": "godot/scripts/Hud.gd",
       "language": "gdscript",
       "kind": "function",
+      "name": "pulse_damage_screen",
+      "line": 100
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "pulse_directional_damage",
+      "line": 116
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "set_health",
+      "line": 120
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "set_progress",
+      "line": 130
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
       "name": "pulse_xp_collection",
-      "line": 101
+      "line": 135
     },
     {
       "file": "godot/scripts/Hud.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "set_wave",
-      "line": 123
+      "line": 157
     },
     {
       "file": "godot/scripts/Hud.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_pulse_wave_transition",
-      "line": 132
+      "line": 166
     },
     {
       "file": "godot/scripts/Hud.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "show_boss",
-      "line": 148
+      "line": 182
     },
     {
       "file": "godot/scripts/Hud.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "set_boss_health",
-      "line": 158
+      "line": 197
     },
     {
       "file": "godot/scripts/Hud.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "pulse_boss_phase",
-      "line": 178
+      "line": 228
     },
     {
       "file": "godot/scripts/Hud.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "hide_boss",
-      "line": 192
-    },
-    {
-      "file": "godot/scripts/Hud.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "set_offscreen_threat",
-      "line": 195
-    },
-    {
-      "file": "godot/scripts/Hud.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "hide_offscreen_threat",
-      "line": 203
-    },
-    {
-      "file": "godot/scripts/Hud.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_direction_arrow",
-      "line": 206
-    },
-    {
-      "file": "godot/scripts/Hud.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "show_touch_stick",
-      "line": 220
-    },
-    {
-      "file": "godot/scripts/Hud.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "update_touch_stick",
-      "line": 233
-    },
-    {
-      "file": "godot/scripts/Hud.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "hide_touch_stick",
       "line": 242
     },
     {
       "file": "godot/scripts/Hud.gd",
       "language": "gdscript",
       "kind": "function",
+      "name": "set_offscreen_threat",
+      "line": 247
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "hide_offscreen_threat",
+      "line": 255
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_direction_arrow",
+      "line": 258
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "show_touch_stick",
+      "line": 272
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "update_touch_stick",
+      "line": 285
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "hide_touch_stick",
+      "line": 294
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
       "name": "show_onboarding_hint",
-      "line": 246
+      "line": 298
     },
     {
       "file": "godot/scripts/Hud.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "hide_onboarding_hint",
-      "line": 250
-    },
-    {
-      "file": "godot/scripts/Hud.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "set_reduced_flashes",
-      "line": 254
-    },
-    {
-      "file": "godot/scripts/Hud.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "show_upgrade",
-      "line": 259
-    },
-    {
-      "file": "godot/scripts/Hud.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "hide_upgrade",
-      "line": 292
-    },
-    {
-      "file": "godot/scripts/Hud.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "show_pause_settings",
-      "line": 299
-    },
-    {
-      "file": "godot/scripts/Hud.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "hide_pause_settings",
       "line": 302
     },
     {
       "file": "godot/scripts/Hud.gd",
       "language": "gdscript",
       "kind": "function",
+      "name": "set_reduced_flashes",
+      "line": 306
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "show_upgrade",
+      "line": 311
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "hide_upgrade",
+      "line": 345
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "show_evolution_toast",
+      "line": 352
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "hide_evolution_toast",
+      "line": 376
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "show_pause_settings",
+      "line": 384
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "hide_pause_settings",
+      "line": 390
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_reset_pause_abandon",
+      "line": 394
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_on_pause_abandon_pressed",
+      "line": 399
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
       "name": "show_impact_flash",
-      "line": 305
+      "line": 407
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "show_kill_chain",
+      "line": 436
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "clear_kill_chain",
+      "line": 460
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "hide_kill_chain",
+      "line": 473
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "show_health_pickup",
+      "line": 480
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "hide_health_pickup",
+      "line": 507
     },
     {
       "file": "godot/scripts/Hud.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "show_game_over",
-      "line": 334
+      "line": 518
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "show_run_result",
+      "line": 543
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "set_wave_phase",
+      "line": 587
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "apply_stage_accent",
+      "line": 601
+    },
+    {
+      "file": "godot/scripts/Hud.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_safe_top_px",
+      "line": 615
     },
     {
       "file": "godot/scripts/Hud.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build",
-      "line": 351
+      "line": 624
     },
     {
       "file": "godot/scripts/Hud.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_upgrade_glyph",
-      "line": 1059
+      "line": 1570
     },
     {
       "file": "godot/scripts/Hud.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_upgrade_color",
-      "line": 1077
+      "line": 1608
     },
     {
       "file": "godot/scripts/Hud.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_style_upgrade_card",
-      "line": 1093
+      "line": 1642
     },
     {
       "file": "godot/scripts/Hud.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_on_upgrade_pressed",
-      "line": 1154
+      "line": 1703
     },
     {
       "file": "godot/scripts/ImpactFx.gd",
@@ -17200,536 +17690,683 @@
       "line": 152
     },
     {
+      "file": "godot/scripts/LightingDirector.gd",
+      "language": "gdscript",
+      "kind": "class",
+      "name": "DZLightingDirector",
+      "line": 1
+    },
+    {
+      "file": "godot/scripts/LightingDirector.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "build",
+      "line": 11
+    },
+    {
+      "file": "godot/scripts/LightingDirector.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "register_landmark_glows",
+      "line": 59
+    },
+    {
+      "file": "godot/scripts/LightingDirector.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "set_reduced_flashes",
+      "line": 62
+    },
+    {
+      "file": "godot/scripts/LightingDirector.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "update",
+      "line": 65
+    },
+    {
+      "file": "godot/scripts/LoadoutCatalog.gd",
+      "language": "gdscript",
+      "kind": "class",
+      "name": "DZLoadoutCatalog",
+      "line": 1
+    },
+    {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_ready",
-      "line": 117
+      "line": 132
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_process",
-      "line": 165
+      "line": 200
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_update_world_alert_lighting",
-      "line": 237
+      "line": 288
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_camera_smooth_vector",
-      "line": 268
+      "line": 325
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_camera_motion_look_ahead",
-      "line": 271
+      "line": 328
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_record_debug_frame_interval_us",
-      "line": 278
+      "line": 335
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_debug_frame_pacing",
-      "line": 289
+      "line": 346
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_performance_snapshot",
-      "line": 308
+      "line": 365
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_emit_debug_perf_probe",
-      "line": 324
+      "line": 381
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_physics_process",
-      "line": 343
+      "line": 400
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_try_player_dash",
+      "line": 456
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_dismiss_onboarding_hint",
-      "line": 377
+      "line": 464
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_unhandled_input",
-      "line": 385
+      "line": 472
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_touch_input_vector",
-      "line": 410
+      "line": 513
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_music_pressure_target_db",
-      "line": 422
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_update_music_pressure",
-      "line": 439
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_has_active_boss",
-      "line": 448
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "query_enemies_near",
-      "line": 451
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "query_enemies_near_into",
-      "line": 454
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_clamp_spawn_position",
-      "line": 460
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_spawn_position_around_player",
-      "line": 467
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_spawn_enemy",
-      "line": 481
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_on_boss_health_changed",
-      "line": 506
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_on_boss_phase_changed",
-      "line": 512
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_on_enemy_impact",
       "line": 525
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
+      "name": "_update_music_pressure",
+      "line": 542
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_has_active_boss",
+      "line": 551
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "query_enemies_near",
+      "line": 554
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "query_enemies_near_into",
+      "line": 557
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_clamp_spawn_position",
+      "line": 563
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_spawn_position_around_player",
+      "line": 570
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_spawn_enemy",
+      "line": 584
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_on_boss_health_changed",
+      "line": 609
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_on_boss_phase_changed",
+      "line": 615
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_begin_victory_beat",
+      "line": 634
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_trigger_sector_surge",
+      "line": 644
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_spawn_boss_phase_adds",
+      "line": 670
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_on_enemy_impact",
+      "line": 686
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_sync_overdrive",
+      "line": 701
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
       "name": "_spawn_kill_confirmation_fx",
-      "line": 540
+      "line": 709
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_on_enemy_died",
-      "line": 548
+      "line": 717
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_maybe_spawn_medkit",
+      "line": 741
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_on_medkit_collected",
+      "line": 757
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_on_xp_collected",
-      "line": 560
+      "line": 764
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_try_offer_banked_level_up",
-      "line": 567
+      "line": 776
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_offer_upgrade",
-      "line": 578
+      "line": 787
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_on_upgrade_chosen",
-      "line": 599
+      "line": 813
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_on_player_damaged",
+      "line": 829
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_on_health_changed",
-      "line": 610
+      "line": 837
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_ensure_audio_buses",
-      "line": 621
+      "line": 854
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_set_bus_linear_volume",
-      "line": 629
+      "line": 862
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_load_audio_settings",
-      "line": 636
+      "line": 869
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_save_audio_settings",
-      "line": 659
+      "line": 892
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_on_master_volume_changed",
-      "line": 673
+      "line": 906
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_on_sfx_volume_changed",
-      "line": 677
+      "line": 910
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_on_music_volume_changed",
-      "line": 681
+      "line": 914
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_on_haptics_changed",
-      "line": 685
+      "line": 918
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_on_reduced_flashes_changed",
-      "line": 689
+      "line": 922
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_on_camera_shake_changed",
-      "line": 698
+      "line": 935
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_on_hit_stop_changed",
-      "line": 705
+      "line": 942
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_clear_hit_freeze",
-      "line": 711
+      "line": 948
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_on_pause_requested",
-      "line": 715
+      "line": 952
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_pause_build_summary",
+      "line": 967
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_on_resume_requested",
-      "line": 730
+      "line": 983
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_on_player_died",
-      "line": 736
+      "line": 989
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_finish_run",
+      "line": 992
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_fade_music_for_run_end",
-      "line": 752
+      "line": 1044
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_freeze_combat",
-      "line": 768
+      "line": 1060
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_on_restart_requested",
-      "line": 788
+      "line": 1088
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_on_camp_requested",
+      "line": 1093
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_on_next_sector_requested",
+      "line": 1099
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_wave_name",
-      "line": 793
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_build_world",
-      "line": 806
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_build_ambient_motes",
-      "line": 883
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_build_quarantine_floor_material",
-      "line": 924
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_build_light_pool_decals",
-      "line": 1002
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_build_floor_panels",
-      "line": 1052
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_build_floor_service_grates",
-      "line": 1097
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_build_midfield_inspection_panels",
       "line": 1115
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
-      "name": "_build_service_pylons",
-      "line": 1181
+      "name": "_wave_phase_text",
+      "line": 1124
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_world",
+      "line": 1141
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_ambient_motes",
+      "line": 1212
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_quarantine_floor_material",
+      "line": 1268
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_light_pool_decals",
+      "line": 1288
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_floor_service_grates",
+      "line": 1338
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build_reinforced_utility_details",
-      "line": 1251
+      "line": 1356
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_sector_hazards",
+      "line": 1412
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_sector_landmarks",
+      "line": 1441
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_production_dressing",
+      "line": 1471
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build_decontamination_reactors",
-      "line": 1307
+      "line": 1536
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build_authored_floor_decals",
-      "line": 1337
+      "line": 1566
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_floor_decal_material",
-      "line": 1386
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_build_floor_wear",
-      "line": 1396
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_build_perimeter_bulkheads",
-      "line": 1445
+      "line": 1615
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build_authored_barrier_clusters",
-      "line": 1469
+      "line": 1625
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build_authored_world_dressing",
-      "line": 1493
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_build_floor_seams",
-      "line": 1587
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_build_containment_lanes",
-      "line": 1605
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_build_perimeter_street_lights",
-      "line": 1699
-    },
-    {
-      "file": "godot/scripts/Main.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_build_perimeter_beacons",
-      "line": 1816
+      "line": 1649
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build_combat_audio",
-      "line": 1838
+      "line": 1743
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_play_extra_cue",
+      "line": 1808
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_play_ui_audio",
-      "line": 1884
+      "line": 1821
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_play_impact_audio",
-      "line": 1898
+      "line": 1835
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_play_boss_stinger",
-      "line": 1912
+      "line": 1849
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_select_offscreen_threat",
-      "line": 1924
+      "line": 1862
     },
     {
       "file": "godot/scripts/Main.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_update_offscreen_threat_indicator",
-      "line": 1955
+      "line": 1893
+    },
+    {
+      "file": "godot/scripts/Main.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_notification",
+      "line": 1918
+    },
+    {
+      "file": "godot/scripts/MedKitDrop.gd",
+      "language": "gdscript",
+      "kind": "class",
+      "name": "DZMedKitDrop",
+      "line": 1
+    },
+    {
+      "file": "godot/scripts/MedKitDrop.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_ready",
+      "line": 111
+    },
+    {
+      "file": "godot/scripts/MedKitDrop.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_visual",
+      "line": 115
+    },
+    {
+      "file": "godot/scripts/MedKitDrop.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "set_combat_enabled",
+      "line": 140
+    },
+    {
+      "file": "godot/scripts/MedKitDrop.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_process",
+      "line": 143
+    },
+    {
+      "file": "godot/scripts/MetaProgression.gd",
+      "language": "gdscript",
+      "kind": "class",
+      "name": "DZMetaProgression",
+      "line": 1
     },
     {
       "file": "godot/scripts/Player.gd",
@@ -17743,287 +18380,532 @@
       "language": "gdscript",
       "kind": "function",
       "name": "_ready",
-      "line": 64
+      "line": 115
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_physics_process",
-      "line": 70
+      "line": 121
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_update_combat_facing",
-      "line": 111
+      "line": 176
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_smoothed_movement_velocity",
-      "line": 131
+      "line": 196
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_movement_lean_target",
-      "line": 142
+      "line": 207
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_update_movement_lean",
-      "line": 153
+      "line": 218
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_reset_movement_lean",
-      "line": 162
+      "line": 227
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_pressure_target",
-      "line": 168
+      "line": 233
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "set_combat_enabled",
-      "line": 177
-    },
-    {
-      "file": "godot/scripts/Player.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_clear_player_marker_pressure",
-      "line": 193
-    },
-    {
-      "file": "godot/scripts/Player.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_constrain_to_arena",
-      "line": 210
-    },
-    {
-      "file": "godot/scripts/Player.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "set_touch_move",
-      "line": 220
-    },
-    {
-      "file": "godot/scripts/Player.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "set_reduced_flashes",
-      "line": 223
-    },
-    {
-      "file": "godot/scripts/Player.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "take_damage",
-      "line": 226
-    },
-    {
-      "file": "godot/scripts/Player.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "heal_full",
       "line": 242
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
+      "name": "_clear_player_marker_pressure",
+      "line": 268
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_refresh_player_marker_style",
+      "line": 278
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_constrain_to_arena",
+      "line": 300
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_trigger_dash_impact_shock",
+      "line": 310
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "set_touch_move",
+      "line": 326
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "request_dash",
+      "line": 329
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "set_reduced_flashes",
+      "line": 351
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "take_damage",
+      "line": 354
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "heal",
+      "line": 373
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "heal_full",
+      "line": 382
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "xp_magnet_radius",
+      "line": 386
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_tick_regeneration",
+      "line": 389
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
       "name": "can_apply_upgrade",
-      "line": 246
+      "line": 399
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_apply_weapon_profile_data",
-      "line": 253
+      "line": 412
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "apply_upgrade",
-      "line": 286
+      "line": 445
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_apply_catalog_upgrade",
+      "line": 495
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "configure_loadout",
+      "line": 554
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_combat_target",
-      "line": 332
+      "line": 627
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_nearest_enemy",
-      "line": 371
+      "line": 666
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_shot_interval",
+      "line": 691
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_shot_damage",
+      "line": 694
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "set_overdrive",
+      "line": 697
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_fire_at",
-      "line": 396
+      "line": 705
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_predicted_shot_direction",
-      "line": 420
+      "line": 740
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_projectile_muzzle_origin",
-      "line": 444
+      "line": 764
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build_visual",
-      "line": 452
+      "line": 772
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build_tactical_rig",
-      "line": 529
+      "line": 854
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_hero_kit",
+      "line": 886
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_add_hero_kit_box",
+      "line": 907
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_add_hero_kit_cylinder",
+      "line": 921
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_mount_survivor_armor",
+      "line": 939
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_weapon_kit",
+      "line": 960
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_kit_box",
+      "line": 981
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_kit_cylinder",
+      "line": 994
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_kit_ring",
+      "line": 1011
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_vanguard_kit",
+      "line": 1027
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_scatter_kit",
+      "line": 1035
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_rail_kit",
+      "line": 1048
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_inferno_kit",
+      "line": 1057
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_cryo_kit",
+      "line": 1066
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_arc_kit",
+      "line": 1083
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_weapon_feedback_profile",
-      "line": 613
+      "line": 1094
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_trigger_rifle_recoil",
-      "line": 618
+      "line": 1099
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_trigger_weapon_accent_pulse",
-      "line": 641
+      "line": 1122
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_dash_feedback",
+      "line": 1131
+    },
+    {
+      "file": "godot/scripts/Player.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_trigger_dash_feedback",
+      "line": 1197
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build_player_contact_shadow",
-      "line": 650
+      "line": 1237
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build_player_marker",
-      "line": 664
+      "line": 1251
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build_target_lock_marker",
-      "line": 711
+      "line": 1298
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_update_target_lock_marker",
-      "line": 757
+      "line": 1344
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_update_player_marker_pressure",
-      "line": 778
+      "line": 1365
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build_muzzle_flash",
-      "line": 799
+      "line": 1374
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_trigger_muzzle_flash",
-      "line": 842
+      "line": 1417
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build_damage_feedback",
-      "line": 873
+      "line": 1448
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_trigger_damage_feedback",
-      "line": 895
+      "line": 1470
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_update_authored_animation",
-      "line": 922
+      "line": 1497
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_play_authored",
-      "line": 938
+      "line": 1513
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_build_audio",
-      "line": 948
+      "line": 1523
     },
     {
       "file": "godot/scripts/Player.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_play_shot_audio",
-      "line": 961
+      "line": 1537
+    },
+    {
+      "file": "godot/scripts/PostGrade.gd",
+      "language": "gdscript",
+      "kind": "class",
+      "name": "DZPostGrade",
+      "line": 1
+    },
+    {
+      "file": "godot/scripts/PostGrade.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_ready",
+      "line": 10
+    },
+    {
+      "file": "godot/scripts/PostGrade.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "configure",
+      "line": 22
+    },
+    {
+      "file": "godot/scripts/PostGrade.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "set_reduced_flashes",
+      "line": 32
+    },
+    {
+      "file": "godot/scripts/PostGrade.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "set_low_health",
+      "line": 38
+    },
+    {
+      "file": "godot/scripts/PostGrade.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "pulse_damage",
+      "line": 43
+    },
+    {
+      "file": "godot/scripts/PostGrade.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "set_pressure",
+      "line": 46
+    },
+    {
+      "file": "godot/scripts/PostGrade.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_process",
+      "line": 50
     },
     {
       "file": "godot/scripts/Projectile.gd",
@@ -18037,182 +18919,182 @@
       "language": "gdscript",
       "kind": "function",
       "name": "setup",
-      "line": 33
+      "line": 36
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_apply_profile",
-      "line": 57
+      "line": 60
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_ready",
-      "line": 82
+      "line": 87
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_visual_cache_key",
-      "line": 118
+      "line": 123
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_cached_core_mesh",
-      "line": 127
+      "line": 132
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_cached_trail_mesh",
-      "line": 139
+      "line": 144
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_cached_core_material",
-      "line": 148
+      "line": 153
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_cached_trail_material",
-      "line": 161
+      "line": 166
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_cached_accent_box_mesh",
-      "line": 174
+      "line": 179
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_cached_accent_sphere_mesh",
-      "line": 182
+      "line": 187
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_cached_arc_accent_mesh",
-      "line": 193
+      "line": 198
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_add_side_spark",
-      "line": 216
+      "line": 221
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_add_arc_accent",
-      "line": 225
+      "line": 230
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_add_flame_core",
-      "line": 233
+      "line": 238
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "set_combat_enabled",
-      "line": 242
-    },
-    {
-      "file": "godot/scripts/Projectile.gd",
-      "language": "gdscript",
-      "kind": "function",
-      "name": "_physics_process",
       "line": 247
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
+      "name": "_physics_process",
+      "line": 252
+    },
+    {
+      "file": "godot/scripts/Projectile.gd",
+      "language": "gdscript",
+      "kind": "function",
       "name": "_swept_hit_candidates",
-      "line": 276
+      "line": 286
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_swept_entry_fraction",
-      "line": 316
+      "line": 326
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_swept_contact_point",
-      "line": 335
+      "line": 345
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_candidate_enemies",
-      "line": 341
+      "line": 351
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_enemies_near",
-      "line": 344
+      "line": 354
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_impact",
-      "line": 350
+      "line": 360
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_apply_protocol_hit",
-      "line": 363
+      "line": 373
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_secondary_fx_parent",
-      "line": 378
+      "line": 389
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_apply_splash",
-      "line": 388
+      "line": 399
     },
     {
       "file": "godot/scripts/Projectile.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_apply_chain",
-      "line": 412
+      "line": 423
     },
     {
       "file": "godot/scripts/RunDirector.gd",
@@ -18225,36 +19107,106 @@
       "file": "godot/scripts/RunDirector.gd",
       "language": "gdscript",
       "kind": "function",
+      "name": "configure_stage",
+      "line": 21
+    },
+    {
+      "file": "godot/scripts/RunDirector.gd",
+      "language": "gdscript",
+      "kind": "function",
       "name": "opening_roster",
-      "line": 20
+      "line": 31
     },
     {
       "file": "godot/scripts/RunDirector.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "profile",
-      "line": 28
+      "line": 39
     },
     {
       "file": "godot/scripts/RunDirector.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "choose_enemy",
-      "line": 46
+      "line": 61
     },
     {
       "file": "godot/scripts/RunDirector.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "enemy_sequence",
-      "line": 62
+      "line": 77
     },
     {
       "file": "godot/scripts/RunDirector.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_weights",
-      "line": 70
+      "line": 85
+    },
+    {
+      "file": "godot/scripts/RunSession.gd",
+      "language": "gdscript",
+      "kind": "class",
+      "name": "DZRunSession",
+      "line": 1
+    },
+    {
+      "file": "godot/scripts/SaveProfile.gd",
+      "language": "gdscript",
+      "kind": "class",
+      "name": "DZSaveProfile",
+      "line": 1
+    },
+    {
+      "file": "godot/scripts/SectorHazard.gd",
+      "language": "gdscript",
+      "kind": "class",
+      "name": "DZSectorHazard",
+      "line": 1
+    },
+    {
+      "file": "godot/scripts/SectorHazard.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_ready",
+      "line": 100
+    },
+    {
+      "file": "godot/scripts/SectorHazard.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_play_cue",
+      "line": 111
+    },
+    {
+      "file": "godot/scripts/SectorHazard.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_build_visual",
+      "line": 120
+    },
+    {
+      "file": "godot/scripts/SectorHazard.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "set_combat_enabled",
+      "line": 190
+    },
+    {
+      "file": "godot/scripts/SectorHazard.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_process",
+      "line": 201
+    },
+    {
+      "file": "godot/scripts/SectorHazard.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_apply_blast_damage",
+      "line": 244
     },
     {
       "file": "godot/scripts/SpatialHash.gd",
@@ -18299,10 +19251,38 @@
       "line": 57
     },
     {
+      "file": "godot/scripts/StageCatalog.gd",
+      "language": "gdscript",
+      "kind": "class",
+      "name": "DZStageCatalog",
+      "line": 1
+    },
+    {
+      "file": "godot/scripts/UpgradeCatalog.gd",
+      "language": "gdscript",
+      "kind": "class",
+      "name": "DZUpgradeCatalog",
+      "line": 1
+    },
+    {
+      "file": "godot/scripts/VisualTheme.gd",
+      "language": "gdscript",
+      "kind": "class",
+      "name": "DZVisualTheme",
+      "line": 1
+    },
+    {
       "file": "godot/scripts/WeaponProfiles.gd",
       "language": "gdscript",
       "kind": "class",
       "name": "DZWeaponProfiles",
+      "line": 1
+    },
+    {
+      "file": "godot/scripts/WorkshopCatalog.gd",
+      "language": "gdscript",
+      "kind": "class",
+      "name": "DZWorkshopCatalog",
       "line": 1
     },
     {
@@ -18324,14 +19304,14 @@
       "language": "gdscript",
       "kind": "function",
       "name": "set_combat_enabled",
-      "line": 122
+      "line": 150
     },
     {
       "file": "godot/scripts/XpOrb.gd",
       "language": "gdscript",
       "kind": "function",
       "name": "_process",
-      "line": 127
+      "line": 155
     },
     {
       "file": "godot/tests/android_play_export_contract_test.gd",
@@ -18463,8 +19443,22 @@
       "file": "godot/tests/authored_audio_asset_test.gd",
       "language": "gdscript",
       "kind": "function",
+      "name": "_fail",
+      "line": 39
+    },
+    {
+      "file": "godot/tests/authored_audio_asset_test.gd",
+      "language": "gdscript",
+      "kind": "function",
+      "name": "_check_stream",
+      "line": 43
+    },
+    {
+      "file": "godot/tests/authored_audio_asset_test.gd",
+      "language": "gdscript",
+      "kind": "function",
       "name": "_init",
-      "line": 22
+      "line": 57
     },
     {
       "file": "godot/tests/authored_gait_sync_test.gd",
@@ -18674,7 +19668,7 @@
       "language": "gdscript",
       "kind": "function",
       "name": "_first_graded_enemy_material",
-      "line": 450
+      "line": 463
     },
     {
       "file": "godot/tests/environment_asset_validation_test.gd",
@@ -18709,7 +19703,7 @@
       "language": "gdscript",
       "kind": "function",
       "name": "_count_kind",
-      "line": 744
+      "line": 752
     },
     {
       "file": "godot/tests/game_over_render_test.gd",
@@ -19010,7 +20004,7 @@
       "language": "gdscript",
       "kind": "function",
       "name": "_require_keys",
-      "line": 104
+      "line": 115
     },
     {
       "file": "godot/tests/run_director_runtime_integration_test.gd",
@@ -19136,7 +20130,7 @@
       "language": "gdscript",
       "kind": "function",
       "name": "_require",
-      "line": 58
+      "line": 60
     },
     {
       "file": "godot/tests/weapon_profile_data_test.gd",
@@ -19352,85 +20346,428 @@
       "file": "tools/audio/generate_deadline_zero_audio.py",
       "language": "python",
       "kind": "function",
-      "name": "clamp",
-      "line": 21
+      "name": "read_wav",
+      "line": 41
     },
     {
       "file": "tools/audio/generate_deadline_zero_audio.py",
       "language": "python",
       "kind": "function",
-      "name": "softclip",
-      "line": 25
+      "name": "load_src",
+      "line": 63
     },
     {
       "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "load_note",
+      "line": 70
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "save_wav",
+      "line": 77
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "db_to_gain",
+      "line": 103
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gain_to_db",
+      "line": 107
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "rms",
+      "line": 111
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "peak",
+      "line": 115
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "normalize_peak",
+      "line": 119
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "normalize_rms",
+      "line": 123
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "fade",
+      "line": 127
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "exp_env",
+      "line": 140
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "synth_noise",
+      "line": 145
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "spectral_gain",
+      "line": 163
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "biquad_rbj",
+      "line": 192
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "apply_biquad",
+      "line": 234
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "saturate",
+      "line": 246
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "pitch_shift",
+      "line": 250
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "resample_linear",
+      "line": 265
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "ensure_stereo",
+      "line": 274
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "mono",
+      "line": 281
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "take",
+      "line": 287
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "delay_copy",
+      "line": 299
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "add_at",
+      "line": 311
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "convolve_fft",
+      "line": 325
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "cyclic_convolve",
+      "line": 331
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "make_ir",
+      "line": 339
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "reverb_mono",
+      "line": 354
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "reverb_stereo",
+      "line": 364
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "sweep_freq",
+      "line": 383
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "osc",
+      "line": 392
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "sub_impulse",
+      "line": 421
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "kick_hit",
+      "line": 427
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "hat_hit",
+      "line": 440
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "oversample4_mono",
+      "line": 454
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "true_peak_db",
+      "line": 466
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "k_weight",
+      "line": 477
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "integrated_lufs",
+      "line": 493
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "compress_bus",
+      "line": 519
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "limit_true_peak",
+      "line": 550
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "master_stereo",
+      "line": 600
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "finish_cue",
+      "line": 621
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "finish_ambience",
+      "line": 640
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_weapons",
+      "line": 657
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_impacts",
+      "line": 772
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_ui",
+      "line": 925
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "_new_music_buf",
+      "line": 1089
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "_rms_norm_stem",
+      "line": 1093
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "_make_kick_music",
+      "line": 1101
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "_make_snare_clank",
+      "line": 1105
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "_build_run_layer",
+      "line": 1119
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "_build_pressure_layer",
+      "line": 1281
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_music",
+      "line": 1389
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_boss_stinger",
+      "line": 1405
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "_ambience_loop",
+      "line": 1452
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "add_st",
+      "line": 1459
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "circ_noise",
+      "line": 1466
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_ambience",
+      "line": 1589
+    },
+    {
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "language": "python",
+      "kind": "function",
+      "name": "main",
+      "line": 1599
+    },
+    {
+      "file": "tools/audio/render_soundfont_stems.py",
       "language": "python",
       "kind": "function",
       "name": "save_mono",
-      "line": 29
+      "line": 36
     },
     {
-      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "file": "tools/audio/render_soundfont_stems.py",
       "language": "python",
       "kind": "function",
-      "name": "save_stereo",
-      "line": 39
-    },
-    {
-      "file": "tools/audio/generate_deadline_zero_audio.py",
-      "language": "python",
-      "kind": "function",
-      "name": "exp_chirp",
-      "line": 52
-    },
-    {
-      "file": "tools/audio/generate_deadline_zero_audio.py",
-      "language": "python",
-      "kind": "function",
-      "name": "weapon",
-      "line": 78
-    },
-    {
-      "file": "tools/audio/generate_deadline_zero_audio.py",
-      "language": "python",
-      "kind": "function",
-      "name": "impact",
-      "line": 83
-    },
-    {
-      "file": "tools/audio/generate_deadline_zero_audio.py",
-      "language": "python",
-      "kind": "function",
-      "name": "snap_loop_frequency",
-      "line": 92
-    },
-    {
-      "file": "tools/audio/generate_deadline_zero_audio.py",
-      "language": "python",
-      "kind": "function",
-      "name": "run_music",
-      "line": 96
-    },
-    {
-      "file": "tools/audio/generate_deadline_zero_audio.py",
-      "language": "python",
-      "kind": "function",
-      "name": "pressure_music",
-      "line": 152
-    },
-    {
-      "file": "tools/audio/generate_deadline_zero_audio.py",
-      "language": "python",
-      "kind": "function",
-      "name": "ui_cue",
-      "line": 196
-    },
-    {
-      "file": "tools/audio/generate_deadline_zero_audio.py",
-      "language": "python",
-      "kind": "function",
-      "name": "boss_stinger",
-      "line": 211
+      "name": "render",
+      "line": 48
     },
     {
       "file": "tools/blender/add_rex_rifle.py",
@@ -19459,6 +20796,391 @@
       "kind": "function",
       "name": "main",
       "line": 54
+    },
+    {
+      "file": "tools/blender/build_arena_kit.py",
+      "language": "python",
+      "kind": "function",
+      "name": "export_group",
+      "line": 13
+    },
+    {
+      "file": "tools/blender/build_arena_kit.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_floor_plate",
+      "line": 31
+    },
+    {
+      "file": "tools/blender/build_arena_kit.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_service_pylon",
+      "line": 57
+    },
+    {
+      "file": "tools/blender/build_arena_kit.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_overhead_gantry",
+      "line": 91
+    },
+    {
+      "file": "tools/blender/build_arena_kit.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_cable_trench",
+      "line": 134
+    },
+    {
+      "file": "tools/blender/build_arena_kit.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_bulkhead_wall",
+      "line": 165
+    },
+    {
+      "file": "tools/blender/build_arena_kit.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_diorama_plinth",
+      "line": 205
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "B",
+      "line": 25
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "brot",
+      "line": 29
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gbox",
+      "line": 34
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gcyl",
+      "line": 39
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gbolt",
+      "line": 50
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gpipe",
+      "line": 54
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "_finish_mesh",
+      "line": 58
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gplate",
+      "line": 77
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gblade",
+      "line": 89
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gring",
+      "line": 101
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "globe",
+      "line": 124
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "finalize_at",
+      "line": 131
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "finalize",
+      "line": 138
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "beacon_node",
+      "line": 142
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "strip_uvs",
+      "line": 150
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "export_asset",
+      "line": 158
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "enemy_materials",
+      "line": 167
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_runner_blades",
+      "line": 178
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_brute_shoulders",
+      "line": 221
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_charger_ram",
+      "line": 259
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_harrier_wings",
+      "line": 307
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_regenerator_sacs",
+      "line": 356
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "sac",
+      "line": 363
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_elite_crown",
+      "line": 406
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "fin",
+      "line": 430
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_boss_frame",
+      "line": 457
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "hx",
+      "line": 526
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "sigil_materials",
+      "line": 589
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_sigil_quarantine",
+      "line": 596
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_sigil_cinder",
+      "line": 629
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_sigil_reactor",
+      "line": 668
+    },
+    {
+      "file": "tools/blender/build_enemy_signatures.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_sigil_drowned",
+      "line": 698
+    },
+    {
+      "file": "tools/blender/build_hero_kits.py",
+      "language": "python",
+      "kind": "function",
+      "name": "B",
+      "line": 26
+    },
+    {
+      "file": "tools/blender/build_hero_kits.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gbox",
+      "line": 31
+    },
+    {
+      "file": "tools/blender/build_hero_kits.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gcyl",
+      "line": 37
+    },
+    {
+      "file": "tools/blender/build_hero_kits.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gbolt",
+      "line": 44
+    },
+    {
+      "file": "tools/blender/build_hero_kits.py",
+      "language": "python",
+      "kind": "function",
+      "name": "glathe",
+      "line": 48
+    },
+    {
+      "file": "tools/blender/build_hero_kits.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gpipe",
+      "line": 52
+    },
+    {
+      "file": "tools/blender/build_hero_kits.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gplate",
+      "line": 56
+    },
+    {
+      "file": "tools/blender/build_hero_kits.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gblade",
+      "line": 86
+    },
+    {
+      "file": "tools/blender/build_hero_kits.py",
+      "language": "python",
+      "kind": "function",
+      "name": "finalize",
+      "line": 114
+    },
+    {
+      "file": "tools/blender/build_hero_kits.py",
+      "language": "python",
+      "kind": "function",
+      "name": "kit_materials",
+      "line": 118
+    },
+    {
+      "file": "tools/blender/build_hero_kits.py",
+      "language": "python",
+      "kind": "function",
+      "name": "strip_uvs",
+      "line": 126
+    },
+    {
+      "file": "tools/blender/build_hero_kits.py",
+      "language": "python",
+      "kind": "function",
+      "name": "export_kit",
+      "line": 134
+    },
+    {
+      "file": "tools/blender/build_hero_kits.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_rook",
+      "line": 144
+    },
+    {
+      "file": "tools/blender/build_hero_kits.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_vesper",
+      "line": 208
+    },
+    {
+      "file": "tools/blender/build_hero_kits.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_anvil",
+      "line": 267
+    },
+    {
+      "file": "tools/blender/build_hero_kits.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_wraith",
+      "line": 315
     },
     {
       "file": "tools/blender/build_industrial_kit.py",
@@ -19601,6 +21323,76 @@
       "line": 251
     },
     {
+      "file": "tools/blender/build_landmarks.py",
+      "language": "python",
+      "kind": "function",
+      "name": "group_export",
+      "line": 11
+    },
+    {
+      "file": "tools/blender/build_landmarks.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_cinder_furnace",
+      "line": 32
+    },
+    {
+      "file": "tools/blender/build_landmarks.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_reactor_spire",
+      "line": 75
+    },
+    {
+      "file": "tools/blender/build_landmarks.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_quarantine_checkpoint",
+      "line": 117
+    },
+    {
+      "file": "tools/blender/build_landmarks.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_tide_relay_tower",
+      "line": 161
+    },
+    {
+      "file": "tools/blender/build_landmarks.py",
+      "language": "python",
+      "kind": "function",
+      "name": "main",
+      "line": 207
+    },
+    {
+      "file": "tools/blender/build_props.py",
+      "language": "python",
+      "kind": "function",
+      "name": "export_group",
+      "line": 13
+    },
+    {
+      "file": "tools/blender/build_props.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_sector_vent",
+      "line": 31
+    },
+    {
+      "file": "tools/blender/build_props.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_medkit",
+      "line": 64
+    },
+    {
+      "file": "tools/blender/build_props.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_xp_orb",
+      "line": 90
+    },
+    {
       "file": "tools/blender/build_rex_actions.py",
       "language": "python",
       "kind": "function",
@@ -19692,6 +21484,300 @@
       "line": 235
     },
     {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "armor_materials",
+      "line": 28
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "bbox",
+      "line": 36
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "bcyl",
+      "line": 41
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "hexbolt",
+      "line": 48
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "dome_lathe",
+      "line": 52
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "strip_uvs",
+      "line": 59
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "piece",
+      "line": 67
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "helmet_shell",
+      "line": 79
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "ear_pods",
+      "line": 87
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "make_shoulder",
+      "line": 95
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "make_forearm",
+      "line": 127
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "make_thigh",
+      "line": 138
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "make_greave",
+      "line": 145
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "make_boot",
+      "line": 154
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "make_pouch",
+      "line": 159
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "helmet_rook",
+      "line": 168
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "helmet_vesper",
+      "line": 187
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "helmet_anvil",
+      "line": 204
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "helmet_wraith",
+      "line": 224
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "hood_wraith",
+      "line": 238
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "scarf_vesper",
+      "line": 248
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "chest_builder",
+      "line": 261
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "back_builder",
+      "line": 310
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "belt_builder",
+      "line": 330
+    },
+    {
+      "file": "tools/blender/build_survivor_armor.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_armor",
+      "line": 345
+    },
+    {
+      "file": "tools/blender/build_weapons.py",
+      "language": "python",
+      "kind": "function",
+      "name": "B",
+      "line": 25
+    },
+    {
+      "file": "tools/blender/build_weapons.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gbox",
+      "line": 30
+    },
+    {
+      "file": "tools/blender/build_weapons.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gcyl",
+      "line": 36
+    },
+    {
+      "file": "tools/blender/build_weapons.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gbolt",
+      "line": 43
+    },
+    {
+      "file": "tools/blender/build_weapons.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gpipe",
+      "line": 47
+    },
+    {
+      "file": "tools/blender/build_weapons.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gplate",
+      "line": 51
+    },
+    {
+      "file": "tools/blender/build_weapons.py",
+      "language": "python",
+      "kind": "function",
+      "name": "gside",
+      "line": 78
+    },
+    {
+      "file": "tools/blender/build_weapons.py",
+      "language": "python",
+      "kind": "function",
+      "name": "weapon_materials",
+      "line": 106
+    },
+    {
+      "file": "tools/blender/build_weapons.py",
+      "language": "python",
+      "kind": "function",
+      "name": "strip_uvs",
+      "line": 115
+    },
+    {
+      "file": "tools/blender/build_weapons.py",
+      "language": "python",
+      "kind": "function",
+      "name": "export_weapon",
+      "line": 123
+    },
+    {
+      "file": "tools/blender/build_weapons.py",
+      "language": "python",
+      "kind": "function",
+      "name": "add_grip",
+      "line": 140
+    },
+    {
+      "file": "tools/blender/build_weapons.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_vanguard",
+      "line": 152
+    },
+    {
+      "file": "tools/blender/build_weapons.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_scatter",
+      "line": 225
+    },
+    {
+      "file": "tools/blender/build_weapons.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_rail",
+      "line": 294
+    },
+    {
+      "file": "tools/blender/build_weapons.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_inferno",
+      "line": 365
+    },
+    {
+      "file": "tools/blender/build_weapons.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_cryo",
+      "line": 433
+    },
+    {
+      "file": "tools/blender/build_weapons.py",
+      "language": "python",
+      "kind": "function",
+      "name": "build_arc",
+      "line": 492
+    },
+    {
       "file": "tools/blender/catalog_blend_actions.py",
       "language": "python",
       "kind": "function",
@@ -19704,6 +21790,83 @@
       "kind": "function",
       "name": "main",
       "line": 17
+    },
+    {
+      "file": "tools/blender/dz_hard_surface.py",
+      "language": "python",
+      "kind": "function",
+      "name": "reset_scene",
+      "line": 11
+    },
+    {
+      "file": "tools/blender/dz_hard_surface.py",
+      "language": "python",
+      "kind": "function",
+      "name": "material",
+      "line": 15
+    },
+    {
+      "file": "tools/blender/dz_hard_surface.py",
+      "language": "python",
+      "kind": "function",
+      "name": "_finish",
+      "line": 30
+    },
+    {
+      "file": "tools/blender/dz_hard_surface.py",
+      "language": "python",
+      "kind": "function",
+      "name": "box",
+      "line": 53
+    },
+    {
+      "file": "tools/blender/dz_hard_surface.py",
+      "language": "python",
+      "kind": "function",
+      "name": "cylinder",
+      "line": 63
+    },
+    {
+      "file": "tools/blender/dz_hard_surface.py",
+      "language": "python",
+      "kind": "function",
+      "name": "lathe",
+      "line": 80
+    },
+    {
+      "file": "tools/blender/dz_hard_surface.py",
+      "language": "python",
+      "kind": "function",
+      "name": "pipe",
+      "line": 112
+    },
+    {
+      "file": "tools/blender/dz_hard_surface.py",
+      "language": "python",
+      "kind": "function",
+      "name": "bolt_ring",
+      "line": 133
+    },
+    {
+      "file": "tools/blender/dz_hard_surface.py",
+      "language": "python",
+      "kind": "function",
+      "name": "join_objects",
+      "line": 148
+    },
+    {
+      "file": "tools/blender/dz_hard_surface.py",
+      "language": "python",
+      "kind": "function",
+      "name": "tri_budget",
+      "line": 160
+    },
+    {
+      "file": "tools/blender/dz_hard_surface.py",
+      "language": "python",
+      "kind": "function",
+      "name": "export_glb",
+      "line": 168
     },
     {
       "file": "tools/blender/inspect_actor_source.py",

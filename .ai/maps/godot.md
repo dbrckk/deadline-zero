@@ -41,24 +41,39 @@ The content is organized as follows:
 scripts/
   ArcLinkFx.gd
   AssetLibrary.gd
+  AudioMix.gd
   BurnStatusFx.gd
   CombatAudio.gd
   CombatFeel.gd
   CombatGroundMark.gd
   CryoStatusFx.gd
+  DamageDirectionArc.gd
   Enemy.gd
   EnemyProjectile.gd
   GameSettings.gd
   Haptics.gd
+  Home.gd
   Hud.gd
   ImpactFx.gd
   InfernoBlastFx.gd
+  LightingDirector.gd
+  LoadoutCatalog.gd
   Main.gd
+  MedKitDrop.gd
+  MetaProgression.gd
   Player.gd
+  PostGrade.gd
   Projectile.gd
   RunDirector.gd
+  RunSession.gd
+  SaveProfile.gd
+  SectorHazard.gd
   SpatialHash.gd
+  StageCatalog.gd
+  UpgradeCatalog.gd
+  VisualTheme.gd
   WeaponProfiles.gd
+  WorkshopCatalog.gd
   XpOrb.gd
 tests/
   android_play_export_contract_test.gd
@@ -287,6 +302,50 @@ const STREET_LIGHTS := "res://assets/third_party/quaternius/zombie_apocalypse/st
 const TRAFFIC_CONE := "res://assets/third_party/quaternius/zombie_apocalypse/trafficcone-1.gltf"
 const TRASH_BAG := "res://assets/third_party/quaternius/zombie_apocalypse/trashbag-1.gltf"
 const STREET_CRACK := "res://assets/third_party/quaternius/zombie_apocalypse/street-straight-crack1.gltf"
+const HERO_KIT_ROOK := "res://assets/generated/heroes/dz_hero_kit_rook.glb"
+const HERO_KIT_VESPER := "res://assets/generated/heroes/dz_hero_kit_vesper.glb"
+const HERO_KIT_ANVIL := "res://assets/generated/heroes/dz_hero_kit_anvil.glb"
+const HERO_KIT_WRAITH := "res://assets/generated/heroes/dz_hero_kit_wraith.glb"
+const WEAPON_VANGUARD := "res://assets/generated/weapons/dz_weapon_vanguard.glb"
+const WEAPON_SCATTER := "res://assets/generated/weapons/dz_weapon_scatter.glb"
+const WEAPON_RAIL := "res://assets/generated/weapons/dz_weapon_rail.glb"
+const WEAPON_INFERNO := "res://assets/generated/weapons/dz_weapon_inferno.glb"
+const WEAPON_CRYO := "res://assets/generated/weapons/dz_weapon_cryo.glb"
+const WEAPON_ARC := "res://assets/generated/weapons/dz_weapon_arc.glb"
+const SURVIVOR_ARMOR := {
+    "rook": "res://assets/generated/actors/dz_survivor_armor_rook.glb",
+    "vesper": "res://assets/generated/actors/dz_survivor_armor_vesper.glb",
+    "anvil": "res://assets/generated/actors/dz_survivor_armor_anvil.glb",
+    "wraith": "res://assets/generated/actors/dz_survivor_armor_wraith.glb"
+}
+const ENEMY_SIGNATURES := {
+    "enemy_runner_blades": "res://assets/generated/enemies/dz_enemy_runner_blades.glb",
+    "enemy_brute_shoulders": "res://assets/generated/enemies/dz_enemy_brute_shoulders.glb",
+    "enemy_charger_ram": "res://assets/generated/enemies/dz_enemy_charger_ram.glb",
+    "enemy_harrier_wings": "res://assets/generated/enemies/dz_enemy_harrier_wings.glb",
+    "enemy_regenerator_sacs": "res://assets/generated/enemies/dz_enemy_regenerator_sacs.glb",
+    "enemy_elite_crown": "res://assets/generated/enemies/dz_enemy_elite_crown.glb",
+    "boss_frame": "res://assets/generated/enemies/dz_boss_frame.glb",
+    "boss_sigil_quarantine": "res://assets/generated/enemies/dz_boss_sigil_quarantine.glb",
+    "boss_sigil_cinder": "res://assets/generated/enemies/dz_boss_sigil_cinder.glb",
+    "boss_sigil_reactor": "res://assets/generated/enemies/dz_boss_sigil_reactor.glb",
+    "boss_sigil_drowned": "res://assets/generated/enemies/dz_boss_sigil_drowned.glb"
+}
+
+const LANDMARK_CINDER_FURNACE := "res://assets/generated/landmarks/dz_cinder_furnace.glb"
+const LANDMARK_REACTOR_SPIRE := "res://assets/generated/landmarks/dz_reactor_spire.glb"
+const LANDMARK_QUARANTINE_CHECKPOINT := "res://assets/generated/landmarks/dz_quarantine_checkpoint.glb"
+const LANDMARK_TIDE_RELAY_TOWER := "res://assets/generated/landmarks/dz_tide_relay_tower.glb"
+const ARENA_FLOOR_PLATE := "res://assets/generated/arena/dz_floor_plate_cluster.glb"
+const ARENA_SERVICE_PYLON := "res://assets/generated/arena/dz_service_pylon.glb"
+const ARENA_OVERHEAD_GANTRY := "res://assets/generated/arena/dz_overhead_gantry.glb"
+const ARENA_CABLE_TRENCH := "res://assets/generated/arena/dz_cable_trench.glb"
+const ARENA_BULKHEAD_WALL := "res://assets/generated/arena/dz_bulkhead_wall.glb"
+const HOME_DIORAMA_PLINTH := "res://assets/generated/home/dz_diorama_plinth.glb"
+const HAZARD_SECTOR_VENT := "res://assets/generated/hazards/dz_sector_vent.glb"
+const PICKUP_MEDKIT := "res://assets/generated/pickups/dz_medkit.glb"
+const PICKUP_XP_ORB := "res://assets/generated/pickups/dz_xp_orb.glb"
+
 const INDUSTRIAL_FLOOR_GRATE := "res://assets/generated/industrial/dz_floor_grate.glb"
 const INDUSTRIAL_BULKHEAD := "res://assets/generated/industrial/dz_bulkhead_panel.glb"
 const INDUSTRIAL_CRATE := "res://assets/generated/industrial/dz_cargo_crate.glb"
@@ -313,6 +372,8 @@ static var _shared_barrier_hazard_material: StandardMaterial3D
 # the exporter ignores diffuse_color on non-node materials. Supply a small
 # authored, shared PBR palette at runtime so steel is never blown out.
 static var _industrial_kit_material_cache := {}
+static var _production_material_cache := {}
+static var _production_glow_cache := {}
 
 
 static func instantiate_scene(path: String) -> Node3D:
@@ -328,7 +389,7 @@ static func player() -> Node3D:
     _grade_mesh_tree(root, Color(0.74, 0.82, 0.86), 0.78, 0.02)
     return root
 
-static func enemy(kind: String, wear_seed: int = 3) -> Node3D:
+static func enemy(kind: String, wear_seed: int = 3, variant: String = "") -> Node3D:
     var root := instantiate_scene(ZOMBIE_CHUBBY if kind in ["brute", "elite", "boss"] else ZOMBIE_BASIC)
     var tint := Color(0.46, 0.58, 0.48)
     match kind:
@@ -338,8 +399,50 @@ static func enemy(kind: String, wear_seed: int = 3) -> Node3D:
         "regenerator": tint = Color(0.40, 0.72, 0.48)
         "brute": tint = Color(0.62, 0.34, 0.30)
         "elite": tint = Color(0.54, 0.42, 0.70)
-        "boss": tint = Color(0.68, 0.42, 0.26)
-    _grade_enemy_mesh_tree(root, tint, kind)
+        "boss":
+            tint = Color(0.68, 0.42, 0.26)
+            match variant:
+                "quarantine_yard":
+                    tint = Color(0.58, 0.44, 0.86)
+                "cinder_foundry":
+                    tint = Color(0.86, 0.34, 0.20)
+                "reactor_core":
+                    tint = Color(0.34, 0.74, 0.50)
+                "drowned_relay":
+                    tint = Color(0.44, 0.56, 0.94)
+    if variant == "reactor_core" and kind != "boss":
+        match kind:
+            "runner":
+                tint = Color(1.0, 0.64, 0.22)
+            "charger":
+                tint = Color(0.96, 0.30, 0.14)
+            "harrier":
+                tint = Color(0.96, 0.42, 0.78)
+            "regenerator":
+                tint = Color(0.64, 0.42, 1.0)
+            "brute":
+                tint = Color(0.92, 0.34, 0.16)
+            "elite":
+                tint = Color(1.0, 0.76, 0.28)
+            _:
+                tint = Color(0.92, 0.34, 0.82)
+    elif variant == "drowned_relay" and kind != "boss":
+        match kind:
+            "runner":
+                tint = Color(0.50, 0.88, 1.0)
+            "charger":
+                tint = Color(0.34, 0.62, 1.0)
+            "harrier":
+                tint = Color(0.78, 0.54, 1.0)
+            "regenerator":
+                tint = Color(0.48, 0.96, 0.86)
+            "brute":
+                tint = Color(0.72, 0.42, 0.96)
+            "elite":
+                tint = Color(0.96, 0.82, 0.52)
+            _:
+                tint = Color(0.58, 0.74, 1.0)
+    _grade_enemy_mesh_tree(root, tint, kind, variant)
     _apply_enemy_wear_grade(root, wear_seed)
     return root
 
@@ -601,31 +704,10 @@ static func _apply_barrier_industrial_material(root: Node3D) -> void:
     _grade_mesh_tree(root, Color(0.58, 0.70, 0.78), 0.84, 0.34, "barrier")
 
 static func _add_barrier_hazard_signature(root: Node3D) -> void:
-    if root == null:
-        return
-    if _shared_barrier_hazard_material == null:
-        _shared_barrier_hazard_material = StandardMaterial3D.new()
-        _shared_barrier_hazard_material.albedo_color = Color(0.92, 0.26, 0.035)
-        _shared_barrier_hazard_material.emission_enabled = true
-        _shared_barrier_hazard_material.emission = Color(0.68, 0.10, 0.01)
-        _shared_barrier_hazard_material.emission_energy_multiplier = 0.72
-        _shared_barrier_hazard_material.roughness = 0.54
-    var material := _shared_barrier_hazard_material
+    # The authored barrier atlas carries the warning silhouette; no extra primitive strips.
+    if root != null:
+        root.set_meta("barrier_hazard_signature", true)
 
-    for side in [-1.0, 1.0]:
-        var strip := MeshInstance3D.new()
-        strip.name = "BarrierHazardFront" if side < 0.0 else "BarrierHazardRear"
-        var mesh := BoxMesh.new()
-        mesh.size = Vector3(0.74, 0.075, 0.018)
-        strip.mesh = mesh
-        strip.position = Vector3(0.0, 0.42, side * 0.176)
-        strip.material_override = material
-        strip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-        root.add_child(strip)
-
-# Changing the instance uniform keeps one atlas shader material per enemy type.
-# Seven small cool-to-warm grime grades prevent an entire mobile horde from
-# looking cloned, with zero duplicate textures, materials, meshes or lights.
 static func _apply_enemy_wear_grade(root: Node3D, seed: int) -> void:
     if root == null:
         return
@@ -635,15 +717,15 @@ static func _apply_enemy_wear_grade(root: Node3D, seed: int) -> void:
     for node in root.find_children("*", "MeshInstance3D", true, false):
         (node as MeshInstance3D).set_instance_shader_parameter("wear_grade", wear_grade)
 
-static func _grade_enemy_mesh_tree(root: Node3D, tint: Color, kind := "shambler") -> void:
+static func _grade_enemy_mesh_tree(root: Node3D, tint: Color, kind := "shambler", variant := "") -> void:
     if root == null:
         return
     if root is MeshInstance3D:
-        _grade_enemy_mesh_instance(root as MeshInstance3D, tint, kind)
+        _grade_enemy_mesh_instance(root as MeshInstance3D, tint, kind, variant)
     for node in root.find_children("*", "MeshInstance3D", true, false):
-        _grade_enemy_mesh_instance(node as MeshInstance3D, tint, kind)
+        _grade_enemy_mesh_instance(node as MeshInstance3D, tint, kind, variant)
 
-static func _grade_enemy_mesh_instance(mesh_instance: MeshInstance3D, tint: Color, kind := "shambler") -> void:
+static func _grade_enemy_mesh_instance(mesh_instance: MeshInstance3D, tint: Color, kind := "shambler", variant := "") -> void:
     if mesh_instance == null or mesh_instance.mesh == null or mesh_instance.mesh.get_surface_count() == 0:
         return
 
@@ -671,8 +753,9 @@ static func _grade_enemy_mesh_instance(mesh_instance: MeshInstance3D, tint: Colo
         # Same archetype always uses the same imported model and grading
         # parameters. Mesh and material identities keep distinct GLTF atlas
         # surfaces from being accidentally merged.
-        var cache_key := "%s|%s|%s|%d|%s|%s" % [
+        var cache_key := "%s|%s|%s|%s|%d|%s|%s" % [
             kind,
+            variant,
             mesh_instance.mesh.resource_name,
             mesh_instance.name,
             surface_index,
@@ -681,15 +764,19 @@ static func _grade_enemy_mesh_instance(mesh_instance: MeshInstance3D, tint: Colo
         ]
         var graded := _enemy_surface_material_cache.get(cache_key) as ShaderMaterial
         if graded == null or graded.get_shader_parameter("albedo_tex") != source_material.albedo_texture:
-            graded = _enemy_surface_material(source_material, tint, kind)
+            graded = _enemy_surface_material(source_material, tint, kind, variant)
             _enemy_surface_material_cache[cache_key] = graded
         mesh_instance.set_surface_override_material(surface_index, graded)
 
-static func _enemy_surface_material(source_material: BaseMaterial3D, tint: Color, kind := "shambler") -> ShaderMaterial:
+static func _enemy_surface_material(source_material: BaseMaterial3D, tint: Color, kind := "shambler", variant := "") -> ShaderMaterial:
     var material := ShaderMaterial.new()
     material.shader = _get_enemy_grade_shader()
     material.set_shader_parameter("albedo_tex", source_material.albedo_texture)
     material.set_shader_parameter("body_tint", tint)
+    var reactor_palette := variant == "reactor_core" and kind != "boss"
+    var drowned_palette := variant == "drowned_relay" and kind != "boss"
+    material.set_shader_parameter("palette_gray_mix", 0.68 if reactor_palette else (0.60 if drowned_palette else 0.0))
+    material.set_shader_parameter("palette_fill_emission", 0.09 if reactor_palette else (0.08 if drowned_palette else 0.0))
     material.set_shader_parameter("highlight_start", 0.30)
     material.set_shader_parameter("highlight_end", 0.72)
     material.set_shader_parameter("highlight_floor", 0.42)
@@ -710,6 +797,9 @@ static func _enemy_surface_material(source_material: BaseMaterial3D, tint: Color
         "boss":
             rim_strength = 0.30
             rim_power = 2.65
+    if reactor_palette or drowned_palette:
+        rim_strength = maxf(rim_strength, 0.42 if reactor_palette else 0.40)
+        rim_power = 2.75 if reactor_palette else 2.80
     material.set_shader_parameter("rim_strength", rim_strength)
     material.set_shader_parameter("rim_power", rim_power)
     if source_material.normal_enabled and source_material.normal_texture != null:
@@ -732,6 +822,8 @@ uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic;
 uniform bool use_normal_map = false;
 uniform float normal_scale = 1.0;
 uniform vec4 body_tint : source_color = vec4(0.5, 0.6, 0.5, 1.0);
+uniform float palette_gray_mix = 0.0;
+uniform float palette_fill_emission = 0.0;
 uniform float highlight_start = 0.34;
 uniform float highlight_end = 0.82;
 uniform float highlight_floor = 0.46;
@@ -742,6 +834,7 @@ uniform float rim_power = 3.4;
 instance uniform float wear_grade = 0.5;
 instance uniform float death_dissolve = 0.0;
 instance uniform float hit_skin_flash = 0.0;
+instance uniform vec3 hit_world_position = vec3(0.0, 0.0, 0.0);
 
 void fragment() {
     // Clip dying actors in the opaque depth pass instead of blending 100+
@@ -756,7 +849,9 @@ void fragment() {
         dissolve_edge = 1.0 - smoothstep(0.0, 0.07, grain - death_dissolve);
     }
     vec4 authored = texture(albedo_tex, UV);
-    vec3 base = authored.rgb * body_tint.rgb;
+    float source_luma = dot(authored.rgb, vec3(0.2126, 0.7152, 0.0722));
+    vec3 graded_source = mix(authored.rgb, vec3(source_luma), palette_gray_mix);
+    vec3 base = graded_source * body_tint.rgb;
     float luma = dot(base, vec3(0.2126, 0.7152, 0.0722));
     float compression = mix(1.0, highlight_floor, smoothstep(highlight_start, highlight_end, luma));
     // Keep the real Quaternius texture atlas. Vary only final PBR grade on
@@ -772,9 +867,19 @@ void fragment() {
     float rim = pow(fresnel, rim_power) * rim_strength;
     // Luminous copper edge is in the existing shader: no new particles,
     // lights or render passes, and no per-enemy material duplicates.
+    // Use the actual bullet/footprint entry in world space. The hit is a
+    // brief local hot spot on the SKINNED mesh, not a flat whole-body orange
+    // paint flash. Idle zombies skip the matrix/distance calculation entirely.
+    float ballistic_flash = 0.0;
+    if (hit_skin_flash > 0.001) {
+        vec3 world_surface = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+        float local_contact = 1.0 - smoothstep(0.10, 0.95, distance(world_surface, hit_world_position));
+        ballistic_flash = hit_skin_flash * (0.12 + 0.88 * local_contact);
+    }
     EMISSION = body_tint.rgb * rim * mix(0.88, 1.10, wear_grade)
+        + body_tint.rgb * palette_fill_emission
         + vec3(0.90, 0.22, 0.035) * dissolve_edge * 1.1
-        + vec3(0.92, 0.23, 0.045) * hit_skin_flash * 0.78;
+        + vec3(0.92, 0.23, 0.045) * ballistic_flash * 0.78;
     // Imported zombie_basic / zombie_chubby GLTF materials use default OPAQUE
     // alphaMode. Writing ALPHA here incorrectly moves 100+ skinned bodies to
     // the transparent pass, disables depth/shadow behavior and risks sorting.
@@ -836,6 +941,331 @@ static func animation_player(root: Node) -> AnimationPlayer:
         return null
     var direct := root.find_child("AnimationPlayer", true, false)
     return direct as AnimationPlayer
+
+
+# --- Production authored kit (landmarks, arena modules, props) -----------------
+static func _production_asset(path: String) -> Node3D:
+    var root := instantiate_scene(path)
+    if root == null:
+        return null
+    _apply_production_materials(root)
+    return root
+
+static func _apply_pbr_set(mat: StandardMaterial3D, set_id: String, res_tag: String, tint: Color,
+        normal_scale: float = 0.7, rough: float = 0.6, metallic: float = 0.55) -> void:
+    var prefix := "res://assets/third_party/polyhaven/%s/%s" % [set_id, set_id]
+    mat.albedo_texture = load(prefix + "_diff_%s.jpg" % res_tag) as Texture2D
+    mat.normal_enabled = true
+    mat.normal_texture = load(prefix + "_nor_gl_%s.jpg" % res_tag) as Texture2D
+    mat.normal_scale = normal_scale
+    var arm := load(prefix + "_arm_%s.jpg" % res_tag) as Texture2D
+    mat.ao_enabled = true
+    mat.ao_texture = arm
+    mat.ao_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+    mat.roughness_texture = arm
+    mat.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+    mat.metallic_texture = arm
+    mat.metallic_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_BLUE
+    mat.albedo_color = tint
+    mat.roughness = rough
+    mat.metallic = metallic
+    mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+    mat.uv1_triplanar = true
+    mat.uv1_scale = Vector3(0.72, 0.72, 0.72)
+    mat.uv1_triplanar_sharpness = 2.0
+
+static func _production_glow(finish: String, color: Color) -> StandardMaterial3D:
+    if _production_glow_cache.has(finish):
+        return _production_glow_cache[finish] as StandardMaterial3D
+    var mat := StandardMaterial3D.new()
+    mat.albedo_color = color
+    mat.metallic = 0.0
+    mat.roughness = 0.30
+    mat.emission_enabled = true
+    mat.emission = color
+    mat.emission_energy_multiplier = 1.85
+    mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    _production_glow_cache[finish] = mat
+    return mat
+
+static func production_material(finish: String) -> StandardMaterial3D:
+    if _production_material_cache.has(finish):
+        return _production_material_cache[finish] as StandardMaterial3D
+    var mat := StandardMaterial3D.new()
+    mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+    match finish:
+        "steel_heat":
+            _apply_pbr_set(mat, "rusty_metal_04", "1k", Color(0.46, 0.40, 0.34), 0.75, 0.62, 0.78)
+        "rust_heat":
+            _apply_pbr_set(mat, "rusty_metal_04", "1k", Color(0.66, 0.34, 0.18), 0.90, 0.68, 0.42)
+        "steel_reactor":
+            _apply_pbr_set(mat, "concrete_tiles_02", "2k", Color(0.24, 0.44, 0.36), 0.55, 0.52, 0.72)
+        "steel_quarantine":
+            _apply_pbr_set(mat, "asphalt_04", "2k", Color(0.32, 0.44, 0.58), 0.50, 0.50, 0.72)
+        "steel_tide":
+            _apply_pbr_set(mat, "asphalt_04", "2k", Color(0.24, 0.34, 0.64), 0.50, 0.50, 0.72)
+        "steel_arena":
+            _apply_pbr_set(mat, "concrete_tiles_02", "2k", Color(0.30, 0.39, 0.48), 0.50, 0.52, 0.70)
+        "concrete_dark":
+            _apply_pbr_set(mat, "concrete_tiles_02", "2k", Color(0.42, 0.44, 0.46), 0.85, 0.88, 0.08)
+        "vent_collar":
+            _apply_pbr_set(mat, "concrete_tiles_02", "2k", Color(0.30, 0.30, 0.29), 0.85, 0.88, 0.10)
+        "vent_grate":
+            _apply_pbr_set(mat, "metal_grate_rusty", "1k", Color(0.22, 0.24, 0.26), 0.75, 0.66, 0.66)
+        "hazard_paint":
+            _apply_pbr_set(mat, "rusty_metal_04", "1k", Color(0.92, 0.42, 0.10), 0.50, 0.58, 0.24)
+        "dark":
+            mat.albedo_color = Color(0.035, 0.045, 0.052)
+            mat.metallic = 0.30
+            mat.roughness = 0.82
+        "trim_dark":
+            mat.albedo_color = Color(0.055, 0.065, 0.075)
+            mat.metallic = 0.72
+            mat.roughness = 0.42
+        "case":
+            _apply_pbr_set(mat, "factory_wall", "1k", Color(0.16, 0.30, 0.26), 0.45, 0.55, 0.42)
+        "trim":
+            _apply_pbr_set(mat, "asphalt_04", "2k", Color(0.38, 0.46, 0.54), 0.40, 0.42, 0.68)
+        "halo":
+            _apply_pbr_set(mat, "asphalt_04", "2k", Color(0.42, 0.50, 0.60), 0.40, 0.38, 0.78)
+        "glow_ember":
+            return _production_glow(finish, Color(1.0, 0.30, 0.05))
+        "glow_mint":
+            return _production_glow(finish, Color(0.32, 1.0, 0.64))
+        "glow_cyan":
+            return _production_glow(finish, Color(0.30, 0.78, 1.0))
+        "glow_brine":
+            return _production_glow(finish, Color(0.50, 0.72, 1.0))
+        "glow_amber":
+            return _production_glow(finish, Color(1.0, 0.56, 0.12))
+        "glow_vent":
+            return _production_glow(finish, Color(1.0, 0.36, 0.08))
+        "glow_cross":
+            return _production_glow(finish, Color(0.20, 1.0, 0.58))
+        "signal_arena":
+            return _production_glow(finish, Color(0.08, 0.42, 0.56))
+        "kit_metal":
+            _apply_pbr_set(mat, "asphalt_04", "2k", Color(0.46, 0.56, 0.70), 0.40, 0.38, 0.78)
+        "gunmetal":
+            _apply_pbr_set(mat, "asphalt_04", "2k", Color(0.42, 0.48, 0.56), 0.40, 0.34, 0.82)
+        "armor_main":
+            _apply_pbr_set(mat, "asphalt_04", "2k", Color(0.48, 0.58, 0.72), 0.40, 0.40, 0.76)
+        "rubber":
+            mat.albedo_color = Color(0.040, 0.047, 0.055)
+            mat.metallic = 0.10
+            mat.roughness = 0.90
+        "polymer":
+            mat.albedo_color = Color(0.075, 0.085, 0.095)
+            mat.metallic = 0.18
+            mat.roughness = 0.86
+        "boss_metal":
+            _apply_pbr_set(mat, "rusty_metal_04", "1k", Color(0.44, 0.32, 0.40), 0.55, 0.50, 0.72)
+        "signature_metal":
+            _apply_pbr_set(mat, "asphalt_04", "2k", Color(0.38, 0.42, 0.46), 0.40, 0.48, 0.72)
+        "signature_sac":
+            mat.albedo_color = Color(0.10, 0.20, 0.13)
+            mat.metallic = 0.05
+            mat.roughness = 0.42
+            mat.emission_enabled = true
+            mat.emission = Color(0.20, 0.56, 0.26)
+            mat.emission_energy_multiplier = 0.55
+        "kit_glow", "accent_glow", "boss_glow", "signature_glow":
+            return _production_glow(finish, Color(0.55, 0.75, 0.95))
+        "hazard_amber":
+            _apply_pbr_set(mat, "rusty_metal_04", "1k", Color(0.98, 0.48, 0.12), 0.50, 0.56, 0.24)
+        _:
+            mat.albedo_color = Color(0.10, 0.12, 0.14)
+            mat.metallic = 0.55
+            mat.roughness = 0.55
+    _production_material_cache[finish] = mat
+    return mat
+
+static func _finish_key(material_name: String) -> String:
+    var n := material_name.to_lower()
+    for prefix in ["m_", "dz_"]:
+        if n.begins_with(prefix):
+            n = n.substr(prefix.length())
+    return n
+
+static func _apply_production_materials(root: Node3D) -> Array[StandardMaterial3D]:
+    var glows: Array[StandardMaterial3D] = []
+    if root == null:
+        return glows
+    var meshes: Array[MeshInstance3D] = []
+    if root is MeshInstance3D:
+        meshes.append(root as MeshInstance3D)
+    for n in root.find_children("*", "MeshInstance3D", true, false):
+        meshes.append(n as MeshInstance3D)
+    for mesh in meshes:
+        if mesh == null or mesh.mesh == null:
+            continue
+        mesh.material_override = null
+        var is_ground := String(mesh.name).to_lower().contains("floor") or String(mesh.name).to_lower().contains("plate") or String(mesh.name).to_lower().contains("trench") or String(mesh.name).to_lower().contains("grate")
+        if is_ground:
+            mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        if String(mesh.name).to_lower().contains("glow") or String(mesh.name).to_lower().contains("beacon") or String(mesh.name).to_lower().contains("needle") or String(mesh.name).to_lower().contains("coreglobe"):
+            mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        for surf in range(mesh.mesh.get_surface_count()):
+            var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+            var key := _finish_key(src.resource_name if src != null else "")
+            var mat := production_material(key)
+            mesh.set_surface_override_material(surf, mat)
+            if key.begins_with("glow_") or key.begins_with("signal_") or key == "core":
+                if mat not in glows:
+                    glows.append(mat)
+    root.set_meta("dz_glow_materials", glows)
+    return glows
+
+static func landmark(variant: String) -> Node3D:
+    var paths := {
+        "cinder_foundry": LANDMARK_CINDER_FURNACE,
+        "reactor_core": LANDMARK_REACTOR_SPIRE,
+        "quarantine_yard": LANDMARK_QUARANTINE_CHECKPOINT,
+        "drowned_relay": LANDMARK_TIDE_RELAY_TOWER
+    }
+    var root := _production_asset(String(paths.get(variant, "")))
+    if root != null:
+        for node in root.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            if mesh != null:
+                mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    return root
+
+static func arena_floor_plate() -> Node3D:
+    return _production_asset(ARENA_FLOOR_PLATE)
+
+static func arena_service_pylon() -> Node3D:
+    return _production_asset(ARENA_SERVICE_PYLON)
+
+static func arena_overhead_gantry() -> Node3D:
+    return _production_asset(ARENA_OVERHEAD_GANTRY)
+
+static func arena_cable_trench() -> Node3D:
+    return _production_asset(ARENA_CABLE_TRENCH)
+
+static func arena_bulkhead_wall() -> Node3D:
+    return _production_asset(ARENA_BULKHEAD_WALL)
+
+static func diorama_plinth() -> Node3D:
+    return _production_asset(HOME_DIORAMA_PLINTH)
+
+static func sector_vent() -> Node3D:
+    return _production_asset(HAZARD_SECTOR_VENT)
+
+static func medkit() -> Node3D:
+    return _production_asset(PICKUP_MEDKIT)
+
+static func xp_orb() -> Node3D:
+    return _production_asset(PICKUP_XP_ORB)
+
+
+static func hero_kit(hero_id: String) -> Node3D:
+    var paths := {
+        "rook": HERO_KIT_ROOK, "vesper": HERO_KIT_VESPER,
+        "anvil": HERO_KIT_ANVIL, "wraith": HERO_KIT_WRAITH
+    }
+    var root := _production_asset(String(paths.get(hero_id, HERO_KIT_ROOK)))
+    if root != null:
+        for node in root.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            if mesh != null:
+                mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    return root
+
+static func weapon(profile: String) -> Node3D:
+    var paths := {
+        "vanguard": WEAPON_VANGUARD, "scatter": WEAPON_SCATTER, "rail": WEAPON_RAIL,
+        "inferno": WEAPON_INFERNO, "cryo": WEAPON_CRYO, "arc": WEAPON_ARC
+    }
+    var root := _production_asset(String(paths.get(profile, WEAPON_VANGUARD)))
+    if root != null:
+        for node in root.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            if mesh != null:
+                mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    return root
+
+static func enemy_signature(key: String) -> Node3D:
+    var path := String(ENEMY_SIGNATURES.get(key, ""))
+    if path.is_empty():
+        return null
+    var root := _production_asset(path)
+    if root != null:
+        for node in root.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            if mesh != null:
+                mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    return root
+
+
+static func survivor_armor(hero_id: String) -> Node3D:
+    var path := String(SURVIVOR_ARMOR.get(hero_id, SURVIVOR_ARMOR["rook"]))
+    var root := _production_asset(path)
+    if root != null:
+        for node in root.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            if mesh != null:
+                mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    return root
+```
+
+## File: scripts/AudioMix.gd
+```
+class_name DZAudioMix
+extends RefCounted
+
+# Idempotent production audio bus graph. Safe to call from any scene start path
+# or audio accessor; existing buses are reused and effects are only added once.
+
+static var _configured := false
+
+static func ensure_buses() -> void:
+    if _configured:
+        return
+    _configured = true
+    for bus_name in ["Music", "SFX", "UI", "Impacts"]:
+        if AudioServer.get_bus_index(bus_name) < 0:
+            AudioServer.add_bus()
+            AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
+    var sfx := AudioServer.get_bus_index("SFX")
+    var impacts := AudioServer.get_bus_index("Impacts")
+    var ui := AudioServer.get_bus_index("UI")
+    var music := AudioServer.get_bus_index("Music")
+    var master := AudioServer.get_bus_index("Master")
+    if impacts >= 0 and AudioServer.get_bus_effect_count(impacts) == 0:
+        var comp := AudioEffectCompressor.new()
+        comp.threshold = -16.0
+        comp.ratio = 3.0
+        comp.attack_us = 6000.0
+        comp.release_ms = 140.0
+        AudioServer.add_bus_effect(impacts, comp)
+    if sfx >= 0 and AudioServer.get_bus_effect_count(sfx) == 0:
+        var lim := AudioEffectLimiter.new()
+        lim.ceiling_db = -1.0
+        lim.threshold_db = -3.0
+        AudioServer.add_bus_effect(sfx, lim)
+    if ui >= 0 and AudioServer.get_bus_effect_count(ui) == 0:
+        var eq := AudioEffectEQ6.new()
+        eq.set_band_gain_db(0, -1.5)   # 32 Hz
+        eq.set_band_gain_db(1, 0.0)    # 100 Hz
+        eq.set_band_gain_db(2, 0.0)    # 320 Hz
+        eq.set_band_gain_db(3, 0.0)    # 1 kHz
+        eq.set_band_gain_db(4, 0.8)    # 3.2 kHz
+        eq.set_band_gain_db(5, 0.4)    # 8 kHz
+        AudioServer.add_bus_effect(ui, eq)
+    if master >= 0 and AudioServer.get_bus_effect_count(master) == 0:
+        var limiter := AudioEffectLimiter.new()
+        limiter.ceiling_db = -0.8
+        limiter.threshold_db = -1.5
+        AudioServer.add_bus_effect(master, limiter)
+    if sfx >= 0:
+        AudioServer.set_bus_send(sfx, "Master")
+    if impacts >= 0:
+        AudioServer.set_bus_send(impacts, "SFX")
+    if ui >= 0:
+        AudioServer.set_bus_send(ui, "Master")
+    if music >= 0:
+        AudioServer.set_bus_send(music, "Master")
 ```
 
 ## File: scripts/BurnStatusFx.gd
@@ -980,7 +1410,8 @@ func _process(_delta: float) -> void:
 class_name DZCombatAudio
 extends RefCounted
 
-# Production audio is generated deterministically from original project synthesis.
+# Production audio is generated deterministically from original project DSP, selected CC0
+# Kenney samples, and baked GeneralUser GS melodic note stems (see authored/README.md).
 # The in-engine chirp remains a resilience fallback when local generated assets are absent.
 
 const AUTHORED_AUDIO_ROOT := "res://assets/audio/authored/"
@@ -992,7 +1423,14 @@ const UI_PATHS := {
     "level_up": AUTHORED_AUDIO_ROOT + "ui_level_up.wav",
     "upgrade_confirm": AUTHORED_AUDIO_ROOT + "ui_upgrade_confirm.wav",
     "pause_toggle": AUTHORED_AUDIO_ROOT + "ui_pause_toggle.wav",
-    "game_over": AUTHORED_AUDIO_ROOT + "ui_game_over.wav"
+    "game_over": AUTHORED_AUDIO_ROOT + "ui_game_over.wav",
+    "dash": AUTHORED_AUDIO_ROOT + "ui_dash.wav",
+    "medkit": AUTHORED_AUDIO_ROOT + "ui_medkit.wav",
+    "chain": AUTHORED_AUDIO_ROOT + "ui_chain.wav",
+    "hazard_warning": AUTHORED_AUDIO_ROOT + "ui_hazard_warning.wav",
+    "hazard_blast": AUTHORED_AUDIO_ROOT + "ui_hazard_blast.wav",
+    "surge": AUTHORED_AUDIO_ROOT + "ui_surge.wav",
+    "xp_collect": AUTHORED_AUDIO_ROOT + "ui_xp_collect.wav"
 }
 
 const SHOT_PATHS := {
@@ -1011,9 +1449,36 @@ const IMPACT_PATHS := {
     "boss": AUTHORED_AUDIO_ROOT + "impact_boss.wav"
 }
 
+const AMBIENCE_PATHS := {
+    "quarantine_yard": AUTHORED_AUDIO_ROOT + "ambience_quarantine_yard.wav",
+    "cinder_foundry": AUTHORED_AUDIO_ROOT + "ambience_cinder_foundry.wav",
+    "reactor_core": AUTHORED_AUDIO_ROOT + "ambience_reactor_core.wav",
+    "drowned_relay": AUTHORED_AUDIO_ROOT + "ambience_drowned_relay.wav"
+}
+
+const EXTRA_PATHS := {
+    "boss_slam": AUTHORED_AUDIO_ROOT + "boss_slam.wav",
+    "enemy_charge": AUTHORED_AUDIO_ROOT + "enemy_charge.wav",
+    "ui_hit_player": AUTHORED_AUDIO_ROOT + "ui_hit_player.wav",
+    "enemy_growl": AUTHORED_AUDIO_ROOT + "enemy_growl.wav",
+    "boss_roar": AUTHORED_AUDIO_ROOT + "boss_roar.wav",
+    "ui_sector_clear": AUTHORED_AUDIO_ROOT + "ui_sector_clear.wav",
+    "ui_xp_collect": AUTHORED_AUDIO_ROOT + "ui_xp_collect.wav"
+}
+
 static var _authored_cache := {}
+static var _mix_ensured := false
+
+static func _ensure_mix_buses() -> void:
+    if _mix_ensured:
+        return
+    _mix_ensured = true
+    var mix_script := load("res://scripts/AudioMix.gd")
+    if mix_script != null and mix_script.has_method("ensure_buses"):
+        mix_script.call("ensure_buses")
 
 static func _authored_stream(path: String) -> AudioStream:
+    _ensure_mix_buses()
     if _authored_cache.has(path):
         return _authored_cache[path] as AudioStream
     if not ResourceLoader.exists(path):
@@ -1044,6 +1509,18 @@ static func ui_stream(key: String) -> AudioStream:
             return _chirp(980.0, 1260.0, 0.16, 0.06, 0.62)
         "game_over":
             return _chirp(260.0, 52.0, 0.62, 0.24, 0.78)
+        "dash":
+            return _chirp(620.0, 150.0, 0.22, 0.70, 0.56)
+        "medkit":
+            return _chirp(660.0, 1120.0, 0.34, 0.06, 0.56)
+        "chain":
+            return _chirp(1040.0, 1760.0, 0.20, 0.08, 0.64)
+        "hazard_warning":
+            return _chirp(420.0, 620.0, 0.44, 0.22, 0.44)
+        "hazard_blast":
+            return _chirp(210.0, 38.0, 0.44, 0.78, 0.86)
+        "surge":
+            return _chirp(180.0, 420.0, 0.80, 0.26, 0.86)
         _:
             return _chirp(420.0, 260.0, 0.10, 0.05, 0.52)
 
@@ -1079,6 +1556,25 @@ static func boss_stinger() -> AudioStream:
         return authored
     return _chirp(170.0, 52.0, 1.45, 0.50, 0.94)
 
+static func ambience_stream(sector_id: String) -> AudioStream:
+    var path := String(AMBIENCE_PATHS.get(sector_id, AMBIENCE_PATHS["quarantine_yard"]))
+    var authored := _authored_stream(path)
+    if authored == null:
+        return null
+    if authored is AudioStreamWAV:
+        var looped := authored.duplicate(true) as AudioStreamWAV
+        looped.loop_mode = AudioStreamWAV.LOOP_FORWARD
+        looped.loop_begin = 0
+        looped.loop_end = maxi(1, int(round(looped.get_length() * float(looped.mix_rate))))
+        return looped
+    return authored
+
+static func extra_stream(key: String) -> AudioStream:
+    var path := String(EXTRA_PATHS.get(key, ""))
+    if path.is_empty():
+        return null
+    return _authored_stream(path)
+
 static func run_music_stream() -> AudioStream:
     var authored := _authored_stream(RUN_MUSIC_PATH)
     if authored == null:
@@ -1105,7 +1601,7 @@ static func pressure_music_stream() -> AudioStream:
 
 static func _chirp(start_hz: float, end_hz: float, seconds: float, noise_mix: float,
         gain: float) -> AudioStreamWAV:
-    var rate: int = 44100
+    var rate: int = 48000
     var frames: int = maxi(128, int(seconds * rate))
     var bytes := PackedByteArray()
     bytes.resize(frames * 2)
@@ -1401,6 +1897,64 @@ func _process(delta: float) -> void:
         crystals.rotation.y += maxf(delta, 0.0) * 0.55
 ```
 
+## File: scripts/DamageDirectionArc.gd
+```
+class_name DZDamageDirectionArc
+extends Control
+
+var _direction := Vector2.DOWN
+var _strength := 0.0
+var _reduced := false
+
+func _ready() -> void:
+    mouse_filter = Control.MOUSE_FILTER_IGNORE
+    set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    visible = false
+
+func flash(direction: Vector2, reduced: bool = false) -> void:
+    if direction.length_squared() < 0.0001:
+        return
+    _direction = direction.normalized()
+    _reduced = reduced
+    _strength = 1.0
+    visible = true
+    queue_redraw()
+
+func clear() -> void:
+    _strength = 0.0
+    visible = false
+    queue_redraw()
+
+func _process(delta: float) -> void:
+    if _strength <= 0.0:
+        return
+    _strength = maxf(0.0, _strength - maxf(delta, 0.0) * (3.2 if _reduced else 2.0))
+    if _strength <= 0.0:
+        visible = false
+    queue_redraw()
+
+func _draw() -> void:
+    if _strength <= 0.0 or size.x <= 0.0 or size.y <= 0.0:
+        return
+    var center := size * 0.5
+    var half := center
+    var abs_dir := Vector2(absf(_direction.x), absf(_direction.y))
+    var margin := 34.0
+    var dist_x := (half.x - margin) / abs_dir.x if abs_dir.x > 0.001 else INF
+    var dist_y := (half.y - margin) / abs_dir.y if abs_dir.y > 0.001 else INF
+    var edge_space := minf(dist_x, dist_y)
+    var radius := clampf(minf(half.x, half.y) * 0.82, 120.0, maxf(120.0, edge_space - 8.0))
+    if radius <= 24.0:
+        return
+    var angle := _direction.angle()
+    var alpha := (0.55 if _reduced else 1.0) * _strength
+    var width := 8.0 if _reduced else 16.0
+    var span := 0.36 if _reduced else 0.42
+    draw_arc(center, radius, angle - span, angle + span, 28, Color(0.02, 0.01, 0.01, 0.62 * alpha), width + 12.0, true)
+    draw_arc(center, radius, angle - span, angle + span, 28, Color(1.0, 0.14, 0.06, alpha), width, true)
+    draw_arc(center, radius, angle - span * 0.72, angle + span * 0.72, 24, Color(1.0, 0.80, 0.58, alpha * 0.92), maxf(3.0, width * 0.30), true)
+```
+
 ## File: scripts/Enemy.gd
 ```
 class_name DZEnemy
@@ -1413,6 +1967,7 @@ signal boss_phase_changed(phase: int, at: Vector3)
 
 var target: Node3D
 var kind := "shambler"
+var variant := ""
 var max_health := 60.0
 var health := 60.0
 var move_speed := 2.1
@@ -1448,6 +2003,7 @@ var burn_left := 0.0
 var burn_tick_accumulator := 0.0
 var shock_left := 0.0
 var special_clock := 1.8
+var recovery_left := 0.0
 var regeneration_clock := 1.0
 var regeneration_windup := 0.0
 var regeneration_visual: Node3D
@@ -1477,13 +2033,18 @@ static var _hit_flash_mesh_cache := {}
 static var _shared_regeneration_pulse_mesh: CylinderMesh
 
 const MAX_DAMAGE_NUMBERS := 18
+const BRUTE_SLAM_WINDUP := 0.74
+const BRUTE_SLAM_COOLDOWN := 4.2
+const BRUTE_SLAM_RADIUS := 1.52
+const BRUTE_SLAM_RECOVERY := 0.95
 const ARENA_HALF_EXTENT := 34.0
 # Conservative horizontal shootable footprint of the biggest imported 3D actor.
 # The broad-phase queries this upper bound; smaller actors retain tight hit areas.
 const MAX_PROJECTILE_HIT_RADIUS := 0.82
 
-func configure(enemy_kind: String, difficulty: float, chase_target: Node3D) -> void:
+func configure(enemy_kind: String, difficulty: float, chase_target: Node3D, variant_id := "") -> void:
     kind = enemy_kind
+    variant = variant_id
     target = chase_target
     match kind:
         "boss":
@@ -1526,8 +2087,23 @@ func configure(enemy_kind: String, difficulty: float, chase_target: Node3D) -> v
             move_speed = 2.15
             contact_damage = 8.0
             xp_value = 2
+    _apply_boss_variant_modifiers()
     health = max_health
     health_changed.emit(health, max_health)
+
+func _apply_boss_variant_modifiers() -> void:
+    if kind != "boss":
+        return
+    match variant:
+        "cinder_foundry":
+            move_speed *= 0.94
+            contact_damage *= 1.16
+        "reactor_core":
+            move_speed *= 1.10
+            contact_damage *= 0.94
+        "drowned_relay":
+            move_speed *= 1.08
+            contact_damage *= 0.94
 
 func _ready() -> void:
     add_to_group("enemies")
@@ -1547,6 +2123,8 @@ func _ready() -> void:
     _build_hit_flash()
     _apply_mobile_shadow_budget()
     _play_spawn_reveal()
+    if kind in ["boss", "elite", "brute"]:
+        _play_cue("enemy_growl", -9.5)
 
 func _cache_authored_skin_meshes() -> void:
     authored_skin_meshes.clear()
@@ -1562,6 +2140,13 @@ func _set_hit_skin_flash(value: float) -> void:
     for mesh in authored_skin_meshes:
         if is_instance_valid(mesh):
             mesh.set_instance_shader_parameter("hit_skin_flash", intensity)
+
+func _set_hit_skin_contact(at: Vector3) -> void:
+    # Set one instance uniform per imported textured GLTF mesh; no resource
+    # duplication, extra lights or geometry during dense multi-shot combat.
+    for mesh in authored_skin_meshes:
+        if is_instance_valid(mesh):
+            mesh.set_instance_shader_parameter("hit_world_position", at)
 
 func _apply_mobile_shadow_budget() -> void:
     # The arena has one real directional shadow map; a swarm of 100+ animated
@@ -1604,6 +2189,7 @@ func _physics_process(delta: float) -> void:
     boss_slam_clock = max(0.0, boss_slam_clock - delta)
     special_clock = max(0.0, special_clock - delta)
     regeneration_clock = max(0.0, regeneration_clock - delta)
+    recovery_left = maxf(0.0, recovery_left - maxf(delta, 0.0))
     slow_left = max(0.0, slow_left - delta)
     if slow_left <= 0.0:
         slow_multiplier = 1.0
@@ -1612,6 +2198,9 @@ func _physics_process(delta: float) -> void:
         return
     if regeneration_windup > 0.0:
         _process_regeneration(delta)
+        return
+    if recovery_left > 0.0:
+        velocity = Vector3.ZERO
         return
     var delta_pos := target.global_position - global_position
     delta_pos.y = 0.0
@@ -1645,8 +2234,15 @@ func _physics_process(delta: float) -> void:
         _begin_telegraphed_attack(0.46, target.global_position)
         elite_burst_clock = 3.0
         return
+    if kind == "brute" and special_clock <= 0.0 and distance < 3.2:
+        pending_special = "brute_slam"
+        _begin_telegraphed_attack(BRUTE_SLAM_WINDUP, target.global_position)
+        special_clock = BRUTE_SLAM_COOLDOWN
+        _play_cue("enemy_growl", -6.0)
+        return
     if kind == "boss" and boss_slam_clock <= 0.0 and distance < 4.6:
         _begin_telegraphed_attack(_boss_slam_windup(), target.global_position)
+        _play_cue("boss_slam", -2.0)
         boss_slam_clock = _boss_slam_cooldown()
         return
 
@@ -1698,8 +2294,17 @@ func _physics_process(delta: float) -> void:
         _update_locomotion_facing(delta)
     _update_authored_animation(distance)
     if distance < _contact_attack_range() and attack_cooldown <= 0.0 and target.has_method("take_damage"):
-        target.take_damage(contact_damage)
+        _strike_target(contact_damage, global_position)
         attack_cooldown = 0.72
+
+func _strike_target(amount: float, source_position: Vector3) -> void:
+    if target == null or not is_instance_valid(target) or not target.has_method("take_damage"):
+        return
+    var damage := amount
+    if target is DZPlayer:
+        target.take_damage(damage, source_position)
+    else:
+        target.take_damage(damage)
 
 func _update_locomotion_facing(delta: float) -> void:
     # Avoid instantaneous 90/180-degree yaw snaps when swarm avoidance
@@ -1814,6 +2419,7 @@ func _update_boss_phase() -> void:
     var next_phase := 3 if ratio <= 0.30 else (2 if ratio <= 0.65 else 1)
     if next_phase != boss_phase:
         boss_phase = next_phase
+        _play_cue("boss_roar", -3.0)
         _refresh_boss_presence_style()
         boss_phase_changed.emit(boss_phase, global_position + Vector3(0.0, 0.78, 0.0))
     else:
@@ -1828,28 +2434,59 @@ func _update_boss_phase() -> void:
         _:
             move_speed = 1.38
             contact_damage = 24.0
+    _apply_boss_variant_modifiers()
 
 func _boss_slam_windup() -> float:
+    var windup := 0.68
     match boss_phase:
-        2: return 0.56
-        3: return 0.44
-        _: return 0.68
+        2: windup = 0.56
+        3: windup = 0.44
+    if variant == "cinder_foundry":
+        windup *= 0.88
+    elif variant == "reactor_core":
+        windup *= 1.06
+    elif variant == "drowned_relay":
+        windup *= 1.10
+    return windup
 
 func _boss_slam_cooldown() -> float:
+    var cooldown := 4.1
     match boss_phase:
-        2: return 3.4
-        3: return 2.8
-        _: return 4.1
+        2: cooldown = 3.4
+        3: cooldown = 2.8
+    if variant == "cinder_foundry":
+        cooldown *= 0.86
+    elif variant == "reactor_core":
+        cooldown *= 1.08
+    elif variant == "drowned_relay":
+        cooldown *= 1.12
+    return cooldown
 
 func _boss_aftershock_count() -> int:
-    return 2 if boss_phase >= 3 else (1 if boss_phase >= 2 else 0)
+    var count := 2 if boss_phase >= 3 else (1 if boss_phase >= 2 else 0)
+    if variant == "reactor_core" and count > 0:
+        count += 1
+    if variant == "drowned_relay" and boss_phase >= 3:
+        count += 1
+    return count
 
 func _schedule_boss_aftershocks(at: Vector3) -> void:
     var count := _boss_aftershock_count()
+    var radius_scale := 1.0
+    var damage_multiplier := 1.0
+    if variant == "cinder_foundry":
+        radius_scale = 1.16
+        damage_multiplier = 1.08
+    elif variant == "reactor_core":
+        radius_scale = 0.82
+        damage_multiplier = 0.82
+    elif variant == "drowned_relay":
+        radius_scale = 0.92
+        damage_multiplier = 1.25
     for index in range(count):
         var delay := (0.30 + float(index) * 0.28) if boss_phase >= 3 else 0.36
-        var radius := 2.50 + float(index) * 0.66
-        var damage_scale := 0.42 if index == 0 else 0.32
+        var radius := (2.50 + float(index) * 0.66) * radius_scale
+        var damage_scale := (0.42 if index == 0 else 0.32) * damage_multiplier
         _show_boss_aftershock(at, radius, delay, damage_scale)
 
 func _show_boss_aftershock(at: Vector3, radius: float, delay: float, damage_scale: float) -> void:
@@ -1887,7 +2524,7 @@ func _resolve_boss_aftershock(at: Vector3, radius: float, damage: float, warning
         var flat_delta := target.global_position - at
         flat_delta.y = 0.0
         if flat_delta.length() <= radius:
-            target.take_damage(damage)
+            _strike_target(damage, at)
     _spawn_attack_impact(at, radius * 0.72)
 
 func _process_charge(delta: float) -> void:
@@ -1902,7 +2539,7 @@ func _process_charge(delta: float) -> void:
         var target_offset := target.global_position - global_position
         target_offset.y = 0.0
         if target_offset.length() <= 1.0 and target.has_method("take_damage"):
-            target.take_damage(contact_damage * 1.30)
+            _strike_target(contact_damage * 1.30, global_position)
             charge_hit = true
             _spawn_attack_impact(global_position + Vector3(0.0, 0.05, 0.0), 1.05)
     if charge_left <= 0.0:
@@ -1919,6 +2556,7 @@ func set_combat_enabled(enabled: bool) -> void:
     velocity = Vector3.ZERO
     attack_windup = 0.0
     pending_special = ""
+    recovery_left = 0.0
     charge_active = false
     charge_left = 0.0
     charge_hit = false
@@ -1943,7 +2581,8 @@ func _begin_telegraphed_attack(duration: float, target_position: Vector3) -> voi
     if aim_delta.length_squared() > 0.0025:
         look_at(attack_target_position, Vector3.UP)
     velocity = Vector3.ZERO
-    _show_telegraph(1.75 if kind == "boss" else 1.05, duration)
+    var telegraph_radius: float = 1.75 if kind == "boss" else (BRUTE_SLAM_RADIUS if pending_special == "brute_slam" else 1.05)
+    _show_telegraph(telegraph_radius, duration)
     if authored_anim != null and authored_anim.has_animation("Idle_Attack"):
         _play_authored("Idle_Attack")
 
@@ -1959,6 +2598,7 @@ func _resolve_telegraphed_attack() -> void:
         charge_left = clampf(direction.length() / 9.4, 0.28, 0.72)
         charge_active = true
         charge_hit = false
+        _play_cue("enemy_charge", -4.0)
         pending_special = ""
         return
     if pending_special == "harrier_shot":
@@ -1969,12 +2609,22 @@ func _resolve_telegraphed_attack() -> void:
         pending_special = ""
         attack_cooldown = 0.95
         return
+    if pending_special == "brute_slam":
+        var slam_point: Vector3 = global_position.lerp(attack_target_position, 0.58)
+        slam_point.y = 0.05
+        if target.global_position.distance_to(slam_point) <= BRUTE_SLAM_RADIUS and target.has_method("take_damage"):
+            _strike_target(contact_damage, slam_point)
+        _spawn_attack_impact(slam_point, BRUTE_SLAM_RADIUS * 0.72)
+        recovery_left = BRUTE_SLAM_RECOVERY
+        attack_cooldown = 1.05
+        pending_special = ""
+        return
     var radius: float = 1.95 if kind == "boss" else 1.18
     var damage: float = contact_damage * (1.35 if kind == "boss" else 0.82)
     var impact_point: Vector3 = global_position.lerp(attack_target_position, 0.58)
     impact_point.y = 0.05
     if target.global_position.distance_to(impact_point) <= radius and target.has_method("take_damage"):
-        target.take_damage(damage)
+        _strike_target(damage, impact_point)
     _spawn_attack_impact(impact_point, radius)
     if kind == "boss" and boss_phase >= 2:
         _schedule_boss_aftershocks(impact_point)
@@ -2214,7 +2864,7 @@ func _process_status_effects(delta: float) -> void:
         burn_tick_accumulator = 0.0
         burn_dps = 0.0
 
-func take_damage(amount: float, critical := false, damage_over_time := false) -> void:
+func take_damage(amount: float, critical := false, damage_over_time := false, hit_position: Vector3 = Vector3(0.0, -9999.0, 0.0)) -> void:
     if dead:
         return
     health -= amount
@@ -2227,7 +2877,7 @@ func take_damage(amount: float, critical := false, damage_over_time := false) ->
     if not damage_over_time or killed:
         impact.emit(global_position + Vector3(0.0, 0.72, 0.0), critical, killed, kind == "boss")
         _spawn_damage_number(amount, critical, killed)
-        _play_hit_reaction(critical, killed)
+        _play_hit_reaction(critical, killed, hit_position)
     if killed:
         dead = true
         velocity = Vector3.ZERO
@@ -2279,7 +2929,7 @@ func hit_reaction_profile() -> Dictionary:
         return {"id": "elite_hit", "punch": 1.075, "flash": 6.2, "duration": 0.12, "recoil": 0.055}
     return {"id": "normal_hit", "punch": 1.10, "flash": 7.0, "duration": 0.10, "recoil": 0.085}
 
-func _play_hit_reaction(critical: bool, killed: bool) -> void:
+func _play_hit_reaction(critical: bool, killed: bool, hit_position: Vector3 = Vector3(0.0, -9999.0, 0.0)) -> void:
     var visual := get_node_or_null("Visual") as Node3D
     if visual == null:
         return
@@ -2313,6 +2963,8 @@ func _play_hit_reaction(critical: bool, killed: bool) -> void:
     # cylinder impact shell. One GPU instance float leaves horde PBR atlas
     # materials shared and avoids spawning additional render geometry.
     var skin_flash := 1.10 if critical else (0.82 if killed else 0.52)
+    var skin_impact: Vector3 = hit_position if hit_position.y > -1000.0 else global_position + Vector3(0.0, 0.72, 0.0)
+    _set_hit_skin_contact(skin_impact)
     _set_hit_skin_flash(skin_flash)
     hit_reaction_tween = create_tween()
     hit_reaction_tween.set_parallel(true)
@@ -2475,7 +3127,7 @@ func _spawn_damage_number(amount: float, critical: bool, killed: bool) -> void:
 func _build_visual() -> void:
     # Seven subtle per-body PBR grades break up cloned horde silhouettes while
     # every imported atlas material stays shared across the entire swarm.
-    authored_visual = DZAssetLibrary.enemy(kind, int(get_instance_id()))
+    authored_visual = DZAssetLibrary.enemy(kind, int(get_instance_id()), variant)
     if authored_visual != null:
         authored_visual.name = "Visual"
         var scale_factor := 1.0
@@ -2486,7 +3138,7 @@ func _build_visual() -> void:
             "charger": scale_factor = 1.18
             "harrier": scale_factor = 0.94
             "regenerator": scale_factor = 1.10
-            "boss": scale_factor = 1.82
+            "boss": scale_factor = 1.82 + (0.12 if variant == "cinder_foundry" else (0.04 if variant == "reactor_core" else (0.08 if variant == "drowned_relay" else 0.0)))
         authored_visual.scale = Vector3.ONE * scale_factor
         add_child(authored_visual)
         authored_anim = DZAssetLibrary.animation_player(authored_visual)
@@ -2545,35 +3197,94 @@ func _build_visual() -> void:
     eye.material_override = eye_mat
     root.add_child(eye)
 
+
+func _play_cue(key: String, volume_db := -4.0) -> void:
+    var stream := DZCombatAudio.extra_stream(key)
+    if stream == null:
+        return
+    var voice := AudioStreamPlayer3D.new()
+    voice.stream = stream
+    voice.bus = "SFX"
+    voice.volume_db = volume_db
+    voice.max_distance = 26.0
+    voice.unit_size = 4.5
+    voice.position = Vector3(0.0, 1.2, 0.0)
+    add_child(voice)
+    voice.finished.connect(voice.queue_free)
+    voice.play()
+
 func _add_archetype_signature() -> void:
     if authored_visual == null:
         return
-
     var accent := Color(0.82, 0.18, 0.10)
+    var signature_key := ""
     match kind:
         "runner":
             accent = Color(0.58, 1.0, 0.18)
-            _add_runner_blades(accent)
+            signature_key = "enemy_runner_blades"
         "brute":
             accent = Color(1.0, 0.28, 0.10)
-            _add_brute_shoulders(accent)
-        "elite":
-            accent = Color(0.72, 0.30, 1.0)
-            _add_elite_crown(accent)
+            signature_key = "enemy_brute_shoulders"
         "charger":
             accent = Color(1.0, 0.32, 0.08)
-            _add_brute_shoulders(accent)
+            signature_key = "enemy_charger_ram"
         "harrier":
             accent = Color(0.12, 0.82, 1.0)
-            _add_runner_blades(accent)
+            signature_key = "enemy_harrier_wings"
+        "elite":
+            accent = Color(0.72, 0.30, 1.0)
+            signature_key = "enemy_elite_crown"
         "regenerator":
             accent = Color(0.18, 1.0, 0.48)
-            _add_elite_crown(accent)
+            signature_key = "enemy_regenerator_sacs"
         "boss":
-            accent = Color(1.0, 0.62, 0.12)
-            _add_boss_frame(accent)
+            accent = _boss_accent_color()
+            signature_key = "boss_frame"
         _:
-            _add_eye_beacon(accent, Vector3(0.0, 1.62, -0.28), 0.055)
+            accent = Color(0.82, 0.18, 0.10)
+    if signature_key.is_empty():
+        _add_eye_beacon(accent, Vector3(0.0, 1.62, -0.28), 0.055)
+        return
+    _attach_signature_glb(signature_key, accent, 2.1 if kind == "boss" else 1.85)
+    if kind == "boss":
+        var sigil_key := "boss_sigil_quarantine"
+        match variant:
+            "cinder_foundry": sigil_key = "boss_sigil_cinder"
+            "reactor_core": sigil_key = "boss_sigil_reactor"
+            "drowned_relay": sigil_key = "boss_sigil_drowned"
+            _: sigil_key = "boss_sigil_quarantine"
+        _attach_signature_glb(sigil_key, accent, 2.3)
+        _build_boss_presence()
+
+func _attach_signature_glb(key: String, accent: Color, energy: float) -> void:
+    var root := DZAssetLibrary.enemy_signature(key)
+    if root == null:
+        return
+    var meshes: Array[MeshInstance3D] = []
+    for node in root.find_children("*", "MeshInstance3D", true, false):
+        var mesh_node := node as MeshInstance3D
+        if mesh_node != null:
+            meshes.append(mesh_node)
+    var metal_finish := "boss_metal" if key.begins_with("boss") else "signature_metal"
+    for node in root.find_children("*", "", true, false):
+        node.owner = null
+    for mesh in meshes:
+        if mesh.get_parent() != null:
+            mesh.get_parent().remove_child(mesh)
+        var is_glow := false
+        if mesh.mesh != null:
+            for surf in range(mesh.mesh.get_surface_count()):
+                var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+                if src != null and String(src.resource_name).to_lower().contains("glow"):
+                    is_glow = true
+        mesh.material_override = _signature_material(accent, energy) if is_glow else DZAssetLibrary.production_material(metal_finish)
+        mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        add_child(mesh)
+    for child in get_children():
+        if child is MeshInstance3D and String(child.name) == "SignatureBeacon":
+            if get_node_or_null("SignatureBeacon") != child:
+                child.name = "SigilBeacon"
+    root.queue_free()
 
 static func _signature_box_mesh(key: String, size: Vector3) -> BoxMesh:
     if _signature_mesh_cache.has(key):
@@ -2593,6 +3304,7 @@ static func _signature_sphere_mesh(key: String, radius: float, height: float) ->
     mesh.rings = 5
     _signature_mesh_cache[key] = mesh
     return mesh
+
 
 func _signature_material(color: Color, energy := 2.2) -> StandardMaterial3D:
     var key := "%s|%.3f" % [color.to_html(true), energy]
@@ -2672,14 +3384,40 @@ func _add_elite_crown(color: Color) -> void:
         add_child(fin)
     _add_eye_beacon(color, Vector3(0.0, 1.70, -0.34), 0.075)
 
+func _boss_accent_color() -> Color:
+    match variant:
+        "cinder_foundry":
+            return Color(1.0, 0.32, 0.08)
+        "reactor_core":
+            return Color(0.20, 0.96, 0.54)
+        "drowned_relay":
+            return Color(0.46, 0.64, 1.0)
+        _:
+            return Color(0.74, 0.40, 1.0)
+
+func _boss_core_color() -> Color:
+    match variant:
+        "cinder_foundry":
+            return Color(1.0, 0.22, 0.025)
+        "reactor_core":
+            return Color(0.18, 0.95, 0.52)
+        "drowned_relay":
+            return Color(0.72, 0.88, 1.0)
+        _:
+            return Color(0.90, 0.76, 1.0)
+
 func _add_boss_frame(color: Color) -> void:
-    var mat := _signature_material(color, 3.7)
+    var mat := _signature_material(color, 1.55)
     for side in [-1.0, 1.0]:
         var wing := MeshInstance3D.new()
         wing.mesh = _signature_box_mesh("boss_wing_premium", Vector3(0.20, 0.34, 0.72))
         wing.name = "BossWingL" if side < 0.0 else "BossWingR"
         wing.position = Vector3(side * 0.84, 1.22, 0.04)
         wing.rotation_degrees = Vector3(0.0, side * 20.0, side * -17.0)
+        if variant == "cinder_foundry":
+            wing.scale = Vector3(1.28, 0.90, 1.02)
+        elif variant == "reactor_core":
+            wing.scale = Vector3(0.62, 1.25, 1.22)
         wing.material_override = mat
         add_child(wing)
 
@@ -2688,6 +3426,12 @@ func _add_boss_frame(color: Color) -> void:
         horn.name = "BossHornL" if side < 0.0 else "BossHornR"
         horn.position = Vector3(side * 0.60, 1.92, 0.05)
         horn.rotation_degrees.z = side * -34.0
+        if variant == "cinder_foundry":
+            horn.position.y = 1.82
+            horn.scale = Vector3(1.35, 0.62, 1.28)
+        elif variant == "reactor_core":
+            horn.position.y = 2.02
+            horn.scale = Vector3(0.74, 1.35, 0.74)
         horn.material_override = mat
         add_child(horn)
 
@@ -2695,10 +3439,61 @@ func _add_boss_frame(color: Color) -> void:
     core.mesh = _signature_sphere_mesh("boss_core_premium", 0.18, 0.36)
     core.name = "BossCore"
     core.position = Vector3(0.0, 1.40, -0.52)
-    core.material_override = _signature_material(Color(1.0, 0.30, 0.04), 5.0)
+    core.material_override = _signature_material(_boss_core_color(), 2.6)
     add_child(core)
     _add_eye_beacon(color, Vector3(0.0, 1.96, -0.50), 0.125)
     _build_boss_presence()
+
+func _add_boss_variant_signature() -> void:
+    if variant == "cinder_foundry":
+        var armor := _brute_armor_material()
+        var ember := _signature_material(Color(1.0, 0.26, 0.03), 2.0)
+        for side in [-1.0, 1.0]:
+            var stack := MeshInstance3D.new()
+            stack.name = "BossVariantForgeStackL" if side < 0.0 else "BossVariantForgeStackR"
+            stack.mesh = _signature_box_mesh("forge_stack", Vector3(0.38, 0.26, 0.38))
+            stack.position = Vector3(side * 2.15, 1.92, 0.04)
+            stack.material_override = armor
+            add_child(stack)
+            var vent := MeshInstance3D.new()
+            vent.name = "BossVariantForgeVentL" if side < 0.0 else "BossVariantForgeVentR"
+            vent.mesh = _signature_sphere_mesh("forge_vent_large", 0.23, 0.46)
+            vent.position = Vector3(side * 2.15, 2.25, 0.04)
+            vent.material_override = ember
+            add_child(vent)
+    elif variant == "reactor_core":
+        var armor := _brute_armor_material()
+        var zero := _signature_material(Color(0.10, 0.88, 0.42), 2.0)
+        for side in [-1.0, 1.0]:
+            var pylon := MeshInstance3D.new()
+            pylon.name = "BossVariantZeroPylonL" if side < 0.0 else "BossVariantZeroPylonR"
+            pylon.mesh = _signature_box_mesh("zero_pylon", Vector3(0.10, 0.98, 0.10))
+            pylon.position = Vector3(side * 2.15, 1.55, 0.04)
+            pylon.material_override = armor
+            add_child(pylon)
+            var orb := MeshInstance3D.new()
+            orb.name = "BossVariantZeroOrbL" if side < 0.0 else "BossVariantZeroOrbR"
+            orb.mesh = _signature_sphere_mesh("zero_orb_large", 0.22, 0.44)
+            orb.position = Vector3(side * 2.15, 2.30, 0.04)
+            orb.material_override = zero
+            add_child(orb)
+    elif variant == "drowned_relay":
+        var armor := _brute_armor_material()
+        var tide := _signature_material(Color(0.30, 0.58, 1.0), 2.0)
+        for side in [-1.0, 1.0]:
+            var fin := MeshInstance3D.new()
+            fin.name = "BossVariantTideFinL" if side < 0.0 else "BossVariantTideFinR"
+            fin.mesh = _signature_box_mesh("tide_fin", Vector3(0.16, 0.92, 0.44))
+            fin.position = Vector3(side * 2.02, 1.62, 0.04)
+            fin.rotation_degrees.z = side * -14.0
+            fin.material_override = armor
+            add_child(fin)
+            var orb := MeshInstance3D.new()
+            orb.name = "BossVariantTideOrbL" if side < 0.0 else "BossVariantTideOrbR"
+            orb.mesh = _signature_sphere_mesh("tide_orb", 0.21, 0.42)
+            orb.position = Vector3(side * 2.15, 2.30, 0.04)
+            orb.material_override = tide
+            add_child(orb)
 
 func _build_boss_presence() -> void:
     boss_aura_root = Node3D.new()
@@ -2744,14 +3539,37 @@ func _build_boss_presence() -> void:
 
     _refresh_boss_presence_style()
 
+func _boss_phase_color(phase: int) -> Color:
+    match variant:
+        "cinder_foundry":
+            if phase == 2:
+                return Color(1.0, 0.16, 0.02)
+            if phase >= 3:
+                return Color(1.0, 0.66, 0.12)
+            return Color(1.0, 0.40, 0.04)
+        "reactor_core":
+            if phase == 2:
+                return Color(0.08, 0.82, 0.92)
+            if phase >= 3:
+                return Color(0.86, 0.26, 1.0)
+            return Color(0.22, 1.0, 0.58)
+        "drowned_relay":
+            if phase == 2:
+                return Color(0.64, 0.42, 1.0)
+            if phase >= 3:
+                return Color(0.86, 0.92, 1.0)
+            return Color(0.42, 0.56, 1.0)
+        _:
+            if phase == 2:
+                return Color(1.0, 0.28, 0.72)
+            if phase >= 3:
+                return Color(0.96, 0.96, 1.0)
+            return Color(0.72, 0.36, 1.0)
+
 func _refresh_boss_presence_style() -> void:
     if boss_aura_inner_material == null or boss_aura_outer_material == null:
         return
-    var phase_color := Color(1.0, 0.52, 0.06)
-    if boss_phase == 2:
-        phase_color = Color(1.0, 0.24, 0.035)
-    elif boss_phase >= 3:
-        phase_color = Color(1.0, 0.055, 0.12)
+    var phase_color := _boss_phase_color(boss_phase)
 
     var inner_color := phase_color
     inner_color.a = 0.78
@@ -2878,7 +3696,10 @@ func _hit_target() -> void:
         return
     resolved = true
     if target != null and is_instance_valid(target) and target.has_method("take_damage"):
-        target.take_damage(damage)
+        if target is DZPlayer:
+            target.take_damage(damage, global_position)
+        else:
+            target.take_damage(damage)
     queue_free()
 
 static func _shared_core_mesh() -> SphereMesh:
@@ -3051,6 +3872,1161 @@ static func pulse(kind: String) -> void:
     Input.vibrate_handheld(duration, amplitude_for(kind))
 ```
 
+## File: scripts/Home.gd
+```
+extends Control
+
+var profile: Dictionary = {}
+var active_tab := "stages"
+var status_message := ""
+var card_list: VBoxContainer
+var status_label: Label
+var upgrade_button: Button
+var deploy_button: Button
+var scrap_label: Label
+var tab_buttons: Dictionary = {}
+var briefing_panel: PanelContainer
+var briefing_title: Label
+var briefing_body: Label
+var diorama_viewport: SubViewport
+var diorama_world: Node3D
+var diorama_actor_root: Node3D
+var diorama_actor: DZPlayer
+var diorama_key_light: DirectionalLight3D
+var diorama_rim_light: DirectionalLight3D
+var diorama_ring_material: StandardMaterial3D
+var diorama_floor_material: StandardMaterial3D
+var diorama_signature := ""
+var diorama_clock := 0.0
+var stats_label: Label
+var settings_button: Button
+var settings_overlay: Control
+var settings_panel: PanelContainer
+var camp_settings: Dictionary = {}
+var camp_settings_path := "user://deadline-zero-settings.cfg"
+var backdrop_material: ShaderMaterial
+var camp_ambience: AudioStreamPlayer
+var camp_ui_player: AudioStreamPlayer
+
+const DIORAMA_SIZE := 208
+const BRIEFING_MIN_HEIGHT := 282
+
+const BACKGROUND := Color(0.020, 0.031, 0.042)
+const ACCENT_CYAN := Color(0.18, 0.82, 1.0)
+const ACCENT_AMBER := Color(1.0, 0.64, 0.20)
+const ACCENT_DANGER := Color(1.0, 0.36, 0.24)
+const TEXT_MUTED := Color(0.52, 0.64, 0.72)
+
+func _ready() -> void:
+    profile = DZSaveProfile.load_profile()
+    camp_settings = DZGameSettings.load_settings(camp_settings_path)
+    var now := int(Time.get_unix_time_from_system())
+    var idle_scrap := DZMetaProgression.grant_idle(profile, now)
+    if idle_scrap > 0:
+        status_message = "OFFLINE SALVAGE +%d SCRAP" % idle_scrap
+        if not DZSaveProfile.save_profile(profile):
+            status_message = "SAVE FAILED"
+    _ensure_home_audio_buses()
+    _build()
+    _build_settings_overlay()
+    _apply_camp_audio_settings()
+    _start_camp_audio()
+    _refresh()
+
+func _ensure_home_audio_buses() -> void:
+    DZAudioMix.ensure_buses()
+
+func _process(delta: float) -> void:
+    if diorama_actor == null or not is_instance_valid(diorama_actor):
+        return
+    diorama_clock += maxf(delta, 0.0)
+    diorama_actor.rotation.y = 1.12 + sin(diorama_clock * 0.72) * 0.28
+    if diorama_ring_material != null:
+        diorama_ring_material.emission_energy_multiplier = 1.15 + 0.20 * (0.5 + 0.5 * sin(diorama_clock * 2.1))
+
+func _notification(what: int) -> void:
+    if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST] and not profile.is_empty():
+        profile["last_seen_unix"] = int(Time.get_unix_time_from_system())
+        if not DZSaveProfile.save_profile(profile):
+            push_error("DEADLINE_ZERO_PROFILE_SAVE_FAILED")
+
+func _build() -> void:
+    var bg := ColorRect.new()
+    bg.name = "CampBackground"
+    bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    backdrop_material = ShaderMaterial.new()
+    backdrop_material.shader = load("res://shaders/home_backdrop.gdshader")
+    bg.material = backdrop_material
+    add_child(bg)
+
+    var top_rule := ColorRect.new()
+    top_rule.color = Color(0.12, 0.72, 0.92, 0.78)
+    top_rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    top_rule.set_anchors_preset(Control.PRESET_TOP_WIDE)
+    top_rule.offset_bottom = 3.0
+    add_child(top_rule)
+
+    var margin := MarginContainer.new()
+    margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    margin.add_theme_constant_override("margin_left", 20)
+    margin.add_theme_constant_override("margin_right", 20)
+    margin.add_theme_constant_override("margin_top", 24)
+    margin.add_theme_constant_override("margin_bottom", 24)
+    add_child(margin)
+
+    var column := VBoxContainer.new()
+    column.add_theme_constant_override("separation", 14)
+    margin.add_child(column)
+
+    var header := HBoxContainer.new()
+    header.add_theme_constant_override("separation", 12)
+    column.add_child(header)
+
+    var titles := VBoxContainer.new()
+    titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    titles.add_theme_constant_override("separation", 2)
+    header.add_child(titles)
+
+    var kicker := Label.new()
+    kicker.text = "FIELD CAMP // STANDING BY"
+    kicker.add_theme_font_size_override("font_size", 12)
+    kicker.add_theme_color_override("font_color", Color(0.34, 0.72, 0.86))
+    titles.add_child(kicker)
+
+    var title := Label.new()
+    title.text = "DEADLINE: ZERO"
+    title.add_theme_font_size_override("font_size", 30)
+    title.add_theme_color_override("font_color", Color(0.94, 0.98, 1.0))
+    titles.add_child(title)
+
+    var scrap_panel := PanelContainer.new()
+    scrap_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    scrap_panel.add_theme_stylebox_override(
+        "panel",
+        _style_box(Color(0.10, 0.065, 0.018, 0.96), Color(1.0, 0.64, 0.20, 0.75), 1, 10)
+    )
+    scrap_label = Label.new()
+    scrap_label.text = "SCRAP 0"
+    scrap_label.add_theme_font_size_override("font_size", 18)
+    scrap_label.add_theme_color_override("font_color", Color(1.0, 0.86, 0.54))
+    scrap_panel.add_child(scrap_label)
+    header.add_child(scrap_panel)
+
+    settings_button = Button.new()
+    settings_button.name = "SettingsButton"
+    settings_button.text = "⚙"
+    settings_button.tooltip_text = "Settings"
+    settings_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    _style_button(settings_button, Color(0.34, 0.72, 0.86), 44.0, 22)
+    settings_button.custom_minimum_size = Vector2(50, 44)
+    settings_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+    settings_button.pressed.connect(_toggle_settings)
+    header.add_child(settings_button)
+
+    var tabs := HBoxContainer.new()
+    tabs.add_theme_constant_override("separation", 10)
+    column.add_child(tabs)
+
+    var tab_group := ButtonGroup.new()
+    for entry in [["stages", "STAGES"], ["heroes", "SURVIVORS"], ["weapons", "WEAPONS"], ["codex", "CODEX"], ["workshop", "WORKSHOP"]]:
+        var tab_id := String(entry[0])
+        var tab := Button.new()
+        tab.name = "Tab_%s" % tab_id
+        tab.text = String(entry[1])
+        tab.toggle_mode = true
+        tab.button_group = tab_group
+        _style_button(tab, ACCENT_CYAN, 54.0, 15)
+        tab.pressed.connect(_select_tab.bind(tab_id))
+        tab_buttons[tab_id] = tab
+        tabs.add_child(tab)
+
+    stats_label = Label.new()
+    stats_label.name = "CampStatsLabel"
+    stats_label.add_theme_font_size_override("font_size", 15)
+    stats_label.add_theme_color_override("font_color", Color(0.74, 0.85, 0.92))
+    stats_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    column.add_child(stats_label)
+
+    var content_slot := VBoxContainer.new()
+    content_slot.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    content_slot.alignment = BoxContainer.ALIGNMENT_CENTER
+    content_slot.add_theme_constant_override("separation", 14)
+    column.add_child(content_slot)
+
+    card_list = VBoxContainer.new()
+    card_list.name = "CardList"
+    card_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    card_list.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+    card_list.add_theme_constant_override("separation", 10)
+    content_slot.add_child(card_list)
+
+    briefing_panel = PanelContainer.new()
+    briefing_panel.name = "BriefingPanel"
+    briefing_panel.custom_minimum_size = Vector2(0, BRIEFING_MIN_HEIGHT)
+    briefing_panel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+    content_slot.add_child(briefing_panel)
+    var briefing_row := HBoxContainer.new()
+    briefing_row.add_theme_constant_override("separation", 12)
+    briefing_panel.add_child(briefing_row)
+    _build_diorama_panel(briefing_row)
+    var briefing_box := VBoxContainer.new()
+    briefing_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    briefing_box.alignment = BoxContainer.ALIGNMENT_CENTER
+    briefing_box.add_theme_constant_override("separation", 5)
+    briefing_row.add_child(briefing_box)
+    var briefing_kicker := Label.new()
+    briefing_kicker.text = "DEPLOYMENT BRIEFING"
+    briefing_kicker.add_theme_font_size_override("font_size", 11)
+    briefing_kicker.add_theme_color_override("font_color", Color(0.38, 0.72, 0.84))
+    briefing_box.add_child(briefing_kicker)
+    briefing_title = Label.new()
+    briefing_title.add_theme_font_size_override("font_size", 21)
+    briefing_title.add_theme_color_override("font_color", Color(0.94, 0.98, 1.0))
+    briefing_box.add_child(briefing_title)
+    briefing_body = Label.new()
+    briefing_body.add_theme_font_size_override("font_size", 15)
+    briefing_body.add_theme_color_override("font_color", Color(0.70, 0.81, 0.88))
+    briefing_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    briefing_box.add_child(briefing_body)
+    var briefing_hint := Label.new()
+    briefing_hint.name = "BriefingHint"
+    briefing_hint.text = "DRAG TO MOVE  ·  AUTO-FIRE LOCKS THE NEAREST THREAT\nHOLD THE LINE UNTIL BOSS CONTACT"
+    briefing_hint.add_theme_font_size_override("font_size", 12)
+    briefing_hint.add_theme_color_override("font_color", Color(0.50, 0.74, 0.86))
+    briefing_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    briefing_box.add_child(briefing_hint)
+
+    status_label = Label.new()
+    status_label.custom_minimum_size = Vector2(0, 32)
+    status_label.add_theme_font_size_override("font_size", 13)
+    status_label.add_theme_color_override("font_color", TEXT_MUTED)
+    status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    column.add_child(status_label)
+
+    upgrade_button = Button.new()
+    upgrade_button.name = "UpgradeButton"
+    upgrade_button.text = "UPGRADE"
+    _style_button(upgrade_button, ACCENT_AMBER, 58.0, 19)
+    upgrade_button.pressed.connect(_upgrade_selected)
+    column.add_child(upgrade_button)
+
+    deploy_button = Button.new()
+    deploy_button.name = "DeployButton"
+    deploy_button.text = "DEPLOY"
+    _style_primary_button(deploy_button, ACCENT_CYAN, 78.0, 26)
+    deploy_button.pressed.connect(_deploy)
+    column.add_child(deploy_button)
+
+func _refresh() -> void:
+    for tab_id in tab_buttons:
+        var tab := tab_buttons[tab_id] as Button
+        tab.button_pressed = (tab_id == active_tab)
+    _refresh_cards()
+    _refresh_controls()
+
+func _refresh_cards() -> void:
+    for child in card_list.get_children():
+        card_list.remove_child(child)
+        child.queue_free()
+
+    match active_tab:
+        "stages":
+            _build_stage_cards()
+        "heroes":
+            _build_hero_cards()
+        "weapons":
+            _build_weapon_cards()
+        "codex":
+            _build_codex_cards()
+        "workshop":
+            _build_workshop_cards()
+
+func _build_stage_cards() -> void:
+    var ordered: Array = DZStageCatalog.ordered_ids()
+    var cleared: Array = profile["cleared_stages"]
+    var best_runs: Dictionary = profile.get("best_runs", {})
+    for index in range(ordered.size()):
+        var stage_key := String(ordered[index])
+        var data := DZStageCatalog.stage(stage_key)
+        var unlocked := DZStageCatalog.is_unlocked(stage_key, cleared)
+        var selected := String(profile["selected_stage"]) == stage_key
+        var title := "%02d  ·  %s%s" % [index + 1, String(data["title"]), "  ·  SELECTED" if selected else ""]
+        var detail := ""
+        if not unlocked:
+            var previous_data := DZStageCatalog.stage(String(ordered[index - 1]))
+            detail = "LOCKED  ·  CLEAR %s FIRST" % String(previous_data["title"])
+        elif cleared.has(stage_key):
+            var best_entry: Dictionary = best_runs.get(stage_key, {}) if best_runs.has(stage_key) else {}
+            var best_time := float(best_entry.get("time_sec", 0.0)) if bool(best_entry.get("won", false)) else 0.0
+            var rank := DZStageCatalog.clear_rank(stage_key, best_time)
+            detail = "CLEARED  ·  RANK %s  ·  BOSS ETA %s  ·  +%d SCRAP" % [
+                rank, _time_text(float(data["boss_at"])), int(data["reward"])
+            ]
+        else:
+            detail = "UNLOCKED  ·  BOSS ETA %s  ·  +%d SCRAP" % [_time_text(float(data["boss_at"])), int(data["reward"])]
+        if unlocked and best_runs.has(stage_key) and best_runs[stage_key] is Dictionary:
+            var best: Dictionary = best_runs[stage_key]
+            var best_seconds := maxi(0, int(round(float(best.get("time_sec", 0.0)))))
+            var best_qualifier := "CLEAR" if bool(best.get("won", false)) else "RUN"
+            detail += "\nBEST %s  %02d:%02d  ·  %d KILLS" % [
+                best_qualifier, best_seconds / 60, best_seconds % 60,
+                int(best.get("kills", 0))
+            ]
+        var accent: Color = data.get("ui_accent", data["sun_color"])
+        var button := _make_card("%s\n%s" % [title, detail], accent, selected, not unlocked, 96.0)
+        button.name = "StageCard_%s" % stage_key
+        button.pressed.connect(_select_stage.bind(stage_key))
+        card_list.add_child(button)
+
+func _build_hero_cards() -> void:
+    var unlocked_heroes: Array = profile["unlocked_heroes"]
+    var hero_levels: Dictionary = profile["hero_levels"]
+    for raw_id in DZLoadoutCatalog.hero_ids():
+        var hero_key := String(raw_id)
+        var data := DZLoadoutCatalog.hero(hero_key)
+        var unlocked := unlocked_heroes.has(hero_key)
+        var selected := String(profile["selected_hero"]) == hero_key
+        var title := String(data["title"]) + ("  ·  SELECTED" if selected else "")
+        var detail := ""
+        if unlocked:
+            var hero_level := int(hero_levels.get(hero_key, 0))
+            var trait_text := String(data.get("trait", "FIELD STANDARD"))
+            var workshop_levels: Dictionary = profile.get("workshop_levels", {})
+            var plating_rank := clampi(int(workshop_levels.get("plating", 0)), 0, DZWorkshopCatalog.MAX_RANK)
+            var effective_hp := float(data["max_health"]) * (1.0 + 0.08 * float(hero_level))
+            effective_hp += DZWorkshopCatalog.PLATING_HP_PER_RANK * float(plating_rank)
+            var effective_speed := float(data["move_speed"])
+            if hero_level >= DZLoadoutCatalog.MAX_LEVEL:
+                trait_text += "  ·  MASTERED"
+                var hero_bonus: Dictionary = (data.get("mastery", {}) as Dictionary).get("bonus", {})
+                effective_hp *= float(hero_bonus.get("max_health_mult", 1.0))
+                effective_hp += float(hero_bonus.get("max_health_add", 0.0))
+                effective_speed *= float(hero_bonus.get("move_speed_mult", 1.0))
+            detail = "LV %d  ·  HP %d  ·  SPD %.1f\n%s" % [
+                hero_level, int(round(effective_hp)),
+                effective_speed, trait_text
+            ]
+        else:
+            detail = "LOCKED  ·  UNLOCK %d SCRAP" % int(data["unlock_cost"])
+        var accent: Color = data["accent"]
+        var button := _make_card("%s\n%s" % [title, detail], accent, selected, not unlocked, 96.0)
+        button.name = "HeroCard_%s" % hero_key
+        button.pressed.connect(_choose_loadout.bind("hero", hero_key))
+        card_list.add_child(button)
+
+func _build_weapon_cards() -> void:
+    var unlocked_weapons: Array = profile["unlocked_weapons"]
+    var weapon_levels: Dictionary = profile["weapon_levels"]
+    for raw_id in DZLoadoutCatalog.weapon_ids():
+        var weapon_key := String(raw_id)
+        var data := DZLoadoutCatalog.weapon(weapon_key)
+        var unlocked := unlocked_weapons.has(weapon_key)
+        var selected := String(profile["selected_weapon"]) == weapon_key
+        var title := String(data["title"]) + ("  ·  SELECTED" if selected else "")
+        var detail := ""
+        if unlocked:
+            var weapon_level := int(weapon_levels.get(weapon_key, 0))
+            if weapon_level >= DZLoadoutCatalog.MAX_LEVEL:
+                var mastery: Dictionary = data.get("mastery", {})
+                detail = "%s  ·  LV %d  ·  MASTERED\n%s // %s" % [
+                    String(data["affinity"]), weapon_level,
+                    String(mastery.get("title", "MASTERED")),
+                    String(mastery.get("detail", ""))
+                ]
+            else:
+                detail = "%s  ·  LV %d" % [String(data["affinity"]), weapon_level]
+        else:
+            detail = "LOCKED  ·  UNLOCK %d SCRAP" % int(data["unlock_cost"])
+        var weapon_data := DZWeaponProfiles.profile(String(data["profile"]))
+        var accent: Color = weapon_data.get("tint", ACCENT_CYAN)
+        var button := _make_card("%s\n%s" % [title, detail], accent, selected, not unlocked)
+        button.name = "WeaponCard_%s" % weapon_key
+        button.pressed.connect(_choose_loadout.bind("weapon", weapon_key))
+        card_list.add_child(button)
+
+func _build_workshop_cards() -> void:
+    var heading := VBoxContainer.new()
+    heading.add_theme_constant_override("separation", 2)
+    var title := Label.new()
+    title.text = "FIELD WORKSHOP"
+    title.add_theme_font_size_override("font_size", 22)
+    title.add_theme_color_override("font_color", Color(0.52, 0.90, 1.0))
+    heading.add_child(title)
+    var subtitle := Label.new()
+    subtitle.text = "PERMANENT ACCOUNT UPGRADES // PURCHASED WITH SCRAP"
+    subtitle.add_theme_font_size_override("font_size", 12)
+    subtitle.add_theme_color_override("font_color", Color(0.52, 0.74, 0.84))
+    heading.add_child(subtitle)
+    card_list.add_child(heading)
+
+    var levels: Dictionary = profile.get("workshop_levels", {})
+    for raw_id in DZWorkshopCatalog.ids():
+        var id := String(raw_id)
+        var data := DZWorkshopCatalog.entry(id)
+        var level := clampi(int(levels.get(id, 0)), 0, DZWorkshopCatalog.MAX_RANK)
+        var card_title := "%s  ·  RANK %d/%d" % [String(data["title"]), level, DZWorkshopCatalog.MAX_RANK]
+        var cost_line := "MAX RANK"
+        if level < DZWorkshopCatalog.MAX_RANK:
+            cost_line = "UPGRADE  ·  %d SCRAP" % DZWorkshopCatalog.cost(level)
+        var detail := "%s\nCURRENT EFFECT  %s  ·  %s" % [
+            String(data["detail"]), DZWorkshopCatalog.effect_text(id, level), cost_line
+        ]
+        var accent: Color = data.get("accent", ACCENT_CYAN)
+        var button := _make_card("%s\n%s" % [card_title, detail], accent, level > 0, false, 104.0)
+        button.name = "WorkshopCard_%s" % id
+        button.pressed.connect(_buy_workshop.bind(id))
+        card_list.add_child(button)
+
+func _build_codex_cards() -> void:
+    var heading := VBoxContainer.new()
+    heading.add_theme_constant_override("separation", 2)
+    var title := Label.new()
+    title.text = "EVOLUTION CODEX"
+    title.add_theme_font_size_override("font_size", 22)
+    title.add_theme_color_override("font_color", Color(1.0, 0.82, 0.36))
+    heading.add_child(title)
+    var subtitle := Label.new()
+    subtitle.text = "COMBINE TWO UPGRADE TYPES TO FORGE A LEGENDARY WEAPON PROTOCOL"
+    subtitle.add_theme_font_size_override("font_size", 12)
+    subtitle.add_theme_color_override("font_color", Color(0.52, 0.74, 0.84))
+    heading.add_child(subtitle)
+    card_list.add_child(heading)
+
+    var accent := Color(1.0, 0.78, 0.22)
+    for raw_id in DZUpgradeCatalog.UPGRADES:
+        var id := String(raw_id)
+        if not DZUpgradeCatalog.is_evolution(id):
+            continue
+        var data: Dictionary = DZUpgradeCatalog.UPGRADES[id]
+        var requirements: Array = []
+        var requires: Dictionary = data.get("requires", {})
+        for raw_requirement in requires:
+            var requirement_id := String(raw_requirement)
+            var requirement: Dictionary = DZUpgradeCatalog.UPGRADES.get(requirement_id, {})
+            requirements.append("%s  x%d" % [
+                String(requirement.get("title", requirement_id)),
+                int(requirement.get("max_stacks", requires[requirement_id]))
+            ])
+        var effect_text := String(data.get("detail", ""))
+        effect_text = effect_text.replace("EVOLUTION // ", "")
+        var marker := effect_text.find("maxed: ")
+        if marker >= 0:
+            effect_text = effect_text.substr(marker + 7)
+        var detail := "REQUIRES  %s\nEFFECT  %s" % [
+            "  +  ".join(requirements), effect_text
+        ]
+        card_list.add_child(_make_codex_card(String(data["title"]), detail, accent))
+
+    var note := PanelContainer.new()
+    var note_style := _style_box(
+        Color(0.028, 0.040, 0.050, 0.96), Color(0.34, 0.72, 0.86, 0.30), 1, 10
+    )
+    note_style.border_width_left = 3
+    note.add_theme_stylebox_override("panel", note_style)
+    var note_label := Label.new()
+    note_label.text = "FIELD NOTE\nReach LV 5 with any weapon, max both required upgrades, then take the glowing EVOLUTION card at the next level-up.\nReach LV 5 with a hero or weapon to unlock its permanent MASTERY bonus shown on cards and in the briefing."
+    note_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    note_label.add_theme_font_size_override("font_size", 13)
+    note_label.add_theme_color_override("font_color", Color(0.64, 0.82, 0.90))
+    note.add_child(note_label)
+    card_list.add_child(note)
+
+    var mastery_heading := Label.new()
+    mastery_heading.text = "WEAPON MASTERY CODEX"
+    mastery_heading.add_theme_font_size_override("font_size", 16)
+    mastery_heading.add_theme_color_override("font_color", Color(0.42, 0.82, 0.94))
+    card_list.add_child(mastery_heading)
+
+    var mastery_rows: Array = []
+    for raw_weapon in DZLoadoutCatalog.weapon_ids():
+        var weapon_id := String(raw_weapon)
+        var weapon_data := DZLoadoutCatalog.weapon(weapon_id)
+        var mastery: Dictionary = weapon_data.get("mastery", {})
+        mastery_rows.append("%s  //  %s — %s" % [
+            String(weapon_data["title"]),
+            String(mastery.get("title", "MASTERY")),
+            String(mastery.get("detail", ""))
+        ])
+    var mastery_panel := PanelContainer.new()
+    var mastery_style := _style_box(
+        Color(0.022, 0.036, 0.046, 0.96), Color(0.34, 0.72, 0.86, 0.22), 1, 10
+    )
+    mastery_style.content_margin_left = 16.0
+    mastery_style.content_margin_right = 16.0
+    mastery_style.content_margin_top = 11.0
+    mastery_style.content_margin_bottom = 11.0
+    mastery_panel.add_theme_stylebox_override("panel", mastery_style)
+    var mastery_label := Label.new()
+    mastery_label.text = "\n".join(mastery_rows)
+    mastery_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    mastery_label.add_theme_font_size_override("font_size", 13)
+    mastery_label.add_theme_color_override("font_color", Color(0.72, 0.84, 0.92))
+    mastery_panel.add_child(mastery_label)
+    card_list.add_child(mastery_panel)
+
+func _make_codex_card(title_text: String, detail_text: String, accent: Color) -> PanelContainer:
+    var panel := PanelContainer.new()
+    panel.custom_minimum_size = Vector2(0, 124)
+    panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var style := _style_box(
+        Color(0.030 + accent.r * 0.025, 0.040 + accent.g * 0.018, 0.050, 0.98),
+        Color(accent.r, accent.g, accent.b, 0.58),
+        1,
+        12
+    )
+    style.border_width_left = 4
+    style.content_margin_left = 16.0
+    style.content_margin_right = 16.0
+    style.content_margin_top = 12.0
+    style.content_margin_bottom = 12.0
+    panel.add_theme_stylebox_override("panel", style)
+    var box := VBoxContainer.new()
+    box.alignment = BoxContainer.ALIGNMENT_CENTER
+    box.add_theme_constant_override("separation", 5)
+    var title := Label.new()
+    title.text = "%s  //  EVOLUTION" % title_text
+    title.add_theme_font_size_override("font_size", 18)
+    title.add_theme_color_override("font_color", accent.lightened(0.14))
+    box.add_child(title)
+    var detail := Label.new()
+    detail.text = detail_text
+    detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    detail.add_theme_font_size_override("font_size", 14)
+    detail.add_theme_color_override("font_color", Color(0.80, 0.88, 0.94))
+    box.add_child(detail)
+    panel.add_child(box)
+    return panel
+
+func _refresh_controls() -> void:
+    scrap_label.text = "SCRAP %d" % int(profile.get("scrap", 0))
+    stats_label.text = _camp_stats_text()
+    briefing_panel.visible = not (active_tab in ["codex", "workshop"])
+    _refresh_briefing()
+    status_label.text = status_message
+    status_label.add_theme_color_override(
+        "font_color",
+        ACCENT_DANGER if status_message.contains("FAILED") else TEXT_MUTED
+    )
+    _refresh_diorama()
+    _refresh_camp_ambience()
+    upgrade_button.visible = active_tab in ["heroes", "weapons"]
+    if not upgrade_button.visible:
+        return
+    var is_hero := active_tab == "heroes"
+    var selected_id := String(profile["selected_hero"]) if is_hero else String(profile["selected_weapon"])
+    var levels: Dictionary = profile["hero_levels"] if is_hero else profile["weapon_levels"]
+    var level := int(levels.get(selected_id, 0))
+    if level >= DZLoadoutCatalog.MAX_LEVEL:
+        upgrade_button.text = "MASTERED" if not is_hero else "MAX LEVEL"
+        upgrade_button.disabled = true
+    else:
+        upgrade_button.text = "UPGRADE  ·  %d SCRAP" % DZMetaProgression.upgrade_cost(level)
+        upgrade_button.disabled = false
+
+func _build_diorama_panel(parent: HBoxContainer) -> void:
+    var frame := PanelContainer.new()
+    frame.name = "SurvivorDioramaFrame"
+    frame.custom_minimum_size = Vector2(DIORAMA_SIZE + 12, DIORAMA_SIZE + 12)
+    frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    frame.add_theme_stylebox_override(
+        "panel", _style_box(Color(0.010, 0.022, 0.032, 0.98), Color(0.18, 0.82, 1.0, 0.55), 1, 6)
+    )
+    parent.add_child(frame)
+    var frame_margin := MarginContainer.new()
+    frame_margin.add_theme_constant_override("margin_left", 4)
+    frame_margin.add_theme_constant_override("margin_right", 4)
+    frame_margin.add_theme_constant_override("margin_top", 4)
+    frame_margin.add_theme_constant_override("margin_bottom", 4)
+    frame.add_child(frame_margin)
+
+    var container := SubViewportContainer.new()
+    container.name = "DioramaViewportContainer"
+    container.stretch = true
+    container.stretch_shrink = 1
+    container.custom_minimum_size = Vector2(DIORAMA_SIZE, DIORAMA_SIZE)
+    container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    frame_margin.add_child(container)
+
+    diorama_viewport = SubViewport.new()
+    diorama_viewport.name = "DioramaViewport"
+    diorama_viewport.own_world_3d = true
+    diorama_viewport.transparent_bg = false
+    diorama_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+    diorama_viewport.size = Vector2i(DIORAMA_SIZE, DIORAMA_SIZE)
+    container.add_child(diorama_viewport)
+
+    diorama_world = Node3D.new()
+    diorama_world.name = "DioramaWorld"
+    diorama_viewport.add_child(diorama_world)
+
+    var environment := Environment.new()
+    environment.background_mode = Environment.BG_COLOR
+    environment.background_color = Color(0.012, 0.022, 0.032)
+    environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+    environment.ambient_light_color = Color(0.58, 0.68, 0.78)
+    environment.ambient_light_energy = 0.92
+    environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+    var world_environment := WorldEnvironment.new()
+    world_environment.name = "DioramaEnvironment"
+    world_environment.environment = environment
+    diorama_world.add_child(world_environment)
+
+    var camera := Camera3D.new()
+    camera.name = "DioramaCamera"
+    camera.current = true
+    camera.fov = 35.0
+    camera.look_at_from_position(Vector3(0.16, 1.58, 3.28), Vector3(0.0, 0.90, 0.0), Vector3.UP)
+    diorama_world.add_child(camera)
+
+    diorama_key_light = DirectionalLight3D.new()
+    diorama_key_light.name = "DioramaKeyLight"
+    diorama_key_light.rotation_degrees = Vector3(-34.0, -38.0, 0.0)
+    diorama_key_light.light_energy = 2.20
+    diorama_key_light.light_color = Color(0.88, 0.95, 1.0)
+    diorama_key_light.shadow_enabled = false
+    diorama_world.add_child(diorama_key_light)
+
+    diorama_rim_light = DirectionalLight3D.new()
+    diorama_rim_light.name = "DioramaRimLight"
+    diorama_rim_light.rotation_degrees = Vector3(-18.0, 142.0, 0.0)
+    diorama_rim_light.light_energy = 2.85
+    diorama_rim_light.light_color = ACCENT_CYAN
+    diorama_rim_light.shadow_enabled = false
+    diorama_world.add_child(diorama_rim_light)
+
+    var authored_plinth := DZAssetLibrary.diorama_plinth()
+    if authored_plinth != null:
+        authored_plinth.name = "DioramaPlatform"
+        authored_plinth.position.y = -0.03
+        for plinth_node in authored_plinth.find_children("*", "MeshInstance3D", true, false):
+            var plinth_mesh := plinth_node as MeshInstance3D
+            if plinth_mesh != null:
+                plinth_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        diorama_world.add_child(authored_plinth)
+    diorama_floor_material = null
+    var contact := MeshInstance3D.new()
+    contact.name = "DioramaContactShadow"
+    var contact_mesh := CylinderMesh.new()
+    contact_mesh.top_radius = 0.36
+    contact_mesh.bottom_radius = 0.40
+    contact_mesh.height = 0.006
+    contact_mesh.radial_segments = 24
+    contact_mesh.rings = 1
+    contact.mesh = contact_mesh
+    contact.position.y = 0.016
+    var contact_material := StandardMaterial3D.new()
+    contact_material.albedo_color = Color(0.0, 0.0, 0.0, 0.46)
+    contact_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    contact_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    contact.material_override = contact_material
+    contact.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    diorama_world.add_child(contact)
+
+    diorama_ring_material = StandardMaterial3D.new()
+    diorama_ring_material.albedo_color = Color(0.68, 0.94, 1.0)
+    diorama_ring_material.emission_enabled = true
+    diorama_ring_material.emission = ACCENT_CYAN
+    diorama_ring_material.emission_energy_multiplier = 1.25
+    diorama_ring_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    var ring := MeshInstance3D.new()
+    ring.name = "DioramaAccentRing"
+    var ring_mesh := TorusMesh.new()
+    ring_mesh.inner_radius = 0.735
+    ring_mesh.outer_radius = 0.775
+    ring_mesh.rings = 36
+    ring_mesh.ring_segments = 8
+    ring.mesh = ring_mesh
+    ring.position.y = 0.024
+    ring.material_override = diorama_ring_material
+    ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    diorama_world.add_child(ring)
+
+    diorama_actor_root = Node3D.new()
+    diorama_actor_root.name = "DioramaActorRoot"
+    diorama_world.add_child(diorama_actor_root)
+
+func _refresh_diorama() -> void:
+    if diorama_world == null or profile.is_empty():
+        return
+    var stage_id := String(profile.get("selected_stage", DZStageCatalog.first_id()))
+    var stage := DZStageCatalog.stage(stage_id)
+    var accent: Color = stage.get("ui_accent", ACCENT_CYAN)
+    var sun: Color = stage.get("sun_color", Color(0.78, 0.90, 1.0))
+    if diorama_rim_light != null:
+        diorama_rim_light.light_color = accent
+    if diorama_key_light != null:
+        diorama_key_light.light_color = sun.lerp(Color(1.0, 1.0, 1.0), 0.30)
+    if diorama_ring_material != null:
+        diorama_ring_material.albedo_color = accent.lerp(Color(1.0, 1.0, 1.0), 0.45)
+        diorama_ring_material.emission = accent
+    var hero_id := String(profile.get("selected_hero", "rook"))
+    var weapon_id := String(profile.get("selected_weapon", "vanguard"))
+    var hero_levels: Dictionary = profile.get("hero_levels", {})
+    var weapon_levels: Dictionary = profile.get("weapon_levels", {})
+    var hero_level := int(hero_levels.get(hero_id, 0))
+    var weapon_level := int(weapon_levels.get(weapon_id, 0))
+    var workshop_levels: Dictionary = profile.get("workshop_levels", {})
+    var signature := "%s|%d|%s|%d|%d|%d|%d" % [
+        hero_id, hero_level, weapon_id, weapon_level,
+        int(workshop_levels.get("plating", 0)),
+        int(workshop_levels.get("ballistics", 0)),
+        int(workshop_levels.get("salvage", 0))
+    ]
+    if signature == diorama_signature:
+        return
+    diorama_signature = signature
+    if diorama_actor != null and is_instance_valid(diorama_actor):
+        diorama_actor.queue_free()
+        diorama_actor = null
+    var actor := DZPlayer.new()
+    actor.configure_loadout(hero_id, weapon_id, hero_level, weapon_level, workshop_levels)
+    diorama_actor_root.add_child(actor)
+    actor.remove_from_group("player")
+    actor.set_physics_process(false)
+    actor.set_process(false)
+    actor.set_combat_enabled(false)
+    actor.position = Vector3(0.0, 0.012, 0.0)
+    actor.rotation.y = 1.12
+    actor._play_authored("Idle_Gun")
+    diorama_actor = actor
+
+func _refresh_briefing() -> void:
+    if briefing_panel == null:
+        return
+    var stage_id := String(profile.get("selected_stage", DZStageCatalog.first_id()))
+    var stage := DZStageCatalog.stage(stage_id)
+    var hero := DZLoadoutCatalog.hero(String(profile.get("selected_hero", "rook")))
+    var weapon := DZLoadoutCatalog.weapon(String(profile.get("selected_weapon", "vanguard")))
+    var accent: Color = stage.get("ui_accent", stage["sun_color"])
+    briefing_panel.add_theme_stylebox_override(
+        "panel",
+        _style_box(
+            Color(0.020 + accent.r * 0.045, 0.028 + accent.g * 0.045, 0.036 + accent.b * 0.045, 0.96),
+            Color(accent.r, accent.g, accent.b, 0.45),
+            1,
+            12
+        )
+    )
+    briefing_title.text = String(stage["title"])
+    var selected_weapon_id := String(profile.get("selected_weapon", "vanguard"))
+    var selected_hero_id := String(profile.get("selected_hero", "rook"))
+    var hero_levels: Dictionary = profile.get("hero_levels", {})
+    var weapon_levels: Dictionary = profile.get("weapon_levels", {})
+    var hero_mastery_suffix := "  //  MASTERED" if int(hero_levels.get(selected_hero_id, 0)) >= DZLoadoutCatalog.MAX_LEVEL else ""
+    var mastery_suffix := "  //  MASTERED" if int(weapon_levels.get(selected_weapon_id, 0)) >= DZLoadoutCatalog.MAX_LEVEL else ""
+    var mastery_line := ""
+    if int(hero_levels.get(selected_hero_id, 0)) >= DZLoadoutCatalog.MAX_LEVEL:
+        var hero_mastery: Dictionary = hero.get("mastery", {})
+        mastery_line = "\nHERO MASTERY  %s — %s" % [
+            String(hero_mastery.get("title", "MASTERY")),
+            String(hero_mastery.get("detail", ""))
+        ]
+    briefing_body.text = "BOSS  %s  //  ETA %s  //  +%d SCRAP\nSECTOR TRAIT  %s\nTHREAT CAP  %d  //  DIFFICULTY  x%.2f\nLOADOUT  %s%s  //  %s%s%s" % [
+        String(stage["boss_name"]),
+        _time_text(float(stage["boss_at"])),
+        int(stage["reward"]),
+        String(stage.get("trait", "BALANCED HORDE")),
+        int(stage["max_enemies"]),
+        float(stage["difficulty_multiplier"]),
+        String(hero["title"]),
+        hero_mastery_suffix,
+        String(weapon["title"]),
+        mastery_suffix,
+        mastery_line
+    ]
+
+func _camp_stats_text() -> String:
+    var cleared: Array = profile.get("cleared_stages", [])
+    var best_runs: Dictionary = profile.get("best_runs", {})
+    var total_kills := 0
+    var best_clear := 0.0
+    for stage_key in best_runs:
+        if not best_runs[stage_key] is Dictionary:
+            continue
+        var rec: Dictionary = best_runs[stage_key]
+        total_kills += maxi(0, int(rec.get("kills", 0)))
+        if bool(rec.get("won", false)):
+            var t := float(rec.get("time_sec", 0.0))
+            if t > 0.0 and (best_clear <= 0.0 or t < best_clear):
+                best_clear = t
+    var best_text := "--:--" if best_clear <= 0.0 else "%02d:%02d" % [int(best_clear) / 60, int(best_clear) % 60]
+    return "SECTORS %d/%d  ·  BEST CLEAR %s  ·  TOTAL KILLS %d" % [
+        cleared.size(), DZStageCatalog.ordered_ids().size(), best_text, total_kills
+    ]
+
+func _apply_camp_audio_settings() -> void:
+    DZAudioMix.ensure_buses()
+    _set_camp_bus("Master", float(camp_settings.get("master_volume", 0.85)))
+    _set_camp_bus("SFX", float(camp_settings.get("sfx_volume", 0.90)))
+    _set_camp_bus("Music", float(camp_settings.get("music_volume", 0.62)))
+
+func _set_camp_bus(bus_name: String, value: float) -> void:
+    var bus_index := AudioServer.get_bus_index(bus_name)
+    if bus_index < 0:
+        return
+    var linear := clampf(value, 0.0, 1.0)
+    AudioServer.set_bus_volume_db(bus_index, -80.0 if linear <= 0.0 else linear_to_db(linear))
+
+func _toggle_settings() -> void:
+    if settings_overlay == null:
+        return
+    settings_overlay.visible = not settings_overlay.visible
+    _play_camp_click()
+
+func _close_settings() -> void:
+    if settings_overlay != null:
+        settings_overlay.visible = false
+    _play_camp_click()
+
+func _on_camp_setting_changed(value, key: String) -> void:
+    camp_settings[key] = value
+    DZGameSettings.save(camp_settings_path, camp_settings)
+    _apply_camp_audio_settings()
+
+func _build_settings_overlay() -> void:
+    settings_overlay = Control.new()
+    settings_overlay.name = "CampSettingsOverlay"
+    settings_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    settings_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+    settings_overlay.visible = false
+    add_child(settings_overlay)
+
+    var scrim := ColorRect.new()
+    scrim.name = "CampSettingsScrim"
+    scrim.color = Color(0.002, 0.006, 0.010, 0.72)
+    scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    settings_overlay.add_child(scrim)
+
+    settings_panel = PanelContainer.new()
+    settings_panel.name = "CampSettingsPanel"
+    settings_panel.set_anchors_preset(Control.PRESET_CENTER)
+    settings_panel.position = Vector2(-310, -270)
+    settings_panel.size = Vector2(620, 540)
+    settings_panel.add_theme_stylebox_override(
+        "panel", _style_box(Color(0.018, 0.028, 0.038, 0.99), Color(0.20, 0.78, 1.0, 0.72), 2, 12)
+    )
+    settings_overlay.add_child(settings_panel)
+
+    var box := VBoxContainer.new()
+    box.add_theme_constant_override("separation", 10)
+    settings_panel.add_child(box)
+    var title := Label.new()
+    title.text = "FIELD SETTINGS"
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    title.add_theme_font_size_override("font_size", 26)
+    title.add_theme_color_override("font_color", Color(0.72, 0.92, 1.0))
+    box.add_child(title)
+
+    for spec in [
+        ["master_volume", "MASTER VOLUME"], ["sfx_volume", "SFX VOLUME"], ["music_volume", "MUSIC VOLUME"]
+    ]:
+        var key := String(spec[0])
+        var label := Label.new()
+        label.text = String(spec[1])
+        label.add_theme_font_size_override("font_size", 14)
+        box.add_child(label)
+        var slider := HSlider.new()
+        slider.name = "Camp_%s" % key
+        slider.min_value = 0.0
+        slider.max_value = 1.0
+        slider.step = 0.05
+        slider.value = float(camp_settings.get(key, DZGameSettings.DEFAULTS[key]))
+        slider.custom_minimum_size = Vector2(520, 44)
+        slider.value_changed.connect(_on_camp_setting_changed.bind(key))
+        box.add_child(slider)
+
+    for spec in [
+        ["haptics_enabled", "HAPTICS"], ["reduced_flashes", "REDUCED FLASHES"],
+        ["camera_shake_enabled", "CAMERA SHAKE"], ["hit_stop_enabled", "HIT STOP"]
+    ]:
+        var key := String(spec[0])
+        var toggle := CheckButton.new()
+        toggle.name = "Camp_%s" % key
+        toggle.text = String(spec[1])
+        toggle.button_pressed = bool(camp_settings.get(key, DZGameSettings.DEFAULTS[key]))
+        toggle.custom_minimum_size = Vector2(520, 44)
+        toggle.toggled.connect(_on_camp_setting_changed.bind(key))
+        box.add_child(toggle)
+
+    var close_button := Button.new()
+    close_button.name = "CampSettingsClose"
+    close_button.text = "CLOSE"
+    close_button.custom_minimum_size = Vector2(520, 54)
+    _style_button(close_button, ACCENT_CYAN, 54.0, 18)
+    close_button.pressed.connect(_close_settings)
+    box.add_child(close_button)
+
+func _start_camp_audio() -> void:
+    camp_ambience = AudioStreamPlayer.new()
+    camp_ambience.name = "CampAmbience"
+    camp_ambience.bus = "SFX"
+    camp_ambience.volume_db = -14.0
+    add_child(camp_ambience)
+    camp_ui_player = AudioStreamPlayer.new()
+    camp_ui_player.name = "CampUiPlayer"
+    camp_ui_player.bus = "UI"
+    camp_ui_player.volume_db = -11.0
+    add_child(camp_ui_player)
+
+func _refresh_camp_ambience() -> void:
+    if profile.is_empty():
+        return
+    var stage_id := String(profile.get("selected_stage", DZStageCatalog.first_id()))
+    var stage := DZStageCatalog.stage(stage_id)
+    var accent: Color = stage.get("ui_accent", ACCENT_CYAN)
+    if backdrop_material != null:
+        backdrop_material.set_shader_parameter("accent", accent)
+        backdrop_material.set_shader_parameter("background", stage.get("background", BACKGROUND))
+        backdrop_material.set_shader_parameter("fog_color", stage.get("fog", Color(0.08, 0.16, 0.20)))
+    if camp_ambience == null:
+        return
+    var stream := DZCombatAudio.ambience_stream(stage_id)
+    if stream != null and camp_ambience.stream != stream:
+        camp_ambience.stream = stream
+        camp_ambience.play()
+
+func _play_camp_click() -> void:
+    if camp_ui_player == null:
+        return
+    var stream := DZCombatAudio.ui_stream("upgrade_confirm")
+    if stream == null:
+        return
+    camp_ui_player.stream = stream
+    camp_ui_player.pitch_scale = 1.06
+    camp_ui_player.play()
+
+func _select_tab(tab_id: String) -> void:
+    if not ["stages", "heroes", "weapons", "codex", "workshop"].has(tab_id):
+        return
+    _play_camp_click()
+    active_tab = tab_id
+    _refresh()
+
+func _select_stage(stage_to_select: String) -> void:
+    _play_camp_click()
+    var cleared: Array = profile["cleared_stages"]
+    if not DZStageCatalog.is_unlocked(stage_to_select, cleared):
+        var ordered: Array = DZStageCatalog.ordered_ids()
+        var index := ordered.find(stage_to_select)
+        var previous_title := ""
+        if index > 0:
+            var previous_data := DZStageCatalog.stage(String(ordered[index - 1]))
+            previous_title = String(previous_data["title"])
+        status_message = "LOCKED  ·  CLEAR %s FIRST" % previous_title
+        _refresh()
+        return
+    profile["selected_stage"] = stage_to_select
+    if _save_or_error():
+        status_message = ""
+    _refresh()
+
+func _choose_loadout(kind: String, item_id: String) -> void:
+    _play_camp_click()
+    var is_hero := kind == "hero"
+    var unlocked_key := "unlocked_heroes" if is_hero else "unlocked_weapons"
+    var selected_key := "selected_hero" if is_hero else "selected_weapon"
+    var unlocked_list: Array = profile[unlocked_key]
+    if unlocked_list.has(item_id):
+        profile[selected_key] = item_id
+        if _save_or_error():
+            status_message = ""
+        _refresh()
+        return
+    if not DZMetaProgression.unlock_or_select(profile, kind, item_id):
+        status_message = "NOT ENOUGH SCRAP"
+        _refresh()
+        return
+    if not DZSaveProfile.save_profile(profile):
+        status_message = "SAVE FAILED"
+    else:
+        status_message = ""
+    _refresh()
+
+func _upgrade_selected() -> void:
+    _play_camp_click()
+    var is_hero := active_tab == "heroes"
+    var kind := "hero" if is_hero else "weapon"
+    var selected_id := String(profile["selected_hero"]) if is_hero else String(profile["selected_weapon"])
+    var levels_key := "hero_levels" if is_hero else "weapon_levels"
+    var levels: Dictionary = profile[levels_key]
+    if int(levels.get(selected_id, 0)) >= DZLoadoutCatalog.MAX_LEVEL:
+        status_message = "MAX LEVEL"
+        _refresh()
+        return
+    if not DZMetaProgression.buy_upgrade(profile, kind, selected_id):
+        status_message = "NOT ENOUGH SCRAP"
+        _refresh()
+        return
+    if not DZSaveProfile.save_profile(profile):
+        status_message = "SAVE FAILED"
+    else:
+        status_message = ""
+    _refresh()
+
+func _buy_workshop(id: String) -> void:
+    _play_camp_click()
+    var levels: Dictionary = profile.get("workshop_levels", {})
+    var level := int(levels.get(id, 0))
+    if level >= DZWorkshopCatalog.MAX_RANK:
+        status_message = "MAX RANK"
+        _refresh()
+        return
+    if not DZMetaProgression.buy_workshop_upgrade(profile, id):
+        status_message = "NOT ENOUGH SCRAP"
+        _refresh()
+        return
+    if not DZSaveProfile.save_profile(profile):
+        status_message = "SAVE FAILED"
+    else:
+        status_message = "WORKSHOP UPGRADED // %s" % String(DZWorkshopCatalog.entry(id).get("title", id))
+    _refresh()
+
+func _deploy() -> void:
+    profile["last_seen_unix"] = int(Time.get_unix_time_from_system())
+    if not DZSaveProfile.save_profile(profile):
+        status_message = "SAVE FAILED"
+        _refresh()
+        return
+    _play_camp_click()
+    DZRunSession.begin(profile)
+    get_tree().change_scene_to_file("res://scenes/Main.tscn")
+
+func _save_or_error() -> bool:
+    if DZSaveProfile.save_profile(profile):
+        return true
+    status_message = "SAVE FAILED"
+    return false
+
+func _make_card(text: String, accent: Color, selected: bool, locked: bool, min_height := 84.0) -> Button:
+    var button := Button.new()
+    button.text = text
+    button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+    button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    button.custom_minimum_size = Vector2(0, min_height)
+    button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    button.add_theme_font_size_override("font_size", 17)
+    _style_card(button, accent, selected, locked)
+    return button
+
+func _style_card(button: Button, accent: Color, selected: bool, locked: bool) -> void:
+    var base_bg := Color(0.035, 0.058, 0.074, 0.98)
+    if selected:
+        base_bg = Color(
+            0.020 + accent.r * 0.13,
+            0.030 + accent.g * 0.13,
+            0.038 + accent.b * 0.13,
+            0.99
+        )
+    var normal := _style_box(
+        base_bg,
+        Color(accent.r, accent.g, accent.b, 0.88 if selected else (0.26 if locked else 0.45)),
+        2 if selected else 1,
+        12
+    )
+    normal.border_width_left = 4
+    var hover := normal.duplicate() as StyleBoxFlat
+    hover.bg_color = base_bg.lightened(0.08)
+    hover.border_color = Color(accent.r, accent.g, accent.b, 0.92 if not locked else 0.42)
+    var pressed := hover.duplicate() as StyleBoxFlat
+    pressed.bg_color = Color(accent.r * 0.24, accent.g * 0.24, accent.b * 0.24, 1.0)
+    button.add_theme_stylebox_override("normal", normal)
+    button.add_theme_stylebox_override("hover", hover)
+    button.add_theme_stylebox_override("pressed", pressed)
+    button.add_theme_stylebox_override("focus", hover)
+    button.add_theme_color_override(
+        "font_color", Color(0.62, 0.70, 0.76) if locked else Color(0.90, 0.96, 1.0)
+    )
+    button.add_theme_color_override(
+        "font_hover_color", Color(0.78, 0.84, 0.88) if locked else Color.WHITE
+    )
+
+func _style_button(button: Button, accent: Color, min_height: float, font_size: int) -> void:
+    button.custom_minimum_size = Vector2(0, min_height)
+    button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    button.add_theme_font_size_override("font_size", font_size)
+    var normal := _style_box(
+        Color(0.035, 0.058, 0.074, 0.98),
+        Color(accent.r, accent.g, accent.b, 0.55),
+        1,
+        12
+    )
+    normal.border_width_bottom = 2
+    var hover := normal.duplicate() as StyleBoxFlat
+    hover.bg_color = Color(
+        0.030 + accent.r * 0.16, 0.050 + accent.g * 0.16, 0.062 + accent.b * 0.16, 1.0
+    )
+    hover.border_color = Color(accent.r, accent.g, accent.b, 0.95)
+    var pressed := hover.duplicate() as StyleBoxFlat
+    pressed.bg_color = Color(accent.r * 0.30, accent.g * 0.30, accent.b * 0.30, 1.0)
+    var disabled := _style_box(
+        Color(0.022, 0.030, 0.038, 0.96), Color(0.20, 0.26, 0.30, 0.45), 1, 12
+    )
+    button.add_theme_stylebox_override("normal", normal)
+    button.add_theme_stylebox_override("hover", hover)
+    button.add_theme_stylebox_override("pressed", pressed)
+    button.add_theme_stylebox_override("focus", hover)
+    button.add_theme_stylebox_override("disabled", disabled)
+    button.add_theme_color_override("font_color", Color(0.88, 0.95, 0.99))
+    button.add_theme_color_override("font_hover_color", Color.WHITE)
+    button.add_theme_color_override("font_pressed_color", Color.WHITE)
+    button.add_theme_color_override("font_disabled_color", Color(0.42, 0.48, 0.52))
+
+func _style_primary_button(button: Button, accent: Color, min_height: float, font_size: int) -> void:
+    button.custom_minimum_size = Vector2(0, min_height)
+    button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    button.add_theme_font_size_override("font_size", font_size)
+    var normal := _style_box(
+        Color(accent.r * 0.42, accent.g * 0.68, accent.b * 0.78, 1.0),
+        accent.lightened(0.26),
+        2,
+        14
+    )
+    normal.border_width_bottom = 3
+    normal.shadow_color = Color(accent.r, accent.g, accent.b, 0.22)
+    normal.shadow_size = 10
+    normal.content_margin_top = 10.0
+    normal.content_margin_bottom = 12.0
+    var hover := normal.duplicate() as StyleBoxFlat
+    hover.bg_color = Color(
+        accent.r * 0.55, accent.g * 0.82, accent.b * 0.92, 1.0
+    )
+    hover.border_color = Color(0.86, 0.98, 1.0, 1.0)
+    var pressed := normal.duplicate() as StyleBoxFlat
+    pressed.bg_color = Color(accent.r * 0.32, accent.g * 0.54, accent.b * 0.64, 1.0)
+    var disabled := _style_box(
+        Color(0.022, 0.030, 0.038, 0.96), Color(0.20, 0.26, 0.30, 0.45), 1, 14
+    )
+    button.add_theme_stylebox_override("normal", normal)
+    button.add_theme_stylebox_override("hover", hover)
+    button.add_theme_stylebox_override("pressed", pressed)
+    button.add_theme_stylebox_override("focus", hover)
+    button.add_theme_stylebox_override("disabled", disabled)
+    button.add_theme_color_override("font_color", Color(0.015, 0.055, 0.075))
+    button.add_theme_color_override("font_hover_color", Color(0.005, 0.025, 0.040))
+    button.add_theme_color_override("font_pressed_color", Color(0.005, 0.025, 0.040))
+    button.add_theme_color_override("font_disabled_color", Color(0.42, 0.48, 0.52))
+
+func _style_box(bg: Color, border: Color, border_width: int, radius: int) -> StyleBoxFlat:
+    var style := StyleBoxFlat.new()
+    style.bg_color = bg
+    style.border_color = border
+    style.set_border_width_all(border_width)
+    style.corner_radius_top_left = radius
+    style.corner_radius_top_right = radius
+    style.corner_radius_bottom_left = radius
+    style.corner_radius_bottom_right = radius
+    style.content_margin_left = 14.0
+    style.content_margin_right = 14.0
+    style.content_margin_top = 8.0
+    style.content_margin_bottom = 8.0
+    return style
+
+func _time_text(seconds: float) -> String:
+    var total := int(seconds)
+    return "%02d:%02d" % [int(total / 60), total % 60]
+```
+
 ## File: scripts/Hud.gd
 ```
 class_name DZHud
@@ -3058,6 +5034,8 @@ extends CanvasLayer
 
 signal upgrade_chosen(index: int)
 signal restart_requested
+signal camp_requested
+signal next_sector_requested
 signal pause_requested
 signal resume_requested
 signal master_volume_changed(value: float)
@@ -3075,9 +5053,18 @@ var xp_pulse_tween: Tween
 var status_label: Label
 var health_value_label: Label
 var wave_label: Label
+var wave_phase_label: Label
 var wave_panel: PanelContainer
 var wave_transition_tween: Tween
+var wave_phase_tween: Tween
 var current_wave_text := ""
+var current_wave_phase_text := ""
+var kill_chain_label: Label
+var kill_chain_tween: Tween
+var pickup_toast_label: Label
+var pickup_toast_tween: Tween
+var health_pickup_tween: Tween
+var hp_fill_style_ref: StyleBoxFlat
 var upgrade_panel: PanelContainer
 var upgrade_buttons: Array[Button] = []
 var upgrade_cards: Array[VBoxContainer] = []
@@ -3092,16 +5079,25 @@ var boss_hp_bar: ProgressBar
 var boss_phase_label: Label
 var boss_hp_fill_style: StyleBoxFlat
 var boss_hp_max := 1.0
+var boss_hp_ghost_bar: ProgressBar
+var boss_hp_ghost_tween: Tween
 var boss_phase_tween: Tween
 var game_over_panel: PanelContainer
 var game_over_scrim: ColorRect
+var game_over_title: Label
+var game_over_note: Label
+var game_over_unlock: Label
 var game_over_summary: Label
+var next_sector_button: Button
 var low_health_panel: PanelContainer
 var low_health_label: Label
 var threat_panel: PanelContainer
 var threat_label: Label
 var pause_panel: PanelContainer
 var pause_button: Button
+var pause_build_label: Label
+var pause_abandon_button: Button
+var pause_abandon_confirmed := false
 var master_volume: HSlider
 var sfx_volume: HSlider
 var music_volume: HSlider
@@ -3114,10 +5110,20 @@ var impact_flash: ColorRect
 var impact_flash_tween: Tween
 var damage_vignette: ColorRect
 var damage_vignette_tween: Tween
+var damage_direction_arc: DZDamageDirectionArc
+var evolution_toast_panel: PanelContainer
+var evolution_toast_title: Label
+var evolution_toast_detail: Label
+var evolution_toast_tween: Tween
 var touch_stick_root: Control
 var touch_stick_knob: Control
 var onboarding_panel: PanelContainer
 var onboarding_label: Label
+var vital_style_ref: StyleBoxFlat
+var wave_style_ref: StyleBoxFlat
+var pause_normal_ref: StyleBoxFlat
+var pause_hover_ref: StyleBoxFlat
+var xp_bg_style_ref: StyleBoxFlat
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
@@ -3138,6 +5144,10 @@ func pulse_damage_screen() -> void:
             damage_vignette.visible = false
             damage_vignette.modulate.a = 1.0
     )
+
+func pulse_directional_damage(direction: Vector2) -> void:
+    if damage_direction_arc != null:
+        damage_direction_arc.flash(direction, reduced_flashes)
 
 func set_health(value: float, maximum: float) -> void:
     hp_bar.max_value = max(1.0, maximum)
@@ -3206,6 +5216,11 @@ func show_boss(name: String, maximum: float) -> void:
     boss_name_label.text = name
     boss_hp_bar.max_value = boss_hp_max
     boss_hp_bar.value = boss_hp_max
+    if boss_hp_ghost_bar != null:
+        if boss_hp_ghost_tween != null and boss_hp_ghost_tween.is_valid():
+            boss_hp_ghost_tween.kill()
+        boss_hp_ghost_bar.max_value = boss_hp_max
+        boss_hp_ghost_bar.value = boss_hp_max
     boss_phase_label.text = "THREAT LOCK"
     boss_phase_label.modulate = Color(1.0, 0.62, 0.22)
     boss_phase_label.scale = Vector2.ONE
@@ -3214,8 +5229,19 @@ func show_boss(name: String, maximum: float) -> void:
 func set_boss_health(value: float, maximum: float) -> void:
     boss_hp_max = max(1.0, maximum)
     boss_hp_bar.max_value = boss_hp_max
-    boss_hp_bar.value = clamp(value, 0.0, boss_hp_max)
-    var ratio := boss_hp_bar.value / boss_hp_max
+    var clamped := clampf(value, 0.0, boss_hp_max)
+    boss_hp_bar.value = clamped
+    if boss_hp_ghost_bar != null:
+        boss_hp_ghost_bar.max_value = boss_hp_max
+        if boss_hp_ghost_bar.value < clamped:
+            boss_hp_ghost_bar.value = clamped
+        if boss_hp_ghost_tween != null and boss_hp_ghost_tween.is_valid():
+            boss_hp_ghost_tween.kill()
+        boss_hp_ghost_tween = boss_hp_ghost_bar.create_tween()
+        boss_hp_ghost_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+        boss_hp_ghost_tween.tween_interval(0.14)
+        boss_hp_ghost_tween.tween_property(boss_hp_ghost_bar, "value", clamped, 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+    var ratio := clamped / boss_hp_max
     boss_phase_label.text = "PHASE III // EXECUTE" if ratio <= 0.30 else ("PHASE II // ENRAGED" if ratio <= 0.65 else "PHASE I // HUNT")
     boss_phase_label.modulate = Color(1.0, 0.18, 0.18) if ratio <= 0.30 else (Color(1.0, 0.42, 0.18) if ratio <= 0.65 else Color(1.0, 0.68, 0.28))
     if boss_hp_fill_style != null:
@@ -3228,7 +5254,7 @@ func set_boss_health(value: float, maximum: float) -> void:
         else:
             boss_hp_fill_style.bg_color = Color(0.96, 0.58, 0.12, 0.98)
             boss_hp_fill_style.border_color = Color(1.0, 0.80, 0.30, 0.86)
-    if boss_hp_bar.value <= 0.0:
+    if clamped <= 0.0:
         boss_panel.visible = false
 
 func pulse_boss_phase(phase: int) -> void:
@@ -3246,6 +5272,8 @@ func pulse_boss_phase(phase: int) -> void:
     boss_phase_tween.tween_property(boss_phase_label, "modulate", phase_color, 0.34).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 func hide_boss() -> void:
+    if boss_hp_ghost_tween != null and boss_hp_ghost_tween.is_valid():
+        boss_hp_ghost_tween.kill()
     boss_panel.visible = false
 
 func set_offscreen_threat(direction: Vector2, threat_kind: String, distance: float) -> void:
@@ -3313,6 +5341,7 @@ func set_reduced_flashes(enabled: bool) -> void:
         reduced_flashes_toggle.set_pressed_no_signal(enabled)
 
 func show_upgrade(items: Array) -> void:
+    hide_evolution_toast()
     if upgrade_entry_tween != null and upgrade_entry_tween.is_valid():
         upgrade_entry_tween.kill()
     for i in range(upgrade_buttons.size()):
@@ -3352,11 +5381,60 @@ func hide_upgrade() -> void:
     upgrade_panel.scale = Vector2.ONE
     upgrade_panel.modulate = Color.WHITE
 
-func show_pause_settings() -> void:
+func show_evolution_toast(title: String, detail: String) -> void:
+    if evolution_toast_panel == null:
+        return
+    if evolution_toast_tween != null and evolution_toast_tween.is_valid():
+        evolution_toast_tween.kill()
+    evolution_toast_title.text = "EVOLUTION ONLINE  //  %s" % title
+    evolution_toast_detail.text = detail
+    evolution_toast_panel.visible = true
+    evolution_toast_panel.modulate = Color(1.0, 1.0, 1.0, 0.0)
+    evolution_toast_panel.pivot_offset = evolution_toast_panel.size * 0.5
+    evolution_toast_panel.scale = Vector2(0.94, 0.94)
+    evolution_toast_tween = create_tween()
+    evolution_toast_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+    evolution_toast_tween.set_parallel(true)
+    evolution_toast_tween.tween_property(evolution_toast_panel, "modulate:a", 1.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+    evolution_toast_tween.tween_property(evolution_toast_panel, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+    evolution_toast_tween.set_parallel(false)
+    evolution_toast_tween.tween_interval(1.15)
+    evolution_toast_tween.tween_property(evolution_toast_panel, "modulate:a", 0.0, 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+    evolution_toast_tween.tween_callback(func() -> void:
+        if evolution_toast_panel != null:
+            evolution_toast_panel.visible = false
+    )
+
+func hide_evolution_toast() -> void:
+    if evolution_toast_tween != null and evolution_toast_tween.is_valid():
+        evolution_toast_tween.kill()
+    if evolution_toast_panel != null:
+        evolution_toast_panel.visible = false
+        evolution_toast_panel.modulate = Color.WHITE
+        evolution_toast_panel.scale = Vector2.ONE
+
+func show_pause_settings(build_summary: String = "") -> void:
+    if pause_build_label != null and not build_summary.is_empty():
+        pause_build_label.text = build_summary
+    _reset_pause_abandon()
     pause_panel.visible = true
 
 func hide_pause_settings() -> void:
+    _reset_pause_abandon()
     pause_panel.visible = false
+
+func _reset_pause_abandon() -> void:
+    pause_abandon_confirmed = false
+    if pause_abandon_button != null:
+        pause_abandon_button.text = "ABANDON RUN"
+
+func _on_pause_abandon_pressed() -> void:
+    if not pause_abandon_confirmed:
+        pause_abandon_confirmed = true
+        pause_abandon_button.text = "TAP AGAIN TO ABANDON"
+        return
+    _reset_pause_abandon()
+    camp_requested.emit()
 
 func show_impact_flash(critical: bool, killed: bool, boss: bool) -> void:
     if impact_flash == null:
@@ -3387,13 +5465,103 @@ func show_impact_flash(critical: bool, killed: bool, boss: bool) -> void:
             impact_flash.visible = false
     )
 
+func show_kill_chain(chain_count: int) -> void:
+    if kill_chain_label == null or chain_count < 2:
+        return
+    if kill_chain_tween != null and kill_chain_tween.is_valid():
+        kill_chain_tween.kill()
+    var overdrive := chain_count >= 5
+    kill_chain_label.visible = true
+    kill_chain_label.text = ("OVERDRIVE  x%d" if overdrive else "KILL CHAIN  x%d") % chain_count
+    var color := Color(1.0, 0.78, 0.30)
+    if chain_count >= 20:
+        color = Color(1.0, 0.24, 0.12)
+    elif chain_count >= 10:
+        color = Color(1.0, 0.50, 0.16)
+    elif overdrive:
+        color = Color(1.0, 0.86, 0.32)
+    kill_chain_label.add_theme_color_override("font_color", color)
+    kill_chain_label.modulate.a = 1.0
+    kill_chain_label.pivot_offset = kill_chain_label.size * 0.5
+    var pop := 1.22 if chain_count % 5 == 0 else 1.08
+    kill_chain_label.scale = Vector2(pop, pop)
+    kill_chain_tween = kill_chain_label.create_tween()
+    kill_chain_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+    kill_chain_tween.tween_property(kill_chain_label, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func clear_kill_chain() -> void:
+    if kill_chain_label == null or not kill_chain_label.visible:
+        return
+    if kill_chain_tween != null and kill_chain_tween.is_valid():
+        kill_chain_tween.kill()
+    kill_chain_tween = kill_chain_label.create_tween()
+    kill_chain_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+    kill_chain_tween.tween_property(kill_chain_label, "modulate:a", 0.0, 0.22)
+    kill_chain_tween.tween_callback(func() -> void:
+        if kill_chain_label != null:
+            kill_chain_label.visible = false
+    )
+
+func hide_kill_chain() -> void:
+    if kill_chain_tween != null and kill_chain_tween.is_valid():
+        kill_chain_tween.kill()
+    if kill_chain_label != null:
+        kill_chain_label.visible = false
+        kill_chain_label.modulate.a = 1.0
+
+func show_health_pickup(healed: int) -> void:
+    if pickup_toast_label != null:
+        if pickup_toast_tween != null and pickup_toast_tween.is_valid():
+            pickup_toast_tween.kill()
+        pickup_toast_label.text = "MEDKIT  +%d HP" % healed
+        pickup_toast_label.visible = true
+        pickup_toast_label.modulate.a = 1.0
+        pickup_toast_label.pivot_offset = Vector2(0.0, pickup_toast_label.size.y * 0.5)
+        pickup_toast_label.scale = Vector2(1.12, 1.12)
+        pickup_toast_tween = pickup_toast_label.create_tween()
+        pickup_toast_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+        pickup_toast_tween.tween_property(pickup_toast_label, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+        pickup_toast_tween.tween_interval(0.68)
+        pickup_toast_tween.tween_property(pickup_toast_label, "modulate:a", 0.0, 0.18)
+        pickup_toast_tween.tween_callback(func() -> void:
+            if pickup_toast_label != null:
+                pickup_toast_label.visible = false
+        )
+    if hp_fill_style_ref != null:
+        if health_pickup_tween != null and health_pickup_tween.is_valid():
+            health_pickup_tween.kill()
+        hp_fill_style_ref.bg_color = Color(0.30, 1.0, 0.60, 0.98)
+        health_pickup_tween = create_tween()
+        health_pickup_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+        health_pickup_tween.tween_interval(0.28)
+        health_pickup_tween.tween_property(hp_fill_style_ref, "bg_color", Color(0.16, 0.72, 0.88, 0.98), 0.48).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+func hide_health_pickup() -> void:
+    if pickup_toast_tween != null and pickup_toast_tween.is_valid():
+        pickup_toast_tween.kill()
+    if pickup_toast_label != null:
+        pickup_toast_label.visible = false
+        pickup_toast_label.modulate.a = 1.0
+    if health_pickup_tween != null and health_pickup_tween.is_valid():
+        health_pickup_tween.kill()
+    if hp_fill_style_ref != null:
+        hp_fill_style_ref.bg_color = Color(0.16, 0.72, 0.88, 0.98)
+
 func show_game_over(kills: int, level: int, elapsed: float) -> void:
+    hide_kill_chain()
+    hide_health_pickup()
+    hide_evolution_toast()
     wave_label.text = "RUN TERMINATED"
+    game_over_title.text = "SIGNAL LOST"
+    game_over_title.add_theme_color_override("font_color", Color(1.0, 0.31, 0.16))
+    game_over_note.text = "COMBAT LOG SEALED // REDEPLOY WHEN READY"
     upgrade_panel.visible = false
     boss_panel.visible = false
     pause_panel.visible = false
     impact_flash.visible = false
     damage_vignette.visible = false
+    if damage_direction_arc != null:
+        damage_direction_arc.clear()
     hide_onboarding_hint()
     var minutes := int(elapsed) / 60
     var seconds := int(elapsed) % 60
@@ -3404,7 +5572,89 @@ func show_game_over(kills: int, level: int, elapsed: float) -> void:
         game_over_scrim.visible = true
     game_over_panel.visible = true
 
+func show_run_result(won: bool, kills: int, level: int, elapsed: float, scrap: int = 0,
+        new_best: bool = false, best_record: Dictionary = {}, unlock_title: String = "",
+        rank: String = "") -> void:
+    show_game_over(kills, level, elapsed)
+    if game_over_unlock != null:
+        game_over_unlock.visible = false
+    game_over_note.add_theme_font_size_override("font_size", 12)
+    game_over_note.modulate = Color(0.44, 0.55, 0.62)
+    if won:
+        wave_label.text = "SECTOR CLEARED"
+        game_over_title.text = "SECTOR CLEARED"
+        game_over_title.add_theme_color_override("font_color", Color(0.32, 0.95, 0.72))
+        game_over_note.text = "BOSS NEUTRALIZED // SECTOR SECURED"
+    if scrap > 0:
+        if won:
+            game_over_note.text = "+%d SCRAP" % scrap
+        else:
+            game_over_note.text = "+%d SCRAP // REDEPLOY WHEN READY" % scrap
+    if new_best and not best_record.is_empty():
+        game_over_note.add_theme_font_size_override("font_size", 15)
+        game_over_note.modulate = Color(1.0, 0.86, 0.42, 1.0)
+        var record_seconds := maxi(0, int(round(float(best_record.get("time_sec", 0.0)))))
+        var qualifier := "CLEAR" if bool(best_record.get("won", false)) else "RUN"
+        var record_text := "NEW BEST  //  %s %02d:%02d  ·  %d KILLS" % [
+            qualifier, record_seconds / 60, record_seconds % 60,
+            int(best_record.get("kills", 0))
+        ]
+        if scrap > 0:
+            game_over_note.text = "%s  ·  +%d SCRAP" % [record_text, scrap]
+        else:
+            game_over_note.text = record_text
+    if not unlock_title.is_empty() and game_over_unlock != null:
+        if unlock_title.begins_with("CAMPAIGN COMPLETE"):
+            game_over_unlock.text = unlock_title
+            game_over_unlock.modulate = Color(0.46, 1.0, 0.78, 1.0)
+        else:
+            game_over_unlock.text = "NEXT SECTOR UNLOCKED  //  %s" % unlock_title
+            game_over_unlock.modulate = Color(0.46, 0.92, 1.0, 1.0)
+        game_over_unlock.visible = true
+    if won and not rank.is_empty():
+        game_over_summary.text += "   •   RANK %s" % rank
+    if next_sector_button != null:
+        next_sector_button.visible = won and not unlock_title.is_empty() and not unlock_title.begins_with("CAMPAIGN COMPLETE")
+
+func set_wave_phase(phase_text: String) -> void:
+    if wave_phase_label == null or phase_text == current_wave_phase_text:
+        return
+    var first := current_wave_phase_text.is_empty()
+    current_wave_phase_text = phase_text
+    wave_phase_label.text = phase_text
+    if not first:
+        if wave_phase_tween != null and wave_phase_tween.is_valid():
+            wave_phase_tween.kill()
+        wave_phase_label.modulate = Color(1.0, 1.0, 1.0, 0.45)
+        wave_phase_tween = wave_phase_label.create_tween()
+        wave_phase_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+        wave_phase_tween.tween_property(wave_phase_label, "modulate:a", 1.0, 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+func apply_stage_accent(accent: Color) -> void:
+    if wave_phase_label != null:
+        wave_phase_label.add_theme_color_override("font_color", accent.lerp(Color(1.0, 1.0, 1.0), 0.30))
+    if vital_style_ref != null:
+        vital_style_ref.border_color = Color(accent.r * 0.62, accent.g * 0.66, accent.b * 0.74, 0.70)
+    if wave_style_ref != null:
+        wave_style_ref.border_color = Color(accent.r, accent.g, accent.b, 0.52)
+    if pause_normal_ref != null:
+        pause_normal_ref.border_color = Color(accent.r, accent.g, accent.b, 0.48)
+    if pause_hover_ref != null:
+        pause_hover_ref.border_color = Color(accent.r, accent.g, accent.b, 0.85)
+    if xp_bg_style_ref != null:
+        xp_bg_style_ref.border_color = Color(accent.r, accent.g, accent.b, 0.62)
+
+func _safe_top_px() -> float:
+    var screen := DisplayServer.screen_get_size()
+    if screen.y <= 0:
+        return 0.0
+    var safe := DisplayServer.get_display_safe_area()
+    if safe.size.y <= 0:
+        return 0.0
+    return maxf(0.0, float(safe.position.y) / float(screen.y) * 1280.0)
+
 func _build() -> void:
+    var safe_top := 16.0 + _safe_top_px()
     var root := Control.new()
     root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     add_child(root)
@@ -3424,6 +5674,11 @@ func _build() -> void:
     damage_vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
     damage_vignette.visible = false
     root.add_child(damage_vignette)
+
+    damage_direction_arc = DZDamageDirectionArc.new()
+    damage_direction_arc.name = "DamageDirectionArc"
+    damage_direction_arc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    root.add_child(damage_direction_arc)
 
     touch_stick_root = Control.new()
     touch_stick_root.name = "TouchStick"
@@ -3467,8 +5722,8 @@ func _build() -> void:
     onboarding_panel = PanelContainer.new()
     onboarding_panel.name = "OnboardingHint"
     onboarding_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-    onboarding_panel.position = Vector2(-285.0, -166.0)
-    onboarding_panel.size = Vector2(570.0, 54.0)
+    onboarding_panel.position = Vector2(-310.0, -190.0)
+    onboarding_panel.size = Vector2(620.0, 54.0)
     onboarding_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
     onboarding_panel.visible = false
     root.add_child(onboarding_panel)
@@ -3488,7 +5743,7 @@ func _build() -> void:
 
     onboarding_label = Label.new()
     onboarding_label.name = "OnboardingLabel"
-    onboarding_label.text = "DRAG LEFT SIDE TO MOVE   •   AUTO-FIRE ONLINE"
+    onboarding_label.text = "DRAG LEFT TO MOVE   •   AUTO-FIRE ONLINE   •   DOUBLE-TAP DASH"
     onboarding_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     onboarding_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
     onboarding_label.add_theme_font_size_override("font_size", 16)
@@ -3498,7 +5753,7 @@ func _build() -> void:
 
     var vital_panel := PanelContainer.new()
     vital_panel.name = "VitalPanel"
-    vital_panel.position = Vector2(22, 18)
+    vital_panel.position = Vector2(16.0, safe_top)
     vital_panel.size = Vector2(360, 86)
     vital_panel.custom_minimum_size = Vector2(340, 82)
     vital_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -3517,6 +5772,7 @@ func _build() -> void:
     vital_style.content_margin_right = 11.0
     vital_style.content_margin_top = 6.0
     vital_style.content_margin_bottom = 6.0
+    vital_style_ref = vital_style
     vital_panel.add_theme_stylebox_override("panel", vital_style)
 
     var vital_stack := VBoxContainer.new()
@@ -3569,6 +5825,7 @@ func _build() -> void:
     hp_fill.corner_radius_top_right = 3
     hp_fill.corner_radius_bottom_left = 3
     hp_fill.corner_radius_bottom_right = 3
+    hp_fill_style_ref = hp_fill
     hp_bar.add_theme_stylebox_override("background", hp_bg)
     hp_bar.add_theme_stylebox_override("fill", hp_fill)
     vital_stack.add_child(hp_bar)
@@ -3590,14 +5847,20 @@ func _build() -> void:
 
     xp_bar = ProgressBar.new()
     xp_bar.name = "XpBar"
-    xp_bar.custom_minimum_size = Vector2(320, 8)
+    xp_bar.custom_minimum_size = Vector2(320, 12)
     xp_bar.show_percentage = false
     var xp_bg := StyleBoxFlat.new()
     xp_bg.bg_color = Color(0.045, 0.055, 0.065, 0.90)
+    xp_bg.border_color = Color(0.18, 0.82, 1.0, 0.50)
+    xp_bg.border_width_left = 1
+    xp_bg.border_width_top = 1
+    xp_bg.border_width_right = 1
+    xp_bg.border_width_bottom = 1
     xp_bg.corner_radius_top_left = 2
     xp_bg.corner_radius_top_right = 2
     xp_bg.corner_radius_bottom_left = 2
     xp_bg.corner_radius_bottom_right = 2
+    xp_bg_style_ref = xp_bg
     var xp_fill := StyleBoxFlat.new()
     xp_fill.bg_color = Color(0.52, 0.36, 0.92, 0.96)
     xp_fill.corner_radius_top_left = 2
@@ -3618,8 +5881,8 @@ func _build() -> void:
     wave_panel = PanelContainer.new()
     wave_panel.name = "WavePanel"
     wave_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
-    wave_panel.position = Vector2(-170, 18)
-    wave_panel.size = Vector2(340, 42)
+    wave_panel.position = Vector2(-170.0, 108.0 + safe_top)
+    wave_panel.size = Vector2(340, 58)
     wave_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
     root.add_child(wave_panel)
     var wave_style := StyleBoxFlat.new()
@@ -3628,7 +5891,17 @@ func _build() -> void:
     wave_style.border_width_bottom = 2
     wave_style.corner_radius_bottom_left = 7
     wave_style.corner_radius_bottom_right = 7
+    wave_style.content_margin_top = 3.0
+    wave_style.content_margin_bottom = 4.0
+    wave_style.content_margin_left = 8.0
+    wave_style.content_margin_right = 8.0
+    wave_style_ref = wave_style
     wave_panel.add_theme_stylebox_override("panel", wave_style)
+
+    var wave_stack := VBoxContainer.new()
+    wave_stack.name = "WaveStack"
+    wave_stack.add_theme_constant_override("separation", 0)
+    wave_panel.add_child(wave_stack)
 
     wave_label = Label.new()
     wave_label.name = "WaveLabel"
@@ -3637,13 +5910,95 @@ func _build() -> void:
     wave_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
     wave_label.add_theme_font_size_override("font_size", 21)
     wave_label.modulate = Color(0.90, 0.95, 0.98)
-    wave_panel.add_child(wave_label)
+    wave_stack.add_child(wave_label)
+
+    wave_phase_label = Label.new()
+    wave_phase_label.name = "WavePhaseLabel"
+    wave_phase_label.text = "THREAT PHASE 01 // BREACH"
+    wave_phase_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    wave_phase_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    wave_phase_label.add_theme_font_size_override("font_size", 11)
+    wave_phase_label.add_theme_color_override("font_color", Color(0.58, 0.88, 0.97))
+    wave_phase_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    wave_stack.add_child(wave_phase_label)
+
+    kill_chain_label = Label.new()
+    kill_chain_label.name = "KillChainLabel"
+    kill_chain_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
+    kill_chain_label.position = Vector2(-160.0, 174.0 + safe_top)
+    kill_chain_label.size = Vector2(320.0, 30.0)
+    kill_chain_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    kill_chain_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    kill_chain_label.add_theme_font_size_override("font_size", 20)
+    kill_chain_label.add_theme_color_override("font_color", Color(1.0, 0.78, 0.30))
+    kill_chain_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.88))
+    kill_chain_label.add_theme_constant_override("shadow_offset_x", 2)
+    kill_chain_label.add_theme_constant_override("shadow_offset_y", 2)
+    kill_chain_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    kill_chain_label.visible = false
+    root.add_child(kill_chain_label)
+
+    pickup_toast_label = Label.new()
+    pickup_toast_label.name = "PickupToast"
+    pickup_toast_label.position = Vector2(18.0, safe_top + 92.0)
+    pickup_toast_label.size = Vector2(168.0, 24.0)
+    pickup_toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+    pickup_toast_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    pickup_toast_label.add_theme_font_size_override("font_size", 15)
+    pickup_toast_label.add_theme_color_override("font_color", Color(0.46, 1.0, 0.72))
+    pickup_toast_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.88))
+    pickup_toast_label.add_theme_constant_override("shadow_offset_x", 1)
+    pickup_toast_label.add_theme_constant_override("shadow_offset_y", 1)
+    pickup_toast_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    pickup_toast_label.visible = false
+    root.add_child(pickup_toast_label)
+
+    evolution_toast_panel = PanelContainer.new()
+    evolution_toast_panel.name = "EvolutionToast"
+    evolution_toast_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
+    evolution_toast_panel.position = Vector2(-300.0, 250.0 + safe_top)
+    evolution_toast_panel.size = Vector2(600.0, 74.0)
+    evolution_toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    evolution_toast_panel.visible = false
+    var evolution_style := StyleBoxFlat.new()
+    evolution_style.bg_color = Color(0.035, 0.028, 0.014, 0.96)
+    evolution_style.border_color = Color(1.0, 0.78, 0.28, 0.95)
+    evolution_style.set_border_width_all(2)
+    evolution_style.corner_radius_top_left = 8
+    evolution_style.corner_radius_top_right = 8
+    evolution_style.corner_radius_bottom_left = 8
+    evolution_style.corner_radius_bottom_right = 8
+    evolution_style.content_margin_left = 16.0
+    evolution_style.content_margin_right = 16.0
+    evolution_style.content_margin_top = 8.0
+    evolution_style.content_margin_bottom = 8.0
+    evolution_toast_panel.add_theme_stylebox_override("panel", evolution_style)
+    root.add_child(evolution_toast_panel)
+    var evolution_box := VBoxContainer.new()
+    evolution_box.alignment = BoxContainer.ALIGNMENT_CENTER
+    evolution_box.add_theme_constant_override("separation", 2)
+    evolution_toast_panel.add_child(evolution_box)
+    evolution_toast_title = Label.new()
+    evolution_toast_title.name = "EvolutionToastTitle"
+    evolution_toast_title.text = "EVOLUTION ONLINE"
+    evolution_toast_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    evolution_toast_title.add_theme_font_size_override("font_size", 19)
+    evolution_toast_title.add_theme_color_override("font_color", Color(1.0, 0.86, 0.42))
+    evolution_box.add_child(evolution_toast_title)
+    evolution_toast_detail = Label.new()
+    evolution_toast_detail.name = "EvolutionToastDetail"
+    evolution_toast_detail.text = ""
+    evolution_toast_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    evolution_toast_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    evolution_toast_detail.add_theme_font_size_override("font_size", 12)
+    evolution_toast_detail.add_theme_color_override("font_color", Color(0.86, 0.82, 0.68))
+    evolution_box.add_child(evolution_toast_detail)
 
     pause_button = Button.new()
     pause_button.name = "PauseButton"
     pause_button.text = "Ⅱ"
     pause_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-    pause_button.position = Vector2(-68, 18)
+    pause_button.position = Vector2(-62.0, safe_top)
     pause_button.size = Vector2(46, 46)
     pause_button.add_theme_font_size_override("font_size", 18)
     var pause_normal := StyleBoxFlat.new()
@@ -3657,6 +6012,8 @@ func _build() -> void:
     var pause_hover := pause_normal.duplicate()
     pause_hover.bg_color = Color(0.025, 0.075, 0.10, 0.96)
     pause_hover.border_color = Color(0.24, 0.78, 1.0, 0.78)
+    pause_normal_ref = pause_normal
+    pause_hover_ref = pause_hover as StyleBoxFlat
     pause_button.add_theme_stylebox_override("normal", pause_normal)
     pause_button.add_theme_stylebox_override("hover", pause_hover)
     pause_button.add_theme_stylebox_override("pressed", pause_hover)
@@ -3667,8 +6024,8 @@ func _build() -> void:
     pause_panel = PanelContainer.new()
     pause_panel.name = "PausePanel"
     pause_panel.set_anchors_preset(Control.PRESET_CENTER)
-    pause_panel.position = Vector2(-380, -235)
-    pause_panel.size = Vector2(760, 470)
+    pause_panel.position = Vector2(-320.0, -310.0)
+    pause_panel.size = Vector2(640.0, 620.0)
     pause_panel.visible = false
     add_child(pause_panel)
 
@@ -3684,15 +6041,25 @@ func _build() -> void:
     pause_title.modulate = Color(0.72, 0.92, 1.0)
     pause_box.add_child(pause_title)
 
+    pause_build_label = Label.new()
+    pause_build_label.name = "PauseBuildLabel"
+    pause_build_label.text = "BUILD // NO UPGRADES YET"
+    pause_build_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    pause_build_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    pause_build_label.custom_minimum_size = Vector2(600, 42)
+    pause_build_label.add_theme_font_size_override("font_size", 14)
+    pause_build_label.add_theme_color_override("font_color", Color(0.58, 0.80, 0.90))
+    pause_box.add_child(pause_build_label)
+
     var settings_columns := HBoxContainer.new()
     settings_columns.name = "SettingsColumns"
     settings_columns.alignment = BoxContainer.ALIGNMENT_CENTER
-    settings_columns.add_theme_constant_override("separation", 34)
+    settings_columns.add_theme_constant_override("separation", 16)
     pause_box.add_child(settings_columns)
 
     var audio_column := VBoxContainer.new()
     audio_column.name = "AudioColumn"
-    audio_column.custom_minimum_size = Vector2(310, 0)
+    audio_column.custom_minimum_size = Vector2(280, 0)
     audio_column.add_theme_constant_override("separation", 8)
     settings_columns.add_child(audio_column)
 
@@ -3706,7 +6073,7 @@ func _build() -> void:
     master_volume.max_value = 1.0
     master_volume.step = 0.05
     master_volume.value = 0.85
-    master_volume.custom_minimum_size = Vector2(300, 48)
+    master_volume.custom_minimum_size = Vector2(260, 48)
     master_volume.value_changed.connect(func(value: float) -> void: master_volume_changed.emit(value))
     audio_column.add_child(master_volume)
 
@@ -3720,7 +6087,7 @@ func _build() -> void:
     sfx_volume.max_value = 1.0
     sfx_volume.step = 0.05
     sfx_volume.value = 0.90
-    sfx_volume.custom_minimum_size = Vector2(300, 48)
+    sfx_volume.custom_minimum_size = Vector2(260, 48)
     sfx_volume.value_changed.connect(func(value: float) -> void: sfx_volume_changed.emit(value))
     audio_column.add_child(sfx_volume)
 
@@ -3734,13 +6101,13 @@ func _build() -> void:
     music_volume.max_value = 1.0
     music_volume.step = 0.05
     music_volume.value = 0.62
-    music_volume.custom_minimum_size = Vector2(300, 48)
+    music_volume.custom_minimum_size = Vector2(260, 48)
     music_volume.value_changed.connect(func(value: float) -> void: music_volume_changed.emit(value))
     audio_column.add_child(music_volume)
 
     var comfort_column := VBoxContainer.new()
     comfort_column.name = "ComfortColumn"
-    comfort_column.custom_minimum_size = Vector2(310, 0)
+    comfort_column.custom_minimum_size = Vector2(280, 0)
     comfort_column.add_theme_constant_override("separation", 12)
     settings_columns.add_child(comfort_column)
 
@@ -3754,7 +6121,7 @@ func _build() -> void:
     haptics_toggle.name = "HapticsToggle"
     haptics_toggle.text = "HAPTICS"
     haptics_toggle.button_pressed = true
-    haptics_toggle.custom_minimum_size = Vector2(300, 48)
+    haptics_toggle.custom_minimum_size = Vector2(260, 48)
     haptics_toggle.add_theme_font_size_override("font_size", 16)
     haptics_toggle.toggled.connect(func(enabled: bool) -> void: haptics_changed.emit(enabled))
     comfort_column.add_child(haptics_toggle)
@@ -3763,7 +6130,7 @@ func _build() -> void:
     reduced_flashes_toggle.name = "ReducedFlashesToggle"
     reduced_flashes_toggle.text = "REDUCED FLASHES"
     reduced_flashes_toggle.button_pressed = false
-    reduced_flashes_toggle.custom_minimum_size = Vector2(300, 48)
+    reduced_flashes_toggle.custom_minimum_size = Vector2(260, 48)
     reduced_flashes_toggle.add_theme_font_size_override("font_size", 16)
     reduced_flashes_toggle.toggled.connect(func(enabled: bool) -> void:
         reduced_flashes = enabled
@@ -3775,7 +6142,7 @@ func _build() -> void:
     camera_shake_toggle.name = "CameraShakeToggle"
     camera_shake_toggle.text = "CAMERA SHAKE"
     camera_shake_toggle.button_pressed = true
-    camera_shake_toggle.custom_minimum_size = Vector2(300, 48)
+    camera_shake_toggle.custom_minimum_size = Vector2(260, 48)
     camera_shake_toggle.add_theme_font_size_override("font_size", 16)
     camera_shake_toggle.toggled.connect(func(enabled: bool) -> void: camera_shake_changed.emit(enabled))
     comfort_column.add_child(camera_shake_toggle)
@@ -3784,7 +6151,7 @@ func _build() -> void:
     hit_stop_toggle.name = "HitStopToggle"
     hit_stop_toggle.text = "HIT STOP"
     hit_stop_toggle.button_pressed = true
-    hit_stop_toggle.custom_minimum_size = Vector2(300, 48)
+    hit_stop_toggle.custom_minimum_size = Vector2(260, 48)
     hit_stop_toggle.add_theme_font_size_override("font_size", 16)
     hit_stop_toggle.toggled.connect(func(enabled: bool) -> void: hit_stop_changed.emit(enabled))
     comfort_column.add_child(hit_stop_toggle)
@@ -3792,10 +6159,34 @@ func _build() -> void:
     var resume_button := Button.new()
     resume_button.name = "ResumeButton"
     resume_button.text = "RESUME"
-    resume_button.custom_minimum_size = Vector2(300, 58)
+    resume_button.custom_minimum_size = Vector2(260, 58)
     resume_button.add_theme_font_size_override("font_size", 21)
     resume_button.pressed.connect(func() -> void: resume_requested.emit())
     pause_box.add_child(resume_button)
+
+    pause_abandon_button = Button.new()
+    pause_abandon_button.name = "AbandonRunButton"
+    pause_abandon_button.text = "ABANDON RUN"
+    pause_abandon_button.custom_minimum_size = Vector2(220, 44)
+    pause_abandon_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+    pause_abandon_button.add_theme_font_size_override("font_size", 14)
+    var abandon_normal := StyleBoxFlat.new()
+    abandon_normal.bg_color = Color(0.060, 0.022, 0.020, 0.98)
+    abandon_normal.border_color = Color(1.0, 0.42, 0.28, 0.62)
+    abandon_normal.set_border_width_all(1)
+    abandon_normal.corner_radius_top_left = 8
+    abandon_normal.corner_radius_top_right = 8
+    abandon_normal.corner_radius_bottom_left = 8
+    abandon_normal.corner_radius_bottom_right = 8
+    var abandon_hover := abandon_normal.duplicate() as StyleBoxFlat
+    abandon_hover.bg_color = Color(0.115, 0.040, 0.032, 1.0)
+    abandon_hover.border_color = Color(1.0, 0.58, 0.40, 0.95)
+    pause_abandon_button.add_theme_stylebox_override("normal", abandon_normal)
+    pause_abandon_button.add_theme_stylebox_override("hover", abandon_hover)
+    pause_abandon_button.add_theme_stylebox_override("pressed", abandon_hover)
+    pause_abandon_button.add_theme_color_override("font_color", Color(1.0, 0.72, 0.58))
+    pause_abandon_button.pressed.connect(_on_pause_abandon_pressed)
+    pause_box.add_child(pause_abandon_button)
     var pause_style := StyleBoxFlat.new()
     pause_style.bg_color = Color(0.018, 0.028, 0.038, 0.98)
     pause_style.border_color = Color(0.20, 0.78, 1.0, 0.72)
@@ -3809,7 +6200,7 @@ func _build() -> void:
     low_health_panel = PanelContainer.new()
     low_health_panel.name = "LowHealthPanel"
     low_health_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-    low_health_panel.position = Vector2(-210, -92)
+    low_health_panel.position = Vector2(-210.0, -286.0)
     low_health_panel.size = Vector2(420, 52)
     low_health_panel.visible = false
     low_health_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -3869,8 +6260,8 @@ func _build() -> void:
     game_over_panel = PanelContainer.new()
     game_over_panel.name = "GameOverPanel"
     game_over_panel.set_anchors_preset(Control.PRESET_CENTER)
-    game_over_panel.position = Vector2(-310, -148)
-    game_over_panel.size = Vector2(620, 296)
+    game_over_panel.position = Vector2(-310, -215)
+    game_over_panel.size = Vector2(620, 430)
     game_over_panel.visible = false
     root.add_child(game_over_panel)
 
@@ -3887,7 +6278,7 @@ func _build() -> void:
     game_over_kicker.modulate = Color(0.42, 0.78, 0.90)
     game_over_box.add_child(game_over_kicker)
 
-    var game_over_title := Label.new()
+    game_over_title = Label.new()
     game_over_title.name = "GameOverTitle"
     game_over_title.text = "SIGNAL LOST"
     game_over_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -3912,13 +6303,22 @@ func _build() -> void:
     game_over_summary.modulate = Color(0.82, 0.90, 0.94)
     game_over_box.add_child(game_over_summary)
 
-    var game_over_note := Label.new()
+    game_over_note = Label.new()
     game_over_note.name = "GameOverNote"
     game_over_note.text = "COMBAT LOG SEALED // REDEPLOY WHEN READY"
     game_over_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     game_over_note.add_theme_font_size_override("font_size", 12)
     game_over_note.modulate = Color(0.44, 0.55, 0.62)
     game_over_box.add_child(game_over_note)
+
+    game_over_unlock = Label.new()
+    game_over_unlock.name = "GameOverUnlock"
+    game_over_unlock.text = ""
+    game_over_unlock.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    game_over_unlock.add_theme_font_size_override("font_size", 15)
+    game_over_unlock.modulate = Color(0.46, 0.92, 1.0, 1.0)
+    game_over_unlock.visible = false
+    game_over_box.add_child(game_over_unlock)
 
     var restart_button := Button.new()
     restart_button.name = "RestartButton"
@@ -3943,6 +6343,48 @@ func _build() -> void:
     restart_button.pressed.connect(func() -> void: restart_requested.emit())
     game_over_box.add_child(restart_button)
 
+    var camp_button := Button.new()
+    camp_button.name = "CampButton"
+    camp_button.text = "RETURN TO CAMP"
+    camp_button.custom_minimum_size = Vector2(300, 56)
+    camp_button.add_theme_font_size_override("font_size", 21)
+    var camp_normal := restart_normal.duplicate() as StyleBoxFlat
+    camp_normal.bg_color = Color(0.050, 0.038, 0.020, 0.98)
+    camp_normal.border_color = Color(1.0, 0.64, 0.20, 0.86)
+    var camp_hover := restart_hover.duplicate() as StyleBoxFlat
+    camp_hover.bg_color = Color(0.10, 0.075, 0.035, 1.0)
+    camp_hover.border_color = Color(1.0, 0.82, 0.38, 1.0)
+    camp_button.add_theme_stylebox_override("normal", camp_normal)
+    camp_button.add_theme_stylebox_override("hover", camp_hover)
+    camp_button.add_theme_stylebox_override("pressed", camp_hover)
+    camp_button.add_theme_color_override("font_color", Color(1.0, 0.90, 0.72))
+    camp_button.pressed.connect(func() -> void: camp_requested.emit())
+    game_over_box.add_child(camp_button)
+
+    next_sector_button = Button.new()
+    next_sector_button.name = "NextSectorButton"
+    next_sector_button.text = "DEPLOY NEXT"
+    next_sector_button.custom_minimum_size = Vector2(300, 56)
+    next_sector_button.add_theme_font_size_override("font_size", 21)
+    var next_normal := StyleBoxFlat.new()
+    next_normal.bg_color = Color(0.020, 0.075, 0.055, 0.98)
+    next_normal.border_color = Color(0.26, 0.95, 0.68, 0.92)
+    next_normal.set_border_width_all(2)
+    next_normal.corner_radius_top_left = 6
+    next_normal.corner_radius_top_right = 6
+    next_normal.corner_radius_bottom_left = 6
+    next_normal.corner_radius_bottom_right = 6
+    var next_hover := next_normal.duplicate() as StyleBoxFlat
+    next_hover.bg_color = Color(0.035, 0.14, 0.10, 1.0)
+    next_hover.border_color = Color(0.46, 1.0, 0.78, 1.0)
+    next_sector_button.add_theme_stylebox_override("normal", next_normal)
+    next_sector_button.add_theme_stylebox_override("hover", next_hover)
+    next_sector_button.add_theme_stylebox_override("pressed", next_hover)
+    next_sector_button.add_theme_color_override("font_color", Color(0.82, 1.0, 0.92))
+    next_sector_button.pressed.connect(func() -> void: next_sector_requested.emit())
+    next_sector_button.visible = false
+    game_over_box.add_child(next_sector_button)
+
     var game_over_style := StyleBoxFlat.new()
     game_over_style.bg_color = Color(0.024, 0.038, 0.050, 0.985)
     game_over_style.border_color = Color(1.0, 0.28, 0.10, 0.90)
@@ -3958,7 +6400,7 @@ func _build() -> void:
     boss_panel = PanelContainer.new()
     boss_panel.name = "BossPanel"
     boss_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
-    boss_panel.position = Vector2(-330, 76)
+    boss_panel.position = Vector2(-330.0, 160.0 + safe_top)
     boss_panel.size = Vector2(660, 78)
     boss_panel.visible = false
     root.add_child(boss_panel)
@@ -3981,18 +6423,47 @@ func _build() -> void:
     boss_phase_label.add_theme_font_size_override("font_size", 13)
     boss_phase_label.modulate = Color(1.0, 0.42, 0.26)
     boss_header.add_child(boss_phase_label)
+    var boss_hp_stack := Control.new()
+    boss_hp_stack.name = "BossHealthStack"
+    boss_hp_stack.custom_minimum_size = Vector2(620, 20)
+    boss_hp_stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    boss_box.add_child(boss_hp_stack)
+
+    boss_hp_ghost_bar = ProgressBar.new()
+    boss_hp_ghost_bar.name = "BossHealthGhostBar"
+    boss_hp_ghost_bar.custom_minimum_size = Vector2(620, 20)
+    boss_hp_ghost_bar.show_percentage = false
+    boss_hp_ghost_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    var boss_hp_ghost_background := StyleBoxFlat.new()
+    boss_hp_ghost_background.bg_color = Color(0.012, 0.017, 0.022, 0.98)
+    boss_hp_ghost_background.border_color = Color(0.24, 0.10, 0.06, 0.88)
+    boss_hp_ghost_background.set_border_width_all(2)
+    boss_hp_ghost_background.corner_radius_top_left = 4
+    boss_hp_ghost_background.corner_radius_top_right = 4
+    boss_hp_ghost_background.corner_radius_bottom_left = 4
+    boss_hp_ghost_background.corner_radius_bottom_right = 4
+    var boss_hp_ghost_style := StyleBoxFlat.new()
+    boss_hp_ghost_style.bg_color = Color(0.60, 0.22, 0.06, 0.92)
+    boss_hp_ghost_style.border_color = Color(1.0, 0.58, 0.18, 0.72)
+    boss_hp_ghost_style.set_border_width_all(1)
+    boss_hp_ghost_style.corner_radius_top_left = 3
+    boss_hp_ghost_style.corner_radius_top_right = 3
+    boss_hp_ghost_style.corner_radius_bottom_left = 3
+    boss_hp_ghost_style.corner_radius_bottom_right = 3
+    boss_hp_ghost_bar.add_theme_stylebox_override("background", boss_hp_ghost_background)
+    boss_hp_ghost_bar.add_theme_stylebox_override("fill", boss_hp_ghost_style)
+    boss_hp_stack.add_child(boss_hp_ghost_bar)
+    boss_hp_ghost_bar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
     boss_hp_bar = ProgressBar.new()
     boss_hp_bar.name = "BossHealthBar"
     boss_hp_bar.custom_minimum_size = Vector2(620, 20)
     boss_hp_bar.show_percentage = false
+    boss_hp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
     var boss_hp_background := StyleBoxFlat.new()
-    boss_hp_background.bg_color = Color(0.012, 0.017, 0.022, 0.98)
-    boss_hp_background.border_color = Color(0.24, 0.10, 0.06, 0.88)
-    boss_hp_background.set_border_width_all(2)
-    boss_hp_background.corner_radius_top_left = 4
-    boss_hp_background.corner_radius_top_right = 4
-    boss_hp_background.corner_radius_bottom_left = 4
-    boss_hp_background.corner_radius_bottom_right = 4
+    # Fond transparent : la ghost bar (ajoutée avant) fournit le cadre sombre
+    boss_hp_background.bg_color = Color(0.012, 0.017, 0.022, 0.0)
+    boss_hp_background.set_border_width_all(0)
     boss_hp_fill_style = StyleBoxFlat.new()
     boss_hp_fill_style.bg_color = Color(0.96, 0.58, 0.12, 0.98)
     boss_hp_fill_style.border_color = Color(1.0, 0.80, 0.30, 0.86)
@@ -4003,7 +6474,23 @@ func _build() -> void:
     boss_hp_fill_style.corner_radius_bottom_right = 3
     boss_hp_bar.add_theme_stylebox_override("background", boss_hp_background)
     boss_hp_bar.add_theme_stylebox_override("fill", boss_hp_fill_style)
-    boss_box.add_child(boss_hp_bar)
+    boss_hp_stack.add_child(boss_hp_bar)
+    boss_hp_bar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+    for notch_data in [["BossPhaseNotch_3", 0.30], ["BossPhaseNotch_2", 0.65]]:
+        var notch := ColorRect.new()
+        notch.name = String(notch_data[0])
+        notch.color = Color(0.98, 0.86, 0.62, 0.80)
+        notch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        notch.anchor_left = float(notch_data[1])
+        notch.anchor_right = float(notch_data[1])
+        notch.anchor_top = 0.0
+        notch.anchor_bottom = 1.0
+        notch.offset_left = -1.0
+        notch.offset_right = 1.0
+        notch.offset_top = 1.0
+        notch.offset_bottom = -1.0
+        boss_hp_stack.add_child(notch)
     var boss_style := StyleBoxFlat.new()
     boss_style.bg_color = Color(0.025, 0.035, 0.045, 0.96)
     boss_style.border_color = Color(0.92, 0.28, 0.12, 0.72)
@@ -4017,8 +6504,8 @@ func _build() -> void:
     upgrade_panel = PanelContainer.new()
     upgrade_panel.name = "UpgradePanel"
     upgrade_panel.set_anchors_preset(Control.PRESET_CENTER)
-    upgrade_panel.position = Vector2(-535, -190)
-    upgrade_panel.size = Vector2(1070, 380)
+    upgrade_panel.position = Vector2(-320.0, -410.0)
+    upgrade_panel.size = Vector2(640.0, 820.0)
     upgrade_panel.visible = false
     root.add_child(upgrade_panel)
 
@@ -4057,21 +6544,21 @@ func _build() -> void:
     subtitle.add_theme_color_override("font_color", Color(0.36, 0.72, 0.86))
     box.add_child(subtitle)
 
-    var row := HBoxContainer.new()
+    var row := VBoxContainer.new()
     row.name = "UpgradeCardRow"
     row.alignment = BoxContainer.ALIGNMENT_CENTER
-    row.add_theme_constant_override("separation", 16)
+    row.add_theme_constant_override("separation", 10)
     box.add_child(row)
 
     for i in range(3):
         var card_panel := PanelContainer.new()
         card_panel.name = "UpgradeCard_%d" % i
-        card_panel.custom_minimum_size = Vector2(316, 245)
+        card_panel.custom_minimum_size = Vector2(600.0, 205.0)
         row.add_child(card_panel)
         upgrade_card_panels.append(card_panel)
 
         var card := VBoxContainer.new()
-        card.custom_minimum_size = Vector2(284, 216)
+        card.custom_minimum_size = Vector2(584.0, 189.0)
         card.add_theme_constant_override("separation", 6)
         card_panel.add_child(card)
         upgrade_cards.append(card)
@@ -4085,7 +6572,7 @@ func _build() -> void:
 
         var button := Button.new()
         button.name = "UpgradeGlyphButton_%d" % i
-        button.custom_minimum_size = Vector2(284, 90)
+        button.custom_minimum_size = Vector2(560.0, 64.0)
         button.text = "◆"
         button.add_theme_font_size_override("font_size", 42)
         button.focus_mode = Control.FOCUS_ALL
@@ -4103,7 +6590,7 @@ func _build() -> void:
 
         var detail := Label.new()
         detail.text = ""
-        detail.custom_minimum_size = Vector2(280, 42)
+        detail.custom_minimum_size = Vector2(560.0, 34.0)
         detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         detail.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
         detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -4128,6 +6615,26 @@ func _upgrade_glyph(id: String) -> String:
         "inferno_protocol": return "▲"
         "cryo_protocol": return "◇"
         "arc_protocol": return "⌁"
+        "pierce": return "↠"
+        "incendiary": return "♨"
+        "cryo": return "❄"
+        "chain": return "ϟ"
+        "splash": return "✹"
+        "crit": return "◎"
+        "giant": return "♛"
+        "vitality": return "+"
+        "fleet": return "➤"
+        "armor": return "⬢"
+        "regen": return "⊕"
+        "xp_gain": return "✦"
+        "magnet": return "◉"
+        "dash_servo": return "➤➤"
+        "siphon": return "♥"
+        "field_medic": return "✚"
+        "shock_dash": return "ϟ"
+        "storm_cyclone": return "✦"
+        "absolute_zero": return "❄"
+        "arc_breaker": return "ϟ"
         _: return "◆"
 
 func _upgrade_color(id: String) -> Color:
@@ -4144,6 +6651,24 @@ func _upgrade_color(id: String) -> Color:
         "inferno_protocol": return Color(1.0, 0.24, 0.035)
         "cryo_protocol": return Color(0.30, 0.90, 1.0)
         "arc_protocol": return Color(0.64, 0.42, 1.0)
+        "pierce", "splash": return Color(1.0, 0.60, 0.16)
+        "incendiary": return Color(1.0, 0.28, 0.10)
+        "cryo": return Color(0.30, 0.90, 1.0)
+        "chain": return Color(0.64, 0.42, 1.0)
+        "crit", "giant": return Color(1.0, 0.82, 0.36)
+        "vitality": return Color(0.32, 0.94, 0.52)
+        "fleet": return Color(0.18, 0.86, 1.0)
+        "armor": return Color(0.68, 0.78, 0.88)
+        "regen": return Color(0.42, 0.96, 0.64)
+        "xp_gain": return Color(0.45, 0.95, 0.78)
+        "magnet": return Color(0.92, 0.86, 0.32)
+        "dash_servo": return Color(0.26, 0.86, 1.0)
+        "siphon": return Color(0.30, 0.92, 0.68)
+        "field_medic": return Color(0.40, 0.96, 0.66)
+        "shock_dash": return Color(0.62, 0.48, 1.0)
+        "storm_cyclone": return Color(1.0, 0.78, 0.22)
+        "absolute_zero": return Color(0.36, 0.94, 1.0)
+        "arc_breaker": return Color(0.72, 0.52, 1.0)
         _: return Color(0.58, 0.42, 1.0)
 
 func _style_upgrade_card(index: int, id: String) -> void:
@@ -4555,28 +7080,197 @@ func _process(delta: float) -> void:
         queue_free()
 ```
 
+## File: scripts/LightingDirector.gd
+```
+class_name DZLightingDirector
+extends Node
+
+var key_light: DirectionalLight3D
+var fill_light: OmniLight3D
+var rim_lights: Array[OmniLight3D] = []
+var practical_lights: Array[OmniLight3D] = []
+var landmark_glows: Array[StandardMaterial3D] = []
+var stage_theme: Dictionary = {}
+var reduced_flashes := false
+
+func build(theme: Dictionary) -> void:
+    stage_theme = theme
+    key_light = DirectionalLight3D.new()
+    key_light.name = "ColdKeyLight"
+    key_light.rotation_degrees = theme["key_rot"]
+    key_light.light_color = theme["key_color"]
+    key_light.light_energy = float(theme["key_energy"])
+    key_light.shadow_enabled = true
+    key_light.shadow_bias = 0.04
+    key_light.shadow_normal_bias = 1.1
+    key_light.directional_shadow_max_distance = 34.0
+    add_child(key_light)
+
+    fill_light = OmniLight3D.new()
+    fill_light.name = "ContainmentFill"
+    fill_light.position = Vector3(0.0, float(theme["fill_y"]), 0.0)
+    fill_light.light_color = theme["fill_color"]
+    fill_light.light_energy = float(theme["fill_energy"])
+    fill_light.omni_range = float(theme["fill_range"])
+    fill_light.omni_attenuation = 1.25
+    fill_light.shadow_enabled = false
+    add_child(fill_light)
+
+    for side in [-1.0, 1.0]:
+        var rim := OmniLight3D.new()
+        rim.name = "EmergencyRimL" if side < 0.0 else "EmergencyRimR"
+        rim.position = Vector3(side * 17.0, 3.4, -9.0)
+        rim.light_color = theme["rim_l"] if side < 0.0 else theme["rim_r"]
+        rim.light_energy = float(theme["rim_energy"])
+        rim.omni_range = float(theme["rim_range"])
+        rim.omni_attenuation = 1.15
+        rim.shadow_enabled = false
+        add_child(rim)
+        rim_lights.append(rim)
+
+    var practical_positions := [Vector3(-11.5, 2.6, -6.5), Vector3(11.5, 2.6, -6.5), Vector3(-11.5, 2.6, 6.5), Vector3(11.5, 2.6, 6.5)]
+    for i in range(practical_positions.size()):
+        var lamp := OmniLight3D.new()
+        lamp.name = "PracticalLight_%02d" % i
+        lamp.position = practical_positions[i]
+        lamp.light_color = theme["accent"] if i % 2 == 0 else theme["hazard"]
+        lamp.light_energy = 0.85
+        lamp.omni_range = 7.5
+        lamp.omni_attenuation = 1.7
+        lamp.shadow_enabled = false
+        add_child(lamp)
+        practical_lights.append(lamp)
+
+func register_landmark_glows(materials: Array[StandardMaterial3D]) -> void:
+    landmark_glows = materials
+
+func set_reduced_flashes(enabled: bool) -> void:
+    reduced_flashes = enabled
+
+func update(elapsed: float, pressure: float, boss_active: bool, relief: float) -> void:
+    var t := elapsed
+    var p := clampf(pressure, 0.0, 1.0)
+    if boss_active:
+        p = 1.0
+    elif relief > 0.0:
+        p = 0.08
+    var breath := 1.0 if reduced_flashes else 0.92 + 0.08 * (0.5 + 0.5 * sin(t * 2.6))
+    for i in range(practical_lights.size()):
+        var lamp := practical_lights[i]
+        if lamp == null:
+            continue
+        var flicker := 1.0 if reduced_flashes else 0.90 + 0.10 * sin(t * 7.0 + i * 1.9) * sin(t * 3.1 + i * 0.7)
+        lamp.light_energy = (0.78 + 0.22 * p) * flicker * breath
+    for rim in rim_lights:
+        if rim != null:
+            rim.light_energy = float(stage_theme.get("rim_energy", 2.6)) * (0.94 + 0.06 * breath)
+    for i in range(landmark_glows.size()):
+        var mat := landmark_glows[i]
+        if mat != null:
+            mat.emission_energy_multiplier = 1.82 * (1.0 if reduced_flashes else 0.90 + 0.10 * (0.5 + 0.5 * sin(t * 2.3 + i * 1.7)))
+    if fill_light != null:
+        fill_light.light_energy = float(stage_theme.get("fill_energy", 1.1)) * (0.94 + 0.06 * p)
+```
+
+## File: scripts/LoadoutCatalog.gd
+```
+class_name DZLoadoutCatalog
+extends RefCounted
+
+const MAX_LEVEL := 5
+
+const HEROES := {
+    "rook": {
+        "title": "ROOK", "max_health": 110.0, "move_speed": 6.2,
+        "unlock_cost": 0, "accent": Color(0.18, 0.90, 1.0),
+        "damage_mult": 1.0, "fire_interval_mult": 1.0,
+        "trait": "FIELD STANDARD",
+        "mastery": {"title": "FIELD COMMAND", "detail": "+10% fire rate, +20 max health",
+            "bonus": {"fire_interval_mult": 0.90, "max_health_add": 20.0}}
+    },
+    "vesper": {
+        "title": "VESPER", "max_health": 90.0, "move_speed": 6.6,
+        "unlock_cost": 180, "accent": Color(1.0, 0.62, 0.18),
+        "damage_mult": 1.0, "fire_interval_mult": 0.94,
+        "trait": "FAST TRIGGER // +6% FIRE RATE",
+        "mastery": {"title": "OVERCLOCKED TRIGGER", "detail": "+8% fire rate, +12% projectile speed",
+            "bonus": {"fire_interval_mult": 0.92, "projectile_speed_mult": 1.12}}
+    },
+    "anvil": {
+        "title": "ANVIL", "max_health": 135.0, "move_speed": 5.7,
+        "unlock_cost": 260, "accent": Color(0.92, 0.42, 0.20),
+        "damage_mult": 1.12, "fire_interval_mult": 1.0,
+        "trait": "HEAVY ROUNDS // +12% DAMAGE",
+        "mastery": {"title": "SIEGE PLATFORM", "detail": "+14% damage, +15 max health",
+            "bonus": {"damage_mult": 1.14, "max_health_add": 15.0}}
+    },
+    "wraith": {
+        "title": "WRAITH", "max_health": 78.0, "move_speed": 7.0,
+        "unlock_cost": 340, "accent": Color(0.40, 1.0, 0.56),
+        "damage_mult": 1.0, "fire_interval_mult": 0.90,
+        "trait": "QUICK DRAW // +10% FIRE RATE",
+        "mastery": {"title": "PHANTOM STEP", "detail": "Dash cooldown -25%, move speed +8%",
+            "bonus": {"dash_cooldown_mult": 0.75, "move_speed_mult": 1.08}}
+    }
+}
+
+const WEAPONS := {
+    "vanguard": {
+        "title": "VANGUARD", "profile": "vanguard", "affinity": "OFFENSE", "unlock_cost": 0,
+        "mastery": {"title": "VANGUARD APEX", "detail": "Piercing shots +1", "bonus": {"pierce_add": 1}}
+    },
+    "scatter": {
+        "title": "SCATTER", "profile": "scatter", "affinity": "BARRAGE", "unlock_cost": 100,
+        "mastery": {"title": "SCATTER STORM", "detail": "One extra pellet", "bonus": {"multishot_add": 1}}
+    },
+    "rail": {
+        "title": "RAIL", "profile": "rail", "affinity": "PRECISION", "unlock_cost": 160,
+        "mastery": {"title": "RAIL LANCE", "detail": "Pierce +1, projectile speed +10%",
+            "bonus": {"pierce_add": 1, "projectile_speed_mult": 1.10}}
+    },
+    "inferno": {
+        "title": "INFERNO", "profile": "inferno", "affinity": "ELEMENTAL", "unlock_cost": 220,
+        "mastery": {"title": "INFERNO CORE", "detail": "Burn +8%, blast radius +30 cm",
+            "bonus": {"burn_add": 0.08, "splash_radius_add": 0.30}}
+    },
+    "cryo": {
+        "title": "CRYO", "profile": "cryo", "affinity": "ELEMENTAL", "unlock_cost": 220,
+        "mastery": {"title": "CRYO SHATTER", "detail": "Slow +8%, freeze +0.4 s",
+            "bonus": {"slow_add": 0.08, "slow_duration_add": 0.4}}
+    },
+    "arc": {
+        "title": "ARC", "profile": "arc", "affinity": "ELEMENTAL", "unlock_cost": 280,
+        "mastery": {"title": "ARC TEMPEST", "detail": "Chain +1, damage +8%",
+            "bonus": {"chain_add": 1, "damage_mult": 1.08}}
+    }
+}
+
+static func hero_ids() -> Array:
+    return HEROES.keys()
+
+static func weapon_ids() -> Array:
+    return WEAPONS.keys()
+
+static func has_hero(id: String) -> bool:
+    return HEROES.has(id)
+
+static func has_weapon(id: String) -> bool:
+    return WEAPONS.has(id)
+
+static func hero(id: String) -> Dictionary:
+    var key := id if HEROES.has(id) else "rook"
+    return (HEROES[key] as Dictionary).duplicate(true)
+
+static func weapon(id: String) -> Dictionary:
+    var key := id if WEAPONS.has(id) else "vanguard"
+    return (WEAPONS[key] as Dictionary).duplicate(true)
+```
+
 ## File: scripts/Main.gd
 ```
 extends Node3D
 
 const HAPTICS := preload("res://scripts/Haptics.gd")
-
-const UPGRADE_POOL := [
-    {"id":"damage", "title":"HEAVY PAYLOAD", "detail":"Damage +25%", "family":"OFFENSE"},
-    {"id":"rate", "title":"RAPID FIRE", "detail":"Fire rate +22%", "family":"CADENCE"},
-    {"id":"speed", "title":"SCOUT FRAME", "detail":"Move speed +14%", "family":"MOBILITY"},
-    {"id":"health", "title":"REACTIVE PLATING", "detail":"Max HP +30", "family":"SURVIVAL"},
-    {"id":"projectile", "title":"HYPER VELOCITY", "detail":"Projectile speed +20%", "family":"BALLISTIC"},
-    {"id":"multishot", "title":"MULTISHOT", "detail":"+1 projectile", "family":"BARRAGE"},
-    {"id":"berserker", "title":"BERSERKER CORE", "detail":"+45% damage / -15% max HP", "family":"RISK"},
-    {"id":"overclock", "title":"OVERCLOCK", "detail":"+28% fire speed / -10% damage", "family":"CADENCE"},
-    {"id":"fortress", "title":"FORTRESS FRAME", "detail":"+55 max HP / -6% move speed", "family":"SURVIVAL"},
-    {"id":"scatter_protocol", "title":"SCATTER PROTOCOL", "detail":"+2 projectiles / wider spread", "family":"WEAPON"},
-    {"id":"rail_protocol", "title":"RAIL PROTOCOL", "detail":"Heavy fast rounds / slower cadence", "family":"WEAPON"},
-    {"id":"inferno_protocol", "title":"INFERNO PROTOCOL", "detail":"+20% damage / slower cadence", "family":"ELEMENTAL"},
-    {"id":"cryo_protocol", "title":"CRYO PROTOCOL", "detail":"Faster rounds / tighter cadence", "family":"ELEMENTAL"},
-    {"id":"arc_protocol", "title":"ARC PROTOCOL", "detail":"+1 projectile / tight spread", "family":"ELEMENTAL"}
-]
 
 var player: DZPlayer
 var camera: Camera3D
@@ -4585,6 +7279,12 @@ var spawn_clock := 0.0
 var next_boss_time := 75.0
 var boss_banner_timer := 0.0
 var boss_defeat_relief_left := 0.0
+var victory_pending := false
+var victory_beat_left := 0.0
+var victory_focus_position := Vector3.ZERO
+var victory_focus_valid := false
+var sector_surge_clock := SECTOR_SURGE_FIRST_DELAY
+var sector_surge_banner_left := 0.0
 var max_enemies := 110
 var elapsed := 0.0
 var kills := 0
@@ -4592,11 +7292,21 @@ var level := 1
 var xp := 0
 var xp_next := 10
 var game_over := false
+var stage_id := ""
+var stage: Dictionary = {}
+var stage_boss_spawned := false
+var run_won := false
 var pending_upgrades: Array = []
 var touch_id := -1
 var touch_origin := Vector2.ZERO
+var last_touch_direction := Vector2.ZERO
+var last_dash_tap_time := -10000
+var last_dash_tap_position := Vector2.ZERO
 var camera_kick := 0.0
 var camera_kick_phase := 0.0
+var kill_chain := 0
+var kill_chain_left := 0.0
+var overdrive_active := false
 var camera_look_ahead := Vector3.ZERO
 var camera_focus_position := Vector3(0.0, 0.65, 0.0)
 var impact_fov_pulse := 0.0
@@ -4609,6 +7319,9 @@ var impact_audio_voices: Array[AudioStreamPlayer] = []
 var impact_voice_index := 0
 var boss_audio: AudioStreamPlayer
 var ui_audio_voices: Array[AudioStreamPlayer] = []
+var extra_audio_voices: Array[AudioStreamPlayer] = []
+var extra_audio_index := 0
+var ambience_audio: AudioStreamPlayer
 var ui_audio_index := 0
 var ui_audio_streams := {}
 var music_audio: AudioStreamPlayer
@@ -4641,23 +7354,35 @@ var alert_warm_pool_material: ShaderMaterial
 var alert_beacon_material: StandardMaterial3D
 var emergency_rim_lights: Array[OmniLight3D] = []
 var alert_refresh_clock := 0.0
+var sector_landmark_materials: Array[StandardMaterial3D] = []
+var visual_theme: Dictionary = {}
+var lighting: DZLightingDirector
+var post_grade: DZPostGrade
+const SECTOR_LANDMARK_BASE_ENERGY := 2.15
 
 const SETTINGS_PATH := "user://deadline-zero-settings.cfg"
 const TOUCH_STICK_RADIUS := 90.0
 const TOUCH_STICK_DEADZONE := 10.0
+const DASH_DOUBLE_TAP_WINDOW_MS := 270
+const DASH_DOUBLE_TAP_RADIUS := 64.0
 const BOSS_REVEAL_DURATION := 1.15
 const BOSS_REVEAL_FOCUS := 0.58
 const BOSS_INTERVAL := 75.0
 const BOSS_RETRY_DELAY := 15.0
 const BOSS_REVEAL_FOV_DELTA := 5.5
-const CAMERA_BASE_HEIGHT := 12.0
-const CAMERA_BASE_TRAIL := 8.55
-const CAMERA_BASE_FOV := 45.0
-const CAMERA_LOOK_AHEAD_MAX := 1.25
+const CAMERA_BASE_HEIGHT := 19.0
+const CAMERA_BASE_TRAIL := 14.0
+const CAMERA_BASE_FOV := 60.0
+const CAMERA_LOOK_AHEAD_MAX := 0.9
 const CAMERA_LOOK_AHEAD_RESPONSE := 7.5
 const CAMERA_FOCUS_RESPONSE := 9.0
-const CAMERA_REVEAL_HEIGHT := 14.0
-const CAMERA_REVEAL_TRAIL := 10.4
+const CAMERA_REVEAL_HEIGHT := 21.0
+const CAMERA_REVEAL_TRAIL := 15.5
+const KILL_CHAIN_WINDOW := 1.8
+const OVERDRIVE_CHAIN_THRESHOLD := 5
+const SECTOR_SURGE_FIRST_DELAY := 28.0
+const SECTOR_SURGE_INTERVAL := 46.0
+const SECTOR_SURGE_BANNER_SECONDS := 2.4
 const HUD_REFRESH_INTERVAL := 0.10
 const MUSIC_BASE_DB := -20.0
 const MUSIC_DUCK_DB := -27.0
@@ -4665,6 +7390,7 @@ const MUSIC_PRESSURE_BREACH_DB := -48.0
 const MUSIC_PRESSURE_BOSS_DB := -11.0
 const MUSIC_PRESSURE_RELIEF_DB := -34.0
 const BOSS_DEFEAT_RELIEF_DURATION := 2.2
+const VICTORY_BEAT_SECONDS := 1.05
 const MUSIC_GAME_OVER_DB := -32.0
 const SPAWN_ARENA_HALF_EXTENT := 34.0
 const THREAT_INDICATOR_REFRESH_INTERVAL := 0.10
@@ -4677,17 +7403,33 @@ const DEBUG_FRAME_HITCH_THRESHOLD_US := 33333
 func _ready() -> void:
     randomize()
     spawn_rng.randomize()
+    if DZRunSession.active:
+        stage_id = DZRunSession.stage_id
+    else:
+        stage_id = DZStageCatalog.first_id()
+    stage = DZStageCatalog.stage(stage_id)
+    run_director.configure_stage(stage)
     director_profile = run_director.profile(elapsed, level)
     max_enemies = int(director_profile["max_enemies"])
     _ensure_audio_buses()
     _build_world()
 
     player = DZPlayer.new()
+    if DZRunSession.active:
+        player.configure_loadout(
+            DZRunSession.hero_id,
+            DZRunSession.weapon_id,
+            DZRunSession.hero_level,
+            DZRunSession.weapon_level,
+            DZRunSession.workshop_levels
+        )
     add_child(player)
+    _build_sector_hazards()
     if player.shot_audio != null:
         player.shot_audio.bus = "SFX"
     player.global_position = Vector3.ZERO
     player.health_changed.connect(_on_health_changed)
+    player.damaged.connect(_on_player_damaged)
     player.died.connect(_on_player_died)
 
     camera = Camera3D.new()
@@ -4700,8 +7442,11 @@ func _ready() -> void:
 
     hud = DZHud.new()
     add_child(hud)
+    hud.apply_stage_accent(Color(stage.get("ui_accent", Color(0.18, 0.82, 1.0))))
     hud.upgrade_chosen.connect(_on_upgrade_chosen)
     hud.restart_requested.connect(_on_restart_requested)
+    hud.next_sector_requested.connect(_on_next_sector_requested)
+    hud.camp_requested.connect(_on_camp_requested)
     hud.pause_requested.connect(_on_pause_requested)
     hud.resume_requested.connect(_on_resume_requested)
     hud.master_volume_changed.connect(_on_master_volume_changed)
@@ -4716,6 +7461,7 @@ func _ready() -> void:
     last_player_health = player.health
     hud.set_health(player.health, player.max_health)
     hud.set_progress(xp, xp_next, level, kills, elapsed, get_tree().get_node_count_in_group("enemies"))
+    hud.set_wave_phase(_wave_phase_text())
     hud.show_onboarding_hint()
     _build_combat_audio()
 
@@ -4747,6 +7493,13 @@ func _process(delta: float) -> void:
     else:
         Engine.time_scale = 1.0
 
+    if kill_chain_left > 0.0:
+        kill_chain_left = maxf(0.0, kill_chain_left - maxf(delta, 0.0))
+        if kill_chain_left <= 0.0:
+            kill_chain = 0
+            if hud != null:
+                hud.clear_kill_chain()
+            _sync_overdrive()
     camera_kick = move_toward(camera_kick, 0.0, delta * 0.95)
     camera_kick_phase += delta * 38.0
     impact_fov_pulse = move_toward(impact_fov_pulse, 0.0, delta * 4.8)
@@ -4766,7 +7519,16 @@ func _process(delta: float) -> void:
         var desired := player.global_position + Vector3(0.0, CAMERA_BASE_HEIGHT, CAMERA_BASE_TRAIL) + movement_look_ahead * 0.42
         var target_fov := CAMERA_BASE_FOV
 
-        if boss_reveal_left > 0.0 and boss_reveal_target != null and is_instance_valid(boss_reveal_target) and not boss_reveal_target.dead:
+        if victory_pending and victory_focus_valid and victory_beat_left > 0.0:
+            boss_reveal_left = 0.0
+            boss_reveal_target = null
+            var victory_progress: float = 1.0 - clampf(victory_beat_left / VICTORY_BEAT_SECONDS, 0.0, 1.0)
+            var victory_envelope: float = sin(victory_progress * PI)
+            var victory_midpoint: Vector3 = player.global_position.lerp(victory_focus_position, 0.56)
+            focus_point = focus_point.lerp(victory_midpoint + Vector3(0.0, 0.66, 0.0), victory_envelope * 0.82)
+            desired = desired.lerp(victory_midpoint + Vector3(0.0, 17.4, 12.4), victory_envelope * 0.50)
+            target_fov = CAMERA_BASE_FOV + 3.4 * victory_envelope
+        elif boss_reveal_left > 0.0 and boss_reveal_target != null and is_instance_valid(boss_reveal_target) and not boss_reveal_target.dead:
             boss_reveal_left = max(0.0, boss_reveal_left - delta)
             var normalized: float = clampf(boss_reveal_left / BOSS_REVEAL_DURATION, 0.0, 1.0)
             var envelope: float = sin((1.0 - normalized) * PI)
@@ -4821,9 +7583,15 @@ func _update_world_alert_lighting() -> void:
         ))
     if alert_beacon_material != null:
         alert_beacon_material.emission_energy_multiplier = lerpf(3.2, 4.0, pressure) * pulse
-    for rim in emergency_rim_lights:
-        if rim != null:
-            rim.light_energy = lerpf(3.1, 3.55, pressure) * pulse
+    if lighting != null:
+        lighting.update(elapsed, pressure, _has_active_boss(), boss_defeat_relief_left)
+    if post_grade != null:
+        post_grade.set_pressure(pressure)
+    for index in range(sector_landmark_materials.size()):
+        var landmark_material := sector_landmark_materials[index]
+        if landmark_material != null:
+            var landmark_pulse := 1.0 if reduced_flashes else 0.90 + 0.10 * (0.5 + 0.5 * sin(elapsed * 2.3 + float(index) * 1.7))
+            landmark_material.emission_energy_multiplier = SECTOR_LANDMARK_BASE_ENERGY * landmark_pulse
 
 func _camera_smooth_vector(previous: Vector3, desired: Vector3, delta: float, response: float) -> Vector3:
     return previous.lerp(desired, 1.0 - exp(-maxf(delta, 0.0) * response))
@@ -4911,21 +7679,42 @@ func _physics_process(delta: float) -> void:
         max_enemies = int(director_profile["max_enemies"])
     boss_banner_timer = max(0.0, boss_banner_timer - delta)
     boss_defeat_relief_left = maxf(0.0, boss_defeat_relief_left - delta)
+    sector_surge_banner_left = maxf(0.0, sector_surge_banner_left - delta)
+    if not stage_boss_spawned:
+        sector_surge_clock -= delta
+        if sector_surge_clock <= 0.0:
+            sector_surge_clock += SECTOR_SURGE_INTERVAL
+            _trigger_sector_surge()
     _update_music_pressure(delta)
-    if elapsed >= next_boss_time:
-        if _has_active_boss():
-            next_boss_time = elapsed + BOSS_RETRY_DELAY
-        else:
-            _spawn_enemy("boss")
-            boss_banner_timer = 3.2
-            next_boss_time = elapsed + BOSS_INTERVAL
+    if elapsed >= next_boss_time and _has_active_boss():
+        next_boss_time = elapsed + BOSS_RETRY_DELAY
+    if not stage_boss_spawned and elapsed >= float(stage["boss_at"]):
+        stage_boss_spawned = true
+        spawn_clock = 999.0
+        boss_banner_timer = 3.2
+        _spawn_enemy(String(stage["boss_kind"]))
+    if victory_pending:
+        victory_beat_left = maxf(0.0, victory_beat_left - delta)
+        if victory_beat_left <= 0.0:
+            _finish_run(true)
+        return
+    if stage_boss_spawned and current_boss != null and is_instance_valid(current_boss) and current_boss.dead:
+        victory_pending = true
+        victory_beat_left = maxf(0.0, VICTORY_BEAT_SECONDS - delta)
+        victory_focus_position = current_boss.global_position
+        victory_focus_valid = true
+        _begin_victory_beat()
+        if victory_beat_left <= 0.0:
+            _finish_run(true)
+        return
 
-    spawn_clock -= delta
-    if spawn_clock <= 0.0:
-        var batch := int(director_profile["batch_size"])
-        for i in range(batch):
-            _spawn_enemy()
-        spawn_clock = float(director_profile["spawn_interval"])
+    if not stage_boss_spawned:
+        spawn_clock -= delta
+        if spawn_clock <= 0.0:
+            var batch := int(director_profile["batch_size"])
+            for i in range(batch):
+                _spawn_enemy()
+            spawn_clock = float(director_profile["spawn_interval"])
     var enemies := get_tree().get_nodes_in_group("enemies")
     enemy_spatial_index.rebuild(enemies)
     hud_refresh_clock -= delta
@@ -4933,6 +7722,15 @@ func _physics_process(delta: float) -> void:
         hud_refresh_clock = HUD_REFRESH_INTERVAL
         hud.set_progress(xp, xp_next, level, kills, elapsed, enemies.size())
         hud.set_wave(_wave_name())
+        hud.set_wave_phase(_wave_phase_text())
+
+func _try_player_dash(input_hint: Vector2 = Vector2.ZERO) -> bool:
+    if player == null or not player.request_dash(input_hint):
+        return false
+    if camera_shake_enabled:
+        camera_kick = maxf(camera_kick, 0.06)
+    _play_ui_audio("dash")
+    return true
 
 func _dismiss_onboarding_hint() -> void:
     if not onboarding_hint_active:
@@ -4945,9 +7743,23 @@ func _dismiss_onboarding_hint() -> void:
 func _unhandled_input(event: InputEvent) -> void:
     if player == null or game_over or not pending_upgrades.is_empty() or get_tree().paused:
         return
+    if event is InputEventKey:
+        var key_event := event as InputEventKey
+        if key_event.pressed and not key_event.echo and key_event.keycode == KEY_SPACE:
+            if _try_player_dash():
+                get_viewport().set_input_as_handled()
+            return
     if event is InputEventScreenTouch:
         var touch := event as InputEventScreenTouch
-        if touch.pressed and touch.position.x < get_viewport().get_visible_rect().size.x * 0.55 and touch_id < 0:
+        var visible_rect := get_viewport().get_visible_rect()
+        if touch.pressed and touch.position.x < visible_rect.size.x * 0.60 and touch.position.y > visible_rect.size.y * 0.20 and touch_id < 0:
+            var now_msec := Time.get_ticks_msec()
+            if now_msec - last_dash_tap_time <= DASH_DOUBLE_TAP_WINDOW_MS and touch.position.distance_to(last_dash_tap_position) <= DASH_DOUBLE_TAP_RADIUS:
+                _try_player_dash(last_touch_direction)
+                last_dash_tap_time = -10000
+            else:
+                last_dash_tap_time = now_msec
+                last_dash_tap_position = touch.position
             touch_id = touch.index
             touch_origin = touch.position
             if hud != null:
@@ -4964,6 +7776,8 @@ func _unhandled_input(event: InputEvent) -> void:
             player.set_touch_move(vector)
             if vector.length_squared() > 0.04:
                 _dismiss_onboarding_hint()
+                last_touch_direction = vector
+                last_dash_tap_time = -10000
             if hud != null:
                 hud.update_touch_stick(touch_origin, vector)
 
@@ -5044,12 +7858,12 @@ func _spawn_enemy(forced_kind: String = "") -> void:
     # Avoid allocating a full live-horde Array on every spawn in a batch.
     if forced_kind != "boss" and get_tree().get_node_count_in_group("enemies") >= max_enemies:
         return
-    var radius := spawn_rng.randf_range(12.0, 18.0)
+    var radius := spawn_rng.randf_range(9.0, 13.0)
     var pos := _spawn_position_around_player(radius)
     var kind := forced_kind if not forced_kind.is_empty() else run_director.choose_enemy(elapsed, level, spawn_rng)
-    var difficulty := float(director_profile.get("difficulty", 1.0))
+    var difficulty := float(director_profile["difficulty"])
     var enemy := DZEnemy.new()
-    enemy.configure(kind, difficulty, player)
+    enemy.configure(kind, difficulty, player, stage_id)
     enemy.died.connect(_on_enemy_died)
     enemy.impact.connect(_on_enemy_impact)
     add_child(enemy)
@@ -5061,7 +7875,7 @@ func _spawn_enemy(forced_kind: String = "") -> void:
         boss_reveal_left = BOSS_REVEAL_DURATION
         enemy.health_changed.connect(_on_boss_health_changed)
         enemy.boss_phase_changed.connect(_on_boss_phase_changed)
-        hud.show_boss("REVENANT PRIME", enemy.max_health)
+        hud.show_boss(String(stage.get("boss_name", "REVENANT PRIME")), enemy.max_health)
 
 func _on_boss_health_changed(current: float, maximum: float) -> void:
     if hud:
@@ -5074,13 +7888,71 @@ func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
         hud.pulse_boss_phase(phase)
     var fx := ImpactFx.new()
     fx.name = "BossPhaseBurst_%d" % phase
-    fx.color = Color(1.0, 0.24, 0.035) if phase == 2 else Color(1.0, 0.055, 0.12)
+    var phase_color := Color(1.0, 0.24, 0.035) if phase == 2 else Color(1.0, 0.055, 0.12)
+    if stage_id == "reactor_core":
+        phase_color = Color(0.16, 0.90, 0.52) if phase == 2 else Color(0.84, 0.28, 0.98)
+    elif stage_id == "drowned_relay":
+        phase_color = Color(0.38, 0.56, 1.0) if phase == 2 else Color(0.80, 0.88, 1.0)
+    fx.color = phase_color
     fx.scale_boost = 1.55 if phase == 2 else 1.95
     add_child(fx)
     fx.global_position = at
     if camera_shake_enabled:
         impact_fov_pulse = maxf(impact_fov_pulse, 0.82 if phase == 2 else 1.15)
         camera_kick = maxf(camera_kick, 0.095 if phase == 2 else 0.125)
+    _spawn_boss_phase_adds(phase)
+
+func _begin_victory_beat() -> void:
+    _play_extra_cue("ui_sector_clear", 0.96, -4.0)
+    boss_banner_timer = 0.0
+    boss_defeat_relief_left = maxf(boss_defeat_relief_left, VICTORY_BEAT_SECONDS + 0.90)
+    _freeze_combat()
+    if hud != null:
+        hud.set_progress(xp, xp_next, level, kills, elapsed, get_tree().get_node_count_in_group("enemies"))
+        hud.set_wave(_wave_name())
+        hud.set_wave_phase(_wave_phase_text())
+
+func _trigger_sector_surge() -> void:
+    if game_over or player == null or stage_boss_spawned:
+        return
+    var pack: Array = []
+    match stage_id:
+        "cinder_foundry":
+            pack = ["charger", "charger", "brute"]
+        "reactor_core":
+            pack = ["regenerator", "regenerator", "harrier"]
+        "drowned_relay":
+            pack = ["elite", "harrier", "charger"]
+        _:
+            pack = ["runner", "charger", "harrier"]
+    var before_count := get_tree().get_node_count_in_group("enemies")
+    for kind in pack:
+        _spawn_enemy(String(kind))
+    if get_tree().get_node_count_in_group("enemies") <= before_count:
+        return
+    sector_surge_banner_left = SECTOR_SURGE_BANNER_SECONDS
+    _play_ui_audio("surge")
+    if camera_shake_enabled:
+        camera_kick = maxf(camera_kick, 0.055)
+    if hud != null:
+        hud.set_wave(_wave_name())
+        hud.set_wave_phase(_wave_phase_text())
+
+func _spawn_boss_phase_adds(phase: int) -> void:
+    if current_boss == null or not is_instance_valid(current_boss) or current_boss.dead:
+        return
+    var adds: Array = []
+    match stage_id:
+        "cinder_foundry":
+            adds = ["charger"] if phase == 2 else ["charger", "charger"]
+        "reactor_core":
+            adds = ["harrier"] if phase == 2 else ["harrier", "regenerator"]
+        "drowned_relay":
+            adds = ["harrier"] if phase == 2 else ["elite", "harrier"]
+        _:
+            adds = ["runner"] if phase == 2 else ["runner", "runner"]
+    for kind in adds:
+        _spawn_enemy(String(kind))
 
 func _on_enemy_impact(at: Vector3, critical: bool, killed: bool, boss: bool) -> void:
     if hit_stop_enabled:
@@ -5097,6 +7969,14 @@ func _on_enemy_impact(at: Vector3, critical: bool, killed: bool, boss: bool) -> 
             boss_banner_timer = 0.0
     _play_impact_audio(critical, killed, boss)
 
+func _sync_overdrive() -> void:
+    var active := kill_chain >= OVERDRIVE_CHAIN_THRESHOLD and kill_chain_left > 0.0 and not game_over
+    if active == overdrive_active:
+        return
+    overdrive_active = active
+    if player != null and is_instance_valid(player):
+        player.set_overdrive(active)
+
 func _spawn_kill_confirmation_fx(at: Vector3, boss: bool) -> void:
     var fx := ImpactFx.new()
     fx.name = "BossKillBurst" if boss else "KillBurst"
@@ -5107,6 +7987,17 @@ func _spawn_kill_confirmation_fx(at: Vector3, boss: bool) -> void:
 
 func _on_enemy_died(xp_value: int, at: Vector3) -> void:
     kills += 1
+    if player != null and is_instance_valid(player) and player.heal_on_kill > 0.0:
+        player.heal(player.heal_on_kill)
+    kill_chain = (kill_chain + 1) if kill_chain_left > 0.0 else 1
+    kill_chain_left = KILL_CHAIN_WINDOW
+    if hud != null and kill_chain >= 2:
+        hud.show_kill_chain(kill_chain)
+    if kill_chain >= 5 and kill_chain % 5 == 0:
+        _play_ui_audio("chain")
+        if camera_shake_enabled:
+            camera_kick = maxf(camera_kick, 0.080 + minf(float(kill_chain), 25.0) * 0.002)
+    _sync_overdrive()
     # A quiet world-space stain gives kills lasting weight without stacking
     # additional combat particles or lights. Bosses leave larger scorch marks.
     DZCombatGroundMark.spawn_mark(self, at, xp_value >= 30)
@@ -5116,12 +8007,41 @@ func _on_enemy_died(xp_value: int, at: Vector3) -> void:
     orb.collected.connect(_on_xp_collected)
     add_child(orb)
     orb.global_position = at + Vector3(0.0, 0.18, 0.0)
+    _maybe_spawn_medkit(xp_value, at)
+
+func _maybe_spawn_medkit(xp_value: int, at: Vector3) -> void:
+    if game_over or player == null or not is_instance_valid(player):
+        return
+    if player.health <= 0.0 or player.health >= player.max_health * 0.78:
+        return
+    if xp_value < 5 or xp_value >= 30:
+        return
+    if not get_tree().get_nodes_in_group("pickups").is_empty():
+        return
+    var kit := DZMedKitDrop.new()
+    kit.target = player
+    kit.heal_amount = int(round(22.0 * player.medkit_heal_multiplier))
+    kit.collected.connect(_on_medkit_collected)
+    add_child(kit)
+    kit.global_position = Vector3(at.x, 0.02, at.z)
+
+func _on_medkit_collected(healed: int) -> void:
+    if healed <= 0:
+        return
+    if hud != null:
+        hud.show_health_pickup(healed)
+    _play_ui_audio("medkit")
 
 func _on_xp_collected(amount: int) -> void:
-    xp += amount
+    if amount > 0:
+        _play_extra_cue("ui_xp_collect", randf_range(0.97, 1.05), -10.0)
+    var gained := amount
+    if player != null and is_instance_valid(player):
+        gained = int(round(float(amount) * player.xp_gain_multiplier))
+    xp += gained
     if hud != null:
-        hud.pulse_xp_collection(amount)
-    _play_ui_audio("xp_collect", clampf(0.98 + float(mini(amount, 10)) * 0.018, 0.98, 1.16))
+        hud.pulse_xp_collection(gained)
+    _play_ui_audio("xp_collect", clampf(0.98 + float(mini(gained, 10)) * 0.018, 0.98, 1.16))
     _try_offer_banked_level_up()
 
 func _try_offer_banked_level_up() -> bool:
@@ -5144,14 +8064,19 @@ func _offer_upgrade() -> void:
         player._clear_player_marker_pressure()
     if hud != null:
         hud.hide_touch_stick()
-    var available: Array = []
-    for upgrade in UPGRADE_POOL:
-        var id := String(upgrade["id"])
-        if player == null or player.can_apply_upgrade(id):
-            available.append(upgrade.duplicate(true))
-    available.shuffle()
-    for i in range(mini(3, available.size())):
-        pending_upgrades.append(available[i])
+        hud.hide_upgrade()
+    if player == null:
+        return
+    var chosen_ids: Array = DZUpgradeCatalog.roll_choices(
+        level, spawn_rng, player.upgrade_stacks, player.weapon_affinity, 3
+    )
+    for id in chosen_ids:
+        var item := DZUpgradeCatalog.presentation(String(id), player.weapon_affinity)
+        if bool(item.get("boosted", false)):
+            item["family"] = String(item["family"]) + " • BOOSTED"
+        pending_upgrades.append(item)
+    if pending_upgrades.is_empty():
+        return
     _dismiss_onboarding_hint()
     hud.show_upgrade(pending_upgrades)
     get_tree().paused = true
@@ -5159,13 +8084,26 @@ func _offer_upgrade() -> void:
 func _on_upgrade_chosen(index: int) -> void:
     if index < 0 or index >= pending_upgrades.size():
         return
-    player.apply_upgrade(pending_upgrades[index]["id"])
-    _play_ui_audio("upgrade_confirm")
+    var chosen_id := String(pending_upgrades[index]["id"])
+    var is_evolution := DZUpgradeCatalog.is_evolution(chosen_id)
+    player.apply_upgrade(chosen_id)
+    _play_ui_audio("level_up" if is_evolution else "upgrade_confirm")
     pending_upgrades.clear()
     hud.hide_upgrade()
-    if _try_offer_banked_level_up():
+    if is_evolution:
+        var entry := DZUpgradeCatalog.entry(chosen_id)
+        hud.show_evolution_toast(String(entry.get("title", chosen_id)), String(entry.get("detail", "")))
+    if _try_offer_banked_level_up() and not pending_upgrades.is_empty():
         return
     get_tree().paused = false
+
+func _on_player_damaged(_amount: float, source_position: Vector3) -> void:
+    if hud == null or player == null or not is_instance_valid(player):
+        return
+    if source_position.y < -9000.0:
+        return
+    var delta := source_position - player.global_position
+    hud.pulse_directional_damage(Vector2(delta.x, delta.z))
 
 func _on_health_changed(current: float, maximum: float) -> void:
     if last_player_health >= 0.0 and current < last_player_health:
@@ -5174,8 +8112,14 @@ func _on_health_changed(current: float, maximum: float) -> void:
             camera_kick = max(camera_kick, DZCombatFeel.damage_received_camera_kick(damage_taken, maximum))
         if hud:
             hud.pulse_damage_screen()
+        if post_grade != null:
+            post_grade.pulse_damage(clampf(damage_taken / maxf(maximum * 0.20, 1.0), 0.30, 1.0))
+        _play_extra_cue("ui_hit_player", 1.0, -4.0)
     if hud:
         hud.set_health(current, maximum)
+    if post_grade != null:
+        var ratio := clampf(current / maxf(maximum, 1.0), 0.0, 1.0)
+        post_grade.set_low_health(clampf((0.30 - ratio) / 0.30, 0.0, 1.0) if current > 0.0 else 0.0)
     last_player_health = current
 
 func _ensure_audio_buses() -> void:
@@ -5252,6 +8196,10 @@ func _on_reduced_flashes_changed(enabled: bool) -> void:
         hud.set_reduced_flashes(enabled)
     if player != null:
         player.set_reduced_flashes(enabled)
+    if lighting != null:
+        lighting.set_reduced_flashes(enabled)
+    if post_grade != null:
+        post_grade.set_reduced_flashes(enabled)
     _update_world_alert_lighting()
     _save_audio_settings()
 
@@ -5283,9 +8231,25 @@ func _on_pause_requested() -> void:
     if hud != null:
         hud.hide_touch_stick()
         _dismiss_onboarding_hint()
-    hud.show_pause_settings()
+    hud.show_pause_settings(_pause_build_summary())
     _play_ui_audio("pause_toggle", 0.92)
     get_tree().paused = true
+
+func _pause_build_summary() -> String:
+    if player == null or not is_instance_valid(player):
+        return "BUILD // NO UPGRADES YET"
+    var weapon := DZLoadoutCatalog.weapon(player.weapon_profile)
+    var parts: Array = []
+    for raw_id in DZUpgradeCatalog.UPGRADES:
+        var id := String(raw_id)
+        var count := int(player.upgrade_stacks.get(id, 0))
+        if count <= 0:
+            continue
+        var title := String((DZUpgradeCatalog.UPGRADES[id] as Dictionary).get("title", id))
+        parts.append(title if count == 1 else "%s x%d" % [title, count])
+    if parts.is_empty():
+        return "BUILD // %s // NO UPGRADES YET" % String(weapon["title"])
+    return "BUILD // %s // %s" % [String(weapon["title"]), "  ·  ".join(parts)]
 
 func _on_resume_requested() -> void:
     hud.hide_pause_settings()
@@ -5294,20 +8258,59 @@ func _on_resume_requested() -> void:
         _play_ui_audio("pause_toggle", 1.08)
 
 func _on_player_died() -> void:
+    _finish_run(false)
+
+func _finish_run(won: bool) -> void:
+    if game_over:
+        return
     _clear_hit_freeze()
     camera_kick = 0.0
     impact_fov_pulse = 0.0
     boss_reveal_left = 0.0
     boss_reveal_target = null
+    victory_pending = false
+    victory_beat_left = 0.0
+    victory_focus_valid = false
     game_over = true
-    _play_ui_audio("game_over")
+    _sync_overdrive()
+    if post_grade != null:
+        post_grade.set_low_health(0.0)
+    run_won = won
+    _play_ui_audio("level_up" if won else "game_over")
     touch_id = -1
     if hud != null:
         hud.hide_touch_stick()
     _fade_music_for_run_end()
     _freeze_combat()
-    if hud:
-        hud.show_game_over(kills, level, elapsed)
+    var scrap := 0
+    var new_record := false
+    var best_record := {}
+    var unlocked_title := ""
+    if DZRunSession.active:
+        var stored := DZSaveProfile.load_profile()
+        var payout := DZMetaProgression.grant_run(stored, stage_id, won, {
+            "kills": kills,
+            "time_sec": elapsed,
+            "level": level
+        })
+        scrap = int(payout["scrap"])
+        new_record = bool(payout.get("new_record", false))
+        best_record = payout.get("best_record", {})
+        if won and bool(payout.get("first_clear", false)):
+            var next_stage := String(payout.get("next_stage", ""))
+            if next_stage != "":
+                unlocked_title = String(DZStageCatalog.stage(next_stage).get("title", next_stage))
+            else:
+                unlocked_title = "CAMPAIGN COMPLETE // ALL SECTORS SECURED"
+        stored["last_seen_unix"] = int(Time.get_unix_time_from_system())
+        if not DZSaveProfile.save_profile(stored):
+            push_error("DEADLINE_ZERO_PROFILE_SAVE_FAILED")
+    var clear_rank := ""
+    if won and DZRunSession.active:
+        var rank_record: Dictionary = best_record if not best_record.is_empty() else {"time_sec": elapsed}
+        clear_rank = DZStageCatalog.clear_rank(stage_id, float(rank_record.get("time_sec", elapsed)))
+    if hud != null:
+        hud.show_run_result(won, kills, level, elapsed, scrap, new_record, best_record, unlocked_title, clear_rank)
 
 func _fade_music_for_run_end() -> void:
     if boss_audio != null:
@@ -5344,10 +8347,40 @@ func _freeze_combat() -> void:
         var orb := node as DZXpOrb
         if orb != null:
             orb.set_combat_enabled(false)
+    for node in get_tree().get_nodes_in_group("pickups"):
+        var kit := node as DZMedKitDrop
+        if kit != null:
+            kit.set_combat_enabled(false)
+    for node in get_tree().get_nodes_in_group("sector_hazards"):
+        var hazard := node as DZSectorHazard
+        if hazard != null:
+            hazard.set_combat_enabled(false)
 
 func _on_restart_requested() -> void:
     _clear_hit_freeze()
     get_tree().paused = false
+    get_tree().reload_current_scene()
+
+func _on_camp_requested() -> void:
+    _clear_hit_freeze()
+    get_tree().paused = false
+    DZRunSession.clear()
+    get_tree().change_scene_to_file("res://scenes/Home.tscn")
+
+func _on_next_sector_requested() -> void:
+    var next_id := DZStageCatalog.next_id(stage_id)
+    if next_id.is_empty():
+        return
+    var stored := DZSaveProfile.load_profile()
+    if not (stored["cleared_stages"] as Array).has(stage_id):
+        return
+    stored["selected_stage"] = next_id
+    if not DZSaveProfile.save_profile(stored):
+        push_error("DEADLINE_ZERO_PROFILE_SAVE_FAILED")
+        return
+    _clear_hit_freeze()
+    get_tree().paused = false
+    DZRunSession.begin(stored)
     get_tree().reload_current_scene()
 
 func _wave_name() -> String:
@@ -5355,63 +8388,77 @@ func _wave_name() -> String:
         return "THREAT NEUTRALIZED // PRESSURE DROPPING"
     if boss_banner_timer > 0.0:
         return "BOSS INBOUND // ELIMINATE THE THREAT"
-    if elapsed < 45.0:
-        return "QUARANTINE YARD"
-    if elapsed < 90.0:
-        return "CINDER SURGE"
-    if elapsed < 150.0:
-        return "NULL SECTOR"
-    return "OVERRUN // THREAT ESCALATING"
+    if sector_surge_banner_left > 0.0 and not stage_boss_spawned:
+        return "SECTOR SURGE // %s" % String(stage.get("trait", "HOSTILE PACK"))
+    return String(stage.get("title", "QUARANTINE YARD"))
+
+func _wave_phase_text() -> String:
+    if boss_defeat_relief_left > 0.0:
+        return "PRESSURE RELIEF"
+    if stage_boss_spawned:
+        return "BOSS CONTACT // %s" % String(stage.get("boss_name", "THREAT"))
+    if sector_surge_banner_left > 0.0:
+        return "SURGE INBOUND // PRIORITY PACK"
+    if not stage_boss_spawned:
+        var boss_at := float(stage.get("boss_at", 300.0))
+        var boss_in := boss_at - elapsed
+        if boss_in > 0.0 and boss_in <= 30.0:
+            return "BOSS INBOUND // PREPARE"
+        if sector_surge_clock > 0.0 and sector_surge_clock <= 8.0:
+            return "SURGE INBOUND // PREPARE"
+    var phase := String(director_profile.get("phase", "BREACH"))
+    return "THREAT PHASE %02d // %s" % [DZRunDirector.phase_index(phase), phase]
 
 func _build_world() -> void:
+    visual_theme = DZVisualTheme.theme(stage_id)
     var environment := WorldEnvironment.new()
     environment.name = "QuarantineEnvironment"
     var env := Environment.new()
-    env.background_mode = Environment.BG_COLOR
-    env.background_color = Color(0.008, 0.014, 0.020)
+    env.background_mode = Environment.BG_SKY
+    var sky := Sky.new()
+    var sky_mat := ProceduralSkyMaterial.new()
+    sky_mat.sky_top_color = visual_theme["sun_sky"]
+    sky_mat.sky_horizon_color = visual_theme["sun_horizon"]
+    sky_mat.ground_bottom_color = visual_theme["background"]
+    sky_mat.ground_horizon_color = visual_theme["sun_horizon"]
+    sky_mat.sun_angle_max = 18.0
+    sky_mat.sky_curve = 0.12
+    sky.sky_material = sky_mat
+    env.sky = sky
     env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-    # Real 720p phone captures showed imported survivor/enemy meshes too dark
-    # against blue-black asphalt. Lift diffuse ambient bounce modestly while
-    # keeping the authored warm emergency LEDs and hard key/shadow contrast.
-    env.ambient_light_color = Color(0.20, 0.30, 0.36)
-    env.ambient_light_energy = 0.88
+    env.ambient_light_color = visual_theme["ambient"]
+    env.ambient_light_energy = float(visual_theme["ambient_energy"])
     env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
     env.adjustment_enabled = true
-    env.adjustment_brightness = 1.02
+    env.adjustment_brightness = 1.0
     env.adjustment_contrast = 1.08
     env.adjustment_saturation = 1.06
     env.fog_enabled = true
-    env.fog_light_color = Color(0.08, 0.16, 0.20)
-    env.fog_light_energy = 0.42
-    env.fog_density = 0.010
+    env.fog_light_color = visual_theme["fog_color"]
+    env.fog_light_energy = 0.46
+    env.fog_density = float(visual_theme["fog_density"])
+    env.glow_enabled = true
+    env.glow_intensity = 0.64
+    env.glow_strength = 0.90
+    env.glow_bloom = 0.06
+    env.glow_hdr_threshold = 1.0
+    env.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
     environment.environment = env
     add_child(environment)
 
-    var sun := DirectionalLight3D.new()
-    sun.name = "ColdKeyLight"
-    sun.rotation_degrees = Vector3(-58.0, -28.0, 0.0)
-    sun.light_color = Color(0.70, 0.84, 1.0)
-    sun.light_energy = 1.42
-    sun.shadow_enabled = true
-    add_child(sun)
+    lighting = DZLightingDirector.new()
+    lighting.name = "LightingDirector"
+    add_child(lighting)
+    lighting.build(visual_theme)
+    for light_node in lighting.get_children():
+        lighting.remove_child(light_node)
+        add_child(light_node)
+    emergency_rim_lights = lighting.rim_lights
 
-    var fill := OmniLight3D.new()
-    fill.name = "ContainmentFill"
-    fill.position = Vector3(0.0, 7.5, 0.0)
-    fill.light_color = Color(0.04, 0.52, 0.92)
-    fill.light_energy = 1.7
-    fill.omni_range = 24.0
-    add_child(fill)
-
-    for side in [-1.0, 1.0]:
-        var rim := OmniLight3D.new()
-        rim.name = "EmergencyRimL" if side < 0.0 else "EmergencyRimR"
-        rim.position = Vector3(side * 18.0, 3.2, -10.0)
-        rim.light_color = Color(1.0, 0.17, 0.045)
-        rim.light_energy = 3.4
-        rim.omni_range = 13.0
-        add_child(rim)
-        emergency_rim_lights.append(rim)
+    post_grade = DZPostGrade.new()
+    post_grade.name = "PostGrade"
+    add_child(post_grade)
+    post_grade.configure(visual_theme)
 
     var floor := MeshInstance3D.new()
     floor.name = "QuarantineFloor"
@@ -5422,25 +8469,20 @@ func _build_world() -> void:
     floor.material_override = _build_quarantine_floor_material()
     add_child(floor)
 
-    _build_floor_panels()
     _build_floor_service_grates()
-    _build_midfield_inspection_panels()
-    _build_service_pylons()
-    _build_reinforced_utility_details()
     _build_decontamination_reactors()
-    _build_floor_wear()
+    _build_reinforced_utility_details()
+    _build_sector_landmarks()
+    _build_production_dressing()
     _build_authored_floor_decals()
-    _build_floor_seams()
-    _build_light_pool_decals()
-    _build_ambient_motes()
-    _build_containment_lanes()
-    _build_perimeter_bulkheads()
     _build_authored_barrier_clusters()
     _build_authored_world_dressing()
-    _build_perimeter_street_lights()
-    _build_perimeter_beacons()
+    _build_light_pool_decals()
+    _build_ambient_motes()
 
 func _build_ambient_motes() -> void:
+    var mote_color: Color = visual_theme.get("motes_color", stage.get("mote_color", Color(0.24, 0.66, 0.78, 0.16)))
+    var motes_kind := String(visual_theme.get("motes_kind", "dust"))
     var particles := GPUParticles3D.new()
     particles.name = "AmbientMotes"
     particles.amount = 32
@@ -5455,25 +8497,38 @@ func _build_ambient_motes() -> void:
     var process := ParticleProcessMaterial.new()
     process.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
     process.emission_box_extents = Vector3(18.0, 0.75, 18.0)
-    process.direction = Vector3(0.0, 1.0, 0.0)
-    process.spread = 82.0
-    process.initial_velocity_min = 0.06
-    process.initial_velocity_max = 0.24
-    process.gravity = Vector3(0.0, 0.035, 0.0)
+    if motes_kind == "rain":
+        process.direction = Vector3(-0.22, -1.0, 0.12)
+        process.spread = 8.0
+        process.initial_velocity_min = 4.0
+        process.initial_velocity_max = 7.0
+        process.gravity = Vector3(0.0, -5.0, 0.0)
+    elif motes_kind == "embers":
+        process.direction = Vector3(0.12, 1.0, 0.06)
+        process.spread = 26.0
+        process.initial_velocity_min = 0.25
+        process.initial_velocity_max = 0.75
+        process.gravity = Vector3(0.0, 0.18, 0.0)
+    else:
+        process.direction = Vector3(0.0, 1.0, 0.0)
+        process.spread = 82.0
+        process.initial_velocity_min = 0.06
+        process.initial_velocity_max = 0.24
+        process.gravity = Vector3(0.0, 0.035, 0.0)
     process.scale_min = 0.55
     process.scale_max = 1.45
     process.angle_min = -180.0
     process.angle_max = 180.0
-    process.color = Color(0.24, 0.66, 0.78, 0.16)
+    process.color = mote_color
     particles.process_material = process
 
     var mote_mesh := QuadMesh.new()
     mote_mesh.size = Vector2(0.028, 0.090)
     var mote_material := StandardMaterial3D.new()
-    mote_material.albedo_color = Color(0.30, 0.72, 0.82, 0.16)
+    mote_material.albedo_color = mote_color
     mote_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
     mote_material.emission_enabled = true
-    mote_material.emission = Color(0.10, 0.32, 0.38)
+    mote_material.emission = Color(mote_color.r, mote_color.g, mote_color.b)
     mote_material.emission_energy_multiplier = 0.55
     mote_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     mote_material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
@@ -5482,81 +8537,23 @@ func _build_ambient_motes() -> void:
     add_child(particles)
 
 func _build_quarantine_floor_material() -> ShaderMaterial:
-    # The existing Poly Haven CC0 asphalt maps give the arena physical
-    # roughness/normal and color variation under its authored containment
-    # graphics. This remains ONE draw call and ONE material on the broad floor.
-    # Procedural seams, grime, directional wear and scene decals are retained.
-    var shader := Shader.new()
-    shader.code = """
-shader_type spatial;
-render_mode diffuse_burley, specular_schlick_ggx;
-
-uniform vec3 base_tone = vec3(0.040, 0.052, 0.060);
-uniform sampler2D asphalt_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D asphalt_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D asphalt_arm : filter_linear_mipmap_anisotropic, repeat_enable;
-uniform float asphalt_repeat = 16.0;
-
-float hash21(vec2 p) {
-    p = fract(p * vec2(123.34, 456.21));
-    p += dot(p, p + 45.32);
-    return fract(p.x * p.y);
-}
-
-void fragment() {
-    vec2 panel_uv = UV * 18.0;
-    vec2 panel_cell = floor(panel_uv);
-    vec2 local_uv = fract(panel_uv);
-    float panel_edge_distance = min(
-        min(local_uv.x, 1.0 - local_uv.x),
-        min(local_uv.y, 1.0 - local_uv.y)
-    );
-    float panel_edge = 1.0 - smoothstep(0.0, 0.030, panel_edge_distance);
-
-    float panel_variation = hash21(panel_cell);
-    float micro_variation = hash21(floor(UV * 240.0));
-    float macro_a = hash21(floor(UV * 11.0) + vec2(17.0, 9.0));
-    float macro_b = hash21(floor(UV * 23.0) + vec2(7.0, 19.0));
-    float macro_variation = macro_a * 0.68 + macro_b * 0.32;
-    float radial = distance(UV, vec2(0.5));
-    float center_lift = 1.0 - smoothstep(0.12, 0.72, radial);
-    float perimeter_heat = smoothstep(0.34, 0.70, radial);
-    float grime = smoothstep(0.70, 0.96, macro_variation + micro_variation * 0.10);
-
-    // Physically authored asphalt grain, not an arbitrary noise-only
-    // checkerboard. Keep the photograph subordinate to gameplay silhouettes
-    // using its luminance rather than reproducing any bright source hue.
-    vec2 asphalt_uv = UV * asphalt_repeat;
-    vec3 authored_surface = texture(asphalt_albedo, asphalt_uv).rgb;
-    vec3 authored_arm = texture(asphalt_arm, asphalt_uv).rgb;
-    float authored_luma = dot(authored_surface, vec3(0.2126, 0.7152, 0.0722));
-    float porous_stone = clamp(0.77 + authored_luma * 1.05, 0.76, 1.23);
-
-    vec3 tone = base_tone;
-    tone *= mix(1.0, porous_stone, 0.62);
-    tone *= 0.94 + panel_variation * 0.075;
-    tone *= 0.965 + micro_variation * 0.055;
-    tone *= 1.0 - panel_edge * 0.055;
-    tone *= 1.0 - grime * 0.055;
-    tone += vec3(0.005, 0.011, 0.015) * center_lift;
-    tone += vec3(0.010, 0.0025, 0.0010) * perimeter_heat;
-
-    ALBEDO = tone;
-    float authored_roughness = clamp(authored_arm.g, 0.65, 1.0);
-    float procedural_roughness = clamp(0.83 + (micro_variation - 0.5) * 0.10 + panel_edge * 0.05 + grime * 0.04, 0.75, 0.97);
-    ROUGHNESS = clamp(mix(procedural_roughness, authored_roughness, 0.27), 0.72, 0.98);
-    METALLIC = 0.055 + panel_variation * 0.045 - grime * 0.012;
-    AO = clamp(mix(1.0, authored_arm.r, 0.24), 0.76, 1.0);
-    NORMAL_MAP = texture(asphalt_normal, asphalt_uv).rgb;
-    NORMAL_MAP_DEPTH = 0.27;
-}
-"""
+    var theme: Dictionary = visual_theme if not visual_theme.is_empty() else DZVisualTheme.theme(stage_id)
     var material := ShaderMaterial.new()
-    material.shader = shader
-    material.set_shader_parameter("asphalt_repeat", 16.0)
+    material.shader = load("res://shaders/floor_arena.gdshader")
+    material.set_shader_parameter("asphalt_repeat", 14.0)
+    material.set_shader_parameter("concrete_repeat", 8.0)
     material.set_shader_parameter("asphalt_albedo", load("res://assets/third_party/polyhaven/asphalt_04/asphalt_04_diff_2k.jpg") as Texture2D)
     material.set_shader_parameter("asphalt_normal", load("res://assets/third_party/polyhaven/asphalt_04/asphalt_04_nor_gl_2k.jpg") as Texture2D)
     material.set_shader_parameter("asphalt_arm", load("res://assets/third_party/polyhaven/asphalt_04/asphalt_04_arm_2k.jpg") as Texture2D)
+    material.set_shader_parameter("concrete_albedo", load("res://assets/third_party/polyhaven/concrete_tiles_02/concrete_tiles_02_diff_2k.jpg") as Texture2D)
+    material.set_shader_parameter("concrete_normal", load("res://assets/third_party/polyhaven/concrete_tiles_02/concrete_tiles_02_nor_gl_2k.jpg") as Texture2D)
+    material.set_shader_parameter("concrete_arm", load("res://assets/third_party/polyhaven/concrete_tiles_02/concrete_tiles_02_arm_2k.jpg") as Texture2D)
+    material.set_shader_parameter("center_tint", theme.get("floor_center", stage.get("floor_center_tint", Color(0.118, 0.086, 0.067))))
+    material.set_shader_parameter("perimeter_tint", theme.get("floor_perimeter", stage.get("floor_perimeter_tint", Color(0.141, 0.063, 0.039))))
+    material.set_shader_parameter("hazard_color", theme.get("hazard", Color(0.9, 0.38, 0.08)))
+    material.set_shader_parameter("puddle_amount", float(theme.get("puddle_amount", 0.12)))
+    material.set_shader_parameter("wetness", float(theme.get("wetness", 0.20)))
+    material.set_shader_parameter("accent_energy", 0.20)
     return material
 
 func _build_light_pool_decals() -> void:
@@ -5579,7 +8576,7 @@ void fragment() {
 
     var cool_material := ShaderMaterial.new()
     cool_material.shader = shader
-    cool_material.set_shader_parameter("tint", Color(0.04, 0.46, 0.78, 0.22))
+    cool_material.set_shader_parameter("tint", stage.get("pool_cool_tint", Color(0.04, 0.46, 0.78, 0.22)))
 
     var warm_material := ShaderMaterial.new()
     warm_material.shader = shader
@@ -5609,51 +8606,6 @@ void fragment() {
         pool.material_override = warm_material if bool(placement["warm"]) else cool_material
         add_child(pool)
 
-func _build_floor_panels() -> void:
-    # Broad panels stay dark so the arena floor supports combat silhouettes instead of competing
-    # with them. Small edge accents carry the quarantine identity without overexposing whole slabs.
-    var plate_material := StandardMaterial3D.new()
-    plate_material.albedo_color = Color(0.032, 0.045, 0.052)
-    plate_material.metallic = 0.30
-    plate_material.roughness = 0.90
-
-    var accent_material := StandardMaterial3D.new()
-    accent_material.albedo_color = Color(0.035, 0.24, 0.30)
-    accent_material.emission_enabled = true
-    accent_material.emission = Color(0.012, 0.11, 0.16)
-    accent_material.emission_energy_multiplier = 0.24
-    accent_material.roughness = 0.72
-    accent_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-
-    var placements := [
-        Vector3(-10.0, 0.010, -4.8), Vector3(-6.2, 0.010, -8.8),
-        Vector3(  6.4, 0.010, -8.5), Vector3(10.2, 0.010, -4.4),
-        Vector3(-10.4, 0.010,  4.7), Vector3(-6.0, 0.010,  8.7),
-        Vector3(  6.2, 0.010,  8.9), Vector3(10.5, 0.010,  4.5),
-    ]
-    for index in range(placements.size()):
-        var plate := MeshInstance3D.new()
-        plate.name = "FloorPlate_%02d" % index
-        var mesh := BoxMesh.new()
-        var plate_width := 3.0 if index % 2 == 0 else 2.5
-        mesh.size = Vector3(plate_width, 0.014, 1.28)
-        plate.mesh = mesh
-        plate.position = placements[index]
-        plate.rotation.y = deg_to_rad(float((index * 23) % 35 - 17))
-        plate.material_override = plate_material
-        add_child(plate)
-
-        if index % 3 == 0:
-            var accent := MeshInstance3D.new()
-            accent.name = "FloorPlateAccent_%02d" % index
-            var accent_mesh := BoxMesh.new()
-            accent_mesh.size = Vector3(plate_width * 0.58, 0.010, 0.045)
-            accent.mesh = accent_mesh
-            accent.position = Vector3(0.0, 0.014, -0.50)
-            accent.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-            accent.material_override = accent_material
-            plate.add_child(accent)
-
 func _build_floor_service_grates() -> void:
     var placements := [
         {"position": Vector3(-10.8, 0.012, -8.1), "rotation": 0.18},
@@ -5671,142 +8623,6 @@ func _build_floor_service_grates() -> void:
         grate.rotation.y = float(placement["rotation"])
         grate.scale = Vector3(1.04, 1.0, 0.82)
         add_child(grate)
-
-func _build_midfield_inspection_panels() -> void:
-    # Small recessed access panels fill the otherwise empty midfield with believable service
-    # detail while remaining flat, non-colliding, and lower contrast than actors/projectiles.
-    var recess_material := StandardMaterial3D.new()
-    recess_material.albedo_color = Color(0.020, 0.028, 0.033)
-    recess_material.metallic = 0.20
-    recess_material.roughness = 0.90
-
-    var frame_material := StandardMaterial3D.new()
-    frame_material.albedo_color = Color(0.085, 0.105, 0.115)
-    frame_material.metallic = 0.56
-    frame_material.roughness = 0.46
-
-    var service_material := StandardMaterial3D.new()
-    service_material.albedo_color = Color(0.42, 0.16, 0.025)
-    service_material.emission_enabled = true
-    service_material.emission = Color(0.30, 0.055, 0.006)
-    service_material.emission_energy_multiplier = 0.24
-    service_material.roughness = 0.68
-
-    var placements := [
-        {"position": Vector3(-6.6, 0.010, -2.4), "rotation": -0.18},
-        {"position": Vector3( 6.7, 0.010,  2.2), "rotation":  0.16},
-        {"position": Vector3(-2.5, 0.010,  6.6), "rotation":  1.42},
-        {"position": Vector3( 2.4, 0.010, -6.7), "rotation": -1.39},
-        {"position": Vector3(-6.0, 0.010,  5.8), "rotation":  0.72},
-        {"position": Vector3( 6.1, 0.010, -5.9), "rotation": -0.74},
-    ]
-
-    for index in range(placements.size()):
-        var placement: Dictionary = placements[index]
-        var root := Node3D.new()
-        root.name = "InspectionPanel_%02d" % index
-        root.position = placement["position"]
-        root.rotation.y = float(placement["rotation"])
-        add_child(root)
-
-        var recess := MeshInstance3D.new()
-        recess.name = "Recess"
-        var recess_mesh := BoxMesh.new()
-        recess_mesh.size = Vector3(1.42, 0.010, 0.72)
-        recess.mesh = recess_mesh
-        recess.position.y = -0.004
-        recess.material_override = recess_material
-        root.add_child(recess)
-
-        for side in [-1.0, 1.0]:
-            var rail := MeshInstance3D.new()
-            rail.name = "FrameRailL" if side < 0.0 else "FrameRailR"
-            var rail_mesh := BoxMesh.new()
-            rail_mesh.size = Vector3(0.055, 0.018, 0.78)
-            rail.mesh = rail_mesh
-            rail.position = Vector3(side * 0.70, 0.004, 0.0)
-            rail.material_override = frame_material
-            root.add_child(rail)
-
-        for stripe_index in range(2):
-            var stripe := MeshInstance3D.new()
-            stripe.name = "ServiceStripe_%d" % stripe_index
-            var stripe_mesh := BoxMesh.new()
-            stripe_mesh.size = Vector3(0.28, 0.014, 0.042)
-            stripe.mesh = stripe_mesh
-            stripe.position = Vector3(-0.42 + float(stripe_index) * 0.84, 0.009, 0.0)
-            stripe.material_override = service_material
-            root.add_child(stripe)
-
-func _build_service_pylons() -> void:
-    # Low service pylons add vertical depth and local shadow anchors without introducing
-    # collision or narrowing the central combat lane.
-    var body_material := StandardMaterial3D.new()
-    body_material.albedo_color = Color(0.045, 0.065, 0.075)
-    body_material.metallic = 0.62
-    body_material.roughness = 0.48
-
-    var cap_material := StandardMaterial3D.new()
-    cap_material.albedo_color = Color(0.10, 0.15, 0.17)
-    cap_material.metallic = 0.72
-    cap_material.roughness = 0.38
-
-    var signal_material := StandardMaterial3D.new()
-    signal_material.albedo_color = Color(0.05, 0.46, 0.62)
-    signal_material.emission_enabled = true
-    signal_material.emission = Color(0.015, 0.22, 0.34)
-    signal_material.emission_energy_multiplier = 0.62
-    signal_material.roughness = 0.52
-
-    var placements := [
-        Vector3(-12.2, 0.0, -3.9), Vector3(12.3, 0.0, 4.0),
-        Vector3(-4.0, 0.0, 12.1), Vector3(4.1, 0.0, -12.0),
-        Vector3(-11.0, 0.0, 8.6), Vector3(11.1, 0.0, -8.5),
-    ]
-    for index in range(placements.size()):
-        var pylon := Node3D.new()
-        pylon.name = "ServicePylon_%02d" % index
-        pylon.position = placements[index]
-        pylon.rotation.y = deg_to_rad(float((index * 41 + 9) % 90 - 45))
-        add_child(pylon)
-
-        var base := MeshInstance3D.new()
-        base.name = "Base"
-        var base_mesh := CylinderMesh.new()
-        base_mesh.top_radius = 0.42
-        base_mesh.bottom_radius = 0.50
-        base_mesh.height = 0.16
-        base.mesh = base_mesh
-        base.position.y = 0.08
-        base.material_override = body_material
-        pylon.add_child(base)
-
-        var body := MeshInstance3D.new()
-        body.name = "Body"
-        var body_mesh := BoxMesh.new()
-        body_mesh.size = Vector3(0.52, 0.58, 0.40)
-        body.mesh = body_mesh
-        body.position.y = 0.43
-        body.material_override = body_material
-        pylon.add_child(body)
-
-        var cap := MeshInstance3D.new()
-        cap.name = "Cap"
-        var cap_mesh := BoxMesh.new()
-        cap_mesh.size = Vector3(0.62, 0.09, 0.48)
-        cap.mesh = cap_mesh
-        cap.position.y = 0.765
-        cap.material_override = cap_material
-        pylon.add_child(cap)
-
-        var signal_mesh_instance := MeshInstance3D.new()
-        signal_mesh_instance.name = "Signal"
-        var signal_mesh := BoxMesh.new()
-        signal_mesh.size = Vector3(0.34, 0.055, 0.025)
-        signal_mesh_instance.mesh = signal_mesh
-        signal_mesh_instance.position = Vector3(0.0, 0.62, -0.215)
-        signal_mesh_instance.material_override = signal_material
-        pylon.add_child(signal_mesh_instance)
 
 func _build_reinforced_utility_details() -> void:
     # Deploy the six previously unused, project-owned Blender GLB assets.
@@ -5863,6 +8679,130 @@ func _build_reinforced_utility_details() -> void:
                     kind == "cabinet" and mesh.name == "CabinetBody"
                 ) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         add_child(detail)
+
+func _build_sector_hazards() -> void:
+    if stage_id != "cinder_foundry" and stage_id != "reactor_core" and stage_id != "drowned_relay":
+        return
+    var is_cinder := stage_id == "cinder_foundry"
+    var is_drowned := stage_id == "drowned_relay"
+    var positions := [
+        Vector3(-5.8, 0.0, -2.4), Vector3(5.8, 0.0, 2.4),
+        Vector3(-2.4, 0.0, 5.4), Vector3(3.0, 0.0, -5.2)
+    ]
+    if stage_id == "reactor_core":
+        positions = [
+            Vector3(-5.2, 0.0, 2.8), Vector3(5.2, 0.0, -2.8),
+            Vector3(2.6, 0.0, 5.5), Vector3(-3.0, 0.0, -5.2)
+        ]
+    elif is_drowned:
+        positions = [
+            Vector3(-5.5, 0.0, -2.2), Vector3(5.5, 0.0, 2.2),
+            Vector3(-2.0, 0.0, 5.3), Vector3(3.2, 0.0, -5.4)
+        ]
+    for index in range(positions.size()):
+        var hazard := DZSectorHazard.new()
+        hazard.name = "SlagVent_%02d" % index if is_cinder else ("CoolantVent_%02d" % index if not is_drowned else "BrineVent_%02d" % index)
+        hazard.target = player
+        hazard.accent = Color(1.0, 0.42, 0.08) if is_cinder else (Color(0.32, 1.0, 0.64) if not is_drowned else Color(0.48, 0.62, 1.0))
+        hazard.phase_offset = 1.6 * float(index)
+        hazard.difficulty = float(stage.get("difficulty_multiplier", 1.0))
+        hazard.position = positions[index]
+        add_child(hazard)
+
+func _build_sector_landmarks() -> void:
+    if not (stage_id in ["quarantine_yard", "cinder_foundry", "reactor_core", "drowned_relay"]):
+        return
+    var flank_positions := [
+        Vector3(-7.2, 0.0, -3.6), Vector3(7.2, 0.0, -3.6),
+        Vector3(-6.1, 0.0, 4.0), Vector3(6.1, 0.0, 4.0)
+    ]
+    var base_names := {
+        "cinder_foundry": "CinderFurnaceStack",
+        "reactor_core": "ReactorCoolantSpire",
+        "drowned_relay": "TideRelayTower",
+        "quarantine_yard": "QuarantineCheckpoint"
+    }
+    for index in range(flank_positions.size()):
+        var pos: Vector3 = flank_positions[index]
+        var landmark := DZAssetLibrary.landmark(stage_id)
+        if landmark == null:
+            continue
+        landmark.name = "%s_%02d" % [String(base_names[stage_id]), index]
+        landmark.add_to_group("sector_landmarks")
+        landmark.position = pos
+        landmark.rotation.y = atan2(pos.x, pos.z)
+        add_child(landmark)
+        var glows: Array = landmark.get_meta("dz_glow_materials", [])
+        for glow_mat in glows:
+            if glow_mat is StandardMaterial3D and glow_mat not in sector_landmark_materials:
+                sector_landmark_materials.append(glow_mat)
+    if lighting != null:
+        lighting.register_landmark_glows(sector_landmark_materials)
+
+func _build_production_dressing() -> void:
+    # All visible arena dressing comes from authored Blender GLBs (no primitives).
+    var plate_spots := [
+        Vector3(-10.0, 0.012, -4.8), Vector3(-6.2, 0.012, -8.8),
+        Vector3(6.4, 0.012, -8.5), Vector3(10.2, 0.012, -4.4),
+        Vector3(-10.4, 0.012, 4.7), Vector3(-6.0, 0.012, 8.7),
+        Vector3(6.2, 0.012, 8.9), Vector3(10.5, 0.012, 4.5)
+    ]
+    for index in range(plate_spots.size()):
+        var plate := DZAssetLibrary.arena_floor_plate()
+        if plate == null:
+            continue
+        plate.name = "FloorPlate_%02d" % index
+        plate.position = plate_spots[index]
+        plate.rotation.y = deg_to_rad(float((index * 23) % 35 - 17))
+        add_child(plate)
+    var trench_spots := [
+        {"pos": Vector3(-10.8, 0.010, -8.1), "rot": 0.18},
+        {"pos": Vector3(10.7, 0.010, -8.0), "rot": -0.16},
+        {"pos": Vector3(-10.6, 0.010, 8.2), "rot": -0.20},
+        {"pos": Vector3(10.9, 0.010, 8.0), "rot": 0.15}
+    ]
+    for index in range(trench_spots.size()):
+        var trench := DZAssetLibrary.arena_cable_trench()
+        if trench == null:
+            continue
+        trench.name = "CableTrench_%02d" % index
+        trench.position = trench_spots[index]["pos"]
+        trench.rotation.y = float(trench_spots[index]["rot"])
+        trench.scale = Vector3(1.18, 1.0, 1.12)
+        add_child(trench)
+    var pylon_spots := [
+        Vector3(-12.2, 0.0, -3.9), Vector3(12.3, 0.0, 4.0),
+        Vector3(-4.0, 0.0, 12.1), Vector3(4.1, 0.0, -12.0),
+        Vector3(-11.0, 0.0, 8.6), Vector3(11.1, 0.0, -8.5)
+    ]
+    for index in range(pylon_spots.size()):
+        var pylon := DZAssetLibrary.arena_service_pylon()
+        if pylon == null:
+            continue
+        pylon.name = "ServicePylon_%02d" % index
+        pylon.position = pylon_spots[index]
+        pylon.rotation.y = deg_to_rad(float((index * 41 + 9) % 90 - 45))
+        add_child(pylon)
+    for index in range(2):
+        var gantry := DZAssetLibrary.arena_overhead_gantry()
+        if gantry == null:
+            continue
+        gantry.name = "OverheadGantry_%02d" % index
+        gantry.position = Vector3(0.0, 0.0, -13.6 if index == 0 else 13.6)
+        gantry.rotation.y = 0.0 if index == 0 else PI
+        add_child(gantry)
+    # Perimeter bulkhead ring: 12 authored modular wall sections facing inward.
+    for index in range(12):
+        var angle := TAU * float(index) / 12.0
+        var wall := DZAssetLibrary.arena_bulkhead_wall()
+        if wall == null:
+            continue
+        wall.name = "PerimeterBulkhead_%02d" % index
+        var radius := 25.0
+        wall.position = Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
+        wall.rotation.y = -angle + PI * 0.5
+        wall.scale = Vector3(2.6, 2.0, 1.0)
+        add_child(wall)
 
 func _build_decontamination_reactors() -> void:
     # Genuine authored glTF 2.0 geometry, not a camera-facing image or
@@ -5952,79 +8892,6 @@ func _floor_decal_material(path: String, opacity: float, roughness: float) -> St
     material.roughness = roughness
     material.metallic = 0.0
     return material
-
-func _build_floor_wear() -> void:
-    # Deterministic, collision-free wear breaks the broad uniform floor without competing
-    # with enemy silhouettes. Marks stay low-contrast and outside the immediate player halo.
-    var scuff_material := StandardMaterial3D.new()
-    scuff_material.albedo_color = Color(0.030, 0.040, 0.046, 0.82)
-    scuff_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-    scuff_material.roughness = 0.98
-
-    var stain_material := StandardMaterial3D.new()
-    stain_material.albedo_color = Color(0.075, 0.050, 0.036, 0.54)
-    stain_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-    stain_material.roughness = 1.0
-
-    var scuffs := [
-        Vector3(-8.2, 0.016, -1.8), Vector3(-5.7, 0.016, 5.4),
-        Vector3(7.8, 0.016, 1.9), Vector3(5.5, 0.016, -5.6),
-        Vector3(-11.8, 0.016, 7.4), Vector3(11.5, 0.016, -7.6),
-        Vector3(-2.4, 0.016, 10.6), Vector3(2.7, 0.016, -10.8),
-        Vector3(-13.2, 0.016, -2.8), Vector3(13.0, 0.016, 3.1),
-        Vector3(-7.8, 0.016, -10.8), Vector3(8.0, 0.016, 10.5),
-    ]
-    for index in range(scuffs.size()):
-        var scuff := MeshInstance3D.new()
-        scuff.name = "FloorWear_%02d" % index
-        var mesh := BoxMesh.new()
-        var long_mark := index % 3 != 0
-        mesh.size = Vector3(1.35 if long_mark else 0.72, 0.006, 0.055 if long_mark else 0.16)
-        scuff.mesh = mesh
-        scuff.position = scuffs[index]
-        scuff.rotation.y = deg_to_rad(float((index * 47 + 13) % 170))
-        scuff.material_override = scuff_material if index % 4 else stain_material
-        add_child(scuff)
-
-    # Small paired marks suggest dragged equipment and old impact paths rather than decorative
-    # stripes. Their asymmetry is intentional so the arena does not read as a tiled test grid.
-    for cluster_index in range(6):
-        var angle := float(cluster_index) * 1.047 + 0.31
-        var center := Vector3(cos(angle) * 7.1, 0.017, sin(angle) * 7.1)
-        for mark_index in range(2):
-            var chip := MeshInstance3D.new()
-            chip.name = "FloorChip_%02d_%d" % [cluster_index, mark_index]
-            var chip_mesh := BoxMesh.new()
-            chip_mesh.size = Vector3(0.24 + float(mark_index) * 0.10, 0.006, 0.07)
-            chip.mesh = chip_mesh
-            chip.position = center + Vector3(float(mark_index) * 0.32 - 0.16, 0.0, float(mark_index) * 0.13)
-            chip.rotation.y = -angle + float(mark_index) * 0.28
-            chip.material_override = scuff_material
-            add_child(chip)
-
-func _build_perimeter_bulkheads() -> void:
-    var placements := [
-        {"position": Vector3(-17.4, 0.0, -9.5), "rotation": PI * 0.5},
-        {"position": Vector3(-17.4, 0.0, 0.0), "rotation": PI * 0.5},
-        {"position": Vector3(-17.4, 0.0, 9.5), "rotation": PI * 0.5},
-        {"position": Vector3(17.4, 0.0, -9.5), "rotation": -PI * 0.5},
-        {"position": Vector3(17.4, 0.0, 0.0), "rotation": -PI * 0.5},
-        {"position": Vector3(17.4, 0.0, 9.5), "rotation": -PI * 0.5},
-        {"position": Vector3(-10.5, 0.0, -13.7), "rotation": 0.0},
-        {"position": Vector3(10.5, 0.0, -13.7), "rotation": 0.0},
-        {"position": Vector3(-10.5, 0.0, 13.7), "rotation": PI},
-        {"position": Vector3(10.5, 0.0, 13.7), "rotation": PI},
-    ]
-    for index in range(placements.size()):
-        var bulkhead := DZAssetLibrary.industrial_bulkhead()
-        if bulkhead == null:
-            continue
-        var placement: Dictionary = placements[index]
-        bulkhead.name = "PerimeterBulkhead_%02d" % index
-        bulkhead.position = placement["position"]
-        bulkhead.rotation.y = float(placement["rotation"])
-        bulkhead.scale = Vector3(1.0, 0.46, 1.0)
-        add_child(bulkhead)
 
 func _build_authored_barrier_clusters() -> void:
     # Keep authored cover visible at the arena edge without letting the large source meshes
@@ -6144,263 +9011,13 @@ func _build_authored_world_dressing() -> void:
                 edge.material_override = crack_edge_material
                 segment.add_child(edge)
 
-func _build_floor_seams() -> void:
-    var seam_material := StandardMaterial3D.new()
-    seam_material.albedo_color = Color(0.018, 0.028, 0.034)
-    seam_material.roughness = 0.96
-
-    # Large slab seams create believable scale and break the single-plane look while staying
-    # safely below gameplay silhouettes.
-    for axis in range(2):
-        for offset in [-12.0, -4.0, 4.0, 12.0]:
-            var seam := MeshInstance3D.new()
-            seam.name = "FloorSeam_%d_%d" % [axis, int(offset)]
-            var mesh := BoxMesh.new()
-            mesh.size = Vector3(34.0, 0.008, 0.055) if axis == 0 else Vector3(0.055, 0.008, 34.0)
-            seam.mesh = mesh
-            seam.position = Vector3(0.0, 0.006, offset) if axis == 0 else Vector3(offset, 0.006, 0.0)
-            seam.material_override = seam_material
-            add_child(seam)
-
-func _build_containment_lanes() -> void:
-    var lane_material := StandardMaterial3D.new()
-    lane_material.albedo_color = Color(0.78, 0.29, 0.035)
-    lane_material.emission_enabled = true
-    lane_material.emission = Color(0.46, 0.075, 0.008)
-    lane_material.emission_energy_multiplier = 0.54
-    lane_material.roughness = 0.64
-
-    for axis in range(2):
-        for offset in [-9.6, 9.6]:
-            for segment in range(-5, 6):
-                var stripe := MeshInstance3D.new()
-                stripe.name = "ContainmentLane_%d_%d_%d" % [axis, int(offset), segment]
-                var stripe_mesh := BoxMesh.new()
-                stripe_mesh.size = Vector3(2.45, 0.014, 0.075) if axis == 0 else Vector3(0.075, 0.014, 2.45)
-                stripe.mesh = stripe_mesh
-                stripe.position = Vector3(float(segment) * 3.55, 0.012, offset) if axis == 0 else Vector3(offset, 0.012, float(segment) * 3.55)
-                stripe.material_override = lane_material
-                add_child(stripe)
-
-    var boundary_material := StandardMaterial3D.new()
-    boundary_material.albedo_color = Color(0.50, 0.12, 0.018)
-    boundary_material.emission_enabled = true
-    boundary_material.emission = Color(0.18, 0.025, 0.003)
-    boundary_material.emission_energy_multiplier = 0.22
-    boundary_material.roughness = 0.72
-    boundary_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-
-    var horizontal_boundary_mesh := BoxMesh.new()
-    horizontal_boundary_mesh.size = Vector3(3.25, 0.010, 0.070)
-    var vertical_boundary_mesh := BoxMesh.new()
-    vertical_boundary_mesh.size = Vector3(0.070, 0.010, 3.25)
-
-    for axis in range(2):
-        for side in [-1.0, 1.0]:
-            for segment in range(-5, 6):
-                var boundary := MeshInstance3D.new()
-                boundary.name = "ArenaBoundary_%d_%d_%d" % [axis, int(side), segment]
-                boundary.mesh = horizontal_boundary_mesh if axis == 0 else vertical_boundary_mesh
-                boundary.position = Vector3(float(segment) * 5.35, 0.016, side * DZPlayer.ARENA_HALF_EXTENT) if axis == 0 else Vector3(side * DZPlayer.ARENA_HALF_EXTENT, 0.016, float(segment) * 5.35)
-                boundary.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-                boundary.material_override = boundary_material
-                add_child(boundary)
-
-    var ring_material := StandardMaterial3D.new()
-    ring_material.albedo_color = Color(0.025, 0.17, 0.23)
-    ring_material.emission_enabled = true
-    ring_material.emission = Color(0.008, 0.075, 0.12)
-    ring_material.emission_energy_multiplier = 0.20
-    ring_material.metallic = 0.16
-    ring_material.roughness = 0.52
-
-    for ring_index in range(2):
-        var ring_root := Node3D.new()
-        ring_root.name = "ContainmentRing_%d" % ring_index
-        add_child(ring_root)
-        var radius := 3.35 + float(ring_index) * 1.48
-        var segment_count := 8
-        var segment_length := 1.10 if ring_index == 0 else 1.34
-        for segment_index in range(segment_count):
-            # Broken arcs read as worn industrial guidance rather than a perfect target reticle.
-            # Stagger every second arc so the two rings never form a continuous bullseye.
-            if (segment_index + ring_index) % 4 == 1:
-                continue
-            var angle := TAU * float(segment_index) / float(segment_count) + float(ring_index) * 0.17
-            var arc := MeshInstance3D.new()
-            arc.name = "Arc_%02d" % segment_index
-            var arc_mesh := BoxMesh.new()
-            arc_mesh.size = Vector3(segment_length, 0.012, 0.050)
-            arc.mesh = arc_mesh
-            arc.position = Vector3(cos(angle) * radius, 0.030 + float(ring_index) * 0.003, sin(angle) * radius)
-            arc.rotation.y = -angle + PI * 0.5
-            arc.material_override = ring_material
-            ring_root.add_child(arc)
-
-    var marker_material := StandardMaterial3D.new()
-    marker_material.albedo_color = Color(0.035, 0.24, 0.31)
-    marker_material.emission_enabled = true
-    marker_material.emission = Color(0.01, 0.10, 0.15)
-    marker_material.emission_energy_multiplier = 0.18
-    marker_material.roughness = 0.62
-
-    for index in range(8):
-        var angle := TAU * float(index) / 8.0
-        var tick := MeshInstance3D.new()
-        tick.name = "ContainmentTick_%02d" % index
-        var tick_mesh := BoxMesh.new()
-        tick_mesh.size = Vector3(0.58, 0.014, 0.075)
-        tick.mesh = tick_mesh
-        tick.position = Vector3(cos(angle) * 5.65, 0.018, sin(angle) * 5.65)
-        tick.rotation.y = -angle
-        tick.material_override = marker_material
-        add_child(tick)
-
-func _build_perimeter_street_lights() -> void:
-    # Keep the licensed authored fixture in the production scene, but outside normal phone
-    # framing: its tall dual-arm silhouette reads as bright geometry from the gameplay camera.
-    # Compact procedural masts carry the visible perimeter-light identity instead.
-    var authored_placements := [
-        {"position": Vector3(-28.0, 0.0, -21.0), "rotation": 0.42},
-        {"position": Vector3(28.0, 0.0, -21.0), "rotation": -0.42},
-        {"position": Vector3(-28.0, 0.0, 21.0), "rotation": PI - 0.42},
-        {"position": Vector3(28.0, 0.0, 21.0), "rotation": PI + 0.42},
-    ]
-
-    for index in range(authored_placements.size()):
-        var placement: Dictionary = authored_placements[index]
-        var fixture := DZAssetLibrary.street_lights()
-        if fixture == null:
-            continue
-        fixture.name = "AuthoredStreetLight_%02d" % index
-        fixture.add_to_group("environment_vertical_prop")
-        fixture.position = placement["position"]
-        fixture.rotation.y = float(placement["rotation"])
-        fixture.scale = Vector3.ONE * 0.36
-        add_child(fixture)
-
-        var pool := OmniLight3D.new()
-        pool.name = "StreetLightPool"
-        pool.position = Vector3(0.0, 6.05, 2.28)
-        pool.light_color = Color(0.32, 0.56, 0.74)
-        pool.light_energy = 0.48
-        pool.omni_range = 6.0
-        pool.shadow_enabled = false
-        fixture.add_child(pool)
-
-    var pole_material := StandardMaterial3D.new()
-    pole_material.albedo_color = Color(0.018, 0.030, 0.036)
-    pole_material.metallic = 0.74
-    pole_material.roughness = 0.40
-
-    var collar_material := StandardMaterial3D.new()
-    collar_material.albedo_color = Color(0.52, 0.12, 0.015)
-    collar_material.emission_enabled = true
-    collar_material.emission = Color(0.20, 0.025, 0.003)
-    collar_material.emission_energy_multiplier = 0.28
-    collar_material.roughness = 0.58
-
-    var lamp_material := StandardMaterial3D.new()
-    lamp_material.albedo_color = Color(0.30, 0.72, 0.92)
-    lamp_material.emission_enabled = true
-    lamp_material.emission = Color(0.08, 0.50, 0.82)
-    lamp_material.emission_energy_multiplier = 2.25
-    lamp_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-
-    var mast_placements := [
-        {"position": Vector3(-17.8, 0.0, -12.1), "rotation": 0.58},
-        {"position": Vector3(17.8, 0.0, -12.1), "rotation": -0.58},
-        {"position": Vector3(-17.8, 0.0, 12.1), "rotation": PI - 0.58},
-        {"position": Vector3(17.8, 0.0, 12.1), "rotation": PI + 0.58},
-    ]
-
-    for index in range(mast_placements.size()):
-        var placement: Dictionary = mast_placements[index]
-        var mast := Node3D.new()
-        mast.name = "QuarantineMast_%02d" % index
-        mast.position = placement["position"]
-        mast.rotation.y = float(placement["rotation"])
-        add_child(mast)
-
-        var base := MeshInstance3D.new()
-        base.name = "Base"
-        var base_mesh := CylinderMesh.new()
-        base_mesh.top_radius = 0.30
-        base_mesh.bottom_radius = 0.36
-        base_mesh.height = 0.16
-        base.mesh = base_mesh
-        base.position.y = 0.08
-        base.material_override = pole_material
-        mast.add_child(base)
-
-        var pole := MeshInstance3D.new()
-        pole.name = "Pole"
-        var pole_mesh := CylinderMesh.new()
-        pole_mesh.top_radius = 0.075
-        pole_mesh.bottom_radius = 0.095
-        pole_mesh.height = 3.25
-        pole.mesh = pole_mesh
-        pole.position.y = 1.70
-        pole.material_override = pole_material
-        mast.add_child(pole)
-
-        var collar := MeshInstance3D.new()
-        collar.name = "HazardCollar"
-        var collar_mesh := CylinderMesh.new()
-        collar_mesh.top_radius = 0.115
-        collar_mesh.bottom_radius = 0.115
-        collar_mesh.height = 0.11
-        collar.mesh = collar_mesh
-        collar.position.y = 0.62
-        collar.material_override = collar_material
-        mast.add_child(collar)
-
-        var arm := MeshInstance3D.new()
-        arm.name = "Arm"
-        var arm_mesh := BoxMesh.new()
-        arm_mesh.size = Vector3(0.62, 0.085, 0.10)
-        arm.mesh = arm_mesh
-        arm.position = Vector3(0.0, 3.28, -0.25)
-        arm.material_override = pole_material
-        mast.add_child(arm)
-
-        var lamp := MeshInstance3D.new()
-        lamp.name = "Lamp"
-        var lamp_mesh := BoxMesh.new()
-        lamp_mesh.size = Vector3(0.34, 0.10, 0.16)
-        lamp.mesh = lamp_mesh
-        lamp.position = Vector3(0.0, 3.24, -0.55)
-        lamp.material_override = lamp_material
-        mast.add_child(lamp)
-
-func _build_perimeter_beacons() -> void:
-    var beacon_material := StandardMaterial3D.new()
-    beacon_material.albedo_color = Color(1.0, 0.10, 0.025)
-    beacon_material.emission_enabled = true
-    beacon_material.emission = Color(1.0, 0.045, 0.01)
-    beacon_material.emission_energy_multiplier = 4.0
-    alert_beacon_material = beacon_material
-
-    for index in range(12):
-        var angle := TAU * float(index) / 12.0
-        var radius := 27.0
-        var beacon := MeshInstance3D.new()
-        beacon.name = "PerimeterBeacon_%02d" % index
-        var mesh := CylinderMesh.new()
-        mesh.top_radius = 0.07
-        mesh.bottom_radius = 0.13
-        mesh.height = 0.72
-        beacon.mesh = mesh
-        beacon.position = Vector3(cos(angle) * radius, 0.36, sin(angle) * radius)
-        beacon.material_override = beacon_material
-        add_child(beacon)
-
 func _build_combat_audio() -> void:
+    DZAudioMix.ensure_buses()
     impact_audio_voices.clear()
     for voice_index in range(4):
         var voice := AudioStreamPlayer.new()
         voice.name = "ImpactAudio" if voice_index == 0 else "ImpactAudio_%d" % voice_index
-        voice.bus = "SFX"
+        voice.bus = "Impacts"
         voice.volume_db = -11.0
         add_child(voice)
         impact_audio_voices.append(voice)
@@ -6410,7 +9027,7 @@ func _build_combat_audio() -> void:
     for voice_index in range(2):
         var ui_voice := AudioStreamPlayer.new()
         ui_voice.name = "UiAudio" if voice_index == 0 else "UiAudio_%d" % voice_index
-        ui_voice.bus = "SFX"
+        ui_voice.bus = "UI"
         ui_voice.volume_db = -8.5
         ui_voice.process_mode = Node.PROCESS_MODE_ALWAYS
         add_child(ui_voice)
@@ -6440,6 +9057,37 @@ func _build_combat_audio() -> void:
     add_child(music_pressure_audio)
     if music_pressure_audio.stream != null:
         music_pressure_audio.play()
+
+    ambience_audio = AudioStreamPlayer.new()
+    ambience_audio.name = "SectorAmbience"
+    ambience_audio.bus = "SFX"
+    ambience_audio.volume_db = -12.0
+    ambience_audio.stream = DZCombatAudio.ambience_stream(stage_id)
+    add_child(ambience_audio)
+    if ambience_audio.stream != null:
+        ambience_audio.play()
+
+    extra_audio_voices.clear()
+    for voice_index in range(4):
+        var extra_voice := AudioStreamPlayer.new()
+        extra_voice.name = "ExtraAudio" if voice_index == 0 else "ExtraAudio_%d" % voice_index
+        extra_voice.bus = "SFX"
+        extra_voice.volume_db = -7.5
+        add_child(extra_voice)
+        extra_audio_voices.append(extra_voice)
+
+func _play_extra_cue(key: String, pitch_scale := 1.0, volume_db := -7.5) -> void:
+    if extra_audio_voices.is_empty():
+        return
+    var stream := DZCombatAudio.extra_stream(key)
+    if stream == null:
+        return
+    var voice := extra_audio_voices[extra_audio_index % extra_audio_voices.size()]
+    extra_audio_index = (extra_audio_index + 1) % extra_audio_voices.size()
+    voice.stream = stream
+    voice.pitch_scale = pitch_scale
+    voice.volume_db = volume_db
+    voice.play()
 
 func _play_ui_audio(key: String, pitch_scale := 1.0) -> void:
     if ui_audio_voices.is_empty():
@@ -6472,6 +9120,7 @@ func _play_impact_audio(critical: bool, killed: bool, boss: bool) -> void:
 func _play_boss_stinger() -> void:
     if boss_audio != null and boss_audio.stream != null:
         boss_audio.play()
+    _play_extra_cue("boss_roar", 0.95, -5.0)
     if music_audio != null and music_audio.playing:
         if music_duck_tween != null and music_duck_tween.is_valid():
             music_duck_tween.kill()
@@ -6536,6 +9185,327 @@ func _update_offscreen_threat_indicator() -> void:
         direction = Vector2.RIGHT
 
     hud.set_offscreen_threat(direction.normalized(), best.kind, best_distance)
+
+func _notification(what: int) -> void:
+    if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST] and DZRunSession.active:
+        DZSaveProfile.touch_last_seen(int(Time.get_unix_time_from_system()))
+```
+
+## File: scripts/MedKitDrop.gd
+```
+class_name DZMedKitDrop
+extends Node3D
+
+signal collected(heal_amount: int)
+
+var target: Node3D
+var heal_amount := 22
+var lifetime := 18.0
+var age := 0.0
+var combat_enabled := true
+var visual_root: Node3D
+var halo_visual: MeshInstance3D
+
+const COLLECT_RADIUS := 0.85
+const MAGNET_RADIUS := 2.8
+const APPROACH_SPEED := 4.2
+const SPAWN_GRACE := 0.35
+
+static var _shared_body_mesh: BoxMesh
+static var _shared_lid_mesh: BoxMesh
+static var _shared_band_mesh: BoxMesh
+static var _shared_cross_long_mesh: BoxMesh
+static var _shared_cross_short_mesh: BoxMesh
+static var _shared_halo_mesh: TorusMesh
+static var _shared_body_material: StandardMaterial3D
+static var _shared_trim_material: StandardMaterial3D
+static var _shared_cross_material: StandardMaterial3D
+static var _shared_halo_material: StandardMaterial3D
+
+static func _box_mesh(cache_key: String, size: Vector3) -> BoxMesh:
+    match cache_key:
+        "body":
+            if _shared_body_mesh == null:
+                _shared_body_mesh = BoxMesh.new()
+                _shared_body_mesh.size = size
+            return _shared_body_mesh
+        "lid":
+            if _shared_lid_mesh == null:
+                _shared_lid_mesh = BoxMesh.new()
+                _shared_lid_mesh.size = size
+            return _shared_lid_mesh
+        "band":
+            if _shared_band_mesh == null:
+                _shared_band_mesh = BoxMesh.new()
+                _shared_band_mesh.size = size
+            return _shared_band_mesh
+        "cross_long":
+            if _shared_cross_long_mesh == null:
+                _shared_cross_long_mesh = BoxMesh.new()
+                _shared_cross_long_mesh.size = size
+            return _shared_cross_long_mesh
+        _:
+            if _shared_cross_short_mesh == null:
+                _shared_cross_short_mesh = BoxMesh.new()
+                _shared_cross_short_mesh.size = size
+            return _shared_cross_short_mesh
+
+static func _body_material() -> StandardMaterial3D:
+    if _shared_body_material == null:
+        var material := StandardMaterial3D.new()
+        material.albedo_color = Color(0.065, 0.135, 0.115)
+        material.metallic = 0.56
+        material.roughness = 0.38
+        _shared_body_material = material
+    return _shared_body_material
+
+static func _trim_material() -> StandardMaterial3D:
+    if _shared_trim_material == null:
+        var material := StandardMaterial3D.new()
+        material.albedo_color = Color(0.66, 0.92, 0.79)
+        material.metallic = 0.22
+        material.roughness = 0.34
+        material.emission_enabled = true
+        material.emission = Color(0.12, 0.55, 0.34)
+        material.emission_energy_multiplier = 0.48
+        _shared_trim_material = material
+    return _shared_trim_material
+
+static func _cross_material() -> StandardMaterial3D:
+    if _shared_cross_material == null:
+        var material := StandardMaterial3D.new()
+        material.albedo_color = Color(0.46, 1.0, 0.70)
+        material.emission_enabled = true
+        material.emission = Color(0.16, 1.0, 0.54)
+        material.emission_energy_multiplier = 2.35
+        material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+        _shared_cross_material = material
+    return _shared_cross_material
+
+static func _halo_material() -> StandardMaterial3D:
+    if _shared_halo_material == null:
+        var material := StandardMaterial3D.new()
+        material.albedo_color = Color(0.18, 0.92, 0.58, 0.72)
+        material.emission_enabled = true
+        material.emission = Color(0.10, 1.0, 0.52)
+        material.emission_energy_multiplier = 1.65
+        material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+        material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+        material.cull_mode = BaseMaterial3D.CULL_DISABLED
+        _shared_halo_material = material
+    return _shared_halo_material
+
+static func _halo_mesh() -> TorusMesh:
+    if _shared_halo_mesh == null:
+        _shared_halo_mesh = TorusMesh.new()
+        _shared_halo_mesh.inner_radius = 0.34
+        _shared_halo_mesh.outer_radius = 0.41
+        _shared_halo_mesh.rings = 20
+        _shared_halo_mesh.ring_segments = 6
+    return _shared_halo_mesh
+
+func _ready() -> void:
+    add_to_group("pickups")
+    _build_visual()
+
+func _build_visual() -> void:
+    visual_root = Node3D.new()
+    visual_root.name = "MedKitVisual"
+    add_child(visual_root)
+
+    var authored := DZAssetLibrary.medkit()
+    if authored != null:
+        authored.name = "AuthoredMedKit"
+        visual_root.add_child(authored)
+        for node in authored.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            if mesh == null:
+                continue
+            mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            if String(mesh.name).contains("Cross"):
+                mesh.material_override = _cross_material()
+
+    halo_visual = MeshInstance3D.new()
+    halo_visual.name = "MedKitHalo"
+    halo_visual.mesh = _halo_mesh()
+    halo_visual.position.y = 0.028
+    halo_visual.material_override = _halo_material()
+    halo_visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    add_child(halo_visual)
+
+func set_combat_enabled(enabled: bool) -> void:
+    combat_enabled = enabled
+
+func _process(delta: float) -> void:
+    if not combat_enabled:
+        return
+    age += maxf(delta, 0.0)
+    var appear := clampf(age / 0.22, 0.0, 1.0)
+    if visual_root != null:
+        visual_root.scale = Vector3.ONE * (0.55 + 0.45 * appear)
+        visual_root.rotation.y = age * 1.55
+        visual_root.position.y = sin(age * 3.2) * 0.055
+    if halo_visual != null:
+        var pulse := 0.93 + (0.5 + 0.5 * sin(age * 5.2)) * 0.12
+        halo_visual.scale = Vector3.ONE * pulse * (0.55 + 0.45 * appear)
+    if age >= lifetime:
+        queue_free()
+        return
+    if target == null or not is_instance_valid(target) or age < SPAWN_GRACE:
+        return
+    if target.get("health") != null and float(target.get("health")) <= 0.0:
+        return
+    var flat_target := target.global_position
+    flat_target.y = global_position.y
+    var distance := global_position.distance_to(flat_target)
+    if distance < MAGNET_RADIUS and distance > 0.05:
+        var pull := clampf(delta * APPROACH_SPEED, 0.0, 1.0)
+        global_position = global_position.lerp(flat_target, pull)
+        distance = global_position.distance_to(flat_target)
+    if distance <= COLLECT_RADIUS and target.has_method("heal"):
+        var healed := int(round(float(target.call("heal", float(heal_amount)))))
+        if healed > 0:
+            collected.emit(healed)
+            queue_free()
+```
+
+## File: scripts/MetaProgression.gd
+```
+class_name DZMetaProgression
+extends RefCounted
+
+const IDLE_CAP_SECONDS := 8 * 3600
+const IDLE_SCRAP_PER_HOUR := 12
+
+static func upgrade_cost(level: int) -> int:
+    return 60 * (level + 1)
+
+static func grant_run(profile: Dictionary, stage_id: String, won: bool, run_stats: Dictionary = {}) -> Dictionary:
+    var stage := DZStageCatalog.stage(stage_id)
+    var base_reward := int(stage["reward"])
+    var scrap := base_reward if won else int(floor(float(base_reward) * 0.25))
+    var workshop: Dictionary = profile.get("workshop_levels", {})
+    var salvage_rank := clampi(int(workshop.get("salvage", 0)), 0, DZWorkshopCatalog.MAX_RANK)
+    scrap = int(floor(float(scrap) * (1.0 + DZWorkshopCatalog.SALVAGE_SCRAP_PER_RANK * float(salvage_rank))))
+    profile["scrap"] = int(profile.get("scrap", 0)) + scrap
+
+    var first_clear := false
+    var cleared: Array = profile["cleared_stages"]
+    if won and not cleared.has(stage_id):
+        cleared.append(stage_id)
+        first_clear = true
+    profile["cleared_stages"] = cleared
+
+    var next_stage := ""
+    if first_clear:
+        next_stage = DZStageCatalog.next_id(stage_id)
+        if next_stage != "":
+            profile["selected_stage"] = next_stage
+
+    var new_record := false
+    var best_runs: Dictionary = profile.get("best_runs", {})
+    var kills := maxi(0, int(run_stats.get("kills", 0)))
+    var time_sec := maxf(0.0, float(run_stats.get("time_sec", 0.0)))
+    var level := maxi(1, int(run_stats.get("level", 1)))
+    if won or kills > 0:
+        var previous: Dictionary = best_runs.get(stage_id, {})
+        var previous_won := bool(previous.get("won", false))
+        var previous_kills := int(previous.get("kills", 0))
+        var previous_time := float(previous.get("time_sec", 0.0))
+        if previous.is_empty():
+            new_record = true
+        elif won and not previous_won:
+            new_record = true
+        elif won and previous_won:
+            new_record = time_sec > 0.0 and (previous_time <= 0.0 or time_sec < previous_time)
+        elif not won and not previous_won:
+            new_record = kills > previous_kills or (kills == previous_kills and time_sec > previous_time)
+        if new_record:
+            best_runs[stage_id] = {
+                "won": won,
+                "kills": kills,
+                "time_sec": time_sec,
+                "level": level
+            }
+            profile["best_runs"] = best_runs
+
+    return {
+        "scrap": scrap,
+        "first_clear": first_clear,
+        "next_stage": next_stage,
+        "new_record": new_record,
+        "best_record": (best_runs.get(stage_id, {}) as Dictionary).duplicate(true)
+    }
+
+static func unlock_or_select(profile: Dictionary, kind: String, id: String) -> bool:
+    var is_hero := kind == "hero"
+    if is_hero and not DZLoadoutCatalog.has_hero(id):
+        return false
+    if not is_hero and not DZLoadoutCatalog.has_weapon(id):
+        return false
+    var list_key := "unlocked_heroes" if is_hero else "unlocked_weapons"
+    var selected_key := "selected_hero" if is_hero else "selected_weapon"
+    var data := DZLoadoutCatalog.hero(id) if is_hero else DZLoadoutCatalog.weapon(id)
+    var unlocked: Array = profile[list_key]
+    if not unlocked.has(id):
+        var cost := int(data["unlock_cost"])
+        if int(profile["scrap"]) < cost:
+            return false
+        profile["scrap"] = int(profile["scrap"]) - cost
+        unlocked.append(id)
+        profile[list_key] = unlocked
+    profile[selected_key] = id
+    return true
+
+static func buy_upgrade(profile: Dictionary, kind: String, id: String) -> bool:
+    var is_hero := kind == "hero"
+    var unlocked_key := "unlocked_heroes" if is_hero else "unlocked_weapons"
+    var levels_key := "hero_levels" if is_hero else "weapon_levels"
+    if not (profile[unlocked_key] as Array).has(id):
+        return false
+    var levels: Dictionary = profile[levels_key]
+    var level := int(levels.get(id, 0))
+    if level >= DZLoadoutCatalog.MAX_LEVEL:
+        return false
+    var cost := upgrade_cost(level)
+    if int(profile["scrap"]) < cost:
+        return false
+    profile["scrap"] = int(profile["scrap"]) - cost
+    levels[id] = level + 1
+    profile[levels_key] = levels
+    return true
+
+static func buy_workshop_upgrade(profile: Dictionary, id: String) -> bool:
+    if not DZWorkshopCatalog.has_upgrade(id):
+        return false
+    var levels: Dictionary = profile.get("workshop_levels", {})
+    var level := int(levels.get(id, 0))
+    if level >= DZWorkshopCatalog.MAX_RANK:
+        return false
+    var cost := DZWorkshopCatalog.cost(level)
+    if int(profile.get("scrap", 0)) < cost:
+        return false
+    profile["scrap"] = int(profile.get("scrap", 0)) - cost
+    levels[id] = level + 1
+    profile["workshop_levels"] = levels
+    return true
+
+static func grant_idle(profile: Dictionary, now_unix: int) -> int:
+    var last_seen := int(profile.get("last_seen_unix", 0))
+    if last_seen <= 0:
+        profile["last_seen_unix"] = now_unix
+        return 0
+    var elapsed := clampi(now_unix - last_seen, 0, IDLE_CAP_SECONDS)
+    profile["last_seen_unix"] = now_unix
+    if elapsed <= 0:
+        return 0
+    var cleared: Array = profile.get("cleared_stages", [])
+    if cleared.is_empty():
+        return 0
+    var rate := IDLE_SCRAP_PER_HOUR * cleared.size()
+    var earned := int(floor(float(rate) * float(elapsed) / 3600.0))
+    profile["scrap"] = int(profile.get("scrap", 0)) + earned
+    return earned
 ```
 
 ## File: scripts/Player.gd
@@ -6544,6 +9514,7 @@ class_name DZPlayer
 extends CharacterBody3D
 
 signal health_changed(current: float, maximum: float)
+signal damaged(amount: float, source_position: Vector3)
 signal died
 
 var move_speed := 6.2
@@ -6555,10 +9526,18 @@ var projectile_speed := 19.0
 var multishot := 1
 var spread_degrees := 7.0
 var weapon_profile := "vanguard"
+var weapon_mastery_unlocked := false
+var weapon_mastery_title := ""
+var weapon_accent_base_emission := 1.85
+var hero_id := "rook"
+var hero_accent := Color(0.18, 0.90, 1.0)
+var hero_mastery_unlocked := false
+var hero_mastery_title := ""
 var weapon_tint := Color(0.18, 0.90, 1.0)
 var touch_move := Vector2.ZERO
 var fire_clock := 0.0
 var invulnerability := 0.0
+var last_damage_source := Vector3(0.0, -9999.0, 0.0)
 var authored_visual: Node3D
 var authored_anim: AnimationPlayer
 var current_anim := ""
@@ -6572,20 +9551,56 @@ var muzzle_flash: MeshInstance3D
 var muzzle_flash_material: StandardMaterial3D
 var muzzle_flash_tween: Tween
 var rifle_visual: Node3D
+var weapon_kit: Node3D
+var muzzle_local := Vector3(0.33, 0.98, -0.90)
 var rifle_rest_position := Vector3.ZERO
 var rifle_rest_rotation := Vector3.ZERO
 var rifle_recoil_tween: Tween
 var weapon_accent_material: StandardMaterial3D
+var hero_edge_material: StandardMaterial3D
+var armor_main_material: StandardMaterial3D
 var weapon_accent_tween: Tween
 var player_marker_ring: MeshInstance3D
 var player_marker_material: StandardMaterial3D
 var player_marker_pressure := false
+var dash_ready_ring: MeshInstance3D
+var dash_burst: MeshInstance3D
+var dash_burst_material: StandardMaterial3D
+var dash_streaks: Node3D
+var dash_streak_mesh: BoxMesh
+var dash_streak_material: StandardMaterial3D
+var dash_cooldown := 0.0
+var dash_time_left := 0.0
+var dash_direction := Vector3.ZERO
+var last_move_input := Vector2.ZERO
 var target_lock_marker: MeshInstance3D
 var target_lock_enemy: DZEnemy
 var hit_reaction_left := 0.0
 var reduced_flashes := false
 var combat_enabled := true
 var applied_protocols := {}
+var upgrade_stacks: Dictionary = {}
+var weapon_affinity := ""
+var bonus_pierce := 0
+var burn_ratio := 0.0
+var slow_ratio := 0.0
+var slow_duration_bonus := 0.0
+var bonus_chain_targets := 0
+var splash_radius_bonus := 0.0
+var splash_ratio_bonus := 0.0
+var giant_slayer_multiplier := 1.0
+var critical_chance := 0.08
+var damage_taken_multiplier := 1.0
+var health_regen_per_second := 0.0
+var regen_accumulator := 0.0
+var xp_gain_multiplier := 1.0
+var xp_magnet_multiplier := 1.0
+var dash_cooldown_multiplier := 1.0
+var heal_on_kill := 0.0
+var medkit_heal_multiplier := 1.0
+var dash_shock_damage := 0.0
+var dash_shock_stun := 0.0
+var overdrive_active := false
 var current_target: DZEnemy
 var nearest_threat: DZEnemy
 var target_refresh_clock := 0.0
@@ -6602,6 +9617,12 @@ const MOVE_LEAN_PITCH_DEGREES := 2.4
 const COMBAT_TURN_RESPONSE := 17.0
 const LOCOMOTION_TURN_RESPONSE := 10.0
 const AIM_LEAD_MAX_SECONDS := 0.42
+const OVERDRIVE_FIRE_INTERVAL_MULT := 0.84
+const OVERDRIVE_DAMAGE_MULT := 1.12
+const DASH_COOLDOWN_SECONDS := 2.2
+const DASH_DURATION_SECONDS := 0.16
+const DASH_SPEED := 18.0
+const DASH_INVULNERABILITY_SECONDS := 0.24
 const AIM_LEAD_MAX_DISTANCE := 1.8
 
 func _ready() -> void:
@@ -6617,6 +9638,10 @@ func _physics_process(delta: float) -> void:
         return
 
     invulnerability = max(0.0, invulnerability - delta)
+    _tick_regeneration(delta)
+    dash_cooldown = maxf(0.0, dash_cooldown - delta)
+    if dash_cooldown <= 0.0 and dash_ready_ring != null and not dash_ready_ring.visible:
+        dash_ready_ring.visible = true
     hit_reaction_left = maxf(0.0, hit_reaction_left - maxf(delta, 0.0))
     fire_clock -= delta
     target_refresh_clock = maxf(0.0, target_refresh_clock - maxf(delta, 0.0))
@@ -6634,9 +9659,19 @@ func _physics_process(delta: float) -> void:
         input = touch_move
     if input.length() > 1.0:
         input = input.normalized()
+    last_move_input = input
 
-    velocity = _smoothed_movement_velocity(input, delta)
+    var dash_ended := false
+    if dash_time_left > 0.0:
+        dash_time_left = maxf(0.0, dash_time_left - delta)
+        velocity = dash_direction * DASH_SPEED
+        dash_ended = dash_time_left <= 0.0
+    else:
+        velocity = _smoothed_movement_velocity(input, delta)
     move_and_slide()
+    if dash_ended:
+        velocity = dash_direction * move_speed * 1.05
+        _trigger_dash_impact_shock()
     _constrain_to_arena()
     _update_movement_lean(delta)
     if hit_reaction_left <= 0.0:
@@ -6649,7 +9684,7 @@ func _physics_process(delta: float) -> void:
     if target != null:
         if fire_clock <= 0.0:
             _fire_at(target)
-            fire_clock = fire_interval
+            fire_clock = _shot_interval()
 
 func _update_combat_facing(target: DZEnemy, delta: float) -> void:
     # Rotate the actual survivor rig and barrel together. Target changes no
@@ -6720,9 +9755,19 @@ func _pressure_target(fallback: DZEnemy) -> DZEnemy:
 func set_combat_enabled(enabled: bool) -> void:
     combat_enabled = enabled
     if enabled:
+        if dash_ready_ring != null:
+            dash_ready_ring.visible = dash_cooldown <= 0.0
         return
     velocity = Vector3.ZERO
     touch_move = Vector2.ZERO
+    dash_time_left = 0.0
+    if dash_ready_ring != null:
+        dash_ready_ring.visible = false
+    if dash_burst != null:
+        dash_burst.visible = false
+    if dash_streaks != null:
+        dash_streaks.visible = false
+    set_overdrive(false)
     fire_clock = max(fire_clock, fire_interval)
     current_target = null
     nearest_threat = null
@@ -6738,17 +9783,32 @@ func _clear_player_marker_pressure() -> void:
         var idle_locator := get_node_or_null("PlayerPressureLocator") as Node3D
         if idle_locator != null:
             idle_locator.visible = false
+        _refresh_player_marker_style()
         return
     player_marker_pressure = false
-    if player_marker_material != null:
-        player_marker_material.albedo_color = Color(0.05, 0.72, 1.0, 0.78)
-        player_marker_material.emission = Color(0.025, 0.42, 0.72)
+    _refresh_player_marker_style()
+
+func _refresh_player_marker_style() -> void:
+    if player_marker_material == null or player_marker_ring == null:
+        return
+    if player_marker_pressure:
+        player_marker_material.albedo_color = Color(1.0, 0.52, 0.08, 0.92)
+        player_marker_material.emission = Color(0.90, 0.20, 0.015)
+        player_marker_material.emission_energy_multiplier = 2.65
+        player_marker_ring.scale = Vector3(1.10, 1.0, 1.10)
+    elif overdrive_active:
+        player_marker_material.albedo_color = Color(1.0, 0.82, 0.26, 0.90)
+        player_marker_material.emission = Color(0.95, 0.55, 0.08)
+        player_marker_material.emission_energy_multiplier = 2.55
+        player_marker_ring.scale = Vector3(1.07, 1.0, 1.07)
+    else:
+        player_marker_material.albedo_color = Color(hero_accent.r, hero_accent.g, hero_accent.b, 0.78)
+        player_marker_material.emission = Color(hero_accent.r * 0.35, hero_accent.g * 0.35, hero_accent.b * 0.35)
         player_marker_material.emission_energy_multiplier = 1.9
-    if player_marker_ring != null:
         player_marker_ring.scale = Vector3.ONE
     var locator := get_node_or_null("PlayerPressureLocator") as Node3D
     if locator != null:
-        locator.visible = false
+        locator.visible = player_marker_pressure
 
 func _constrain_to_arena() -> void:
     var clamped_x := clampf(global_position.x, -ARENA_HALF_EXTENT, ARENA_HALF_EXTENT)
@@ -6760,18 +9820,59 @@ func _constrain_to_arena() -> void:
     global_position.x = clamped_x
     global_position.z = clamped_z
 
+func _trigger_dash_impact_shock() -> void:
+    if dash_shock_damage <= 0.0 and dash_shock_stun <= 0.0:
+        return
+    for node in get_tree().get_nodes_in_group("enemies"):
+        var enemy := node as DZEnemy
+        if enemy == null or enemy.dead:
+            continue
+        var delta_pos := enemy.global_position - global_position
+        delta_pos.y = 0.0
+        if delta_pos.length_squared() > 2.4 * 2.4:
+            continue
+        if dash_shock_damage > 0.0:
+            enemy.take_damage(dash_shock_damage, false, false, enemy.global_position + Vector3(0.0, 0.70, 0.0))
+        if dash_shock_stun > 0.0 and not enemy.dead:
+            enemy.apply_shock(dash_shock_stun)
+
 func set_touch_move(value: Vector2) -> void:
     touch_move = value.limit_length(1.0)
+
+func request_dash(input_dir: Vector2 = Vector2.ZERO) -> bool:
+    if not combat_enabled or health <= 0.0 or dash_time_left > 0.0 or dash_cooldown > 0.0:
+        return false
+    var dash_input := input_dir
+    if dash_input.length_squared() <= 0.02:
+        dash_input = touch_move if touch_move.length_squared() > 0.02 else last_move_input
+    var direction := Vector3.ZERO
+    if dash_input.length_squared() > 0.02:
+        direction = Vector3(dash_input.x, 0.0, dash_input.y).normalized()
+    else:
+        direction = -global_transform.basis.z
+        direction.y = 0.0
+        if direction.length_squared() < 0.01:
+            direction = Vector3(0.0, 0.0, -1.0)
+        direction = direction.normalized()
+    dash_direction = direction
+    dash_time_left = DASH_DURATION_SECONDS
+    dash_cooldown = DASH_COOLDOWN_SECONDS * dash_cooldown_multiplier
+    invulnerability = maxf(invulnerability, DASH_INVULNERABILITY_SECONDS)
+    _trigger_dash_feedback()
+    return true
 
 func set_reduced_flashes(enabled: bool) -> void:
     reduced_flashes = enabled
 
-func take_damage(amount: float) -> void:
+func take_damage(amount: float, source_position: Vector3 = Vector3(0.0, -9999.0, 0.0)) -> void:
     if invulnerability > 0.0 or health <= 0.0:
         return
-    health = max(0.0, health - amount)
+    var applied := amount * damage_taken_multiplier
+    health = max(0.0, health - applied)
     invulnerability = 0.18
+    last_damage_source = source_position
     health_changed.emit(health, max_health)
+    damaged.emit(applied, source_position)
     _trigger_damage_feedback()
     if health <= 0.0:
         hit_reaction_left = 0.0
@@ -6782,11 +9883,39 @@ func take_damage(amount: float) -> void:
         hit_reaction_left = 0.12
         _play_authored("HitReact")
 
+func heal(amount: float) -> float:
+    if health <= 0.0 or amount <= 0.0:
+        return 0.0
+    var before := health
+    health = minf(max_health, health + amount)
+    if health > before:
+        health_changed.emit(health, max_health)
+    return health - before
+
 func heal_full() -> void:
     health = max_health
     health_changed.emit(health, max_health)
 
+func xp_magnet_radius() -> float:
+    return 5.0 * xp_magnet_multiplier
+
+func _tick_regeneration(delta: float) -> void:
+    if health_regen_per_second <= 0.0 or health <= 0.0 or health >= max_health:
+        return
+    regen_accumulator += maxf(delta, 0.0)
+    if regen_accumulator < 0.25:
+        return
+    regen_accumulator -= 0.25
+    health = minf(max_health, health + health_regen_per_second * 0.25)
+    health_changed.emit(health, max_health)
+
 func can_apply_upgrade(id: String) -> bool:
+    if DZUpgradeCatalog.has_upgrade(id):
+        if id == "multishot" and weapon_profile == "rail":
+            return false
+        if DZUpgradeCatalog.is_evolution(id) and not DZUpgradeCatalog.requirements_met(id, upgrade_stacks):
+            return false
+        return int(upgrade_stacks.get(id, 0)) < int(DZUpgradeCatalog.entry(id)["max_stacks"])
     if id == "multishot" and weapon_profile == "rail":
         return false
     if not id.ends_with("_protocol"):
@@ -6828,6 +9957,10 @@ func _apply_weapon_profile_data(profile_id: String, data: Dictionary) -> void:
 
 func apply_upgrade(id: String) -> void:
     if not can_apply_upgrade(id):
+        return
+    if DZUpgradeCatalog.has_upgrade(id):
+        _apply_catalog_upgrade(id)
+        upgrade_stacks[id] = int(upgrade_stacks.get(id, 0)) + 1
         return
     if id.ends_with("_protocol"):
         if applied_protocols.has(id):
@@ -6871,6 +10004,138 @@ func apply_upgrade(id: String) -> void:
             _apply_weapon_profile_data("cryo", DZWeaponProfiles.profile("cryo"))
         "arc_protocol":
             _apply_weapon_profile_data("arc", DZWeaponProfiles.profile("arc"))
+
+func _apply_catalog_upgrade(id: String) -> void:
+    var mods := DZUpgradeCatalog.effective_mods(id, weapon_affinity)
+    var health_changed_now := false
+    for key in mods:
+        var value := float(mods[key])
+        match key:
+            "damage_mult":
+                weapon_damage *= value
+            "fire_interval_mult":
+                fire_interval = maxf(0.07, fire_interval * value)
+            "multishot_add":
+                multishot = mini(5, multishot + int(value))
+            "pierce_add":
+                bonus_pierce += int(value)
+            "projectile_speed_mult":
+                projectile_speed *= value
+            "burn_add":
+                burn_ratio += value
+            "slow_add":
+                slow_ratio = minf(0.6, slow_ratio + value)
+            "slow_duration_add":
+                slow_duration_bonus += value
+            "chain_add":
+                bonus_chain_targets += int(value)
+            "splash_radius_add":
+                splash_radius_bonus += value
+            "splash_ratio_add":
+                splash_ratio_bonus += value
+            "crit_add":
+                critical_chance = minf(0.75, critical_chance + value)
+            "giant_add":
+                giant_slayer_multiplier += value
+            "max_health_add":
+                max_health += value
+                health = minf(max_health, health + value)
+                health_changed_now = true
+            "move_mult":
+                move_speed *= value
+            "damage_taken_mult":
+                damage_taken_multiplier = maxf(0.55, damage_taken_multiplier * value)
+            "regen_per_second_add":
+                health_regen_per_second += value
+            "xp_gain_mult":
+                xp_gain_multiplier *= value
+            "xp_magnet_mult":
+                xp_magnet_multiplier *= value
+            "dash_cooldown_mult":
+                dash_cooldown_multiplier = maxf(0.45, dash_cooldown_multiplier * value)
+            "heal_on_kill_add":
+                heal_on_kill += value
+            "medkit_heal_mult":
+                medkit_heal_multiplier *= value
+            "dash_shock_damage_add":
+                dash_shock_damage += value
+            "dash_shock_stun_add":
+                dash_shock_stun += value
+    if health_changed_now:
+        health_changed.emit(health, max_health)
+
+func configure_loadout(hero_choice: String, weapon_choice: String, hero_level: int, weapon_level: int,
+        workshop: Dictionary = {}) -> void:
+    var hero := DZLoadoutCatalog.hero(hero_choice)
+    var weapon := DZLoadoutCatalog.weapon(weapon_choice)
+    hero_id = hero_choice if DZLoadoutCatalog.has_hero(hero_choice) else "rook"
+    hero_accent = Color(hero.get("accent", Color(0.18, 0.90, 1.0)))
+    overdrive_active = false
+    upgrade_stacks.clear()
+    applied_protocols.clear()
+    max_health = float(hero["max_health"]) * (1.0 + 0.08 * float(hero_level))
+    var plating_rank := clampi(int(workshop.get("plating", 0)), 0, DZWorkshopCatalog.MAX_RANK)
+    max_health += DZWorkshopCatalog.PLATING_HP_PER_RANK * float(plating_rank)
+    health = max_health
+    move_speed = float(hero["move_speed"])
+    weapon_damage = 26.0
+    projectile_speed = 19.0
+    fire_interval = 0.34
+    weapon_damage *= float(hero.get("damage_mult", 1.0))
+    fire_interval *= float(hero.get("fire_interval_mult", 1.0))
+    multishot = 1
+    spread_degrees = 7.0
+    weapon_profile = "vanguard"
+    bonus_pierce = 0
+    bonus_chain_targets = 0
+    burn_ratio = 0.0
+    slow_ratio = 0.0
+    slow_duration_bonus = 0.0
+    splash_radius_bonus = 0.0
+    giant_slayer_multiplier = 1.0
+    dash_cooldown_multiplier = 1.0
+    heal_on_kill = 0.0
+    medkit_heal_multiplier = 1.0
+    dash_shock_damage = 0.0
+    dash_shock_stun = 0.0
+    hero_mastery_unlocked = false
+    hero_mastery_title = ""
+    weapon_mastery_unlocked = false
+    weapon_mastery_title = ""
+    _apply_weapon_profile_data(String(weapon["profile"]), DZWeaponProfiles.profile(String(weapon["profile"])))
+    weapon_affinity = String(weapon["affinity"])
+    weapon_damage *= 1.0 + 0.08 * float(weapon_level)
+    if weapon_level >= DZLoadoutCatalog.MAX_LEVEL:
+        weapon_mastery_unlocked = true
+        var mastery: Dictionary = weapon.get("mastery", {})
+        weapon_mastery_title = String(mastery.get("title", ""))
+        var bonus: Dictionary = mastery.get("bonus", {})
+        weapon_damage *= float(bonus.get("damage_mult", 1.0))
+        projectile_speed *= float(bonus.get("projectile_speed_mult", 1.0))
+        multishot = mini(5, multishot + int(bonus.get("multishot_add", 0)))
+        bonus_pierce += int(bonus.get("pierce_add", 0))
+        bonus_chain_targets += int(bonus.get("chain_add", 0))
+        burn_ratio += float(bonus.get("burn_add", 0.0))
+        slow_ratio = minf(0.60, slow_ratio + float(bonus.get("slow_add", 0.0)))
+        slow_duration_bonus += float(bonus.get("slow_duration_add", 0.0))
+        splash_radius_bonus += float(bonus.get("splash_radius_add", 0.0))
+    var ballistics_rank := clampi(int(workshop.get("ballistics", 0)), 0, DZWorkshopCatalog.MAX_RANK)
+    weapon_damage *= 1.0 + DZWorkshopCatalog.BALLISTICS_DAMAGE_PER_RANK * float(ballistics_rank)
+    if hero_level >= DZLoadoutCatalog.MAX_LEVEL and hero.has("mastery"):
+        hero_mastery_unlocked = true
+        var hero_mastery: Dictionary = hero.get("mastery", {})
+        hero_mastery_title = String(hero_mastery.get("title", ""))
+        var hero_bonus: Dictionary = hero_mastery.get("bonus", {})
+        max_health *= float(hero_bonus.get("max_health_mult", 1.0))
+        max_health += float(hero_bonus.get("max_health_add", 0.0))
+        health = max_health
+        move_speed *= float(hero_bonus.get("move_speed_mult", 1.0))
+        fire_interval *= float(hero_bonus.get("fire_interval_mult", 1.0))
+        weapon_damage *= float(hero_bonus.get("damage_mult", 1.0))
+        projectile_speed *= float(hero_bonus.get("projectile_speed_mult", 1.0))
+        dash_cooldown_multiplier *= float(hero_bonus.get("dash_cooldown_mult", 1.0))
+        hero_accent = hero_accent.lerp(Color(1.0, 0.84, 0.36), 0.28)
+    health_changed.emit(health, max_health)
 
 func _combat_target() -> DZEnemy:
     var max_target_d2 := TARGET_ACQUIRE_RADIUS * TARGET_ACQUIRE_RADIUS
@@ -6936,6 +10201,20 @@ func _nearest_enemy() -> DZEnemy:
             best = enemy
     return best
 
+func _shot_interval() -> float:
+    return fire_interval * (OVERDRIVE_FIRE_INTERVAL_MULT if overdrive_active else 1.0)
+
+func _shot_damage() -> float:
+    return weapon_damage * (OVERDRIVE_DAMAGE_MULT if overdrive_active else 1.0)
+
+func set_overdrive(enabled: bool) -> void:
+    if enabled == overdrive_active:
+        return
+    overdrive_active = enabled
+    if enabled:
+        fire_clock = minf(fire_clock, _shot_interval())
+    _refresh_player_marker_style()
+
 func _fire_at(enemy: DZEnemy) -> void:
     var base_dir := _predicted_shot_direction(enemy)
     if base_dir.length_squared() < 0.01:
@@ -6950,7 +10229,18 @@ func _fire_at(enemy: DZEnemy) -> void:
         # Use the actual visible muzzle rather than a point inside the torso.
         # Every pellet starts on the same barrel, independent of spread angle.
         projectile.setup(_projectile_muzzle_origin(dir),
-            dir, projectile_speed, weapon_damage, weapon_tint, weapon_profile)
+            dir, projectile_speed, _shot_damage(), weapon_tint, weapon_profile)
+        projectile.pierce_remaining += bonus_pierce
+        projectile.chain_targets += bonus_chain_targets
+        projectile.critical_chance = critical_chance
+        projectile.burn_ratio += burn_ratio
+        projectile.giant_slayer_multiplier = giant_slayer_multiplier
+        if slow_ratio > 0.0:
+            projectile.slow_multiplier = minf(projectile.slow_multiplier, 1.0 - slow_ratio)
+            projectile.slow_duration = maxf(projectile.slow_duration, 1.6 + slow_duration_bonus)
+        if splash_ratio_bonus > 0.0:
+            projectile.splash_radius = maxf(projectile.splash_radius, 1.8 + splash_radius_bonus)
+            projectile.splash_damage_ratio += splash_ratio_bonus
 
         var projectile_parent: Node = get_tree().current_scene
         if projectile_parent == null:
@@ -6987,7 +10277,7 @@ func _predicted_shot_direction(enemy: DZEnemy) -> Vector3:
 func _projectile_muzzle_origin(direction: Vector3) -> Vector3:
     # Shared barrel origin for all weapon protocols; the small forward offset
     # places the projectile just outside the transient 3D flash silhouette.
-    var muzzle_position := global_transform * Vector3(0.33, 0.98, -0.90)
+    var muzzle_position := global_transform * muzzle_local
     if muzzle_flash != null and is_instance_valid(muzzle_flash):
         muzzle_position = muzzle_flash.global_position
     return muzzle_position + direction * 0.12
@@ -7006,19 +10296,22 @@ func _build_visual() -> void:
             if hidden is GeometryInstance3D:
                 (hidden as GeometryInstance3D).visible = false
 
-        rifle_visual = DZAssetLibrary.rifle()
+        rifle_visual = DZAssetLibrary.weapon(weapon_profile)
         if rifle_visual != null:
             rifle_visual.name = "Rifle"
-            rifle_rest_position = Vector3(0.33, 0.93, -0.38)
+            rifle_rest_position = Vector3(0.35, 1.0, -0.42)
             rifle_visual.position = rifle_rest_position
-            rifle_visual.rotation_degrees = Vector3(-8.0, 180.0, -4.0)
+            rifle_visual.rotation_degrees = Vector3(-8.0, 0.0, -4.0)
             rifle_rest_rotation = rifle_visual.rotation_degrees
-            rifle_visual.scale = Vector3.ONE * 0.92
+            rifle_visual.scale = Vector3.ONE * 1.08
             add_child(rifle_visual)
 
         _build_tactical_rig()
+        _mount_survivor_armor()
+        _build_weapon_kit()
         _build_player_contact_shadow()
         _build_player_marker()
+        _build_dash_feedback()
         _build_target_lock_marker()
         _build_muzzle_flash()
         _build_damage_feedback()
@@ -7063,8 +10356,10 @@ func _build_visual() -> void:
     gun.material_override = body_mat
     visual.add_child(gun)
     _build_tactical_rig()
+    _mount_survivor_armor()
     _build_player_contact_shadow()
     _build_player_marker()
+    _build_dash_feedback()
     _build_target_lock_marker()
     _build_muzzle_flash()
     _build_damage_feedback()
@@ -7075,83 +10370,239 @@ func _build_tactical_rig() -> void:
     add_child(rig)
 
     var armor_material := StandardMaterial3D.new()
-    armor_material.albedo_color = Color(0.045, 0.080, 0.105)
+    armor_material.albedo_color = Color(0.045, 0.080, 0.105).lerp(hero_accent, 0.22)
     armor_material.metallic = 0.72
     armor_material.roughness = 0.34
 
     var armor_edge_material := StandardMaterial3D.new()
-    armor_edge_material.albedo_color = Color(0.12, 0.20, 0.24)
+    armor_edge_material.albedo_color = Color(0.12, 0.20, 0.24).lerp(hero_accent, 0.50)
     armor_edge_material.metallic = 0.82
     armor_edge_material.roughness = 0.26
+    armor_edge_material.emission_enabled = true
+    armor_edge_material.emission = hero_accent
+    armor_edge_material.emission_energy_multiplier = 0.95
+    hero_edge_material = armor_edge_material
+
+    armor_main_material = StandardMaterial3D.new()
+    DZAssetLibrary._apply_pbr_set(armor_main_material, "asphalt_04", "2k", Color(0.64, 0.74, 0.88).lerp(hero_accent, 0.16), 0.38, 0.34, 0.82)
 
     weapon_accent_material = StandardMaterial3D.new()
     weapon_accent_material.albedo_color = weapon_tint
     weapon_accent_material.emission_enabled = true
     weapon_accent_material.emission = weapon_tint
-    weapon_accent_material.emission_energy_multiplier = 1.85
+    weapon_accent_base_emission = 2.35 if weapon_mastery_unlocked else 1.85
+    weapon_accent_material.emission_energy_multiplier = weapon_accent_base_emission
     weapon_accent_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
-    var backplate := MeshInstance3D.new()
-    backplate.name = "TacticalBackplate"
-    var backplate_mesh := BoxMesh.new()
-    backplate_mesh.size = Vector3(0.48, 0.075, 0.34)
-    backplate.mesh = backplate_mesh
-    backplate.position = Vector3(0.0, 1.17, 0.10)
-    backplate.rotation_degrees.x = -7.0
-    backplate.material_override = armor_material
-    rig.add_child(backplate)
+    _build_hero_kit(rig, armor_material, armor_edge_material)
 
-    var spine := MeshInstance3D.new()
-    spine.name = "TacticalSpine"
-    var spine_mesh := BoxMesh.new()
-    spine_mesh.size = Vector3(0.12, 0.055, 0.42)
-    spine.mesh = spine_mesh
-    spine.position = Vector3(0.0, 1.22, 0.12)
-    spine.material_override = armor_edge_material
-    rig.add_child(spine)
+func _build_hero_kit(rig: Node3D, _armor_material: StandardMaterial3D, edge_material: StandardMaterial3D) -> void:
+    if rig == null:
+        return
+    var kit_root := Node3D.new()
+    kit_root.name = "HeroKit"
+    rig.add_child(kit_root)
+    var authored := DZAssetLibrary.hero_kit(hero_id)
+    if authored == null:
+        return
+    authored.name = "HeroKitAsset"
+    kit_root.add_child(authored)
+    for node in authored.find_children("*", "MeshInstance3D", true, false):
+        var mesh := node as MeshInstance3D
+        if mesh == null or mesh.mesh == null:
+            continue
+        mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        for surf in range(mesh.mesh.get_surface_count()):
+            var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+            if src != null and String(src.resource_name).to_lower().contains("glow"):
+                mesh.set_surface_override_material(surf, edge_material)
 
-    var shoulder_edge_mesh := BoxMesh.new()
-    shoulder_edge_mesh.size = Vector3(0.045, 0.030, 0.255)
+func _add_hero_kit_box(parent: Node3D, name_value: String, size: Vector3, position_value: Vector3,
+        rotation_degrees_value: Vector3, material: Material) -> MeshInstance3D:
+    var part := MeshInstance3D.new()
+    part.name = name_value
+    var mesh := BoxMesh.new()
+    mesh.size = size
+    part.mesh = mesh
+    part.position = position_value
+    part.rotation_degrees = rotation_degrees_value
+    part.material_override = material
+    part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    parent.add_child(part)
+    return part
+
+func _add_hero_kit_cylinder(parent: Node3D, name_value: String, top_radius: float, bottom_radius: float,
+        height: float, position_value: Vector3, rotation_degrees_value: Vector3, material: Material) -> MeshInstance3D:
+    var part := MeshInstance3D.new()
+    part.name = name_value
+    var mesh := CylinderMesh.new()
+    mesh.top_radius = top_radius
+    mesh.bottom_radius = bottom_radius
+    mesh.height = height
+    mesh.radial_segments = 10
+    mesh.rings = 1
+    part.mesh = mesh
+    part.position = position_value
+    part.rotation_degrees = rotation_degrees_value
+    part.material_override = material
+    part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    parent.add_child(part)
+    return part
+
+func _mount_survivor_armor() -> void:
+    if authored_visual == null or hero_edge_material == null:
+        return
+    var armor := DZAssetLibrary.survivor_armor(hero_id)
+    if armor == null:
+        return
+    armor.name = "SurvivorArmor"
+    authored_visual.add_child(armor)
+    for node in armor.find_children("*", "MeshInstance3D", true, false):
+        var mesh := node as MeshInstance3D
+        if mesh == null or mesh.mesh == null:
+            continue
+        mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        for surf in range(mesh.mesh.get_surface_count()):
+            var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+            var source_name := String(src.resource_name).to_lower() if src != null else ""
+            if source_name.contains("glow"):
+                mesh.set_surface_override_material(surf, hero_edge_material)
+            elif source_name.contains("armor_main") and armor_main_material != null:
+                mesh.set_surface_override_material(surf, armor_main_material)
+
+func _build_weapon_kit() -> void:
+    if rifle_visual == null or weapon_accent_material == null:
+        return
+    weapon_kit = Node3D.new()
+    weapon_kit.name = "WeaponKit"
+    rifle_visual.add_child(weapon_kit)
+    for node in rifle_visual.find_children("*", "MeshInstance3D", true, false):
+        var mesh := node as MeshInstance3D
+        if mesh == null or mesh.mesh == null:
+            continue
+        mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        for surf in range(mesh.mesh.get_surface_count()):
+            var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+            if src != null and String(src.resource_name).to_lower().contains("glow"):
+                mesh.set_surface_override_material(surf, weapon_accent_material)
+    var muzzle_socket := rifle_visual.find_child("MuzzleSocket", true, false) as Node3D
+    if muzzle_socket != null:
+        muzzle_local = rifle_visual.transform * muzzle_socket.position
+    else:
+        muzzle_local = rifle_visual.transform * Vector3(0.0, 0.10, -0.85)
+
+func _kit_box(parent: Node3D, node_name: String, size: Vector3, at: Vector3, rot: Vector3, material: Material) -> MeshInstance3D:
+    var piece := MeshInstance3D.new()
+    piece.name = node_name
+    var mesh := BoxMesh.new()
+    mesh.size = size
+    piece.mesh = mesh
+    piece.position = at
+    piece.rotation_degrees = rot
+    piece.material_override = material
+    piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    parent.add_child(piece)
+    return piece
+
+func _kit_cylinder(parent: Node3D, node_name: String, radius: float, height: float, at: Vector3, rot: Vector3, material: Material, sides := 10) -> MeshInstance3D:
+    var piece := MeshInstance3D.new()
+    piece.name = node_name
+    var mesh := CylinderMesh.new()
+    mesh.top_radius = radius
+    mesh.bottom_radius = radius
+    mesh.height = height
+    mesh.radial_segments = sides
+    mesh.rings = 1
+    piece.mesh = mesh
+    piece.position = at
+    piece.rotation_degrees = rot
+    piece.material_override = material
+    piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    parent.add_child(piece)
+    return piece
+
+func _kit_ring(parent: Node3D, node_name: String, radius: float, tube: float, at: Vector3, rot: Vector3, material: Material) -> MeshInstance3D:
+    var piece := MeshInstance3D.new()
+    piece.name = node_name
+    var mesh := TorusMesh.new()
+    mesh.inner_radius = radius - tube
+    mesh.outer_radius = radius + tube
+    mesh.rings = 20
+    mesh.ring_segments = 6
+    piece.mesh = mesh
+    piece.position = at
+    piece.rotation_degrees = rot
+    piece.material_override = material
+    piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    parent.add_child(piece)
+    return piece
+
+func _build_vanguard_kit(parent: Node3D, gunmetal: Material) -> void:
+    _kit_box(parent, "KitVanguardRail", Vector3(0.034, 0.038, 0.40), Vector3(0.33, 1.075, -0.46), Vector3(-8, 0, 0), gunmetal)
+    _kit_box(parent, "KitVanguardSight", Vector3(0.050, 0.055, 0.11), Vector3(0.33, 1.13, -0.38), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitVanguardBrake", Vector3(0.13, 0.10, 0.12), Vector3(0.33, 0.95, -0.80), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitVanguardCell", Vector3(0.055, 0.085, 0.19), Vector3(0.41, 0.89, -0.28), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitVanguardStripe", Vector3(0.018, 0.028, 0.15), Vector3(0.442, 0.89, -0.28), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitVanguardSightDot", Vector3(0.024, 0.024, 0.045), Vector3(0.33, 1.16, -0.43), Vector3.ZERO, weapon_accent_material)
+
+func _build_scatter_kit(parent: Node3D, gunmetal: Material) -> void:
     for side in [-1.0, 1.0]:
-        var shoulder := MeshInstance3D.new()
-        shoulder.name = "TacticalShoulderL" if side < 0.0 else "TacticalShoulderR"
-        var shoulder_mesh := BoxMesh.new()
-        shoulder_mesh.size = Vector3(0.23, 0.09, 0.31)
-        shoulder.mesh = shoulder_mesh
-        shoulder.position = Vector3(side * 0.33, 1.12, 0.035)
-        shoulder.rotation_degrees = Vector3(-5.0, side * -8.0, side * -13.0)
-        shoulder.material_override = armor_material
-        rig.add_child(shoulder)
+        _kit_cylinder(
+            parent,
+            "KitScatterBarrelL" if side < 0.0 else "KitScatterBarrelR",
+            0.055, 0.82, Vector3(0.33 + side * 0.080, 0.965, -0.70), Vector3(90, 0, 0), gunmetal, 12
+        )
+    _kit_box(parent, "KitScatterRib", Vector3(0.27, 0.058, 0.12), Vector3(0.33, 1.07, -0.52), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitScatterBrace", Vector3(0.34, 0.095, 0.10), Vector3(0.33, 0.965, -1.04), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitScatterBraceLight", Vector3(0.29, 0.026, 0.032), Vector3(0.33, 1.02, -1.04), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitScatterShellPack", Vector3(0.11, 0.14, 0.26), Vector3(0.46, 0.88, -0.22), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitScatterShellLight", Vector3(0.024, 0.035, 0.19), Vector3(0.523, 0.92, -0.22), Vector3.ZERO, weapon_accent_material)
 
-        var shoulder_edge := MeshInstance3D.new()
-        shoulder_edge.name = "TacticalShoulderEdgeL" if side < 0.0 else "TacticalShoulderEdgeR"
-        shoulder_edge.mesh = shoulder_edge_mesh
-        shoulder_edge.position = Vector3(side * 0.415, 1.155, 0.015)
-        shoulder_edge.rotation_degrees = shoulder.rotation_degrees
-        shoulder_edge.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-        shoulder_edge.material_override = weapon_accent_material
-        rig.add_child(shoulder_edge)
+func _build_rail_kit(parent: Node3D, gunmetal: Material) -> void:
+    _kit_box(parent, "KitRailBarrel", Vector3(0.075, 0.065, 1.35), Vector3(0.33, 1.07, -0.90), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitRailStripe", Vector3(0.026, 0.024, 1.25), Vector3(0.33, 1.108, -0.90), Vector3.ZERO, weapon_accent_material)
+    _kit_ring(parent, "KitRailCoilRear", 0.086, 0.018, Vector3(0.33, 1.07, -0.56), Vector3(90, 0, 0), gunmetal)
+    _kit_ring(parent, "KitRailCoilMid", 0.086, 0.018, Vector3(0.33, 1.07, -0.96), Vector3(90, 0, 0), weapon_accent_material)
+    _kit_ring(parent, "KitRailCoilFront", 0.086, 0.018, Vector3(0.33, 1.07, -1.38), Vector3(90, 0, 0), weapon_accent_material)
+    _kit_box(parent, "KitRailCapacitor", Vector3(0.10, 0.13, 0.30), Vector3(0.445, 0.93, -0.28), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitRailCapacitorCore", Vector3(0.050, 0.060, 0.10), Vector3(0.502, 0.975, -0.28), Vector3.ZERO, weapon_accent_material)
 
-    var core := MeshInstance3D.new()
-    core.name = "TacticalCore"
-    var core_mesh := BoxMesh.new()
-    core_mesh.size = Vector3(0.24, 0.025, 0.055)
-    core.mesh = core_mesh
-    core.position = Vector3(0.0, 1.225, -0.085)
-    core.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    core.material_override = weapon_accent_material
-    rig.add_child(core)
+func _build_inferno_kit(parent: Node3D, gunmetal: Material) -> void:
+    _kit_cylinder(parent, "KitInfernoTank", 0.075, 0.46, Vector3(0.46, 0.93, -0.34), Vector3(90, 0, 0), gunmetal, 12)
+    _kit_cylinder(parent, "KitInfernoBandA", 0.083, 0.045, Vector3(0.46, 0.93, -0.48), Vector3(90, 0, 0), weapon_accent_material, 12)
+    _kit_cylinder(parent, "KitInfernoBandB", 0.083, 0.045, Vector3(0.46, 0.93, -0.20), Vector3(90, 0, 0), weapon_accent_material, 12)
+    _kit_box(parent, "KitInfernoNozzle", Vector3(0.16, 0.12, 0.68), Vector3(0.33, 0.93, -0.80), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitInfernoVentL", Vector3(0.026, 0.045, 0.28), Vector3(0.235, 0.98, -0.84), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitInfernoVentR", Vector3(0.026, 0.045, 0.28), Vector3(0.425, 0.98, -0.84), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitInfernoPilot", Vector3(0.055, 0.07, 0.13), Vector3(0.33, 1.12, -0.34), Vector3.ZERO, weapon_accent_material)
 
-    var weapon_accent := MeshInstance3D.new()
-    weapon_accent.name = "WeaponAccent"
-    var accent_mesh := BoxMesh.new()
-    accent_mesh.size = Vector3(0.038, 0.030, 0.44)
-    weapon_accent.mesh = accent_mesh
-    weapon_accent.position = Vector3(0.33, 1.015, -0.59)
-    weapon_accent.rotation_degrees.x = -8.0
-    weapon_accent.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    weapon_accent.material_override = weapon_accent_material
-    add_child(weapon_accent)
+func _build_cryo_kit(parent: Node3D, gunmetal: Material) -> void:
+    for side in [-1.0, 1.0]:
+        _kit_cylinder(
+            parent,
+            "KitCryoCoolantL" if side < 0.0 else "KitCryoCoolantR",
+            0.070, 0.28, Vector3(0.33 + side * 0.10, 1.03, -0.28), Vector3.ZERO, gunmetal, 12
+        )
+        _kit_cylinder(
+            parent,
+            "KitCryoCapL" if side < 0.0 else "KitCryoCapR",
+            0.052, 0.050, Vector3(0.33 + side * 0.10, 1.19, -0.28), Vector3.ZERO, weapon_accent_material, 12
+        )
+    _kit_box(parent, "KitCryoHousing", Vector3(0.11, 0.07, 0.68), Vector3(0.33, 1.04, -0.72), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitCryoStripe", Vector3(0.042, 0.035, 0.60), Vector3(0.33, 1.085, -0.72), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitCryoVent", Vector3(0.21, 0.095, 0.10), Vector3(0.33, 0.95, -1.02), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitCryoVentLight", Vector3(0.17, 0.030, 0.04), Vector3(0.33, 1.01, -1.02), Vector3.ZERO, weapon_accent_material)
+
+func _build_arc_kit(parent: Node3D, gunmetal: Material) -> void:
+    for coil in [["KitArcCoilRear", -0.46], ["KitArcCoilMid", -0.70], ["KitArcCoilFront", -0.94]]:
+        _kit_ring(parent, String(coil[0]), 0.084, 0.018, Vector3(0.33, 1.02, float(coil[1])), Vector3(90, 0, 0), weapon_accent_material)
+    _kit_box(parent, "KitArcSpine", Vector3(0.045, 0.042, 0.78), Vector3(0.33, 1.07, -0.70), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitArcForkL", Vector3(0.032, 0.042, 0.20), Vector3(0.265, 1.02, -1.06), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitArcForkR", Vector3(0.032, 0.042, 0.20), Vector3(0.395, 1.02, -1.06), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitArcCapacitor", Vector3(0.095, 0.125, 0.24), Vector3(0.44, 0.92, -0.20), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitArcCapacitorLight", Vector3(0.058, 0.045, 0.12), Vector3(0.44, 1.00, -0.20), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitArcAntenna", Vector3(0.022, 0.24, 0.022), Vector3(0.225, 1.16, -0.26), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitArcAntennaTip", Vector3(0.036, 0.036, 0.036), Vector3(0.225, 1.29, -0.26), Vector3.ZERO, weapon_accent_material)
 
 func _weapon_feedback_profile() -> Dictionary:
     # Reuse immutable profile data rather than allocating a dictionary on
@@ -7188,7 +10639,113 @@ func _trigger_weapon_accent_pulse() -> void:
         weapon_accent_tween.kill()
     weapon_accent_material.emission_energy_multiplier = 4.6
     weapon_accent_tween = create_tween()
-    weapon_accent_tween.tween_property(weapon_accent_material, "emission_energy_multiplier", 1.85, 0.085).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+    weapon_accent_tween.tween_property(weapon_accent_material, "emission_energy_multiplier", weapon_accent_base_emission, 0.085).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+func _build_dash_feedback() -> void:
+    var ready_material := StandardMaterial3D.new()
+    ready_material.albedo_color = Color(hero_accent.r, hero_accent.g, hero_accent.b, 0.36)
+    ready_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    ready_material.emission_enabled = true
+    ready_material.emission = hero_accent
+    ready_material.emission_energy_multiplier = 0.90
+    ready_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    dash_ready_ring = MeshInstance3D.new()
+    dash_ready_ring.name = "PlayerDashReadyRing"
+    var ready_mesh := TorusMesh.new()
+    ready_mesh.inner_radius = 0.665
+    ready_mesh.outer_radius = 0.705
+    ready_mesh.rings = 40
+    ready_mesh.ring_segments = 8
+    dash_ready_ring.mesh = ready_mesh
+    dash_ready_ring.position.y = 0.050
+    dash_ready_ring.material_override = ready_material
+    dash_ready_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    add_child(dash_ready_ring)
+
+    dash_burst_material = StandardMaterial3D.new()
+    dash_burst_material.albedo_color = Color(hero_accent.r, hero_accent.g, hero_accent.b, 0.58)
+    dash_burst_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    dash_burst_material.emission_enabled = true
+    dash_burst_material.emission = hero_accent
+    dash_burst_material.emission_energy_multiplier = 1.9
+    dash_burst_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    dash_burst = MeshInstance3D.new()
+    dash_burst.name = "PlayerDashBurst"
+    var burst_mesh := TorusMesh.new()
+    burst_mesh.inner_radius = 0.50
+    burst_mesh.outer_radius = 0.58
+    burst_mesh.rings = 32
+    burst_mesh.ring_segments = 8
+    dash_burst.mesh = burst_mesh
+    dash_burst.position.y = 0.058
+    dash_burst.material_override = dash_burst_material
+    dash_burst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    dash_burst.visible = false
+    add_child(dash_burst)
+
+    dash_streak_material = StandardMaterial3D.new()
+    var streak_tint: Color = hero_accent.lerp(Color(1.0, 1.0, 1.0), 0.40)
+    dash_streak_material.albedo_color = Color(streak_tint.r, streak_tint.g, streak_tint.b, 0.72)
+    dash_streak_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    dash_streak_material.emission_enabled = true
+    dash_streak_material.emission = streak_tint
+    dash_streak_material.emission_energy_multiplier = 1.85
+    dash_streak_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    dash_streak_mesh = BoxMesh.new()
+    dash_streak_mesh.size = Vector3(0.065, 0.016, 1.15)
+    dash_streaks = Node3D.new()
+    dash_streaks.name = "PlayerDashStreaks"
+    dash_streaks.position = Vector3(0.0, 0.065, 0.0)
+    dash_streaks.visible = false
+    add_child(dash_streaks)
+    for index in range(3):
+        var streak := MeshInstance3D.new()
+        streak.name = "DashStreak%d" % index
+        streak.mesh = dash_streak_mesh
+        streak.material_override = dash_streak_material
+        streak.position = Vector3((float(index) - 1.0) * 0.38, 0.0, 0.68 + float(index % 2) * 0.24)
+        streak.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        dash_streaks.add_child(streak)
+
+func _trigger_dash_feedback() -> void:
+    if dash_ready_ring != null:
+        dash_ready_ring.visible = false
+    if dash_streaks != null:
+        var local_dir := global_transform.basis.inverse() * dash_direction
+        dash_streaks.rotation.y = atan2(-local_dir.x, -local_dir.z)
+        dash_streaks.scale = Vector3(1.0, 1.0, 0.68)
+        dash_streaks.visible = true
+        if dash_streak_material != null:
+            dash_streak_material.albedo_color.a = 0.72
+            dash_streak_material.emission_energy_multiplier = 2.2
+        var streak_tween := create_tween()
+        streak_tween.set_parallel(true)
+        streak_tween.set_trans(Tween.TRANS_QUAD)
+        streak_tween.set_ease(Tween.EASE_OUT)
+        streak_tween.tween_property(dash_streaks, "scale", Vector3(1.20, 1.0, 1.34), 0.20)
+        if dash_streak_material != null:
+            streak_tween.tween_property(dash_streak_material, "albedo_color:a", 0.0, 0.30)
+        streak_tween.chain().tween_callback(func() -> void:
+            if dash_streaks != null and is_instance_valid(dash_streaks):
+                dash_streaks.visible = false
+        )
+    if dash_burst == null or dash_burst_material == null:
+        return
+    dash_burst.visible = true
+    dash_burst.scale = Vector3(0.72, 1.0, 0.72)
+    dash_burst_material.albedo_color.a = 0.58
+    dash_burst_material.emission_energy_multiplier = 1.9
+    var tween := create_tween()
+    tween.set_parallel(true)
+    tween.set_trans(Tween.TRANS_QUAD)
+    tween.set_ease(Tween.EASE_OUT)
+    tween.tween_property(dash_burst, "scale", Vector3(1.8, 1.0, 1.8), 0.22)
+    tween.tween_property(dash_burst_material, "albedo_color:a", 0.0, 0.22)
+    tween.tween_property(dash_burst_material, "emission_energy_multiplier", 0.5, 0.22)
+    tween.chain().tween_callback(func() -> void:
+        if dash_burst != null and is_instance_valid(dash_burst):
+            dash_burst.visible = false
+    )
 
 func _build_player_contact_shadow() -> void:
     # The survivor needs the same soft grounded 3D silhouette as the enemy
@@ -7206,10 +10763,10 @@ func _build_player_contact_shadow() -> void:
 
 func _build_player_marker() -> void:
     player_marker_material = StandardMaterial3D.new()
-    player_marker_material.albedo_color = Color(0.05, 0.72, 1.0, 0.78)
+    player_marker_material.albedo_color = Color(hero_accent.r, hero_accent.g, hero_accent.b, 0.78)
     player_marker_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
     player_marker_material.emission_enabled = true
-    player_marker_material.emission = Color(0.025, 0.42, 0.72)
+    player_marker_material.emission = Color(hero_accent.r * 0.35, hero_accent.g * 0.35, hero_accent.b * 0.35)
     player_marker_material.emission_energy_multiplier = 1.9
     player_marker_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
@@ -7325,19 +10882,7 @@ func _update_player_marker_pressure(target: DZEnemy) -> void:
     if pressured == player_marker_pressure:
         return
     player_marker_pressure = pressured
-    if pressured:
-        player_marker_material.albedo_color = Color(1.0, 0.52, 0.08, 0.92)
-        player_marker_material.emission = Color(0.90, 0.20, 0.015)
-        player_marker_material.emission_energy_multiplier = 2.65
-        player_marker_ring.scale = Vector3(1.10, 1.0, 1.10)
-    else:
-        player_marker_material.albedo_color = Color(0.05, 0.72, 1.0, 0.78)
-        player_marker_material.emission = Color(0.025, 0.42, 0.72)
-        player_marker_material.emission_energy_multiplier = 1.9
-        player_marker_ring.scale = Vector3.ONE
-    var locator := get_node_or_null("PlayerPressureLocator") as Node3D
-    if locator != null:
-        locator.visible = pressured
+    _refresh_player_marker_style()
 
 func _build_muzzle_flash() -> void:
     muzzle_flash = MeshInstance3D.new()
@@ -7347,7 +10892,7 @@ func _build_muzzle_flash() -> void:
     flash_mesh.height = 0.21
     muzzle_flash.mesh = flash_mesh
     muzzle_flash.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    muzzle_flash.position = Vector3(0.33, 0.98, -0.90)
+    muzzle_flash.position = muzzle_local
     muzzle_flash.scale = Vector3(1.0, 0.70, 1.55)
     muzzle_flash.visible = false
 
@@ -7489,6 +11034,7 @@ func _play_authored(name: String) -> void:
     authored_anim.play(name, 0.12)
 
 func _build_audio() -> void:
+    DZAudioMix.ensure_buses()
     shot_audio_voices.clear()
     for voice_index in range(3):
         var voice := AudioStreamPlayer3D.new()
@@ -7513,6 +11059,66 @@ func _play_shot_audio() -> void:
     voice.play()
 ```
 
+## File: scripts/PostGrade.gd
+```
+class_name DZPostGrade
+extends CanvasLayer
+
+var rect: ColorRect
+var material: ShaderMaterial
+var _clock := 0.0
+var _damage_flash := 0.0
+var _low_health := 0.0
+var reduced_flashes := false
+
+func _ready() -> void:
+    layer = 0
+    process_mode = Node.PROCESS_MODE_ALWAYS
+    rect = ColorRect.new()
+    rect.name = "PostGradeRect"
+    rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+    rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    material = ShaderMaterial.new()
+    material.shader = load("res://shaders/post_grade.gdshader")
+    rect.material = material
+    add_child(rect)
+
+func configure(theme: Dictionary) -> void:
+    if material == null:
+        return
+    material.set_shader_parameter("tint", theme.get("post_tint", Color(1, 1, 1)))
+    material.set_shader_parameter("vignette_strength", clampf(float(theme.get("vignette", 0.26)) + 0.05, 0.0, 0.6))
+    material.set_shader_parameter("grain_strength", float(theme.get("grain", 0.028)))
+    material.set_shader_parameter("aberration", 0.0 if reduced_flashes else 0.35)
+    material.set_shader_parameter("low_health", 0.0)
+    material.set_shader_parameter("low_health_pulse", 0.0 if reduced_flashes else 1.0)
+
+func set_reduced_flashes(enabled: bool) -> void:
+    reduced_flashes = enabled
+    if material != null:
+        material.set_shader_parameter("aberration", 0.0 if enabled else 0.35)
+        material.set_shader_parameter("low_health_pulse", 0.0 if enabled else 1.0)
+
+func set_low_health(value: float) -> void:
+    _low_health = clampf(value, 0.0, 1.0)
+    if material != null:
+        material.set_shader_parameter("low_health", _low_health)
+
+func pulse_damage(amount: float) -> void:
+    _damage_flash = maxf(_damage_flash, clampf(amount, 0.0, 1.0))
+
+func set_pressure(value: float) -> void:
+    if material != null:
+        material.set_shader_parameter("pressure", clampf(value, 0.0, 1.0))
+
+func _process(delta: float) -> void:
+    _clock += delta
+    _damage_flash = maxf(0.0, _damage_flash - delta * 2.8)
+    if material != null:
+        material.set_shader_parameter("damage_flash", _damage_flash)
+        material.set_shader_parameter("time_offset", fmod(_clock, 10.0))
+```
+
 ## File: scripts/Projectile.gd
 ```
 class_name DZProjectile
@@ -7535,6 +11141,9 @@ var splash_radius := 0.0
 var chain_targets := 0
 var slow_multiplier := 1.0
 var slow_duration := 0.0
+var burn_ratio := 0.0
+var splash_damage_ratio := 0.0
+var giant_slayer_multiplier := 1.0
 var hit_enemy_ids := {}
 var spawn_secondary_fx := true
 var combat_enabled := true
@@ -7588,6 +11197,8 @@ func _apply_profile(profile: String) -> void:
         "inferno":
             trail_width *= 1.24
             splash_radius = protocol_splash_radius(profile)
+            splash_damage_ratio = 0.45
+            burn_ratio = 0.16
         "cryo":
             trail_width *= 1.18
             var slow := protocol_slow(profile)
@@ -7780,10 +11391,15 @@ func _physics_process(delta: float) -> void:
         # visible 3D target footprint, not in the enemy's arbitrary center.
         var impact_point := _swept_contact_point(previous_position, global_position, enemy)
         hit_enemy_ids[enemy.get_instance_id()] = true
-        enemy.take_damage(dealt_damage, critical)
-        _apply_protocol_hit(enemy, dealt_damage)
+        # The actual 3D impact flare and the imported skinned surface now
+        # share the same swept first-contact position.
+        var hit_damage := dealt_damage
+        if giant_slayer_multiplier != 1.0 and enemy.kind in ["brute", "elite", "boss"]:
+            hit_damage *= giant_slayer_multiplier
+        enemy.take_damage(hit_damage, critical, false, impact_point)
+        _apply_protocol_hit(enemy, hit_damage)
         _impact(critical, impact_point)
-        if visual_profile == "rail" and pierce_remaining > 0:
+        if pierce_remaining > 0:
             pierce_remaining -= 1
             continue
         queue_free()
@@ -7879,19 +11495,20 @@ func _impact(critical := false, at := Vector3.INF) -> void:
     fx.global_position = global_position if at == Vector3.INF else at
 
 func _apply_protocol_hit(primary: DZEnemy, dealt_damage: float) -> void:
-    match visual_profile:
-        "inferno":
-            primary.apply_burn(dealt_damage * 0.16, 2.0)
-            if spawn_secondary_fx:
-                DZBurnStatusFx.attach_to(primary)
-            _apply_splash(primary, dealt_damage * 0.45, splash_radius)
-        "cryo":
-            primary.apply_slow(slow_multiplier, slow_duration)
-            if spawn_secondary_fx:
-                DZCryoStatusFx.attach_to(primary)
-        "arc":
-            primary.apply_shock(0.24)
-            _apply_chain(primary, dealt_damage)
+    if visual_profile == "arc":
+        primary.apply_shock(0.24)
+    if burn_ratio > 0.0:
+        primary.apply_burn(dealt_damage * burn_ratio, 2.0)
+        if spawn_secondary_fx:
+            DZBurnStatusFx.attach_to(primary)
+    if slow_multiplier < 1.0 and slow_duration > 0.0:
+        primary.apply_slow(slow_multiplier, slow_duration)
+        if spawn_secondary_fx:
+            DZCryoStatusFx.attach_to(primary)
+    if chain_targets > 0:
+        _apply_chain(primary, dealt_damage)
+    if splash_radius > 0.0:
+        _apply_splash(primary, dealt_damage * splash_damage_ratio, splash_radius)
 
 func _secondary_fx_parent() -> Node3D:
     # Weapon behavior also runs in isolated tests without current_scene.
@@ -7983,6 +11600,17 @@ var _draw_elapsed := -1.0
 var _draw_level := -1
 var _draw_weights: Dictionary = {}
 var _draw_total := 0.0
+var stage: Dictionary = {}
+
+func configure_stage(stage_data: Dictionary) -> void:
+    stage = stage_data.duplicate(true)
+    _draw_elapsed = -1.0
+
+static func phase_index(phase_name: String) -> int:
+    for index in range(PHASES.size()):
+        if String(PHASES[index]["name"]) == phase_name:
+            return index + 1
+    return 1
 
 func opening_roster() -> Array:
     # Establish immediate silhouette and movement contrast without introducing ranged or
@@ -8002,12 +11630,16 @@ func profile(elapsed: float, level: int) -> Dictionary:
     var phase_age: float = maxf(0.0, elapsed - float(phase["start"]))
     var interval: float = maxf(0.22, float(phase["interval"]) - minf(0.09, phase_age * 0.0009))
     var difficulty: float = 1.0 + elapsed / 210.0 + float(maxi(level - 1, 0)) * 0.035
+    var max_for_phase := int(phase["max_enemies"])
+    if not stage.is_empty():
+        difficulty *= float(stage.get("difficulty_multiplier", 1.0))
+        max_for_phase = mini(max_for_phase, int(stage.get("max_enemies", max_for_phase)))
     return {
         "phase": String(phase["name"]),
         "spawn_interval": interval,
         "batch_size": int(phase["batch"]),
         "difficulty": difficulty,
-        "max_enemies": int(phase["max_enemies"])
+        "max_enemies": max_for_phase
     }
 
 func choose_enemy(elapsed: float, level: int, rng: RandomNumberGenerator) -> String:
@@ -8062,7 +11694,447 @@ func _weights(elapsed: float, level: int) -> Dictionary:
     weights["harrier"] += escalation * 0.07
     weights["brute"] += escalation * 0.06
     weights["elite"] += escalation * 0.04
+    if not stage.is_empty():
+        var bias: Dictionary = stage.get("enemy_bias", {})
+        for biased_kind in bias:
+            if weights.has(biased_kind):
+                weights[biased_kind] = float(weights[biased_kind]) * maxf(0.0, float(bias[biased_kind]))
     return weights
+```
+
+## File: scripts/RunSession.gd
+```
+class_name DZRunSession
+extends RefCounted
+
+static var active := false
+static var stage_id := ""
+static var hero_id := "rook"
+static var weapon_id := "vanguard"
+static var hero_level := 0
+static var weapon_level := 0
+static var workshop_levels: Dictionary = {}
+
+static func begin(profile: Dictionary) -> void:
+    active = true
+    stage_id = String(profile.get("selected_stage", DZStageCatalog.first_id()))
+    hero_id = String(profile.get("selected_hero", "rook"))
+    weapon_id = String(profile.get("selected_weapon", "vanguard"))
+    var hero_levels: Dictionary = profile.get("hero_levels", {})
+    var weapon_levels: Dictionary = profile.get("weapon_levels", {})
+    hero_level = int(hero_levels.get(hero_id, 0))
+    weapon_level = int(weapon_levels.get(weapon_id, 0))
+    var raw_workshop = profile.get("workshop_levels", {})
+    workshop_levels = raw_workshop.duplicate(true) if raw_workshop is Dictionary else {}
+
+static func clear() -> void:
+    active = false
+    stage_id = ""
+    hero_id = "rook"
+    weapon_id = "vanguard"
+    hero_level = 0
+    weapon_level = 0
+    workshop_levels = {}
+```
+
+## File: scripts/SaveProfile.gd
+```
+class_name DZSaveProfile
+extends RefCounted
+
+const VERSION := 1
+const PATH := "user://deadline-zero-profile.json"
+
+static func defaults() -> Dictionary:
+    return {
+        "version": VERSION,
+        "scrap": 0,
+        "cleared_stages": [],
+        "selected_stage": DZStageCatalog.first_id(),
+        "unlocked_heroes": ["rook"],
+        "selected_hero": "rook",
+        "hero_levels": {"rook": 0},
+        "unlocked_weapons": ["vanguard"],
+        "selected_weapon": "vanguard",
+        "weapon_levels": {"vanguard": 0},
+        "best_runs": {},
+        "workshop_levels": _default_workshop_levels(),
+        "last_seen_unix": 0
+    }
+
+static func load_profile(path := PATH) -> Dictionary:
+    if not FileAccess.file_exists(path):
+        return defaults()
+    var file := FileAccess.open(path, FileAccess.READ)
+    if file == null:
+        return defaults()
+    var parsed = JSON.parse_string(file.get_as_text())
+    file.close()
+    if typeof(parsed) != TYPE_DICTIONARY:
+        return defaults()
+    return sanitize(parsed)
+
+static func save_profile(data: Dictionary, path := PATH) -> bool:
+    var clean := sanitize(data)
+    var temp := path + ".tmp"
+    var file := FileAccess.open(temp, FileAccess.WRITE)
+    if file == null:
+        return false
+    file.store_string(JSON.stringify(clean, "\t"))
+    file.close()
+    var err := DirAccess.rename_absolute(
+        ProjectSettings.globalize_path(temp),
+        ProjectSettings.globalize_path(path)
+    )
+    return err == OK
+
+static func sanitize(raw: Dictionary) -> Dictionary:
+    var out := defaults()
+    out["version"] = VERSION
+    out["scrap"] = maxi(0, int(raw.get("scrap", 0)))
+
+    var raw_cleared = raw.get("cleared_stages", [])
+    if not raw_cleared is Array:
+        raw_cleared = []
+    var cleared: Array = []
+    for id in DZStageCatalog.ordered_ids():
+        if raw_cleared.has(id) and DZStageCatalog.is_unlocked(String(id), cleared):
+            cleared.append(String(id))
+    out["cleared_stages"] = cleared
+
+    var stage_id := String(raw.get("selected_stage", DZStageCatalog.first_id()))
+    if not DZStageCatalog.is_unlocked(stage_id, cleared):
+        stage_id = DZStageCatalog.first_id()
+    out["selected_stage"] = stage_id
+
+    var heroes := _unlocked(raw.get("unlocked_heroes", []), DZLoadoutCatalog.hero_ids(), ["rook"])
+    out["unlocked_heroes"] = heroes
+    out["selected_hero"] = _selected(raw.get("selected_hero", "rook"), heroes, "rook")
+    out["hero_levels"] = _levels(raw.get("hero_levels", {}), heroes)
+
+    var weapons := _unlocked(raw.get("unlocked_weapons", []), DZLoadoutCatalog.weapon_ids(), ["vanguard"])
+    out["unlocked_weapons"] = weapons
+    out["selected_weapon"] = _selected(raw.get("selected_weapon", "vanguard"), weapons, "vanguard")
+    out["weapon_levels"] = _levels(raw.get("weapon_levels", {}), weapons)
+    out["best_runs"] = _best_runs(raw.get("best_runs", {}))
+    out["workshop_levels"] = _workshop_levels(raw.get("workshop_levels", {}))
+
+    out["last_seen_unix"] = maxi(0, int(raw.get("last_seen_unix", 0)))
+    return out
+
+static func touch_last_seen(now_unix: int, path := PATH) -> void:
+    var profile := load_profile(path)
+    profile["last_seen_unix"] = now_unix
+    save_profile(profile, path)
+
+static func _unlocked(raw_value, valid_ids: Array, required: Array) -> Array:
+    var result: Array = []
+    for id in valid_ids:
+        if required.has(id) or (raw_value is Array and raw_value.has(id)):
+            result.append(String(id))
+    return result
+
+static func _selected(raw_value, unlocked: Array, fallback: String) -> String:
+    var id := String(raw_value)
+    return id if unlocked.has(id) else fallback
+
+static func _best_runs(raw_value) -> Dictionary:
+    var result := {}
+    if not raw_value is Dictionary:
+        return result
+    for id in DZStageCatalog.ordered_ids():
+        if not raw_value.has(id) or not raw_value[id] is Dictionary:
+            continue
+        var entry: Dictionary = raw_value[id]
+        result[String(id)] = {
+            "won": bool(entry.get("won", false)),
+            "kills": maxi(0, int(str(entry.get("kills", 0)))),
+            "time_sec": clampf(str(entry.get("time_sec", 0.0)).to_float(), 0.0, 86400.0),
+            "level": clampi(int(str(entry.get("level", 1))), 1, 999)
+        }
+    return result
+
+static func _levels(raw_value, unlocked: Array) -> Dictionary:
+    var result := {}
+    for id in unlocked:
+        var level := 0
+        if raw_value is Dictionary:
+            level = int(raw_value.get(id, 0))
+        result[id] = clampi(level, 0, DZLoadoutCatalog.MAX_LEVEL)
+    return result
+
+
+static func _default_workshop_levels() -> Dictionary:
+    var levels := {}
+    for id in DZWorkshopCatalog.ids():
+        levels[String(id)] = 0
+    return levels
+
+static func _workshop_levels(raw_value) -> Dictionary:
+    var result := _default_workshop_levels()
+    if not raw_value is Dictionary:
+        return result
+    for id in result:
+        result[id] = clampi(int(raw_value.get(id, 0)), 0, DZWorkshopCatalog.MAX_RANK)
+    return result
+```
+
+## File: scripts/SectorHazard.gd
+```
+class_name DZSectorHazard
+extends Node3D
+
+var target: Node3D
+var accent := Color(1.0, 0.42, 0.08)
+var phase_offset := 0.5
+var difficulty := 1.0
+var age := 0.0
+var combat_enabled := true
+var damage_applied := false
+
+var warning_ring: MeshInstance3D
+var warning_ticks: Node3D
+var danger_disc: MeshInstance3D
+var eruption_column: MeshInstance3D
+var vent_core: MeshInstance3D
+var audio: AudioStreamPlayer3D
+var warning_audio_played := false
+var blast_audio_played := false
+var ring_material: StandardMaterial3D
+var tick_material: StandardMaterial3D
+var disc_material: StandardMaterial3D
+var column_material: StandardMaterial3D
+var core_material: StandardMaterial3D
+var telegraph: MeshInstance3D
+var telegraph_material: ShaderMaterial
+var eruption_flash_material: ShaderMaterial
+
+const CYCLE_SECONDS := 6.4
+const WARNING_SECONDS := 1.25
+const BLAST_SECONDS := 0.32
+const BLAST_RADIUS := 1.70
+const BASE_DAMAGE := 12.0
+
+static var _base_material: StandardMaterial3D
+static var _grate_mesh: CylinderMesh
+static var _ring_mesh: TorusMesh
+static var _tick_mesh: BoxMesh
+static var _disc_mesh: CylinderMesh
+static var _column_mesh: CylinderMesh
+
+static func _grate_material() -> StandardMaterial3D:
+    if _base_material == null:
+        _base_material = StandardMaterial3D.new()
+        _base_material.albedo_texture = load("res://assets/third_party/polyhaven/metal_grate_rusty/metal_grate_rusty_diff_1k.jpg") as Texture2D
+        _base_material.normal_enabled = true
+        _base_material.normal_texture = load("res://assets/third_party/polyhaven/metal_grate_rusty/metal_grate_rusty_nor_gl_1k.jpg") as Texture2D
+        _base_material.normal_scale = 0.75
+        _base_material.albedo_color = Color(0.58, 0.52, 0.46)
+        _base_material.metallic = 0.62
+        _base_material.roughness = 0.54
+        _base_material.uv1_triplanar = true
+        _base_material.uv1_scale = Vector3(0.9, 0.9, 0.9)
+    return _base_material
+
+static func _get_grate_mesh() -> CylinderMesh:
+    if _grate_mesh == null:
+        _grate_mesh = CylinderMesh.new()
+        _grate_mesh.top_radius = 0.78
+        _grate_mesh.bottom_radius = 0.88
+        _grate_mesh.height = 0.075
+        _grate_mesh.radial_segments = 18
+        _grate_mesh.rings = 1
+    return _grate_mesh
+
+static func _get_ring_mesh() -> TorusMesh:
+    if _ring_mesh == null:
+        _ring_mesh = TorusMesh.new()
+        _ring_mesh.inner_radius = 1.50
+        _ring_mesh.outer_radius = 1.68
+        _ring_mesh.rings = 32
+        _ring_mesh.ring_segments = 6
+    return _ring_mesh
+
+static func _get_tick_mesh() -> BoxMesh:
+    if _tick_mesh == null:
+        _tick_mesh = BoxMesh.new()
+        _tick_mesh.size = Vector3(0.13, 0.022, 0.34)
+    return _tick_mesh
+
+static func _get_disc_mesh() -> CylinderMesh:
+    if _disc_mesh == null:
+        _disc_mesh = CylinderMesh.new()
+        _disc_mesh.top_radius = 1.58
+        _disc_mesh.bottom_radius = 1.58
+        _disc_mesh.height = 0.012
+        _disc_mesh.radial_segments = 24
+        _disc_mesh.rings = 1
+    return _disc_mesh
+
+static func _get_column_mesh() -> CylinderMesh:
+    if _column_mesh == null:
+        _column_mesh = CylinderMesh.new()
+        _column_mesh.top_radius = 0.55
+        _column_mesh.bottom_radius = 1.48
+        _column_mesh.height = 2.20
+        _column_mesh.radial_segments = 18
+        _column_mesh.rings = 2
+    return _column_mesh
+
+func _ready() -> void:
+    add_to_group("sector_hazards")
+    audio = AudioStreamPlayer3D.new()
+    audio.name = "HazardAudio"
+    audio.bus = "SFX"
+    audio.unit_size = 5.0
+    audio.max_distance = 24.0
+    audio.volume_db = -5.0
+    add_child(audio)
+    _build_visual()
+
+func _play_cue(key: String) -> void:
+    if audio == null:
+        return
+    var stream := DZCombatAudio.ui_stream(key)
+    if stream == null:
+        return
+    audio.stream = stream
+    audio.play()
+
+func _build_visual() -> void:
+    core_material = StandardMaterial3D.new()
+    core_material.albedo_color = accent
+    core_material.emission_enabled = true
+    core_material.emission = accent
+    core_material.emission_energy_multiplier = 1.15
+    core_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    var authored_vent := DZAssetLibrary.sector_vent()
+    if authored_vent != null:
+        authored_vent.name = "AuthoredVent"
+        add_child(authored_vent)
+        vent_core = authored_vent.find_child("VentCore", true, false) as MeshInstance3D
+        var grate_node := authored_vent.find_child("VentGrate", true, false) as MeshInstance3D
+        if grate_node != null:
+            grate_node.name = "AuthoredVentGrate"
+        if vent_core != null:
+            vent_core.material_override = core_material
+            vent_core.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    else:
+        vent_core = null
+
+    telegraph = MeshInstance3D.new()
+    telegraph.name = "HazardTelegraph"
+    var quad := QuadMesh.new()
+    quad.size = Vector2(4.4, 4.4)
+    telegraph.mesh = quad
+    telegraph.position.y = 0.046
+    telegraph.rotation_degrees.x = -90.0
+    telegraph.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    telegraph_material = ShaderMaterial.new()
+    telegraph_material.shader = load("res://shaders/hazard_telegraph.gdshader")
+    telegraph_material.set_shader_parameter("accent", accent)
+    telegraph_material.set_shader_parameter("radius_ratio", BLAST_RADIUS / 4.4)
+    telegraph.material_override = telegraph_material
+    telegraph.visible = false
+    add_child(telegraph)
+
+    column_material = StandardMaterial3D.new()
+    column_material.albedo_color = Color(accent.r, accent.g, accent.b, 0.42)
+    column_material.emission_enabled = true
+    column_material.emission = accent
+    eruption_column = MeshInstance3D.new()
+    eruption_column.name = "EruptionColumn"
+    var cross := ArrayMesh.new()
+    var st := SurfaceTool.new()
+    st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    for plane in [0.0, 90.0]:
+        var ang := deg_to_rad(plane)
+        var xdir := Vector3(cos(ang), 0.0, sin(ang)) * 1.15
+        var a := -xdir + Vector3(0, 0, 0)
+        var b := xdir
+        var c := xdir + Vector3(0, 2.4, 0)
+        var d := -xdir + Vector3(0, 2.4, 0)
+        st.set_uv(Vector2(0, 1)); st.add_vertex(a)
+        st.set_uv(Vector2(1, 1)); st.add_vertex(b)
+        st.set_uv(Vector2(1, 0)); st.add_vertex(c)
+        st.set_uv(Vector2(0, 1)); st.add_vertex(a)
+        st.set_uv(Vector2(1, 0)); st.add_vertex(c)
+        st.set_uv(Vector2(0, 0)); st.add_vertex(d)
+    eruption_column.mesh = st.commit()
+    var eruption_mat := ShaderMaterial.new()
+    eruption_mat.shader = load("res://shaders/hazard_eruption.gdshader")
+    eruption_mat.set_shader_parameter("accent", Color(accent.r, accent.g, accent.b, 0.82))
+    eruption_flash_material = eruption_mat
+    eruption_column.material_override = eruption_mat
+    eruption_column.position.y = 0.05
+    eruption_column.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    eruption_column.visible = false
+    add_child(eruption_column)
+
+func set_combat_enabled(enabled: bool) -> void:
+    combat_enabled = enabled
+    if not enabled:
+        if telegraph != null:
+            telegraph.visible = false
+        if eruption_column != null:
+            eruption_column.visible = false
+        core_material.emission_energy_multiplier = 1.15
+        if audio != null:
+            audio.stop()
+
+func _process(delta: float) -> void:
+    if not combat_enabled:
+        return
+    age += maxf(delta, 0.0)
+    var local := fposmod(age + phase_offset, CYCLE_SECONDS)
+    if local < WARNING_SECONDS:
+        damage_applied = false
+        var progress := local / WARNING_SECONDS
+        telegraph.visible = true
+        telegraph_material.set_shader_parameter("progress", progress)
+        telegraph_material.set_shader_parameter("blast", 0.0)
+        telegraph_material.set_shader_parameter("clock", age)
+        eruption_column.visible = false
+        core_material.emission_energy_multiplier = lerpf(1.25, 4.2, progress)
+        if not warning_audio_played:
+            warning_audio_played = true
+            blast_audio_played = false
+            _play_cue("hazard_warning")
+    elif local < WARNING_SECONDS + BLAST_SECONDS:
+        var progress := (local - WARNING_SECONDS) / BLAST_SECONDS
+        telegraph.visible = true
+        telegraph_material.set_shader_parameter("progress", 1.0)
+        telegraph_material.set_shader_parameter("blast", 1.0 - progress * 0.75)
+        telegraph_material.set_shader_parameter("clock", age)
+        eruption_column.visible = true
+        var column_scale := lerpf(0.72, 1.18, progress)
+        eruption_column.scale = Vector3(column_scale, 1.0, column_scale)
+        eruption_flash_material.set_shader_parameter("progress", progress)
+        eruption_flash_material.set_shader_parameter("clock", age)
+        core_material.emission_energy_multiplier = lerpf(4.8, 1.8, progress)
+        if not blast_audio_played:
+            blast_audio_played = true
+            _play_cue("hazard_blast")
+        if not damage_applied:
+            damage_applied = true
+            _apply_blast_damage()
+    else:
+        telegraph.visible = false
+        eruption_column.visible = false
+        core_material.emission_energy_multiplier = 1.15
+        warning_audio_played = false
+        blast_audio_played = false
+
+func _apply_blast_damage() -> void:
+    if target == null or not is_instance_valid(target) or not target.has_method("take_damage"):
+        return
+    var delta_pos := target.global_position - global_position
+    var distance := Vector2(delta_pos.x, delta_pos.z).length()
+    if distance <= BLAST_RADIUS:
+        if target is DZPlayer:
+            target.call("take_damage", BASE_DAMAGE * difficulty, global_position)
+        else:
+            target.call("take_damage", BASE_DAMAGE * difficulty)
 ```
 
 ## File: scripts/SpatialHash.gd
@@ -8129,6 +12201,407 @@ func _cell(position: Vector3) -> Vector2i:
         int(floor(position.x / cell_size)),
         int(floor(position.z / cell_size))
     )
+```
+
+## File: scripts/StageCatalog.gd
+```
+class_name DZStageCatalog
+extends RefCounted
+
+const ORDER := ["quarantine_yard", "cinder_foundry", "reactor_core", "drowned_relay"]
+
+const STAGES := {
+    "quarantine_yard": {
+        "title": "QUARANTINE YARD",
+        "boss_at": 330.0,
+        "boss_kind": "boss",
+        "boss_name": "REVENANT PRIME",
+        "difficulty_multiplier": 1.0,
+        "max_enemies": 54,
+        "reward": 80,
+        "ambient": Color(0.20, 0.30, 0.36),
+        "fog": Color(0.08, 0.16, 0.20),
+        "sun_color": Color(0.70, 0.84, 1.0),
+        "trait": "BALANCED HORDE",
+        "ui_accent": Color(0.18, 0.82, 1.0),
+        "enemy_bias": {},
+        "background": Color(0.008, 0.014, 0.020),
+        "fog_density": 0.010,
+        "mote_color": Color(0.24, 0.66, 0.78, 0.16),
+        "fill_color": Color(0.04, 0.52, 0.92),
+        "rim_color": Color(1.0, 0.17, 0.045),
+        "floor_center_tint": Color(0.005, 0.011, 0.015),
+        "floor_perimeter_tint": Color(0.010, 0.0025, 0.0010),
+        "pool_cool_tint": Color(0.04, 0.46, 0.78, 0.22)
+    },
+    "cinder_foundry": {
+        "title": "CINDER FOUNDRY",
+        "boss_at": 420.0,
+        "boss_kind": "boss",
+        "boss_name": "FORGE TYRANT",
+        "difficulty_multiplier": 1.20,
+        "max_enemies": 64,
+        "reward": 120,
+        "ambient": Color(0.29, 0.24, 0.18),
+        "fog": Color(0.17, 0.10, 0.06),
+        "sun_color": Color(1.0, 0.82, 0.62),
+        "trait": "HEAVY RUSHER SURGE",
+        "ui_accent": Color(1.0, 0.56, 0.16),
+        "enemy_bias": {"charger": 1.35, "brute": 1.30, "regenerator": 0.72, "harrier": 0.85},
+        "background": Color(0.024, 0.011, 0.007),
+        "fog_density": 0.014,
+        "mote_color": Color(1.0, 0.45, 0.16, 0.18),
+        "fill_color": Color(0.95, 0.32, 0.08),
+        "rim_color": Color(1.0, 0.22, 0.045),
+        "floor_center_tint": Color(0.014, 0.007, 0.003),
+        "floor_perimeter_tint": Color(0.014, 0.0035, 0.0010),
+        "pool_cool_tint": Color(0.76, 0.25, 0.045, 0.22)
+    },
+    "reactor_core": {
+        "title": "REACTOR CORE",
+        "boss_at": 510.0,
+        "boss_kind": "boss",
+        "boss_name": "ZERO CORE",
+        "difficulty_multiplier": 1.45,
+        "max_enemies": 76,
+        "reward": 180,
+        "ambient": Color(0.16, 0.30, 0.24),
+        "fog": Color(0.05, 0.15, 0.11),
+        "sun_color": Color(0.72, 1.0, 0.84),
+        "trait": "TOXIC REGENERATORS",
+        "ui_accent": Color(0.30, 1.0, 0.62),
+        "enemy_bias": {"regenerator": 1.40, "harrier": 1.30, "elite": 1.25, "charger": 0.80, "brute": 0.85},
+        "background": Color(0.004, 0.020, 0.014),
+        "fog_density": 0.016,
+        "mote_color": Color(0.28, 1.0, 0.62, 0.16),
+        "fill_color": Color(0.06, 0.88, 0.50),
+        "rim_color": Color(0.62, 1.0, 0.38),
+        "floor_center_tint": Color(0.003, 0.014, 0.008),
+        "floor_perimeter_tint": Color(0.003, 0.013, 0.006),
+        "pool_cool_tint": Color(0.05, 0.58, 0.30, 0.22)
+    },
+    "drowned_relay": {
+        "title": "DROWNED RELAY",
+        "boss_at": 600.0,
+        "boss_kind": "boss",
+        "boss_name": "ABYSSAL WARDEN",
+        "difficulty_multiplier": 1.75,
+        "max_enemies": 88,
+        "reward": 240,
+        "trait": "ELITE WARBANDS",
+        "ui_accent": Color(0.52, 0.58, 1.0),
+        "enemy_bias": {"elite": 1.45, "brute": 1.25, "harrier": 1.15, "charger": 0.85, "regenerator": 0.85},
+        "ambient": Color(0.17, 0.20, 0.34),
+        "fog": Color(0.06, 0.07, 0.16),
+        "sun_color": Color(0.72, 0.78, 1.0),
+        "background": Color(0.007, 0.009, 0.018),
+        "fog_density": 0.017,
+        "mote_color": Color(0.50, 0.56, 1.0, 0.17),
+        "fill_color": Color(0.24, 0.30, 0.96),
+        "rim_color": Color(0.78, 0.56, 1.0),
+        "floor_center_tint": Color(0.006, 0.008, 0.016),
+        "floor_perimeter_tint": Color(0.009, 0.006, 0.020),
+        "pool_cool_tint": Color(0.22, 0.30, 0.88, 0.22)
+    }
+}
+
+static func ordered_ids() -> Array:
+    return ORDER.duplicate()
+
+static func has_stage(stage_id: String) -> bool:
+    return STAGES.has(stage_id)
+
+static func stage(stage_id: String) -> Dictionary:
+    var key := stage_id if STAGES.has(stage_id) else ORDER[0]
+    return (STAGES[key] as Dictionary).duplicate(true)
+
+static func first_id() -> String:
+    return ORDER[0]
+
+static func next_id(stage_id: String) -> String:
+    var index := ORDER.find(stage_id)
+    if index < 0 or index + 1 >= ORDER.size():
+        return ""
+    return ORDER[index + 1]
+
+static func is_unlocked(stage_id: String, cleared: Array) -> bool:
+    var index := ORDER.find(stage_id)
+    if index < 0:
+        return false
+    return index == 0 or cleared.has(ORDER[index - 1])
+
+
+static func clear_rank(stage_id: String, time_sec: float) -> String:
+    if time_sec <= 0.0:
+        return "B"
+    var boss_at := float(stage(stage_id).get("boss_at", 300.0))
+    if time_sec <= boss_at + 60.0:
+        return "S"
+    if time_sec <= boss_at + 180.0:
+        return "A"
+    return "B"
+
+static func rank_color(rank: String) -> Color:
+    match rank:
+        "S": return Color(1.0, 0.82, 0.28)
+        "A": return Color(0.36, 0.94, 0.72)
+        _: return Color(0.62, 0.78, 0.88)
+```
+
+## File: scripts/UpgradeCatalog.gd
+```
+class_name DZUpgradeCatalog
+extends RefCounted
+
+const RARITY_WEIGHT := {"common": 100.0, "rare": 42.0, "epic": 14.0}
+
+const UPGRADES := {
+    "damage": {
+        "title": "HEAVY ROUNDS", "detail": "Damage +18%", "family": "OFFENSE",
+        "rarity": "common", "max_stacks": 5, "mods": {"damage_mult": 1.18}
+    },
+    "rate": {
+        "title": "RAPID FIRE", "detail": "Fire rate +12%", "family": "CADENCE",
+        "rarity": "common", "max_stacks": 5, "mods": {"fire_interval_mult": 0.88}
+    },
+    "multishot": {
+        "title": "SPLIT BARREL", "detail": "+1 projectile", "family": "BARRAGE",
+        "rarity": "rare", "max_stacks": 2, "mods": {"multishot_add": 1}
+    },
+    "pierce": {
+        "title": "AP ROUNDS", "detail": "+1 pierced enemy", "family": "BARRAGE",
+        "rarity": "rare", "max_stacks": 3, "mods": {"pierce_add": 1}
+    },
+    "incendiary": {
+        "title": "INCENDIARY", "detail": "Hits burn for 12% damage/s", "family": "ELEMENTAL",
+        "rarity": "rare", "max_stacks": 2, "mods": {"burn_add": 0.12}
+    },
+    "cryo": {
+        "title": "CRYO COATING", "detail": "Hits slow enemies", "family": "ELEMENTAL",
+        "rarity": "rare", "max_stacks": 2, "mods": {"slow_add": 0.15, "slow_duration_add": 0.4}
+    },
+    "chain": {
+        "title": "ARC CONDUIT", "detail": "+1 chained target", "family": "ELEMENTAL",
+        "rarity": "epic", "max_stacks": 2, "mods": {"chain_add": 1}
+    },
+    "splash": {
+        "title": "FRAG ROUNDS", "detail": "Hits deal 20% splash damage", "family": "BARRAGE",
+        "rarity": "epic", "max_stacks": 2, "mods": {"splash_radius_add": 0.75, "splash_ratio_add": 0.20}
+    },
+    "crit": {
+        "title": "WEAK POINT", "detail": "+6% critical chance", "family": "PRECISION",
+        "rarity": "common", "max_stacks": 4, "mods": {"crit_add": 0.06}
+    },
+    "giant": {
+        "title": "GIANT SLAYER", "detail": "+20% damage to elites and bosses", "family": "OFFENSE",
+        "rarity": "rare", "max_stacks": 2, "mods": {"giant_add": 0.20}
+    },
+    "vitality": {
+        "title": "PLATE CARRIER", "detail": "+25 max HP and heal 25", "family": "SURVIVAL",
+        "rarity": "common", "max_stacks": 4, "mods": {"max_health_add": 25.0}
+    },
+    "fleet": {
+        "title": "LIGHT BOOTS", "detail": "+8% move speed", "family": "MOBILITY",
+        "rarity": "common", "max_stacks": 3, "mods": {"move_mult": 1.08}
+    },
+    "armor": {
+        "title": "HARDENED PLATING", "detail": "Take 8% less damage", "family": "SURVIVAL",
+        "rarity": "rare", "max_stacks": 3, "mods": {"damage_taken_mult": 0.92}
+    },
+    "regen": {
+        "title": "NANO REPAIR", "detail": "Regenerate 1.5 HP/s", "family": "SURVIVAL",
+        "rarity": "rare", "max_stacks": 3, "mods": {"regen_per_second_add": 1.5}
+    },
+    "xp_gain": {
+        "title": "DATA FILTER", "detail": "XP gain +15%", "family": "UTILITY",
+        "rarity": "common", "max_stacks": 3, "mods": {"xp_gain_mult": 1.15}
+    },
+    "magnet": {
+        "title": "SALVAGE MAGNET", "detail": "Pickup range +25%", "family": "UTILITY",
+        "rarity": "common", "max_stacks": 3, "mods": {"xp_magnet_mult": 1.25}
+    },
+    "dash_servo": {
+        "title": "SERVO SPRINT", "detail": "Dash cooldown -15%", "family": "MOBILITY",
+        "rarity": "common", "max_stacks": 3, "mods": {"dash_cooldown_mult": 0.85}
+    },
+    "siphon": {
+        "title": "SALVAGE SIPHON", "detail": "Heal 1 HP per kill", "family": "SURVIVAL",
+        "rarity": "rare", "max_stacks": 3, "mods": {"heal_on_kill_add": 1.0}
+    },
+    "field_medic": {
+        "title": "TRAUMA KIT", "detail": "Medkits heal +30%", "family": "UTILITY",
+        "rarity": "rare", "max_stacks": 2, "mods": {"medkit_heal_mult": 1.30}
+    },
+    "shock_dash": {
+        "title": "SHOCKWAVE DRIVE", "detail": "Dash ends in a stunning blast", "family": "MOBILITY",
+        "rarity": "epic", "max_stacks": 2, "mods": {"dash_shock_damage_add": 16.0, "dash_shock_stun_add": 0.55}
+    },
+    "storm_cyclone": {
+        "title": "CYCLONE BREACH", "detail": "EVOLUTION // AP Rounds + Split Barrel maxed: +2 pierce, +30% damage, +15% projectile speed",
+        "family": "EVOLUTION", "rarity": "epic", "max_stacks": 1, "kind": "evolution",
+        "requires": {"multishot": 2, "pierce": 3},
+        "mods": {"damage_mult": 1.30, "pierce_add": 2, "projectile_speed_mult": 1.15}
+    },
+    "absolute_zero": {
+        "title": "ABSOLUTE ZERO", "detail": "EVOLUTION // Incendiary + Cryo maxed: burning frost bursts, stronger slow and splash",
+        "family": "EVOLUTION", "rarity": "epic", "max_stacks": 1, "kind": "evolution",
+        "requires": {"incendiary": 2, "cryo": 2},
+        "mods": {"burn_add": 0.20, "slow_add": 0.10, "slow_duration_add": 0.6, "splash_ratio_add": 0.15, "splash_radius_add": 0.4}
+    },
+    "arc_breaker": {
+        "title": "ARC BREAKER", "detail": "EVOLUTION // Shockwave Drive + Servo Sprint maxed: dash blast hits harder and recharges faster",
+        "family": "EVOLUTION", "rarity": "epic", "max_stacks": 1, "kind": "evolution",
+        "requires": {"shock_dash": 2, "dash_servo": 3},
+        "mods": {"dash_shock_damage_add": 24.0, "dash_shock_stun_add": 0.4, "dash_cooldown_mult": 0.80}
+    }
+}
+
+static func has_upgrade(id: String) -> bool:
+    return UPGRADES.has(id)
+
+static func entry(id: String) -> Dictionary:
+    if not UPGRADES.has(id):
+        return {}
+    return (UPGRADES[id] as Dictionary).duplicate(true)
+
+static func effective_mods(id: String, affinity: String) -> Dictionary:
+    if not UPGRADES.has(id):
+        return {}
+    var mods: Dictionary = (UPGRADES[id]["mods"] as Dictionary).duplicate(true)
+    if affinity == "" or String(UPGRADES[id]["family"]) != affinity:
+        return mods
+    for key in mods:
+        if key in ["pierce_add", "multishot_add", "chain_add"]:
+            continue
+        var value := float(mods[key])
+        if key == "fire_interval_mult":
+            mods[key] = 1.0 - (1.0 - value) * 1.25
+        elif key.ends_with("_mult"):
+            mods[key] = 1.0 + (value - 1.0) * 1.25
+        else:
+            mods[key] = value * 1.25
+    return mods
+
+static func presentation(id: String, affinity: String) -> Dictionary:
+    var data := entry(id)
+    if data.is_empty():
+        return {}
+    data["id"] = id
+    data["boosted"] = String(data["family"]) == affinity and affinity != ""
+    data["evolution"] = is_evolution(id)
+    return data
+
+static func is_evolution(id: String) -> bool:
+    return String((UPGRADES.get(id, {}) as Dictionary).get("kind", "")) == "evolution"
+
+static func requirements_met(id: String, stacks: Dictionary) -> bool:
+    var data: Dictionary = UPGRADES.get(id, {})
+    var requires: Dictionary = data.get("requires", {})
+    for req in requires:
+        if int(stacks.get(req, 0)) < int(requires[req]):
+            return false
+    return true
+
+static func roll_choices(level: int, rng: RandomNumberGenerator, stacks: Dictionary, affinity: String, count := 3) -> Array:
+    var ids: Array = []
+    var weights: Array[float] = []
+    for id in UPGRADES:
+        var data: Dictionary = UPGRADES[id]
+        if int(stacks.get(id, 0)) >= int(data["max_stacks"]):
+            continue
+        if is_evolution(id):
+            if not requirements_met(id, stacks):
+                continue
+            ids.append(id)
+            weights.append(10000.0)
+            continue
+        var rarity := String(data["rarity"])
+        var weight := float(RARITY_WEIGHT[rarity])
+        if level >= 6:
+            weight *= 1.3 if rarity == "rare" else (1.6 if rarity == "epic" else 1.0)
+        if affinity != "" and String(data["family"]) == affinity:
+            weight *= 1.25
+        ids.append(id)
+        weights.append(weight)
+    var chosen: Array = []
+    while chosen.size() < count and not ids.is_empty():
+        var total := 0.0
+        for weight in weights:
+            total += weight
+        var roll := rng.randf() * total
+        var cursor := 0.0
+        for i in range(ids.size()):
+            cursor += weights[i]
+            if roll <= cursor:
+                chosen.append(ids[i])
+                ids.remove_at(i)
+                weights.remove_at(i)
+                break
+    return chosen
+```
+
+## File: scripts/VisualTheme.gd
+```
+class_name DZVisualTheme
+extends RefCounted
+
+const THEMES := {
+    "quarantine_yard": {
+        "key_color": Color(0.760, 0.880, 0.980), "key_energy": 1.55, "key_rot": Vector3(-56.0, -30.0, 0.0),
+        "fill_color": Color(0.200, 0.520, 0.690), "fill_energy": 0.82, "fill_range": 26.0, "fill_y": 8.0,
+        "rim_l": Color(1.0, 0.604, 0.235), "rim_r": Color(0.310, 0.765, 0.910), "rim_energy": 2.4, "rim_range": 16.0,
+        "ambient": Color(0.150, 0.222, 0.270), "ambient_energy": 0.70,
+        "background": Color(0.012, 0.020, 0.028), "fog_color": Color(0.094, 0.188, 0.227), "fog_density": 0.0085,
+        "sun_sky": Color(0.055, 0.090, 0.125), "sun_horizon": Color(0.145, 0.210, 0.250),
+        "floor_center": Color(0.078, 0.110, 0.133), "floor_perimeter": Color(0.039, 0.063, 0.086),
+        "accent": Color(0.184, 0.820, 1.0), "hazard": Color(1.0, 0.56, 0.16),
+        "post_tint": Color(0.94, 1.0, 1.05), "vignette": 0.24, "grain": 0.025,
+        "motes_color": Color(0.62, 0.78, 0.88, 0.22), "motes_kind": "dust",
+        "puddle_amount": 0.20, "wetness": 0.24
+    },
+    "cinder_foundry": {
+        "key_color": Color(1.0, 0.824, 0.651), "key_energy": 1.55, "key_rot": Vector3(-54.0, -24.0, 0.0),
+        "fill_color": Color(0.541, 0.227, 0.094), "fill_energy": 1.15, "fill_range": 26.0, "fill_y": 8.0,
+        "rim_l": Color(1.0, 0.416, 0.133), "rim_r": Color(1.0, 0.239, 0.110), "rim_energy": 3.0, "rim_range": 16.0,
+        "ambient": Color(0.198, 0.155, 0.126), "ambient_energy": 0.76,
+        "background": Color(0.024, 0.014, 0.010), "fog_color": Color(0.165, 0.086, 0.055), "fog_density": 0.012,
+        "sun_sky": Color(0.070, 0.035, 0.022), "sun_horizon": Color(0.230, 0.095, 0.040),
+        "floor_center": Color(0.118, 0.086, 0.067), "floor_perimeter": Color(0.141, 0.063, 0.039),
+        "accent": Color(1.0, 0.561, 0.161), "hazard": Color(1.0, 0.42, 0.08),
+        "post_tint": Color(1.05, 0.98, 0.90), "vignette": 0.28, "grain": 0.030,
+        "motes_color": Color(1.0, 0.45, 0.16, 0.30), "motes_kind": "embers",
+        "puddle_amount": 0.06, "wetness": 0.12
+    },
+    "reactor_core": {
+        "key_color": Color(0.722, 1.0, 0.878), "key_energy": 1.38, "key_rot": Vector3(-58.0, -22.0, 0.0),
+        "fill_color": Color(0.122, 0.478, 0.345), "fill_energy": 1.10, "fill_range": 26.0, "fill_y": 8.0,
+        "rim_l": Color(0.325, 1.0, 0.659), "rim_r": Color(1.0, 0.310, 0.796), "rim_energy": 2.6, "rim_range": 16.0,
+        "ambient": Color(0.130, 0.206, 0.172), "ambient_energy": 0.72,
+        "background": Color(0.008, 0.022, 0.016), "fog_color": Color(0.063, 0.165, 0.125), "fog_density": 0.014,
+        "sun_sky": Color(0.035, 0.070, 0.055), "sun_horizon": Color(0.080, 0.190, 0.140),
+        "floor_center": Color(0.055, 0.118, 0.086), "floor_perimeter": Color(0.047, 0.141, 0.094),
+        "accent": Color(0.302, 1.0, 0.690), "hazard": Color(0.34, 1.0, 0.60),
+        "post_tint": Color(0.93, 1.04, 0.98), "vignette": 0.26, "grain": 0.028,
+        "motes_color": Color(0.35, 0.95, 0.68, 0.25), "motes_kind": "spores",
+        "puddle_amount": 0.16, "wetness": 0.30
+    },
+    "drowned_relay": {
+        "key_color": Color(0.725, 0.788, 1.0), "key_energy": 1.42, "key_rot": Vector3(-60.0, -26.0, 0.0),
+        "fill_color": Color(0.188, 0.282, 0.659), "fill_energy": 1.05, "fill_range": 26.0, "fill_y": 8.0,
+        "rim_l": Color(0.549, 0.482, 1.0), "rim_r": Color(0.490, 0.910, 1.0), "rim_energy": 2.7, "rim_range": 16.0,
+        "ambient": Color(0.145, 0.169, 0.271), "ambient_energy": 0.70,
+        "background": Color(0.011, 0.016, 0.035), "fog_color": Color(0.071, 0.102, 0.227), "fog_density": 0.015,
+        "sun_sky": Color(0.045, 0.055, 0.110), "sun_horizon": Color(0.100, 0.125, 0.250),
+        "floor_center": Color(0.078, 0.098, 0.188), "floor_perimeter": Color(0.043, 0.059, 0.141),
+        "accent": Color(0.518, 0.580, 1.0), "hazard": Color(0.52, 0.72, 1.0),
+        "post_tint": Color(0.93, 0.97, 1.06), "vignette": 0.30, "grain": 0.032,
+        "motes_color": Color(0.58, 0.66, 1.0, 0.28), "motes_kind": "rain",
+        "puddle_amount": 0.34, "wetness": 0.55
+    }
+}
+
+static func theme(stage_id: String) -> Dictionary:
+    return (THEMES.get(stage_id, THEMES["quarantine_yard"]) as Dictionary).duplicate(true)
 ```
 
 ## File: scripts/WeaponProfiles.gd
@@ -8246,6 +12719,60 @@ static func profile(id: String) -> Dictionary:
     return (PROFILES[key] as Dictionary).duplicate(true)
 ```
 
+## File: scripts/WorkshopCatalog.gd
+```
+class_name DZWorkshopCatalog
+extends RefCounted
+
+const MAX_RANK := 3
+const BASE_COST := 120
+const PLATING_HP_PER_RANK := 8.0
+const BALLISTICS_DAMAGE_PER_RANK := 0.04
+const SALVAGE_SCRAP_PER_RANK := 0.10
+
+const UPGRADES := {
+    "plating": {
+        "title": "BULWARK PLATING",
+        "detail": "+8 max health per rank",
+        "accent": Color(0.36, 0.86, 1.0)
+    },
+    "ballistics": {
+        "title": "MATCH-GRADE BALLISTICS",
+        "detail": "+4% weapon damage per rank",
+        "accent": Color(1.0, 0.66, 0.24)
+    },
+    "salvage": {
+        "title": "SALVAGE PROTOCOL",
+        "detail": "+10% scrap earned per rank",
+        "accent": Color(0.46, 0.95, 0.62)
+    }
+}
+
+static func ids() -> Array:
+    return UPGRADES.keys()
+
+static func has_upgrade(id: String) -> bool:
+    return UPGRADES.has(id)
+
+static func entry(id: String) -> Dictionary:
+    return (UPGRADES.get(id, {}) as Dictionary).duplicate(true)
+
+static func cost(rank: int) -> int:
+    return BASE_COST * (clampi(rank, 0, MAX_RANK) + 1)
+
+static func effect_text(id: String, rank: int) -> String:
+    var clamped := clampi(rank, 0, MAX_RANK)
+    match id:
+        "plating":
+            return "+%d MAX HP" % int(PLATING_HP_PER_RANK * float(clamped))
+        "ballistics":
+            return "+%d%% WEAPON DAMAGE" % int(round(BALLISTICS_DAMAGE_PER_RANK * 100.0 * float(clamped)))
+        "salvage":
+            return "+%d%% RUN SCRAP" % int(round(SALVAGE_SCRAP_PER_RANK * 100.0 * float(clamped)))
+        _:
+            return ""
+```
+
 ## File: scripts/XpOrb.gd
 ```
 class_name DZXpOrb
@@ -8289,12 +12816,40 @@ func _ready() -> void:
     add_to_group("xp_orbs")
     value_tier = tier_for_amount(amount)
     visual_tier_scale = 2.0 if value_tier == "boss" else (1.32 if value_tier == "elite" else 1.0)
-    orb_visual = MeshInstance3D.new()
-    orb_visual.name = "XpOrbVisual"
-    orb_visual.mesh = _orb_mesh()
-    orb_visual.material_override = _orb_material(value_tier)
-    orb_visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    add_child(orb_visual)
+    var authored := DZAssetLibrary.xp_orb()
+    if authored != null:
+        var core_node := authored.find_child("XpOrbVisual", true, false) as MeshInstance3D
+        if core_node == null:
+            for candidate in authored.find_children("*", "MeshInstance3D", true, false):
+                core_node = candidate as MeshInstance3D
+                break
+        if core_node != null:
+            for node in authored.find_children("*", "", true, false):
+                node.owner = null
+            var frames: Array[MeshInstance3D] = []
+            for candidate in authored.find_children("*", "MeshInstance3D", true, false):
+                var mi := candidate as MeshInstance3D
+                if mi != null and mi != core_node:
+                    frames.append(mi)
+            for frame in frames:
+                frame.get_parent().remove_child(frame)
+            core_node.get_parent().remove_child(core_node)
+            core_node.name = "XpOrbVisual"
+            core_node.material_override = _orb_material(value_tier)
+            core_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            add_child(core_node)
+            orb_visual = core_node
+            for frame in frames:
+                frame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+                orb_visual.add_child(frame)
+        authored.queue_free()
+    if orb_visual == null:
+        orb_visual = MeshInstance3D.new()
+        orb_visual.name = "XpOrbVisual"
+        orb_visual.mesh = _orb_mesh()
+        orb_visual.material_override = _orb_material(value_tier)
+        orb_visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        add_child(orb_visual)
 
     halo_visual = MeshInstance3D.new()
     halo_visual.name = "XpOrbHalo"
@@ -8389,8 +12944,11 @@ func _process(delta: float) -> void:
     var flat_target := target.global_position
     flat_target.y = global_position.y
     var distance := global_position.distance_to(flat_target)
+    var magnet_radius := MAGNET_RADIUS
+    if target.has_method("xp_magnet_radius"):
+        magnet_radius = float(target.xp_magnet_radius())
     var forced_magnet := age >= FORCED_MAGNET_AGE
-    var magnetized := distance < MAGNET_RADIUS or forced_magnet
+    var magnetized := distance < magnet_radius or forced_magnet
     if halo_visual != null:
         var halo_pulse := 0.86 + (0.5 + 0.5 * sin(age * 7.2)) * 0.14
         var magnet_boost := 1.34 if magnetized else 1.0
@@ -8415,7 +12973,7 @@ func _initialize() -> void:
 
     var required_project := [
         'config/name="Deadline: Zero"',
-        'window/handheld/orientation=4',
+        'window/handheld/orientation=5',
         'renderer/rendering_method="mobile"'
     ]
     for token in required_project:
@@ -8444,6 +13002,7 @@ func _initialize() -> void:
         'launcher_icons/adaptive_foreground_432x432="res://assets/ui/deadline_zero_adaptive_foreground.svg"',
         'launcher_icons/adaptive_background_432x432="res://assets/ui/deadline_zero_adaptive_background.svg"',
         'launcher_icons/adaptive_monochrome_432x432="res://assets/ui/deadline_zero_adaptive_monochrome.svg"',
+        'permissions/custom_permissions=PackedStringArray("android.permission.VIBRATE")',
         'user_data_backup/allow=false'
     ]
     for token in required_release:
@@ -8698,8 +13257,8 @@ func _run_capture() -> void:
 
     var width := image.get_width()
     var height := image.get_height()
-    if width <= height or width < 640 or height < 360:
-        push_error("Archetype roster must be landscape and at least 640x360, got %dx%d" % [width, height])
+    if width >= height or width < 360 or height < 640:
+        push_error("Archetype roster must be portrait and at least 360x640, got %dx%d" % [width, height])
         quit(1)
         return
 
@@ -9332,54 +13891,100 @@ const EXPECTED := [
     "res://assets/audio/authored/ui_level_up.wav",
     "res://assets/audio/authored/ui_upgrade_confirm.wav",
     "res://assets/audio/authored/ui_pause_toggle.wav",
-    "res://assets/audio/authored/ui_game_over.wav"
+    "res://assets/audio/authored/ui_game_over.wav",
+    "res://assets/audio/authored/ui_dash.wav",
+    "res://assets/audio/authored/ui_medkit.wav",
+    "res://assets/audio/authored/ui_chain.wav",
+    "res://assets/audio/authored/ui_hazard_warning.wav",
+    "res://assets/audio/authored/ui_hazard_blast.wav",
+    "res://assets/audio/authored/ui_surge.wav",
+    "res://assets/audio/authored/ambience_quarantine_yard.wav",
+    "res://assets/audio/authored/ambience_cinder_foundry.wav",
+    "res://assets/audio/authored/ambience_reactor_core.wav",
+    "res://assets/audio/authored/ambience_drowned_relay.wav",
+    "res://assets/audio/authored/boss_slam.wav",
+    "res://assets/audio/authored/enemy_charge.wav",
+    "res://assets/audio/authored/ui_hit_player.wav",
+    "res://assets/audio/authored/ui_xp_collect.wav",
+    "res://assets/audio/authored/enemy_growl.wav",
+    "res://assets/audio/authored/boss_roar.wav",
+    "res://assets/audio/authored/ui_sector_clear.wav"
 ]
+
+func _fail(message: String) -> void:
+    push_error(message)
+    quit(1)
+
+func _check_stream(path: String) -> AudioStream:
+    if not ResourceLoader.exists(path):
+        _fail("Missing generated authored audio asset: %s" % path)
+        return null
+    var stream := load(path) as AudioStream
+    if stream == null or stream.get_length() <= 0.10:
+        _fail("Invalid generated authored audio stream: %s" % path)
+        return null
+    if stream is AudioStreamWAV:
+        if (stream as AudioStreamWAV).mix_rate != 48000:
+            _fail("Authored audio must be 48 kHz: %s" % path)
+            return null
+    return stream
 
 func _init() -> void:
     for path in EXPECTED:
-        if not ResourceLoader.exists(path):
-            push_error("Missing generated authored audio asset: %s" % path)
-            quit(1)
-            return
-        var stream := load(path) as AudioStream
-        if stream == null or stream.get_length() <= 0.10:
-            push_error("Invalid generated authored audio stream: %s" % path)
-            quit(1)
+        if _check_stream(path) == null:
             return
 
     var music := DZCombatAudio.run_music_stream()
-    if music == null or music.get_length() < 11.5:
-        push_error("Authored run music is missing or too short")
-        quit(1)
+    if music == null or absf(music.get_length() - 40.0) > 0.05:
+        _fail("Authored run music is missing or not 40 s")
         return
     if music is AudioStreamWAV and (music as AudioStreamWAV).loop_mode != AudioStreamWAV.LOOP_FORWARD:
-        push_error("Authored run music is not configured for forward looping")
-        quit(1)
+        _fail("Authored run music is not configured for forward looping")
         return
 
     var pressure := DZCombatAudio.pressure_music_stream()
-    if pressure == null or pressure.get_length() < 11.5:
-        push_error("Authored pressure music is missing or too short")
-        quit(1)
+    if pressure == null or absf(pressure.get_length() - 40.0) > 0.05:
+        _fail("Authored pressure music is missing or not 40 s")
+        return
+    if pressure is AudioStreamWAV and (pressure as AudioStreamWAV).loop_mode != AudioStreamWAV.LOOP_FORWARD:
+        _fail("Authored pressure music is not configured for forward looping")
         return
 
-    for key in ["level_up", "upgrade_confirm", "pause_toggle", "game_over"]:
+    for key in ["level_up", "upgrade_confirm", "pause_toggle", "game_over", "dash", "medkit", "chain", "hazard_warning", "hazard_blast", "surge", "xp_collect"]:
         var cue := DZCombatAudio.ui_stream(key)
         if cue == null or cue.get_length() < 0.14:
-            push_error("Authored UI/progression cue is missing or too short: %s" % key)
-            quit(1)
+            _fail("Authored UI/progression cue is missing or too short: %s" % key)
             return
 
     var boss := DZCombatAudio.boss_stinger()
     if boss == null or boss.get_length() < 2.0:
-        push_error("Authored boss stinger is missing or too short")
-        quit(1)
+        _fail("Authored boss stinger is missing or too short")
         return
 
+    for sector in ["quarantine_yard", "cinder_foundry", "reactor_core", "drowned_relay"]:
+        var ambience := DZCombatAudio.ambience_stream(sector)
+        if ambience == null or absf(ambience.get_length() - 24.0) > 0.05:
+            _fail("Authored sector ambience is missing or not 24 s: %s" % sector)
+            return
+        if ambience is AudioStreamWAV and (ambience as AudioStreamWAV).loop_mode != AudioStreamWAV.LOOP_FORWARD:
+            _fail("Authored sector ambience is not configured for forward looping: %s" % sector)
+            return
+
+    for key in ["boss_slam", "enemy_charge", "ui_hit_player", "ui_xp_collect", "enemy_growl", "boss_roar", "ui_sector_clear"]:
+        var extra := DZCombatAudio.extra_stream(key)
+        if extra == null or extra.get_length() < 0.2:
+            _fail("Authored extra gameplay cue is missing or too short: %s" % key)
+            return
+
     var readme := FileAccess.get_file_as_string("res://assets/audio/authored/README.md")
-    if not readme.contains("No third-party samples") or not readme.contains("20261004"):
-        push_error("Authored audio provenance contract is incomplete")
-        quit(1)
+    if not readme.contains("CC0-1.0") or not readme.contains("Kenney") or not readme.contains("20261220"):
+        _fail("Authored audio provenance contract is incomplete")
+        return
+    if readme.contains("No third-party samples"):
+        _fail("Authored audio README still claims no third-party samples")
+        return
+    if not readme.contains("-16 LUFS") or not readme.contains("-1 dBTP"):
+        _fail("Authored audio README missing mastering targets")
         return
 
     print("Deadline Zero generated authored audio assets: OK")
@@ -9692,8 +14297,8 @@ func _run_capture() -> void:
 
     var width := image.get_width()
     var height := image.get_height()
-    if width <= height or width < 1280 or height < 720:
-        push_error("Boss capture must be landscape and at least 1280x720, got %dx%d" % [width, height])
+    if width >= height or width < 720 or height < 1280:
+        push_error("Boss capture must be portrait and at least 720x1280, got %dx%d" % [width, height])
         quit(1)
         return
 
@@ -9876,6 +14481,70 @@ func _initialize() -> void:
         quit(1)
         return
 
+    var default_phase1_speed := phase1_speed
+    var default_phase1_damage := phase1_damage
+    var variant_colors := {}
+    var variant_required_nodes := {
+        "quarantine_yard": ["SigilHalo", "SigilGlow"],
+        "cinder_foundry": ["SigilChimney", "SigilGlow"],
+        "reactor_core": ["SigilCoilCage", "SigilGlow"],
+        "drowned_relay": ["SigilFins", "SigilOrbs", "SigilGlow"]
+    }
+    for variant_id in variant_required_nodes.keys():
+        var variant_boss := ENEMY_SCRIPT.new()
+        variant_boss.configure("boss", 1.0, target, String(variant_id))
+        variant_boss.process_mode = Node.PROCESS_MODE_DISABLED
+        variant_boss.spawn_secondary_fx = false
+        root.add_child(variant_boss)
+        await process_frame
+        if variant_boss.boss_aura_inner_material == null:
+            push_error("Boss variant %s has no phase aura" % variant_id)
+            quit(1)
+            return
+        var color_key := variant_boss.boss_aura_inner_material.emission.to_html()
+        if variant_colors.has(color_key):
+            push_error("Boss variants %s and %s share the same phase-I aura color" % [variant_colors[color_key], variant_id])
+            quit(1)
+            return
+        variant_colors[color_key] = String(variant_id)
+        if String(variant_id) == "cinder_foundry":
+            if variant_boss.contact_damage <= default_phase1_damage or variant_boss._boss_slam_cooldown() >= 4.1:
+                push_error("Forge Tyrant variant did not trade speed for heavier, faster slams")
+                quit(1)
+                return
+        elif String(variant_id) == "reactor_core":
+            if variant_boss.move_speed <= default_phase1_speed:
+                push_error("Zero Core variant did not gain chase speed")
+                quit(1)
+                return
+            variant_boss.health = variant_boss.max_health * 0.60
+            variant_boss._update_boss_phase()
+            if variant_boss._boss_aftershock_count() < 2:
+                push_error("Zero Core variant did not add an extra phase-II aftershock")
+                quit(1)
+                return
+        elif String(variant_id) == "drowned_relay":
+            if variant_boss.move_speed <= default_phase1_speed:
+                push_error("Abyssal Warden variant did not gain chase speed")
+                quit(1)
+                return
+            variant_boss.health = variant_boss.max_health * 0.25
+            variant_boss._update_boss_phase()
+            if variant_boss._boss_aftershock_count() < 3:
+                push_error("Abyssal Warden variant did not add a third phase-III aftershock")
+                quit(1)
+                return
+        for node_name in variant_required_nodes[variant_id]:
+            if variant_boss.get_node_or_null(String(node_name)) == null:
+                push_error("Boss variant %s is missing %s" % [variant_id, node_name])
+                quit(1)
+                return
+        if variant_id != "cinder_foundry" and variant_boss.get_node_or_null("BossVariantForgeVentL") != null:
+            push_error("Non-forge boss unexpectedly carries forge vents")
+            quit(1)
+            return
+        variant_boss.queue_free()
+
     print("Deadline Zero boss phase runtime: OK")
     quit(0)
 ```
@@ -9890,11 +14559,11 @@ func _init() -> void:
         ["BOSS_REVEAL_DURATION := 1.15", "Boss reveal duration contract regressed"],
         ["BOSS_REVEAL_FOCUS := 0.58", "Boss reveal focus contract regressed"],
         ["BOSS_REVEAL_FOV_DELTA := 5.5", "Boss reveal FOV delta contract regressed"],
-        ["CAMERA_BASE_HEIGHT := 12.0", "Base camera height contract regressed"],
-        ["CAMERA_BASE_TRAIL := 8.55", "Base camera trail contract regressed"],
-        ["CAMERA_BASE_FOV := 45.0", "Base camera FOV contract regressed"],
-        ["CAMERA_REVEAL_HEIGHT := 14.0", "Boss reveal camera height contract regressed"],
-        ["CAMERA_REVEAL_TRAIL := 10.4", "Boss reveal camera trail contract regressed"],
+        ["CAMERA_BASE_HEIGHT := 19.0", "Base camera height contract regressed"],
+        ["CAMERA_BASE_TRAIL := 14.0", "Base camera trail contract regressed"],
+        ["CAMERA_BASE_FOV := 60.0", "Base camera FOV contract regressed"],
+        ["CAMERA_REVEAL_HEIGHT := 21.0", "Boss reveal camera height contract regressed"],
+        ["CAMERA_REVEAL_TRAIL := 15.5", "Boss reveal camera trail contract regressed"],
         ["boss_reveal_target = enemy", "Boss spawn no longer arms reveal target"],
         ["target_fov = CAMERA_BASE_FOV + BOSS_REVEAL_FOV_DELTA * envelope", "Boss reveal no longer widens field of view"],
         ["camera.look_at(camera_focus_position, Vector3.UP)", "Smoothed camera focus contract is missing"],
@@ -10099,6 +14768,8 @@ func _init() -> void:
         assert(routed == authored)
         assert(routed.get_length() > 0.15)
         assert(routed.get_length() < 0.60)
+        if routed is AudioStreamWAV:
+            assert((routed as AudioStreamWAV).mix_rate == 48000)
 
     var impact_cases := [
         [false, false, false],
@@ -10114,6 +14785,8 @@ func _init() -> void:
         assert(routed == authored)
         assert(routed.get_length() > 0.12)
         assert(routed.get_length() < 0.75)
+        if routed is AudioStreamWAV:
+            assert((routed as AudioStreamWAV).mix_rate == 48000)
         impact_lengths.append(routed.get_length())
 
     assert(impact_lengths[0] < impact_lengths[1])
@@ -10126,18 +14799,51 @@ func _init() -> void:
 
     var music := DZCombatAudio.run_music_stream()
     assert(music != null)
+    assert(absf(music.get_length() - 40.0) <= 0.05)
     assert(music.get_length() >= 11.5)
     if music is AudioStreamWAV:
         assert((music as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD)
+        assert((music as AudioStreamWAV).mix_rate == 48000)
 
     var pressure_music := DZCombatAudio.pressure_music_stream()
     assert(pressure_music != null)
+    assert(absf(pressure_music.get_length() - 40.0) <= 0.05)
     assert(pressure_music.get_length() >= 11.5)
 
-    for key in ["level_up", "upgrade_confirm", "pause_toggle", "game_over"]:
+    for key in ["level_up", "upgrade_confirm", "pause_toggle", "game_over", "dash", "medkit", "chain", "hazard_warning", "hazard_blast", "surge", "xp_collect"]:
         var cue := DZCombatAudio.ui_stream(key)
         assert(cue != null)
         assert(cue.get_length() >= 0.14)
+
+    for sector in ["quarantine_yard", "cinder_foundry", "reactor_core", "drowned_relay"]:
+        var ambience := DZCombatAudio.ambience_stream(sector)
+        assert(ambience != null)
+        assert(absf(ambience.get_length() - 24.0) <= 0.05)
+        if ambience is AudioStreamWAV:
+            assert((ambience as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD)
+            assert((ambience as AudioStreamWAV).mix_rate == 48000)
+
+    for key in ["boss_slam", "enemy_charge", "ui_hit_player", "ui_xp_collect", "enemy_growl", "boss_roar", "ui_sector_clear"]:
+        var extra := DZCombatAudio.extra_stream(key)
+        assert(extra != null)
+        assert(extra.get_length() > 0.2)
+        if extra is AudioStreamWAV:
+            assert((extra as AudioStreamWAV).mix_rate == 48000)
+    assert(DZCombatAudio.extra_stream("missing") == null)
+
+    var mix_script := load("res://scripts/AudioMix.gd")
+    assert(mix_script != null)
+    assert(mix_script.has_method("ensure_buses"))
+    var bus_count := AudioServer.bus_count
+    mix_script.call("ensure_buses")
+    assert(AudioServer.bus_count == bus_count)
+    for bus_name in ["Master", "Music", "SFX", "UI", "Impacts"]:
+        var bus_index := AudioServer.get_bus_index(bus_name)
+        assert(bus_index >= 0)
+    assert(AudioServer.get_bus_effect_count(AudioServer.get_bus_index("Master")) >= 1)
+    assert(AudioServer.get_bus_effect_count(AudioServer.get_bus_index("SFX")) >= 1)
+    assert(AudioServer.get_bus_effect_count(AudioServer.get_bus_index("UI")) >= 1)
+    assert(AudioServer.get_bus_effect_count(AudioServer.get_bus_index("Impacts")) >= 1)
 
     var player_source := FileAccess.get_file_as_string("res://scripts/Player.gd")
     var main_source := FileAccess.get_file_as_string("res://scripts/Main.gd")
@@ -10667,8 +15373,8 @@ func _capture() -> void:
         quit(1)
         return
     var image := texture.get_image()
-    if image == null or image.is_empty() or image.get_width() < 1280 or image.get_height() < 720:
-        push_error("Elemental visual QA did not produce a valid 1280x720 capture")
+    if image == null or image.is_empty() or image.get_width() < 720 or image.get_height() < 1280:
+        push_error("Elemental visual QA did not produce a valid 720x1280 capture")
         quit(1)
         return
 
@@ -11197,8 +15903,9 @@ func _initialize() -> void:
         shadow_radii[kind] = shadow_mesh.size.x * 0.5
         if kind == "runner":
             var blade := enemy.get_node_or_null("RunnerBladeL") as MeshInstance3D
-            var blade_mesh := blade.mesh as BoxMesh if blade != null else null
-            if blade_mesh == null or blade_mesh.size.z < 0.35 or absf(blade.position.x) < 0.40:
+            var blade_mesh := blade.mesh if blade != null else null
+            var blade_bounds := blade_mesh.get_aabb() if blade_mesh != null else AABB()
+            if blade_mesh == null or blade_bounds.size.z < 0.35 or absf(blade.position.x) < 0.40:
                 push_error("Runner signature must remain wide and readable in top-down projection")
                 quit(1)
                 return
@@ -11217,9 +15924,10 @@ func _initialize() -> void:
                 return
         if kind == "boss":
             var wing := enemy.get_node_or_null("BossWingL") as MeshInstance3D
-            var wing_mesh := wing.mesh as BoxMesh if wing != null else null
+            var wing_mesh := wing.mesh if wing != null else null
+            var wing_bounds := wing_mesh.get_aabb() if wing_mesh != null else AABB()
             var boss_visual := enemy.get_node_or_null("Visual") as Node3D
-            if wing_mesh == null or wing_mesh.size.z < 0.68 or absf(wing.position.x) < 0.80:
+            if wing_mesh == null or wing_bounds.size.z < 0.68 or absf(wing.position.x) < 0.80:
                 push_error("Boss signature must remain broad and dominant in top-down projection")
                 quit(1)
                 return
@@ -11340,7 +16048,18 @@ func _initialize() -> void:
         push_error("Shared opaque zombie shader lost per-instance ballistic skin feedback")
         quit(1)
         return
-    runner_a._play_hit_reaction(true, false)
+    var skin_shader := _first_graded_enemy_material(dying_visual).shader
+    if not skin_shader.code.contains("instance uniform vec3 hit_world_position") or not skin_shader.code.contains("INV_VIEW_MATRIX"):
+        push_error("Real rigged zombie hit light must localize to the 3D swept impact point")
+        quit(1)
+        return
+    var contact_world := runner_a.global_position + Vector3(0.20, 0.75, -0.28)
+    runner_a._play_hit_reaction(true, false, contact_world)
+    var stored_impact: Vector3 = dying_mesh.get_instance_shader_parameter("hit_world_position")
+    if stored_impact.distance_to(contact_world) > 0.001:
+        push_error("Skinned GLTF shader lost independent world-space ballistic contact")
+        quit(1)
+        return
     var impact_skin_flash := float(dying_mesh.get_instance_shader_parameter("hit_skin_flash"))
     var untouched_skin_flash := float(living_mesh.get_instance_shader_parameter("hit_skin_flash"))
     if impact_skin_flash < 1.0 or absf(untouched_skin_flash) > 0.001:
@@ -11500,567 +16219,165 @@ func _initialize() -> void:
     await process_frame
     await process_frame
 
-    var floor := scene.get_node_or_null("QuarantineFloor")
-    var env := scene.get_node_or_null("QuarantineEnvironment")
-    var fill := scene.get_node_or_null("ContainmentFill")
-    if floor == null or env == null or fill == null:
-        push_error("Authored quarantine environment anchors are missing")
-        quit(1)
-        return
-
-    if not floor is MeshInstance3D:
-        push_error("Quarantine floor is not a mesh")
-        quit(1)
-        return
-    var floor_mesh := floor as MeshInstance3D
-    if not floor_mesh.material_override is ShaderMaterial:
-        push_error("Quarantine floor lost its procedural industrial material")
-        quit(1)
-        return
-    var floor_shader := (floor_mesh.material_override as ShaderMaterial).shader
-    if floor_shader == null or not floor_shader.code.contains("panel_variation") or not floor_shader.code.contains("micro_variation") or not floor_shader.code.contains("macro_variation") or not floor_shader.code.contains("perimeter_heat"):
-        push_error("Quarantine floor procedural surface hierarchy regressed")
-        quit(1)
-        return
-    var world_environment := env as WorldEnvironment
-    if world_environment.environment == null or not world_environment.environment.adjustment_enabled:
-        push_error("Quarantine environment lost lightweight cinematic color grading")
-        quit(1)
-        return
-    if world_environment.environment.adjustment_contrast < 1.06 or world_environment.environment.adjustment_saturation < 1.04:
-        push_error("Quarantine environment color grading is too flat for premium combat readability")
-        quit(1)
-        return
-
-    # Inspect the actual scene's graded PBR light rig, not an offline concept:
-    # the 720p rendered frame needs visible imported zombie/survivor texture
-    # detail while maintaining low-cost shadow budget and dark arena identity.
+    var floor := scene.get_node_or_null("QuarantineFloor") as MeshInstance3D
+    var env := scene.get_node_or_null("QuarantineEnvironment") as WorldEnvironment
     var key_light := scene.get_node_or_null("ColdKeyLight") as DirectionalLight3D
-    var staging_camera := scene.camera as Camera3D
-    var graded_environment := world_environment.environment
-    if key_light == null or not key_light.shadow_enabled:
-        push_error("Quarantine lost its single authored directional character shadow key")
+    var fill := scene.get_node_or_null("ContainmentFill") as OmniLight3D
+    if floor == null or env == null or key_light == null or fill == null:
+        push_error("Production environment anchors are missing")
         quit(1)
         return
-    if graded_environment.ambient_light_energy < 0.84 or graded_environment.ambient_light_energy > 1.00:
-        push_error("3D actors must receive bounded diffuse bounce for mobile readability")
+    if not floor.material_override is ShaderMaterial:
+        push_error("Quarantine floor lost its authored PBR shader")
         quit(1)
         return
-    if key_light.light_energy < 1.35 or key_light.light_energy > 1.60:
-        push_error("Authored actor key intensity escaped bounded night-scene contrast")
-        quit(1)
-        return
-    if staging_camera == null or staging_camera.fov < 44.0 or staging_camera.fov > 46.0:
-        push_error("Phone-scale camera framing is not keeping imported 3D actors readable")
-        quit(1)
-        return
-
-    if floor_mesh.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+    var floor_shader := (floor.material_override as ShaderMaterial).shader
+    for token in ["panel_variation", "micro_variation", "macro_variation", "perimeter_heat", "asphalt_albedo", "asphalt_normal"]:
+        if floor_shader == null or not floor_shader.code.contains(token):
+            push_error("Quarantine floor PBR shader missing token: %s" % token)
+            quit(1)
+            return
+    if floor.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
         push_error("Broad quarantine floor must not waste shadow-caster budget")
         quit(1)
         return
-
-    var ambient_motes := scene.get_node_or_null("AmbientMotes") as GPUParticles3D
-    if ambient_motes == null:
-        push_error("Quarantine arena lost subtle atmospheric depth motes")
+    var environment := env.environment
+    if environment == null or not environment.adjustment_enabled or environment.adjustment_contrast < 1.04:
+        push_error("Quarantine environment lost its cinematic color grading")
         quit(1)
         return
-    if ambient_motes.amount > 32 or ambient_motes.lifetime > 6.0:
-        push_error("Ambient motes exceeded mobile-safe particle budget")
+    if not key_light.shadow_enabled:
+        push_error("Quarantine lost its directional character shadow key")
+        quit(1)
+        return
+    if environment.ambient_light_energy < 0.62 or environment.ambient_light_energy > 1.0:
+        push_error("Ambient energy escaped bounded night-scene range")
+        quit(1)
+        return
+    var staging_camera := scene.camera as Camera3D
+    if staging_camera == null or staging_camera.fov < 55.0 or staging_camera.fov > 65.0:
+        push_error("Phone-scale camera framing is not keeping actors readable")
+        quit(1)
+        return
+    var ambient_motes := scene.get_node_or_null("AmbientMotes") as GPUParticles3D
+    if ambient_motes == null or ambient_motes.amount > 32 or ambient_motes.lifetime > 6.0:
+        push_error("Ambient motes missing or over mobile budget")
         quit(1)
         return
     if ambient_motes.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
-        push_error("Ambient motes must never cast dynamic shadows")
-        quit(1)
-        return
-    if not ambient_motes.draw_pass_1 is QuadMesh:
-        push_error("Ambient motes must remain one lightweight billboard draw pass")
+        push_error("Ambient motes must not cast shadows")
         quit(1)
         return
 
-    var barrier_count := 0
-    var lane_count := 0
-    var arena_boundary_count := 0
-    var arena_boundary_shadow_violations := 0
-    var beacon_count := 0
-    var floor_plate_count := 0
-    var floor_plate_accent_count := 0
-    var dark_floor_plate_count := 0
-    var floor_seam_count := 0
-    var floor_wear_count := 0
-    var floor_chip_count := 0
-    var containment_ring_count := 0
-    var street_light_count := 0
-    var street_light_pool_count := 0
-    var graded_street_light_meshes := 0
-    var graded_street_light_optics := 0
-    var offscreen_authored_street_light_count := 0
-    var quarantine_mast_count := 0
-    var quarantine_mast_lamp_count := 0
-    var graded_barrier_meshes := 0
-    var hazard_strip_count := 0
-    var service_pylon_count := 0
-    var service_grate_count := 0
-    var inspection_panel_count := 0
-    var inspection_service_stripe_count := 0
-    var service_grate_mesh_count := 0
-    var oversized_barrier_count := 0
-    var perimeter_bulkhead_count := 0
-    var bulkhead_hazard_stripe_count := 0
-    var bulkhead_signal_count := 0
-    var arena_light_pool_count := 0
-    var arena_light_pool_violations := 0
-    var authored_floor_decal_count := 0
-    var authored_floor_decal_violations := 0
-    var authored_floor_decal_materials := {}
-    var utility_counts := {}
-    var utility_shadow_casters := 0
-    var utility_shadow_violations := 0
-    var utility_mesh_count := 0
-    var utility_materials := {}
-    var utility_light_lenses := 0
-    var reactor_count := 0
-    var reactor_mesh_count := 0
-    var reactor_textured_count := 0
-    var reactor_emissive_lenses := 0
-    var reactor_finishes := {}
-    var reactor_shared_materials := {}
-    var reactor_shadow_violations := 0
-    var reactor_placement_violations := 0
-    var utility_textured_parts := 0
-    var utility_normal_parts := 0
-    var utility_arm_parts := 0
+    var landmarks := get_nodes_in_group("sector_landmarks")
+    if landmarks.size() != 4:
+        push_error("Expected 4 authored corridor landmarks, got %d" % landmarks.size())
+        quit(1)
+        return
+    var glow_materials := {}
+    for landmark in landmarks:
+        var root := landmark as Node3D
+        if root == null:
+            push_error("Landmark is not a Node3D")
+            quit(1)
+            return
+        var meshes := root.find_children("*", "MeshInstance3D", true, false)
+        if meshes.size() < 4:
+            push_error("Landmark %s lost its authored hard-surface detail" % root.name)
+            quit(1)
+            return
+        var found_glow := false
+        for mesh_node in meshes:
+            var mesh := mesh_node as MeshInstance3D
+            if mesh == null or mesh.mesh == null:
+                push_error("Landmark mesh is empty in %s" % root.name)
+                quit(1)
+                return
+            if mesh.material_override != null:
+                push_error("Landmark materials were flattened in %s" % root.name)
+                quit(1)
+                return
+            if mesh.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+                push_error("Landmark fixture should remain outside shadow budget: %s" % mesh.name)
+                quit(1)
+                return
+            for surf in range(mesh.mesh.get_surface_count()):
+                var mat := mesh.get_surface_override_material(surf) as StandardMaterial3D
+                if mat == null:
+                    push_error("Landmark surface missing shared PBR material in %s" % root.name)
+                    quit(1)
+                    return
+                if mat.emission_enabled and mat.emission_energy_multiplier > 0.5:
+                    glow_materials[mat.get_instance_id()] = true
+                    found_glow = true
+        if not found_glow:
+            push_error("Landmark %s lost its emissive focal hook" % root.name)
+            quit(1)
+            return
+    if glow_materials.is_empty():
+        push_error("No shared landmark glow material registered")
+        quit(1)
+        return
+
+    var counts := {}
     for child in scene.get_children():
-        if child.name.begins_with("AuthoredBarrier_"):
-            barrier_count += 1
-            if child.scale.x > 0.40 or Vector2(child.position.x, child.position.z).length() < 24.0:
-                oversized_barrier_count += 1
-            var barrier_meshes: Array[MeshInstance3D] = []
-            if child is MeshInstance3D:
-                barrier_meshes.append(child as MeshInstance3D)
-            for mesh_node in child.find_children("*", "MeshInstance3D", true, false):
-                barrier_meshes.append(mesh_node as MeshInstance3D)
-            for mesh_instance in barrier_meshes:
-                if mesh_instance == null or mesh_instance.mesh == null or mesh_instance.material_override != null:
-                    continue
-                for surface_index in range(mesh_instance.mesh.get_surface_count()):
-                    var source := mesh_instance.mesh.surface_get_material(surface_index) as BaseMaterial3D
-                    var material := mesh_instance.get_surface_override_material(surface_index) as BaseMaterial3D
-                    if source != null and source.albedo_texture != null and material != null:
-                        if material.albedo_texture == source.albedo_texture and material.roughness >= 0.84 and material.metallic >= 0.34:
-                            graded_barrier_meshes += 1
-            hazard_strip_count += int(child.find_child("BarrierHazardFront", true, false) != null)
-            hazard_strip_count += int(child.find_child("BarrierHazardRear", true, false) != null)
-        elif child.name.begins_with("AuthoredUtility_"):
-            # Inspect the actual imported Blender GLB parts and shared PBR
-            # material instances, not only scene-construction source text.
-            var kind := String(child.name).split("_")[1]
-            utility_counts[kind] = int(utility_counts.get(kind, 0)) + 1
-            if not child.is_in_group("environment_utility_props"):
-                push_error("Authored industrial fixture escaped environment group")
-                quit(1)
-                return
-            var parts := child.find_children("*", "MeshInstance3D", true, false)
-            if parts.size() < 4:
-                push_error("Imported industrial fixture lacks authored bevels/fasteners: %s" % kind)
-                quit(1)
-                return
-            for part in parts:
-                var mesh := part as MeshInstance3D
-                if mesh == null or mesh.mesh == null or mesh.mesh.get_surface_count() == 0:
-                    utility_shadow_violations += 1
-                    continue
-                utility_mesh_count += 1
-                if mesh.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
-                    utility_shadow_casters += 1
-                    if kind != "cabinet" or mesh.name != "CabinetBody":
-                        utility_shadow_violations += 1
-                for surf in range(mesh.mesh.get_surface_count()):
-                    var material := mesh.get_surface_override_material(surf) as StandardMaterial3D
-                    if material == null or mesh.material_override != null:
-                        push_error("Blender GLB utility mesh lost its shared authored PBR surface: %s" % kind)
-                        quit(1)
-                        return
-                    utility_materials[material.get_instance_id()] = true
-                    if material.albedo_texture != null:
-                        utility_textured_parts += 1
-                        if material.normal_enabled and material.normal_texture != null:
-                            utility_normal_parts += 1
-                        if material.ao_enabled and material.ao_texture != null and (
-                            material.roughness_texture == material.ao_texture
-                            and material.metallic_texture == material.ao_texture
-                            and material.ao_texture_channel == BaseMaterial3D.TEXTURE_CHANNEL_RED
-                            and material.roughness_texture_channel == BaseMaterial3D.TEXTURE_CHANNEL_GREEN
-                            and material.metallic_texture_channel == BaseMaterial3D.TEXTURE_CHANNEL_BLUE
-                        ):
-                            utility_arm_parts += 1
-                    if kind == "light" and mesh.name == "LightBarLens" and material.emission_enabled:
-                        utility_light_lenses += 1
-        elif child.name.begins_with("DecontaminationReactor_"):
-            reactor_count += 1
-            if not child.is_in_group("environment_utility_props"):
-                reactor_placement_violations += 1
-            if Vector2(child.position.x, child.position.z).length() < 12.0:
-                reactor_placement_violations += 1
-            var details := child.find_children("*", "MeshInstance3D", true, false)
-            if details.size() != 7:
-                push_error("Project-owned filtration reactor lost one of its seven baked material finish meshes")
-                quit(1)
-                return
-            for detail in details:
-                var mesh := detail as MeshInstance3D
-                if mesh == null or mesh.mesh == null or mesh.mesh.get_surface_count() != 1:
-                    push_error("Filtration reactor imported a missing or malformed real glTF mesh")
-                    quit(1)
-                    return
-                reactor_mesh_count += 1
-                if mesh.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
-                    reactor_shadow_violations += 1
-                var finish_id := String(mesh.name)
-                reactor_finishes[finish_id] = true
-                var material := mesh.get_surface_override_material(0) as StandardMaterial3D
-                if material == null or mesh.material_override != null:
-                    push_error("Filtration reactor lost its shared per-finish PBR geometry material: %s" % finish_id)
-                    quit(1)
-                    return
-                if reactor_shared_materials.has(finish_id) and reactor_shared_materials[finish_id] != material:
-                    push_error("Filtration reactor created material copies per prop instance: %s" % finish_id)
-                    quit(1)
-                    return
-                reactor_shared_materials[finish_id] = material
-                if material.albedo_texture != null and material.normal_enabled and material.normal_texture != null and material.ao_enabled:
-                    reactor_textured_count += 1
-                if finish_id == "LightBarLens" and material.emission_enabled and material.emission_energy_multiplier >= 1.7:
-                    reactor_emissive_lenses += 1
-        elif child.name.begins_with("PerimeterBulkhead_"):
-            perimeter_bulkhead_count += 1
-            bulkhead_hazard_stripe_count += child.find_children("HazardMarker_*", "MeshInstance3D", true, false).size()
-            bulkhead_signal_count += int(child.find_children("*", "MeshInstance3D", true, false).size() >= 10)
-        elif child.name.begins_with("ContainmentLane_"):
-            lane_count += 1
-        elif child.name.begins_with("ArenaBoundary_"):
-            arena_boundary_count += 1
-            if child is MeshInstance3D and (child as MeshInstance3D).cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
-                arena_boundary_shadow_violations += 1
-        elif child.name.begins_with("ArenaLightPool_"):
-            arena_light_pool_count += 1
-            if not child is MeshInstance3D:
-                arena_light_pool_violations += 1
-            else:
-                var pool_mesh := child as MeshInstance3D
-                if pool_mesh.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or not pool_mesh.material_override is ShaderMaterial:
-                    arena_light_pool_violations += 1
-                elif not (pool_mesh.material_override as ShaderMaterial).shader.code.contains("blend_add"):
-                    arena_light_pool_violations += 1
-        elif child.name.begins_with("AuthoredFloorDecal_"):
-            authored_floor_decal_count += 1
-            if not child is MeshInstance3D:
-                authored_floor_decal_violations += 1
-            else:
-                var decal_mesh := child as MeshInstance3D
-                if not decal_mesh.mesh is QuadMesh:
-                    authored_floor_decal_violations += 1
-                if decal_mesh.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
-                    authored_floor_decal_violations += 1
-                if not decal_mesh.material_override is StandardMaterial3D:
-                    authored_floor_decal_violations += 1
-                else:
-                    var decal_material := decal_mesh.material_override as StandardMaterial3D
-                    if decal_material.albedo_texture == null or decal_material.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED:
-                        authored_floor_decal_violations += 1
-                    authored_floor_decal_materials[decal_material.get_instance_id()] = true
-                if decal_mesh.position.y < 0.025 or decal_mesh.position.y > 0.045:
-                    authored_floor_decal_violations += 1
-        elif child.name.begins_with("PerimeterBeacon_"):
-            beacon_count += 1
-        elif child.name.begins_with("FloorPlate_"):
-            floor_plate_count += 1
-            if child is MeshInstance3D and (child as MeshInstance3D).material_override is StandardMaterial3D:
-                var plate_material := (child as MeshInstance3D).material_override as StandardMaterial3D
-                if plate_material.albedo_color.get_luminance() < 0.08 and plate_material.roughness >= 0.88:
-                    dark_floor_plate_count += 1
-            floor_plate_accent_count += child.find_children("FloorPlateAccent_*", "MeshInstance3D", true, false).size()
-        elif child.name.begins_with("FloorSeam_"):
-            floor_seam_count += 1
-        elif child.name.begins_with("ServiceGrate_"):
-            service_grate_count += 1
-            service_grate_mesh_count += child.find_children("*", "MeshInstance3D", true, false).size()
-        elif child.name.begins_with("InspectionPanel_"):
-            inspection_panel_count += 1
-            inspection_service_stripe_count += child.find_children("ServiceStripe_*", "MeshInstance3D", true, false).size()
-        elif child.name.begins_with("FloorWear_"):
-            floor_wear_count += 1
-        elif child.name.begins_with("FloorChip_"):
-            floor_chip_count += 1
-        elif child.name.begins_with("ContainmentRing_"):
-            containment_ring_count += 1
-        elif child.name.begins_with("ServicePylon_"):
-            service_pylon_count += 1
-        elif child.name.begins_with("QuarantineMast_"):
-            quarantine_mast_count += 1
-            quarantine_mast_lamp_count += child.find_children("Lamp", "MeshInstance3D", true, false).size()
-        elif child.name.begins_with("AuthoredStreetLight_"):
-            street_light_count += 1
-            if Vector2(child.position.x, child.position.z).length() > 32.0 and child.scale.x <= 0.40:
-                offscreen_authored_street_light_count += 1
-            var light_meshes: Array[MeshInstance3D] = []
-            if child is MeshInstance3D:
-                light_meshes.append(child as MeshInstance3D)
-            for mesh_node in child.find_children("*", "MeshInstance3D", true, false):
-                var mesh_instance := mesh_node as MeshInstance3D
-                if mesh_instance != null and mesh_instance.name != "StreetLightCore":
-                    light_meshes.append(mesh_instance)
-            for mesh_instance in light_meshes:
-                if mesh_instance.mesh == null or mesh_instance.material_override != null:
-                    continue
-                for surface_index in range(mesh_instance.mesh.get_surface_count()):
-                    var source := mesh_instance.mesh.surface_get_material(surface_index) as BaseMaterial3D
-                    var material := mesh_instance.get_surface_override_material(surface_index) as BaseMaterial3D
-                    if source == null or material == null:
-                        continue
-                    if source.albedo_texture != null and source.albedo_texture == material.albedo_texture:
-                        if material.roughness >= 0.78 and material.metallic >= 0.46:
-                            graded_street_light_meshes += 1
-                    elif source.albedo_texture == null and material.emission_enabled and material.emission_energy_multiplier > 0.8:
-                        graded_street_light_optics += 1
-            var pool := child.get_node_or_null("StreetLightPool") as OmniLight3D
-            if pool != null:
-                if pool.shadow_enabled:
-                    push_error("Street-light pool must remain shadowless for mobile budget")
-                    quit(1)
-                    return
-                if pool.omni_range > 8.5 or pool.light_energy > 1.0:
-                    push_error("Street-light pool exceeded mobile-safe range/energy budget")
-                    quit(1)
-                    return
-                street_light_pool_count += 1
-
-    var expected_utilities := {
-        "cabinet": 2, "vent": 2, "hatch": 4,
-        "bollard": 4, "junction": 2, "light": 2
+        var n := String(child.name)
+        for prefix in ["FloorPlate_", "CableTrench_", "ServicePylon_", "OverheadGantry_", "PerimeterBulkhead_", "DecontaminationReactor_", "ServiceGrate_"]:
+            if n.begins_with(prefix):
+                counts[prefix] = int(counts.get(prefix, 0)) + 1
+    var expected := {
+        "FloorPlate_": 8, "CableTrench_": 4, "ServicePylon_": 6,
+        "OverheadGantry_": 2, "PerimeterBulkhead_": 12,
+        "DecontaminationReactor_": 4, "ServiceGrate_": 4
     }
-    if utility_counts != expected_utilities:
-        push_error("Production scene is missing project-authored industrial 3D kit: %s" % str(utility_counts))
-        quit(1)
-        return
-    if utility_shadow_violations != 0 or utility_shadow_casters != 2:
-        push_error("Imported industrial fixtures exceeded two-cabinet shadow budget")
-        quit(1)
-        return
-    if utility_mesh_count < 75 or utility_materials.size() > 7 or utility_materials.size() < 4:
-        push_error("Industrial kit lost dense 3D geometry or shared PBR palette: meshes=%d materials=%d" % [utility_mesh_count, utility_materials.size()])
-        quit(1)
-        return
-    if utility_textured_parts < 40 or utility_normal_parts != utility_textured_parts or utility_arm_parts != utility_textured_parts:
-        push_error("Project-owned Blender GLBs must retain shared CC0 albedo, normal and packed PBR wear textures: %d / %d / %d" % [
-            utility_textured_parts, utility_normal_parts, utility_arm_parts
-        ])
-        quit(1)
-        return
-    if utility_light_lenses != 2:
-        push_error("Industrial quarantine cabinets lost their two real emissive GLB light lenses")
-        quit(1)
-        return
-
-    # Authored 3D reactor: verified real importer meshes, not an image or
-    # project screenshot, while keeping 4 props × 7 baked draws mobile-safe.
-    if reactor_count != 4 or reactor_mesh_count != 28:
-        push_error("Expected four detailed imported filtration reactors, seven mesh finishes each")
-        quit(1)
-        return
-    for finish in ["HullSteel", "SlatExchanger", "Pipe_Coolant", "HazardBands", "SignalStatus", "LightBarLens", "RecessInserts"]:
-        if not reactor_finishes.has(finish):
-            push_error("Filtration reactor is missing authored mechanical surface: %s" % finish)
-            quit(1)
-            return
-    if reactor_textured_count < 12 or reactor_emissive_lenses != 4:
-        push_error("Filtration reactors must preserve shared Poly Haven CC0 PBR steel/slat/pipe finishes and actual emissive lens mesh")
-        quit(1)
-        return
-    if reactor_shared_materials.get("LightBarLens") != scene.alert_lens_material:
-        push_error("Real reactor warning lenses must share the scene's threat-driven emergency PBR light material")
-        quit(1)
-        return
-    if reactor_shadow_violations != 0 or reactor_placement_violations != 0:
-        push_error("Filtration reactor obscures the playable corridor or exceeds the mobile shadow budget")
-        quit(1)
-        return
-
-    if barrier_count < 12:
-        push_error("Expected authored barrier clusters, got %d" % barrier_count)
-        quit(1)
-        return
-    if perimeter_bulkhead_count != 10 or bulkhead_hazard_stripe_count < 40 or bulkhead_signal_count != 10:
-        push_error("Expected 10 authored GLB bulkheads with readable hazard/details, got %d bulkheads / %d hazard markers / %d detailed shells" % [perimeter_bulkhead_count, bulkhead_hazard_stripe_count, bulkhead_signal_count])
-        quit(1)
-        return
-    if lane_count < 40:
-        push_error("Expected structured containment lanes, got %d" % lane_count)
-        quit(1)
-        return
-    if arena_boundary_count != 44 or arena_boundary_shadow_violations != 0:
-        push_error("Expected 44 shadow-free arena boundary markers, got %d with %d shadow violations" % [arena_boundary_count, arena_boundary_shadow_violations])
-        quit(1)
-        return
-    if arena_light_pool_count != 6 or arena_light_pool_violations != 0:
-        push_error("Expected 6 mobile-safe additive arena light pools, got %d with %d violations" % [arena_light_pool_count, arena_light_pool_violations])
-        quit(1)
-        return
-    if authored_floor_decal_count != 12 or authored_floor_decal_violations != 0:
-        push_error("Expected 12 valid project-owned floor decals, got %d with %d violations" % [authored_floor_decal_count, authored_floor_decal_violations])
-        quit(1)
-        return
-    if authored_floor_decal_materials.size() != 3:
-        push_error("Authored floor decals must reuse exactly 3 shared materials, got %d" % authored_floor_decal_materials.size())
-        quit(1)
-        return
-    if beacon_count != 12:
-        push_error("Expected 12 perimeter beacons, got %d" % beacon_count)
-        quit(1)
-        return
-    if floor_plate_count < 8:
-        push_error("Expected midfield floor variation plates, got %d" % floor_plate_count)
-        quit(1)
-        return
-    if dark_floor_plate_count != floor_plate_count:
-        push_error("All floor plates must remain dark under combat lighting, got %d/%d" % [dark_floor_plate_count, floor_plate_count])
-        quit(1)
-        return
-    if floor_plate_accent_count != 3:
-        push_error("Expected exactly 3 restrained floor-plate accents, got %d" % floor_plate_accent_count)
-        quit(1)
-        return
-    if floor_seam_count < 8:
-        push_error("Expected industrial floor seam structure, got %d" % floor_seam_count)
-        quit(1)
-        return
-    if service_grate_count != 4 or service_grate_mesh_count < 40:
-        push_error("Expected 4 authored GLB service grates with detailed mesh hierarchy, got %d grates / %d mesh nodes" % [service_grate_count, service_grate_mesh_count])
-        quit(1)
-        return
-    if inspection_panel_count != 6 or inspection_service_stripe_count != 12:
-        push_error("Expected 6 midfield inspection panels / 12 service stripes, got %d/%d" % [inspection_panel_count, inspection_service_stripe_count])
-        quit(1)
-        return
-    if floor_wear_count < 12 or floor_chip_count < 12:
-        push_error("Expected deterministic floor wear/chip dressing, got %d/%d" % [floor_wear_count, floor_chip_count])
-        quit(1)
-        return
-    if containment_ring_count != 2:
-        push_error("Expected 2 thin containment rings, got %d" % containment_ring_count)
-        quit(1)
-        return
-    if service_pylon_count != 6:
-        push_error("Expected 6 low service pylons, got %d" % service_pylon_count)
-        quit(1)
-        return
-    if street_light_count != 4 or street_light_pool_count != 4:
-        push_error("Expected 4 authored vertical light fixtures with safe pools, got %d/%d" % [street_light_count, street_light_pool_count])
-        quit(1)
-        return
-    if offscreen_authored_street_light_count != 4:
-        push_error("Authored street lights must stay outside normal combat framing, got %d/4 compliant" % offscreen_authored_street_light_count)
-        quit(1)
-        return
-    if quarantine_mast_count != 4 or quarantine_mast_lamp_count != 4:
-        push_error("Expected 4 compact visible quarantine masts with emissive lamps, got %d/%d" % [quarantine_mast_count, quarantine_mast_lamp_count])
-        quit(1)
-        return
-    if graded_street_light_meshes < 4 or graded_street_light_optics < 4:
-        push_error("Authored street lights must retain textured steel plus emissive optics, got %d steel / %d optics" % [graded_street_light_meshes, graded_street_light_optics])
-        quit(1)
-        return
-    if graded_barrier_meshes < 12:
-        push_error("Authored barriers must preserve their textured industrial surfaces, got %d graded meshes" % graded_barrier_meshes)
-        quit(1)
-        return
-    if hazard_strip_count < 24:
-        push_error("Authored barriers must expose hazard signatures, got %d strips" % hazard_strip_count)
-        quit(1)
-        return
-    if oversized_barrier_count != 0:
-        push_error("Authored barriers must stay compact beyond the active combat frame, got %d violations" % oversized_barrier_count)
-        quit(1)
-        return
-
-    for child in scene.get_children():
-        if child is MeshInstance3D and child.name.begins_with("PrototypeProp"):
-            push_error("Prototype prop remained in production arena")
+    for key in expected.keys():
+        if int(counts.get(key, 0)) != int(expected[key]):
+            push_error("Production arena kit count mismatch for %s: %s (got %d)" % [key, str(counts), int(counts.get(key, 0))])
             quit(1)
             return
 
-    # Live threat lighting must act on the real Blender-exported PBR lamp
-    # lenses and existing additive ground pools, not allocate new lights.
-    var authored_light_a := scene.get_node_or_null("AuthoredUtility_light_02") as Node3D
-    var authored_light_b := scene.get_node_or_null("AuthoredUtility_light_03") as Node3D
-    if authored_light_a == null or authored_light_b == null:
-        push_error("Dynamic alarm lost its two authored industrial light bars")
+    var utility_count := get_nodes_in_group("environment_utility_props").size()
+    if utility_count < 20:
+        push_error("Authored industrial utilities missing, got %d" % utility_count)
         quit(1)
         return
-    var lens_a := authored_light_a.find_child("LightBarLens", true, false) as MeshInstance3D
-    var lens_b := authored_light_b.find_child("LightBarLens", true, false) as MeshInstance3D
-    if lens_a == null or lens_b == null:
-        push_error("Dynamic alarm must use actual Blender GLB lens geometry")
+    var prop_count := get_nodes_in_group("environment_props").size()
+    if prop_count != 26:
+        push_error("Expected 26 authored environment props, got %d" % prop_count)
         quit(1)
         return
-    var lens_material := lens_a.get_surface_override_material(0) as StandardMaterial3D
-    if lens_material == null or lens_b.get_surface_override_material(0) != lens_material:
-        push_error("Dynamic alarm must reuse a shared PBR lens material on both fixtures")
-        quit(1)
-        return
-    if scene.alert_lens_material != lens_material or scene.alert_warm_pool_material == null or scene.alert_beacon_material == null:
-        push_error("Dynamic alarm is not bound to its production light fixtures")
-        quit(1)
-        return
-    if scene.emergency_rim_lights.size() != 2:
-        push_error("Dynamic alarm must reuse exactly the two existing emergency rim lights")
+    var ground_details := get_nodes_in_group("environment_ground_detail").size()
+    if ground_details != 8:
+        push_error("Expected 8 authored street damage decals, got %d" % ground_details)
         quit(1)
         return
 
-    scene.elapsed = 0.0
-    scene.boss_defeat_relief_left = 0.0
-    scene._update_world_alert_lighting()
-    var calm_lens_color := lens_material.emission
-    var calm_energy := lens_material.emission_energy_multiplier
-    scene.elapsed = 225.0
-    scene._update_world_alert_lighting()
-    var hazard_color := lens_material.emission
-    if hazard_color.r <= calm_lens_color.r + 0.35 or hazard_color.g >= calm_lens_color.g:
-        push_error("Actual industrial PBR lamp failed to signal escalated threat with copper alert tint")
+    var shared_a := DZAssetLibrary.production_material("steel_arena")
+    var shared_b := DZAssetLibrary.production_material("steel_arena")
+    if shared_a == null or shared_a != shared_b:
+        push_error("Production PBR materials are not shared from cache")
         quit(1)
         return
-    if lens_material.emission_energy_multiplier <= calm_energy or lens_material.emission_energy_multiplier > 2.56:
-        push_error("Industrial alert brightness did not escalate within its mobile light budget")
+    var plate_a := scene.get_node_or_null("FloorPlate_00") as Node3D
+    var plate_b := scene.get_node_or_null("FloorPlate_01") as Node3D
+    if plate_a == null or plate_b == null:
+        push_error("Floor plate instances missing")
         quit(1)
         return
-
-    scene.boss_defeat_relief_left = 1.0
-    scene._update_world_alert_lighting()
-    if lens_material.emission.r >= hazard_color.r - 0.30:
-        push_error("Boss victory failed to cool the actual world-space emergency fixtures")
+    var plate_a_mesh := plate_a.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+    var plate_b_mesh := plate_b.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+    if plate_a_mesh == null or plate_b_mesh == null or plate_a_mesh.get_surface_override_material(0) != plate_b_mesh.get_surface_override_material(0):
+        push_error("Repeated arena kit must reuse shared PBR materials")
         quit(1)
         return
 
-    scene.boss_defeat_relief_left = 0.0
-    scene.reduced_flashes = true
-    scene.elapsed = 150.0
-    scene._update_world_alert_lighting()
-    var steady_energy := lens_material.emission_energy_multiplier
-    scene.elapsed = 150.4
-    scene._update_world_alert_lighting()
-    if absf(lens_material.emission_energy_multiplier - steady_energy) > 0.008:
-        push_error("Reduced-flashes setting must remove the animated emergency brightness pulse")
+    var light_count := scene.find_children("*", "Light3D", true, false).size()
+    if light_count > 10:
+        push_error("Dynamic light budget exceeded: %d" % light_count)
         quit(1)
         return
-    if scene.alert_beacon_material.emission_energy_multiplier > 4.01:
-        push_error("Threat alert exceeded existing perimeter emissive beacon budget")
-        quit(1)
-        return
-    scene.elapsed = 0.0
-    scene.reduced_flashes = false
-    scene._update_world_alert_lighting()
 
-    print("Deadline Zero environment identity: OK")
+    print("DEADLINE ZERO production environment identity: OK")
     quit(0)
 ```
 
@@ -12262,13 +16579,18 @@ func _initialize() -> void:
         push_error("Combat impacts did not initialize bounded 4-voice polyphony")
         quit(1)
         return
+    for voice in main.impact_audio_voices:
+        if voice.bus != "Impacts":
+            push_error("Combat impact voice escaped the compressed Impacts bus")
+            quit(1)
+            return
     if main.ui_audio_voices.size() != 2:
         push_error("UI/progression audio did not initialize bounded 2-voice polyphony")
         quit(1)
         return
     for voice in main.ui_audio_voices:
-        if voice.bus != "SFX" or voice.process_mode != Node.PROCESS_MODE_ALWAYS:
-            push_error("UI audio voice must stay on SFX and continue through paused overlays")
+        if voice.bus != "UI" or voice.process_mode != Node.PROCESS_MODE_ALWAYS:
+            push_error("UI audio voice must stay on the UI mix bus and continue through paused overlays")
             quit(1)
             return
     if main.music_audio == null or main.music_audio.stream == null:
@@ -12396,23 +16718,26 @@ func _initialize() -> void:
         return
 
     var tactical_rig := main.player.get_node_or_null("TacticalRig") as Node3D
-    var tactical_backplate := main.player.get_node_or_null("TacticalRig/TacticalBackplate") as MeshInstance3D
-    var tactical_edge_l := main.player.get_node_or_null("TacticalRig/TacticalShoulderEdgeL") as MeshInstance3D
-    var tactical_edge_r := main.player.get_node_or_null("TacticalRig/TacticalShoulderEdgeR") as MeshInstance3D
-    var weapon_accent := main.player.get_node_or_null("WeaponAccent") as MeshInstance3D
+    var survivor_armor := main.player.get_node_or_null("Visual/SurvivorArmor") as Node3D
+    var hero_kit := main.player.get_node_or_null("TacticalRig/HeroKit") as Node3D
+    var weapon_kit := main.player.get_node_or_null("Rifle/WeaponKit") as Node3D
     var authored_rifle := main.player.get_node_or_null("Rifle") as Node3D
-    if tactical_rig == null or tactical_backplate == null or tactical_edge_l == null or tactical_edge_r == null or weapon_accent == null or authored_rifle == null:
-        push_error("Player production presentation is missing tactical rig/rifle silhouette identity")
+    if tactical_rig == null or survivor_armor == null or hero_kit == null or weapon_kit == null or authored_rifle == null:
+        push_error("Player production presentation is missing authored armor/hero kit/rifle identity")
         quit(1)
         return
-    if tactical_edge_l.material_override != tactical_edge_r.material_override:
-        push_error("Player shoulder silhouette accents must share the same emissive material")
+    var hero_meshes := hero_kit.find_children("*", "MeshInstance3D", true, false)
+    var rifle_meshes := authored_rifle.find_children("*", "MeshInstance3D", true, false)
+    if hero_meshes.is_empty() or rifle_meshes.is_empty():
+        push_error("Authored hero kit or weapon GLB produced no visible meshes")
         quit(1)
         return
-    if tactical_edge_l.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or tactical_edge_r.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
-        push_error("Player emissive silhouette accents must not cast mobile-costly shadows")
-        quit(1)
-        return
+    for node in hero_meshes + rifle_meshes:
+        var mesh := node as MeshInstance3D
+        if mesh.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+            push_error("Authored hero/weapon accessories must not cast mobile-costly shadows")
+            quit(1)
+            return
 
     var player_ground := main.player.get_node_or_null("PlayerContactShadow") as MeshInstance3D
     if player_ground == null or not player_ground.mesh is QuadMesh:
@@ -12868,8 +17193,8 @@ func _run_capture() -> void:
         return
     var width := image.get_width()
     var height := image.get_height()
-    if width <= height or width < 640 or height < 360:
-        push_error("Game-over frame must remain landscape, got %dx%d" % [width, height])
+    if width >= height or width < 360 or height < 640:
+        push_error("Game-over frame must remain portrait, got %dx%d" % [width, height])
         quit(1)
         return
 
@@ -13409,22 +17734,12 @@ func _initialize() -> void:
             total_textured_instances += surface_count
 
             if name == "barrier":
-                var front := root.find_child("BarrierHazardFront", true, false) as MeshInstance3D
-                var rear := root.find_child("BarrierHazardRear", true, false) as MeshInstance3D
-                if front == null or rear == null or front.material_override == null:
-                    push_error("Hazard material sharing fixture missing")
-                    quit(1)
-                    return
-                if rear.material_override != front.material_override:
-                    push_error("Barrier stripes did not share one emissive material")
-                    quit(1)
-                    return
-                if barrier_stripe_material == null:
-                    barrier_stripe_material = front.material_override
-                elif barrier_stripe_material != front.material_override:
-                    push_error("Different barriers allocated duplicate hazard stripe materials")
-                    quit(1)
-                    return
+                for marker in root.find_children("*", "MeshInstance3D", true, false):
+                    var marker_mesh := marker as MeshInstance3D
+                    if marker_mesh != null and marker_mesh.mesh is BoxMesh:
+                        push_error("Barrier reintroduced primitive hazard strips instead of shared authored atlas materials")
+                        quit(1)
+                        return
             root.free()
 
     if first_grades.size() != factories.size() or total_textured_instances < 30:
@@ -13516,10 +17831,10 @@ func _initialize() -> void:
             quit(1)
             return
         if spec["id"] == "barrier":
-            for marker_name in ["BarrierHazardFront", "BarrierHazardRear"]:
-                var marker := root.find_child(marker_name, true, false) as MeshInstance3D
-                if marker == null or marker.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
-                    push_error("Hazard stripe must remain visible but shadowless: %s" % marker_name)
+            for marker in root.find_children("*", "MeshInstance3D", true, false):
+                var marker_mesh := marker as MeshInstance3D
+                if marker_mesh != null and marker_mesh.mesh is BoxMesh:
+                    push_error("Barrier reintroduced primitive hazard strips instead of authored atlas warning paint")
                     quit(1)
                     return
         total_textured_surfaces += textured_surfaces
@@ -13704,12 +18019,12 @@ func _run_test() -> void:
     var orientation := int(ProjectSettings.get_setting("display/window/handheld/orientation", -1))
     var mobile_renderer := String(ProjectSettings.get_setting("rendering/renderer/rendering_method.mobile", ""))
 
-    if width <= height:
-        push_error("Godot mobile viewport must remain landscape, got %dx%d" % [width, height])
+    if width >= height:
+        push_error("Godot mobile viewport must be portrait, got %dx%d" % [width, height])
         quit(1)
         return
-    if orientation != DisplayServer.SCREEN_SENSOR_LANDSCAPE:
-        push_error("Godot handheld orientation must be SCREEN_SENSOR_LANDSCAPE, got %d" % orientation)
+    if orientation != DisplayServer.SCREEN_SENSOR_PORTRAIT:
+        push_error("Godot handheld orientation must be SCREEN_SENSOR_PORTRAIT, got %d" % orientation)
         quit(1)
         return
     if mobile_renderer != "mobile":
@@ -13717,7 +18032,7 @@ func _run_test() -> void:
         quit(1)
         return
 
-    print("Deadline Zero mobile landscape/rendering contract: OK")
+    print("Deadline Zero mobile portrait/rendering contract: OK")
     quit(0)
 ```
 
@@ -14777,8 +19092,12 @@ func _initialize() -> void:
         "8 enemy archetypes",
         "three-phase boss",
         "6 weapon profiles and protocols",
-        "14 run upgrades",
-        "Vanguard, Scatter, Rail, Inferno, Cryo, and Arc"
+        "Four sectors",
+        "Four survivors",
+        "20 run upgrades plus 3 forgeable evolutions",
+        "three persistent three-rank upgrades",
+        "Local JSON profile saves",
+        "Vanguard, Scatter, Rail, Inferno, Cryo and Arc"
     ]
     for token in required:
         if not listing.contains(token):
@@ -14787,13 +19106,11 @@ func _initialize() -> void:
             return
 
     var forbidden := [
-        "Multiple survivors",
         "12+ weapons",
         "50+ run upgrades",
         "5 biomes",
         "20+ enemy gameplay profiles",
-        "6 multi-phase bosses",
-        "Persistent progression"
+        "6 multi-phase bosses"
     ]
     for token in forbidden:
         if listing.contains(token):
@@ -14811,6 +19128,27 @@ func _initialize() -> void:
         push_error("Data Safety contract does not state the current no-ads SDK state")
         quit(1)
         return
+    if not data_safety.contains("local game progress") or not data_safety.contains("not transmitted"):
+        push_error("Data Safety contract is missing the local progression disclosure")
+        quit(1)
+        return
+    if data_safety.contains("session-local"):
+        push_error("Data Safety contract still incorrectly claims progression is session-local")
+        quit(1)
+        return
+
+    var privacy_md := FileAccess.get_file_as_string(
+        ProjectSettings.globalize_path("res://../play/store/PRIVACY_POLICY.md")
+    )
+    var privacy_html := FileAccess.get_file_as_string(
+        ProjectSettings.globalize_path("res://../public/privacy/index.html")
+    )
+    for path in ["PRIVACY_POLICY.md", "public/privacy/index.html"]:
+        var text := privacy_md if path == "PRIVACY_POLICY.md" else privacy_html
+        if not text.contains("local game progress") or not text.contains("not transmitted"):
+            push_error("Privacy policy is missing local progression disclosure: %s" % path)
+            quit(1)
+            return
 
     print("Deadline Zero Godot Play Store claims: OK")
     quit(0)
@@ -15363,8 +19701,8 @@ func _run_capture() -> void:
 
     var width := image.get_width()
     var height := image.get_height()
-    if width <= height or width < 640 or height < 360:
-        push_error("Pressure frame must be landscape and at least 640x360, got %dx%d" % [width, height])
+    if width >= height or width < 360 or height < 640:
+        push_error("Pressure frame must be portrait and at least 360x640, got %dx%d" % [width, height])
         quit(1)
         return
 
@@ -15639,8 +19977,8 @@ func _run_capture() -> void:
 
     var width := image.get_width()
     var height := image.get_height()
-    if width <= height or width < 640 or height < 360:
-        push_error("Rendered frame must be landscape and at least 640x360, got %dx%d" % [width, height])
+    if width >= height or width < 360 or height < 640:
+        push_error("Rendered frame must be portrait and at least 360x640, got %dx%d" % [width, height])
         quit(1)
         return
 
@@ -15924,6 +20262,17 @@ func _init() -> void:
             push_error("Legacy hard-coded pacing remains in Main.gd: %s" % legacy)
             quit(1)
             return
+
+    var base_director = director_script.new()
+    var biased_director = director_script.new()
+    biased_director.configure_stage({"enemy_bias": {"charger": 1.35}})
+    var bias_rng := RandomNumberGenerator.new()
+    base_director.choose_enemy(180.0, 7, bias_rng)
+    biased_director.choose_enemy(180.0, 7, bias_rng)
+    if float(biased_director._draw_weights.get("charger", 0.0)) <= float(base_director._draw_weights.get("charger", 0.0)):
+        push_error("Configured stage enemy bias did not amplify its target archetype")
+        quit(1)
+        return
 
     print("run_director_escalation_test: PASS")
     quit(0)
@@ -16877,8 +21226,8 @@ func _run_capture() -> void:
 
     var width := image.get_width()
     var height := image.get_height()
-    if width <= height or width < 1280 or height < 720:
-        push_error("Upgrade Store capture must remain landscape and at least 1280x720, got %dx%d" % [width, height])
+    if width >= height or width < 720 or height < 1280:
+        push_error("Upgrade Store capture must be portrait and at least 720x1280, got %dx%d" % [width, height])
         quit(1)
         return
 
@@ -16934,22 +21283,27 @@ func _fail(message: String) -> void:
     quit(1)
 
 func _init() -> void:
-    var main_text := FileAccess.get_file_as_string("res://scripts/Main.gd")
+    var catalog_text := FileAccess.get_file_as_string("res://scripts/UpgradeCatalog.gd")
     var hud_text := FileAccess.get_file_as_string("res://scripts/Hud.gd")
 
-    var ids := ["damage", "rate", "speed", "health", "projectile", "multishot"]
+    var ids := [
+        "damage", "rate", "multishot", "pierce", "incendiary", "cryo",
+        "chain", "splash", "crit", "giant", "vitality", "fleet",
+        "armor", "regen", "xp_gain", "magnet",
+        "dash_servo", "siphon", "field_medic", "shock_dash",
+        "storm_cyclone", "absolute_zero", "arc_breaker"
+    ]
     for id in ids:
-        if not main_text.contains("\"id\":\"" + id + "\""):
-            _fail("Upgrade pool is missing id: %s" % id)
+        if not catalog_text.contains("\"" + id + "\":"):
+            _fail("Upgrade catalog is missing id: %s" % id)
             return
         if not hud_text.contains("\"" + id + "\""):
             _fail("HUD presentation is missing id: %s" % id)
             return
 
-    var required_main := ["\"family\":\"OFFENSE\"", "\"family\":\"SURVIVAL\"", "\"family\":\"BARRAGE\""]
-    for token in required_main:
-        if not main_text.contains(token):
-            _fail("Upgrade presentation is missing family token: %s" % token)
+    for family in ["OFFENSE", "SURVIVAL", "BARRAGE", "CADENCE", "ELEMENTAL", "PRECISION", "MOBILITY", "UTILITY", "EVOLUTION"]:
+        if not catalog_text.contains("\"family\": \"" + family + "\""):
+            _fail("Upgrade catalog is missing family: %s" % family)
             return
 
     var required_hud := [
@@ -17022,11 +21376,13 @@ func _init() -> void:
         ["_update_player_marker_pressure(_pressure_target(target))", "Pressure marker is not routed through safe threat validation"],
         ["distance_squared_to(target.global_position) <= 8.41", "Close-pressure threshold contract regressed"],
         ["TacticalRig", "Player tactical rig presentation is missing"],
-        ["TacticalBackplate", "Player backplate presentation is missing"],
-        ["TacticalShoulderL", "Player left shoulder presentation is missing"],
-        ["TacticalShoulderR", "Player right shoulder presentation is missing"],
-        ["TacticalCore", "Player tactical core presentation is missing"],
-        ["WeaponAccent", "Weapon accent presentation is missing"],
+        ["HeroKit", "Authored hero kit attachment is missing"],
+        ["DZAssetLibrary.hero_kit(hero_id)", "Hero kit no longer loads the authored GLB per hero"],
+        ["func _build_hero_kit", "Hero kit builder is missing"],
+        ["WeaponKit", "Per-loadout weapon silhouette kit is missing"],
+        ["func _build_weapon_kit", "Weapon kit builder is missing"],
+        ["DZAssetLibrary.weapon(weapon_profile)", "Player rifle no longer loads the authored weapon GLB"],
+        ["MuzzleSocket", "Authored weapon muzzle socket routing is missing"],
         ["_trigger_rifle_recoil()", "Rifle recoil presentation is not triggered"]
     ]
     for requirement in player_contract:
@@ -17532,9 +21888,18 @@ func _initialize() -> void:
         quit(1)
         return
 
-    var mesh := first_visual.mesh as SphereMesh
-    if mesh == null or mesh.radial_segments > 12 or mesh.rings > 6:
-        push_error("XP orb geometry budget regressed")
+    var mesh := first_visual.mesh
+    if mesh == null or mesh.get_surface_count() == 0:
+        push_error("XP orb authored geometry budget regressed")
+        quit(1)
+        return
+    var tri_total := 0
+    for surf in range(mesh.get_surface_count()):
+        var arrays := mesh.surface_get_arrays(surf)
+        var indices = arrays[Mesh.ARRAY_INDEX]
+        tri_total += (indices.size() if indices != null else int(arrays[Mesh.ARRAY_VERTEX].size())) / 3
+    if tri_total > 1400:
+        push_error("XP orb authored geometry budget regressed: %d tris" % tri_total)
         quit(1)
         return
 
