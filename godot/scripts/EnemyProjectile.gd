@@ -54,7 +54,10 @@ func _hit_target() -> void:
         return
     resolved = true
     if target != null and is_instance_valid(target) and target.has_method("take_damage"):
-        target.take_damage(damage)
+        if target is DZPlayer:
+            target.take_damage(damage, global_position)
+        else:
+            target.take_damage(damage)
     queue_free()
 
 static func _shared_core_mesh() -> SphereMesh:

@@ -221,3 +221,6 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] HUD boss : ghost bar de dégâts (0,14 s de retard puis 0,42 s de convergence) et repères de phase à 65 % / 30 %.
 - [x] Sol : sceau de confinement procédural central (anneaux fins, 6 rayons, arcs de portes) sans mesh ni draw call supplémentaire.
 - [x] État critique : vignette rouge respirante sous 30 % de PV, désactivée en mode reduced flashes ; le panneau HUD `CRITICAL INTEGRITY` reste la source d'alerte.
+
+- [x] Dégâts directionnels : la source est transmise par les mêlées, charges, projectiles, hazards et slams (option `source_position` sur `take_damage`) ; un arc rouge à contour sombre et cœur clair apparaît du côté de l'attaquant, s'estompe en 0,5 s, respecte `reduced_flashes` et se vide à la fin de la run.
+- [x] Évolution : bannière centrée `EVOLUTION ONLINE // <nom>` avec le détail des effets pendant 1,6 s, son `level_up` dédié, masquée si le choix d'amélioration se rouvre ou au game over.

@@ -159,6 +159,7 @@ func _ready() -> void:
         player.shot_audio.bus = "SFX"
     player.global_position = Vector3.ZERO
     player.health_changed.connect(_on_health_changed)
+    player.damaged.connect(_on_player_damaged)
     player.died.connect(_on_player_died)
 
     camera = Camera3D.new()
@@ -813,13 +814,26 @@ func _offer_upgrade() -> void:
 func _on_upgrade_chosen(index: int) -> void:
     if index < 0 or index >= pending_upgrades.size():
         return
-    player.apply_upgrade(pending_upgrades[index]["id"])
-    _play_ui_audio("upgrade_confirm")
+    var chosen_id := String(pending_upgrades[index]["id"])
+    var is_evolution := DZUpgradeCatalog.is_evolution(chosen_id)
+    player.apply_upgrade(chosen_id)
+    _play_ui_audio("level_up" if is_evolution else "upgrade_confirm")
     pending_upgrades.clear()
     hud.hide_upgrade()
+    if is_evolution:
+        var entry := DZUpgradeCatalog.entry(chosen_id)
+        hud.show_evolution_toast(String(entry.get("title", chosen_id)), String(entry.get("detail", "")))
     if _try_offer_banked_level_up() and not pending_upgrades.is_empty():
         return
     get_tree().paused = false
+
+func _on_player_damaged(_amount: float, source_position: Vector3) -> void:
+    if hud == null or player == null or not is_instance_valid(player):
+        return
+    if source_position.y < -9000.0:
+        return
+    var delta := source_position - player.global_position
+    hud.pulse_directional_damage(Vector2(delta.x, delta.z))
 
 func _on_health_changed(current: float, maximum: float) -> void:
     if last_player_health >= 0.0 and current < last_player_health:

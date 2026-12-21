@@ -248,4 +248,7 @@ func _apply_blast_damage() -> void:
     var delta_pos := target.global_position - global_position
     var distance := Vector2(delta_pos.x, delta_pos.z).length()
     if distance <= BLAST_RADIUS:
-        target.call("take_damage", BASE_DAMAGE * difficulty)
+        if target is DZPlayer:
+            target.call("take_damage", BASE_DAMAGE * difficulty, global_position)
+        else:
+            target.call("take_damage", BASE_DAMAGE * difficulty)

@@ -335,8 +335,17 @@ func _physics_process(delta: float) -> void:
         _update_locomotion_facing(delta)
     _update_authored_animation(distance)
     if distance < _contact_attack_range() and attack_cooldown <= 0.0 and target.has_method("take_damage"):
-        target.take_damage(contact_damage)
+        _strike_target(contact_damage, global_position)
         attack_cooldown = 0.72
+
+func _strike_target(amount: float, source_position: Vector3) -> void:
+    if target == null or not is_instance_valid(target) or not target.has_method("take_damage"):
+        return
+    var damage := amount
+    if target is DZPlayer:
+        target.take_damage(damage, source_position)
+    else:
+        target.take_damage(damage)
 
 func _update_locomotion_facing(delta: float) -> void:
     # Avoid instantaneous 90/180-degree yaw snaps when swarm avoidance
@@ -556,7 +565,7 @@ func _resolve_boss_aftershock(at: Vector3, radius: float, damage: float, warning
         var flat_delta := target.global_position - at
         flat_delta.y = 0.0
         if flat_delta.length() <= radius:
-            target.take_damage(damage)
+            _strike_target(damage, at)
     _spawn_attack_impact(at, radius * 0.72)
 
 func _process_charge(delta: float) -> void:
@@ -571,7 +580,7 @@ func _process_charge(delta: float) -> void:
         var target_offset := target.global_position - global_position
         target_offset.y = 0.0
         if target_offset.length() <= 1.0 and target.has_method("take_damage"):
-            target.take_damage(contact_damage * 1.30)
+            _strike_target(contact_damage * 1.30, global_position)
             charge_hit = true
             _spawn_attack_impact(global_position + Vector3(0.0, 0.05, 0.0), 1.05)
     if charge_left <= 0.0:
@@ -645,7 +654,7 @@ func _resolve_telegraphed_attack() -> void:
         var slam_point: Vector3 = global_position.lerp(attack_target_position, 0.58)
         slam_point.y = 0.05
         if target.global_position.distance_to(slam_point) <= BRUTE_SLAM_RADIUS and target.has_method("take_damage"):
-            target.take_damage(contact_damage)
+            _strike_target(contact_damage, slam_point)
         _spawn_attack_impact(slam_point, BRUTE_SLAM_RADIUS * 0.72)
         recovery_left = BRUTE_SLAM_RECOVERY
         attack_cooldown = 1.05
@@ -656,7 +665,7 @@ func _resolve_telegraphed_attack() -> void:
     var impact_point: Vector3 = global_position.lerp(attack_target_position, 0.58)
     impact_point.y = 0.05
     if target.global_position.distance_to(impact_point) <= radius and target.has_method("take_damage"):
-        target.take_damage(damage)
+        _strike_target(damage, impact_point)
     _spawn_attack_impact(impact_point, radius)
     if kind == "boss" and boss_phase >= 2:
         _schedule_boss_aftershocks(impact_point)

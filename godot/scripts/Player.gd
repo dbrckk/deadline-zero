@@ -2,6 +2,7 @@ class_name DZPlayer
 extends CharacterBody3D
 
 signal health_changed(current: float, maximum: float)
+signal damaged(amount: float, source_position: Vector3)
 signal died
 
 var move_speed := 6.2
@@ -22,6 +23,7 @@ var weapon_tint := Color(0.18, 0.90, 1.0)
 var touch_move := Vector2.ZERO
 var fire_clock := 0.0
 var invulnerability := 0.0
+var last_damage_source := Vector3(0.0, -9999.0, 0.0)
 var authored_visual: Node3D
 var authored_anim: AnimationPlayer
 var current_anim := ""
@@ -348,12 +350,15 @@ func request_dash(input_dir: Vector2 = Vector2.ZERO) -> bool:
 func set_reduced_flashes(enabled: bool) -> void:
     reduced_flashes = enabled
 
-func take_damage(amount: float) -> void:
+func take_damage(amount: float, source_position: Vector3 = Vector3(0.0, -9999.0, 0.0)) -> void:
     if invulnerability > 0.0 or health <= 0.0:
         return
-    health = max(0.0, health - amount * damage_taken_multiplier)
+    var applied := amount * damage_taken_multiplier
+    health = max(0.0, health - applied)
     invulnerability = 0.18
+    last_damage_source = source_position
     health_changed.emit(health, max_health)
+    damaged.emit(applied, source_position)
     _trigger_damage_feedback()
     if health <= 0.0:
         hit_reaction_left = 0.0

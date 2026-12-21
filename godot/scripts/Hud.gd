@@ -79,6 +79,11 @@ var impact_flash: ColorRect
 var impact_flash_tween: Tween
 var damage_vignette: ColorRect
 var damage_vignette_tween: Tween
+var damage_direction_arc: DZDamageDirectionArc
+var evolution_toast_panel: PanelContainer
+var evolution_toast_title: Label
+var evolution_toast_detail: Label
+var evolution_toast_tween: Tween
 var touch_stick_root: Control
 var touch_stick_knob: Control
 var onboarding_panel: PanelContainer
@@ -108,6 +113,10 @@ func pulse_damage_screen() -> void:
             damage_vignette.visible = false
             damage_vignette.modulate.a = 1.0
     )
+
+func pulse_directional_damage(direction: Vector2) -> void:
+    if damage_direction_arc != null:
+        damage_direction_arc.flash(direction, reduced_flashes)
 
 func set_health(value: float, maximum: float) -> void:
     hp_bar.max_value = max(1.0, maximum)
@@ -301,6 +310,7 @@ func set_reduced_flashes(enabled: bool) -> void:
         reduced_flashes_toggle.set_pressed_no_signal(enabled)
 
 func show_upgrade(items: Array) -> void:
+    hide_evolution_toast()
     if upgrade_entry_tween != null and upgrade_entry_tween.is_valid():
         upgrade_entry_tween.kill()
     for i in range(upgrade_buttons.size()):
@@ -339,6 +349,38 @@ func hide_upgrade() -> void:
     upgrade_panel.visible = false
     upgrade_panel.scale = Vector2.ONE
     upgrade_panel.modulate = Color.WHITE
+
+func show_evolution_toast(title: String, detail: String) -> void:
+    if evolution_toast_panel == null:
+        return
+    if evolution_toast_tween != null and evolution_toast_tween.is_valid():
+        evolution_toast_tween.kill()
+    evolution_toast_title.text = "EVOLUTION ONLINE  //  %s" % title
+    evolution_toast_detail.text = detail
+    evolution_toast_panel.visible = true
+    evolution_toast_panel.modulate = Color(1.0, 1.0, 1.0, 0.0)
+    evolution_toast_panel.pivot_offset = evolution_toast_panel.size * 0.5
+    evolution_toast_panel.scale = Vector2(0.94, 0.94)
+    evolution_toast_tween = create_tween()
+    evolution_toast_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+    evolution_toast_tween.set_parallel(true)
+    evolution_toast_tween.tween_property(evolution_toast_panel, "modulate:a", 1.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+    evolution_toast_tween.tween_property(evolution_toast_panel, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+    evolution_toast_tween.set_parallel(false)
+    evolution_toast_tween.tween_interval(1.15)
+    evolution_toast_tween.tween_property(evolution_toast_panel, "modulate:a", 0.0, 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+    evolution_toast_tween.tween_callback(func() -> void:
+        if evolution_toast_panel != null:
+            evolution_toast_panel.visible = false
+    )
+
+func hide_evolution_toast() -> void:
+    if evolution_toast_tween != null and evolution_toast_tween.is_valid():
+        evolution_toast_tween.kill()
+    if evolution_toast_panel != null:
+        evolution_toast_panel.visible = false
+        evolution_toast_panel.modulate = Color.WHITE
+        evolution_toast_panel.scale = Vector2.ONE
 
 func show_pause_settings(build_summary: String = "") -> void:
     if pause_build_label != null and not build_summary.is_empty():
@@ -477,6 +519,7 @@ func hide_health_pickup() -> void:
 func show_game_over(kills: int, level: int, elapsed: float) -> void:
     hide_kill_chain()
     hide_health_pickup()
+    hide_evolution_toast()
     wave_label.text = "RUN TERMINATED"
     game_over_title.text = "SIGNAL LOST"
     game_over_title.add_theme_color_override("font_color", Color(1.0, 0.31, 0.16))
@@ -486,6 +529,8 @@ func show_game_over(kills: int, level: int, elapsed: float) -> void:
     pause_panel.visible = false
     impact_flash.visible = false
     damage_vignette.visible = false
+    if damage_direction_arc != null:
+        damage_direction_arc.clear()
     hide_onboarding_hint()
     var minutes := int(elapsed) / 60
     var seconds := int(elapsed) % 60
@@ -598,6 +643,11 @@ func _build() -> void:
     damage_vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
     damage_vignette.visible = false
     root.add_child(damage_vignette)
+
+    damage_direction_arc = DZDamageDirectionArc.new()
+    damage_direction_arc.name = "DamageDirectionArc"
+    damage_direction_arc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    root.add_child(damage_direction_arc)
 
     touch_stick_root = Control.new()
     touch_stick_root.name = "TouchStick"
@@ -871,6 +921,47 @@ func _build() -> void:
     pickup_toast_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
     pickup_toast_label.visible = false
     root.add_child(pickup_toast_label)
+
+    evolution_toast_panel = PanelContainer.new()
+    evolution_toast_panel.name = "EvolutionToast"
+    evolution_toast_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
+    evolution_toast_panel.position = Vector2(-300.0, 250.0 + safe_top)
+    evolution_toast_panel.size = Vector2(600.0, 74.0)
+    evolution_toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    evolution_toast_panel.visible = false
+    var evolution_style := StyleBoxFlat.new()
+    evolution_style.bg_color = Color(0.035, 0.028, 0.014, 0.96)
+    evolution_style.border_color = Color(1.0, 0.78, 0.28, 0.95)
+    evolution_style.set_border_width_all(2)
+    evolution_style.corner_radius_top_left = 8
+    evolution_style.corner_radius_top_right = 8
+    evolution_style.corner_radius_bottom_left = 8
+    evolution_style.corner_radius_bottom_right = 8
+    evolution_style.content_margin_left = 16.0
+    evolution_style.content_margin_right = 16.0
+    evolution_style.content_margin_top = 8.0
+    evolution_style.content_margin_bottom = 8.0
+    evolution_toast_panel.add_theme_stylebox_override("panel", evolution_style)
+    root.add_child(evolution_toast_panel)
+    var evolution_box := VBoxContainer.new()
+    evolution_box.alignment = BoxContainer.ALIGNMENT_CENTER
+    evolution_box.add_theme_constant_override("separation", 2)
+    evolution_toast_panel.add_child(evolution_box)
+    evolution_toast_title = Label.new()
+    evolution_toast_title.name = "EvolutionToastTitle"
+    evolution_toast_title.text = "EVOLUTION ONLINE"
+    evolution_toast_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    evolution_toast_title.add_theme_font_size_override("font_size", 19)
+    evolution_toast_title.add_theme_color_override("font_color", Color(1.0, 0.86, 0.42))
+    evolution_box.add_child(evolution_toast_title)
+    evolution_toast_detail = Label.new()
+    evolution_toast_detail.name = "EvolutionToastDetail"
+    evolution_toast_detail.text = ""
+    evolution_toast_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    evolution_toast_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    evolution_toast_detail.add_theme_font_size_override("font_size", 12)
+    evolution_toast_detail.add_theme_color_override("font_color", Color(0.86, 0.82, 0.68))
+    evolution_box.add_child(evolution_toast_detail)
 
     pause_button = Button.new()
     pause_button.name = "PauseButton"
