@@ -134,24 +134,18 @@ jobs:
           /tmp/godot/Godot_v4.7.2-stable_linux.x86_64             --headless --path godot             --install-android-build-template             --export-release "Android Play Release"             "$(pwd)/$AAB"
           test -s "$AAB"
 
-      - name: Validate production AAB identity and signing
+      - name: Validate production AAB manifest, ABI, signer and version
         env:
           KEY_ALIAS: ${{ secrets.PLAY_UPLOAD_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.PLAY_UPLOAD_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           AAB="build/godot-play-release/deadline-zero-${VERSION_NAME}-${VERSION_CODE}.aab"
-          unzip -l "$AAB" | tee build/godot-play-release/aab-contents.txt
-          grep -q 'base/lib/arm64-v8a/' build/godot-play-release/aab-contents.txt
-          ! grep -q 'base/lib/x86_64/' build/godot-play-release/aab-contents.txt
-          ! grep -q 'base/lib/armeabi-v7a/' build/godot-play-release/aab-contents.txt
-          unzip -p "$AAB" base/manifest/AndroidManifest.xml | strings > build/godot-play-release/manifest-strings.txt
-          grep -q 'com.deadlinezero.game' build/godot-play-release/manifest-strings.txt
-          jarsigner -verify "$AAB" | tee build/godot-play-release/jarsigner-verify.txt
-          grep -q 'jar verified' build/godot-play-release/jarsigner-verify.txt
-          keytool -list -v             -keystore /tmp/deadline-zero-play-upload.keystore             -storepass "$KEY_PASSWORD"             -alias "$KEY_ALIAS"             > build/godot-play-release/upload-certificate.txt
-          (cd build/godot-play-release && sha256sum *.aab > SHA256SUMS.txt)
-          (cd build/godot-play-release && sha256sum -c SHA256SUMS.txt)
+          bash tools/android/verify_play_aab.sh "$AAB" "${VERSION_CODE}" "${VERSION_NAME}" | tee build/godot-play-release/verify-aab.txt
+          keytool -list -v -keystore /tmp/deadline-zero-play-upload.keystore \
+            -storepass "$KEY_PASSWORD" -alias "$KEY_ALIAS" \
+            > build/godot-play-release/upload-certificate.txt
+          (cd build/godot-play-release && sha256sum *.aab > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
 
       - name: Upload signed release evidence
         uses: actions/upload-artifact@v4
@@ -160,7 +154,10 @@ jobs:
           path: |
             build/godot-play-release/*.aab
             build/godot-play-release/aab-contents.txt
-            build/godot-play-release/manifest-strings.txt
+            build/godot-play-release/merged-manifest.xml
+            build/godot-play-release/permissions.txt
+            build/godot-play-release/aab-certificate.txt
+            build/godot-play-release/verify-aab.txt
             build/godot-play-release/jarsigner-verify.txt
             build/godot-play-release/upload-certificate.txt
             build/godot-play-release/SHA256SUMS.txt

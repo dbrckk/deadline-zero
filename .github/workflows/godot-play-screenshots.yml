@@ -43,7 +43,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y xvfb libgl1-mesa-dri
 
-      - name: Capture 1920x1080 gameplay candidates
+      - name: Capture 1080x1920 portrait gameplay candidates
         run: |
           set -euo pipefail
           mkdir -p build/play-store-candidates
@@ -53,10 +53,10 @@ jobs:
             source_png="$2"
             target_png="$3"
             rm -f "$source_png"
-            timeout 150s env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a --server-args="-screen 0 1920x1080x24" \
+            timeout 150s env LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a --server-args="-screen 0 1080x1920x24" \
               /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 \
               --path godot \
-              --resolution 1920x1080 \
+              --resolution 1080x1920 \
               --rendering-method gl_compatibility \
               --audio-driver Dummy \
               --script "$script"
@@ -84,7 +84,7 @@ jobs:
               assert data[:8] == b"\x89PNG\r\n\x1a\n", f"{path} is not PNG"
               width, height = struct.unpack(">II", data[16:24])
               color_type = data[25]
-              assert (width, height) == (1920, 1080), f"{path} is {width}x{height}, expected 1920x1080"
+              assert (width, height) == (1080, 1920), f"{path} is {width}x{height}, expected 1080x1920"
               assert color_type == 2, f"{path} must be opaque RGB PNG (color type 2), got {color_type}"
               print(f"PLAY_SCREENSHOT_OK {path.name} {width}x{height} rgb=1 bytes={len(data)}")
           PY
@@ -182,7 +182,7 @@ jobs:
               data = path.read_bytes()
               width, height = struct.unpack(">II", data[16:24])
               color_type = data[25]
-              assert (width, height) == (1920, 1080), f"{path} is {width}x{height}"
+              assert (width, height) == (1080, 1920), f"{path} is {width}x{height}, expected 1080x1920"
               assert color_type == 2, f"{path} must be opaque RGB PNG, got color type {color_type}"
           PY
 

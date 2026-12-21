@@ -154,7 +154,7 @@ jobs:
           gcloud firebase test android run \
             --type=robo \
             --app build/firebase-physical/deadline-zero-physical-qa.apk \
-            --device "model=${MODEL},version=${VERSION},locale=en,orientation=landscape" \
+            --device "model=${MODEL},version=${VERSION},locale=en,orientation=portrait" \
             --timeout "$TEST_TIMEOUT" \
             --client-details "matrixLabel=DeadlineZero-${GITHUB_SHA::8}" \
             --results-history-name "Deadline Zero Physical QA" \
