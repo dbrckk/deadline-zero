@@ -41,7 +41,7 @@ These require real account state, visual approval, licensed Play state, or physi
 - [x] Public production privacy-policy URL reviewed in browser: https://dbrckk.github.io/deadline-zero/privacy/ (GitHub Pages deployed; HTTP 200 verified 2026-12-21).
 - [ ] Play Data Safety form completed against the exact Godot AAB.
 - [ ] App access, ads, target audience, and IARC content-rating declarations completed in Play Console.
-- [x] Final authored icon, feature graphic, and five representative portrait 1080×1920 screenshots reviewed visually and promoted from validated runtime candidates (see `play/store/VISUAL_APPROVAL.md`, run `50922381750`, commit `2e7d3546`).
+- [x] Final authored icon, feature graphic, and five representative portrait 1080×1920 screenshots reviewed visually and promoted from validated runtime candidates (see `play/store/VISUAL_APPROVAL.md`, run `50924137642`, commit `25779947`).
 - [ ] Production upload keystore configured through protected release secrets.
 - [ ] Signed production AAB uploaded to the intended testing track.
 - [ ] Play pre-launch report reviewed with no unresolved release blocker.
