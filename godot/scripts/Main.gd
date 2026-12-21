@@ -36,6 +36,7 @@ var camera_kick := 0.0
 var camera_kick_phase := 0.0
 var kill_chain := 0
 var kill_chain_left := 0.0
+var overdrive_active := false
 var camera_look_ahead := Vector3.ZERO
 var camera_focus_position := Vector3(0.0, 0.65, 0.0)
 var impact_fov_pulse := 0.0
@@ -108,6 +109,7 @@ const CAMERA_FOCUS_RESPONSE := 9.0
 const CAMERA_REVEAL_HEIGHT := 21.0
 const CAMERA_REVEAL_TRAIL := 15.5
 const KILL_CHAIN_WINDOW := 1.8
+const OVERDRIVE_CHAIN_THRESHOLD := 5
 const SECTOR_SURGE_FIRST_DELAY := 28.0
 const SECTOR_SURGE_INTERVAL := 46.0
 const SECTOR_SURGE_BANNER_SECONDS := 2.4
@@ -226,6 +228,7 @@ func _process(delta: float) -> void:
             kill_chain = 0
             if hud != null:
                 hud.clear_kill_chain()
+            _sync_overdrive()
     camera_kick = move_toward(camera_kick, 0.0, delta * 0.95)
     camera_kick_phase += delta * 38.0
     impact_fov_pulse = move_toward(impact_fov_pulse, 0.0, delta * 4.8)
@@ -695,6 +698,14 @@ func _on_enemy_impact(at: Vector3, critical: bool, killed: bool, boss: bool) -> 
             boss_banner_timer = 0.0
     _play_impact_audio(critical, killed, boss)
 
+func _sync_overdrive() -> void:
+    var active := kill_chain >= OVERDRIVE_CHAIN_THRESHOLD and kill_chain_left > 0.0 and not game_over
+    if active == overdrive_active:
+        return
+    overdrive_active = active
+    if player != null and is_instance_valid(player):
+        player.set_overdrive(active)
+
 func _spawn_kill_confirmation_fx(at: Vector3, boss: bool) -> void:
     var fx := ImpactFx.new()
     fx.name = "BossKillBurst" if boss else "KillBurst"
@@ -715,6 +726,7 @@ func _on_enemy_died(xp_value: int, at: Vector3) -> void:
         _play_ui_audio("chain")
         if camera_shake_enabled:
             camera_kick = maxf(camera_kick, 0.080 + minf(float(kill_chain), 25.0) * 0.002)
+    _sync_overdrive()
     # A quiet world-space stain gives kills lasting weight without stacking
     # additional combat particles or lights. Bosses leave larger scorch marks.
     DZCombatGroundMark.spawn_mark(self, at, xp_value >= 30)
@@ -973,6 +985,7 @@ func _finish_run(won: bool) -> void:
     victory_beat_left = 0.0
     victory_focus_valid = false
     game_over = true
+    _sync_overdrive()
     run_won = won
     _play_ui_audio("level_up" if won else "game_over")
     touch_id = -1

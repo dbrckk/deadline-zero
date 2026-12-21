@@ -377,13 +377,16 @@ func show_kill_chain(chain_count: int) -> void:
         return
     if kill_chain_tween != null and kill_chain_tween.is_valid():
         kill_chain_tween.kill()
+    var overdrive := chain_count >= 5
     kill_chain_label.visible = true
-    kill_chain_label.text = "KILL CHAIN  x%d" % chain_count
+    kill_chain_label.text = ("OVERDRIVE  x%d" if overdrive else "KILL CHAIN  x%d") % chain_count
     var color := Color(1.0, 0.78, 0.30)
-    if chain_count >= 10:
-        color = Color(1.0, 0.50, 0.16)
     if chain_count >= 20:
         color = Color(1.0, 0.24, 0.12)
+    elif chain_count >= 10:
+        color = Color(1.0, 0.50, 0.16)
+    elif overdrive:
+        color = Color(1.0, 0.86, 0.32)
     kill_chain_label.add_theme_color_override("font_color", color)
     kill_chain_label.modulate.a = 1.0
     kill_chain_label.pivot_offset = kill_chain_label.size * 0.5

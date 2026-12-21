@@ -84,6 +84,7 @@ var heal_on_kill := 0.0
 var medkit_heal_multiplier := 1.0
 var dash_shock_damage := 0.0
 var dash_shock_stun := 0.0
+var overdrive_active := false
 var current_target: DZEnemy
 var nearest_threat: DZEnemy
 var target_refresh_clock := 0.0
@@ -100,6 +101,8 @@ const MOVE_LEAN_PITCH_DEGREES := 2.4
 const COMBAT_TURN_RESPONSE := 17.0
 const LOCOMOTION_TURN_RESPONSE := 10.0
 const AIM_LEAD_MAX_SECONDS := 0.42
+const OVERDRIVE_FIRE_INTERVAL_MULT := 0.84
+const OVERDRIVE_DAMAGE_MULT := 1.12
 const DASH_COOLDOWN_SECONDS := 2.2
 const DASH_DURATION_SECONDS := 0.16
 const DASH_SPEED := 18.0
@@ -165,7 +168,7 @@ func _physics_process(delta: float) -> void:
     if target != null:
         if fire_clock <= 0.0:
             _fire_at(target)
-            fire_clock = fire_interval
+            fire_clock = _shot_interval()
 
 func _update_combat_facing(target: DZEnemy, delta: float) -> void:
     # Rotate the actual survivor rig and barrel together. Target changes no
@@ -248,6 +251,7 @@ func set_combat_enabled(enabled: bool) -> void:
         dash_burst.visible = false
     if dash_streaks != null:
         dash_streaks.visible = false
+    set_overdrive(false)
     fire_clock = max(fire_clock, fire_interval)
     current_target = null
     nearest_threat = null
@@ -263,17 +267,32 @@ func _clear_player_marker_pressure() -> void:
         var idle_locator := get_node_or_null("PlayerPressureLocator") as Node3D
         if idle_locator != null:
             idle_locator.visible = false
+        _refresh_player_marker_style()
         return
     player_marker_pressure = false
-    if player_marker_material != null:
-        player_marker_material.albedo_color = Color(0.05, 0.72, 1.0, 0.78)
-        player_marker_material.emission = Color(0.025, 0.42, 0.72)
+    _refresh_player_marker_style()
+
+func _refresh_player_marker_style() -> void:
+    if player_marker_material == null or player_marker_ring == null:
+        return
+    if player_marker_pressure:
+        player_marker_material.albedo_color = Color(1.0, 0.52, 0.08, 0.92)
+        player_marker_material.emission = Color(0.90, 0.20, 0.015)
+        player_marker_material.emission_energy_multiplier = 2.65
+        player_marker_ring.scale = Vector3(1.10, 1.0, 1.10)
+    elif overdrive_active:
+        player_marker_material.albedo_color = Color(1.0, 0.82, 0.26, 0.90)
+        player_marker_material.emission = Color(0.95, 0.55, 0.08)
+        player_marker_material.emission_energy_multiplier = 2.55
+        player_marker_ring.scale = Vector3(1.07, 1.0, 1.07)
+    else:
+        player_marker_material.albedo_color = Color(hero_accent.r, hero_accent.g, hero_accent.b, 0.78)
+        player_marker_material.emission = Color(hero_accent.r * 0.35, hero_accent.g * 0.35, hero_accent.b * 0.35)
         player_marker_material.emission_energy_multiplier = 1.9
-    if player_marker_ring != null:
         player_marker_ring.scale = Vector3.ONE
     var locator := get_node_or_null("PlayerPressureLocator") as Node3D
     if locator != null:
-        locator.visible = false
+        locator.visible = player_marker_pressure
 
 func _constrain_to_arena() -> void:
     var clamped_x := clampf(global_position.x, -ARENA_HALF_EXTENT, ARENA_HALF_EXTENT)
@@ -532,6 +551,7 @@ func configure_loadout(hero_choice: String, weapon_choice: String, hero_level: i
     var weapon := DZLoadoutCatalog.weapon(weapon_choice)
     hero_id = hero_choice if DZLoadoutCatalog.has_hero(hero_choice) else "rook"
     hero_accent = Color(hero.get("accent", Color(0.18, 0.90, 1.0)))
+    overdrive_active = false
     upgrade_stacks.clear()
     applied_protocols.clear()
     max_health = float(hero["max_health"]) * (1.0 + 0.08 * float(hero_level))
@@ -646,6 +666,20 @@ func _nearest_enemy() -> DZEnemy:
             best = enemy
     return best
 
+func _shot_interval() -> float:
+    return fire_interval * (OVERDRIVE_FIRE_INTERVAL_MULT if overdrive_active else 1.0)
+
+func _shot_damage() -> float:
+    return weapon_damage * (OVERDRIVE_DAMAGE_MULT if overdrive_active else 1.0)
+
+func set_overdrive(enabled: bool) -> void:
+    if enabled == overdrive_active:
+        return
+    overdrive_active = enabled
+    if enabled:
+        fire_clock = minf(fire_clock, _shot_interval())
+    _refresh_player_marker_style()
+
 func _fire_at(enemy: DZEnemy) -> void:
     var base_dir := _predicted_shot_direction(enemy)
     if base_dir.length_squared() < 0.01:
@@ -660,7 +694,7 @@ func _fire_at(enemy: DZEnemy) -> void:
         # Use the actual visible muzzle rather than a point inside the torso.
         # Every pellet starts on the same barrel, independent of spread angle.
         projectile.setup(_projectile_muzzle_origin(dir),
-            dir, projectile_speed, weapon_damage, weapon_tint, weapon_profile)
+            dir, projectile_speed, _shot_damage(), weapon_tint, weapon_profile)
         projectile.pierce_remaining += bonus_pierce
         projectile.chain_targets += bonus_chain_targets
         projectile.critical_chance = critical_chance
@@ -1313,19 +1347,7 @@ func _update_player_marker_pressure(target: DZEnemy) -> void:
     if pressured == player_marker_pressure:
         return
     player_marker_pressure = pressured
-    if pressured:
-        player_marker_material.albedo_color = Color(1.0, 0.52, 0.08, 0.92)
-        player_marker_material.emission = Color(0.90, 0.20, 0.015)
-        player_marker_material.emission_energy_multiplier = 2.65
-        player_marker_ring.scale = Vector3(1.10, 1.0, 1.10)
-    else:
-        player_marker_material.albedo_color = Color(hero_accent.r, hero_accent.g, hero_accent.b, 0.78)
-        player_marker_material.emission = Color(hero_accent.r * 0.35, hero_accent.g * 0.35, hero_accent.b * 0.35)
-        player_marker_material.emission_energy_multiplier = 1.9
-        player_marker_ring.scale = Vector3.ONE
-    var locator := get_node_or_null("PlayerPressureLocator") as Node3D
-    if locator != null:
-        locator.visible = pressured
+    _refresh_player_marker_style()
 
 func _build_muzzle_flash() -> void:
     muzzle_flash = MeshInstance3D.new()
