@@ -44,6 +44,7 @@ var burn_left := 0.0
 var burn_tick_accumulator := 0.0
 var shock_left := 0.0
 var special_clock := 1.8
+var recovery_left := 0.0
 var regeneration_clock := 1.0
 var regeneration_windup := 0.0
 var regeneration_visual: Node3D
@@ -73,6 +74,10 @@ static var _hit_flash_mesh_cache := {}
 static var _shared_regeneration_pulse_mesh: CylinderMesh
 
 const MAX_DAMAGE_NUMBERS := 18
+const BRUTE_SLAM_WINDUP := 0.74
+const BRUTE_SLAM_COOLDOWN := 4.2
+const BRUTE_SLAM_RADIUS := 1.52
+const BRUTE_SLAM_RECOVERY := 0.95
 const ARENA_HALF_EXTENT := 34.0
 # Conservative horizontal shootable footprint of the biggest imported 3D actor.
 # The broad-phase queries this upper bound; smaller actors retain tight hit areas.
@@ -225,6 +230,7 @@ func _physics_process(delta: float) -> void:
     boss_slam_clock = max(0.0, boss_slam_clock - delta)
     special_clock = max(0.0, special_clock - delta)
     regeneration_clock = max(0.0, regeneration_clock - delta)
+    recovery_left = maxf(0.0, recovery_left - maxf(delta, 0.0))
     slow_left = max(0.0, slow_left - delta)
     if slow_left <= 0.0:
         slow_multiplier = 1.0
@@ -233,6 +239,9 @@ func _physics_process(delta: float) -> void:
         return
     if regeneration_windup > 0.0:
         _process_regeneration(delta)
+        return
+    if recovery_left > 0.0:
+        velocity = Vector3.ZERO
         return
     var delta_pos := target.global_position - global_position
     delta_pos.y = 0.0
@@ -265,6 +274,12 @@ func _physics_process(delta: float) -> void:
     if kind == "elite" and elite_burst_clock <= 0.0 and distance < 5.2:
         _begin_telegraphed_attack(0.46, target.global_position)
         elite_burst_clock = 3.0
+        return
+    if kind == "brute" and special_clock <= 0.0 and distance < 3.2:
+        pending_special = "brute_slam"
+        _begin_telegraphed_attack(BRUTE_SLAM_WINDUP, target.global_position)
+        special_clock = BRUTE_SLAM_COOLDOWN
+        _play_cue("enemy_growl", -6.0)
         return
     if kind == "boss" and boss_slam_clock <= 0.0 and distance < 4.6:
         _begin_telegraphed_attack(_boss_slam_windup(), target.global_position)
@@ -573,6 +588,7 @@ func set_combat_enabled(enabled: bool) -> void:
     velocity = Vector3.ZERO
     attack_windup = 0.0
     pending_special = ""
+    recovery_left = 0.0
     charge_active = false
     charge_left = 0.0
     charge_hit = false
@@ -597,7 +613,8 @@ func _begin_telegraphed_attack(duration: float, target_position: Vector3) -> voi
     if aim_delta.length_squared() > 0.0025:
         look_at(attack_target_position, Vector3.UP)
     velocity = Vector3.ZERO
-    _show_telegraph(1.75 if kind == "boss" else 1.05, duration)
+    var telegraph_radius: float = 1.75 if kind == "boss" else (BRUTE_SLAM_RADIUS if pending_special == "brute_slam" else 1.05)
+    _show_telegraph(telegraph_radius, duration)
     if authored_anim != null and authored_anim.has_animation("Idle_Attack"):
         _play_authored("Idle_Attack")
 
@@ -623,6 +640,16 @@ func _resolve_telegraphed_attack() -> void:
         shot.configure(attack_target_position, target, contact_damage * 0.88)
         pending_special = ""
         attack_cooldown = 0.95
+        return
+    if pending_special == "brute_slam":
+        var slam_point: Vector3 = global_position.lerp(attack_target_position, 0.58)
+        slam_point.y = 0.05
+        if target.global_position.distance_to(slam_point) <= BRUTE_SLAM_RADIUS and target.has_method("take_damage"):
+            target.take_damage(contact_damage)
+        _spawn_attack_impact(slam_point, BRUTE_SLAM_RADIUS * 0.72)
+        recovery_left = BRUTE_SLAM_RECOVERY
+        attack_cooldown = 1.05
+        pending_special = ""
         return
     var radius: float = 1.95 if kind == "boss" else 1.18
     var damage: float = contact_damage * (1.35 if kind == "boss" else 0.82)
