@@ -2,37 +2,37 @@
 
 Visual review of the generated Google Play candidates for runtime commit:
 
-`7095053e70e07d64638458d7b725c3fa0aff3d19` (main, post-merge Godot release candidate)
+`dfe3cd2d49e1f80fb7906cc8e22b03031a9f9b81` (main, PR #428 merge; industrial kit revert restores verified runtime assets)
 
 ## CI evidence
 
 Workflow: `Godot Play Screenshots`
 
-Run: `50920530239`
+Run: `50919698804`
 
 ### Gameplay screenshot artifact
 
-- Artifact ID: `17488518055`
-- Name: `deadline-zero-play-screenshot-candidates-7095053e70e07d64638458d7b725c3fa0aff3d19`
-- SHA-256 digest: `4ec58665b7da892c1efa6d42ed1672211c23cd33e2c7211d341f08393992d689`
+- Artifact ID: `17489740678`
+- Name: `deadline-zero-play-screenshot-candidates-dfe3cd2d49e1f80fb7906cc8e22b03031a9f9b81`
+- SHA-256 digest: `20f000eea79df3043235f5df357496840313c0ffa8b5c25db8139f55e26c5c83`
 - Contains five real 1080×1920 portrait runtime screenshots (opaque RGB).
 
 ### Branding artifact
 
-- Artifact ID: `17487774483`
-- Name: `deadline-zero-play-branding-candidates-7095053e70e07d64638458d7b725c3fa0aff3d19`
-- SHA-256 digest: `9f958516aab6680404fd7a8dc01d8a2675a1a6d730a350d6354fbb476bad48f5`
+- Artifact ID: `17489696643`
+- Name: `deadline-zero-play-branding-candidates-dfe3cd2d49e1f80fb7906cc8e22b03031a9f9b81`
+- SHA-256 digest: `1469ac8baebc0f22faf5c495bddadb7476449e23ef9e075a152aaa3e6ece622`
 - Contains the 512×512 icon candidate and 1024×500 feature-graphic candidate.
 
 ## Promoted Store file hashes
 
 - `play/store/icon.png` — `33c8672a1aba92ad981322e8d43c389fcca7e611cb3661673470ae21915e023b`
 - `play/store/feature-graphic.png` — `977a3499df267912cda77223ca9509598810a4bd304747070ec3a0d41c6f43d`
-- `play/store/phone-screenshots/01-first-playable.png` — `f2afd97225802821045bda2d7f693464313d7a76f1ad4041f15e7b36f3d46daa`
-- `play/store/phone-screenshots/02-midrun-pressure.png` — `df0f08bf8ab28ace62c3c28bd063e8998e79e658c93b5346234ae1ed08c0471e`
-- `play/store/phone-screenshots/03-boss-encounter.png` — `439f3f094a796cb952d37fe8f87eb60bfd62f547fe9d31509e05a7843bff74e2`
-- `play/store/phone-screenshots/04-upgrade-choice.png` — `56ed4460e3803f2e063fbc7d836c56ce65711c523ce8cdfef4b6025d1f214d9c`
-- `play/store/phone-screenshots/05-run-end.png` — `8aebe644a4c904849acc9733f02dd7aa4e93bb38d99cab4bca407ef69922d5f2`
+- `play/store/phone-screenshots/01-first-playable.png` — `d2ca92dabc1558d11457e5f1929c8433e8ad9365589c69bcfa3208105f864dba`
+- `play/store/phone-screenshots/02-midrun-pressure.png` — `508926cdf83359a46417bb0d266b87452add63e74c4a0b8a50b8dd1217edd110`
+- `play/store/phone-screenshots/03-boss-encounter.png` — `dadb1c14e1e9a360023598ebf19e6da7b2272dd367b03826ed84fbc17e7bb3b6`
+- `play/store/phone-screenshots/04-upgrade-choice.png` — `7da421e6667e3fa6e63305ee4e2a0baa7f7f294a136f1c778647d2f69a68ff38`
+- `play/store/phone-screenshots/05-run-end.png` — `97f3ac76cfc10cb4467ff2530e7dc8f8640a21b5d69266706ac5fb06b609717a`
 
 ## Visual review
 
