@@ -44,17 +44,16 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-21T23:12:01Z
+Generated: 2026-12-21T23:17:55Z
 
 ### Git
 - Branch: `main`
-- Head: `2e7d35466b52`
-- Commit date: 2026-12-21T23:11:25Z
-- Commit: fix(assets): restore reactor glTF and stop auto-promotion deleting non-GLB files
+- Head: `956fc5a8e717`
+- Commit date: 2026-12-21T23:17:29Z
+- Commit: docs(store): record final runtime 2e7d3546 asset approval
 - Tracked files: 1310
 
 ### Recently changed files
-- `.github/workflows/build-industrial-kit.yml`
 - `play/store/RELEASE_READINESS.md`
 - `play/store/VISUAL_APPROVAL.md`
 - `play/store/phone-screenshots/01-first-playable.png`
@@ -62,6 +61,7 @@ Generated: 2026-12-21T23:12:01Z
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
+- `.github/workflows/build-industrial-kit.yml`
 - `godot/assets/generated/industrial/REACTOR_ASSET.md`
 - `godot/assets/generated/industrial/SHA256SUMS.txt`
 - `godot/assets/generated/industrial/dz_bulkhead_panel.glb`
