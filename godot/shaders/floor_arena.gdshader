@@ -72,6 +72,18 @@ void fragment() {
     tone += perimeter_tint * perimeter_heat * 0.38;
     float hazard_band = smoothstep(0.46, 0.50, abs(fract(radial * 2.0 + fbm(uv * 12.0) * 0.02) - 0.5));
     tone += hazard_color * 0.025 * hazard_band * (1.0 - smoothstep(0.2, 0.55, radial));
+    // Sceau de confinement central : anneaux + 6 rayons + arcs de portes.
+    // Purement procedural dans le shader existant : aucun mesh, decalque ou draw call ajoute.
+    float seal_angle = atan(uv.y - 0.5, uv.x - 0.5);
+    float seal_ring = exp(-pow((radial - 0.030) * 420.0, 2.0));
+    seal_ring += 0.65 * exp(-pow((radial - 0.042) * 360.0, 2.0));
+    float spoke_mask = smoothstep(0.84, 0.97, abs(cos(seal_angle * 3.0)));
+    spoke_mask *= smoothstep(0.016, 0.022, radial) * (1.0 - smoothstep(0.036, 0.042, radial));
+    float gate_distance = abs(fract(seal_angle / 6.2831853 * 6.0 + 0.5) - 0.5);
+    float gate_mask = (1.0 - smoothstep(0.04, 0.10, gate_distance));
+    gate_mask *= smoothstep(0.050, 0.055, radial) * (1.0 - smoothstep(0.064, 0.070, radial));
+    float seal_mask = clamp(seal_ring + spoke_mask * 0.85 + gate_mask * 0.55, 0.0, 1.0);
+    tone += hazard_color * seal_mask * 0.040;
 
     float puddle_noise = fbm(uv * 6.0 + vec2(31.0, 8.0));
     float puddle = smoothstep(0.62, 0.72, puddle_noise) * puddle_amount / 0.34;
@@ -89,5 +101,7 @@ void fragment() {
     NORMAL_MAP = mix(n_asphalt, n_concrete, patch_mask);
     NORMAL_MAP_DEPTH = mix(0.42, 0.10, puddle);
     float fresnel = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 4.0);
-    EMISSION = hazard_color * accent_energy * hazard_band * 0.10 + perimeter_tint * fresnel * wetness * 0.10;
+    EMISSION = hazard_color * accent_energy * hazard_band * 0.10
+        + hazard_color * accent_energy * seal_mask * 0.24
+        + perimeter_tint * fresnel * wetness * 0.10;
 }
