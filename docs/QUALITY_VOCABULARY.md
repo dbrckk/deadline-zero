@@ -215,3 +215,9 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Annonces de rythme : `BOSS INBOUND // PREPARE` dans les 30 s avant l'apparition du boss, `SURGE INBOUND // PREPARE` dans les 8 s avant une surge, sans pulsation par seconde.
 - [x] Nettoyage : suppression des constructeurs primitifs morts de `Main.gd` (panneaux de sol, pylônes, seams, lanes, beacons, anciens landmarks) ; `Main.gd` passe d'environ 2 480 à 1 872 lignes.
 - [x] Atelier de camp (WORKSHOP) : trois améliorations permanentes achetables au scrap — `BULWARK PLATING` (+8 PV max par rang), `MATCH-GRADE BALLISTICS` (+4 % dégâts arme par rang), `SALVAGE PROTOCOL` (+10 % scrap de manche par rang), 3 rangs chacune (120/240/360 scrap), sauvegarde `workshop_levels` assainie, application au joueur via `DZRunSession.workshop_levels`, attribution de scrap dans `DZMetaProgression.grant_run`, onglet dédié avec cartes de rang et retour de statut.
+
+- [x] Overdrive de chaîne : à partir de 5 kills enchaînés, cadence ×0,84 et dégâts ×1,12 tant que la chaîne tient ; libellé HUD `OVERDRIVE xN` ambre/rouge, marqueur joueur or (priorité pression de mêlée conservée).
+- [x] Brute : ground pound télégraphié (anneau 1,52 m, windup 0,74 s, dégâts contact ×1,0) suivi d'une récupération de 0,95 s sans déplacement.
+- [x] HUD boss : ghost bar de dégâts (0,14 s de retard puis 0,42 s de convergence) et repères de phase à 65 % / 30 %.
+- [x] Sol : sceau de confinement procédural central (anneaux fins, 6 rayons, arcs de portes) sans mesh ni draw call supplémentaire.
+- [x] État critique : vignette rouge respirante sous 30 % de PV, désactivée en mode reduced flashes ; le panneau HUD `CRITICAL INTEGRITY` reste la source d'alerte.

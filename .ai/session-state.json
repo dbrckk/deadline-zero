@@ -214,6 +214,12 @@
       "status": "local branch (no PR yet)",
       "checks": "64/64 headless Godot tests; WORKSHOP_PROBE_OK; HOME_WORKSHOP_PROBE_OK; art-lint 0; 720x1280 WORKSHOP tab capture reviewed",
       "change": "Workshop meta pass: field workshop tab with 3 persistent scrap-bought upgrades (plating HP, ballistics damage, salvage scrap), sanitized profile workshop_levels, RunSession/Player propagation and salvage payout bonus"
+    },
+    {
+      "pr": null,
+      "status": "local branch (no PR yet)",
+      "checks": "64/64 headless Godot tests; OVERDRIVE_PROBE_OK; BRUTE_TELEGRAPH_PROBE_OK; BOSS_GHOST_PROBE_OK; LOW_HEALTH_PROBE_OK; ASSET_STACK_OK; 720x1280 captures reviewed",
+      "change": "Gameplay/gamefeel/visual polish: kill-chain overdrive, telegraphed brute ground pound, boss ghost health bar + phase notches, procedural floor containment seal, reduced-flash-safe low-health vignette"
     }
   ],
   "visual_qa": "2026-12-20 production refonte reviewed on authentic 720x1280 Godot gl_compatibility llvmpipe renders (Main 4 sectors + Home camp): authored GLB environment/landmarks/errored fixed (diorama visible), per-sector warm/cold/green/indigo themes with fog/vignette/post grade, authored hero/weapon/enemy/boss silhouettes and armor overlays; remaining limitation: software Linux renderer, actors still read small in top-down phone frame, physical Android Vulkan capture unverified; audio measured -16.0 LUFS integrated / -3.8 dBTP for run and pressure music, SFX true-peak <= -1 dBFS.",
@@ -225,7 +231,7 @@
     "sha256": "5b86ffcb72814fa7a7805d31871d71049c11f6f66423a80ccacc2a7d2d0d913e",
     "physical_device_tested": false
   },
-  "verification": "Local branch feat/zombie-waves-parity: 64/64 headless Godot tests pass (2026-12-20, including workshop pass); art-lint violations=0 on Home.tscn and Main.tscn; probes EVOLUTION_PROBE_OK, RANK_NEXT_PROBE_OK, WORKSHOP_PROBE_OK, HOME_WORKSHOP_PROBE_OK; 720x1280 captures reviewed (Home tabs incl. WORKSHOP, Main Cinder). Linux llvmpipe gl_compatibility only; render tests must be run sequentially (rendered_frame_smoke_test passes direct with extended timeout, harness 150s timeout under llvmpipe); physical Android Mobile/Vulkan QA remains unverified.",
+  "verification": "Local branch feat/zombie-waves-parity: 64/64 headless Godot tests pass (2026-12-20, including gameplay/gamefeel/visual polish pass); probes OVERDRIVE_PROBE_OK, BRUTE_TELEGRAPH_PROBE_OK, BOSS_GHOST_PROBE_OK, LOW_HEALTH_PROBE_OK; ASSET_STACK_OK sources=16 mobile_roles=8; 720x1280 captures reviewed (floor seal Cinder, low-health vignette, OVERDRIVE x8, damaged boss HUD with ghost trail and phase notches). Art-lint scratch probe was pruned from /opt/data/cache/scratch after 24h; no primitive mesh nodes were added by this pass (only HUD Controls and shader math). Linux llvmpipe gl_compatibility only; physical Android Mobile/Vulkan QA remains unverified.",
   "next": [
     "Push and open a PR for feat/zombie-waves-parity, then confirm CI on the combined branch",
     "Collect real-phone player-controlled Godot Mobile/Vulkan graphics, sustained FPS/p95, heat, UI touch and lifecycle QA using tools/android/godot_capture_physical_qa.sh",
@@ -233,6 +239,6 @@
     "Complete Play billing/refund, process-death, Play closed testing and release gates #14 #16 #17"
   ],
   "in_progress": [
-    "feat/zombie-waves-parity: production art/audio refonte, global improvement pass, CODEX/abandon/pause polish and workshop meta pass implemented and pushed; no PR open; awaiting physical Android Vulkan QA"
+    "feat/zombie-waves-parity: production art/audio refonte, global improvement pass, CODEX/abandon/pause polish, workshop meta pass and gameplay/gamefeel/visual polish implemented; no PR open; awaiting physical Android Vulkan QA"
   ]
 }
