@@ -226,3 +226,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Évolution : bannière centrée `EVOLUTION ONLINE // <nom>` avec le détail des effets pendant 1,6 s, son `level_up` dédié, masquée si le choix d'amélioration se rouvre ou au game over.
 
 - [x] Maîtrise de héros : atteindre le niveau 5 débloque une maîtrise nommée et un bonus réel appliqué au chargement — ROOK `FIELD COMMAND` (cadence +10 %, +20 PV max), VESPER `OVERCLOCKED TRIGGER` (cadence +8 %, vitesse projectile +12 %), ANVIL `SIEGE PLATFORM` (+14 % dégâts, +15 PV max), WRAITH `PHANTOM STEP` (recharge dash -25 %, vitesse +8 %) ; la carte camp affiche `MASTERED` avec PV/vitesse effectifs, le briefing la ligne `HERO MASTERY`, et l'accent du survivant se dore légèrement.
+
+- [x] Reroll d'amélioration : chaque run accorde un reroll unique (`REROLL // 1 LEFT` dans le panneau de choix) ; il retire les 3 cartes courantes sans consommer le niveau, en tire 3 nouvelles (jamais la même combinaison), se désactive à 0 (`NONE LEFT`) et se réinitialise au run suivant ; le choix reste en pause.

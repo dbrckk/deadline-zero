@@ -27,6 +27,7 @@ var stage: Dictionary = {}
 var stage_boss_spawned := false
 var run_won := false
 var pending_upgrades: Array = []
+var upgrade_rerolls := 1
 var touch_id := -1
 var touch_origin := Vector2.ZERO
 var last_touch_direction := Vector2.ZERO
@@ -133,6 +134,7 @@ const DEBUG_FRAME_HITCH_THRESHOLD_US := 33333
 func _ready() -> void:
     randomize()
     spawn_rng.randomize()
+    upgrade_rerolls = 1
     if DZRunSession.active:
         stage_id = DZRunSession.stage_id
     else:
@@ -174,6 +176,7 @@ func _ready() -> void:
     add_child(hud)
     hud.apply_stage_accent(Color(stage.get("ui_accent", Color(0.18, 0.82, 1.0))))
     hud.upgrade_chosen.connect(_on_upgrade_chosen)
+    hud.upgrade_reroll_requested.connect(_on_upgrade_reroll_requested)
     hud.restart_requested.connect(_on_restart_requested)
     hud.next_sector_requested.connect(_on_next_sector_requested)
     hud.camp_requested.connect(_on_camp_requested)
@@ -797,18 +800,47 @@ func _offer_upgrade() -> void:
         hud.hide_upgrade()
     if player == null:
         return
-    var chosen_ids: Array = DZUpgradeCatalog.roll_choices(
-        level, spawn_rng, player.upgrade_stacks, player.weapon_affinity, 3
-    )
+    if not _populate_upgrade_offer():
+        return
+    _dismiss_onboarding_hint()
+    hud.show_upgrade(pending_upgrades, upgrade_rerolls)
+    get_tree().paused = true
+
+func _populate_upgrade_offer(previous_ids: Array = []) -> bool:
+    pending_upgrades.clear()
+    if player == null or not is_instance_valid(player):
+        return false
+    var chosen_ids: Array = []
+    for attempt in range(4):
+        chosen_ids = DZUpgradeCatalog.roll_choices(
+            level, spawn_rng, player.upgrade_stacks, player.weapon_affinity, 3
+        )
+        if previous_ids.is_empty() or chosen_ids != previous_ids or attempt == 3:
+            break
     for id in chosen_ids:
         var item := DZUpgradeCatalog.presentation(String(id), player.weapon_affinity)
         if bool(item.get("boosted", false)):
             item["family"] = String(item["family"]) + " • BOOSTED"
         pending_upgrades.append(item)
-    if pending_upgrades.is_empty():
+    return not pending_upgrades.is_empty()
+
+func _on_upgrade_reroll_requested() -> void:
+    if game_over or pending_upgrades.is_empty() or upgrade_rerolls <= 0 or player == null or not is_instance_valid(player):
         return
-    _dismiss_onboarding_hint()
-    hud.show_upgrade(pending_upgrades)
+    var previous_ids: Array = []
+    for item in pending_upgrades:
+        previous_ids.append(String(item.get("id", "")))
+    upgrade_rerolls -= 1
+    _play_ui_audio("upgrade_confirm", 0.84)
+    if hud != null:
+        hud.hide_upgrade()
+    if not _populate_upgrade_offer(previous_ids):
+        if hud != null:
+            hud.hide_upgrade()
+        get_tree().paused = false
+        return
+    if hud != null:
+        hud.show_upgrade(pending_upgrades, upgrade_rerolls)
     get_tree().paused = true
 
 func _on_upgrade_chosen(index: int) -> void:

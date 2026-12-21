@@ -2,6 +2,7 @@ class_name DZHud
 extends CanvasLayer
 
 signal upgrade_chosen(index: int)
+signal upgrade_reroll_requested
 signal restart_requested
 signal camp_requested
 signal next_sector_requested
@@ -35,6 +36,7 @@ var pickup_toast_tween: Tween
 var health_pickup_tween: Tween
 var hp_fill_style_ref: StyleBoxFlat
 var upgrade_panel: PanelContainer
+var upgrade_reroll_button: Button
 var upgrade_buttons: Array[Button] = []
 var upgrade_cards: Array[VBoxContainer] = []
 var upgrade_card_panels: Array[PanelContainer] = []
@@ -309,7 +311,7 @@ func set_reduced_flashes(enabled: bool) -> void:
     if reduced_flashes_toggle != null:
         reduced_flashes_toggle.set_pressed_no_signal(enabled)
 
-func show_upgrade(items: Array) -> void:
+func show_upgrade(items: Array, rerolls_available: int = 0) -> void:
     hide_evolution_toast()
     if upgrade_entry_tween != null and upgrade_entry_tween.is_valid():
         upgrade_entry_tween.kill()
@@ -321,6 +323,11 @@ func show_upgrade(items: Array) -> void:
         upgrade_detail_labels[i].text = str(item.get("detail", ""))
         upgrade_buttons[i].text = _upgrade_glyph(id)
         _style_upgrade_card(i, id)
+
+    if upgrade_reroll_button != null:
+        var reroll_count := maxi(rerolls_available, 0)
+        upgrade_reroll_button.text = "REROLL  //  %d LEFT" % reroll_count if reroll_count > 0 else "REROLL  //  NONE LEFT"
+        upgrade_reroll_button.disabled = reroll_count <= 0
 
     upgrade_panel.visible = true
     upgrade_panel.pivot_offset = upgrade_panel.size * 0.5
@@ -1473,8 +1480,8 @@ func _build() -> void:
     upgrade_panel = PanelContainer.new()
     upgrade_panel.name = "UpgradePanel"
     upgrade_panel.set_anchors_preset(Control.PRESET_CENTER)
-    upgrade_panel.position = Vector2(-320.0, -410.0)
-    upgrade_panel.size = Vector2(640.0, 820.0)
+    upgrade_panel.position = Vector2(-320.0, -425.0)
+    upgrade_panel.size = Vector2(640.0, 850.0)
     upgrade_panel.visible = false
     root.add_child(upgrade_panel)
 
@@ -1512,6 +1519,45 @@ func _build() -> void:
     subtitle.add_theme_font_size_override("font_size", 12)
     subtitle.add_theme_color_override("font_color", Color(0.36, 0.72, 0.86))
     box.add_child(subtitle)
+
+    upgrade_reroll_button = Button.new()
+    upgrade_reroll_button.name = "UpgradeRerollButton"
+    upgrade_reroll_button.custom_minimum_size = Vector2(360.0, 44.0)
+    upgrade_reroll_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+    upgrade_reroll_button.text = "REROLL  //  1 LEFT"
+    upgrade_reroll_button.focus_mode = Control.FOCUS_ALL
+    upgrade_reroll_button.add_theme_font_size_override("font_size", 15)
+    var reroll_normal := StyleBoxFlat.new()
+    reroll_normal.bg_color = Color(0.030, 0.045, 0.055, 0.98)
+    reroll_normal.border_color = Color(1.0, 0.68, 0.24, 0.62)
+    reroll_normal.set_border_width_all(1)
+    reroll_normal.border_width_top = 2
+    reroll_normal.corner_radius_top_left = 6
+    reroll_normal.corner_radius_top_right = 6
+    reroll_normal.corner_radius_bottom_left = 6
+    reroll_normal.corner_radius_bottom_right = 6
+    reroll_normal.content_margin_top = 8.0
+    reroll_normal.content_margin_bottom = 8.0
+    var reroll_hover := reroll_normal.duplicate() as StyleBoxFlat
+    reroll_hover.bg_color = Color(0.120, 0.090, 0.035, 0.98)
+    reroll_hover.border_color = Color(1.0, 0.82, 0.40, 0.96)
+    reroll_hover.set_border_width_all(2)
+    var reroll_pressed := reroll_hover.duplicate() as StyleBoxFlat
+    reroll_pressed.bg_color = Color(0.30, 0.20, 0.07, 1.0)
+    var reroll_disabled := reroll_normal.duplicate() as StyleBoxFlat
+    reroll_disabled.bg_color = Color(0.020, 0.026, 0.032, 0.90)
+    reroll_disabled.border_color = Color(0.34, 0.40, 0.44, 0.38)
+    upgrade_reroll_button.add_theme_stylebox_override("normal", reroll_normal)
+    upgrade_reroll_button.add_theme_stylebox_override("hover", reroll_hover)
+    upgrade_reroll_button.add_theme_stylebox_override("focus", reroll_hover)
+    upgrade_reroll_button.add_theme_stylebox_override("pressed", reroll_pressed)
+    upgrade_reroll_button.add_theme_stylebox_override("disabled", reroll_disabled)
+    upgrade_reroll_button.add_theme_color_override("font_color", Color(1.0, 0.80, 0.42))
+    upgrade_reroll_button.add_theme_color_override("font_hover_color", Color(1.0, 0.92, 0.68))
+    upgrade_reroll_button.add_theme_color_override("font_pressed_color", Color.WHITE)
+    upgrade_reroll_button.add_theme_color_override("font_disabled_color", Color(0.42, 0.48, 0.52))
+    upgrade_reroll_button.pressed.connect(_on_upgrade_reroll_pressed)
+    box.add_child(upgrade_reroll_button)
 
     var row := VBoxContainer.new()
     row.name = "UpgradeCardRow"
@@ -1703,3 +1749,6 @@ func _style_upgrade_card(index: int, id: String) -> void:
 
 func _on_upgrade_pressed(index: int) -> void:
     upgrade_chosen.emit(index)
+
+func _on_upgrade_reroll_pressed() -> void:
+    upgrade_reroll_requested.emit()
