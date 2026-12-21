@@ -48,6 +48,8 @@ var boss_hp_bar: ProgressBar
 var boss_phase_label: Label
 var boss_hp_fill_style: StyleBoxFlat
 var boss_hp_max := 1.0
+var boss_hp_ghost_bar: ProgressBar
+var boss_hp_ghost_tween: Tween
 var boss_phase_tween: Tween
 var game_over_panel: PanelContainer
 var game_over_scrim: ColorRect
@@ -174,6 +176,11 @@ func show_boss(name: String, maximum: float) -> void:
     boss_name_label.text = name
     boss_hp_bar.max_value = boss_hp_max
     boss_hp_bar.value = boss_hp_max
+    if boss_hp_ghost_bar != null:
+        if boss_hp_ghost_tween != null and boss_hp_ghost_tween.is_valid():
+            boss_hp_ghost_tween.kill()
+        boss_hp_ghost_bar.max_value = boss_hp_max
+        boss_hp_ghost_bar.value = boss_hp_max
     boss_phase_label.text = "THREAT LOCK"
     boss_phase_label.modulate = Color(1.0, 0.62, 0.22)
     boss_phase_label.scale = Vector2.ONE
@@ -182,8 +189,19 @@ func show_boss(name: String, maximum: float) -> void:
 func set_boss_health(value: float, maximum: float) -> void:
     boss_hp_max = max(1.0, maximum)
     boss_hp_bar.max_value = boss_hp_max
-    boss_hp_bar.value = clamp(value, 0.0, boss_hp_max)
-    var ratio := boss_hp_bar.value / boss_hp_max
+    var clamped := clampf(value, 0.0, boss_hp_max)
+    boss_hp_bar.value = clamped
+    if boss_hp_ghost_bar != null:
+        boss_hp_ghost_bar.max_value = boss_hp_max
+        if boss_hp_ghost_bar.value < clamped:
+            boss_hp_ghost_bar.value = clamped
+        if boss_hp_ghost_tween != null and boss_hp_ghost_tween.is_valid():
+            boss_hp_ghost_tween.kill()
+        boss_hp_ghost_tween = boss_hp_ghost_bar.create_tween()
+        boss_hp_ghost_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+        boss_hp_ghost_tween.tween_interval(0.14)
+        boss_hp_ghost_tween.tween_property(boss_hp_ghost_bar, "value", clamped, 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+    var ratio := clamped / boss_hp_max
     boss_phase_label.text = "PHASE III // EXECUTE" if ratio <= 0.30 else ("PHASE II // ENRAGED" if ratio <= 0.65 else "PHASE I // HUNT")
     boss_phase_label.modulate = Color(1.0, 0.18, 0.18) if ratio <= 0.30 else (Color(1.0, 0.42, 0.18) if ratio <= 0.65 else Color(1.0, 0.68, 0.28))
     if boss_hp_fill_style != null:
@@ -196,7 +214,7 @@ func set_boss_health(value: float, maximum: float) -> void:
         else:
             boss_hp_fill_style.bg_color = Color(0.96, 0.58, 0.12, 0.98)
             boss_hp_fill_style.border_color = Color(1.0, 0.80, 0.30, 0.86)
-    if boss_hp_bar.value <= 0.0:
+    if clamped <= 0.0:
         boss_panel.visible = false
 
 func pulse_boss_phase(phase: int) -> void:
@@ -214,6 +232,8 @@ func pulse_boss_phase(phase: int) -> void:
     boss_phase_tween.tween_property(boss_phase_label, "modulate", phase_color, 0.34).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 func hide_boss() -> void:
+    if boss_hp_ghost_tween != null and boss_hp_ghost_tween.is_valid():
+        boss_hp_ghost_tween.kill()
     boss_panel.visible = false
 
 func set_offscreen_threat(direction: Vector2, threat_kind: String, distance: float) -> void:
@@ -1281,18 +1301,47 @@ func _build() -> void:
     boss_phase_label.add_theme_font_size_override("font_size", 13)
     boss_phase_label.modulate = Color(1.0, 0.42, 0.26)
     boss_header.add_child(boss_phase_label)
+    var boss_hp_stack := Control.new()
+    boss_hp_stack.name = "BossHealthStack"
+    boss_hp_stack.custom_minimum_size = Vector2(620, 20)
+    boss_hp_stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    boss_box.add_child(boss_hp_stack)
+
+    boss_hp_ghost_bar = ProgressBar.new()
+    boss_hp_ghost_bar.name = "BossHealthGhostBar"
+    boss_hp_ghost_bar.custom_minimum_size = Vector2(620, 20)
+    boss_hp_ghost_bar.show_percentage = false
+    boss_hp_ghost_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    var boss_hp_ghost_background := StyleBoxFlat.new()
+    boss_hp_ghost_background.bg_color = Color(0.012, 0.017, 0.022, 0.98)
+    boss_hp_ghost_background.border_color = Color(0.24, 0.10, 0.06, 0.88)
+    boss_hp_ghost_background.set_border_width_all(2)
+    boss_hp_ghost_background.corner_radius_top_left = 4
+    boss_hp_ghost_background.corner_radius_top_right = 4
+    boss_hp_ghost_background.corner_radius_bottom_left = 4
+    boss_hp_ghost_background.corner_radius_bottom_right = 4
+    var boss_hp_ghost_style := StyleBoxFlat.new()
+    boss_hp_ghost_style.bg_color = Color(0.60, 0.22, 0.06, 0.92)
+    boss_hp_ghost_style.border_color = Color(1.0, 0.58, 0.18, 0.72)
+    boss_hp_ghost_style.set_border_width_all(1)
+    boss_hp_ghost_style.corner_radius_top_left = 3
+    boss_hp_ghost_style.corner_radius_top_right = 3
+    boss_hp_ghost_style.corner_radius_bottom_left = 3
+    boss_hp_ghost_style.corner_radius_bottom_right = 3
+    boss_hp_ghost_bar.add_theme_stylebox_override("background", boss_hp_ghost_background)
+    boss_hp_ghost_bar.add_theme_stylebox_override("fill", boss_hp_ghost_style)
+    boss_hp_stack.add_child(boss_hp_ghost_bar)
+    boss_hp_ghost_bar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
     boss_hp_bar = ProgressBar.new()
     boss_hp_bar.name = "BossHealthBar"
     boss_hp_bar.custom_minimum_size = Vector2(620, 20)
     boss_hp_bar.show_percentage = false
+    boss_hp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
     var boss_hp_background := StyleBoxFlat.new()
-    boss_hp_background.bg_color = Color(0.012, 0.017, 0.022, 0.98)
-    boss_hp_background.border_color = Color(0.24, 0.10, 0.06, 0.88)
-    boss_hp_background.set_border_width_all(2)
-    boss_hp_background.corner_radius_top_left = 4
-    boss_hp_background.corner_radius_top_right = 4
-    boss_hp_background.corner_radius_bottom_left = 4
-    boss_hp_background.corner_radius_bottom_right = 4
+    # Fond transparent : la ghost bar (ajoutée avant) fournit le cadre sombre
+    boss_hp_background.bg_color = Color(0.012, 0.017, 0.022, 0.0)
+    boss_hp_background.set_border_width_all(0)
     boss_hp_fill_style = StyleBoxFlat.new()
     boss_hp_fill_style.bg_color = Color(0.96, 0.58, 0.12, 0.98)
     boss_hp_fill_style.border_color = Color(1.0, 0.80, 0.30, 0.86)
@@ -1303,7 +1352,23 @@ func _build() -> void:
     boss_hp_fill_style.corner_radius_bottom_right = 3
     boss_hp_bar.add_theme_stylebox_override("background", boss_hp_background)
     boss_hp_bar.add_theme_stylebox_override("fill", boss_hp_fill_style)
-    boss_box.add_child(boss_hp_bar)
+    boss_hp_stack.add_child(boss_hp_bar)
+    boss_hp_bar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+    for notch_data in [["BossPhaseNotch_3", 0.30], ["BossPhaseNotch_2", 0.65]]:
+        var notch := ColorRect.new()
+        notch.name = String(notch_data[0])
+        notch.color = Color(0.98, 0.86, 0.62, 0.80)
+        notch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        notch.anchor_left = float(notch_data[1])
+        notch.anchor_right = float(notch_data[1])
+        notch.anchor_top = 0.0
+        notch.anchor_bottom = 1.0
+        notch.offset_left = -1.0
+        notch.offset_right = 1.0
+        notch.offset_top = 1.0
+        notch.offset_bottom = -1.0
+        boss_hp_stack.add_child(notch)
     var boss_style := StyleBoxFlat.new()
     boss_style.bg_color = Color(0.025, 0.035, 0.045, 0.96)
     boss_style.border_color = Color(0.92, 0.28, 0.12, 0.72)
