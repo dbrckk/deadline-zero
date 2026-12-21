@@ -235,7 +235,7 @@
     },
     {
       "pr": 428,
-      "status": "merged into main (dfe3cd2d; 7095053e industrial auto-commit reverted to restore dz_filtration_reactor.gltf; workflow fixed)",
+      "status": "merged into main (PR #428 dfe3cd2d; 7095053e industrial auto-commit reverted in 2e7d3546; final runtime verified on 2e7d3546)",
       "checks": "Godot 3D Verify, Godot Play AAB Verify, Godot Android First Playable, Godot Play Screenshots, Repository standards green; local CI 64/64; verify-aab permissions=VIBRATE",
       "change": "Play Store readiness: aligned listing/privacy/Data Safety, portrait release tooling and AAB manifest verification, privacy Pages live"
     }
@@ -249,7 +249,7 @@
     "sha256": "5b86ffcb72814fa7a7805d31871d71049c11f6f66423a80ccacc2a7d2d0d913e",
     "physical_device_tested": false
   },
-  "verification": "main dfe3cd2d (merged PR #428; 7095053e auto-commit reverted to restore dz_filtration_reactor.gltf): local headless CI 64/64; Godot 3D Verify / Android First Playable / Play AAB Verify green on PR and post-merge; verify-aab.txt PLAY_AAB_VERIFY_OK package=com.deadlinezero.game versionCode=1 versionName=0.1.0 targetSdk=36 minSdk=26 abi=arm64-v8a, permissions=android.permission.VIBRATE, AAB 106 MB; Play screenshots 1080x1920 regenerated and visually reviewed (run 50919698804, commit dfe3cd2d); privacy policy live HTTP 200 at https://dbrckk.github.io/deadline-zero/privacy/. Not done: production upload keystore/secrets (gh secret list empty), signed release AAB, Play Console forms/testing, physical release QA; legacy Kenney ASCII FBX workflow and legacy android-runtime emulator boot timeout are unrelated failures.",
+  "verification": "main 2e7d3546 (PR #428 merged; industrial kit auto-commit reverted; Godot 3D Verify / Play AAB Verify / Android First Playable / Screenshots green): local headless CI 64/64; Godot 3D Verify / Android First Playable / Play AAB Verify green on PR and on final main 2e7d3546; verify-aab.txt PLAY_AAB_VERIFY_OK package=com.deadlinezero.game versionCode=1 versionName=0.1.0 targetSdk=36 minSdk=26 abi=arm64-v8a, permissions=android.permission.VIBRATE, AAB 106 MB; Play screenshots 1080x1920 regenerated and visually reviewed (run 50922381750, commit 2e7d3546); privacy policy live HTTP 200 at https://dbrckk.github.io/deadline-zero/privacy/. Not done: production upload keystore/secrets (gh secret list empty), signed release AAB, Play Console forms/testing, physical release QA; legacy Kenney ASCII FBX workflow and legacy android-runtime emulator boot timeout are unrelated failures.",
   "next": [
     "Push and open a PR for feat/zombie-waves-parity, then confirm CI on the combined branch",
     "Collect real-phone player-controlled Godot Mobile/Vulkan graphics, sustained FPS/p95, heat, UI touch and lifecycle QA using tools/android/godot_capture_physical_qa.sh",
