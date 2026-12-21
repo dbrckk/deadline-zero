@@ -2,7 +2,7 @@
   "schema_version": 1,
   "updated_at": "2026-12-21",
   "repository": "dbrckk/deadline-zero",
-  "branch": "feat/zombie-waves-parity",
+  "branch": "main",
   "working_area": "Godot 4.7.2 native 3D",
   "completed": [
     {
@@ -232,6 +232,12 @@
       "status": "local branch (no PR yet)",
       "checks": "64/64 headless Godot tests; HERO_MASTERY_PROBE_OK; 720x1280 Home heroes capture reviewed",
       "change": "Level-5 hero masteries with stat bonuses, effective camp card stats, briefing line and accent cue"
+    },
+    {
+      "pr": 428,
+      "status": "merged into main (dfe3cd2d; runtime candidate includes 7095053e)",
+      "checks": "Godot 3D Verify, Godot Play AAB Verify, Godot Android First Playable, Godot Play Screenshots, Repository standards green; local CI 64/64; verify-aab permissions=VIBRATE",
+      "change": "Play Store readiness: aligned listing/privacy/Data Safety, portrait release tooling and AAB manifest verification, privacy Pages live"
     }
   ],
   "visual_qa": "2026-12-20 production refonte reviewed on authentic 720x1280 Godot gl_compatibility llvmpipe renders (Main 4 sectors + Home camp): authored GLB environment/landmarks/errored fixed (diorama visible), per-sector warm/cold/green/indigo themes with fog/vignette/post grade, authored hero/weapon/enemy/boss silhouettes and armor overlays; remaining limitation: software Linux renderer, actors still read small in top-down phone frame, physical Android Vulkan capture unverified; audio measured -16.0 LUFS integrated / -3.8 dBTP for run and pressure music, SFX true-peak <= -1 dBFS.",
@@ -243,7 +249,7 @@
     "sha256": "5b86ffcb72814fa7a7805d31871d71049c11f6f66423a80ccacc2a7d2d0d913e",
     "physical_device_tested": false
   },
-  "verification": "Local branch feat/zombie-waves-parity: 64/64 headless Godot tests pass; probes HERO_MASTERY_PROBE_OK, DIRECTIONAL_DAMAGE_PROBE_OK, EVOLUTION_TOAST_PROBE_OK; 720x1280 captures reviewed (Home heroes mastered card, briefing mastery line, directional arc, evolution banner). Art-lint scratch probe unavailable; no 3D mesh nodes added by recent passes. Linux llvmpipe gl_compatibility only; physical Android Mobile/Vulkan QA remains unverified.",
+  "verification": "main dfe3cd2d (merged PR #428) + runtime asset commit 7095053e: local headless CI 64/64; Godot 3D Verify / Android First Playable / Play AAB Verify green on PR and post-merge; verify-aab.txt PLAY_AAB_VERIFY_OK package=com.deadlinezero.game versionCode=1 versionName=0.1.0 targetSdk=36 minSdk=26 abi=arm64-v8a, permissions=android.permission.VIBRATE, AAB 106 MB; Play screenshots 1080x1920 regenerated and visually reviewed (run 50920530239, commit 7095053e); privacy policy live HTTP 200 at https://dbrckk.github.io/deadline-zero/privacy/. Not done: production upload keystore/secrets (gh secret list empty), signed release AAB, Play Console forms/testing, physical release QA; legacy Kenney ASCII FBX workflow and legacy android-runtime emulator boot timeout are unrelated failures.",
   "next": [
     "Push and open a PR for feat/zombie-waves-parity, then confirm CI on the combined branch",
     "Collect real-phone player-controlled Godot Mobile/Vulkan graphics, sustained FPS/p95, heat, UI touch and lifecycle QA using tools/android/godot_capture_physical_qa.sh",
@@ -251,6 +257,6 @@
     "Complete Play billing/refund, process-death, Play closed testing and release gates #14 #16 #17"
   ],
   "in_progress": [
-    "feat/zombie-waves-parity: production art/audio refonte, global improvement pass, CODEX/abandon/pause polish, workshop meta pass, gameplay/gamefeel/visual polish, directional damage arc, evolution banner, hero level-5 masteries; no PR open; awaiting physical Android Vulkan QA"
+    "main: Play Store release prep done in repo (PR #428 merged; docs/assets verified); owner must create upload keystore + add 3 protected secrets, supply support email, build signed AAB via Godot Play Signed Release, upload to Play Console internal/closed testing and complete declarations"
   ]
 }

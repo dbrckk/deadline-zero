@@ -38,10 +38,10 @@ These require real account state, visual approval, licensed Play state, or physi
 - [ ] Physical lifecycle/background/foreground/process-death matrix.
 - [ ] Low/mid/high device performance and thermal calibration. Use the free physical-device matrix in `docs/FREE_ANDROID_DEVICE_QA.md` before paying for a device farm.
 - [ ] Physical accessibility/readability pass across touch targets and combat readability.
-- [ ] Public production privacy-policy URL reviewed in browser. The static site is ready under `public/`; GitHub Pages still requires one-time repository enablement, or an authenticated alternative host.
+- [x] Public production privacy-policy URL reviewed in browser: https://dbrckk.github.io/deadline-zero/privacy/ (GitHub Pages deployed; HTTP 200 verified 2026-12-21).
 - [ ] Play Data Safety form completed against the exact Godot AAB.
 - [ ] App access, ads, target audience, and IARC content-rating declarations completed in Play Console.
-- [x] Final authored icon, feature graphic, and five representative screenshots reviewed visually and promoted from validated runtime candidates.
+- [x] Final authored icon, feature graphic, and five representative portrait 1080×1920 screenshots reviewed visually and promoted from validated runtime candidates (see `play/store/VISUAL_APPROVAL.md`, run `50920530239`, commit `7095053e`).
 - [ ] Production upload keystore configured through protected release secrets.
 - [ ] Signed production AAB uploaded to the intended testing track.
 - [ ] Play pre-launch report reviewed with no unresolved release blocker.

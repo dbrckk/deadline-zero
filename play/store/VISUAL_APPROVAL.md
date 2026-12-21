@@ -1,28 +1,38 @@
 # Deadline: Zero — Play visual approval evidence
 
-Visual review of the generated Google Play candidates for commit:
+Visual review of the generated Google Play candidates for runtime commit:
 
-`84db34d138b0456fd99c42bd3f86cf9e52120f5d`
+`7095053e70e07d64638458d7b725c3fa0aff3d19` (main, post-merge Godot release candidate)
 
 ## CI evidence
 
 Workflow: `Godot Play Screenshots`
 
-Run: `37313591608`
+Run: `50920530239`
 
 ### Gameplay screenshot artifact
 
-- Artifact ID: `11347480087`
-- Name: `deadline-zero-play-screenshot-candidates-84db34d138b0456fd99c42bd3f86cf9e52120f5d`
-- SHA-256 digest: `af4fef95fe1b5f01b563b0c78c47f5ae00f8ca1a63f55589b3f38bd0e71fab9e`
-- Contains five real 1920×1080 runtime screenshots.
+- Artifact ID: `17488518055`
+- Name: `deadline-zero-play-screenshot-candidates-7095053e70e07d64638458d7b725c3fa0aff3d19`
+- SHA-256 digest: `4ec58665b7da892c1efa6d42ed1672211c23cd33e2c7211d341f08393992d689`
+- Contains five real 1080×1920 portrait runtime screenshots (opaque RGB).
 
 ### Branding artifact
 
-- Artifact ID: `11347270321`
-- Name: `deadline-zero-play-branding-candidates-84db34d138b0456fd99c42bd3f86cf9e52120f5d`
-- SHA-256 digest: `3031807250fb6041a32a27848e58ff7604dde24074b5c5dcfe9f2c32ca888aca`
+- Artifact ID: `17487774483`
+- Name: `deadline-zero-play-branding-candidates-7095053e70e07d64638458d7b725c3fa0aff3d19`
+- SHA-256 digest: `9f958516aab6680404fd7a8dc01d8a2675a1a6d730a350d6354fbb476bad48f5`
 - Contains the 512×512 icon candidate and 1024×500 feature-graphic candidate.
+
+## Promoted Store file hashes
+
+- `play/store/icon.png` — `33c8672a1aba92ad981322e8d43c389fcca7e611cb3661673470ae21915e023b`
+- `play/store/feature-graphic.png` — `977a3499df267912cda77223ca9509598810a4bd304747070ec3a0d41c6f43d`
+- `play/store/phone-screenshots/01-first-playable.png` — `f2afd97225802821045bda2d7f693464313d7a76f1ad4041f15e7b36f3d46daa`
+- `play/store/phone-screenshots/02-midrun-pressure.png` — `df0f08bf8ab28ace62c3c28bd063e8998e79e658c93b5346234ae1ed08c0471e`
+- `play/store/phone-screenshots/03-boss-encounter.png` — `439f3f094a796cb952d37fe8f87eb60bfd62f547fe9d31509e05a7843bff74e2`
+- `play/store/phone-screenshots/04-upgrade-choice.png` — `56ed4460e3803f2e063fbc7d836c56ce65711c523ce8cdfef4b6025d1f214d9c`
+- `play/store/phone-screenshots/05-run-end.png` — `8aebe644a4c904849acc9733f02dd7aa4e93bb38d99cab4bca407ef69922d5f2`
 
 ## Visual review
 
@@ -36,26 +46,23 @@ Run: `37313591608`
 
 ### Feature graphic — approved as Store source
 
-- Product name is immediately readable.
-- Player-versus-horde composition is clear.
+- Product name and `SURVIVE THE QUARANTINE` tagline are readable.
+- Player-versus-horde composition uses actual authored game characters rather than unrelated marketing art.
 - Cyan/orange lighting matches the in-game visual language.
-- Uses actual authored game characters rather than unrelated marketing art.
 - No ranking, award, price, download-count, or unavailable-feature claims.
 
-### Gameplay screenshots
+### Gameplay screenshots — portrait 1080×1920
 
-1. **First playable — approved.** Shows the real arena, HUD, enemies and projectile readability.
-2. **Mid-run pressure — approved.** Demonstrates mixed archetypes, telegraphs and close-pressure combat.
-3. **Boss encounter — approved.** Boss repositioning keeps Revenant Prime readable below the boss HUD while retaining the live boss-health presentation.
-4. **Upgrade choice — approved.** Clearly communicates the roguelite three-choice upgrade loop with actual runtime UI.
-5. **Run end — approved.** Shows the real end-state hierarchy, run summary and redeploy action.
+1. **First playable — approved.** Real arena, readable HUD, player/enemy silhouettes and projectile readability in portrait.
+2. **Mid-run pressure — approved.** Mixed archetypes, telegraphed attacks, damage numbers and close-pressure combat remain readable.
+3. **Boss encounter — approved.** Revenant Prime stays readable below the boss panel; health bar and phase notches are visible.
+4. **Upgrade choice — approved.** Three upgrade cards and their icons/details are readable in the portrait layout.
+5. **Run end — approved.** `SIGNAL LOST` result hierarchy, run summary and `REDEPLOY` / `RETURN TO CAMP` actions are visible.
 
 ## Promotion rule
 
-These visuals are approved as the source set for Play listing assets. For the final uploaded release, regenerate the same asset set from the exact production candidate commit and verify its artifact digest before upload.
-
-The final Google Play upload must use assets generated from the exact candidate AAB commit if later visual/runtime changes alter any screenshot or branding scene.
+These visuals are approved as the Store source set for the exact runtime commit above. If later runtime changes alter any screenshot or branding scene, regenerate and re-approve on the final commit before uploading to Play Console.
 
 ## Remaining manual Store action
 
-The approved files still need to be downloaded from the release-candidate artifact (or regenerated on the exact final commit) and uploaded to Play Console. Approval does not imply that Play Console upload has already occurred.
+The approved files above are present in `play/store/` and still need to be uploaded to Play Console with the signed AAB from the exact final commit. Approval does not imply that the Play Console upload has already occurred.
