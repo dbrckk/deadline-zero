@@ -39,12 +39,40 @@ func _ready() -> void:
     add_to_group("xp_orbs")
     value_tier = tier_for_amount(amount)
     visual_tier_scale = 2.0 if value_tier == "boss" else (1.32 if value_tier == "elite" else 1.0)
-    orb_visual = MeshInstance3D.new()
-    orb_visual.name = "XpOrbVisual"
-    orb_visual.mesh = _orb_mesh()
-    orb_visual.material_override = _orb_material(value_tier)
-    orb_visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    add_child(orb_visual)
+    var authored := DZAssetLibrary.xp_orb()
+    if authored != null:
+        var core_node := authored.find_child("XpOrbVisual", true, false) as MeshInstance3D
+        if core_node == null:
+            for candidate in authored.find_children("*", "MeshInstance3D", true, false):
+                core_node = candidate as MeshInstance3D
+                break
+        if core_node != null:
+            for node in authored.find_children("*", "", true, false):
+                node.owner = null
+            var frames: Array[MeshInstance3D] = []
+            for candidate in authored.find_children("*", "MeshInstance3D", true, false):
+                var mi := candidate as MeshInstance3D
+                if mi != null and mi != core_node:
+                    frames.append(mi)
+            for frame in frames:
+                frame.get_parent().remove_child(frame)
+            core_node.get_parent().remove_child(core_node)
+            core_node.name = "XpOrbVisual"
+            core_node.material_override = _orb_material(value_tier)
+            core_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            add_child(core_node)
+            orb_visual = core_node
+            for frame in frames:
+                frame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+                orb_visual.add_child(frame)
+        authored.queue_free()
+    if orb_visual == null:
+        orb_visual = MeshInstance3D.new()
+        orb_visual.name = "XpOrbVisual"
+        orb_visual.mesh = _orb_mesh()
+        orb_visual.material_override = _orb_material(value_tier)
+        orb_visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        add_child(orb_visual)
 
     halo_visual = MeshInstance3D.new()
     halo_visual.name = "XpOrbHalo"
@@ -139,8 +167,11 @@ func _process(delta: float) -> void:
     var flat_target := target.global_position
     flat_target.y = global_position.y
     var distance := global_position.distance_to(flat_target)
+    var magnet_radius := MAGNET_RADIUS
+    if target.has_method("xp_magnet_radius"):
+        magnet_radius = float(target.xp_magnet_radius())
     var forced_magnet := age >= FORCED_MAGNET_AGE
-    var magnetized := distance < MAGNET_RADIUS or forced_magnet
+    var magnetized := distance < magnet_radius or forced_magnet
     if halo_visual != null:
         var halo_pulse := 0.86 + (0.5 + 0.5 * sin(age * 7.2)) * 0.14
         var magnet_boost := 1.34 if magnetized else 1.0

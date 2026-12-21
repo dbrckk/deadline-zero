@@ -1,7 +1,8 @@
 class_name DZCombatAudio
 extends RefCounted
 
-# Production audio is generated deterministically from original project synthesis.
+# Production audio is generated deterministically from original project DSP, selected CC0
+# Kenney samples, and baked GeneralUser GS melodic note stems (see authored/README.md).
 # The in-engine chirp remains a resilience fallback when local generated assets are absent.
 
 const AUTHORED_AUDIO_ROOT := "res://assets/audio/authored/"
@@ -13,7 +14,14 @@ const UI_PATHS := {
     "level_up": AUTHORED_AUDIO_ROOT + "ui_level_up.wav",
     "upgrade_confirm": AUTHORED_AUDIO_ROOT + "ui_upgrade_confirm.wav",
     "pause_toggle": AUTHORED_AUDIO_ROOT + "ui_pause_toggle.wav",
-    "game_over": AUTHORED_AUDIO_ROOT + "ui_game_over.wav"
+    "game_over": AUTHORED_AUDIO_ROOT + "ui_game_over.wav",
+    "dash": AUTHORED_AUDIO_ROOT + "ui_dash.wav",
+    "medkit": AUTHORED_AUDIO_ROOT + "ui_medkit.wav",
+    "chain": AUTHORED_AUDIO_ROOT + "ui_chain.wav",
+    "hazard_warning": AUTHORED_AUDIO_ROOT + "ui_hazard_warning.wav",
+    "hazard_blast": AUTHORED_AUDIO_ROOT + "ui_hazard_blast.wav",
+    "surge": AUTHORED_AUDIO_ROOT + "ui_surge.wav",
+    "xp_collect": AUTHORED_AUDIO_ROOT + "ui_xp_collect.wav"
 }
 
 const SHOT_PATHS := {
@@ -32,9 +40,36 @@ const IMPACT_PATHS := {
     "boss": AUTHORED_AUDIO_ROOT + "impact_boss.wav"
 }
 
+const AMBIENCE_PATHS := {
+    "quarantine_yard": AUTHORED_AUDIO_ROOT + "ambience_quarantine_yard.wav",
+    "cinder_foundry": AUTHORED_AUDIO_ROOT + "ambience_cinder_foundry.wav",
+    "reactor_core": AUTHORED_AUDIO_ROOT + "ambience_reactor_core.wav",
+    "drowned_relay": AUTHORED_AUDIO_ROOT + "ambience_drowned_relay.wav"
+}
+
+const EXTRA_PATHS := {
+    "boss_slam": AUTHORED_AUDIO_ROOT + "boss_slam.wav",
+    "enemy_charge": AUTHORED_AUDIO_ROOT + "enemy_charge.wav",
+    "ui_hit_player": AUTHORED_AUDIO_ROOT + "ui_hit_player.wav",
+    "enemy_growl": AUTHORED_AUDIO_ROOT + "enemy_growl.wav",
+    "boss_roar": AUTHORED_AUDIO_ROOT + "boss_roar.wav",
+    "ui_sector_clear": AUTHORED_AUDIO_ROOT + "ui_sector_clear.wav",
+    "ui_xp_collect": AUTHORED_AUDIO_ROOT + "ui_xp_collect.wav"
+}
+
 static var _authored_cache := {}
+static var _mix_ensured := false
+
+static func _ensure_mix_buses() -> void:
+    if _mix_ensured:
+        return
+    _mix_ensured = true
+    var mix_script := load("res://scripts/AudioMix.gd")
+    if mix_script != null and mix_script.has_method("ensure_buses"):
+        mix_script.call("ensure_buses")
 
 static func _authored_stream(path: String) -> AudioStream:
+    _ensure_mix_buses()
     if _authored_cache.has(path):
         return _authored_cache[path] as AudioStream
     if not ResourceLoader.exists(path):
@@ -65,6 +100,18 @@ static func ui_stream(key: String) -> AudioStream:
             return _chirp(980.0, 1260.0, 0.16, 0.06, 0.62)
         "game_over":
             return _chirp(260.0, 52.0, 0.62, 0.24, 0.78)
+        "dash":
+            return _chirp(620.0, 150.0, 0.22, 0.70, 0.56)
+        "medkit":
+            return _chirp(660.0, 1120.0, 0.34, 0.06, 0.56)
+        "chain":
+            return _chirp(1040.0, 1760.0, 0.20, 0.08, 0.64)
+        "hazard_warning":
+            return _chirp(420.0, 620.0, 0.44, 0.22, 0.44)
+        "hazard_blast":
+            return _chirp(210.0, 38.0, 0.44, 0.78, 0.86)
+        "surge":
+            return _chirp(180.0, 420.0, 0.80, 0.26, 0.86)
         _:
             return _chirp(420.0, 260.0, 0.10, 0.05, 0.52)
 
@@ -100,6 +147,25 @@ static func boss_stinger() -> AudioStream:
         return authored
     return _chirp(170.0, 52.0, 1.45, 0.50, 0.94)
 
+static func ambience_stream(sector_id: String) -> AudioStream:
+    var path := String(AMBIENCE_PATHS.get(sector_id, AMBIENCE_PATHS["quarantine_yard"]))
+    var authored := _authored_stream(path)
+    if authored == null:
+        return null
+    if authored is AudioStreamWAV:
+        var looped := authored.duplicate(true) as AudioStreamWAV
+        looped.loop_mode = AudioStreamWAV.LOOP_FORWARD
+        looped.loop_begin = 0
+        looped.loop_end = maxi(1, int(round(looped.get_length() * float(looped.mix_rate))))
+        return looped
+    return authored
+
+static func extra_stream(key: String) -> AudioStream:
+    var path := String(EXTRA_PATHS.get(key, ""))
+    if path.is_empty():
+        return null
+    return _authored_stream(path)
+
 static func run_music_stream() -> AudioStream:
     var authored := _authored_stream(RUN_MUSIC_PATH)
     if authored == null:
@@ -126,7 +192,7 @@ static func pressure_music_stream() -> AudioStream:
 
 static func _chirp(start_hz: float, end_hz: float, seconds: float, noise_mix: float,
         gain: float) -> AudioStreamWAV:
-    var rate: int = 44100
+    var rate: int = 48000
     var frames: int = maxi(128, int(seconds * rate))
     var bytes := PackedByteArray()
     bytes.resize(frames * 2)

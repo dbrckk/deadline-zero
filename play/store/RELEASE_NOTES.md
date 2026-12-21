@@ -4,10 +4,8 @@ Versioned source for Google Play release notes. Keep the section matching the Go
 
 ## 0.1.0
 
-Initial Godot closed-test candidate.
-
-- Mobile survival run with five escalating pressure phases.
-- 8 enemy archetypes including ranged, charging, regenerating, elite, and three-phase boss threats.
-- 6 weapon profiles/protocols and 14 in-run upgrades.
-- Touch controls, stable auto-aim, boss telegraphs, haptics, and combat readability feedback.
-- Mobile-focused performance safeguards for dense enemies, projectiles, impacts, XP, and damage-number effects.
+Initial Google Play closed-test release.
+- Four sectors and four named three-phase bosses.
+- Four survivors, six weapon profiles, 20 upgrades and 3 forgeable evolutions.
+- Camp progression: unlock and level survivors and weapons, field workshop, local JSON saves, per-sector best runs and ranks.
+- Portrait touch controls, dash, auto-aim, boss telegraphs, directional damage feedback and haptics.

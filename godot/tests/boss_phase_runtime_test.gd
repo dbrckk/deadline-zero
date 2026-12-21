@@ -98,5 +98,69 @@ func _initialize() -> void:
         quit(1)
         return
 
+    var default_phase1_speed := phase1_speed
+    var default_phase1_damage := phase1_damage
+    var variant_colors := {}
+    var variant_required_nodes := {
+        "quarantine_yard": ["SigilHalo", "SigilGlow"],
+        "cinder_foundry": ["SigilChimney", "SigilGlow"],
+        "reactor_core": ["SigilCoilCage", "SigilGlow"],
+        "drowned_relay": ["SigilFins", "SigilOrbs", "SigilGlow"]
+    }
+    for variant_id in variant_required_nodes.keys():
+        var variant_boss := ENEMY_SCRIPT.new()
+        variant_boss.configure("boss", 1.0, target, String(variant_id))
+        variant_boss.process_mode = Node.PROCESS_MODE_DISABLED
+        variant_boss.spawn_secondary_fx = false
+        root.add_child(variant_boss)
+        await process_frame
+        if variant_boss.boss_aura_inner_material == null:
+            push_error("Boss variant %s has no phase aura" % variant_id)
+            quit(1)
+            return
+        var color_key := variant_boss.boss_aura_inner_material.emission.to_html()
+        if variant_colors.has(color_key):
+            push_error("Boss variants %s and %s share the same phase-I aura color" % [variant_colors[color_key], variant_id])
+            quit(1)
+            return
+        variant_colors[color_key] = String(variant_id)
+        if String(variant_id) == "cinder_foundry":
+            if variant_boss.contact_damage <= default_phase1_damage or variant_boss._boss_slam_cooldown() >= 4.1:
+                push_error("Forge Tyrant variant did not trade speed for heavier, faster slams")
+                quit(1)
+                return
+        elif String(variant_id) == "reactor_core":
+            if variant_boss.move_speed <= default_phase1_speed:
+                push_error("Zero Core variant did not gain chase speed")
+                quit(1)
+                return
+            variant_boss.health = variant_boss.max_health * 0.60
+            variant_boss._update_boss_phase()
+            if variant_boss._boss_aftershock_count() < 2:
+                push_error("Zero Core variant did not add an extra phase-II aftershock")
+                quit(1)
+                return
+        elif String(variant_id) == "drowned_relay":
+            if variant_boss.move_speed <= default_phase1_speed:
+                push_error("Abyssal Warden variant did not gain chase speed")
+                quit(1)
+                return
+            variant_boss.health = variant_boss.max_health * 0.25
+            variant_boss._update_boss_phase()
+            if variant_boss._boss_aftershock_count() < 3:
+                push_error("Abyssal Warden variant did not add a third phase-III aftershock")
+                quit(1)
+                return
+        for node_name in variant_required_nodes[variant_id]:
+            if variant_boss.get_node_or_null(String(node_name)) == null:
+                push_error("Boss variant %s is missing %s" % [variant_id, node_name])
+                quit(1)
+                return
+        if variant_id != "cinder_foundry" and variant_boss.get_node_or_null("BossVariantForgeVentL") != null:
+            push_error("Non-forge boss unexpectedly carries forge vents")
+            quit(1)
+            return
+        variant_boss.queue_free()
+
     print("Deadline Zero boss phase runtime: OK")
     quit(0)

@@ -82,8 +82,8 @@ func _run_capture() -> void:
 
     var width := image.get_width()
     var height := image.get_height()
-    if width <= height or width < 640 or height < 360:
-        push_error("Archetype roster must be landscape and at least 640x360, got %dx%d" % [width, height])
+    if width >= height or width < 360 or height < 640:
+        push_error("Archetype roster must be portrait and at least 360x640, got %dx%d" % [width, height])
         quit(1)
         return
 

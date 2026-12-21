@@ -47,6 +47,6 @@ Do **not** publish the AAB as a final Play release until the separate Google Pla
 
 - 512×512 Store icon;
 - 1024×500 feature graphic;
-- final 1920×1080 gameplay screenshots.
+- final 1080×1920 portrait gameplay screenshots (opaque RGB PNG, 9:16).
 
 These Store-listing graphics are intentionally reviewed separately from the Android launcher resources.

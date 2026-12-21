@@ -8,6 +8,7 @@ signal boss_phase_changed(phase: int, at: Vector3)
 
 var target: Node3D
 var kind := "shambler"
+var variant := ""
 var max_health := 60.0
 var health := 60.0
 var move_speed := 2.1
@@ -43,6 +44,7 @@ var burn_left := 0.0
 var burn_tick_accumulator := 0.0
 var shock_left := 0.0
 var special_clock := 1.8
+var recovery_left := 0.0
 var regeneration_clock := 1.0
 var regeneration_windup := 0.0
 var regeneration_visual: Node3D
@@ -72,13 +74,18 @@ static var _hit_flash_mesh_cache := {}
 static var _shared_regeneration_pulse_mesh: CylinderMesh
 
 const MAX_DAMAGE_NUMBERS := 18
+const BRUTE_SLAM_WINDUP := 0.74
+const BRUTE_SLAM_COOLDOWN := 4.2
+const BRUTE_SLAM_RADIUS := 1.52
+const BRUTE_SLAM_RECOVERY := 0.95
 const ARENA_HALF_EXTENT := 34.0
 # Conservative horizontal shootable footprint of the biggest imported 3D actor.
 # The broad-phase queries this upper bound; smaller actors retain tight hit areas.
 const MAX_PROJECTILE_HIT_RADIUS := 0.82
 
-func configure(enemy_kind: String, difficulty: float, chase_target: Node3D) -> void:
+func configure(enemy_kind: String, difficulty: float, chase_target: Node3D, variant_id := "") -> void:
     kind = enemy_kind
+    variant = variant_id
     target = chase_target
     match kind:
         "boss":
@@ -121,8 +128,23 @@ func configure(enemy_kind: String, difficulty: float, chase_target: Node3D) -> v
             move_speed = 2.15
             contact_damage = 8.0
             xp_value = 2
+    _apply_boss_variant_modifiers()
     health = max_health
     health_changed.emit(health, max_health)
+
+func _apply_boss_variant_modifiers() -> void:
+    if kind != "boss":
+        return
+    match variant:
+        "cinder_foundry":
+            move_speed *= 0.94
+            contact_damage *= 1.16
+        "reactor_core":
+            move_speed *= 1.10
+            contact_damage *= 0.94
+        "drowned_relay":
+            move_speed *= 1.08
+            contact_damage *= 0.94
 
 func _ready() -> void:
     add_to_group("enemies")
@@ -142,6 +164,8 @@ func _ready() -> void:
     _build_hit_flash()
     _apply_mobile_shadow_budget()
     _play_spawn_reveal()
+    if kind in ["boss", "elite", "brute"]:
+        _play_cue("enemy_growl", -9.5)
 
 func _cache_authored_skin_meshes() -> void:
     authored_skin_meshes.clear()
@@ -206,6 +230,7 @@ func _physics_process(delta: float) -> void:
     boss_slam_clock = max(0.0, boss_slam_clock - delta)
     special_clock = max(0.0, special_clock - delta)
     regeneration_clock = max(0.0, regeneration_clock - delta)
+    recovery_left = maxf(0.0, recovery_left - maxf(delta, 0.0))
     slow_left = max(0.0, slow_left - delta)
     if slow_left <= 0.0:
         slow_multiplier = 1.0
@@ -214,6 +239,9 @@ func _physics_process(delta: float) -> void:
         return
     if regeneration_windup > 0.0:
         _process_regeneration(delta)
+        return
+    if recovery_left > 0.0:
+        velocity = Vector3.ZERO
         return
     var delta_pos := target.global_position - global_position
     delta_pos.y = 0.0
@@ -247,8 +275,15 @@ func _physics_process(delta: float) -> void:
         _begin_telegraphed_attack(0.46, target.global_position)
         elite_burst_clock = 3.0
         return
+    if kind == "brute" and special_clock <= 0.0 and distance < 3.2:
+        pending_special = "brute_slam"
+        _begin_telegraphed_attack(BRUTE_SLAM_WINDUP, target.global_position)
+        special_clock = BRUTE_SLAM_COOLDOWN
+        _play_cue("enemy_growl", -6.0)
+        return
     if kind == "boss" and boss_slam_clock <= 0.0 and distance < 4.6:
         _begin_telegraphed_attack(_boss_slam_windup(), target.global_position)
+        _play_cue("boss_slam", -2.0)
         boss_slam_clock = _boss_slam_cooldown()
         return
 
@@ -300,8 +335,17 @@ func _physics_process(delta: float) -> void:
         _update_locomotion_facing(delta)
     _update_authored_animation(distance)
     if distance < _contact_attack_range() and attack_cooldown <= 0.0 and target.has_method("take_damage"):
-        target.take_damage(contact_damage)
+        _strike_target(contact_damage, global_position)
         attack_cooldown = 0.72
+
+func _strike_target(amount: float, source_position: Vector3) -> void:
+    if target == null or not is_instance_valid(target) or not target.has_method("take_damage"):
+        return
+    var damage := amount
+    if target is DZPlayer:
+        target.take_damage(damage, source_position)
+    else:
+        target.take_damage(damage)
 
 func _update_locomotion_facing(delta: float) -> void:
     # Avoid instantaneous 90/180-degree yaw snaps when swarm avoidance
@@ -416,6 +460,7 @@ func _update_boss_phase() -> void:
     var next_phase := 3 if ratio <= 0.30 else (2 if ratio <= 0.65 else 1)
     if next_phase != boss_phase:
         boss_phase = next_phase
+        _play_cue("boss_roar", -3.0)
         _refresh_boss_presence_style()
         boss_phase_changed.emit(boss_phase, global_position + Vector3(0.0, 0.78, 0.0))
     else:
@@ -430,28 +475,59 @@ func _update_boss_phase() -> void:
         _:
             move_speed = 1.38
             contact_damage = 24.0
+    _apply_boss_variant_modifiers()
 
 func _boss_slam_windup() -> float:
+    var windup := 0.68
     match boss_phase:
-        2: return 0.56
-        3: return 0.44
-        _: return 0.68
+        2: windup = 0.56
+        3: windup = 0.44
+    if variant == "cinder_foundry":
+        windup *= 0.88
+    elif variant == "reactor_core":
+        windup *= 1.06
+    elif variant == "drowned_relay":
+        windup *= 1.10
+    return windup
 
 func _boss_slam_cooldown() -> float:
+    var cooldown := 4.1
     match boss_phase:
-        2: return 3.4
-        3: return 2.8
-        _: return 4.1
+        2: cooldown = 3.4
+        3: cooldown = 2.8
+    if variant == "cinder_foundry":
+        cooldown *= 0.86
+    elif variant == "reactor_core":
+        cooldown *= 1.08
+    elif variant == "drowned_relay":
+        cooldown *= 1.12
+    return cooldown
 
 func _boss_aftershock_count() -> int:
-    return 2 if boss_phase >= 3 else (1 if boss_phase >= 2 else 0)
+    var count := 2 if boss_phase >= 3 else (1 if boss_phase >= 2 else 0)
+    if variant == "reactor_core" and count > 0:
+        count += 1
+    if variant == "drowned_relay" and boss_phase >= 3:
+        count += 1
+    return count
 
 func _schedule_boss_aftershocks(at: Vector3) -> void:
     var count := _boss_aftershock_count()
+    var radius_scale := 1.0
+    var damage_multiplier := 1.0
+    if variant == "cinder_foundry":
+        radius_scale = 1.16
+        damage_multiplier = 1.08
+    elif variant == "reactor_core":
+        radius_scale = 0.82
+        damage_multiplier = 0.82
+    elif variant == "drowned_relay":
+        radius_scale = 0.92
+        damage_multiplier = 1.25
     for index in range(count):
         var delay := (0.30 + float(index) * 0.28) if boss_phase >= 3 else 0.36
-        var radius := 2.50 + float(index) * 0.66
-        var damage_scale := 0.42 if index == 0 else 0.32
+        var radius := (2.50 + float(index) * 0.66) * radius_scale
+        var damage_scale := (0.42 if index == 0 else 0.32) * damage_multiplier
         _show_boss_aftershock(at, radius, delay, damage_scale)
 
 func _show_boss_aftershock(at: Vector3, radius: float, delay: float, damage_scale: float) -> void:
@@ -489,7 +565,7 @@ func _resolve_boss_aftershock(at: Vector3, radius: float, damage: float, warning
         var flat_delta := target.global_position - at
         flat_delta.y = 0.0
         if flat_delta.length() <= radius:
-            target.take_damage(damage)
+            _strike_target(damage, at)
     _spawn_attack_impact(at, radius * 0.72)
 
 func _process_charge(delta: float) -> void:
@@ -504,7 +580,7 @@ func _process_charge(delta: float) -> void:
         var target_offset := target.global_position - global_position
         target_offset.y = 0.0
         if target_offset.length() <= 1.0 and target.has_method("take_damage"):
-            target.take_damage(contact_damage * 1.30)
+            _strike_target(contact_damage * 1.30, global_position)
             charge_hit = true
             _spawn_attack_impact(global_position + Vector3(0.0, 0.05, 0.0), 1.05)
     if charge_left <= 0.0:
@@ -521,6 +597,7 @@ func set_combat_enabled(enabled: bool) -> void:
     velocity = Vector3.ZERO
     attack_windup = 0.0
     pending_special = ""
+    recovery_left = 0.0
     charge_active = false
     charge_left = 0.0
     charge_hit = false
@@ -545,7 +622,8 @@ func _begin_telegraphed_attack(duration: float, target_position: Vector3) -> voi
     if aim_delta.length_squared() > 0.0025:
         look_at(attack_target_position, Vector3.UP)
     velocity = Vector3.ZERO
-    _show_telegraph(1.75 if kind == "boss" else 1.05, duration)
+    var telegraph_radius: float = 1.75 if kind == "boss" else (BRUTE_SLAM_RADIUS if pending_special == "brute_slam" else 1.05)
+    _show_telegraph(telegraph_radius, duration)
     if authored_anim != null and authored_anim.has_animation("Idle_Attack"):
         _play_authored("Idle_Attack")
 
@@ -561,6 +639,7 @@ func _resolve_telegraphed_attack() -> void:
         charge_left = clampf(direction.length() / 9.4, 0.28, 0.72)
         charge_active = true
         charge_hit = false
+        _play_cue("enemy_charge", -4.0)
         pending_special = ""
         return
     if pending_special == "harrier_shot":
@@ -571,12 +650,22 @@ func _resolve_telegraphed_attack() -> void:
         pending_special = ""
         attack_cooldown = 0.95
         return
+    if pending_special == "brute_slam":
+        var slam_point: Vector3 = global_position.lerp(attack_target_position, 0.58)
+        slam_point.y = 0.05
+        if target.global_position.distance_to(slam_point) <= BRUTE_SLAM_RADIUS and target.has_method("take_damage"):
+            _strike_target(contact_damage, slam_point)
+        _spawn_attack_impact(slam_point, BRUTE_SLAM_RADIUS * 0.72)
+        recovery_left = BRUTE_SLAM_RECOVERY
+        attack_cooldown = 1.05
+        pending_special = ""
+        return
     var radius: float = 1.95 if kind == "boss" else 1.18
     var damage: float = contact_damage * (1.35 if kind == "boss" else 0.82)
     var impact_point: Vector3 = global_position.lerp(attack_target_position, 0.58)
     impact_point.y = 0.05
     if target.global_position.distance_to(impact_point) <= radius and target.has_method("take_damage"):
-        target.take_damage(damage)
+        _strike_target(damage, impact_point)
     _spawn_attack_impact(impact_point, radius)
     if kind == "boss" and boss_phase >= 2:
         _schedule_boss_aftershocks(impact_point)
@@ -1079,7 +1168,7 @@ func _spawn_damage_number(amount: float, critical: bool, killed: bool) -> void:
 func _build_visual() -> void:
     # Seven subtle per-body PBR grades break up cloned horde silhouettes while
     # every imported atlas material stays shared across the entire swarm.
-    authored_visual = DZAssetLibrary.enemy(kind, int(get_instance_id()))
+    authored_visual = DZAssetLibrary.enemy(kind, int(get_instance_id()), variant)
     if authored_visual != null:
         authored_visual.name = "Visual"
         var scale_factor := 1.0
@@ -1090,7 +1179,7 @@ func _build_visual() -> void:
             "charger": scale_factor = 1.18
             "harrier": scale_factor = 0.94
             "regenerator": scale_factor = 1.10
-            "boss": scale_factor = 1.82
+            "boss": scale_factor = 1.82 + (0.12 if variant == "cinder_foundry" else (0.04 if variant == "reactor_core" else (0.08 if variant == "drowned_relay" else 0.0)))
         authored_visual.scale = Vector3.ONE * scale_factor
         add_child(authored_visual)
         authored_anim = DZAssetLibrary.animation_player(authored_visual)
@@ -1149,35 +1238,94 @@ func _build_visual() -> void:
     eye.material_override = eye_mat
     root.add_child(eye)
 
+
+func _play_cue(key: String, volume_db := -4.0) -> void:
+    var stream := DZCombatAudio.extra_stream(key)
+    if stream == null:
+        return
+    var voice := AudioStreamPlayer3D.new()
+    voice.stream = stream
+    voice.bus = "SFX"
+    voice.volume_db = volume_db
+    voice.max_distance = 26.0
+    voice.unit_size = 4.5
+    voice.position = Vector3(0.0, 1.2, 0.0)
+    add_child(voice)
+    voice.finished.connect(voice.queue_free)
+    voice.play()
+
 func _add_archetype_signature() -> void:
     if authored_visual == null:
         return
-
     var accent := Color(0.82, 0.18, 0.10)
+    var signature_key := ""
     match kind:
         "runner":
             accent = Color(0.58, 1.0, 0.18)
-            _add_runner_blades(accent)
+            signature_key = "enemy_runner_blades"
         "brute":
             accent = Color(1.0, 0.28, 0.10)
-            _add_brute_shoulders(accent)
-        "elite":
-            accent = Color(0.72, 0.30, 1.0)
-            _add_elite_crown(accent)
+            signature_key = "enemy_brute_shoulders"
         "charger":
             accent = Color(1.0, 0.32, 0.08)
-            _add_brute_shoulders(accent)
+            signature_key = "enemy_charger_ram"
         "harrier":
             accent = Color(0.12, 0.82, 1.0)
-            _add_runner_blades(accent)
+            signature_key = "enemy_harrier_wings"
+        "elite":
+            accent = Color(0.72, 0.30, 1.0)
+            signature_key = "enemy_elite_crown"
         "regenerator":
             accent = Color(0.18, 1.0, 0.48)
-            _add_elite_crown(accent)
+            signature_key = "enemy_regenerator_sacs"
         "boss":
-            accent = Color(1.0, 0.62, 0.12)
-            _add_boss_frame(accent)
+            accent = _boss_accent_color()
+            signature_key = "boss_frame"
         _:
-            _add_eye_beacon(accent, Vector3(0.0, 1.62, -0.28), 0.055)
+            accent = Color(0.82, 0.18, 0.10)
+    if signature_key.is_empty():
+        _add_eye_beacon(accent, Vector3(0.0, 1.62, -0.28), 0.055)
+        return
+    _attach_signature_glb(signature_key, accent, 2.1 if kind == "boss" else 1.85)
+    if kind == "boss":
+        var sigil_key := "boss_sigil_quarantine"
+        match variant:
+            "cinder_foundry": sigil_key = "boss_sigil_cinder"
+            "reactor_core": sigil_key = "boss_sigil_reactor"
+            "drowned_relay": sigil_key = "boss_sigil_drowned"
+            _: sigil_key = "boss_sigil_quarantine"
+        _attach_signature_glb(sigil_key, accent, 2.3)
+        _build_boss_presence()
+
+func _attach_signature_glb(key: String, accent: Color, energy: float) -> void:
+    var root := DZAssetLibrary.enemy_signature(key)
+    if root == null:
+        return
+    var meshes: Array[MeshInstance3D] = []
+    for node in root.find_children("*", "MeshInstance3D", true, false):
+        var mesh_node := node as MeshInstance3D
+        if mesh_node != null:
+            meshes.append(mesh_node)
+    var metal_finish := "boss_metal" if key.begins_with("boss") else "signature_metal"
+    for node in root.find_children("*", "", true, false):
+        node.owner = null
+    for mesh in meshes:
+        if mesh.get_parent() != null:
+            mesh.get_parent().remove_child(mesh)
+        var is_glow := false
+        if mesh.mesh != null:
+            for surf in range(mesh.mesh.get_surface_count()):
+                var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+                if src != null and String(src.resource_name).to_lower().contains("glow"):
+                    is_glow = true
+        mesh.material_override = _signature_material(accent, energy) if is_glow else DZAssetLibrary.production_material(metal_finish)
+        mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        add_child(mesh)
+    for child in get_children():
+        if child is MeshInstance3D and String(child.name) == "SignatureBeacon":
+            if get_node_or_null("SignatureBeacon") != child:
+                child.name = "SigilBeacon"
+    root.queue_free()
 
 static func _signature_box_mesh(key: String, size: Vector3) -> BoxMesh:
     if _signature_mesh_cache.has(key):
@@ -1197,6 +1345,7 @@ static func _signature_sphere_mesh(key: String, radius: float, height: float) ->
     mesh.rings = 5
     _signature_mesh_cache[key] = mesh
     return mesh
+
 
 func _signature_material(color: Color, energy := 2.2) -> StandardMaterial3D:
     var key := "%s|%.3f" % [color.to_html(true), energy]
@@ -1276,14 +1425,40 @@ func _add_elite_crown(color: Color) -> void:
         add_child(fin)
     _add_eye_beacon(color, Vector3(0.0, 1.70, -0.34), 0.075)
 
+func _boss_accent_color() -> Color:
+    match variant:
+        "cinder_foundry":
+            return Color(1.0, 0.32, 0.08)
+        "reactor_core":
+            return Color(0.20, 0.96, 0.54)
+        "drowned_relay":
+            return Color(0.46, 0.64, 1.0)
+        _:
+            return Color(0.74, 0.40, 1.0)
+
+func _boss_core_color() -> Color:
+    match variant:
+        "cinder_foundry":
+            return Color(1.0, 0.22, 0.025)
+        "reactor_core":
+            return Color(0.18, 0.95, 0.52)
+        "drowned_relay":
+            return Color(0.72, 0.88, 1.0)
+        _:
+            return Color(0.90, 0.76, 1.0)
+
 func _add_boss_frame(color: Color) -> void:
-    var mat := _signature_material(color, 3.7)
+    var mat := _signature_material(color, 1.55)
     for side in [-1.0, 1.0]:
         var wing := MeshInstance3D.new()
         wing.mesh = _signature_box_mesh("boss_wing_premium", Vector3(0.20, 0.34, 0.72))
         wing.name = "BossWingL" if side < 0.0 else "BossWingR"
         wing.position = Vector3(side * 0.84, 1.22, 0.04)
         wing.rotation_degrees = Vector3(0.0, side * 20.0, side * -17.0)
+        if variant == "cinder_foundry":
+            wing.scale = Vector3(1.28, 0.90, 1.02)
+        elif variant == "reactor_core":
+            wing.scale = Vector3(0.62, 1.25, 1.22)
         wing.material_override = mat
         add_child(wing)
 
@@ -1292,6 +1467,12 @@ func _add_boss_frame(color: Color) -> void:
         horn.name = "BossHornL" if side < 0.0 else "BossHornR"
         horn.position = Vector3(side * 0.60, 1.92, 0.05)
         horn.rotation_degrees.z = side * -34.0
+        if variant == "cinder_foundry":
+            horn.position.y = 1.82
+            horn.scale = Vector3(1.35, 0.62, 1.28)
+        elif variant == "reactor_core":
+            horn.position.y = 2.02
+            horn.scale = Vector3(0.74, 1.35, 0.74)
         horn.material_override = mat
         add_child(horn)
 
@@ -1299,10 +1480,61 @@ func _add_boss_frame(color: Color) -> void:
     core.mesh = _signature_sphere_mesh("boss_core_premium", 0.18, 0.36)
     core.name = "BossCore"
     core.position = Vector3(0.0, 1.40, -0.52)
-    core.material_override = _signature_material(Color(1.0, 0.30, 0.04), 5.0)
+    core.material_override = _signature_material(_boss_core_color(), 2.6)
     add_child(core)
     _add_eye_beacon(color, Vector3(0.0, 1.96, -0.50), 0.125)
     _build_boss_presence()
+
+func _add_boss_variant_signature() -> void:
+    if variant == "cinder_foundry":
+        var armor := _brute_armor_material()
+        var ember := _signature_material(Color(1.0, 0.26, 0.03), 2.0)
+        for side in [-1.0, 1.0]:
+            var stack := MeshInstance3D.new()
+            stack.name = "BossVariantForgeStackL" if side < 0.0 else "BossVariantForgeStackR"
+            stack.mesh = _signature_box_mesh("forge_stack", Vector3(0.38, 0.26, 0.38))
+            stack.position = Vector3(side * 2.15, 1.92, 0.04)
+            stack.material_override = armor
+            add_child(stack)
+            var vent := MeshInstance3D.new()
+            vent.name = "BossVariantForgeVentL" if side < 0.0 else "BossVariantForgeVentR"
+            vent.mesh = _signature_sphere_mesh("forge_vent_large", 0.23, 0.46)
+            vent.position = Vector3(side * 2.15, 2.25, 0.04)
+            vent.material_override = ember
+            add_child(vent)
+    elif variant == "reactor_core":
+        var armor := _brute_armor_material()
+        var zero := _signature_material(Color(0.10, 0.88, 0.42), 2.0)
+        for side in [-1.0, 1.0]:
+            var pylon := MeshInstance3D.new()
+            pylon.name = "BossVariantZeroPylonL" if side < 0.0 else "BossVariantZeroPylonR"
+            pylon.mesh = _signature_box_mesh("zero_pylon", Vector3(0.10, 0.98, 0.10))
+            pylon.position = Vector3(side * 2.15, 1.55, 0.04)
+            pylon.material_override = armor
+            add_child(pylon)
+            var orb := MeshInstance3D.new()
+            orb.name = "BossVariantZeroOrbL" if side < 0.0 else "BossVariantZeroOrbR"
+            orb.mesh = _signature_sphere_mesh("zero_orb_large", 0.22, 0.44)
+            orb.position = Vector3(side * 2.15, 2.30, 0.04)
+            orb.material_override = zero
+            add_child(orb)
+    elif variant == "drowned_relay":
+        var armor := _brute_armor_material()
+        var tide := _signature_material(Color(0.30, 0.58, 1.0), 2.0)
+        for side in [-1.0, 1.0]:
+            var fin := MeshInstance3D.new()
+            fin.name = "BossVariantTideFinL" if side < 0.0 else "BossVariantTideFinR"
+            fin.mesh = _signature_box_mesh("tide_fin", Vector3(0.16, 0.92, 0.44))
+            fin.position = Vector3(side * 2.02, 1.62, 0.04)
+            fin.rotation_degrees.z = side * -14.0
+            fin.material_override = armor
+            add_child(fin)
+            var orb := MeshInstance3D.new()
+            orb.name = "BossVariantTideOrbL" if side < 0.0 else "BossVariantTideOrbR"
+            orb.mesh = _signature_sphere_mesh("tide_orb", 0.21, 0.42)
+            orb.position = Vector3(side * 2.15, 2.30, 0.04)
+            orb.material_override = tide
+            add_child(orb)
 
 func _build_boss_presence() -> void:
     boss_aura_root = Node3D.new()
@@ -1348,14 +1580,37 @@ func _build_boss_presence() -> void:
 
     _refresh_boss_presence_style()
 
+func _boss_phase_color(phase: int) -> Color:
+    match variant:
+        "cinder_foundry":
+            if phase == 2:
+                return Color(1.0, 0.16, 0.02)
+            if phase >= 3:
+                return Color(1.0, 0.66, 0.12)
+            return Color(1.0, 0.40, 0.04)
+        "reactor_core":
+            if phase == 2:
+                return Color(0.08, 0.82, 0.92)
+            if phase >= 3:
+                return Color(0.86, 0.26, 1.0)
+            return Color(0.22, 1.0, 0.58)
+        "drowned_relay":
+            if phase == 2:
+                return Color(0.64, 0.42, 1.0)
+            if phase >= 3:
+                return Color(0.86, 0.92, 1.0)
+            return Color(0.42, 0.56, 1.0)
+        _:
+            if phase == 2:
+                return Color(1.0, 0.28, 0.72)
+            if phase >= 3:
+                return Color(0.96, 0.96, 1.0)
+            return Color(0.72, 0.36, 1.0)
+
 func _refresh_boss_presence_style() -> void:
     if boss_aura_inner_material == null or boss_aura_outer_material == null:
         return
-    var phase_color := Color(1.0, 0.52, 0.06)
-    if boss_phase == 2:
-        phase_color = Color(1.0, 0.24, 0.035)
-    elif boss_phase >= 3:
-        phase_color = Color(1.0, 0.055, 0.12)
+    var phase_color := _boss_phase_color(boss_phase)
 
     var inner_color := phase_color
     inner_color.a = 0.78

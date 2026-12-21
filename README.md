@@ -1,3 +1,5 @@
+> **Release status:** the active Android runtime is the Godot 4.7.2 project under `godot/` (Google Play package `com.deadlinezero.game`). The libGDX modules and monetization notes below are historical/legacy and do not describe the Play AAB. See `godot/PLAY_RELEASE.md` and `docs/PLAY_RELEASE.md`.
+
 # DEADLINE: ZERO
 
 Production-oriented Android action-survival roguelite built with libGDX.

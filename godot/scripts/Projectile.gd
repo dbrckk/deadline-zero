@@ -18,6 +18,9 @@ var splash_radius := 0.0
 var chain_targets := 0
 var slow_multiplier := 1.0
 var slow_duration := 0.0
+var burn_ratio := 0.0
+var splash_damage_ratio := 0.0
+var giant_slayer_multiplier := 1.0
 var hit_enemy_ids := {}
 var spawn_secondary_fx := true
 var combat_enabled := true
@@ -71,6 +74,8 @@ func _apply_profile(profile: String) -> void:
         "inferno":
             trail_width *= 1.24
             splash_radius = protocol_splash_radius(profile)
+            splash_damage_ratio = 0.45
+            burn_ratio = 0.16
         "cryo":
             trail_width *= 1.18
             var slow := protocol_slow(profile)
@@ -265,10 +270,13 @@ func _physics_process(delta: float) -> void:
         hit_enemy_ids[enemy.get_instance_id()] = true
         # The actual 3D impact flare and the imported skinned surface now
         # share the same swept first-contact position.
-        enemy.take_damage(dealt_damage, critical, false, impact_point)
-        _apply_protocol_hit(enemy, dealt_damage)
+        var hit_damage := dealt_damage
+        if giant_slayer_multiplier != 1.0 and enemy.kind in ["brute", "elite", "boss"]:
+            hit_damage *= giant_slayer_multiplier
+        enemy.take_damage(hit_damage, critical, false, impact_point)
+        _apply_protocol_hit(enemy, hit_damage)
         _impact(critical, impact_point)
-        if visual_profile == "rail" and pierce_remaining > 0:
+        if pierce_remaining > 0:
             pierce_remaining -= 1
             continue
         queue_free()
@@ -364,19 +372,20 @@ func _impact(critical := false, at := Vector3.INF) -> void:
     fx.global_position = global_position if at == Vector3.INF else at
 
 func _apply_protocol_hit(primary: DZEnemy, dealt_damage: float) -> void:
-    match visual_profile:
-        "inferno":
-            primary.apply_burn(dealt_damage * 0.16, 2.0)
-            if spawn_secondary_fx:
-                DZBurnStatusFx.attach_to(primary)
-            _apply_splash(primary, dealt_damage * 0.45, splash_radius)
-        "cryo":
-            primary.apply_slow(slow_multiplier, slow_duration)
-            if spawn_secondary_fx:
-                DZCryoStatusFx.attach_to(primary)
-        "arc":
-            primary.apply_shock(0.24)
-            _apply_chain(primary, dealt_damage)
+    if visual_profile == "arc":
+        primary.apply_shock(0.24)
+    if burn_ratio > 0.0:
+        primary.apply_burn(dealt_damage * burn_ratio, 2.0)
+        if spawn_secondary_fx:
+            DZBurnStatusFx.attach_to(primary)
+    if slow_multiplier < 1.0 and slow_duration > 0.0:
+        primary.apply_slow(slow_multiplier, slow_duration)
+        if spawn_secondary_fx:
+            DZCryoStatusFx.attach_to(primary)
+    if chain_targets > 0:
+        _apply_chain(primary, dealt_damage)
+    if splash_radius > 0.0:
+        _apply_splash(primary, dealt_damage * splash_damage_ratio, splash_radius)
 
 func _secondary_fx_parent() -> Node3D:
     # Weapon behavior also runs in isolated tests without current_scene.

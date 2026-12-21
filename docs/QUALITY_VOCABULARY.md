@@ -1,0 +1,228 @@
+# Vocabulaire qualité — DEADLINE ZERO
+
+Document de travail pour toutes les passes 3D, textures, shaders, lumière, gameplay et game feel.
+Chaque revue doit nommer les défauts et les réussites avec ces termes, puis vérifier le résultat
+sur un rendu réel 720×1280 (pas seulement sur un test source).
+
+## 1. Forme & éléments 3D
+
+- **Silhouette lisible** : le sujet se reconnaît en moins d’une seconde à la distance de jeu, même
+  sans couleur. Un ennemi, un boss, une arme ou un prop doit avoir une forme dominante unique.
+- **Masse / contre-forme** : grandes masses d’abord, détails ensuite ; une forme secondaire doit
+  casser ou équilibrer la masse principale (épaulette, canon, ventilation, pylône).
+- **Ancrage** : tout élément a une base, un contact ou une ombre de contact crédible. Rien ne
+  flotte, ne traverse le sol ou ne paraît posé « devant » la scène.
+- **Lecture à 6 m** : détail utile à l’écran de jeu, pas seulement en gros plan. Si un détail
+  disparaît à 360×640, il n’est pas prioritaire.
+- **Landmark de secteur** : un élément vertical ou lumineux identifiable par manche (cheminée,
+  colonne, pylône, réacteur) qui donne une direction et une identité sans gêner la lecture du combat.
+- **Diorama de camp** : le briefing montre le vrai survivant 3D équipé (kit de héros + arme) dans
+  un `SubViewport` de 160 px, sur un plateau métallique propre à deux niveaux, anneau d’accent,
+  ombre de contact, key light + rim light teintés par le secteur, sans shadow map ni nouvelle
+  passe de rendu ; léger balayage 3/4 pour lire kit et arme, mise à jour au changement de
+  héros/arme/niveau et à la sélection de secteur.
+- **Accent focal** : une seule zone saturée/lumineuse par objet (lentille, bouche, joint, noyau) ;
+  le reste sert de valeur sombre ou neutre.
+- **Budget mobile** : pas de nouveau matériau par instance, pas de shadow-caster inutile, pas de
+  particules ou lumières ajoutées sans plafond explicite.
+- **Kit de héros** : un accessoire porté (dos/épaules) qui donne une silhouette propre au
+  survivant indépendamment de la couleur — mât unique, ailette asymétrique, réservoirs bas ou
+  lames en V — monté sur une embase lisible, à l’écart du crâne, avec émission secondaire.
+
+## 2. Textures & matériaux
+
+- **Micro-variation** : bruit fin, grain, taches ou rainures qui empêchent une surface de lire comme
+  un aplat plastique.
+- **Usure dirigée** : salissure et éclats placés selon un usage (bas des murs, arêtes de métal,
+  zones de passage), jamais un bruit uniforme sans intention.
+- **Échelle de rugosité** : contraste entre zones mates et zones légèrement polies ; la lumière doit
+  accrocher une arête ou une flaque, pas tout le panneau.
+- **Contraste de valeur** : regrouper les détails sombres, garder une valeur claire ou un accent
+  pour la lecture ; éviter le « gris partout ».
+- **Matériau partagé** : même aspect = même ressource et même shader ; les variantes passent par
+  des paramètres/uniformes ou des clés de cache, jamais par une copie par prop.
+- **PBR cohérent** : albedo, normal, roughness/métallic et AO racontent la même matière ; pas de
+  métal brillant sans reflet ni de tissu mat avec un pic spéculaire dur.
+
+## 3. Shaders & lumière
+
+- **Clé froide** : une directionnelle principale légèrement froide, avec une ombre lisible mais
+  bornée ; elle sculpte les volumes.
+- **Remplissage** : lumière ambiante ou omni douce qui décolle les acteurs du sol sans laver les
+  noirs.
+- **Rim de secteur** : lumière de contour colorée par la manche ; elle donne l’identité sans
+  remplacer la clé.
+- **Accent de secteur (`ui_accent`)** : couleur unique par manche, déclinée dans le HUD, les cartes
+  du camp, le briefing, les bordures et les rappels au sol.
+- **Brouillard de profondeur** : brume légère qui sépare le premier plan de la périphérie et
+  soutient l’ambiance ; jamais un voile qui baisse le contraste des combattants.
+- **Bloom maîtrisé** : halo court sur les émissions fortes, seuil haut, intensité basse ; le bloom
+  ne doit ni blanchir les textes ni manger les silhouettes.
+- **Pool de lumière** : tache additive au sol, sans ombre, pour situer une source ou une zone
+  dangereuse.
+- **Noir utile** : les zones sombres gardent une variation et une texture ; un noir plat est un
+  défaut, sauf pour une découpe volontaire.
+- **Lisibilité projectile** : le projectile et sa traînée se distinguent du sol, des ennemis et des
+  autres projectiles à la vitesse de jeu.
+
+## 4. Gameplay
+
+- **Boucle courte** : 20–40 secondes de combat lisible, puis une récompense ou une montée de
+  pression ; une manche complète doit avoir un début, une escalade et un boss.
+- **Télégraphe** : toute attaque dangereuse annonce sa zone et son timing avant l’impact ; la
+  géométrie de la zone reste fixe après le lancement pour qu’un déplacement latéral soit juste.
+- **Zone dangereuse télégraphiée** : un danger environnemental montre d’abord sa zone exacte
+  (anneau + couronne de tirets clairs tournants + disque) pendant au moins 1,2 s, puis éclate
+  brièvement avec une colonne bornée ; couleur et forme la distinguent du décor passif.
+- **Récompense lisible** : le joueur voit immédiatement ce qu’il a gagné (XP, scrap, choix
+  d’amélioration, déblocage) et pourquoi cela compte.
+- **Pickup lisible** : un objet ramassable a une forme, une couleur et un halo qui disent sa
+  fonction en moins d’une seconde ; il glisse vers le joueur quand il est proche et ne se
+  consume pas à pleine santé.
+- **Choix significatif** : trois options distinctes en famille et en effet, avec un coût ou un
+  arbitrage ; pas trois variantes du même chiffre.
+- **Montée de pression** : densité, vitesse, élites et palette évoluent avec le temps ; les
+  nouvelles menaces sont introduites avant d’être combinées.
+- **Roster lisible** : chaque archétype a un comportement, une couleur et une silhouette
+  reconnaissables ; le joueur peut anticiper sans lire l’interface.
+- **Objectif de manche** : survivre jusqu’au boss, le tuer, sécuriser le secteur ; l’objectif et
+  le temps restant sont compréhensibles depuis le camp et le HUD.
+- **Palier de menace lisible** : le HUD nomme la phase courante (`THREAT PHASE 05 // EXTINCTION`)
+  et bascule en `BOSS CONTACT // <nom>` quand le boss arrive ; le pulse de changement de phase
+  signale l’escalade sans voler le focus du combat.
+- **Renfort de phase** : chaque transition de boss (II, III) ajoute une petite escouade propre au
+  secteur (coureurs, chargeurs, harriers, régénérateurs), plafonnée par le budget d’ennemis et
+  annoncée par le burst de phase ; jamais un mur d’adds sans signal.
+- **Surge de secteur** : avant le boss, une escouade de trois archétypes signature du trait de
+  manche (28 s puis toutes les 46 s) entre par les bords, plafonnée par `max_enemies` ; le bandeau
+  annonce `SECTOR SURGE // <trait>` + `SURGE INBOUND // PRIORITY PACK` pendant 2,4 s avec corne
+  montante dédiée (`ui_surge.wav`) et micro-kick. Une vague thématique annoncée, jamais un spawn silencieux.
+- **Beat de victoire** : à la mort du boss, le combat se fige 1,05 s avant l’écran de résultat ;
+  le bandeau passe en `THREAT NEUTRALIZED // PRESSURE DROPPING` / `PRESSURE RELIEF`, la musique
+  redescend, la caméra s’incline brièvement vers le point de mort pour laisser jouer burst et
+  dissolution, puis la modale de résultat arrive. Jamais de résultat qui coupe l’impact final.
+- **Maîtrise d’arme** : au niveau maximal, l’arme gagne un nom de maîtrise, un bonus
+  comportemental clair (percement, pellet, chaîne, gel, blast) affiché au camp et un accent
+  émissif renforcé en jeu ; ce n’est pas un simple +chiffre.
+- **Record de manche** : le camp persiste le meilleur résultat par secteur (clear le plus
+  rapide, sinon run avec le plus de kills) et l’affiche sur la carte (`BEST CLEAR 01:35 · 44 KILLS`) ;
+  un nouveau record allume une ligne `NEW BEST` ambre agrandie sur le résultat. Un run sans
+  kill ni victoire ne crée pas de record et une défaite n’efface jamais un clear.
+- **Déblocage de secteur** : au premier clear, le résultat ajoute une ligne cyan
+  `NEXT SECTOR UNLOCKED // <titre>` sous le record, sans remplacer la récompense ; le clear du
+  dernier secteur affiche `CAMPAIGN COMPLETE // ALL SECTORS SECURED` en vert menthe.
+
+## 5. Game feel
+
+- **Hit-stop** : gel de quelques centièmes de seconde à l’impact, proportionnel à la force du coup ;
+  jamais sur les tirs sans impact.
+- **Recul d’arme** : translation/rotation courte et retour amorti, propre à chaque arme ; le canon
+  arrière ne traverse pas le corps.
+- **Flash de bouche** : éclair court, directionnel, avec taille et teinte propres au protocole ;
+  option « flash réduit » respectée.
+- **Impact confirm** : anneau, cœur, éclat billboard et étincelles partagent la teinte de l’arme et
+  la position exacte du contact ; le kill ajoute une burst plus large.
+- **Chaîne de kills** : retour bref et cumulatif quand les éliminations s’enchaînent
+  (`KILL CHAIN xN`), avec un pulse plus fort aux paliers ; il récompense le rythme sans bloquer
+  l’écran ni demander une lecture précise.
+- **Contraste de mouvement** : accélération lissée, inclinaison légère, look-ahead de caméra borné,
+  kick de caméra désactivable ; le mouvement doit être lisible, pas tremblant.
+- **Dash directionnel** : une ruée courte avec i-frames brèves, cooldown lisible par un anneau
+  extérieur, burst au sol et 2–3 traînées parallèles placées derrière l’axe du mouvement ;
+  déclenchée par double-tap dans la zone de déplacement (ou Espace), jamais par un drag normal.
+- **Audio / vibration** : chaque événement important a un signal sonore court et un retour haptique
+  optionnel ; jamais un son continu qui masque les menaces. **Cue dédié** : un dash et un soin
+  ont leur propre timbre (whoosh descendant, chime montant), pas un cue de XP réutilisé.
+- **Cue de danger** : un télégraphe environnemental a son propre son d’alerte (double bip court)
+  et un impact distinct (grondement grave), positionnel et borné ; un palier de chaîne a son
+  ping dédié, et une corne montante pour la surge de secteur. Jamais un cue d’XP réutilisé pour un danger.
+- **Feedback négatif** : dégâts reçus = vignette brève, secousse proportionnelle, jauge de vie
+  immédiatement lisible ; pas de clignotement agressif quand « flash réduit » est actif.
+
+## 6. Anti-vocabulaire (à refuser en revue)
+
+- Aplat plastique sans variation de rugosité.
+- Prop ou accessoire flottant, traversant le corps ou coupé par le cadrage de jeu.
+- Bloom qui blanchit une surface ou un texte ; émission saturée sans forme lisible.
+- Objet ajouté sans intention de silhouette, de valeur ou de lecture.
+- Nouvelle lumière/particule sans budget ou sans test de rendu.
+- Choix d’amélioration qui ne change pas le comportement ou ne se voit pas.
+- HUD surchargé qui masque la zone de combat ou dépasse 720 px de large.
+- Régression silencieuse : test source vert mais capture réelle illisible.
+
+## 7. Checklist de revue
+
+1. `git diff` : périmètre court, aucun fichier généré ajouté.
+2. Import Godot : `Godot --headless --path godot --editor --quit`.
+3. Tests ciblés puis suite complète : `python3 /opt/data/tools/dz_ci_run.py --jobs 4`.
+4. Sondes jetables dans `/opt/data/cache/scratch/` si le comportement n’est pas couvert ; aucun
+   nouveau fichier de test unitaire dans le dépôt.
+5. Rendu réel 720×1280 via `/opt/data/tools/xrun.sh` ; inspection visuelle de l’image (pas
+   seulement des métriques).
+6. Vérifier au moins un cas calme, un cas de pression, un boss et un écran de camp.
+7. Mettre à jour `.ai/project-state.md` / `.ai/session-state.json` si l’état change.
+
+## 8. Emploi actuel
+
+- [x] Accents de secteur `ui_accent` : camp, HUD, barre d’XP, bordure de briefing.
+- [x] Teintes de sol par secteur : centre et périphérie du shader de sol.
+- [x] Bloom bas et seuil haut pour les émissions de combat.
+- [x] Chaîne de kills HUD avec pulse aux paliers (`KILL CHAIN xN`).
+- [x] Quatre améliorations de manche utilitaires : armure, régénération, gain d’XP, aimant.
+- [x] Pools de lumière et lampes périphériques teintés par l'accent de manche (cyan, ambre, vert).
+- [x] Ennemis Reactor Core décalés vers magenta/violet avec rim renforcé pour éviter le vert-sur-vert.
+- [x] Accents d'armure et émission d'arête du survivant renforcés pour la silhouette.
+- [x] Medkit 3D partagé (croix émissive, halo, caisse PBR) lâché par les gros ennemis quand le survivant est blessé, avec soin +22 HP, toast HUD et flash vert de la barre de vie.
+- [x] Sous-titre de phase dans le bandeau de manche (`THREAT PHASE 0N // …`, `BOSS CONTACT // …`) avec pulse au changement et teinte d'accent de secteur.
+- [x] Dash directionnel : double-tap gauche ou Espace, 3,3 m, 0,24 s d'invulnérabilité, cooldown 2,2 s, anneau prêt + burst + trois traînées orientées, aide de contrôle mise à jour.
+- [x] Quatre kits de héros montés : mât Rook, ailette unique Vesper, doubles réservoirs Anvil, lames en V Wraith — ancrage visible, tête dégagée, accent parcimonieux.
+- [x] Landmarks de secteur : quatre fours à cheminées texturés PBR pour Cinder Foundry, quatre spires à anneaux + globe pour Reactor Core, placés sur les flancs hors couloir central, matériaux partagés, émissions pulsées et sans shadow-caster.
+- [x] Renforts de phase de boss par secteur : 1 add en phase II, 2 en phase III, archétypes propres à la manche, limités par `max_enemies`.
+- [x] Maîtrise d'arme au niveau 5 : Vanguard Apex (percement), Scatter Storm (pellet), Rail Lance (percement+vitesse), Inferno Core (brûlure+blast), Cryo Shatter (gel), Arc Tempest (chaîne+dégâts), affichée sur les cartes du camp et dans le briefing.
+- [x] Cues audio dédiés `ui_dash.wav` (whoosh descendant) et `ui_medkit.wav` (chime montant), pack original généré porté à 19 WAV.
+- [x] Vents de secteur télégraphiés : `SlagVent` (Cinder, braise), `CoolantVent` (Reactor, menthe) et `BrineVent` (Drowned Relay, bleu pâle) — 4 par manche avancée, cycle 6,4 s décalé, alerte 1,25 s avec anneau + 8 tirets tournants, éruption 0,32 s, rayon 1,7 m, dégâts 12×difficulté, désactivés en fin de manche.
+- [x] Quatrième secteur Drowned Relay : palette indigo/bleu nuit, quatre `TideRelayTower` PBR (`factory_wall`) avec mât, antenne/disque, balises et aiguille lumineuse ; ennemis non-boss cobalt/violet séparés du sol ; boss `ABYSSAL WARDEN` (échelle 1,90, ailerons + orbes, aura indigo, 3e onde de choc en phase III, 1 harrier puis elite+harrier en renfort) ; 4 cartes de manche au camp sans troncature.
+- [x] Records persistants par secteur (`best_runs`) : clear le plus rapide ou run avec plus de kills, assainissement des sauvegardes, ligne `BEST …` sur les 4 cartes du camp, ligne `NEW BEST` ambre agrandie sur le résultat, défaite sans kill ignorée.
+- [x] Cues de danger/chaîne : `ui_hazard_warning.wav` (double bip), `ui_hazard_blast.wav` (grondement grave), `ui_chain.wav` (ping métallique de palier) ; pack porté à 22 WAV, routés en 3D pour les vents et en UI pour la chaîne.
+- [x] Quatre améliorations de mobilité/survie : `SERVO SPRINT` (cooldown dash -15 %), `SALVAGE SIPHON` (+1 PV par kill), `TRAUMA KIT` (medkits +30 %), `SHOCKWAVE DRIVE` (blast étourdissant en fin de dash, 16 dégâts + 0,55 s) — 20 entrées au catalogue, glyphes et couleurs propres vérifiés à 720×1280.
+- [x] Landmarks Quarantine Yard : quatre `QuarantineCheckpoint` PBR (`factory_wall`) avec bunker blindé, bande de danger ambre, mât, deux projecteurs cyan + deux balises de toit et pointe de signal ; HUD/noms hors compteurs du test d'environnement, aucun shadow-caster, matériaux partagés.
+- [x] Surges de secteur : 28 s puis toutes les 46 s avant le boss, 3 ennemis signature par manche (`runner/charger/harrier`, `charger/charger/brute`, `regenerator/regenerator/harrier`, `elite/harrier/charger`), bandeau `SECTOR SURGE // <trait>` + sous-titre `SURGE INBOUND // PRIORITY PACK` 2,4 s, corne montante dédiée `ui_surge.wav` (pack 34 WAV) et micro-kick, plafond `max_enemies` respecté.
+- [x] Déblocage de secteur sur le résultat : `NEXT SECTOR UNLOCKED // CINDER FOUNDRY`, `REACTOR CORE`, `DROWNED RELAY`, puis `CAMPAIGN COMPLETE // ALL SECTORS SECURED` ; ligne cyan/menthe 15 px coexistante avec `NEW BEST` ambre sans chevauchement.
+- [x] Diorama de camp : cadre 160×160 PBR-adjacent (plateau 2 niveaux, contact shadow, anneau fin, key/rim lights secteur), vrai `DZPlayer` configuré (kit + arme + maîtrise), balayage 3/4, mise à jour au changement de loadout/stage ; aucun shadow-caster dans le SubViewport.
+- [x] Beat de victoire : 1,05 s de combat figé après la mort du boss (joueur/ennemis/projectiles/dangers), bandeau `THREAT NEUTRALIZED // PRESSURE DROPPING` + `PRESSURE RELIEF`, relief timer ≥ 1,95 s, focus caméra doux (0,56 vers le point de mort, FOV +3,4°), HUD mis à jour, puis résultat/déblocage/record ; `current_boss` libéré géré proprement.
+
+
+## 9. Forme primitive interdite
+Un mesh visible en jeu ne peut pas être un BoxMesh/CylinderMesh/SphereMesh/TorusMesh/CapsuleMesh/PlaneMesh/QuadMesh nu.
+Les primitives sont réservées aux particules, décalques de VFX au sol, HUD et hitboxes invisibles.
+Un asset travaillé = silhouette + biseaux + panneaux + fixations + matière PBR + accent émissif unique.
+
+## 10. Mix audio
+Chaque son a transient + corps + texture + queue. Aucun clip au-dessus de -1 dBFS.
+Musique : -16 LUFS intégré, deux couches calées au sample. SFX : mono, 48 kHz, 16 bits.
+Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
+
+
+## 11. Pass amélioration globale (2026-12-20)
+- [x] Camp densifié : diorama 208 px, ligne `SECTORS x/4 · BEST CLEAR mm:ss · TOTAL KILLS n`, panneau de briefing extensible avec rappel de contrôle, bouton `SETTINGS` ouvrant les réglages audio/confort persistants (`DZGameSettings`), fond animé par shader `home_backdrop.gdshader` teinté par le secteur.
+- [x] Ambiance de camp : boucle d'ambiance 24 s du secteur sélectionné (`CampAmbience`, bus SFX à -14 dB) + clic UI sur onglets/cartes/upgrade/déploiement (`CampUiPlayer`, bus UI).
+- [x] Lisibilité pause/camp : bouton réglages compact en engrenage, CTA `DEPLOY` accentué, numérotation `01–04` des secteurs et résumé de build courant (arme + améliorations empilées) affiché dans le panneau pause.
+- [x] Sortie de manche : bouton `ABANDON RUN` dans la pause avec confirmation par second tap, retour au camp sans récompense.
+- [x] Codex de camp : quatrième onglet `CODEX` listant les trois évolutions (prérequis dérivés du catalogue + effet) et les six maîtrises d'arme au niveau 5, avec note de forge et CTA `DEPLOY` conservé.
+- [x] Évolutions de build : recettes à deux améliorations maxées — `storm_cyclone` (`multishot` 2 + `pierce` 3 → +2 percement, +30 % dégâts, +15 % vitesse projectile), `absolute_zero` (`incendiary` 2 + `cryo` 2 → brûlure +20 %, ralentissement +10 %, durée +0,6 s, éclats +15 %/rayon +0,4 m), `arc_breaker` (`shock_dash` 2 + `dash_servo` 3 → blast dash +24 dégâts, +0,4 s d'étourdissement, cooldown ×0,80). Poids de tirage prioritaire dès que les prérequis sont réunis, une seule application, famille HUD `EVOLUTION`.
+- [x] Grade de secteur dérivé du record : `S` si clear ≤ `boss_at + 60 s`, `A` si ≤ `boss_at + 180 s`, `B` sinon ; affiché sur la carte du camp (`CLEARED · RANK x`) et sur le résumé de résultat (`• RANK x`), sans changement de schéma de sauvegarde.
+- [x] Enchaînement direct : bouton `DEPLOY NEXT` dans le résultat uniquement après un premier clear (hors `CAMPAIGN COMPLETE`), qui sauvegarde le secteur suivant et relance `Main.tscn` via `DZRunSession.begin()`.
+- [x] Annonces de rythme : `BOSS INBOUND // PREPARE` dans les 30 s avant l'apparition du boss, `SURGE INBOUND // PREPARE` dans les 8 s avant une surge, sans pulsation par seconde.
+- [x] Nettoyage : suppression des constructeurs primitifs morts de `Main.gd` (panneaux de sol, pylônes, seams, lanes, beacons, anciens landmarks) ; `Main.gd` passe d'environ 2 480 à 1 872 lignes.
+- [x] Atelier de camp (WORKSHOP) : trois améliorations permanentes achetables au scrap — `BULWARK PLATING` (+8 PV max par rang), `MATCH-GRADE BALLISTICS` (+4 % dégâts arme par rang), `SALVAGE PROTOCOL` (+10 % scrap de manche par rang), 3 rangs chacune (120/240/360 scrap), sauvegarde `workshop_levels` assainie, application au joueur via `DZRunSession.workshop_levels`, attribution de scrap dans `DZMetaProgression.grant_run`, onglet dédié avec cartes de rang et retour de statut.
+
+- [x] Overdrive de chaîne : à partir de 5 kills enchaînés, cadence ×0,84 et dégâts ×1,12 tant que la chaîne tient ; libellé HUD `OVERDRIVE xN` ambre/rouge, marqueur joueur or (priorité pression de mêlée conservée).
+- [x] Brute : ground pound télégraphié (anneau 1,52 m, windup 0,74 s, dégâts contact ×1,0) suivi d'une récupération de 0,95 s sans déplacement.
+- [x] HUD boss : ghost bar de dégâts (0,14 s de retard puis 0,42 s de convergence) et repères de phase à 65 % / 30 %.
+- [x] Sol : sceau de confinement procédural central (anneaux fins, 6 rayons, arcs de portes) sans mesh ni draw call supplémentaire.
+- [x] État critique : vignette rouge respirante sous 30 % de PV, désactivée en mode reduced flashes ; le panneau HUD `CRITICAL INTEGRITY` reste la source d'alerte.
+
+- [x] Dégâts directionnels : la source est transmise par les mêlées, charges, projectiles, hazards et slams (option `source_position` sur `take_damage`) ; un arc rouge à contour sombre et cœur clair apparaît du côté de l'attaquant, s'estompe en 0,5 s, respecte `reduced_flashes` et se vide à la fin de la run.
+- [x] Évolution : bannière centrée `EVOLUTION ONLINE // <nom>` avec le détail des effets pendant 1,6 s, son `level_up` dédié, masquée si le choix d'amélioration se rouvre ou au game over.
+
+- [x] Maîtrise de héros : atteindre le niveau 5 débloque une maîtrise nommée et un bonus réel appliqué au chargement — ROOK `FIELD COMMAND` (cadence +10 %, +20 PV max), VESPER `OVERCLOCKED TRIGGER` (cadence +8 %, vitesse projectile +12 %), ANVIL `SIEGE PLATFORM` (+14 % dégâts, +15 PV max), WRAITH `PHANTOM STEP` (recharge dash -25 %, vitesse +8 %) ; la carte camp affiche `MASTERED` avec PV/vitesse effectifs, le briefing la ligne `HERO MASTERY`, et l'accent du survivant se dore légèrement.

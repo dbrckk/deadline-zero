@@ -194,13 +194,18 @@ func _initialize() -> void:
         push_error("Combat impacts did not initialize bounded 4-voice polyphony")
         quit(1)
         return
+    for voice in main.impact_audio_voices:
+        if voice.bus != "Impacts":
+            push_error("Combat impact voice escaped the compressed Impacts bus")
+            quit(1)
+            return
     if main.ui_audio_voices.size() != 2:
         push_error("UI/progression audio did not initialize bounded 2-voice polyphony")
         quit(1)
         return
     for voice in main.ui_audio_voices:
-        if voice.bus != "SFX" or voice.process_mode != Node.PROCESS_MODE_ALWAYS:
-            push_error("UI audio voice must stay on SFX and continue through paused overlays")
+        if voice.bus != "UI" or voice.process_mode != Node.PROCESS_MODE_ALWAYS:
+            push_error("UI audio voice must stay on the UI mix bus and continue through paused overlays")
             quit(1)
             return
     if main.music_audio == null or main.music_audio.stream == null:
@@ -328,23 +333,26 @@ func _initialize() -> void:
         return
 
     var tactical_rig := main.player.get_node_or_null("TacticalRig") as Node3D
-    var tactical_backplate := main.player.get_node_or_null("TacticalRig/TacticalBackplate") as MeshInstance3D
-    var tactical_edge_l := main.player.get_node_or_null("TacticalRig/TacticalShoulderEdgeL") as MeshInstance3D
-    var tactical_edge_r := main.player.get_node_or_null("TacticalRig/TacticalShoulderEdgeR") as MeshInstance3D
-    var weapon_accent := main.player.get_node_or_null("WeaponAccent") as MeshInstance3D
+    var survivor_armor := main.player.get_node_or_null("Visual/SurvivorArmor") as Node3D
+    var hero_kit := main.player.get_node_or_null("TacticalRig/HeroKit") as Node3D
+    var weapon_kit := main.player.get_node_or_null("Rifle/WeaponKit") as Node3D
     var authored_rifle := main.player.get_node_or_null("Rifle") as Node3D
-    if tactical_rig == null or tactical_backplate == null or tactical_edge_l == null or tactical_edge_r == null or weapon_accent == null or authored_rifle == null:
-        push_error("Player production presentation is missing tactical rig/rifle silhouette identity")
+    if tactical_rig == null or survivor_armor == null or hero_kit == null or weapon_kit == null or authored_rifle == null:
+        push_error("Player production presentation is missing authored armor/hero kit/rifle identity")
         quit(1)
         return
-    if tactical_edge_l.material_override != tactical_edge_r.material_override:
-        push_error("Player shoulder silhouette accents must share the same emissive material")
+    var hero_meshes := hero_kit.find_children("*", "MeshInstance3D", true, false)
+    var rifle_meshes := authored_rifle.find_children("*", "MeshInstance3D", true, false)
+    if hero_meshes.is_empty() or rifle_meshes.is_empty():
+        push_error("Authored hero kit or weapon GLB produced no visible meshes")
         quit(1)
         return
-    if tactical_edge_l.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or tactical_edge_r.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
-        push_error("Player emissive silhouette accents must not cast mobile-costly shadows")
-        quit(1)
-        return
+    for node in hero_meshes + rifle_meshes:
+        var mesh := node as MeshInstance3D
+        if mesh.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+            push_error("Authored hero/weapon accessories must not cast mobile-costly shadows")
+            quit(1)
+            return
 
     var player_ground := main.player.get_node_or_null("PlayerContactShadow") as MeshInstance3D
     if player_ground == null or not player_ground.mesh is QuadMesh:

@@ -41,7 +41,7 @@ Repository-side checklist for Play Console declarations that cannot be inferred 
 - [ ] Use `play/store/LISTING.md` as canonical copy for the Godot release.
 - [ ] Upload the visually approved 512×512 icon.
 - [ ] Upload the visually approved 1024×500 feature graphic.
-- [ ] Upload three or more final 16:9 gameplay screenshots generated from the shipping runtime.
+- [ ] Upload three or more final 9:16 portrait gameplay screenshots (1080×1920) generated from the shipping runtime.
 - [ ] Verify no screenshot or description advertises unavailable functionality.
 
 ## Release and device coverage

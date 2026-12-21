@@ -25,6 +25,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Install audio DSP dependency
+        run: python3 -m pip install --user -r tools/audio/requirements.txt
+
       - name: Generate original authored audio
         run: python3 tools/audio/generate_deadline_zero_audio.py
 
@@ -167,21 +170,19 @@ jobs:
             adb wait-for-device
             timeout 300s bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = "1" ]; do sleep 2; done'
             # sys.boot_completed can flip before Launcher/overlay/display configuration has
-            # finished settling on a cold API-35 emulator. Launching the forced-landscape
-            # Godot activity during that window causes Android to destroy it when the final
-            # portrait home-display configuration is published a few seconds later.
+            # finished settling on a cold API-35 emulator. Launching the Godot activity during
+            # that window causes Android to destroy it before display configuration settles.
             adb shell input keyevent 3 || true
             adb shell wm dismiss-keyguard || true
             sleep 12
             timeout 30s sh -c 'until adb shell dumpsys activity top 2>/dev/null | grep -E "ACTIVITY com.android.launcher3|mResumedActivity.*com.android.launcher3" >/dev/null; do sleep 1; done' || true
             adb shell input keyevent 82 || true
 
-            # Boot the test display in landscape before Godot starts. Launching from the emulator's
-            # portrait home screen makes Android recreate the activity during rotation; on SwiftShader
-            # that teardown can exceed Godot's renderer shutdown timeout and kill an otherwise healthy app.
+            # Boot the test display in portrait before Godot starts. The game is sensor-portrait,
+            # and Android must not recreate the activity during a rotation while it launches.
             adb shell settings put system accelerometer_rotation 0
-            adb shell settings put system user_rotation 1
-            timeout 20s sh -c 'until adb shell dumpsys display 2>/dev/null | grep -Eq "mCurrentOrientation=1|orientation=1|ROTATION_90"; do sleep 1; done' || true
+            adb shell settings put system user_rotation 0
+            timeout 20s sh -c 'until adb shell dumpsys display 2>/dev/null | grep -Eq "mCurrentOrientation=0|orientation=0|ROTATION_0"; do sleep 1; done' || true
             adb shell wm size > build/godot-android-smoke/display-before-launch.txt || true
             adb shell dumpsys display >> build/godot-android-smoke/display-before-launch.txt || true
 
@@ -229,7 +230,7 @@ jobs:
             # Android startup/lifecycle/foreground health, while Godot 3D Verify owns rendered-frame QA.
             grep -q 'Godot Engine v4.7.2' build/godot-android-smoke/startup-logcat.txt
             grep -Eq 'Forward Mobile|Vulkan .* Mobile' build/godot-android-smoke/startup-logcat.txt
-            python3 -c 'import struct; from pathlib import Path; p=Path("build/godot-android-smoke/first-playable.png"); b=p.read_bytes(); assert b[:8] == b"\x89PNG\r\n\x1a\n"; w,h=struct.unpack(">II", b[16:24]); assert w > h, f"expected landscape diagnostic screenshot, got {w}x{h}"; print(f"GODOT_ANDROID_DIAGNOSTIC_SCREENSHOT {w}x{h} bytes={len(b)}")'
+            python3 -c 'import struct; from pathlib import Path; p=Path("build/godot-android-smoke/first-playable.png"); b=p.read_bytes(); assert b[:8] == b"\x89PNG\r\n\x1a\n"; w,h=struct.unpack(">II", b[16:24]); assert h > w, f"expected portrait diagnostic screenshot, got {w}x{h}"; print(f"GODOT_ANDROID_DIAGNOSTIC_SCREENSHOT {w}x{h} bytes={len(b)}")'
 
             # Prove a normal Android background/foreground cycle. The process must survive Home
             # and the Godot activity must resume without an ANR/crash.
@@ -261,7 +262,7 @@ jobs:
             adb shell pidof com.deadlinezero.godot > build/godot-android-smoke/pid-after-relaunch.txt
             test -s build/godot-android-smoke/pid-after-relaunch.txt
             adb exec-out screencap -p > build/godot-android-smoke/relaunch.png
-            python3 -c 'import struct; from pathlib import Path; p=Path("build/godot-android-smoke/relaunch.png"); b=p.read_bytes(); assert b[:8] == b"\x89PNG\r\n\x1a\n"; w,h=struct.unpack(">II", b[16:24]); assert w > h, f"relaunch lost landscape contract: {w}x{h}"; print(f"GODOT_ANDROID_RELAUNCH_SCREENSHOT {w}x{h} bytes={len(b)}")'
+            python3 -c 'import struct; from pathlib import Path; p=Path("build/godot-android-smoke/relaunch.png"); b=p.read_bytes(); assert b[:8] == b"\x89PNG\r\n\x1a\n"; w,h=struct.unpack(">II", b[16:24]); assert h > w, f"relaunch lost portrait contract: {w}x{h}"; print(f"GODOT_ANDROID_RELAUNCH_SCREENSHOT {w}x{h} bytes={len(b)}")'
             adb logcat -d -v threadtime > build/godot-android-smoke/relaunch-logcat.txt || true
             ! grep -Eq 'FATAL EXCEPTION|ANR in com\.deadlinezero\.godot|Process: com\.deadlinezero\.godot.*has died' build/godot-android-smoke/relaunch-logcat.txt
             echo "GODOT_ANDROID_LIFECYCLE_OK background_resume=1 process_relaunch=1"

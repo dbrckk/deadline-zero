@@ -72,10 +72,10 @@ func _initialize() -> void:
             quit(1)
             return
         if spec["id"] == "barrier":
-            for marker_name in ["BarrierHazardFront", "BarrierHazardRear"]:
-                var marker := root.find_child(marker_name, true, false) as MeshInstance3D
-                if marker == null or marker.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
-                    push_error("Hazard stripe must remain visible but shadowless: %s" % marker_name)
+            for marker in root.find_children("*", "MeshInstance3D", true, false):
+                var marker_mesh := marker as MeshInstance3D
+                if marker_mesh != null and marker_mesh.mesh is BoxMesh:
+                    push_error("Barrier reintroduced primitive hazard strips instead of authored atlas warning paint")
                     quit(1)
                     return
         total_textured_surfaces += textured_surfaces

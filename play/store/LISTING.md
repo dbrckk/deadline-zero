@@ -8,22 +8,23 @@ Deadline: Zero
 
 ## Short description
 
-Survive escalating hordes, forge weapon protocols, and defeat a three-phase boss.
+Survive escalating hordes, forge evolutions, and defeat four bosses.
 
 ## Full description
 
-Deadline: Zero is a fast-paced survival shooter built for focused mobile runs.
+Deadline: Zero is a fast-paced portrait survival shooter built for focused mobile runs.
 
-Enter a quarantined industrial arena, keep moving through escalating hordes, collect XP, and choose upgrades that reshape your weapon and survivability as pressure rises.
+Enter a quarantined industrial sector, keep moving through escalating hordes, collect XP, and choose upgrades that reshape your weapon and survivability as pressure rises.
 
 The current release includes:
-- A complete mobile survival arena with five escalating pressure phases
-- 8 enemy archetypes, including runners, chargers, ranged harriers, regenerators, brutes, elites, and a three-phase boss
-- 6 weapon profiles and protocols: Vanguard, Scatter, Rail, Inferno, Cryo, and Arc
-- 14 run upgrades spanning damage, cadence, mobility, survival, risk/reward, and elemental weapon changes
-- Touch movement with a floating deadzone-aware stick and stable auto-aim
-- Boss telegraphs, pressure warnings, hit reactions, damage feedback, haptics, and readable off-screen threat guidance
-- Mobile-first performance safeguards for dense combat, projectiles, impact effects, XP orbs, and damage-number clutter
+- Four sectors — Quarantine Yard, Cinder Foundry, Reactor Core and Drowned Relay — each with its own roster trait and a named three-phase boss
+- 8 enemy archetypes, including runners, chargers, ranged harriers, regenerators, brutes, elites, and bosses
+- Four survivors with unique stats, traits and level-5 masteries
+- 6 weapon profiles and protocols: Vanguard, Scatter, Rail, Inferno, Cryo and Arc, each with a level-5 mastery
+- 20 run upgrades plus 3 forgeable evolutions, including CYCLONE BREACH, ABSOLUTE ZERO and ARC BREAKER
+- A field workshop with three persistent three-rank upgrades
+- Portrait touch controls with drag movement, dash, stable auto-aim, boss telegraphs, directional damage feedback, haptics, and readable off-screen threat guidance
+- Local JSON profile saves with scrap progression, unlocked survivors and weapons, workshop ranks, per-sector best runs and clear ranks
 
 Every run starts clean. Build around the threats in front of you, adapt your weapon protocol, and survive as long as possible while the arena escalates toward extinction pressure.
 

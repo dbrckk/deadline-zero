@@ -2,6 +2,7 @@ class_name DZPlayer
 extends CharacterBody3D
 
 signal health_changed(current: float, maximum: float)
+signal damaged(amount: float, source_position: Vector3)
 signal died
 
 var move_speed := 6.2
@@ -13,10 +14,18 @@ var projectile_speed := 19.0
 var multishot := 1
 var spread_degrees := 7.0
 var weapon_profile := "vanguard"
+var weapon_mastery_unlocked := false
+var weapon_mastery_title := ""
+var weapon_accent_base_emission := 1.85
+var hero_id := "rook"
+var hero_accent := Color(0.18, 0.90, 1.0)
+var hero_mastery_unlocked := false
+var hero_mastery_title := ""
 var weapon_tint := Color(0.18, 0.90, 1.0)
 var touch_move := Vector2.ZERO
 var fire_clock := 0.0
 var invulnerability := 0.0
+var last_damage_source := Vector3(0.0, -9999.0, 0.0)
 var authored_visual: Node3D
 var authored_anim: AnimationPlayer
 var current_anim := ""
@@ -30,20 +39,56 @@ var muzzle_flash: MeshInstance3D
 var muzzle_flash_material: StandardMaterial3D
 var muzzle_flash_tween: Tween
 var rifle_visual: Node3D
+var weapon_kit: Node3D
+var muzzle_local := Vector3(0.33, 0.98, -0.90)
 var rifle_rest_position := Vector3.ZERO
 var rifle_rest_rotation := Vector3.ZERO
 var rifle_recoil_tween: Tween
 var weapon_accent_material: StandardMaterial3D
+var hero_edge_material: StandardMaterial3D
+var armor_main_material: StandardMaterial3D
 var weapon_accent_tween: Tween
 var player_marker_ring: MeshInstance3D
 var player_marker_material: StandardMaterial3D
 var player_marker_pressure := false
+var dash_ready_ring: MeshInstance3D
+var dash_burst: MeshInstance3D
+var dash_burst_material: StandardMaterial3D
+var dash_streaks: Node3D
+var dash_streak_mesh: BoxMesh
+var dash_streak_material: StandardMaterial3D
+var dash_cooldown := 0.0
+var dash_time_left := 0.0
+var dash_direction := Vector3.ZERO
+var last_move_input := Vector2.ZERO
 var target_lock_marker: MeshInstance3D
 var target_lock_enemy: DZEnemy
 var hit_reaction_left := 0.0
 var reduced_flashes := false
 var combat_enabled := true
 var applied_protocols := {}
+var upgrade_stacks: Dictionary = {}
+var weapon_affinity := ""
+var bonus_pierce := 0
+var burn_ratio := 0.0
+var slow_ratio := 0.0
+var slow_duration_bonus := 0.0
+var bonus_chain_targets := 0
+var splash_radius_bonus := 0.0
+var splash_ratio_bonus := 0.0
+var giant_slayer_multiplier := 1.0
+var critical_chance := 0.08
+var damage_taken_multiplier := 1.0
+var health_regen_per_second := 0.0
+var regen_accumulator := 0.0
+var xp_gain_multiplier := 1.0
+var xp_magnet_multiplier := 1.0
+var dash_cooldown_multiplier := 1.0
+var heal_on_kill := 0.0
+var medkit_heal_multiplier := 1.0
+var dash_shock_damage := 0.0
+var dash_shock_stun := 0.0
+var overdrive_active := false
 var current_target: DZEnemy
 var nearest_threat: DZEnemy
 var target_refresh_clock := 0.0
@@ -60,6 +105,12 @@ const MOVE_LEAN_PITCH_DEGREES := 2.4
 const COMBAT_TURN_RESPONSE := 17.0
 const LOCOMOTION_TURN_RESPONSE := 10.0
 const AIM_LEAD_MAX_SECONDS := 0.42
+const OVERDRIVE_FIRE_INTERVAL_MULT := 0.84
+const OVERDRIVE_DAMAGE_MULT := 1.12
+const DASH_COOLDOWN_SECONDS := 2.2
+const DASH_DURATION_SECONDS := 0.16
+const DASH_SPEED := 18.0
+const DASH_INVULNERABILITY_SECONDS := 0.24
 const AIM_LEAD_MAX_DISTANCE := 1.8
 
 func _ready() -> void:
@@ -75,6 +126,10 @@ func _physics_process(delta: float) -> void:
         return
 
     invulnerability = max(0.0, invulnerability - delta)
+    _tick_regeneration(delta)
+    dash_cooldown = maxf(0.0, dash_cooldown - delta)
+    if dash_cooldown <= 0.0 and dash_ready_ring != null and not dash_ready_ring.visible:
+        dash_ready_ring.visible = true
     hit_reaction_left = maxf(0.0, hit_reaction_left - maxf(delta, 0.0))
     fire_clock -= delta
     target_refresh_clock = maxf(0.0, target_refresh_clock - maxf(delta, 0.0))
@@ -92,9 +147,19 @@ func _physics_process(delta: float) -> void:
         input = touch_move
     if input.length() > 1.0:
         input = input.normalized()
+    last_move_input = input
 
-    velocity = _smoothed_movement_velocity(input, delta)
+    var dash_ended := false
+    if dash_time_left > 0.0:
+        dash_time_left = maxf(0.0, dash_time_left - delta)
+        velocity = dash_direction * DASH_SPEED
+        dash_ended = dash_time_left <= 0.0
+    else:
+        velocity = _smoothed_movement_velocity(input, delta)
     move_and_slide()
+    if dash_ended:
+        velocity = dash_direction * move_speed * 1.05
+        _trigger_dash_impact_shock()
     _constrain_to_arena()
     _update_movement_lean(delta)
     if hit_reaction_left <= 0.0:
@@ -107,7 +172,7 @@ func _physics_process(delta: float) -> void:
     if target != null:
         if fire_clock <= 0.0:
             _fire_at(target)
-            fire_clock = fire_interval
+            fire_clock = _shot_interval()
 
 func _update_combat_facing(target: DZEnemy, delta: float) -> void:
     # Rotate the actual survivor rig and barrel together. Target changes no
@@ -178,9 +243,19 @@ func _pressure_target(fallback: DZEnemy) -> DZEnemy:
 func set_combat_enabled(enabled: bool) -> void:
     combat_enabled = enabled
     if enabled:
+        if dash_ready_ring != null:
+            dash_ready_ring.visible = dash_cooldown <= 0.0
         return
     velocity = Vector3.ZERO
     touch_move = Vector2.ZERO
+    dash_time_left = 0.0
+    if dash_ready_ring != null:
+        dash_ready_ring.visible = false
+    if dash_burst != null:
+        dash_burst.visible = false
+    if dash_streaks != null:
+        dash_streaks.visible = false
+    set_overdrive(false)
     fire_clock = max(fire_clock, fire_interval)
     current_target = null
     nearest_threat = null
@@ -196,17 +271,32 @@ func _clear_player_marker_pressure() -> void:
         var idle_locator := get_node_or_null("PlayerPressureLocator") as Node3D
         if idle_locator != null:
             idle_locator.visible = false
+        _refresh_player_marker_style()
         return
     player_marker_pressure = false
-    if player_marker_material != null:
-        player_marker_material.albedo_color = Color(0.05, 0.72, 1.0, 0.78)
-        player_marker_material.emission = Color(0.025, 0.42, 0.72)
+    _refresh_player_marker_style()
+
+func _refresh_player_marker_style() -> void:
+    if player_marker_material == null or player_marker_ring == null:
+        return
+    if player_marker_pressure:
+        player_marker_material.albedo_color = Color(1.0, 0.52, 0.08, 0.92)
+        player_marker_material.emission = Color(0.90, 0.20, 0.015)
+        player_marker_material.emission_energy_multiplier = 2.65
+        player_marker_ring.scale = Vector3(1.10, 1.0, 1.10)
+    elif overdrive_active:
+        player_marker_material.albedo_color = Color(1.0, 0.82, 0.26, 0.90)
+        player_marker_material.emission = Color(0.95, 0.55, 0.08)
+        player_marker_material.emission_energy_multiplier = 2.55
+        player_marker_ring.scale = Vector3(1.07, 1.0, 1.07)
+    else:
+        player_marker_material.albedo_color = Color(hero_accent.r, hero_accent.g, hero_accent.b, 0.78)
+        player_marker_material.emission = Color(hero_accent.r * 0.35, hero_accent.g * 0.35, hero_accent.b * 0.35)
         player_marker_material.emission_energy_multiplier = 1.9
-    if player_marker_ring != null:
         player_marker_ring.scale = Vector3.ONE
     var locator := get_node_or_null("PlayerPressureLocator") as Node3D
     if locator != null:
-        locator.visible = false
+        locator.visible = player_marker_pressure
 
 func _constrain_to_arena() -> void:
     var clamped_x := clampf(global_position.x, -ARENA_HALF_EXTENT, ARENA_HALF_EXTENT)
@@ -218,18 +308,59 @@ func _constrain_to_arena() -> void:
     global_position.x = clamped_x
     global_position.z = clamped_z
 
+func _trigger_dash_impact_shock() -> void:
+    if dash_shock_damage <= 0.0 and dash_shock_stun <= 0.0:
+        return
+    for node in get_tree().get_nodes_in_group("enemies"):
+        var enemy := node as DZEnemy
+        if enemy == null or enemy.dead:
+            continue
+        var delta_pos := enemy.global_position - global_position
+        delta_pos.y = 0.0
+        if delta_pos.length_squared() > 2.4 * 2.4:
+            continue
+        if dash_shock_damage > 0.0:
+            enemy.take_damage(dash_shock_damage, false, false, enemy.global_position + Vector3(0.0, 0.70, 0.0))
+        if dash_shock_stun > 0.0 and not enemy.dead:
+            enemy.apply_shock(dash_shock_stun)
+
 func set_touch_move(value: Vector2) -> void:
     touch_move = value.limit_length(1.0)
+
+func request_dash(input_dir: Vector2 = Vector2.ZERO) -> bool:
+    if not combat_enabled or health <= 0.0 or dash_time_left > 0.0 or dash_cooldown > 0.0:
+        return false
+    var dash_input := input_dir
+    if dash_input.length_squared() <= 0.02:
+        dash_input = touch_move if touch_move.length_squared() > 0.02 else last_move_input
+    var direction := Vector3.ZERO
+    if dash_input.length_squared() > 0.02:
+        direction = Vector3(dash_input.x, 0.0, dash_input.y).normalized()
+    else:
+        direction = -global_transform.basis.z
+        direction.y = 0.0
+        if direction.length_squared() < 0.01:
+            direction = Vector3(0.0, 0.0, -1.0)
+        direction = direction.normalized()
+    dash_direction = direction
+    dash_time_left = DASH_DURATION_SECONDS
+    dash_cooldown = DASH_COOLDOWN_SECONDS * dash_cooldown_multiplier
+    invulnerability = maxf(invulnerability, DASH_INVULNERABILITY_SECONDS)
+    _trigger_dash_feedback()
+    return true
 
 func set_reduced_flashes(enabled: bool) -> void:
     reduced_flashes = enabled
 
-func take_damage(amount: float) -> void:
+func take_damage(amount: float, source_position: Vector3 = Vector3(0.0, -9999.0, 0.0)) -> void:
     if invulnerability > 0.0 or health <= 0.0:
         return
-    health = max(0.0, health - amount)
+    var applied := amount * damage_taken_multiplier
+    health = max(0.0, health - applied)
     invulnerability = 0.18
+    last_damage_source = source_position
     health_changed.emit(health, max_health)
+    damaged.emit(applied, source_position)
     _trigger_damage_feedback()
     if health <= 0.0:
         hit_reaction_left = 0.0
@@ -240,11 +371,39 @@ func take_damage(amount: float) -> void:
         hit_reaction_left = 0.12
         _play_authored("HitReact")
 
+func heal(amount: float) -> float:
+    if health <= 0.0 or amount <= 0.0:
+        return 0.0
+    var before := health
+    health = minf(max_health, health + amount)
+    if health > before:
+        health_changed.emit(health, max_health)
+    return health - before
+
 func heal_full() -> void:
     health = max_health
     health_changed.emit(health, max_health)
 
+func xp_magnet_radius() -> float:
+    return 5.0 * xp_magnet_multiplier
+
+func _tick_regeneration(delta: float) -> void:
+    if health_regen_per_second <= 0.0 or health <= 0.0 or health >= max_health:
+        return
+    regen_accumulator += maxf(delta, 0.0)
+    if regen_accumulator < 0.25:
+        return
+    regen_accumulator -= 0.25
+    health = minf(max_health, health + health_regen_per_second * 0.25)
+    health_changed.emit(health, max_health)
+
 func can_apply_upgrade(id: String) -> bool:
+    if DZUpgradeCatalog.has_upgrade(id):
+        if id == "multishot" and weapon_profile == "rail":
+            return false
+        if DZUpgradeCatalog.is_evolution(id) and not DZUpgradeCatalog.requirements_met(id, upgrade_stacks):
+            return false
+        return int(upgrade_stacks.get(id, 0)) < int(DZUpgradeCatalog.entry(id)["max_stacks"])
     if id == "multishot" and weapon_profile == "rail":
         return false
     if not id.ends_with("_protocol"):
@@ -286,6 +445,10 @@ func _apply_weapon_profile_data(profile_id: String, data: Dictionary) -> void:
 
 func apply_upgrade(id: String) -> void:
     if not can_apply_upgrade(id):
+        return
+    if DZUpgradeCatalog.has_upgrade(id):
+        _apply_catalog_upgrade(id)
+        upgrade_stacks[id] = int(upgrade_stacks.get(id, 0)) + 1
         return
     if id.ends_with("_protocol"):
         if applied_protocols.has(id):
@@ -329,6 +492,138 @@ func apply_upgrade(id: String) -> void:
             _apply_weapon_profile_data("cryo", DZWeaponProfiles.profile("cryo"))
         "arc_protocol":
             _apply_weapon_profile_data("arc", DZWeaponProfiles.profile("arc"))
+
+func _apply_catalog_upgrade(id: String) -> void:
+    var mods := DZUpgradeCatalog.effective_mods(id, weapon_affinity)
+    var health_changed_now := false
+    for key in mods:
+        var value := float(mods[key])
+        match key:
+            "damage_mult":
+                weapon_damage *= value
+            "fire_interval_mult":
+                fire_interval = maxf(0.07, fire_interval * value)
+            "multishot_add":
+                multishot = mini(5, multishot + int(value))
+            "pierce_add":
+                bonus_pierce += int(value)
+            "projectile_speed_mult":
+                projectile_speed *= value
+            "burn_add":
+                burn_ratio += value
+            "slow_add":
+                slow_ratio = minf(0.6, slow_ratio + value)
+            "slow_duration_add":
+                slow_duration_bonus += value
+            "chain_add":
+                bonus_chain_targets += int(value)
+            "splash_radius_add":
+                splash_radius_bonus += value
+            "splash_ratio_add":
+                splash_ratio_bonus += value
+            "crit_add":
+                critical_chance = minf(0.75, critical_chance + value)
+            "giant_add":
+                giant_slayer_multiplier += value
+            "max_health_add":
+                max_health += value
+                health = minf(max_health, health + value)
+                health_changed_now = true
+            "move_mult":
+                move_speed *= value
+            "damage_taken_mult":
+                damage_taken_multiplier = maxf(0.55, damage_taken_multiplier * value)
+            "regen_per_second_add":
+                health_regen_per_second += value
+            "xp_gain_mult":
+                xp_gain_multiplier *= value
+            "xp_magnet_mult":
+                xp_magnet_multiplier *= value
+            "dash_cooldown_mult":
+                dash_cooldown_multiplier = maxf(0.45, dash_cooldown_multiplier * value)
+            "heal_on_kill_add":
+                heal_on_kill += value
+            "medkit_heal_mult":
+                medkit_heal_multiplier *= value
+            "dash_shock_damage_add":
+                dash_shock_damage += value
+            "dash_shock_stun_add":
+                dash_shock_stun += value
+    if health_changed_now:
+        health_changed.emit(health, max_health)
+
+func configure_loadout(hero_choice: String, weapon_choice: String, hero_level: int, weapon_level: int,
+        workshop: Dictionary = {}) -> void:
+    var hero := DZLoadoutCatalog.hero(hero_choice)
+    var weapon := DZLoadoutCatalog.weapon(weapon_choice)
+    hero_id = hero_choice if DZLoadoutCatalog.has_hero(hero_choice) else "rook"
+    hero_accent = Color(hero.get("accent", Color(0.18, 0.90, 1.0)))
+    overdrive_active = false
+    upgrade_stacks.clear()
+    applied_protocols.clear()
+    max_health = float(hero["max_health"]) * (1.0 + 0.08 * float(hero_level))
+    var plating_rank := clampi(int(workshop.get("plating", 0)), 0, DZWorkshopCatalog.MAX_RANK)
+    max_health += DZWorkshopCatalog.PLATING_HP_PER_RANK * float(plating_rank)
+    health = max_health
+    move_speed = float(hero["move_speed"])
+    weapon_damage = 26.0
+    projectile_speed = 19.0
+    fire_interval = 0.34
+    weapon_damage *= float(hero.get("damage_mult", 1.0))
+    fire_interval *= float(hero.get("fire_interval_mult", 1.0))
+    multishot = 1
+    spread_degrees = 7.0
+    weapon_profile = "vanguard"
+    bonus_pierce = 0
+    bonus_chain_targets = 0
+    burn_ratio = 0.0
+    slow_ratio = 0.0
+    slow_duration_bonus = 0.0
+    splash_radius_bonus = 0.0
+    giant_slayer_multiplier = 1.0
+    dash_cooldown_multiplier = 1.0
+    heal_on_kill = 0.0
+    medkit_heal_multiplier = 1.0
+    dash_shock_damage = 0.0
+    dash_shock_stun = 0.0
+    hero_mastery_unlocked = false
+    hero_mastery_title = ""
+    weapon_mastery_unlocked = false
+    weapon_mastery_title = ""
+    _apply_weapon_profile_data(String(weapon["profile"]), DZWeaponProfiles.profile(String(weapon["profile"])))
+    weapon_affinity = String(weapon["affinity"])
+    weapon_damage *= 1.0 + 0.08 * float(weapon_level)
+    if weapon_level >= DZLoadoutCatalog.MAX_LEVEL:
+        weapon_mastery_unlocked = true
+        var mastery: Dictionary = weapon.get("mastery", {})
+        weapon_mastery_title = String(mastery.get("title", ""))
+        var bonus: Dictionary = mastery.get("bonus", {})
+        weapon_damage *= float(bonus.get("damage_mult", 1.0))
+        projectile_speed *= float(bonus.get("projectile_speed_mult", 1.0))
+        multishot = mini(5, multishot + int(bonus.get("multishot_add", 0)))
+        bonus_pierce += int(bonus.get("pierce_add", 0))
+        bonus_chain_targets += int(bonus.get("chain_add", 0))
+        burn_ratio += float(bonus.get("burn_add", 0.0))
+        slow_ratio = minf(0.60, slow_ratio + float(bonus.get("slow_add", 0.0)))
+        slow_duration_bonus += float(bonus.get("slow_duration_add", 0.0))
+        splash_radius_bonus += float(bonus.get("splash_radius_add", 0.0))
+    var ballistics_rank := clampi(int(workshop.get("ballistics", 0)), 0, DZWorkshopCatalog.MAX_RANK)
+    weapon_damage *= 1.0 + DZWorkshopCatalog.BALLISTICS_DAMAGE_PER_RANK * float(ballistics_rank)
+    if hero_level >= DZLoadoutCatalog.MAX_LEVEL and hero.has("mastery"):
+        hero_mastery_unlocked = true
+        var hero_mastery: Dictionary = hero.get("mastery", {})
+        hero_mastery_title = String(hero_mastery.get("title", ""))
+        var hero_bonus: Dictionary = hero_mastery.get("bonus", {})
+        max_health *= float(hero_bonus.get("max_health_mult", 1.0))
+        max_health += float(hero_bonus.get("max_health_add", 0.0))
+        health = max_health
+        move_speed *= float(hero_bonus.get("move_speed_mult", 1.0))
+        fire_interval *= float(hero_bonus.get("fire_interval_mult", 1.0))
+        weapon_damage *= float(hero_bonus.get("damage_mult", 1.0))
+        projectile_speed *= float(hero_bonus.get("projectile_speed_mult", 1.0))
+        dash_cooldown_multiplier *= float(hero_bonus.get("dash_cooldown_mult", 1.0))
+        hero_accent = hero_accent.lerp(Color(1.0, 0.84, 0.36), 0.28)
+    health_changed.emit(health, max_health)
 
 func _combat_target() -> DZEnemy:
     var max_target_d2 := TARGET_ACQUIRE_RADIUS * TARGET_ACQUIRE_RADIUS
@@ -394,6 +689,20 @@ func _nearest_enemy() -> DZEnemy:
             best = enemy
     return best
 
+func _shot_interval() -> float:
+    return fire_interval * (OVERDRIVE_FIRE_INTERVAL_MULT if overdrive_active else 1.0)
+
+func _shot_damage() -> float:
+    return weapon_damage * (OVERDRIVE_DAMAGE_MULT if overdrive_active else 1.0)
+
+func set_overdrive(enabled: bool) -> void:
+    if enabled == overdrive_active:
+        return
+    overdrive_active = enabled
+    if enabled:
+        fire_clock = minf(fire_clock, _shot_interval())
+    _refresh_player_marker_style()
+
 func _fire_at(enemy: DZEnemy) -> void:
     var base_dir := _predicted_shot_direction(enemy)
     if base_dir.length_squared() < 0.01:
@@ -408,7 +717,18 @@ func _fire_at(enemy: DZEnemy) -> void:
         # Use the actual visible muzzle rather than a point inside the torso.
         # Every pellet starts on the same barrel, independent of spread angle.
         projectile.setup(_projectile_muzzle_origin(dir),
-            dir, projectile_speed, weapon_damage, weapon_tint, weapon_profile)
+            dir, projectile_speed, _shot_damage(), weapon_tint, weapon_profile)
+        projectile.pierce_remaining += bonus_pierce
+        projectile.chain_targets += bonus_chain_targets
+        projectile.critical_chance = critical_chance
+        projectile.burn_ratio += burn_ratio
+        projectile.giant_slayer_multiplier = giant_slayer_multiplier
+        if slow_ratio > 0.0:
+            projectile.slow_multiplier = minf(projectile.slow_multiplier, 1.0 - slow_ratio)
+            projectile.slow_duration = maxf(projectile.slow_duration, 1.6 + slow_duration_bonus)
+        if splash_ratio_bonus > 0.0:
+            projectile.splash_radius = maxf(projectile.splash_radius, 1.8 + splash_radius_bonus)
+            projectile.splash_damage_ratio += splash_ratio_bonus
 
         var projectile_parent: Node = get_tree().current_scene
         if projectile_parent == null:
@@ -445,7 +765,7 @@ func _predicted_shot_direction(enemy: DZEnemy) -> Vector3:
 func _projectile_muzzle_origin(direction: Vector3) -> Vector3:
     # Shared barrel origin for all weapon protocols; the small forward offset
     # places the projectile just outside the transient 3D flash silhouette.
-    var muzzle_position := global_transform * Vector3(0.33, 0.98, -0.90)
+    var muzzle_position := global_transform * muzzle_local
     if muzzle_flash != null and is_instance_valid(muzzle_flash):
         muzzle_position = muzzle_flash.global_position
     return muzzle_position + direction * 0.12
@@ -464,19 +784,22 @@ func _build_visual() -> void:
             if hidden is GeometryInstance3D:
                 (hidden as GeometryInstance3D).visible = false
 
-        rifle_visual = DZAssetLibrary.rifle()
+        rifle_visual = DZAssetLibrary.weapon(weapon_profile)
         if rifle_visual != null:
             rifle_visual.name = "Rifle"
-            rifle_rest_position = Vector3(0.33, 0.93, -0.38)
+            rifle_rest_position = Vector3(0.35, 1.0, -0.42)
             rifle_visual.position = rifle_rest_position
-            rifle_visual.rotation_degrees = Vector3(-8.0, 180.0, -4.0)
+            rifle_visual.rotation_degrees = Vector3(-8.0, 0.0, -4.0)
             rifle_rest_rotation = rifle_visual.rotation_degrees
-            rifle_visual.scale = Vector3.ONE * 0.92
+            rifle_visual.scale = Vector3.ONE * 1.08
             add_child(rifle_visual)
 
         _build_tactical_rig()
+        _mount_survivor_armor()
+        _build_weapon_kit()
         _build_player_contact_shadow()
         _build_player_marker()
+        _build_dash_feedback()
         _build_target_lock_marker()
         _build_muzzle_flash()
         _build_damage_feedback()
@@ -521,8 +844,10 @@ func _build_visual() -> void:
     gun.material_override = body_mat
     visual.add_child(gun)
     _build_tactical_rig()
+    _mount_survivor_armor()
     _build_player_contact_shadow()
     _build_player_marker()
+    _build_dash_feedback()
     _build_target_lock_marker()
     _build_muzzle_flash()
     _build_damage_feedback()
@@ -533,83 +858,239 @@ func _build_tactical_rig() -> void:
     add_child(rig)
 
     var armor_material := StandardMaterial3D.new()
-    armor_material.albedo_color = Color(0.045, 0.080, 0.105)
+    armor_material.albedo_color = Color(0.045, 0.080, 0.105).lerp(hero_accent, 0.22)
     armor_material.metallic = 0.72
     armor_material.roughness = 0.34
 
     var armor_edge_material := StandardMaterial3D.new()
-    armor_edge_material.albedo_color = Color(0.12, 0.20, 0.24)
+    armor_edge_material.albedo_color = Color(0.12, 0.20, 0.24).lerp(hero_accent, 0.50)
     armor_edge_material.metallic = 0.82
     armor_edge_material.roughness = 0.26
+    armor_edge_material.emission_enabled = true
+    armor_edge_material.emission = hero_accent
+    armor_edge_material.emission_energy_multiplier = 0.95
+    hero_edge_material = armor_edge_material
+
+    armor_main_material = StandardMaterial3D.new()
+    DZAssetLibrary._apply_pbr_set(armor_main_material, "asphalt_04", "2k", Color(0.64, 0.74, 0.88).lerp(hero_accent, 0.16), 0.38, 0.34, 0.82)
 
     weapon_accent_material = StandardMaterial3D.new()
     weapon_accent_material.albedo_color = weapon_tint
     weapon_accent_material.emission_enabled = true
     weapon_accent_material.emission = weapon_tint
-    weapon_accent_material.emission_energy_multiplier = 1.85
+    weapon_accent_base_emission = 2.35 if weapon_mastery_unlocked else 1.85
+    weapon_accent_material.emission_energy_multiplier = weapon_accent_base_emission
     weapon_accent_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
-    var backplate := MeshInstance3D.new()
-    backplate.name = "TacticalBackplate"
-    var backplate_mesh := BoxMesh.new()
-    backplate_mesh.size = Vector3(0.48, 0.075, 0.34)
-    backplate.mesh = backplate_mesh
-    backplate.position = Vector3(0.0, 1.17, 0.10)
-    backplate.rotation_degrees.x = -7.0
-    backplate.material_override = armor_material
-    rig.add_child(backplate)
+    _build_hero_kit(rig, armor_material, armor_edge_material)
 
-    var spine := MeshInstance3D.new()
-    spine.name = "TacticalSpine"
-    var spine_mesh := BoxMesh.new()
-    spine_mesh.size = Vector3(0.12, 0.055, 0.42)
-    spine.mesh = spine_mesh
-    spine.position = Vector3(0.0, 1.22, 0.12)
-    spine.material_override = armor_edge_material
-    rig.add_child(spine)
+func _build_hero_kit(rig: Node3D, _armor_material: StandardMaterial3D, edge_material: StandardMaterial3D) -> void:
+    if rig == null:
+        return
+    var kit_root := Node3D.new()
+    kit_root.name = "HeroKit"
+    rig.add_child(kit_root)
+    var authored := DZAssetLibrary.hero_kit(hero_id)
+    if authored == null:
+        return
+    authored.name = "HeroKitAsset"
+    kit_root.add_child(authored)
+    for node in authored.find_children("*", "MeshInstance3D", true, false):
+        var mesh := node as MeshInstance3D
+        if mesh == null or mesh.mesh == null:
+            continue
+        mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        for surf in range(mesh.mesh.get_surface_count()):
+            var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+            if src != null and String(src.resource_name).to_lower().contains("glow"):
+                mesh.set_surface_override_material(surf, edge_material)
 
-    var shoulder_edge_mesh := BoxMesh.new()
-    shoulder_edge_mesh.size = Vector3(0.045, 0.030, 0.255)
+func _add_hero_kit_box(parent: Node3D, name_value: String, size: Vector3, position_value: Vector3,
+        rotation_degrees_value: Vector3, material: Material) -> MeshInstance3D:
+    var part := MeshInstance3D.new()
+    part.name = name_value
+    var mesh := BoxMesh.new()
+    mesh.size = size
+    part.mesh = mesh
+    part.position = position_value
+    part.rotation_degrees = rotation_degrees_value
+    part.material_override = material
+    part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    parent.add_child(part)
+    return part
+
+func _add_hero_kit_cylinder(parent: Node3D, name_value: String, top_radius: float, bottom_radius: float,
+        height: float, position_value: Vector3, rotation_degrees_value: Vector3, material: Material) -> MeshInstance3D:
+    var part := MeshInstance3D.new()
+    part.name = name_value
+    var mesh := CylinderMesh.new()
+    mesh.top_radius = top_radius
+    mesh.bottom_radius = bottom_radius
+    mesh.height = height
+    mesh.radial_segments = 10
+    mesh.rings = 1
+    part.mesh = mesh
+    part.position = position_value
+    part.rotation_degrees = rotation_degrees_value
+    part.material_override = material
+    part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    parent.add_child(part)
+    return part
+
+func _mount_survivor_armor() -> void:
+    if authored_visual == null or hero_edge_material == null:
+        return
+    var armor := DZAssetLibrary.survivor_armor(hero_id)
+    if armor == null:
+        return
+    armor.name = "SurvivorArmor"
+    authored_visual.add_child(armor)
+    for node in armor.find_children("*", "MeshInstance3D", true, false):
+        var mesh := node as MeshInstance3D
+        if mesh == null or mesh.mesh == null:
+            continue
+        mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        for surf in range(mesh.mesh.get_surface_count()):
+            var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+            var source_name := String(src.resource_name).to_lower() if src != null else ""
+            if source_name.contains("glow"):
+                mesh.set_surface_override_material(surf, hero_edge_material)
+            elif source_name.contains("armor_main") and armor_main_material != null:
+                mesh.set_surface_override_material(surf, armor_main_material)
+
+func _build_weapon_kit() -> void:
+    if rifle_visual == null or weapon_accent_material == null:
+        return
+    weapon_kit = Node3D.new()
+    weapon_kit.name = "WeaponKit"
+    rifle_visual.add_child(weapon_kit)
+    for node in rifle_visual.find_children("*", "MeshInstance3D", true, false):
+        var mesh := node as MeshInstance3D
+        if mesh == null or mesh.mesh == null:
+            continue
+        mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        for surf in range(mesh.mesh.get_surface_count()):
+            var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+            if src != null and String(src.resource_name).to_lower().contains("glow"):
+                mesh.set_surface_override_material(surf, weapon_accent_material)
+    var muzzle_socket := rifle_visual.find_child("MuzzleSocket", true, false) as Node3D
+    if muzzle_socket != null:
+        muzzle_local = rifle_visual.transform * muzzle_socket.position
+    else:
+        muzzle_local = rifle_visual.transform * Vector3(0.0, 0.10, -0.85)
+
+func _kit_box(parent: Node3D, node_name: String, size: Vector3, at: Vector3, rot: Vector3, material: Material) -> MeshInstance3D:
+    var piece := MeshInstance3D.new()
+    piece.name = node_name
+    var mesh := BoxMesh.new()
+    mesh.size = size
+    piece.mesh = mesh
+    piece.position = at
+    piece.rotation_degrees = rot
+    piece.material_override = material
+    piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    parent.add_child(piece)
+    return piece
+
+func _kit_cylinder(parent: Node3D, node_name: String, radius: float, height: float, at: Vector3, rot: Vector3, material: Material, sides := 10) -> MeshInstance3D:
+    var piece := MeshInstance3D.new()
+    piece.name = node_name
+    var mesh := CylinderMesh.new()
+    mesh.top_radius = radius
+    mesh.bottom_radius = radius
+    mesh.height = height
+    mesh.radial_segments = sides
+    mesh.rings = 1
+    piece.mesh = mesh
+    piece.position = at
+    piece.rotation_degrees = rot
+    piece.material_override = material
+    piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    parent.add_child(piece)
+    return piece
+
+func _kit_ring(parent: Node3D, node_name: String, radius: float, tube: float, at: Vector3, rot: Vector3, material: Material) -> MeshInstance3D:
+    var piece := MeshInstance3D.new()
+    piece.name = node_name
+    var mesh := TorusMesh.new()
+    mesh.inner_radius = radius - tube
+    mesh.outer_radius = radius + tube
+    mesh.rings = 20
+    mesh.ring_segments = 6
+    piece.mesh = mesh
+    piece.position = at
+    piece.rotation_degrees = rot
+    piece.material_override = material
+    piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    parent.add_child(piece)
+    return piece
+
+func _build_vanguard_kit(parent: Node3D, gunmetal: Material) -> void:
+    _kit_box(parent, "KitVanguardRail", Vector3(0.034, 0.038, 0.40), Vector3(0.33, 1.075, -0.46), Vector3(-8, 0, 0), gunmetal)
+    _kit_box(parent, "KitVanguardSight", Vector3(0.050, 0.055, 0.11), Vector3(0.33, 1.13, -0.38), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitVanguardBrake", Vector3(0.13, 0.10, 0.12), Vector3(0.33, 0.95, -0.80), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitVanguardCell", Vector3(0.055, 0.085, 0.19), Vector3(0.41, 0.89, -0.28), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitVanguardStripe", Vector3(0.018, 0.028, 0.15), Vector3(0.442, 0.89, -0.28), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitVanguardSightDot", Vector3(0.024, 0.024, 0.045), Vector3(0.33, 1.16, -0.43), Vector3.ZERO, weapon_accent_material)
+
+func _build_scatter_kit(parent: Node3D, gunmetal: Material) -> void:
     for side in [-1.0, 1.0]:
-        var shoulder := MeshInstance3D.new()
-        shoulder.name = "TacticalShoulderL" if side < 0.0 else "TacticalShoulderR"
-        var shoulder_mesh := BoxMesh.new()
-        shoulder_mesh.size = Vector3(0.23, 0.09, 0.31)
-        shoulder.mesh = shoulder_mesh
-        shoulder.position = Vector3(side * 0.33, 1.12, 0.035)
-        shoulder.rotation_degrees = Vector3(-5.0, side * -8.0, side * -13.0)
-        shoulder.material_override = armor_material
-        rig.add_child(shoulder)
+        _kit_cylinder(
+            parent,
+            "KitScatterBarrelL" if side < 0.0 else "KitScatterBarrelR",
+            0.055, 0.82, Vector3(0.33 + side * 0.080, 0.965, -0.70), Vector3(90, 0, 0), gunmetal, 12
+        )
+    _kit_box(parent, "KitScatterRib", Vector3(0.27, 0.058, 0.12), Vector3(0.33, 1.07, -0.52), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitScatterBrace", Vector3(0.34, 0.095, 0.10), Vector3(0.33, 0.965, -1.04), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitScatterBraceLight", Vector3(0.29, 0.026, 0.032), Vector3(0.33, 1.02, -1.04), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitScatterShellPack", Vector3(0.11, 0.14, 0.26), Vector3(0.46, 0.88, -0.22), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitScatterShellLight", Vector3(0.024, 0.035, 0.19), Vector3(0.523, 0.92, -0.22), Vector3.ZERO, weapon_accent_material)
 
-        var shoulder_edge := MeshInstance3D.new()
-        shoulder_edge.name = "TacticalShoulderEdgeL" if side < 0.0 else "TacticalShoulderEdgeR"
-        shoulder_edge.mesh = shoulder_edge_mesh
-        shoulder_edge.position = Vector3(side * 0.415, 1.155, 0.015)
-        shoulder_edge.rotation_degrees = shoulder.rotation_degrees
-        shoulder_edge.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-        shoulder_edge.material_override = weapon_accent_material
-        rig.add_child(shoulder_edge)
+func _build_rail_kit(parent: Node3D, gunmetal: Material) -> void:
+    _kit_box(parent, "KitRailBarrel", Vector3(0.075, 0.065, 1.35), Vector3(0.33, 1.07, -0.90), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitRailStripe", Vector3(0.026, 0.024, 1.25), Vector3(0.33, 1.108, -0.90), Vector3.ZERO, weapon_accent_material)
+    _kit_ring(parent, "KitRailCoilRear", 0.086, 0.018, Vector3(0.33, 1.07, -0.56), Vector3(90, 0, 0), gunmetal)
+    _kit_ring(parent, "KitRailCoilMid", 0.086, 0.018, Vector3(0.33, 1.07, -0.96), Vector3(90, 0, 0), weapon_accent_material)
+    _kit_ring(parent, "KitRailCoilFront", 0.086, 0.018, Vector3(0.33, 1.07, -1.38), Vector3(90, 0, 0), weapon_accent_material)
+    _kit_box(parent, "KitRailCapacitor", Vector3(0.10, 0.13, 0.30), Vector3(0.445, 0.93, -0.28), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitRailCapacitorCore", Vector3(0.050, 0.060, 0.10), Vector3(0.502, 0.975, -0.28), Vector3.ZERO, weapon_accent_material)
 
-    var core := MeshInstance3D.new()
-    core.name = "TacticalCore"
-    var core_mesh := BoxMesh.new()
-    core_mesh.size = Vector3(0.24, 0.025, 0.055)
-    core.mesh = core_mesh
-    core.position = Vector3(0.0, 1.225, -0.085)
-    core.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    core.material_override = weapon_accent_material
-    rig.add_child(core)
+func _build_inferno_kit(parent: Node3D, gunmetal: Material) -> void:
+    _kit_cylinder(parent, "KitInfernoTank", 0.075, 0.46, Vector3(0.46, 0.93, -0.34), Vector3(90, 0, 0), gunmetal, 12)
+    _kit_cylinder(parent, "KitInfernoBandA", 0.083, 0.045, Vector3(0.46, 0.93, -0.48), Vector3(90, 0, 0), weapon_accent_material, 12)
+    _kit_cylinder(parent, "KitInfernoBandB", 0.083, 0.045, Vector3(0.46, 0.93, -0.20), Vector3(90, 0, 0), weapon_accent_material, 12)
+    _kit_box(parent, "KitInfernoNozzle", Vector3(0.16, 0.12, 0.68), Vector3(0.33, 0.93, -0.80), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitInfernoVentL", Vector3(0.026, 0.045, 0.28), Vector3(0.235, 0.98, -0.84), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitInfernoVentR", Vector3(0.026, 0.045, 0.28), Vector3(0.425, 0.98, -0.84), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitInfernoPilot", Vector3(0.055, 0.07, 0.13), Vector3(0.33, 1.12, -0.34), Vector3.ZERO, weapon_accent_material)
 
-    var weapon_accent := MeshInstance3D.new()
-    weapon_accent.name = "WeaponAccent"
-    var accent_mesh := BoxMesh.new()
-    accent_mesh.size = Vector3(0.038, 0.030, 0.44)
-    weapon_accent.mesh = accent_mesh
-    weapon_accent.position = Vector3(0.33, 1.015, -0.59)
-    weapon_accent.rotation_degrees.x = -8.0
-    weapon_accent.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    weapon_accent.material_override = weapon_accent_material
-    add_child(weapon_accent)
+func _build_cryo_kit(parent: Node3D, gunmetal: Material) -> void:
+    for side in [-1.0, 1.0]:
+        _kit_cylinder(
+            parent,
+            "KitCryoCoolantL" if side < 0.0 else "KitCryoCoolantR",
+            0.070, 0.28, Vector3(0.33 + side * 0.10, 1.03, -0.28), Vector3.ZERO, gunmetal, 12
+        )
+        _kit_cylinder(
+            parent,
+            "KitCryoCapL" if side < 0.0 else "KitCryoCapR",
+            0.052, 0.050, Vector3(0.33 + side * 0.10, 1.19, -0.28), Vector3.ZERO, weapon_accent_material, 12
+        )
+    _kit_box(parent, "KitCryoHousing", Vector3(0.11, 0.07, 0.68), Vector3(0.33, 1.04, -0.72), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitCryoStripe", Vector3(0.042, 0.035, 0.60), Vector3(0.33, 1.085, -0.72), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitCryoVent", Vector3(0.21, 0.095, 0.10), Vector3(0.33, 0.95, -1.02), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitCryoVentLight", Vector3(0.17, 0.030, 0.04), Vector3(0.33, 1.01, -1.02), Vector3.ZERO, weapon_accent_material)
+
+func _build_arc_kit(parent: Node3D, gunmetal: Material) -> void:
+    for coil in [["KitArcCoilRear", -0.46], ["KitArcCoilMid", -0.70], ["KitArcCoilFront", -0.94]]:
+        _kit_ring(parent, String(coil[0]), 0.084, 0.018, Vector3(0.33, 1.02, float(coil[1])), Vector3(90, 0, 0), weapon_accent_material)
+    _kit_box(parent, "KitArcSpine", Vector3(0.045, 0.042, 0.78), Vector3(0.33, 1.07, -0.70), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitArcForkL", Vector3(0.032, 0.042, 0.20), Vector3(0.265, 1.02, -1.06), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitArcForkR", Vector3(0.032, 0.042, 0.20), Vector3(0.395, 1.02, -1.06), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitArcCapacitor", Vector3(0.095, 0.125, 0.24), Vector3(0.44, 0.92, -0.20), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitArcCapacitorLight", Vector3(0.058, 0.045, 0.12), Vector3(0.44, 1.00, -0.20), Vector3.ZERO, weapon_accent_material)
+    _kit_box(parent, "KitArcAntenna", Vector3(0.022, 0.24, 0.022), Vector3(0.225, 1.16, -0.26), Vector3.ZERO, gunmetal)
+    _kit_box(parent, "KitArcAntennaTip", Vector3(0.036, 0.036, 0.036), Vector3(0.225, 1.29, -0.26), Vector3.ZERO, weapon_accent_material)
 
 func _weapon_feedback_profile() -> Dictionary:
     # Reuse immutable profile data rather than allocating a dictionary on
@@ -646,7 +1127,113 @@ func _trigger_weapon_accent_pulse() -> void:
         weapon_accent_tween.kill()
     weapon_accent_material.emission_energy_multiplier = 4.6
     weapon_accent_tween = create_tween()
-    weapon_accent_tween.tween_property(weapon_accent_material, "emission_energy_multiplier", 1.85, 0.085).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+    weapon_accent_tween.tween_property(weapon_accent_material, "emission_energy_multiplier", weapon_accent_base_emission, 0.085).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+func _build_dash_feedback() -> void:
+    var ready_material := StandardMaterial3D.new()
+    ready_material.albedo_color = Color(hero_accent.r, hero_accent.g, hero_accent.b, 0.36)
+    ready_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    ready_material.emission_enabled = true
+    ready_material.emission = hero_accent
+    ready_material.emission_energy_multiplier = 0.90
+    ready_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    dash_ready_ring = MeshInstance3D.new()
+    dash_ready_ring.name = "PlayerDashReadyRing"
+    var ready_mesh := TorusMesh.new()
+    ready_mesh.inner_radius = 0.665
+    ready_mesh.outer_radius = 0.705
+    ready_mesh.rings = 40
+    ready_mesh.ring_segments = 8
+    dash_ready_ring.mesh = ready_mesh
+    dash_ready_ring.position.y = 0.050
+    dash_ready_ring.material_override = ready_material
+    dash_ready_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    add_child(dash_ready_ring)
+
+    dash_burst_material = StandardMaterial3D.new()
+    dash_burst_material.albedo_color = Color(hero_accent.r, hero_accent.g, hero_accent.b, 0.58)
+    dash_burst_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    dash_burst_material.emission_enabled = true
+    dash_burst_material.emission = hero_accent
+    dash_burst_material.emission_energy_multiplier = 1.9
+    dash_burst_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    dash_burst = MeshInstance3D.new()
+    dash_burst.name = "PlayerDashBurst"
+    var burst_mesh := TorusMesh.new()
+    burst_mesh.inner_radius = 0.50
+    burst_mesh.outer_radius = 0.58
+    burst_mesh.rings = 32
+    burst_mesh.ring_segments = 8
+    dash_burst.mesh = burst_mesh
+    dash_burst.position.y = 0.058
+    dash_burst.material_override = dash_burst_material
+    dash_burst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    dash_burst.visible = false
+    add_child(dash_burst)
+
+    dash_streak_material = StandardMaterial3D.new()
+    var streak_tint: Color = hero_accent.lerp(Color(1.0, 1.0, 1.0), 0.40)
+    dash_streak_material.albedo_color = Color(streak_tint.r, streak_tint.g, streak_tint.b, 0.72)
+    dash_streak_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    dash_streak_material.emission_enabled = true
+    dash_streak_material.emission = streak_tint
+    dash_streak_material.emission_energy_multiplier = 1.85
+    dash_streak_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    dash_streak_mesh = BoxMesh.new()
+    dash_streak_mesh.size = Vector3(0.065, 0.016, 1.15)
+    dash_streaks = Node3D.new()
+    dash_streaks.name = "PlayerDashStreaks"
+    dash_streaks.position = Vector3(0.0, 0.065, 0.0)
+    dash_streaks.visible = false
+    add_child(dash_streaks)
+    for index in range(3):
+        var streak := MeshInstance3D.new()
+        streak.name = "DashStreak%d" % index
+        streak.mesh = dash_streak_mesh
+        streak.material_override = dash_streak_material
+        streak.position = Vector3((float(index) - 1.0) * 0.38, 0.0, 0.68 + float(index % 2) * 0.24)
+        streak.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        dash_streaks.add_child(streak)
+
+func _trigger_dash_feedback() -> void:
+    if dash_ready_ring != null:
+        dash_ready_ring.visible = false
+    if dash_streaks != null:
+        var local_dir := global_transform.basis.inverse() * dash_direction
+        dash_streaks.rotation.y = atan2(-local_dir.x, -local_dir.z)
+        dash_streaks.scale = Vector3(1.0, 1.0, 0.68)
+        dash_streaks.visible = true
+        if dash_streak_material != null:
+            dash_streak_material.albedo_color.a = 0.72
+            dash_streak_material.emission_energy_multiplier = 2.2
+        var streak_tween := create_tween()
+        streak_tween.set_parallel(true)
+        streak_tween.set_trans(Tween.TRANS_QUAD)
+        streak_tween.set_ease(Tween.EASE_OUT)
+        streak_tween.tween_property(dash_streaks, "scale", Vector3(1.20, 1.0, 1.34), 0.20)
+        if dash_streak_material != null:
+            streak_tween.tween_property(dash_streak_material, "albedo_color:a", 0.0, 0.30)
+        streak_tween.chain().tween_callback(func() -> void:
+            if dash_streaks != null and is_instance_valid(dash_streaks):
+                dash_streaks.visible = false
+        )
+    if dash_burst == null or dash_burst_material == null:
+        return
+    dash_burst.visible = true
+    dash_burst.scale = Vector3(0.72, 1.0, 0.72)
+    dash_burst_material.albedo_color.a = 0.58
+    dash_burst_material.emission_energy_multiplier = 1.9
+    var tween := create_tween()
+    tween.set_parallel(true)
+    tween.set_trans(Tween.TRANS_QUAD)
+    tween.set_ease(Tween.EASE_OUT)
+    tween.tween_property(dash_burst, "scale", Vector3(1.8, 1.0, 1.8), 0.22)
+    tween.tween_property(dash_burst_material, "albedo_color:a", 0.0, 0.22)
+    tween.tween_property(dash_burst_material, "emission_energy_multiplier", 0.5, 0.22)
+    tween.chain().tween_callback(func() -> void:
+        if dash_burst != null and is_instance_valid(dash_burst):
+            dash_burst.visible = false
+    )
 
 func _build_player_contact_shadow() -> void:
     # The survivor needs the same soft grounded 3D silhouette as the enemy
@@ -664,10 +1251,10 @@ func _build_player_contact_shadow() -> void:
 
 func _build_player_marker() -> void:
     player_marker_material = StandardMaterial3D.new()
-    player_marker_material.albedo_color = Color(0.05, 0.72, 1.0, 0.78)
+    player_marker_material.albedo_color = Color(hero_accent.r, hero_accent.g, hero_accent.b, 0.78)
     player_marker_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
     player_marker_material.emission_enabled = true
-    player_marker_material.emission = Color(0.025, 0.42, 0.72)
+    player_marker_material.emission = Color(hero_accent.r * 0.35, hero_accent.g * 0.35, hero_accent.b * 0.35)
     player_marker_material.emission_energy_multiplier = 1.9
     player_marker_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
@@ -783,19 +1370,7 @@ func _update_player_marker_pressure(target: DZEnemy) -> void:
     if pressured == player_marker_pressure:
         return
     player_marker_pressure = pressured
-    if pressured:
-        player_marker_material.albedo_color = Color(1.0, 0.52, 0.08, 0.92)
-        player_marker_material.emission = Color(0.90, 0.20, 0.015)
-        player_marker_material.emission_energy_multiplier = 2.65
-        player_marker_ring.scale = Vector3(1.10, 1.0, 1.10)
-    else:
-        player_marker_material.albedo_color = Color(0.05, 0.72, 1.0, 0.78)
-        player_marker_material.emission = Color(0.025, 0.42, 0.72)
-        player_marker_material.emission_energy_multiplier = 1.9
-        player_marker_ring.scale = Vector3.ONE
-    var locator := get_node_or_null("PlayerPressureLocator") as Node3D
-    if locator != null:
-        locator.visible = pressured
+    _refresh_player_marker_style()
 
 func _build_muzzle_flash() -> void:
     muzzle_flash = MeshInstance3D.new()
@@ -805,7 +1380,7 @@ func _build_muzzle_flash() -> void:
     flash_mesh.height = 0.21
     muzzle_flash.mesh = flash_mesh
     muzzle_flash.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    muzzle_flash.position = Vector3(0.33, 0.98, -0.90)
+    muzzle_flash.position = muzzle_local
     muzzle_flash.scale = Vector3(1.0, 0.70, 1.55)
     muzzle_flash.visible = false
 
@@ -947,6 +1522,7 @@ func _play_authored(name: String) -> void:
     authored_anim.play(name, 0.12)
 
 func _build_audio() -> void:
+    DZAudioMix.ensure_buses()
     shot_audio_voices.clear()
     for voice_index in range(3):
         var voice := AudioStreamPlayer3D.new()

@@ -56,9 +56,18 @@ func _initialize() -> void:
         quit(1)
         return
 
-    var mesh := first_visual.mesh as SphereMesh
-    if mesh == null or mesh.radial_segments > 12 or mesh.rings > 6:
-        push_error("XP orb geometry budget regressed")
+    var mesh := first_visual.mesh
+    if mesh == null or mesh.get_surface_count() == 0:
+        push_error("XP orb authored geometry budget regressed")
+        quit(1)
+        return
+    var tri_total := 0
+    for surf in range(mesh.get_surface_count()):
+        var arrays := mesh.surface_get_arrays(surf)
+        var indices = arrays[Mesh.ARRAY_INDEX]
+        tri_total += (indices.size() if indices != null else int(arrays[Mesh.ARRAY_VERTEX].size())) / 3
+    if tri_total > 1400:
+        push_error("XP orb authored geometry budget regressed: %d tris" % tri_total)
         quit(1)
         return
 

@@ -4,7 +4,7 @@ Single source of truth for the final path from green CI to Google Play rollout.
 
 ## Current Godot release scope
 
-The current Godot candidate contains one complete survival arena, 8 enemy archetypes including one three-phase boss, 6 weapon profiles/protocols, and 14 run upgrades. Store claims must stay within this verified scope until the runtime expands.
+The current Godot candidate contains four linked sectors, four named three-phase bosses, 8 enemy archetypes, four survivors, 6 weapon profiles/protocols, 20 standard run upgrades plus 3 forgeable evolutions, a three-upgrade field workshop and local JSON profile progression. Store claims must stay within this verified scope until the runtime expands.
 
 The Godot candidate currently contains no Ads, UMP, Play Billing, Play Games Services, In-App Review, analytics, account, cloud-save, or developer-operated backend integration.
 
@@ -20,7 +20,7 @@ These can be proven by repository CI/build tooling:
 - [x] Android 16 / target API 36 export contract.
 - [x] arm64-only Play release architecture contract.
 - [x] Ephemeral-keystore AAB verification workflow for package/signature/ABI evidence.
-- [x] Five-scene 1920×1080 real-runtime Play screenshot candidate workflow.
+- [x] Five-scene 1080×1920 portrait real-runtime Play screenshot candidate workflow.
 - [x] Authored Android launcher/adaptive icon set wired into the Play preset.
 - [x] Authored Store icon and 3D feature-graphic candidate workflow.
 - [x] Store listing copy aligned with current Godot runtime scope.

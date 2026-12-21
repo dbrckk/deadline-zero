@@ -51,8 +51,8 @@ func _run_capture() -> void:
 
     var width := image.get_width()
     var height := image.get_height()
-    if width <= height or width < 1280 or height < 720:
-        push_error("Upgrade Store capture must remain landscape and at least 1280x720, got %dx%d" % [width, height])
+    if width >= height or width < 720 or height < 1280:
+        push_error("Upgrade Store capture must be portrait and at least 720x1280, got %dx%d" % [width, height])
         quit(1)
         return
 

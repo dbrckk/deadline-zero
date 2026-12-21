@@ -42,11 +42,13 @@ func _init() -> void:
         ["_update_player_marker_pressure(_pressure_target(target))", "Pressure marker is not routed through safe threat validation"],
         ["distance_squared_to(target.global_position) <= 8.41", "Close-pressure threshold contract regressed"],
         ["TacticalRig", "Player tactical rig presentation is missing"],
-        ["TacticalBackplate", "Player backplate presentation is missing"],
-        ["TacticalShoulderL", "Player left shoulder presentation is missing"],
-        ["TacticalShoulderR", "Player right shoulder presentation is missing"],
-        ["TacticalCore", "Player tactical core presentation is missing"],
-        ["WeaponAccent", "Weapon accent presentation is missing"],
+        ["HeroKit", "Authored hero kit attachment is missing"],
+        ["DZAssetLibrary.hero_kit(hero_id)", "Hero kit no longer loads the authored GLB per hero"],
+        ["func _build_hero_kit", "Hero kit builder is missing"],
+        ["WeaponKit", "Per-loadout weapon silhouette kit is missing"],
+        ["func _build_weapon_kit", "Weapon kit builder is missing"],
+        ["DZAssetLibrary.weapon(weapon_profile)", "Player rifle no longer loads the authored weapon GLB"],
+        ["MuzzleSocket", "Authored weapon muzzle socket routing is missing"],
         ["_trigger_rifle_recoil()", "Rifle recoil presentation is not triggered"]
     ]
     for requirement in player_contract:

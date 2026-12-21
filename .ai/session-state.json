@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-18",
+  "updated_at": "2026-12-21",
   "repository": "dbrckk/deadline-zero",
-  "branch": "main",
+  "branch": "feat/zombie-waves-parity",
   "working_area": "Godot 4.7.2 native 3D",
   "completed": [
     {
@@ -196,9 +196,45 @@
       "status": "merged",
       "checks": "8/8 successful including real Godot 4.7.2 integration, 1280x720 render and Android runtime",
       "change": "Localized per-instance skinned zombie ballistic copper hit pulse around actual world-space swept contact with existing shared opaque materials and no extra draw calls"
+    },
+    {
+      "pr": null,
+      "status": "local branch (uncommitted PR)",
+      "checks": "64/64 local headless tests, 0 art-lint primitive violations, 720x1280 llvmpipe captures for 4 sectors + camp",
+      "change": "Production art/VFX/audio refonte: authored Blender GLB landmarks/arena kit/props/hero kits/weapons/enemy signatures/boss sigils/survivor armor, VisualTheme per-sector palette/lighting/fog/post, external floor/post-grade/hazard shaders, PBR Poly Haven concrete/container/road sets, 34 WAV 48kHz audio pack with Kenney CC0 samples, GeneralUser GS stems, sector ambiences and bus/limiter mix"
+    },
+    {
+      "pr": null,
+      "status": "local branch (no PR yet)",
+      "checks": "64/64 headless Godot tests, 0 art-lint primitive violations, evolution/rank probes pass, 720x1280 Home/Main captures reviewed",
+      "change": "Global improvement pass: camp layout/stats/settings/ambience/backdrop shader, 3 maxed-pair upgrade evolutions, derived sector rank S/A/B, DEPLOY NEXT result CTA, boss/surge preparation phase warnings, dead primitive builder cleanup in Main.gd"
+    },
+    {
+      "pr": null,
+      "status": "local branch (no PR yet)",
+      "checks": "64/64 headless Godot tests; WORKSHOP_PROBE_OK; HOME_WORKSHOP_PROBE_OK; art-lint 0; 720x1280 WORKSHOP tab capture reviewed",
+      "change": "Workshop meta pass: field workshop tab with 3 persistent scrap-bought upgrades (plating HP, ballistics damage, salvage scrap), sanitized profile workshop_levels, RunSession/Player propagation and salvage payout bonus"
+    },
+    {
+      "pr": null,
+      "status": "local branch (no PR yet)",
+      "checks": "64/64 headless Godot tests; OVERDRIVE_PROBE_OK; BRUTE_TELEGRAPH_PROBE_OK; BOSS_GHOST_PROBE_OK; LOW_HEALTH_PROBE_OK; ASSET_STACK_OK; 720x1280 captures reviewed",
+      "change": "Gameplay/gamefeel/visual polish: kill-chain overdrive, telegraphed brute ground pound, boss ghost health bar + phase notches, procedural floor containment seal, reduced-flash-safe low-health vignette"
+    },
+    {
+      "pr": null,
+      "status": "local branch (no PR yet)",
+      "checks": "64/64 headless Godot tests; DIRECTIONAL_DAMAGE_PROBE_OK; EVOLUTION_TOAST_PROBE_OK; 720x1280 captures reviewed",
+      "change": "Directional damage arc with source plumbing (players/enemies/projectiles/hazards) and evolution acquisition banner"
+    },
+    {
+      "pr": null,
+      "status": "local branch (no PR yet)",
+      "checks": "64/64 headless Godot tests; HERO_MASTERY_PROBE_OK; 720x1280 Home heroes capture reviewed",
+      "change": "Level-5 hero masteries with stat bonuses, effective camp card stats, briefing line and accent cue"
     }
   ],
-  "visual_qa": "Reviewed authentic first-playable and midrun-pressure Godot 1280x720 rendered screenshots from PR #413 CI. Six existing Blender-authored industrial GLB asset families now add real PBR geometry and licensed CC0 normal/packed ARM textures; scene remains readable but imported Quaternius characters are still stylized low poly and far from AAA certification. Physical Android Vulkan screenshot remains unverified. #414 adds low-cost per-skinned-zombie hit flash; no new physical screenshots.",
+  "visual_qa": "2026-12-20 production refonte reviewed on authentic 720x1280 Godot gl_compatibility llvmpipe renders (Main 4 sectors + Home camp): authored GLB environment/landmarks/errored fixed (diorama visible), per-sector warm/cold/green/indigo themes with fog/vignette/post grade, authored hero/weapon/enemy/boss silhouettes and armor overlays; remaining limitation: software Linux renderer, actors still read small in top-down phone frame, physical Android Vulkan capture unverified; audio measured -16.0 LUFS integrated / -3.8 dBTP for run and pressure music, SFX true-peak <= -1 dBFS.",
   "android_apk": {
     "source_pr": 395,
     "package": "com.deadlinezero.godot",
@@ -207,12 +243,14 @@
     "sha256": "5b86ffcb72814fa7a7805d31871d71049c11f6f66423a80ccacc2a7d2d0d913e",
     "physical_device_tested": false
   },
-  "verification": "PRs #424, #425, #426 merged after all eight CI checks each. Native Linux Godot scene rendering, Godot integration and Android emulator pipelines green; physical Android Mobile/Vulkan FPS, p95, touch and sustained thermal remain unverified.",
+  "verification": "Local branch feat/zombie-waves-parity: 64/64 headless Godot tests pass; probes HERO_MASTERY_PROBE_OK, DIRECTIONAL_DAMAGE_PROBE_OK, EVOLUTION_TOAST_PROBE_OK; 720x1280 captures reviewed (Home heroes mastered card, briefing mastery line, directional arc, evolution banner). Art-lint scratch probe unavailable; no 3D mesh nodes added by recent passes. Linux llvmpipe gl_compatibility only; physical Android Mobile/Vulkan QA remains unverified.",
   "next": [
-    "Inspect composite main after merges #425 #426 and run/confirm main CI if GitHub scheduled it",
+    "Push and open a PR for feat/zombie-waves-parity, then confirm CI on the combined branch",
     "Collect real-phone player-controlled Godot Mobile/Vulkan graphics, sustained FPS/p95, heat, UI touch and lifecycle QA using tools/android/godot_capture_physical_qa.sh",
-    "Prioritize truly licensed high-fidelity rigged survivor and enemy model/animation assets; current imported stylized characters remain below target quality despite richer authored arena and localized hits",
+    "Keep local render-suite runs sequential (shared Xvfb :97); raise rendered_frame_smoke_test timeout only in local harness if needed, not to mask real device perf",
     "Complete Play billing/refund, process-death, Play closed testing and release gates #14 #16 #17"
   ],
-  "in_progress": []
+  "in_progress": [
+    "feat/zombie-waves-parity: production art/audio refonte, global improvement pass, CODEX/abandon/pause polish, workshop meta pass, gameplay/gamefeel/visual polish, directional damage arc, evolution banner, hero level-5 masteries; no PR open; awaiting physical Android Vulkan QA"
+  ]
 }

@@ -99,6 +99,17 @@ func _init() -> void:
             quit(1)
             return
 
+    var base_director = director_script.new()
+    var biased_director = director_script.new()
+    biased_director.configure_stage({"enemy_bias": {"charger": 1.35}})
+    var bias_rng := RandomNumberGenerator.new()
+    base_director.choose_enemy(180.0, 7, bias_rng)
+    biased_director.choose_enemy(180.0, 7, bias_rng)
+    if float(biased_director._draw_weights.get("charger", 0.0)) <= float(base_director._draw_weights.get("charger", 0.0)):
+        push_error("Configured stage enemy bias did not amplify its target archetype")
+        quit(1)
+        return
+
     print("run_director_escalation_test: PASS")
     quit(0)
 

@@ -4,15 +4,20 @@ This file is the repository-side source of truth for the Google Play Data Safety
 
 ## Current Godot release candidate
 
-The current Godot runtime stores audio/settings state locally on-device and does not intentionally send gameplay records to a developer-operated backend.
+The current Godot runtime stores local game progress and preferences on the device. No gameplay record, profile, purchase, identifier, or diagnostic is intentionally sent to a developer-operated backend.
 
 No Google Mobile Ads, UMP, Play Billing, Play Games Services, In-App Review, analytics, attribution, account, cloud-save, or crash-reporting SDK is currently integrated into the Godot project or its Play AAB export configuration.
 
-The current Godot export preset requests no custom Android permissions. Re-check the final merged manifest before submission because engine/runtime templates may contribute platform permissions.
+The current Godot export preset requests only the normal VIBRATE permission for haptics; no dangerous Android permissions are requested. Re-check the final merged manifest before submission because engine/runtime templates may contribute platform permissions.
 
 ## App-owned data
 
-Current Godot-owned persistent state is limited to local settings such as master and SFX volume. Run progression is session-local in the current release candidate.
+Current Godot-owned persistent state is local game progress and settings written on-device:
+
+- `user://deadline-zero-profile.json`: scrap, cleared sectors, selected sector/hero/weapon, unlocked heroes and weapons, hero and weapon levels, workshop ranks, per-sector best runs, and `last_seen_unix`;
+- `user://deadline-zero-settings.cfg`: master/SFX/music volume, haptics, reduced flashes, camera shake and hit-stop preferences.
+
+This local game progress is stored only on the device and is not transmitted to the developer or any third party. Android backup is disabled for the Godot export preset (`user_data_backup/allow=false`), so uninstalling or clearing app data removes this state.
 
 No developer-operated account system or remote gameplay-profile service is present in the current Godot runtime.
 
@@ -52,7 +57,7 @@ If reintroduced, review prompting must remain non-blocking and the app must not 
 
 ## Release checklist
 
-- [ ] Inspect the exact Godot AAB merged manifest and dependencies before Play submission.
+- [ ] Inspect the exact Godot AAB merged manifest and dependencies before Play submission (see `tools/android/verify_play_aab.sh` output `merged-manifest.xml` and `permissions.txt`).
 - [ ] Confirm no network/data SDK was added since this contract was last reviewed.
 - [ ] Confirm Play Console Data Safety answers match the Godot AAB, not the legacy libGDX build.
 - [ ] Confirm the public privacy policy describes the same current data flows.

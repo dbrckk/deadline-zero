@@ -6,7 +6,7 @@ func _initialize() -> void:
 
     var required_project := [
         'config/name="Deadline: Zero"',
-        'window/handheld/orientation=4',
+        'window/handheld/orientation=5',
         'renderer/rendering_method="mobile"'
     ]
     for token in required_project:
@@ -35,6 +35,7 @@ func _initialize() -> void:
         'launcher_icons/adaptive_foreground_432x432="res://assets/ui/deadline_zero_adaptive_foreground.svg"',
         'launcher_icons/adaptive_background_432x432="res://assets/ui/deadline_zero_adaptive_background.svg"',
         'launcher_icons/adaptive_monochrome_432x432="res://assets/ui/deadline_zero_adaptive_monochrome.svg"',
+        'permissions/custom_permissions=PackedStringArray("android.permission.VIBRATE")',
         'user_data_backup/allow=false'
     ]
     for token in required_release:
