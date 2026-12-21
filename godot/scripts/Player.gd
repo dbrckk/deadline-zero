@@ -19,6 +19,8 @@ var weapon_mastery_title := ""
 var weapon_accent_base_emission := 1.85
 var hero_id := "rook"
 var hero_accent := Color(0.18, 0.90, 1.0)
+var hero_mastery_unlocked := false
+var hero_mastery_title := ""
 var weapon_tint := Color(0.18, 0.90, 1.0)
 var touch_move := Vector2.ZERO
 var fire_clock := 0.0
@@ -584,6 +586,8 @@ func configure_loadout(hero_choice: String, weapon_choice: String, hero_level: i
     medkit_heal_multiplier = 1.0
     dash_shock_damage = 0.0
     dash_shock_stun = 0.0
+    hero_mastery_unlocked = false
+    hero_mastery_title = ""
     weapon_mastery_unlocked = false
     weapon_mastery_title = ""
     _apply_weapon_profile_data(String(weapon["profile"]), DZWeaponProfiles.profile(String(weapon["profile"])))
@@ -605,6 +609,20 @@ func configure_loadout(hero_choice: String, weapon_choice: String, hero_level: i
         splash_radius_bonus += float(bonus.get("splash_radius_add", 0.0))
     var ballistics_rank := clampi(int(workshop.get("ballistics", 0)), 0, DZWorkshopCatalog.MAX_RANK)
     weapon_damage *= 1.0 + DZWorkshopCatalog.BALLISTICS_DAMAGE_PER_RANK * float(ballistics_rank)
+    if hero_level >= DZLoadoutCatalog.MAX_LEVEL and hero.has("mastery"):
+        hero_mastery_unlocked = true
+        var hero_mastery: Dictionary = hero.get("mastery", {})
+        hero_mastery_title = String(hero_mastery.get("title", ""))
+        var hero_bonus: Dictionary = hero_mastery.get("bonus", {})
+        max_health *= float(hero_bonus.get("max_health_mult", 1.0))
+        max_health += float(hero_bonus.get("max_health_add", 0.0))
+        health = max_health
+        move_speed *= float(hero_bonus.get("move_speed_mult", 1.0))
+        fire_interval *= float(hero_bonus.get("fire_interval_mult", 1.0))
+        weapon_damage *= float(hero_bonus.get("damage_mult", 1.0))
+        projectile_speed *= float(hero_bonus.get("projectile_speed_mult", 1.0))
+        dash_cooldown_multiplier *= float(hero_bonus.get("dash_cooldown_mult", 1.0))
+        hero_accent = hero_accent.lerp(Color(1.0, 0.84, 0.36), 0.28)
     health_changed.emit(health, max_health)
 
 func _combat_target() -> DZEnemy:

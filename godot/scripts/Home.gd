@@ -314,9 +314,22 @@ func _build_hero_cards() -> void:
         var title := String(data["title"]) + ("  ·  SELECTED" if selected else "")
         var detail := ""
         if unlocked:
+            var hero_level := int(hero_levels.get(hero_key, 0))
+            var trait_text := String(data.get("trait", "FIELD STANDARD"))
+            var workshop_levels: Dictionary = profile.get("workshop_levels", {})
+            var plating_rank := clampi(int(workshop_levels.get("plating", 0)), 0, DZWorkshopCatalog.MAX_RANK)
+            var effective_hp := float(data["max_health"]) * (1.0 + 0.08 * float(hero_level))
+            effective_hp += DZWorkshopCatalog.PLATING_HP_PER_RANK * float(plating_rank)
+            var effective_speed := float(data["move_speed"])
+            if hero_level >= DZLoadoutCatalog.MAX_LEVEL:
+                trait_text += "  ·  MASTERED"
+                var hero_bonus: Dictionary = (data.get("mastery", {}) as Dictionary).get("bonus", {})
+                effective_hp *= float(hero_bonus.get("max_health_mult", 1.0))
+                effective_hp += float(hero_bonus.get("max_health_add", 0.0))
+                effective_speed *= float(hero_bonus.get("move_speed_mult", 1.0))
             detail = "LV %d  ·  HP %d  ·  SPD %.1f\n%s" % [
-                int(hero_levels.get(hero_key, 0)), int(data["max_health"]),
-                float(data["move_speed"]), String(data.get("trait", "FIELD STANDARD"))
+                hero_level, int(round(effective_hp)),
+                effective_speed, trait_text
             ]
         else:
             detail = "LOCKED  ·  UNLOCK %d SCRAP" % int(data["unlock_cost"])
@@ -436,7 +449,7 @@ func _build_codex_cards() -> void:
     note_style.border_width_left = 3
     note.add_theme_stylebox_override("panel", note_style)
     var note_label := Label.new()
-    note_label.text = "FIELD NOTE\nReach LV 5 with any weapon, max both required upgrades, then take the glowing EVOLUTION card at the next level-up."
+    note_label.text = "FIELD NOTE\nReach LV 5 with any weapon, max both required upgrades, then take the glowing EVOLUTION card at the next level-up.\nReach LV 5 with a hero or weapon to unlock its permanent MASTERY bonus shown on cards and in the briefing."
     note_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     note_label.add_theme_font_size_override("font_size", 13)
     note_label.add_theme_color_override("font_color", Color(0.64, 0.82, 0.90))
@@ -721,9 +734,19 @@ func _refresh_briefing() -> void:
     )
     briefing_title.text = String(stage["title"])
     var selected_weapon_id := String(profile.get("selected_weapon", "vanguard"))
+    var selected_hero_id := String(profile.get("selected_hero", "rook"))
+    var hero_levels: Dictionary = profile.get("hero_levels", {})
     var weapon_levels: Dictionary = profile.get("weapon_levels", {})
+    var hero_mastery_suffix := "  //  MASTERED" if int(hero_levels.get(selected_hero_id, 0)) >= DZLoadoutCatalog.MAX_LEVEL else ""
     var mastery_suffix := "  //  MASTERED" if int(weapon_levels.get(selected_weapon_id, 0)) >= DZLoadoutCatalog.MAX_LEVEL else ""
-    briefing_body.text = "BOSS  %s  //  ETA %s  //  +%d SCRAP\nSECTOR TRAIT  %s\nTHREAT CAP  %d  //  DIFFICULTY  x%.2f\nLOADOUT  %s  //  %s%s" % [
+    var mastery_line := ""
+    if int(hero_levels.get(selected_hero_id, 0)) >= DZLoadoutCatalog.MAX_LEVEL:
+        var hero_mastery: Dictionary = hero.get("mastery", {})
+        mastery_line = "\nHERO MASTERY  %s — %s" % [
+            String(hero_mastery.get("title", "MASTERY")),
+            String(hero_mastery.get("detail", ""))
+        ]
+    briefing_body.text = "BOSS  %s  //  ETA %s  //  +%d SCRAP\nSECTOR TRAIT  %s\nTHREAT CAP  %d  //  DIFFICULTY  x%.2f\nLOADOUT  %s%s  //  %s%s%s" % [
         String(stage["boss_name"]),
         _time_text(float(stage["boss_at"])),
         int(stage["reward"]),
@@ -731,8 +754,10 @@ func _refresh_briefing() -> void:
         int(stage["max_enemies"]),
         float(stage["difficulty_multiplier"]),
         String(hero["title"]),
+        hero_mastery_suffix,
         String(weapon["title"]),
-        mastery_suffix
+        mastery_suffix,
+        mastery_line
     ]
 
 func _camp_stats_text() -> String:

@@ -224,3 +224,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 
 - [x] Dégâts directionnels : la source est transmise par les mêlées, charges, projectiles, hazards et slams (option `source_position` sur `take_damage`) ; un arc rouge à contour sombre et cœur clair apparaît du côté de l'attaquant, s'estompe en 0,5 s, respecte `reduced_flashes` et se vide à la fin de la run.
 - [x] Évolution : bannière centrée `EVOLUTION ONLINE // <nom>` avec le détail des effets pendant 1,6 s, son `level_up` dédié, masquée si le choix d'amélioration se rouvre ou au game over.
+
+- [x] Maîtrise de héros : atteindre le niveau 5 débloque une maîtrise nommée et un bonus réel appliqué au chargement — ROOK `FIELD COMMAND` (cadence +10 %, +20 PV max), VESPER `OVERCLOCKED TRIGGER` (cadence +8 %, vitesse projectile +12 %), ANVIL `SIEGE PLATFORM` (+14 % dégâts, +15 PV max), WRAITH `PHANTOM STEP` (recharge dash -25 %, vitesse +8 %) ; la carte camp affiche `MASTERED` avec PV/vitesse effectifs, le briefing la ligne `HERO MASTERY`, et l'accent du survivant se dore légèrement.

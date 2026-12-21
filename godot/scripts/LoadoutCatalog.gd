@@ -8,25 +8,33 @@ const HEROES := {
         "title": "ROOK", "max_health": 110.0, "move_speed": 6.2,
         "unlock_cost": 0, "accent": Color(0.18, 0.90, 1.0),
         "damage_mult": 1.0, "fire_interval_mult": 1.0,
-        "trait": "FIELD STANDARD"
+        "trait": "FIELD STANDARD",
+        "mastery": {"title": "FIELD COMMAND", "detail": "+10% fire rate, +20 max health",
+            "bonus": {"fire_interval_mult": 0.90, "max_health_add": 20.0}}
     },
     "vesper": {
         "title": "VESPER", "max_health": 90.0, "move_speed": 6.6,
         "unlock_cost": 180, "accent": Color(1.0, 0.62, 0.18),
         "damage_mult": 1.0, "fire_interval_mult": 0.94,
-        "trait": "FAST TRIGGER // +6% FIRE RATE"
+        "trait": "FAST TRIGGER // +6% FIRE RATE",
+        "mastery": {"title": "OVERCLOCKED TRIGGER", "detail": "+8% fire rate, +12% projectile speed",
+            "bonus": {"fire_interval_mult": 0.92, "projectile_speed_mult": 1.12}}
     },
     "anvil": {
         "title": "ANVIL", "max_health": 135.0, "move_speed": 5.7,
         "unlock_cost": 260, "accent": Color(0.92, 0.42, 0.20),
         "damage_mult": 1.12, "fire_interval_mult": 1.0,
-        "trait": "HEAVY ROUNDS // +12% DAMAGE"
+        "trait": "HEAVY ROUNDS // +12% DAMAGE",
+        "mastery": {"title": "SIEGE PLATFORM", "detail": "+14% damage, +15 max health",
+            "bonus": {"damage_mult": 1.14, "max_health_add": 15.0}}
     },
     "wraith": {
         "title": "WRAITH", "max_health": 78.0, "move_speed": 7.0,
         "unlock_cost": 340, "accent": Color(0.40, 1.0, 0.56),
         "damage_mult": 1.0, "fire_interval_mult": 0.90,
-        "trait": "QUICK DRAW // +10% FIRE RATE"
+        "trait": "QUICK DRAW // +10% FIRE RATE",
+        "mastery": {"title": "PHANTOM STEP", "detail": "Dash cooldown -25%, move speed +8%",
+            "bonus": {"dash_cooldown_mult": 0.75, "move_speed_mult": 1.08}}
     }
 }
 
