@@ -1,17 +1,14 @@
 # Change impact
 
-Base: d67717a467666b09cbaebeed7cfae2e17dacbbbd
-Head: 2577994772e8b82340291e8763c1a03ddbe70a2f
+Base: 016455ca2317566d0b8b4f2e2ee4e58ad45ddaf5
+Head: 26fe9ce5835b288772bcbddb9e6cbe35d4cb59f2
 
 ## Changed files
-- M docs/QUALITY_VOCABULARY.md
-- M godot/README.md
-- M godot/scripts/Hud.gd
-- M godot/scripts/Main.gd
+- M play/store/RELEASE_READINESS.md
+- M play/store/VISUAL_APPROVAL.md
 
 ## Affected areas
-- docs
-- godot
+- play
 
 ## Related test candidates
 - No direct filename-based test match detected.

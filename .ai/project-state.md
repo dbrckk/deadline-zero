@@ -46,20 +46,16 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-21T23:21:48Z
+Generated: 2026-12-21T23:26:47Z
 
 ### Git
 - Branch: `main`
-- Head: `2577994772e8`
-- Commit date: 2026-12-21T23:21:25Z
-- Commit: feat(upgrade): add one-per-run reroll to upgrade choices
+- Head: `26fe9ce5835b`
+- Commit date: 2026-12-21T23:26:11Z
+- Commit: docs(store): record reroll runtime screenshot approval
 - Tracked files: 1310
 
 ### Recently changed files
-- `docs/QUALITY_VOCABULARY.md`
-- `godot/README.md`
-- `godot/scripts/Hud.gd`
-- `godot/scripts/Main.gd`
 - `play/store/RELEASE_READINESS.md`
 - `play/store/VISUAL_APPROVAL.md`
 - `play/store/phone-screenshots/01-first-playable.png`
@@ -67,15 +63,10 @@ Generated: 2026-12-21T23:21:48Z
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `.github/workflows/build-industrial-kit.yml`
-- `godot/assets/generated/industrial/REACTOR_ASSET.md`
-- `godot/assets/generated/industrial/SHA256SUMS.txt`
-- `godot/assets/generated/industrial/dz_bulkhead_panel.glb`
-- `godot/assets/generated/industrial/dz_cargo_crate.glb`
-- `godot/assets/generated/industrial/dz_emergency_light_bar.glb`
-- `godot/assets/generated/industrial/dz_filtration_reactor.gltf`
-- `godot/assets/generated/industrial/dz_floor_grate.glb`
-- `godot/assets/generated/industrial/dz_floor_hatch.glb`
+- `docs/QUALITY_VOCABULARY.md`
+- `godot/README.md`
+- `godot/scripts/Hud.gd`
+- `godot/scripts/Main.gd`
 
 ### Project signals
 - `build.gradle`
