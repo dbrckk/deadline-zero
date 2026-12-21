@@ -32,7 +32,7 @@ gcloud firebase test android models list
 gcloud firebase test android models describe MODEL_ID
 ```
 
-The workflow builds the current Godot APK, records the selected device description, runs a landscape Robo smoke on real hardware, and uploads the matrix result JSON.
+The workflow builds the current Godot APK, records the selected device description, runs a portrait Robo smoke on real hardware, and uploads the matrix result JSON.
 
 Do not schedule this workflow automatically. Keeping it manual avoids accidental quota/billing consumption.
 
@@ -59,7 +59,7 @@ Use a small representative matrix rather than many redundant devices:
 | Baseline | older/mid-range physical Android in Firebase Test Lab | CPU/GPU pressure, memory, loading |
 | Current flagship | recent Pixel/Galaxy physical device | current API/rendering behavior |
 | Samsung flagship | Galaxy S-series through Remote Test Lab | One UI + common commercial hardware |
-| Foldable | Galaxy Z Fold/Flip through Remote Test Lab | unusual landscape/aspect behavior |
+| Foldable | Galaxy Z Fold/Flip through Remote Test Lab | unusual portrait/fold aspect behavior |
 | Tablet | Galaxy Tab through Remote Test Lab | large-screen HUD/readability |
 
 Exact Firebase model IDs change over time, so query the live catalog rather than hard-coding them.
