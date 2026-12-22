@@ -76,6 +76,32 @@ def build_hero(hero: str) -> None:
         g.append(hs.cylinder(f"RearVentGlow_{sx}", 0.014, 0.012,
                              (sx * 0.070, 0.112, 1.640), (math.pi / 2, 0.0, 0.0),
                              mat=glow, vertices=6, bevel=0.0))
+    # Hero-specific dedicated face plate / respirator sculpt.
+    if hero == "rook":
+        m.append(hs.box("FaceRespirator", (0.120, 0.060, 0.115), (0.0, -0.198, 1.575), mat=main, bevel=0.012))
+        m.append(hs.box("RespiratorBridge", (0.060, 0.050, 0.070), (0.0, -0.210, 1.660), mat=main, bevel=0.008))
+        for sx in (-1, 1):
+            m.append(hs.cylinder(f"TwinFilter_{sx}", 0.036, 0.070, (sx * 0.085, -0.215, 1.570),
+                                 (math.pi / 2, 0, 0), mat=main, vertices=10, bevel=0.005))
+            g.append(hs.box(f"FilterGlow_{sx}", (0.016, 0.012, 0.024), (sx * 0.085, -0.254, 1.570), mat=glow, bevel=0.003))
+    elif hero == "vesper":
+        m.append(hs.box("VisorBrowV2", (0.210, 0.070, 0.040), (0.0, -0.205, 1.705), mat=main, bevel=0.008))
+        m.append(hs.box("CheekFinL", (0.026, 0.110, 0.120), (0.132, -0.130, 1.630), mat=main, bevel=0.006,
+                        rot=(0, 0, math.radians(-8))))
+        m.append(hs.box("CheekFinR", (0.026, 0.110, 0.120), (-0.132, -0.130, 1.630), mat=main, bevel=0.006,
+                        rot=(0, 0, math.radians(8))))
+        g.append(hs.box("ChinGlow", (0.045, 0.016, 0.012), (0.0, -0.214, 1.565), mat=glow, bevel=0.003))
+    elif hero == "anvil":
+        m.append(hs.box("JawGrilleV2", (0.215, 0.080, 0.130), (0.0, -0.200, 1.585), mat=main, bevel=0.016))
+        for i in range(4):
+            m.append(hs.box(f"GrilleSlat_{i}", (0.030, 0.022, 0.085), (-0.075 + i * 0.050, -0.244, 1.585), mat=rubber, bevel=0.004))
+        g.append(hs.box("JawStatusV2", (0.030, 0.016, 0.014), (0.100, -0.240, 1.650), mat=glow, bevel=0.003))
+    elif hero == "wraith":
+        m.append(hs.box("MaskPlateV2", (0.170, 0.055, 0.230), (0.0, -0.195, 1.650), mat=main, bevel=0.014))
+        for sx in (-1, 1):
+            m.append(hs.cylinder(f"MaskFilter_{sx}", 0.044, 0.075, (sx * 0.060, -0.225, 1.575),
+                                 (math.pi / 2, 0, 0), mat=main, vertices=10, bevel=0.005))
+            g.append(hs.box(f"MaskEye_{sx}", (0.038, 0.016, 0.016), (sx * 0.050, -0.232, 1.705), mat=glow, bevel=0.003))
     obj = hs.join_objects(m + r + g, "V2Helmet")
     obj["dz_bone"] = "Head"
     obj["dz_bone_role"] = "rigid"

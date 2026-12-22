@@ -18,6 +18,7 @@ decimated to <= 22000 triangles.
 from __future__ import annotations
 import argparse
 import importlib
+import os
 import sys
 from pathlib import Path
 import bpy
@@ -28,6 +29,22 @@ PRESETS = {
     "vesper": {"gender": 0.0, "muscle": 0.46, "weight": 0.40, "height": 0.50, "proportions": 0.36},
     "anvil": {"gender": 1.0, "muscle": 0.84, "weight": 0.78, "height": 0.68, "proportions": 0.82},
     "wraith": {"gender": 0.0, "muscle": 0.56, "weight": 0.38, "height": 0.72, "proportions": 0.48},
+}
+# Dedicated face sculpt targets (nose/chin/cheek/head), loaded per hero so
+# the authored head base has a distinct face even under the v2 helmet.
+FACE_TARGETS = {
+    "rook": [("head/head-square.target.gz", 0.65), ("chin/chin-prominent-incr.target.gz", 0.55),
+             ("cheek/l-cheek-bones-incr.target.gz", 0.45), ("cheek/r-cheek-bones-incr.target.gz", 0.45),
+             ("nose/nose-hump-incr.target.gz", 0.35), ("forehead/forehead-temple-incr.target.gz", 0.35)],
+    "vesper": [("head/head-oval.target.gz", 0.65), ("chin/chin-width-decr.target.gz", 0.55),
+               ("chin/chin-cleft-incr.target.gz", 0.25), ("cheek/l-cheek-volume-incr.target.gz", 0.35),
+               ("cheek/r-cheek-volume-incr.target.gz", 0.35), ("nose/nose-scale-vert-incr.target.gz", 0.35)],
+    "anvil": [("head/head-rectangular.target.gz", 0.70), ("chin/chin-width-incr.target.gz", 0.60),
+              ("chin/chin-jaw-drop-incr.target.gz", 0.45), ("cheek/l-cheek-bones-incr.target.gz", 0.50),
+              ("cheek/r-cheek-bones-incr.target.gz", 0.50), ("nose/nose-width1-incr.target.gz", 0.35)],
+    "wraith": [("head/head-diamond.target.gz", 0.65), ("chin/chin-triangle.target.gz", 0.55),
+               ("cheek/l-cheek-bones-incr.target.gz", 0.50), ("cheek/r-cheek-bones-incr.target.gz", 0.50),
+               ("nose/nose-point-down.target.gz", 0.35), ("nose/nose-scale-depth-incr.target.gz", 0.30)],
 }
 BONE_MAP = {
     "pelvis": "Hips",
@@ -72,6 +89,7 @@ def main() -> None:
     HumanService = _service("mpfb.services.humanservice", "HumanService")
     HumanObjectProperties = _service("mpfb.entities.objectproperties", "HumanObjectProperties")
     TargetService = _service("mpfb.services.targetservice", "TargetService")
+    LocationService = _service("mpfb.services.locationservice", "LocationService")
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--hero", choices=sorted(PRESETS.keys()), default="rook")
@@ -83,6 +101,11 @@ def main() -> None:
     for key, value in preset.items():
         HumanObjectProperties.set_value(key, float(value), entity_reference=human)
     TargetService.reapply_macro_details(human)
+    targets_root = LocationService.get_mpfb_data("targets")
+    for target_path, weight in FACE_TARGETS[args.hero]:
+        full = os.path.join(targets_root, target_path)
+        if os.path.exists(full):
+            TargetService.load_target(human, full, weight=weight)
     rig = HumanService.add_builtin_rig(human, "game_engine")
 
     # Bake MPFB shape keys, then decimate while preserving vertex groups/weights.
