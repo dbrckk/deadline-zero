@@ -5,15 +5,6 @@
   "semantic": false,
   "note": "Dependencies are known symbol names lexically present inside the symbol's AST/source range.",
   "symbols": {
-    "DZAccessibility": {
-      "source": {
-        "file": "godot/scripts/Accessibility.gd",
-        "start": 1,
-        "end": 121
-      },
-      "symbol_dependencies": [],
-      "dependency_count": 0
-    },
     "DZEnemy": {
       "source": {
         "file": "godot/scripts/Enemy.gd",
@@ -8632,18 +8623,18 @@
       ],
       "dependency_count": 1
     },
-    "DZEnemyProjectile": {
+    "_ensure_home_audio_buses": {
       "source": {
-        "file": "godot/scripts/EnemyProjectile.gd",
-        "start": 1,
-        "end": 121
+        "file": "godot/scripts/Home.gd",
+        "start": 71,
+        "end": 191
       },
       "symbol_dependencies": [
         {
-          "symbol": "DZAccessibility",
+          "symbol": "DZAudioMix",
           "definitions": [
             {
-              "file": "godot/scripts/Accessibility.gd",
+              "file": "godot/scripts/AudioMix.gd",
               "line": 1,
               "kind": "class",
               "language": "gdscript"
@@ -8652,10 +8643,10 @@
           "relation": "class_like"
         },
         {
-          "symbol": "DZPlayer",
+          "symbol": "DZLocale",
           "definitions": [
             {
-              "file": "godot/scripts/Player.gd",
+              "file": "godot/scripts/Locale.gd",
               "line": 1,
               "kind": "class",
               "language": "gdscript"
@@ -8664,92 +8655,10 @@
           "relation": "class_like"
         },
         {
-          "symbol": "_build_visual",
+          "symbol": "DZSaveProfile",
           "definitions": [
             {
-              "file": "godot/scripts/EnemyProjectile.gd",
-              "line": 138,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_hit_target",
-          "definitions": [
-            {
-              "file": "godot/scripts/EnemyProjectile.gd",
-              "line": 52,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_physics_process",
-          "definitions": [
-            {
-              "file": "godot/scripts/EnemyProjectile.gd",
-              "line": 32,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_ready",
-          "definitions": [
-            {
-              "file": "godot/scripts/EnemyProjectile.gd",
-              "line": 28,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "configure",
-          "definitions": [
-            {
-              "file": "godot/scripts/EnemyProjectile.gd",
-              "line": 19,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "set_combat_enabled",
-          "definitions": [
-            {
-              "file": "godot/scripts/EnemyProjectile.gd",
-              "line": 47,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        }
-      ],
-      "dependency_count": 8
-    },
-    "_hit_target": {
-      "source": {
-        "file": "godot/scripts/EnemyProjectile.gd",
-        "start": 52,
-        "end": 172
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "DZAccessibility",
-          "definitions": [
-            {
-              "file": "godot/scripts/Accessibility.gd",
+              "file": "godot/scripts/SaveProfile.gd",
               "line": 1,
               "kind": "class",
               "language": "gdscript"
@@ -8758,57 +8667,11 @@
           "relation": "class_like"
         },
         {
-          "symbol": "DZPlayer",
+          "symbol": "_build",
           "definitions": [
             {
-              "file": "godot/scripts/Player.gd",
-              "line": 1,
-              "kind": "class",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "class_like"
-        },
-        {
-          "symbol": "_build_visual",
-          "definitions": [
-            {
-              "file": "godot/scripts/EnemyProjectile.gd",
-              "line": 138,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        }
-      ],
-      "dependency_count": 3
-    },
-    "_process": {
-      "source": {
-        "file": "godot/scripts/Main.gd",
-        "start": 228,
-        "end": 348
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "DZCombatFeel",
-          "definitions": [
-            {
-              "file": "godot/scripts/CombatFeel.gd",
-              "line": 1,
-              "kind": "class",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "class_like"
-        },
-        {
-          "symbol": "_camera_motion_look_ahead",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 356,
+              "file": "godot/scripts/Home.gd",
+              "line": 88,
               "kind": "function",
               "language": "gdscript"
             }
@@ -8816,11 +8679,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_camera_smooth_vector",
+          "symbol": "_notification",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 353,
+              "file": "godot/scripts/Home.gd",
+              "line": 82,
               "kind": "function",
               "language": "gdscript"
             }
@@ -8828,11 +8691,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_dismiss_onboarding_hint",
+          "symbol": "_process",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 493,
+              "file": "godot/scripts/Home.gd",
+              "line": 74,
               "kind": "function",
               "language": "gdscript"
             }
@@ -8840,11 +8703,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_emit_debug_perf_probe",
+          "symbol": "_select_tab",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 409,
+              "file": "godot/scripts/Home.gd",
+              "line": 1083,
               "kind": "function",
               "language": "gdscript"
             }
@@ -8852,11 +8715,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_has_active_boss",
+          "symbol": "_style_box",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 585,
+              "file": "godot/scripts/Home.gd",
+              "line": 1299,
               "kind": "function",
               "language": "gdscript"
             }
@@ -8864,11 +8727,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_record_debug_frame_interval_us",
+          "symbol": "_style_button",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 363,
+              "file": "godot/scripts/Home.gd",
+              "line": 1233,
               "kind": "function",
               "language": "gdscript"
             }
@@ -8876,35 +8739,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_sync_overdrive",
+          "symbol": "_toggle_settings",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 754,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_update_offscreen_threat_indicator",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 2098,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_update_world_alert_lighting",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 316,
+              "file": "godot/scripts/Home.gd",
+              "line": 933,
               "kind": "function",
               "language": "gdscript"
             }
@@ -8914,19 +8753,43 @@
       ],
       "dependency_count": 10
     },
-    "_update_world_alert_lighting": {
+    "_process": {
       "source": {
-        "file": "godot/scripts/Main.gd",
-        "start": 316,
-        "end": 436
+        "file": "godot/scripts/Home.gd",
+        "start": 74,
+        "end": 194
       },
       "symbol_dependencies": [
         {
-          "symbol": "_camera_motion_look_ahead",
+          "symbol": "DZLocale",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 356,
+              "file": "godot/scripts/Locale.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZSaveProfile",
+          "definitions": [
+            {
+              "file": "godot/scripts/SaveProfile.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "_build",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 88,
               "kind": "function",
               "language": "gdscript"
             }
@@ -8934,11 +8797,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_camera_smooth_vector",
+          "symbol": "_notification",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 353,
+              "file": "godot/scripts/Home.gd",
+              "line": 82,
               "kind": "function",
               "language": "gdscript"
             }
@@ -8946,11 +8809,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_debug_frame_pacing",
+          "symbol": "_select_tab",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 374,
+              "file": "godot/scripts/Home.gd",
+              "line": 1083,
               "kind": "function",
               "language": "gdscript"
             }
@@ -8958,11 +8821,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_emit_debug_perf_probe",
+          "symbol": "_style_box",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 409,
+              "file": "godot/scripts/Home.gd",
+              "line": 1299,
               "kind": "function",
               "language": "gdscript"
             }
@@ -8970,11 +8833,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_has_active_boss",
+          "symbol": "_style_button",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 585,
+              "file": "godot/scripts/Home.gd",
+              "line": 1233,
               "kind": "function",
               "language": "gdscript"
             }
@@ -8982,35 +8845,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_performance_snapshot",
+          "symbol": "_toggle_settings",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 393,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_physics_process",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 428,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_record_debug_frame_interval_us",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 363,
+              "file": "godot/scripts/Home.gd",
+              "line": 933,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9020,19 +8859,43 @@
       ],
       "dependency_count": 8
     },
-    "_camera_smooth_vector": {
+    "_notification": {
       "source": {
-        "file": "godot/scripts/Main.gd",
-        "start": 353,
-        "end": 473
+        "file": "godot/scripts/Home.gd",
+        "start": 82,
+        "end": 202
       },
       "symbol_dependencies": [
         {
-          "symbol": "_begin_victory_beat",
+          "symbol": "DZLocale",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 682,
+              "file": "godot/scripts/Locale.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZSaveProfile",
+          "definitions": [
+            {
+              "file": "godot/scripts/SaveProfile.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "_build",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 88,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9040,10 +8903,246 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_camera_motion_look_ahead",
+          "symbol": "_select_tab",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
+              "file": "godot/scripts/Home.gd",
+              "line": 1083,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_style_box",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 1299,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_style_button",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 1233,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_toggle_settings",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 933,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 7
+    },
+    "_build": {
+      "source": {
+        "file": "godot/scripts/Home.gd",
+        "start": 88,
+        "end": 208
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "DZLocale",
+          "definitions": [
+            {
+              "file": "godot/scripts/Locale.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "_build_diorama_panel",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 686,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_select_tab",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 1083,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_style_box",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 1299,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_style_button",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 1233,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_toggle_settings",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 933,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 6
+    },
+    "_refresh": {
+      "source": {
+        "file": "godot/scripts/Home.gd",
+        "start": 257,
+        "end": 377
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "DZLoadoutCatalog",
+          "definitions": [
+            {
+              "file": "godot/scripts/LoadoutCatalog.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZLocale",
+          "definitions": [
+            {
+              "file": "godot/scripts/Locale.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZStageCatalog",
+          "definitions": [
+            {
+              "file": "godot/scripts/StageCatalog.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZWorkshopCatalog",
+          "definitions": [
+            {
+              "file": "godot/scripts/WorkshopCatalog.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "_build_codex_cards",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 419,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_build_hero_cards",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 320,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_build_milestone_cards",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 592,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_build_stage_cards",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 283,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_build_weapon_cards",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
               "line": 356,
               "kind": "function",
               "language": "gdscript"
@@ -9052,11 +9151,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_debug_frame_pacing",
+          "symbol": "_build_workshop_cards",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 374,
+              "file": "godot/scripts/Home.gd",
+              "line": 386,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9064,11 +9163,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_emit_debug_perf_probe",
+          "symbol": "_choose_loadout",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 409,
+              "file": "godot/scripts/Home.gd",
+              "line": 1109,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9076,11 +9175,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_finish_run",
+          "symbol": "_make_card",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 1172,
+              "file": "godot/scripts/Home.gd",
+              "line": 1190,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9088,11 +9187,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_has_active_boss",
+          "symbol": "_refresh_cards",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 585,
+              "file": "godot/scripts/Home.gd",
+              "line": 264,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9100,11 +9199,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_performance_snapshot",
+          "symbol": "_refresh_controls",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 393,
+              "file": "godot/scripts/Home.gd",
+              "line": 565,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9112,11 +9211,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_physics_process",
+          "symbol": "_select_stage",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 428,
+              "file": "godot/scripts/Home.gd",
+              "line": 1090,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9124,59 +9223,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_record_debug_frame_interval_us",
+          "symbol": "_time_text",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 363,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_spawn_enemy",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 618,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_trigger_sector_surge",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 697,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_update_field_cache",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 812,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_update_music_pressure",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 571,
+              "file": "godot/scripts/Home.gd",
+              "line": 1314,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9184,21 +9235,81 @@
           "relation": "same_file"
         }
       ],
-      "dependency_count": 13
+      "dependency_count": 16
     },
-    "_camera_motion_look_ahead": {
+    "_refresh_cards": {
       "source": {
-        "file": "godot/scripts/Main.gd",
-        "start": 356,
-        "end": 476
+        "file": "godot/scripts/Home.gd",
+        "start": 264,
+        "end": 384
       },
       "symbol_dependencies": [
         {
-          "symbol": "_begin_victory_beat",
+          "symbol": "DZLoadoutCatalog",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 682,
+              "file": "godot/scripts/LoadoutCatalog.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZLocale",
+          "definitions": [
+            {
+              "file": "godot/scripts/Locale.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZStageCatalog",
+          "definitions": [
+            {
+              "file": "godot/scripts/StageCatalog.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZWeaponProfiles",
+          "definitions": [
+            {
+              "file": "godot/scripts/WeaponProfiles.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZWorkshopCatalog",
+          "definitions": [
+            {
+              "file": "godot/scripts/WorkshopCatalog.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "_build_codex_cards",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 419,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9206,11 +9317,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_debug_frame_pacing",
+          "symbol": "_build_hero_cards",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 374,
+              "file": "godot/scripts/Home.gd",
+              "line": 320,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9218,11 +9329,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_emit_debug_perf_probe",
+          "symbol": "_build_milestone_cards",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 409,
+              "file": "godot/scripts/Home.gd",
+              "line": 592,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9230,11 +9341,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_finish_run",
+          "symbol": "_build_stage_cards",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 1172,
+              "file": "godot/scripts/Home.gd",
+              "line": 283,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9242,11 +9353,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_has_active_boss",
+          "symbol": "_build_weapon_cards",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 585,
+              "file": "godot/scripts/Home.gd",
+              "line": 356,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9254,11 +9365,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_performance_snapshot",
+          "symbol": "_build_workshop_cards",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 393,
+              "file": "godot/scripts/Home.gd",
+              "line": 386,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9266,11 +9377,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_physics_process",
+          "symbol": "_choose_loadout",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 428,
+              "file": "godot/scripts/Home.gd",
+              "line": 1109,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9278,11 +9389,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_record_debug_frame_interval_us",
+          "symbol": "_make_card",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 363,
+              "file": "godot/scripts/Home.gd",
+              "line": 1190,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9290,11 +9401,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_spawn_enemy",
+          "symbol": "_select_stage",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 618,
+              "file": "godot/scripts/Home.gd",
+              "line": 1090,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9302,379 +9413,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "_trigger_sector_surge",
+          "symbol": "_time_text",
           "definitions": [
             {
-              "file": "godot/scripts/Main.gd",
-              "line": 697,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_update_field_cache",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 812,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_update_music_pressure",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 571,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        }
-      ],
-      "dependency_count": 12
-    },
-    "_record_debug_frame_interval_us": {
-      "source": {
-        "file": "godot/scripts/Main.gd",
-        "start": 363,
-        "end": 483
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "_begin_victory_beat",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 682,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_debug_frame_pacing",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 374,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_emit_debug_perf_probe",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 409,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_finish_run",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 1172,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_has_active_boss",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 585,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_performance_snapshot",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 393,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_physics_process",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 428,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_spawn_enemy",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 618,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_trigger_sector_surge",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 697,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_update_field_cache",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 812,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_update_music_pressure",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 571,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_wave_name",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 1320,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        }
-      ],
-      "dependency_count": 12
-    },
-    "_debug_frame_pacing": {
-      "source": {
-        "file": "godot/scripts/Main.gd",
-        "start": 374,
-        "end": 494
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "_begin_victory_beat",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 682,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_dismiss_onboarding_hint",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 493,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_emit_debug_perf_probe",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 409,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_finish_run",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 1172,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_has_active_boss",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 585,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_performance_snapshot",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 393,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_physics_process",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 428,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_play_ui_audio",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 2026,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_spawn_enemy",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 618,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_trigger_sector_surge",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 697,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_try_player_dash",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 485,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_update_field_cache",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 812,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_update_music_pressure",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 571,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_wave_name",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 1320,
-              "kind": "function",
-              "language": "gdscript"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "_wave_phase_text",
-          "definitions": [
-            {
-              "file": "godot/scripts/Main.gd",
-              "line": 1329,
+              "file": "godot/scripts/Home.gd",
+              "line": 1314,
               "kind": "function",
               "language": "gdscript"
             }
@@ -9683,6 +9426,456 @@
         }
       ],
       "dependency_count": 15
+    },
+    "_build_stage_cards": {
+      "source": {
+        "file": "godot/scripts/Home.gd",
+        "start": 283,
+        "end": 403
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "DZLoadoutCatalog",
+          "definitions": [
+            {
+              "file": "godot/scripts/LoadoutCatalog.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZLocale",
+          "definitions": [
+            {
+              "file": "godot/scripts/Locale.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZStageCatalog",
+          "definitions": [
+            {
+              "file": "godot/scripts/StageCatalog.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZWeaponProfiles",
+          "definitions": [
+            {
+              "file": "godot/scripts/WeaponProfiles.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZWorkshopCatalog",
+          "definitions": [
+            {
+              "file": "godot/scripts/WorkshopCatalog.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "_build_hero_cards",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 320,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_build_weapon_cards",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 356,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_build_workshop_cards",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 386,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_choose_loadout",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 1109,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_make_card",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 1190,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_select_stage",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 1090,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_time_text",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 1314,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 12
+    },
+    "_build_hero_cards": {
+      "source": {
+        "file": "godot/scripts/Home.gd",
+        "start": 320,
+        "end": 440
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "DZLoadoutCatalog",
+          "definitions": [
+            {
+              "file": "godot/scripts/LoadoutCatalog.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZLocale",
+          "definitions": [
+            {
+              "file": "godot/scripts/Locale.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZUpgradeCatalog",
+          "definitions": [
+            {
+              "file": "godot/scripts/UpgradeCatalog.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZWeaponProfiles",
+          "definitions": [
+            {
+              "file": "godot/scripts/WeaponProfiles.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZWorkshopCatalog",
+          "definitions": [
+            {
+              "file": "godot/scripts/WorkshopCatalog.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "_build_codex_cards",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 419,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_build_weapon_cards",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 356,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_build_workshop_cards",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 386,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_buy_workshop",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 1156,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_choose_loadout",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 1109,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_make_card",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 1190,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 11
+    },
+    "_build_weapon_cards": {
+      "source": {
+        "file": "godot/scripts/Home.gd",
+        "start": 356,
+        "end": 476
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "DZLoadoutCatalog",
+          "definitions": [
+            {
+              "file": "godot/scripts/LoadoutCatalog.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZLocale",
+          "definitions": [
+            {
+              "file": "godot/scripts/Locale.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZUpgradeCatalog",
+          "definitions": [
+            {
+              "file": "godot/scripts/UpgradeCatalog.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZWeaponProfiles",
+          "definitions": [
+            {
+              "file": "godot/scripts/WeaponProfiles.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "DZWorkshopCatalog",
+          "definitions": [
+            {
+              "file": "godot/scripts/WorkshopCatalog.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "_build_codex_cards",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 419,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_build_workshop_cards",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 386,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_buy_workshop",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 1156,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_choose_loadout",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 1109,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_make_card",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 1190,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_make_codex_card",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 532,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_style_box",
+          "definitions": [
+            {
+              "file": "godot/scripts/Home.gd",
+              "line": 1299,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 12
     }
   }
 }

@@ -3439,7 +3439,7 @@ func _mount_enemy_armor() -> void:
 func _update_enemy_armor_lod() -> void:
     if enemy_armor_pieces.is_empty() or target == null or not is_instance_valid(target):
         return
-    var lod_sq := 144.0 if DZPerformance.low_effects else 400.0
+    var lod_sq := 144.0 if DZPerformance.effects_reduced() else 400.0
     var visible_now := kind == "boss" or target.global_position.distance_squared_to(global_position) < lod_sq
     for piece in enemy_armor_pieces:
         if is_instance_valid(piece) and piece.visible != visible_now:
@@ -4234,7 +4234,7 @@ func _ready() -> void:
     var now := int(Time.get_unix_time_from_system())
     var idle_scrap := DZMetaProgression.grant_idle(profile, now)
     if idle_scrap > 0:
-        status_message = "OFFLINE SALVAGE +%d SCRAP" % idle_scrap
+        status_message = DZLocale.t("OFFLINE SALVAGE +%d SCRAP") % idle_scrap
         if not DZSaveProfile.save_profile(profile):
             status_message = DZLocale.t("SAVE FAILED")
     _ensure_home_audio_buses()
@@ -4248,7 +4248,7 @@ func _ready() -> void:
         for entry in (ready_milestones.get("unlocked", []) as Array):
             if entry is Dictionary:
                 ready_titles.append(String((entry as Dictionary).get("title", "")))
-        status_message = "MILESTONE UNLOCKED // %s  (+%d SCRAP)" % [" · ".join(ready_titles), int(ready_milestones.get("scrap", 0))]
+        status_message = DZLocale.t("MILESTONE UNLOCKED // %s  (+%d SCRAP)") % [" · ".join(ready_titles), int(ready_milestones.get("scrap", 0))]
         DZSaveProfile.save_profile(profile)
     _refresh()
 
@@ -4473,7 +4473,7 @@ func _build_stage_cards() -> void:
         var data := DZStageCatalog.stage(stage_key)
         var unlocked := DZStageCatalog.is_unlocked(stage_key, cleared)
         var selected := String(profile["selected_stage"]) == stage_key
-        var title := "%02d  ·  %s%s" % [index + 1, String(data["title"]), "  ·  SELECTED" if selected else ""]
+        var title := "%02d  ·  %s%s" % [index + 1, String(data["title"]), DZLocale.t("  ·  SELECTED") if selected else ""]
         var detail := ""
         if not unlocked:
             var previous_data := DZStageCatalog.stage(String(ordered[index - 1]))
@@ -4482,16 +4482,16 @@ func _build_stage_cards() -> void:
             var best_entry: Dictionary = best_runs.get(stage_key, {}) if best_runs.has(stage_key) else {}
             var best_time := float(best_entry.get("time_sec", 0.0)) if bool(best_entry.get("won", false)) else 0.0
             var rank := DZStageCatalog.clear_rank(stage_key, best_time)
-            detail = "CLEARED  ·  RANK %s  ·  BOSS ETA %s  ·  +%d SCRAP" % [
+            detail = DZLocale.t("CLEARED  ·  RANK %s  ·  BOSS ETA %s  ·  +%d SCRAP") % [
                 rank, _time_text(float(data["boss_at"])), int(data["reward"])
             ]
         else:
-            detail = "UNLOCKED  ·  BOSS ETA %s  ·  +%d SCRAP" % [_time_text(float(data["boss_at"])), int(data["reward"])]
+            detail = DZLocale.t("UNLOCKED  ·  BOSS ETA %s  ·  +%d SCRAP") % [_time_text(float(data["boss_at"])), int(data["reward"])]
         if unlocked and best_runs.has(stage_key) and best_runs[stage_key] is Dictionary:
             var best: Dictionary = best_runs[stage_key]
             var best_seconds := maxi(0, int(round(float(best.get("time_sec", 0.0)))))
             var best_qualifier := "CLEAR" if bool(best.get("won", false)) else "RUN"
-            detail += "\nBEST %s  %02d:%02d  ·  %d KILLS" % [
+            detail += DZLocale.t("\nBEST %s  %02d:%02d  ·  %d KILLS") % [
                 best_qualifier, best_seconds / 60, best_seconds % 60,
                 int(best.get("kills", 0))
             ]
@@ -4509,7 +4509,7 @@ func _build_hero_cards() -> void:
         var data := DZLoadoutCatalog.hero(hero_key)
         var unlocked := unlocked_heroes.has(hero_key)
         var selected := String(profile["selected_hero"]) == hero_key
-        var title := String(data["title"]) + ("  ·  SELECTED" if selected else "")
+        var title := String(data["title"]) + (DZLocale.t("  ·  SELECTED") if selected else "")
         var detail := ""
         if unlocked:
             var hero_level := int(hero_levels.get(hero_key, 0))
@@ -4530,7 +4530,7 @@ func _build_hero_cards() -> void:
                 effective_speed, trait_text
             ]
         else:
-            detail = "LOCKED  ·  UNLOCK %d SCRAP" % int(data["unlock_cost"])
+            detail = DZLocale.t("LOCKED  ·  UNLOCK %d SCRAP") % int(data["unlock_cost"])
         var accent: Color = data["accent"]
         var button := _make_card("%s\n%s" % [title, detail], accent, selected, not unlocked, 96.0)
         button.name = "HeroCard_%s" % hero_key
@@ -4545,7 +4545,7 @@ func _build_weapon_cards() -> void:
         var data := DZLoadoutCatalog.weapon(weapon_key)
         var unlocked := unlocked_weapons.has(weapon_key)
         var selected := String(profile["selected_weapon"]) == weapon_key
-        var title := String(data["title"]) + ("  ·  SELECTED" if selected else "")
+        var title := String(data["title"]) + (DZLocale.t("  ·  SELECTED") if selected else "")
         var detail := ""
         if unlocked:
             var weapon_level := int(weapon_levels.get(weapon_key, 0))
@@ -4559,7 +4559,7 @@ func _build_weapon_cards() -> void:
             else:
                 detail = "%s  ·  LV %d" % [String(data["affinity"]), weapon_level]
         else:
-            detail = "LOCKED  ·  UNLOCK %d SCRAP" % int(data["unlock_cost"])
+            detail = DZLocale.t("LOCKED  ·  UNLOCK %d SCRAP") % int(data["unlock_cost"])
         var weapon_data := DZWeaponProfiles.profile(String(data["profile"]))
         var accent: Color = weapon_data.get("tint", ACCENT_CYAN)
         var button := _make_card("%s\n%s" % [title, detail], accent, selected, not unlocked)
@@ -4588,9 +4588,9 @@ func _build_workshop_cards() -> void:
         var data := DZWorkshopCatalog.entry(id)
         var level := clampi(int(levels.get(id, 0)), 0, DZWorkshopCatalog.MAX_RANK)
         var card_title := "%s  ·  RANK %d/%d" % [String(data["title"]), level, DZWorkshopCatalog.MAX_RANK]
-        var cost_line := "MAX RANK"
+        var cost_line := DZLocale.t("MAX RANK")
         if level < DZWorkshopCatalog.MAX_RANK:
-            cost_line = "UPGRADE  ·  %d SCRAP" % DZWorkshopCatalog.cost(level)
+            cost_line = DZLocale.t("UPGRADE  ·  %d SCRAP") % DZWorkshopCatalog.cost(level)
         var detail := "%s\nCURRENT EFFECT  %s  ·  %s" % [
             String(data["detail"]), DZWorkshopCatalog.effect_text(id, level), cost_line
         ]
@@ -4833,7 +4833,7 @@ func _claim_milestones_and_save() -> bool:
         for entry in (result.get("unlocked", []) as Array):
             if entry is Dictionary:
                 titles.append(String((entry as Dictionary).get("title", "")))
-        status_message = "MILESTONE UNLOCKED // %s  (+%d SCRAP)" % [" · ".join(titles), int(result.get("scrap", 0))]
+        status_message = DZLocale.t("MILESTONE UNLOCKED // %s  (+%d SCRAP)") % [" · ".join(titles), int(result.get("scrap", 0))]
     return DZSaveProfile.save_profile(profile)
 
 func _refresh_threat_controls() -> void:
@@ -4844,7 +4844,7 @@ func _refresh_threat_controls() -> void:
     var tier := DZThreatTierCatalog.tier(threat_index)
     var unlocked := DZThreatTierCatalog.unlocked_index(profile, stage_id)
     var suffix := "" if unlocked > 0 else "  ·  CLEAR TO UNLOCK"
-    threat_button.text = "THREAT TIER  //  %s  ·  +%d%% SCRAP%s" % [
+    threat_button.text = DZLocale.t("THREAT TIER  //  %s  ·  +%d%% SCRAP%s") % [
         String(tier["title"]), int(round((float(tier["reward_mult"]) - 1.0) * 100.0)), suffix
     ]
     threat_button.add_theme_color_override("font_color", tier["accent"])
@@ -4854,7 +4854,7 @@ func _cycle_threat() -> void:
     var stage_id := String(profile.get("selected_stage", DZStageCatalog.first_id()))
     var unlocked := DZThreatTierCatalog.unlocked_index(profile, stage_id)
     if unlocked <= 0:
-        status_message = "CLEAR SECTOR TO UNLOCK VETERAN THREAT"
+        status_message = DZLocale.t("CLEAR SECTOR TO UNLOCK VETERAN THREAT")
         _refresh()
         return
     var current := DZThreatTierCatalog.selected_index(profile, stage_id)
@@ -4862,7 +4862,7 @@ func _cycle_threat() -> void:
     profile["selected_threat"] = next_index
     if _save_or_error():
         var tier := DZThreatTierCatalog.tier(next_index)
-        status_message = "THREAT TIER SET // %s  ·  +%d%% SCRAP" % [
+        status_message = DZLocale.t("THREAT TIER SET // %s  ·  +%d%% SCRAP") % [
             String(tier["title"]), int(round((float(tier["reward_mult"]) - 1.0) * 100.0))
         ]
     _refresh()
@@ -5281,7 +5281,7 @@ func _select_stage(stage_to_select: String) -> void:
         if index > 0:
             var previous_data := DZStageCatalog.stage(String(ordered[index - 1]))
             previous_title = String(previous_data["title"])
-        status_message = "LOCKED  ·  CLEAR %s FIRST" % previous_title
+        status_message = DZLocale.t("LOCKED  ·  CLEAR %s FIRST") % previous_title
         _refresh()
         return
     profile["selected_stage"] = stage_to_select
@@ -5307,7 +5307,7 @@ func _choose_loadout(kind: String, item_id: String) -> void:
         _refresh()
         return
     if not _claim_milestones_and_save():
-        status_message = "SAVE FAILED"
+        status_message = DZLocale.t("SAVE FAILED")
     elif status_message.begins_with("MILESTONE"):
         pass
     else:
@@ -5322,15 +5322,15 @@ func _upgrade_selected() -> void:
     var levels_key := "hero_levels" if is_hero else "weapon_levels"
     var levels: Dictionary = profile[levels_key]
     if int(levels.get(selected_id, 0)) >= DZLoadoutCatalog.MAX_LEVEL:
-        status_message = "MAX LEVEL"
+        status_message = DZLocale.t("MAX LEVEL")
         _refresh()
         return
     if not DZMetaProgression.buy_upgrade(profile, kind, selected_id):
-        status_message = "NOT ENOUGH SCRAP"
+        status_message = DZLocale.t("NOT ENOUGH SCRAP")
         _refresh()
         return
     if not _claim_milestones_and_save():
-        status_message = "SAVE FAILED"
+        status_message = DZLocale.t("SAVE FAILED")
     elif status_message.begins_with("MILESTONE"):
         pass
     else:
@@ -5342,23 +5342,23 @@ func _buy_workshop(id: String) -> void:
     var levels: Dictionary = profile.get("workshop_levels", {})
     var level := int(levels.get(id, 0))
     if level >= DZWorkshopCatalog.MAX_RANK:
-        status_message = "MAX RANK"
+        status_message = DZLocale.t("MAX RANK")
         _refresh()
         return
     if not DZMetaProgression.buy_workshop_upgrade(profile, id):
-        status_message = "NOT ENOUGH SCRAP"
+        status_message = DZLocale.t("NOT ENOUGH SCRAP")
         _refresh()
         return
     if not _claim_milestones_and_save():
-        status_message = "SAVE FAILED"
+        status_message = DZLocale.t("SAVE FAILED")
     elif not status_message.begins_with("MILESTONE"):
-        status_message = "WORKSHOP UPGRADED // %s" % String(DZWorkshopCatalog.entry(id).get("title", id))
+        status_message = DZLocale.t("WORKSHOP UPGRADED // %s") % String(DZWorkshopCatalog.entry(id).get("title", id))
     _refresh()
 
 func _deploy() -> void:
     profile["last_seen_unix"] = int(Time.get_unix_time_from_system())
     if not DZSaveProfile.save_profile(profile):
-        status_message = "SAVE FAILED"
+        status_message = DZLocale.t("SAVE FAILED")
         _refresh()
         return
     _play_camp_click()
@@ -5368,7 +5368,7 @@ func _deploy() -> void:
 func _save_or_error() -> bool:
     if DZSaveProfile.save_profile(profile):
         return true
-    status_message = "SAVE FAILED"
+    status_message = DZLocale.t("SAVE FAILED")
     return false
 
 func _make_card(text: String, accent: Color, selected: bool, locked: bool, min_height := 84.0) -> Button:
@@ -7341,7 +7341,7 @@ func _ready() -> void:
     flare_instance.material_override = flare_material
     add_child(flare_instance)
 
-    if DZPerformance.low_effects:
+    if DZPerformance.effects_reduced():
         return
     var sparks := GPUParticles3D.new()
     sparks.name = "ImpactSparks"
@@ -8088,6 +8088,21 @@ const FR_CATALOG := {
 	"LOCKED  ·  CLEAR %s FIRST": "VERROUILLÉ  ·  NETTOYER %s D'ABORD",
 	"UNLOCK %d SCRAP": "DÉBLOQUER %d FERRAILLE",
 	"BOSS NEUTRALIZED // SECTOR SECURED": "BOSS NEUTRALISÉ // SECTEUR SÉCURISÉ",
+	"  ·  SELECTED": "  ·  SÉLECTIONNÉ",
+	"CLEARED  ·  RANK %s  ·  BOSS ETA %s  ·  +%d SCRAP": "NETTOYÉ  ·  RANG %s  ·  BOSS DANS %s  ·  +%d FERRAILLE",
+	"UNLOCKED  ·  BOSS ETA %s  ·  +%d SCRAP": "DÉBLOQUÉ  ·  BOSS DANS %s  ·  +%d FERRAILLE",
+	"\nBEST %s  %02d:%02d  ·  %d KILLS": "\nMEILLEUR %s  %02d:%02d  ·  %d KILLS",
+	"LOCKED  ·  UNLOCK %d SCRAP": "VERROUILLÉ  ·  DÉBLOQUER %d FERRAILLE",
+	"MAX RANK": "RANG MAX",
+	"OFFLINE SALVAGE +%d SCRAP": "RÉCUPÉRATION HORS LIGNE +%d FERRAILLE",
+	"WORKSHOP UPGRADED // %s": "ATELIER AMÉLIORÉ // %s",
+	"CLEAR SECTOR TO UNLOCK VETERAN THREAT": "NETTOYER LE SECTEUR POUR DÉBLOQUER VÉTÉRAN",
+	"THREAT TIER  //  %s  ·  +%d%% SCRAP%s": "NIVEAU DE MENACE  //  %s  ·  +%d%% FERRAILLE%s",
+	"THREAT TIER SET // %s  ·  +%d%% SCRAP": "NIVEAU DE MENACE RÉGLÉ // %s  ·  +%d%% FERRAILLE",
+	"MILESTONE UNLOCKED // %s  (+%d SCRAP)": "JALON DÉBLOQUÉ // %s  (+%d FERRAILLE)",
+	"+%d MAX HP": "+%d PV MAX",
+	"+%d%% WEAPON DAMAGE": "+%d%% DÉGÂTS D'ARME",
+	"+%d%% SCRAP EARNED": "+%d%% FERRAILLE GAGNÉE",
 }
 
 static func set_language(value: String) -> void:
@@ -8134,6 +8149,10 @@ var upgrade_rerolls := 1
 var tutorial_seen := false
 var colorblind_safe := false
 var large_text := false
+var motes: GPUParticles3D
+var adaptive_frame_accum := 0.0
+var adaptive_frame_count := 0
+var adaptive_low_timer := 0.0
 var _large_text_applied := false
 var touch_id := -1
 var touch_origin := Vector2.ZERO
@@ -8342,6 +8361,8 @@ func _process(delta: float) -> void:
             debug_perf_probe_clock = DEBUG_PERF_PROBE_INTERVAL
             _emit_debug_perf_probe()
 
+    if not get_tree().paused:
+        _update_adaptive_quality(delta)
     alert_refresh_clock -= maxf(delta, 0.0)
     if alert_refresh_clock <= 0.0 and not game_over:
         alert_refresh_clock = ALERT_LIGHT_REFRESH_INTERVAL
@@ -8528,6 +8549,32 @@ func _emit_debug_perf_probe() -> void:
             float(snapshot["elapsed"])
         ]
     )
+
+func _update_adaptive_quality(delta: float) -> void:
+    if DZPerformance.low_effects or DZPerformance.auto_low_effects or game_over:
+        return
+    if delta > 0.5:
+        return
+    adaptive_frame_accum += maxf(delta, 0.0)
+    adaptive_frame_count += 1
+    if adaptive_frame_accum < 4.0:
+        return
+    var average := adaptive_frame_accum / float(maxi(adaptive_frame_count, 1))
+    adaptive_frame_accum = 0.0
+    adaptive_frame_count = 0
+    if average <= 1.0 / 42.0:
+        adaptive_low_timer = 0.0
+        return
+    adaptive_low_timer += 1.0
+    if adaptive_low_timer < 2.0:
+        return
+    DZPerformance.auto_low_effects = true
+    if motes != null:
+        motes.amount = 16
+    if post_grade != null:
+        post_grade.set_weather_scale(0.5)
+    if hud != null:
+        hud.show_evolution_toast("PERFORMANCE MODE", "AUTO-ENGAGED  //  EFFECTS REDUCED", "ADAPTIVE QUALITY")
 
 func _physics_process(delta: float) -> void:
     if game_over:
@@ -9523,7 +9570,8 @@ func _build_ambient_motes() -> void:
     var motes_kind := String(visual_theme.get("motes_kind", "dust"))
     var particles := GPUParticles3D.new()
     particles.name = "AmbientMotes"
-    particles.amount = 16 if DZPerformance.low_effects else 32
+    particles.amount = 16 if DZPerformance.effects_reduced() else 32
+    motes = particles
     particles.lifetime = 6.0
     particles.preprocess = 6.0
     particles.randomness = 0.34
@@ -10686,6 +10734,10 @@ class_name DZPerformance
 extends RefCounted
 
 static var low_effects := false
+static var auto_low_effects := false
+
+static func effects_reduced() -> bool:
+    return low_effects or auto_low_effects
 ```
 
 ## File: scripts/Player.gd
@@ -12337,6 +12389,7 @@ var _colorblind_safe := false
 var _low_health := 0.0
 var _overdrive := 0.0
 var _overdrive_target := 0.0
+var _weather_base := 0.30
 var reduced_flashes := false
 
 func _ready() -> void:
@@ -12361,9 +12414,8 @@ func configure(theme: Dictionary) -> void:
     material.set_shader_parameter("low_health", 0.0)
     material.set_shader_parameter("low_health_pulse", 0.0 if reduced_flashes else 1.0)
     material.set_shader_parameter("weather_mode", float(theme.get("weather_mode", 0.0)))
-    var weather_intensity := float(theme.get("weather_intensity", 0.30))
-    if DZPerformance.low_effects:
-        weather_intensity *= 0.5
+    _weather_base = float(theme.get("weather_intensity", 0.30))
+    var weather_intensity := _weather_base * (0.5 if DZPerformance.effects_reduced() else 1.0)
     material.set_shader_parameter("weather_intensity", weather_intensity)
     material.set_shader_parameter("weather_speed", float(theme.get("weather_speed", 0.5)))
     material.set_shader_parameter("weather_color", theme.get("motes_color", Color(0.62, 0.78, 0.88, 0.22)))
@@ -12373,6 +12425,10 @@ func configure(theme: Dictionary) -> void:
 
 func set_overdrive(active: bool) -> void:
     _overdrive_target = 1.0 if active else 0.0
+
+func set_weather_scale(scale: float) -> void:
+    if material != null:
+        material.set_shader_parameter("weather_intensity", _weather_base * clampf(scale, 0.0, 1.0))
 
 func set_reduced_flashes(enabled: bool) -> void:
     reduced_flashes = enabled
@@ -14151,9 +14207,9 @@ static func effect_text(id: String, rank: int) -> String:
     var clamped := clampi(rank, 0, MAX_RANK)
     match id:
         "plating":
-            return "+%d MAX HP" % int(PLATING_HP_PER_RANK * float(clamped))
+            return DZLocale.t("+%d MAX HP") % int(PLATING_HP_PER_RANK * float(clamped))
         "ballistics":
-            return "+%d%% WEAPON DAMAGE" % int(round(BALLISTICS_DAMAGE_PER_RANK * 100.0 * float(clamped)))
+            return DZLocale.t("+%d%% WEAPON DAMAGE") % int(round(BALLISTICS_DAMAGE_PER_RANK * 100.0 * float(clamped)))
         "salvage":
             return "+%d%% RUN SCRAP" % int(round(SALVAGE_SCRAP_PER_RANK * 100.0 * float(clamped)))
         _:

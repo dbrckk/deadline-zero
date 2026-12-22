@@ -2,11 +2,11 @@
 
 - Index mode: incremental
 - Files indexed: 605
-- Files reparsed this run: 5
-- Symbols: 3497
+- Files reparsed this run: 8
+- Symbols: 3499
 - Internal import edges: 830
-- Impacted files: 60
-- Selected tests: 36
+- Impacted files: 64
+- Selected tests: 34
 
 ## Languages
 - java: 422 files
@@ -14,7 +14,7 @@
 - python: 65 files
 
 ## Highest-density symbol files
-- godot/scripts/Main.gd: 91 symbols
+- godot/scripts/Main.gd: 92 symbols
 - core/src/main/java/com/deadlinezero/game/progression/Upgrade.java: 75 symbols
 - godot/scripts/Enemy.gd: 71 symbols
 - godot/scripts/Player.gd: 71 symbols

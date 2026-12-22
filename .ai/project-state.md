@@ -55,29 +55,32 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T16:45:25Z
+Generated: 2026-12-22T16:48:12Z
 
 ### Git
 - Branch: `main`
-- Head: `c47f1a764135`
-- Commit date: 2026-12-22T16:44:44Z
-- Commit: feat(gamefeel): add boss phase break burst and escalating kill-chain pitch
-- Tracked files: 1322
+- Head: `a63573552969`
+- Commit date: 2026-12-22T16:47:44Z
+- Commit: feat(performance): add adaptive runtime quality fallback
+- Tracked files: 1323
 
 ### Recently changed files
 - `docs/QUALITY_VOCABULARY.md`
-- `godot/scripts/Main.gd`
-- `godot/scripts/Accessibility.gd`
+- `godot/README.md`
 - `godot/scripts/Enemy.gd`
+- `godot/scripts/ImpactFx.gd`
+- `godot/scripts/Main.gd`
+- `godot/scripts/Performance.gd`
+- `godot/scripts/PostGrade.gd`
+- `play/store/RELEASE_NOTES.md`
+- `godot/scripts/Home.gd`
+- `godot/scripts/Locale.gd`
+- `godot/scripts/WorkshopCatalog.gd`
+- `play/store/LISTING_FR.md`
+- `play/store/README.md`
+- `godot/scripts/Accessibility.gd`
 - `godot/scripts/EnemyProjectile.gd`
 - `godot/scripts/SectorHazard.gd`
-- `play/store/phone-screenshots/01-first-playable.png`
-- `play/store/phone-screenshots/02-midrun-pressure.png`
-- `play/store/phone-screenshots/03-boss-encounter.png`
-- `play/store/phone-screenshots/04-upgrade-choice.png`
-- `play/store/phone-screenshots/05-run-end.png`
-- `godot/shaders/floor_arena.gdshader`
-- `godot/shaders/post_grade.gdshader`
 
 ### Project signals
 - `build.gradle`

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_by": "dbrckk/repo-brain",
-  "base": "df9a600637005af78cc27a64d916da1bebf590d1",
-  "head": "c47f1a764135e7bd5c61501dc23dac1866780080",
+  "base": "c47f1a764135e7bd5c61501dc23dac1866780080",
+  "head": "a63573552969c47c0c729f64ffa6687968af40ca",
   "index_mode": "incremental",
   "changed_files": [
     {
@@ -10,15 +10,23 @@
       "status": "M"
     },
     {
-      "path": "godot/scripts/Accessibility.gd",
-      "status": "A"
+      "path": "godot/README.md",
+      "status": "M"
     },
     {
       "path": "godot/scripts/Enemy.gd",
       "status": "M"
     },
     {
-      "path": "godot/scripts/EnemyProjectile.gd",
+      "path": "godot/scripts/Home.gd",
+      "status": "M"
+    },
+    {
+      "path": "godot/scripts/ImpactFx.gd",
+      "status": "M"
+    },
+    {
+      "path": "godot/scripts/Locale.gd",
       "status": "M"
     },
     {
@@ -26,36 +34,39 @@
       "status": "M"
     },
     {
-      "path": "godot/scripts/SectorHazard.gd",
+      "path": "godot/scripts/Performance.gd",
       "status": "M"
     },
     {
-      "path": "play/store/phone-screenshots/01-first-playable.png",
+      "path": "godot/scripts/PostGrade.gd",
       "status": "M"
     },
     {
-      "path": "play/store/phone-screenshots/02-midrun-pressure.png",
+      "path": "godot/scripts/WorkshopCatalog.gd",
       "status": "M"
     },
     {
-      "path": "play/store/phone-screenshots/03-boss-encounter.png",
+      "path": "play/store/LISTING_FR.md",
+      "status": "A"
+    },
+    {
+      "path": "play/store/README.md",
       "status": "M"
     },
     {
-      "path": "play/store/phone-screenshots/04-upgrade-choice.png",
-      "status": "M"
-    },
-    {
-      "path": "play/store/phone-screenshots/05-run-end.png",
+      "path": "play/store/RELEASE_NOTES.md",
       "status": "M"
     }
   ],
   "changed_source_files": [
-    "godot/scripts/Accessibility.gd",
     "godot/scripts/Enemy.gd",
-    "godot/scripts/EnemyProjectile.gd",
+    "godot/scripts/Home.gd",
+    "godot/scripts/ImpactFx.gd",
+    "godot/scripts/Locale.gd",
     "godot/scripts/Main.gd",
-    "godot/scripts/SectorHazard.gd"
+    "godot/scripts/Performance.gd",
+    "godot/scripts/PostGrade.gd",
+    "godot/scripts/WorkshopCatalog.gd"
   ],
   "impacted_files": [
     "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java",
@@ -64,6 +75,7 @@
     "core/src/main/java/com/deadlinezero/game/ai/EnemyPatternCatalog.java",
     "core/src/main/java/com/deadlinezero/game/ai/LeaperRegistry.java",
     "core/src/main/java/com/deadlinezero/game/ai/LeaperRuntime.java",
+    "core/src/main/java/com/deadlinezero/game/config/Localization.java",
     "core/src/main/java/com/deadlinezero/game/fx/DeathFx.java",
     "core/src/main/java/com/deadlinezero/game/progression/CombatProtocolState.java",
     "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java",
@@ -113,11 +125,14 @@
     "core/src/test/java/com/deadlinezero/game/world/EndgameWaveCompositionRulesTest.java",
     "core/src/test/java/com/deadlinezero/game/world/SpatialHashTest.java",
     "core/src/test/java/com/deadlinezero/game/world/WaveDirectorTest.java",
-    "godot/scripts/Accessibility.gd",
     "godot/scripts/Enemy.gd",
-    "godot/scripts/EnemyProjectile.gd",
+    "godot/scripts/Home.gd",
+    "godot/scripts/ImpactFx.gd",
+    "godot/scripts/Locale.gd",
     "godot/scripts/Main.gd",
-    "godot/scripts/SectorHazard.gd"
+    "godot/scripts/Performance.gd",
+    "godot/scripts/PostGrade.gd",
+    "godot/scripts/WorkshopCatalog.gd"
   ],
   "impacted_symbols": [
     {
@@ -730,6 +745,36 @@
       "name": "consumeImpact",
       "kind": "symbol",
       "file": "core/src/main/java/com/deadlinezero/game/ai/LeaperRuntime.java",
+      "line": 51
+    },
+    {
+      "name": "Localization",
+      "kind": "class",
+      "file": "core/src/main/java/com/deadlinezero/game/config/Localization.java",
+      "line": 14
+    },
+    {
+      "name": "loadEnglish",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/config/Localization.java",
+      "line": 20
+    },
+    {
+      "name": "text",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/config/Localization.java",
+      "line": 28
+    },
+    {
+      "name": "format",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/config/Localization.java",
+      "line": 37
+    },
+    {
+      "name": "sanitizeForBitmapFont",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/config/Localization.java",
       "line": 51
     },
     {
@@ -1889,36 +1934,6 @@
       "kind": "symbol",
       "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
       "line": 67
-    },
-    {
-      "name": "renderCombat",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 72
-    },
-    {
-      "name": "render",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 100
-    },
-    {
-      "name": "render",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 105
-    },
-    {
-      "name": "nearestEnemy",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 109
-    },
-    {
-      "name": "fallbackAim",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 120
     }
   ],
   "selected_tests": [
@@ -1929,9 +1944,6 @@
     "core/src/test/java/com/deadlinezero/game/ai/EnemyVariantBalanceTest.java",
     "core/src/test/java/com/deadlinezero/game/ai/LeaperRegistryTest.java",
     "core/src/test/java/com/deadlinezero/game/ai/LeaperRuntimeTest.java",
-    "core/src/test/java/com/deadlinezero/game/config/AccessibilityColorVisionTest.java",
-    "core/src/test/java/com/deadlinezero/game/config/AccessibilityReleaseContractTest.java",
-    "core/src/test/java/com/deadlinezero/game/config/AccessibilitySettingsTest.java",
     "core/src/test/java/com/deadlinezero/game/entities/EnemyBiomeElementResistanceTest.java",
     "core/src/test/java/com/deadlinezero/game/entities/EnemyBiomeTacticsTest.java",
     "core/src/test/java/com/deadlinezero/game/entities/EnemyChargeImpactTest.java",
@@ -1941,6 +1953,7 @@
     "core/src/test/java/com/deadlinezero/game/entities/EnemySpecialistTest.java",
     "core/src/test/java/com/deadlinezero/game/entities/EnemyTacticsTest.java",
     "core/src/test/java/com/deadlinezero/game/entities/EnemyVariantTest.java",
+    "core/src/test/java/com/deadlinezero/game/perf/PerformanceTelemetryTest.java",
     "core/src/test/java/com/deadlinezero/game/progression/CombatProtocolStateTest.java",
     "core/src/test/java/com/deadlinezero/game/screen/GameScreenBossSummonRosterTest.java",
     "core/src/test/java/com/deadlinezero/game/visual/ActorMaterialProfileTest.java",
