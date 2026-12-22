@@ -5,8 +5,8 @@
 - Files reparsed this run: 1
 - Symbols: 3496
 - Internal import edges: 830
-- Impacted files: 1
-- Selected tests: 0
+- Impacted files: 9
+- Selected tests: 2
 
 ## Languages
 - java: 422 files
@@ -44,7 +44,7 @@
 ## ast-grep enrichment
 - ast-grep outline: available
 - AST index mode: incremental
-- AST files reparsed this run: 1
+- AST files reparsed this run: 0
 - outline files retained: 490
 - top-level items retained: 3398
 - direct members retained: 3472

@@ -5,229 +5,398 @@
   "semantic": false,
   "note": "Dependencies are known symbol names lexically present inside the symbol's AST/source range.",
   "symbols": {
-    "read_joints": {
+    "DZEnemyProjectile": {
       "source": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "start": 28,
-        "end": 41
+        "file": "godot/scripts/EnemyProjectile.gd",
+        "start": 1,
+        "end": 121
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "DZPlayer",
+          "definitions": [
+            {
+              "file": "godot/scripts/Player.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "_build_visual",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 122,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_hit_target",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 51,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_physics_process",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 31,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_ready",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 27,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "configure",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 18,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "set_combat_enabled",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 46,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 7
+    },
+    "configure": {
+      "source": {
+        "file": "godot/scripts/EnemyProjectile.gd",
+        "start": 18,
+        "end": 138
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "DZPlayer",
+          "definitions": [
+            {
+              "file": "godot/scripts/Player.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "_build_visual",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 122,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_hit_target",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 51,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_physics_process",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 31,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_ready",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 27,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "set_combat_enabled",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 46,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 6
+    },
+    "_ready": {
+      "source": {
+        "file": "godot/scripts/EnemyProjectile.gd",
+        "start": 27,
+        "end": 147
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "DZPlayer",
+          "definitions": [
+            {
+              "file": "godot/scripts/Player.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "_build_visual",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 122,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_hit_target",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 51,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_physics_process",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 31,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "set_combat_enabled",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 46,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 5
+    },
+    "_physics_process": {
+      "source": {
+        "file": "godot/scripts/EnemyProjectile.gd",
+        "start": 31,
+        "end": 151
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "DZPlayer",
+          "definitions": [
+            {
+              "file": "godot/scripts/Player.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "_build_visual",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 122,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_hit_target",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 51,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "set_combat_enabled",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 46,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 4
+    },
+    "set_combat_enabled": {
+      "source": {
+        "file": "godot/scripts/EnemyProjectile.gd",
+        "start": 46,
+        "end": 166
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "DZPlayer",
+          "definitions": [
+            {
+              "file": "godot/scripts/Player.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "_build_visual",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 122,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_hit_target",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 51,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 3
+    },
+    "_hit_target": {
+      "source": {
+        "file": "godot/scripts/EnemyProjectile.gd",
+        "start": 51,
+        "end": 171
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "DZPlayer",
+          "definitions": [
+            {
+              "file": "godot/scripts/Player.gd",
+              "line": 1,
+              "kind": "class",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "_build_visual",
+          "definitions": [
+            {
+              "file": "godot/scripts/EnemyProjectile.gd",
+              "line": 122,
+              "kind": "function",
+              "language": "gdscript"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 2
+    },
+    "_build_visual": {
+      "source": {
+        "file": "godot/scripts/EnemyProjectile.gd",
+        "start": 122,
+        "end": 242
       },
       "symbol_dependencies": [],
       "dependency_count": 0
-    },
-    "mats": {
-      "source": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "start": 44,
-        "end": 51
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "material",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 15,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        }
-      ],
-      "dependency_count": 1
-    },
-    "box": {
-      "source": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "start": 54,
-        "end": 55
-      },
-      "symbol_dependencies": [],
-      "dependency_count": 0
-    },
-    "cyl": {
-      "source": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "start": 58,
-        "end": 62
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "cylinder",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 63,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        }
-      ],
-      "dependency_count": 1
-    },
-    "bolt": {
-      "source": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "start": 65,
-        "end": 66
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "cyl",
-          "definitions": [
-            {
-              "file": "tools/blender/build_enemy_armor.py",
-              "line": 58,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        }
-      ],
-      "dependency_count": 1
-    },
-    "finish": {
-      "source": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "start": 69,
-        "end": 73
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "join_objects",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 148,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        }
-      ],
-      "dependency_count": 1
-    },
-    "build_kit": {
-      "source": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "start": 76,
-        "end": 192
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "bolt",
-          "definitions": [
-            {
-              "file": "tools/blender/build_enemy_armor.py",
-              "line": 65,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "box",
-          "definitions": [
-            {
-              "file": "tools/blender/build_enemy_armor.py",
-              "line": 54,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "cyl",
-          "definitions": [
-            {
-              "file": "tools/blender/build_enemy_armor.py",
-              "line": 58,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "export_glb",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 168,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "finish",
-          "definitions": [
-            {
-              "file": "tools/blender/build_enemy_armor.py",
-              "line": 69,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "mats",
-          "definitions": [
-            {
-              "file": "tools/blender/build_enemy_armor.py",
-              "line": 44,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "read_joints",
-          "definitions": [
-            {
-              "file": "tools/blender/build_enemy_armor.py",
-              "line": 28,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "reset_scene",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 11,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "tri_budget",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 160,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        }
-      ],
-      "dependency_count": 9
     }
   }
 }

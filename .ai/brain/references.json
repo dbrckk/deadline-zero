@@ -5,1444 +5,982 @@
   "semantic": false,
   "note": "Occurrences are lexical word matches; verify source/LSP/compiler data before relying on them.",
   "symbols": {
-    "read_joints": {
+    "DZEnemyProjectile": {
       "definition": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "line": 28,
-        "kind": "function",
-        "language": "python"
+        "file": "godot/scripts/EnemyProjectile.gd",
+        "line": 1,
+        "kind": "class",
+        "language": "gdscript"
       },
       "occurrences": [
         {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 28,
-          "preview": "def read_joints(path: Path) -> dict:",
+          "file": "godot/scripts/Enemy.gd",
+          "line": 656,
+          "preview": "var shot := DZEnemyProjectile.new()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/EnemyProjectile.gd",
+          "line": 1,
+          "preview": "class_name DZEnemyProjectile",
           "definition_candidate": true
         },
         {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 77,
-          "preview": "j = read_joints(src)",
+          "file": "godot/scripts/Main.gd",
+          "line": 1264,
+          "preview": "var hostile := node as DZEnemyProjectile",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 137,
+          "preview": "var shot := hostile_projectiles[0] as DZEnemyProjectile",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 149,
+          "preview": "var dodge_shot := DZEnemyProjectile.new()",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 5
+    },
+    "configure": {
+      "definition": {
+        "file": "godot/scripts/EnemyProjectile.gd",
+        "line": 18,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+          "line": 147,
+          "preview": "if (!cloud.available()) return t(\"cloud.configure\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+          "line": 302,
+          "preview": "if (!cloud.available()) return t(\"cloud.configure\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 88,
+          "preview": "func configure(enemy_kind: String, difficulty: float, chase_target: Node3D, variant_id := \"\", threat_level := 0) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 659,
+          "preview": "shot.configure(attack_target_position, target, contact_damage * 0.88)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/EnemyProjectile.gd",
+          "line": 19,
+          "preview": "func configure(target_position: Vector3, chase_target: Node3D, amount: float, speed := 8.6) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 630,
+          "preview": "enemy.configure(kind, difficulty, player, stage_id, DZRunSession.threat_level if DZRunSession.active else 0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1386,
+          "preview": "post_grade.configure(visual_theme)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/PostGrade.gd",
+          "line": 26,
+          "preview": "func configure(theme: Dictionary) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/arc_chain_link_fx_test.gd",
+          "line": 80,
+          "preview": "primary.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/arc_chain_link_fx_test.gd",
+          "line": 85,
+          "preview": "chained_a.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/arc_chain_link_fx_test.gd",
+          "line": 90,
+          "preview": "chained_b.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/arc_chain_link_fx_test.gd",
+          "line": 96,
+          "preview": "far_enemy.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/archetype_roster_render_test.gd",
+          "line": 47,
+          "preview": "enemy.configure(KINDS[index], 1.0, main.player)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/attack_facing_lock_test.gd",
+          "line": 16,
+          "preview": "enemy.configure(kind, 1.0, player)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/attack_facing_lock_test.gd",
+          "line": 66,
+          "preview": "overlap.configure(\"elite\", 1.0, player)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/attack_facing_lock_test.gd",
+          "line": 81,
+          "preview": "runner_turn.configure(\"runner\", 1.0, player)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/attack_facing_lock_test.gd",
+          "line": 85,
+          "preview": "boss_turn.configure(\"boss\", 1.0, player)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/attack_lane_gradient_test.gd",
+          "line": 20,
+          "preview": "charger.configure(\"charger\", 1.0, survivor)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/attack_lane_gradient_test.gd",
+          "line": 30,
+          "preview": "harrier.configure(\"harrier\", 1.0, survivor)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_gait_sync_test.gd",
+          "line": 60,
+          "preview": "enemy.configure(kind, 1.0, survivor)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/boss_phase_runtime_test.gd",
+          "line": 14,
+          "preview": "boss.configure(\"boss\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/boss_phase_runtime_test.gd",
+          "line": 112,
+          "preview": "variant_boss.configure(\"boss\", 1.0, target, String(variant_id))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/burn_status_fx_test.gd",
+          "line": 21,
+          "preview": "ordinary.configure(\"shambler\", 1.0, player)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/burn_status_fx_test.gd",
+          "line": 27,
+          "preview": "elite.configure(\"elite\", 1.0, player)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/burn_status_fx_test.gd",
+          "line": 127,
+          "preview": "third.configure(\"shambler\", 1.0, player)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/cryo_status_fx_test.gd",
+          "line": 21,
+          "preview": "first_enemy.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/cryo_status_fx_test.gd",
+          "line": 26,
+          "preview": "second_enemy.configure(\"elite\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/cryo_status_fx_test.gd",
+          "line": 114,
+          "preview": "third.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/elemental_protocols_render_test.gd",
+          "line": 42,
+          "preview": "enemy.configure(String(entry[\"kind\"]), 1.0, scene.player)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/enemy_hit_reaction_test.gd",
+          "line": 34,
+          "preview": "first.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/enemy_hit_reaction_test.gd",
+          "line": 38,
+          "preview": "second.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/inferno_blast_wave_test.gd",
+          "line": 103,
+          "preview": "primary.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/inferno_blast_wave_test.gd",
+          "line": 108,
+          "preview": "secondary.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/inferno_blast_wave_test.gd",
+          "line": 113,
+          "preview": "distant.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/multihit_silhouette_stability_test.gd",
+          "line": 19,
+          "preview": "enemy.configure(kind, 1.0, survivor)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 21,
+          "preview": "charger.configure(\"charger\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 31,
+          "preview": "harrier.configure(\"harrier\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 41,
+          "preview": "regenerator.configure(\"regenerator\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 100,
+          "preview": "dodge_charger.configure(\"charger\", 1.0, dodge_target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 121,
+          "preview": "shooter.configure(\"harrier\", 1.0, harrier_target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 152,
+          "preview": "dodge_shot.configure(harrier_dodge_target.global_position, harrier_dodge_target, 10.0, 8.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 162,
+          "preview": "separation_a.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 166,
+          "preview": "separation_b.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 184,
+          "preview": "melee_brute.configure(\"brute\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 226,
+          "preview": "damage_enemy.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/play_feature_graphic_render_test.gd",
+          "line": 152,
+          "preview": "boss.configure(\"boss\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/play_feature_graphic_render_test.gd",
+          "line": 161,
+          "preview": "elite.configure(\"elite\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/player_pressure_marker_test.gd",
+          "line": 14,
+          "preview": "enemy.configure(\"shambler\", 1.0, player)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/player_targeting_stability_test.gd",
+          "line": 31,
+          "preview": "first.configure(\"shambler\", 1.0, player)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/player_targeting_stability_test.gd",
+          "line": 45,
+          "preview": "second.configure(\"runner\", 1.0, player)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/player_targeting_stability_test.gd",
+          "line": 164,
+          "preview": "dead_neighbor.configure(\"runner\", 1.0, player)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/rifle_muzzle_ballistics_test.gd",
+          "line": 20,
+          "preview": "enemy.configure(\"shambler\", 1.0, survivor)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/run_end_combat_freeze_test.gd",
+          "line": 16,
+          "preview": "enemy.configure(\"charger\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/shock_expiry_recovery_test.gd",
+          "line": 14,
+          "preview": "enemy.configure(kind, 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/status_effects_test.gd",
+          "line": 15,
+          "preview": "enemy.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/status_effects_test.gd",
+          "line": 76,
+          "preview": "lethal_target.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/status_effects_test.gd",
+          "line": 102,
+          "preview": "inferno_target.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/status_effects_test.gd",
+          "line": 133,
+          "preview": "arc_target.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/status_effects_test.gd",
+          "line": 154,
+          "preview": "regenerator_a.configure(\"regenerator\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/status_effects_test.gd",
+          "line": 158,
+          "preview": "regenerator_b.configure(\"regenerator\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/weapon_protocol_behavior_test.gd",
+          "line": 92,
+          "preview": "enemy.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/weapon_protocol_behavior_test.gd",
+          "line": 123,
+          "preview": "sweep_enemy.configure(\"shambler\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/weapon_protocol_behavior_test.gd",
+          "line": 143,
+          "preview": "broad_boss.configure(\"boss\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/weapon_protocol_behavior_test.gd",
+          "line": 149,
+          "preview": "tight_runner.configure(\"runner\", 1.0, target)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/world_target_lock_test.gd",
+          "line": 48,
+          "preview": "first.configure(\"runner\", 1.0, player)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/world_target_lock_test.gd",
+          "line": 68,
+          "preview": "boss.configure(\"boss\", 1.0, player)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 66
+    },
+    "_ready": {
+      "definition": {
+        "file": "godot/scripts/EnemyProjectile.gd",
+        "line": 27,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/ArcLinkFx.gd",
+          "line": 47,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/BurnStatusFx.gd",
+          "line": 38,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/CombatGroundMark.gd",
+          "line": 36,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/CryoStatusFx.gd",
+          "line": 38,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/DamageDirectionArc.gd",
+          "line": 9,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 152,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/EnemyProjectile.gd",
+          "line": 28,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/FieldCache.gd",
+          "line": 15,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 45,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 101,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/ImpactFx.gd",
+          "line": 22,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/InfernoBlastFx.gd",
+          "line": 42,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 144,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/MedKitDrop.gd",
+          "line": 112,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 121,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/PostGrade.gd",
+          "line": 14,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Projectile.gd",
+          "line": 88,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/SectorHazard.gd",
+          "line": 101,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/XpOrb.gd",
+          "line": 38,
+          "preview": "func _ready() -> void:",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 19
+    },
+    "_physics_process": {
+      "definition": {
+        "file": "godot/scripts/EnemyProjectile.gd",
+        "line": 31,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 212,
+          "preview": "func _physics_process(delta: float) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/EnemyProjectile.gd",
+          "line": 32,
+          "preview": "func _physics_process(delta: float) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 429,
+          "preview": "func _physics_process(delta: float) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 127,
+          "preview": "func _physics_process(delta: float) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Projectile.gd",
+          "line": 251,
+          "preview": "func _physics_process(delta: float) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/attack_facing_lock_test.gd",
+          "line": 51,
+          "preview": "enemy._physics_process(0.10)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_gait_sync_test.gd",
+          "line": 89,
+          "preview": "enemy._physics_process(0.02)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 638,
+          "preview": "main._physics_process(0.016)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 732,
+          "preview": "main.player._physics_process(0.016)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 139,
+          "preview": "shot._physics_process(0.10)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 155,
+          "preview": "dodge_shot._physics_process(0.10)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/shock_expiry_recovery_test.gd",
+          "line": 18,
+          "preview": "# hidden move_and_slide errors when the test calls _physics_process().",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/shock_expiry_recovery_test.gd",
+          "line": 28,
+          "preview": "enemy._physics_process(0.016)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/shock_expiry_recovery_test.gd",
+          "line": 38,
+          "preview": "enemy._physics_process(0.016)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 14
+    },
+    "set_combat_enabled": {
+      "definition": {
+        "file": "godot/scripts/EnemyProjectile.gd",
+        "line": 46,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 601,
+          "preview": "func set_combat_enabled(enabled: bool) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/EnemyProjectile.gd",
+          "line": 47,
+          "preview": "func set_combat_enabled(enabled: bool) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/FieldCache.gd",
+          "line": 23,
+          "preview": "func set_combat_enabled(enabled: bool) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 848,
+          "preview": "actor.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1254,
+          "preview": "player.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1258,
+          "preview": "enemy.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1262,
+          "preview": "projectile.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1266,
+          "preview": "hostile.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1270,
+          "preview": "orb.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1274,
+          "preview": "kit.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1278,
+          "preview": "cache.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1282,
+          "preview": "hazard.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/MedKitDrop.gd",
+          "line": 141,
+          "preview": "func set_combat_enabled(enabled: bool) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 248,
+          "preview": "func set_combat_enabled(enabled: bool) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Projectile.gd",
+          "line": 246,
+          "preview": "func set_combat_enabled(enabled: bool) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/SectorHazard.gd",
+          "line": 191,
+          "preview": "func set_combat_enabled(enabled: bool) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/XpOrb.gd",
+          "line": 151,
+          "preview": "func set_combat_enabled(enabled: bool) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/archetype_roster_render_test.gd",
+          "line": 40,
+          "preview": "main.player.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/archetype_roster_render_test.gd",
+          "line": 48,
+          "preview": "enemy.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/attack_facing_lock_test.gd",
+          "line": 60,
+          "preview": "enemy.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_gait_sync_test.gd",
+          "line": 50,
+          "preview": "survivor.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_gait_sync_test.gd",
+          "line": 101,
+          "preview": "enemy.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/elemental_protocols_render_test.gd",
+          "line": 22,
+          "preview": "scene.player.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/multihit_silhouette_stability_test.gd",
+          "line": 21,
+          "preview": "enemy.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/muzzle_flare_3d_test.gd",
+          "line": 10,
+          "preview": "survivor.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 71,
+          "preview": "regenerator.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 76,
+          "preview": "regenerator.set_combat_enabled(true)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/player_pressure_marker_test.gd",
+          "line": 37,
+          "preview": "player.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/player_pressure_marker_test.gd",
+          "line": 51,
+          "preview": "player.set_combat_enabled(true)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/player_targeting_stability_test.gd",
+          "line": 131,
+          "preview": "player.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/run_end_combat_freeze_test.gd",
+          "line": 37,
+          "preview": "enemy.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/run_end_combat_freeze_test.gd",
+          "line": 38,
+          "preview": "projectile.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/run_end_combat_freeze_test.gd",
+          "line": 67,
+          "preview": "orb.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/world_target_lock_test.gd",
+          "line": 87,
+          "preview": "player.set_combat_enabled(false)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 34
+    },
+    "_hit_target": {
+      "definition": {
+        "file": "godot/scripts/EnemyProjectile.gd",
+        "line": 51,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/EnemyProjectile.gd",
+          "line": 45,
+          "preview": "_hit_target()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/EnemyProjectile.gd",
+          "line": 52,
+          "preview": "func _hit_target() -> void:",
           "definition_candidate": false
         }
       ],
       "occurrence_count": 2
     },
-    "mats": {
+    "_build_visual": {
       "definition": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "line": 44,
+        "file": "godot/scripts/EnemyProjectile.gd",
+        "line": 122,
         "kind": "function",
-        "language": "python"
+        "language": "gdscript"
       },
       "occurrences": [
         {
-          "file": "tools/assets/validate_generated_kenney_glb.py",
-          "line": 53,
-          "preview": "mats=len(doc.get(\"materials\",[])); imgs=len(doc.get(\"images\",[]))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/assets/validate_generated_kenney_glb.py",
-          "line": 56,
-          "preview": "if mats>2: errors.append(f\"{name}: {mats} materials > 2\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/assets/validate_generated_kenney_glb.py",
-          "line": 59,
-          "preview": "print(f\"DZ_KENNEY_GLB_OK {name} triangles={tri} materials={mats} bytes={size}\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 44,
-          "preview": "def mats():",
-          "definition_candidate": true
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 79,
-          "preview": "armor, strap, glow = mats()",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_landmarks.py",
-          "line": 11,
-          "preview": "def group_export(asset_id, parts, hooks, mats):",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/style_rex_materials.py",
-          "line": 50,
-          "preview": "mats=[",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/style_rex_materials.py",
-          "line": 59,
-          "preview": "for m in mats: o.data.materials.append(m)",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 8
-    },
-    "box": {
-      "definition": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "line": 54,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 549,
-          "preview": "var box := VBoxContainer.new()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 550,
-          "preview": "box.alignment = BoxContainer.ALIGNMENT_CENTER",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 551,
-          "preview": "box.add_theme_constant_override(\"separation\", 5)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 556,
-          "preview": "box.add_child(title)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 562,
-          "preview": "box.add_child(detail)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 563,
-          "preview": "panel.add_child(box)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 985,
-          "preview": "var box := VBoxContainer.new()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 986,
-          "preview": "box.add_theme_constant_override(\"separation\", 10)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 987,
-          "preview": "settings_panel.add_child(box)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 993,
-          "preview": "box.add_child(title)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 1002,
-          "preview": "box.add_child(label)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 1011,
-          "preview": "box.add_child(slider)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 1027,
-          "preview": "box.add_child(toggle)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 1035,
-          "preview": "box.add_child(language_button)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 1043,
-          "preview": "box.add_child(close_button)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 1538,
-          "preview": "var box := VBoxContainer.new()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 1539,
-          "preview": "box.add_theme_constant_override(\"separation\", 12)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 1540,
-          "preview": "upgrade_panel.add_child(box)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 1547,
-          "preview": "box.add_child(title)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 1555,
-          "preview": "box.add_child(subtitle)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 1594,
-          "preview": "box.add_child(upgrade_reroll_button)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 1600,
-          "preview": "box.add_child(row)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/cryo_status_fx_test.gd",
-          "line": 77,
-          "preview": "var box := shards.multimesh.mesh as BoxMesh",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/cryo_status_fx_test.gd",
-          "line": 78,
-          "preview": "if torus == null or torus.rings > 24 or torus.ring_segments > 4 or box == null:",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 39,
-          "preview": "parts.append(hs.box(\"PlateBase\", (2.4, 1.4, 0.05), (0, 0, 0.025), dark, 0.012))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 41,
-          "preview": "parts.append(hs.box(f\"FrameLong_{side}\", (2.48, 0.085, 0.075), (0, side * 0.69, 0.04), steel, 0.014))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 42,
-          "preview": "parts.append(hs.box(f\"FrameEnd_{side}\", (0.085, 1.44, 0.075), (side * 1.2, 0, 0.04), steel, 0.014))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 44,
-          "preview": "parts.append(hs.box(f\"CornerArmor_{side}_{k}\", (0.20, 0.20, 0.09), (side * 1.13, k * 0.62, 0.05), steel, 0.016))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 47,
-          "preview": "parts.append(hs.box(f\"GrateSlat_{i}\", (0.075, 1.08, 0.04), (-0.80 + i * 0.20, 0, 0.075), rust, 0.006))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 49,
-          "preview": "parts.append(hs.box(f\"GrateCross_{j}\", (1.78, 0.055, 0.035), (0, -0.40 + j * 0.40, 0.098), steel, 0.005))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 51,
-          "preview": "parts.append(hs.box(f\"HazardStripe_{i}\", (0.34, 0.035, 0.018), (0.88, -0.26 + i * 0.26, 0.094), hazard, 0.004, rot=(0, 0, 0.4)))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 52,
-          "preview": "parts.append(hs.box(\"SignalStrip\", (0.62, 0.035, 0.02), (-0.92, -0.60, 0.10), signal, 0.004))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 53,
-          "preview": "parts.append(hs.box(\"ServiceLid\", (0.38, 0.46, 0.03), (0.86, 0.0, 0.085), steel, 0.01))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 68,
-          "preview": "parts.append(hs.box(f\"Foot_{i}\", (0.20, 0.26, 0.10), (math.cos(a) * 0.44, math.sin(a) * 0.44, 0.06), steel, 0.012, rot=(0, 0, a)))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 70,
-          "preview": "parts.append(hs.box(\"PylonShaft\", (0.44, 0.40, 1.55), (0, 0, 1.04), steel, 0.035))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 72,
-          "preview": "parts.append(hs.box(f\"ShaftInset_{side}\", (0.28, 0.03, 1.02), (0, side * 0.215, 1.04), dark, 0.012))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 74,
-          "preview": "parts.append(hs.box(f\"ShaftRib_{side}_{j}\", (0.30, 0.035, 0.045), (0, side * 0.235, 0.62 + j * 0.28), steel, 0.006))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 75,
-          "preview": "parts.append(hs.box(\"JunctionBox\", (0.34, 0.24, 0.42), (0.0, -0.30, 0.90), steel, 0.022))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 76,
-          "preview": "parts.append(hs.box(\"JunctionDoor\", (0.24, 0.025, 0.30), (0.0, -0.43, 0.90), dark, 0.008))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 77,
-          "preview": "parts.append(hs.box(\"JunctionLens\", (0.08, 0.02, 0.055), (0.06, -0.448, 1.02), signal, 0.004))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 81,
-          "preview": "parts.append(hs.box(f\"CableClamp_{side}\", (0.07, 0.18, 0.06), (side * 0.21, 0.12, 0.72), steel, 0.008))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 82,
-          "preview": "parts.append(hs.box(\"PylonCap\", (0.56, 0.52, 0.16), (0, 0, 1.88), steel, 0.035))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 84,
-          "preview": "parts.append(hs.box(f\"CapFin_{i}\", (0.035, 0.48, 0.15), (-0.20 + i * 0.10, 0, 2.03), rust, 0.008))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 85,
-          "preview": "parts.append(hs.box(\"CapSignalFront\", (0.34, 0.035, 0.055), (0, -0.265, 1.88), signal, 0.006))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 86,
-          "preview": "parts.append(hs.box(\"HazardTab\", (0.36, 0.03, 0.08), (0, -0.235, 0.40), hazard, 0.005))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 88,
-          "preview": "parts.append(hs.box(f\"TopVentSlat_{i}\", (0.40, 0.045, 0.028), (0, -0.17 + i * 0.11, 2.12), dark, 0.005))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 102,
-          "preview": "parts.append(hs.box(f\"GantryColumn_{side}\", (0.36, 0.36, 3.05), (x, 0, 1.78), steel, 0.032))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 104,
-          "preview": "parts.append(hs.box(f\"ColumnBrace_{side}_{j}\", (0.48, 0.26, 0.07), (x, 0, 0.55 + j * 0.9), steel, 0.012))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 106,
-          "preview": "parts.append(hs.box(f\"ColumnHazard_{side}\", (0.30, 0.03, 0.13), (x, -0.195, 0.85), hazard, 0.005))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 109,
-          "preview": "parts.append(hs.box(\"BeamTop\", (6.40, 0.24, 0.16), (0, 0, 3.45), steel, 0.025))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 110,
-          "preview": "parts.append(hs.box(\"BeamBottom\", (6.40, 0.20, 0.13), (0, 0, 3.03), steel, 0.022))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 113,
-          "preview": "parts.append(hs.box(f\"TrussDiagA_{i}\", (0.74, 0.10, 0.09), (x, 0, 3.24), steel, 0.008, rot=(0, 0.60 if i % 2 == 0 else -0.60, 0)))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 114,
-          "preview": "parts.append(hs.box(f\"TrussPost_{i}\", (0.075, 0.14, 0.42), (x - 0.35, 0, 3.24), rust, 0.008))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 116,
-          "preview": "parts.append(hs.box(\"WalkwayDeck\", (6.0, 0.62, 0.07), (0, -0.42, 2.98), dark, 0.014))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 118,
-          "preview": "parts.append(hs.box(f\"WalkSlat_{i}\", (0.05, 0.58, 0.035), (-2.75 + i * 0.46, -0.42, 3.03), rust, 0.005))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 120,
-          "preview": "parts.append(hs.box(f\"Rail_{zz}\", (6.0, 0.06, 0.06), (0, -0.72, zz), steel, 0.01))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 122,
-          "preview": "parts.append(hs.box(f\"RailPost_{i}\", (0.07, 0.07, 0.70), (-2.8 + i * 0.93, -0.72, 3.30), steel, 0.008))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 124,
-          "preview": "parts.append(hs.box(\"HoistBlock\", (0.34, 0.30, 0.30), (0.6, -0.25, 2.86), steel, 0.025))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 127,
-          "preview": "parts.append(hs.box(\"HoistHookBlock\", (0.15, 0.12, 0.18), (0.6, -0.25, 2.36), hazard, 0.012))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 129,
-          "preview": "parts.append(hs.box(f\"LampHousing_{side}\", (0.34, 0.26, 0.18), (side * 1.45, -0.32, 2.88), steel, 0.02))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 130,
-          "preview": "parts.append(hs.box(f\"LampGlow_{side}\", (0.24, 0.18, 0.04), (side * 1.45, -0.32, 2.78), signal, 0.006))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 131,
-          "preview": "parts.append(hs.box(f\"LampGuard_{side}\", (0.40, 0.30, 0.04), (side * 1.45, -0.32, 2.98), steel, 0.008))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 142,
-          "preview": "parts.append(hs.box(\"TrenchBed\", (2.4, 1.15, 0.06), (0, 0, 0.03), concrete, 0.018))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 144,
-          "preview": "parts.append(hs.box(f\"TrenchKerb_{side}\", (2.48, 0.13, 0.16), (0, side * 0.56, 0.08), concrete, 0.02))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 145,
-          "preview": "parts.append(hs.box(f\"KerbWear_{side}\", (2.1, 0.035, 0.035), (0, side * 0.56, 0.168), steel, 0.006))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 146,
-          "preview": "parts.append(hs.box(\"TrenchRecess\", (2.1, 0.84, 0.04), (0, 0, 0.07), dark, 0.01))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 151,
-          "preview": "parts.append(hs.box(f\"CableClamp_{i}_{x}\", (0.10, 0.17, 0.07), (x, yy, 0.16), steel, 0.008))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 155,
-          "preview": "parts.append(hs.box(f\"TrenchSlat_{i}\", (0.075, 0.86, 0.04), (-0.88 + i * 0.22, 0, 0.20), rust, 0.006))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 157,
-          "preview": "parts.append(hs.box(f\"TrenchCross_{j}\", (1.86, 0.055, 0.045), (0, -0.32 + j * 0.32, 0.225), steel, 0.006))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 158,
-          "preview": "parts.append(hs.box(\"TrenchFrameLip\", (2.16, 0.07, 0.07), (0, -0.47, 0.21), steel, 0.01))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 159,
-          "preview": "parts.append(hs.box(\"TrenchFrameLipRear\", (2.16, 0.07, 0.07), (0, 0.47, 0.21), steel, 0.01))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 160,
-          "preview": "parts.append(hs.box(\"WarnPlate\", (0.40, 0.035, 0.10), (0.92, -0.50, 0.18), hazard, 0.006))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 173,
-          "preview": "parts.append(hs.box(\"WallShell\", (3.0, 0.24, 2.55), (0, 0, 1.28), steel, 0.035))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 175,
-          "preview": "parts.append(hs.box(f\"WallPillar_{x}\", (0.22, 0.34, 2.65), (x, 0, 1.32), steel, 0.028))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 179,
-          "preview": "parts.append(hs.box(f\"InsetPanel_{side}\", (1.18, 0.055, 1.05), (side * 0.70, -0.135, 1.55), dark, 0.015))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 180,
-          "preview": "parts.append(hs.box(f\"LowerPanel_{side}\", (1.18, 0.055, 0.72), (side * 0.70, -0.135, 0.52), dark, 0.015))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 182,
-          "preview": "parts.append(hs.box(f\"PanelRib_{side}_{j}\", (1.12, 0.035, 0.055), (side * 0.70, -0.172, 1.18 + j * 0.36), steel, 0.008))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 184,
-          "preview": "parts.append(hs.box(\"DoorFrame\", (0.92, 0.08, 1.88), (-0.0, -0.17, 1.10), steel, 0.03))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 185,
-          "preview": "parts.append(hs.box(\"DoorLeaf\", (0.68, 0.07, 1.58), (0, -0.205, 1.08), dark, 0.022))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 186,
-          "preview": "parts.append(hs.box(\"DoorWindow\", (0.30, 0.03, 0.20), (0, -0.25, 1.48), signal, 0.008))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 188,
-          "preview": "parts.append(hs.box(f\"DoorBar_{side}\", (0.045, 0.06, 0.52), (side * 0.22, -0.245, 1.0), rust, 0.01))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 194,
-          "preview": "parts.append(hs.box(f\"PipeClamp_{x}\", (0.10, 0.18, 0.18), (x, -0.22, 2.20), steel, 0.01))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 196,
-          "preview": "parts.append(hs.box(f\"VentSlat_{i}\", (0.44, 0.045, 0.045), (0.94, -0.185, 1.30 + i * 0.075), rust, 0.006))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 197,
-          "preview": "parts.append(hs.box(\"VentFrame\", (0.56, 0.05, 0.56), (0.94, -0.155, 1.49), steel, 0.016))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 199,
-          "preview": "parts.append(hs.box(f\"HazardChevron_{i}\", (0.20, 0.03, 0.09), (-1.05 + i * 0.26, -0.18, 1.06), hazard, 0.006, rot=(0, 0, 0.38)))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 200,
-          "preview": "parts.append(hs.box(\"TopSignal\", (0.94, 0.06, 0.08), (0.72, -0.17, 2.38), signal, 0.008))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 202,
-          "preview": "parts.append(hs.box(f\"WallFoot_{side}\", (1.10, 0.46, 0.14), (0, 0, 0.07), steel, 0.022))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 217,
-          "preview": "parts.append(hs.box(f\"PlinthBolt_{i}\", (0.08, 0.08, 0.05), (math.cos(a) * 0.72, math.sin(a) * 0.72, 0.25), rust, 0.008, rot=(0, 0, a)))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 218,
-          "preview": "parts.append(hs.box(f\"PlinthRail_{i}\", (0.035, 0.26, 0.06), (math.cos(a) * 0.58, math.sin(a) * 0.58, 0.40), steel, 0.006, rot=(0, 0, a)))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 221,
-          "preview": "parts.append(hs.box(f\"GrateBar_{i}\", (0.06, 0.42, 0.025), (math.cos(a) * 0.22, math.sin(a) * 0.22, 0.485), dark, 0.004, rot=(0, 0, a)))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_arena_kit.py",
-          "line": 225,
-          "preview": "parts.append(hs.box(f\"PlinthFoot_{i}\", (0.18, 0.16, 0.10), (math.cos(a) * 0.74, math.sin(a) * 0.74, 0.05), dark, 0.012, rot=(0, 0, a)))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 54,
-          "preview": "def box(parts, name, size, loc, mat, bevel=0.012, rot=(0.0, 0.0, 0.0)):",
-          "definition_candidate": true
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 55,
-          "preview": "parts.append(hs.box(name, size, loc, mat=mat, bevel=bevel, rot=rot))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 86,
-          "preview": "box(m, \"HelmBrow\", (0.44 * bulk, 0.32 * bulk, 0.075 * bulk), (0.0, hy - 0.02, hz + 0.13), armor, 0.014)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 87,
-          "preview": "box(m, \"HelmJaw\", (0.35 * bulk, 0.18 * bulk, 0.10 * bulk), (0.0, hy - 0.10, hz - 0.06), armor, 0.014)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 89,
-          "preview": "box(m, f\"HelmCheek_{sx}\", (0.065 * bulk, 0.27 * bulk, 0.20 * bulk),",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 95,
-          "preview": "box(r, \"VisorRecess\", (0.30 * bulk, 0.030, 0.060 * bulk), (0.0, hy - 0.225 * bulk, hz + 0.025), strap, 0.006)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 96,
-          "preview": "box(g, \"VisorSlit\", (0.23 * bulk, 0.014, 0.020 * bulk), (0.0, hy - 0.244 * bulk, hz + 0.025), glow, 0.003)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 97,
-          "preview": "box(m, \"HelmCrest\", (0.060, 0.26 * bulk, 0.045), (0.0, hy + 0.02, hz + 0.175), armor, 0.008)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 98,
-          "preview": "box(r, \"RespiratorHose\", (0.060, 0.10, 0.075 * bulk), (0.15 * bulk, hy - 0.19, hz - 0.075), strap, 0.006)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 105,
-          "preview": "box(m, \"ChestPlate\", (0.52 * bulk, 0.12, 0.32 * bulk), (0.0, ty - 0.31, tz + 0.05), armor, 0.020)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 106,
-          "preview": "box(m, \"ChestLower\", (0.42 * bulk, 0.105, 0.10 * bulk), (0.0, ty - 0.30, tz - 0.13), armor, 0.014)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 107,
-          "preview": "box(m, \"BackPlate\", (0.48 * bulk, 0.085, 0.30 * bulk), (0.0, ty + 0.20, tz + 0.05), armor, 0.018)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 109,
-          "preview": "box(m, f\"ChestRib_{sx}\", (0.075 * bulk, 0.24, 0.20 * bulk),",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 111,
-          "preview": "box(r, f\"HarnessStrap_{sx}\", (0.055, 0.18, 0.24 * bulk),",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 114,
-          "preview": "box(m, \"CollarGuard\", (0.36 * bulk, 0.13, 0.055), (0.0, ty - 0.04, tz + 0.225), armor, 0.010)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 115,
-          "preview": "box(g, \"ChestCore\", (0.075, 0.020, 0.095), (0.0, ty - 0.378, tz + 0.075), glow, 0.004)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 117,
-          "preview": "box(m, \"BackModule\", (0.30 * bulk, 0.13, 0.24 * bulk), (0.0, ty + 0.31, tz + 0.10), armor, 0.016)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 128,
-          "preview": "box(m, \"BeltFront\", (0.46 * bulk, 0.08, 0.085), (0.0, hip[1] - 0.27, hipz), armor, 0.012)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 129,
-          "preview": "box(m, \"BeltBack\", (0.42 * bulk, 0.08, 0.085), (0.0, hip[1] + 0.18, hipz), armor, 0.012)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 131,
-          "preview": "box(m, f\"BeltSide_{sx}\", (0.075, 0.28, 0.085), (sx * 0.21 * bulk, hip[1] - 0.01, hipz), armor, 0.012)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 132,
-          "preview": "box(m, \"BeltBuckle\", (0.10, 0.045, 0.085), (0.0, hip[1] - 0.325, hipz), armor, 0.010)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 133,
-          "preview": "box(g, \"BuckleGlow\", (0.045, 0.018, 0.032), (0.0, hip[1] - 0.350, hipz), glow, 0.004)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 141,
-          "preview": "box(m, f\"ShoulderPad_{tag}\", (0.20 * bulk, 0.24 * bulk, 0.105 * bulk),",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 143,
-          "preview": "box(m, f\"ShoulderRim_{tag}\", (0.16 * bulk, 0.20 * bulk, 0.045 * bulk),",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 145,
-          "preview": "box(g, f\"ShoulderGlow_{tag}\", (0.022, 0.14 * bulk, 0.026),",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 151,
-          "preview": "box(m, f\"Bracer_{tag}\", (0.24 * bulk, 0.16 * bulk, 0.095 * bulk),",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 153,
-          "preview": "box(m, f\"BracerTop_{tag}\", (0.16 * bulk, 0.13 * bulk, 0.045),",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 156,
-          "preview": "box(g, f\"BracerGlow_{tag}\", (0.13 * bulk, 0.018, 0.018),",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 167,
-          "preview": "box(m, f\"ThighPlate_{tag}\", (0.17 * bulk, 0.16 * bulk, 0.22 * bulk),",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 120
-    },
-    "cyl": {
-      "definition": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "line": 58,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 58,
-          "preview": "def cyl(parts, name, radius, depth, loc, mat, axis=\"x\", vertices=10, bevel=0.006):",
-          "definition_candidate": true
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 66,
-          "preview": "cyl(parts, name, r, depth, loc, mat, axis=axis, vertices=6, bevel=0.0)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 91,
-          "preview": "cyl(m, f\"HelmPod_{sx}\", 0.050 * bulk, 0.055, (sx * 0.245 * bulk, hy, hz + 0.02), armor, axis=\"x\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 92,
-          "preview": "cyl(g, f\"HelmPodGlow_{sx}\", 0.020 * bulk, 0.018,",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 119,
-          "preview": "cyl(m, f\"BackVent_{i}\", 0.045 * bulk, 0.07, (0.0, ty + 0.315, tz + 0.03 + i * 0.10 * bulk),",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 121,
-          "preview": "cyl(g, f\"BackVentGlow_{i}\", 0.026 * bulk, 0.020, (0.0, ty + 0.352, tz + 0.03 + i * 0.10 * bulk),",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 155,
-          "preview": "cyl(r, f\"WristBand_{tag}\", 0.085 * bulk, 0.045, (lx + sx * 0.265, la[1], la[2] + 0.004), strap, axis=\"x\", vertices=8, bevel=0.004)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 170,
-          "preview": "cyl(r, f\"ThighStrap_{tag}\", 0.112 * bulk, 0.05, (x, ul[1] - 0.01, ul[2] + 0.02), strap, axis=\"z\", vertices=8, bevel=0.004)",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 8
-    },
-    "bolt": {
-      "definition": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "line": 65,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/ArcLinkFx.gd",
-          "line": 5,
-          "preview": "# Each bolt is one unlit ArrayMesh, with three layered ribbons and no",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/ArcLinkFx.gd",
-          "line": 102,
-          "preview": "# Each polygon spans a local side vector perpendicular to the bolt.",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 342,
-          "preview": "# across every imported bolt, face and brace of the same finish. This adds",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 1555,
-          "preview": "# Each original bevel, panel, slat and bolt stays real 3D geometry with",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 22,
-          "preview": "push_error(\"Harrier bolt should avoid per-projectile dynamic lights on mobile\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 26,
-          "preview": "push_error(\"Harrier bolt is missing emissive travel-direction trail\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 33,
-          "preview": "push_error(\"Harrier bolt core/halo visual is missing\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 38,
-          "preview": "push_error(\"Harrier bolt visuals must not cast mobile-costly shadows\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 44,
-          "preview": "push_error(\"Harrier bolt core geometry budget regressed\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 48,
-          "preview": "push_error(\"Harrier bolt halo geometry budget regressed\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 60,
-          "preview": "push_error(\"Duplicate harrier bolt visual is incomplete\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 64,
-          "preview": "push_error(\"Harrier bolt instances must reuse shared mesh resources\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 68,
-          "preview": "push_error(\"Harrier bolt instances must reuse shared materials\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 65,
-          "preview": "def bolt(parts, name, loc, mat, r=0.015, depth=0.02, axis=\"y\"):",
-          "definition_candidate": true
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 94,
-          "preview": "bolt(m, f\"HelmRivet_{sx}\", (sx * 0.245 * bulk, hy - 0.07, hz + 0.10), armor, r=0.014, depth=0.022, axis=\"x\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 113,
-          "preview": "bolt(m, f\"ChestBolt_{sx}\", (sx * 0.18 * bulk, ty - 0.375, tz + 0.11), armor, r=0.016, depth=0.022)",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 16
-    },
-    "finish": {
-      "definition": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "line": 69,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/ArcLinkFx.gd",
-          "line": 28,
-          "preview": "static func spawn_link(parent: Node3D, start: Vector3, finish: Vector3, branch: int = 0) -> DZArcLinkFx:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/ArcLinkFx.gd",
-          "line": 31,
-          "preview": "var distance := start.distance_to(finish)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/ArcLinkFx.gd",
-          "line": 42,
-          "preview": "effect.end_at = finish",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 226,
-          "preview": "# not primitive stand-ins. Reuse the same bounded six-finish PBR palette.",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 258,
-          "preview": "# batched into seven PBR finish meshes, shared by each placed instance.",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 277,
-          "preview": "var finish := \"steel\"",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 279,
-          "preview": "finish = \"alarm\"",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 281,
-          "preview": "finish = \"recess\"",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 283,
-          "preview": "finish = \"hazard\"",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 285,
-          "preview": "finish = \"signal\"",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 287,
-          "preview": "finish = \"rust\"",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 289,
-          "preview": "finish = \"slat\"",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 290,
-          "preview": "var material := _industrial_kit_material(finish)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 299,
-          "preview": "static func _industrial_kit_material(finish: String) -> StandardMaterial3D:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 300,
-          "preview": "if _industrial_kit_material_cache.has(finish):",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 301,
-          "preview": "return _industrial_kit_material_cache[finish] as StandardMaterial3D",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 303,
-          "preview": "match finish:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 342,
-          "preview": "# across every imported bolt, face and brace of the same finish. This adds",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 346,
-          "preview": "match finish:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 358,
-          "preview": "mat.normal_scale = 0.33 if finish == \"steel\" else 0.47",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 370,
-          "preview": "if finish == \"steel\":",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 372,
-          "preview": "elif finish == \"slat\":",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 376,
-          "preview": "_industrial_kit_material_cache[finish] = mat",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 689,
-          "preview": "static func _production_glow(finish: String, color: Color) -> StandardMaterial3D:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 690,
-          "preview": "if _production_glow_cache.has(finish):",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 691,
-          "preview": "return _production_glow_cache[finish] as StandardMaterial3D",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 700,
-          "preview": "_production_glow_cache[finish] = mat",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 703,
-          "preview": "static func production_material(finish: String) -> StandardMaterial3D:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 704,
-          "preview": "if _production_material_cache.has(finish):",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 705,
-          "preview": "return _production_material_cache[finish] as StandardMaterial3D",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 708,
-          "preview": "match finish:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 744,
-          "preview": "return _production_glow(finish, Color(1.0, 0.30, 0.05))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 746,
-          "preview": "return _production_glow(finish, Color(0.32, 1.0, 0.64))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 748,
-          "preview": "return _production_glow(finish, Color(0.30, 0.78, 1.0))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 750,
-          "preview": "return _production_glow(finish, Color(0.50, 0.72, 1.0))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 752,
-          "preview": "return _production_glow(finish, Color(1.0, 0.56, 0.12))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 754,
-          "preview": "return _production_glow(finish, Color(1.0, 0.36, 0.08))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 756,
-          "preview": "return _production_glow(finish, Color(0.20, 1.0, 0.58))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 758,
-          "preview": "return _production_glow(finish, Color(0.08, 0.42, 0.56))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 785,
-          "preview": "return _production_glow(finish, Color(0.55, 0.75, 0.95))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 792,
-          "preview": "_production_material_cache[finish] = mat",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 1737,
-          "preview": "# and illuminated alarm lenses. Every finish reuses the existing PBR kit.",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/arc_chain_link_fx_test.gd",
-          "line": 20,
-          "preview": "var finish := Vector3(4.0, 0.62, 1.8)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/arc_chain_link_fx_test.gd",
-          "line": 21,
-          "preview": "var first := ARC_FX.spawn_link(root, start, finish)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/arc_chain_link_fx_test.gd",
-          "line": 22,
-          "preview": "var duplicate := ARC_FX.spawn_link(root, start + Vector3.FORWARD, finish + Vector3.FORWARD, 1)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/arc_chain_link_fx_test.gd",
-          "line": 60,
-          "preview": "last_distance = minf(last_distance, vertex.distance_to(finish - start))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/arc_chain_link_fx_test.gd",
-          "line": 130,
-          "preview": "ARC_FX.spawn_link(root, start, finish, index)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/industrial_kit_pbr_budget_test.gd",
-          "line": 48,
-          "preview": "var finish := mesh.get_surface_override_material(surface) as StandardMaterial3D",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/industrial_kit_pbr_budget_test.gd",
-          "line": 50,
-          "preview": "if finish == null or duplicate_finish != finish:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/industrial_kit_pbr_budget_test.gd",
-          "line": 54,
-          "preview": "if maxf(finish.albedo_color.r, maxf(finish.albedo_color.g, finish.albedo_color.b)) > 0.75:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/industrial_kit_pbr_budget_test.gd",
-          "line": 58,
-          "preview": "if finish.roughness < 0.45 or finish.metallic < 0.15:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/multihit_silhouette_stability_test.gd",
-          "line": 65,
-          "preview": "push_error(\"Repeated hit flash did not finish: %s\" % kind)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/offscreen_threat_priority_test.gd",
-          "line": 12,
-          "preview": "# SceneTree._initialize() runs before initial nodes finish entering the tree.",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 69,
-          "preview": "def finish(piece_objs, name, bone):",
-          "definition_candidate": true
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 99,
-          "preview": "objects.append(finish(m + r + g, \"EnemyHelmet\", \"Head\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 123,
-          "preview": "objects.append(finish(m + r + g, \"EnemyChest\", \"Torso\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 134,
-          "preview": "objects.append(finish(m + r + g, \"EnemyBelt\", \"Hips\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 147,
-          "preview": "objects.append(finish(m + g, f\"EnemyShoulder{tag}\", \"UpperArm.L\" if sx > 0 else \"UpperArm.R\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 158,
-          "preview": "objects.append(finish(m + r + g, f\"EnemyBracer{tag}\", \"LowerArm.L\" if sx > 0 else \"LowerArm.R\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 171,
-          "preview": "objects.append(finish(m + r + g, f\"EnemyThigh{tag}\", \"UpperLeg.L\" if sx > 0 else \"UpperLeg.R\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 179,
-          "preview": "objects.append(finish(m + g, f\"EnemyGreave{tag}\", \"LowerLeg.L\" if sx > 0 else \"LowerLeg.R\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 184,
-          "preview": "objects.append(finish(m, f\"EnemyBoot{tag}\", \"Foot.L\" if sx > 0 else \"Foot.R\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/environment/generate_cinder_foundry_candidate.py",
-          "line": 52,
-          "preview": "def finish(img,slot,seed):",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/environment/generate_cinder_foundry_candidate.py",
-          "line": 184,
-          "preview": "img=finish(GENERATORS[slot](),slot,2000+i*101); img.save(path,\"PNG\",optimize=True); assets.append(str(path).replace(\"\\\\\",\"/\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/environment/generate_cryo_vault_candidate.py",
-          "line": 37,
-          "preview": "def finish(im,slot):",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/environment/generate_cryo_vault_candidate.py",
-          "line": 110,
-          "preview": "path=a.output/(slot+\".png\"); path.parent.mkdir(parents=True,exist_ok=True); finish(GEN[slot](),slot).save(path,\"PNG\",optimize=True); assets.append(str(path).replace(\"\\\\\",\"/\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/environment/generate_cryogenic_depths_candidate.py",
-          "line": 44,
-          "preview": "def finish(im,slot):",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/environment/generate_cryogenic_depths_candidate.py",
-          "line": 169,
-          "preview": "finish(GEN[slot](),slot).save(path,\"PNG\",optimize=True)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/environment/generate_null_sector_candidate.py",
-          "line": 44,
-          "preview": "def finish(img,slot):",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/environment/generate_null_sector_candidate.py",
+          "file": "godot/scripts/Enemy.gd",
           "line": 154,
-          "preview": "path=a.output/(slot+\".png\"); path.parent.mkdir(parents=True,exist_ok=True); finish(GEN[slot](),slot).save(path,\"PNG\",optimize=True); assets.append(str(path).replace(\"\\\\\",\"/\"))",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 70
-    },
-    "build_kit": {
-      "definition": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "line": 76,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 76,
-          "preview": "def build_kit(asset_id: str, src: Path, bulk: float):",
-          "definition_candidate": true
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 197,
-          "preview": "build_kit(\"dz_enemy_armor_basic\", SRC_BASIC, 1.0)",
+          "preview": "_build_visual()",
           "definition_candidate": false
         },
         {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 198,
-          "preview": "build_kit(\"dz_enemy_armor_chubby\", SRC_CHUBBY, 1.32)",
+          "file": "godot/scripts/Enemy.gd",
+          "line": 1178,
+          "preview": "func _build_visual() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/EnemyProjectile.gd",
+          "line": 30,
+          "preview": "_build_visual()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/EnemyProjectile.gd",
+          "line": 123,
+          "preview": "func _build_visual() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/MedKitDrop.gd",
+          "line": 114,
+          "preview": "_build_visual()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/MedKitDrop.gd",
+          "line": 116,
+          "preview": "func _build_visual() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 123,
+          "preview": "_build_visual()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 811,
+          "preview": "func _build_visual() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/SectorHazard.gd",
+          "line": 110,
+          "preview": "_build_visual()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/SectorHazard.gd",
+          "line": 121,
+          "preview": "func _build_visual() -> void:",
           "definition_candidate": false
         }
       ],
-      "occurrence_count": 3
+      "occurrence_count": 10
     }
   }
 }
