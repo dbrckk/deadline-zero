@@ -284,3 +284,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Localisation FR résiduelle : cartes secteurs/héros/armes/atelier, statuts, effets d'atelier et messages de menace/jalon traduits via `DZLocale` ; fiche Play française `play/store/LISTING_FR.md` alignée sur le runtime (aucun claim interdit) ; mode anglais par défaut inchangé.
 
 - [x] Qualité adaptative runtime : `DZPerformance.auto_low_effects` s'active après 2 fenêtres lentes consécutives (> 23,8 ms de moyenne sur 4 s, deltas > 0,5 s ignorés) ; applique immédiatement motes 16, météo ×0,5 (`PostGrade.set_weather_scale`) et LOD armure/étincelles via `effects_reduced()` ; toast `ADAPTIVE QUALITY // PERFORMANCE MODE` ; manuel `performance_mode` prioritaire.
+
+- [x] Bloom léger : `post_grade.gdshader` échantillonne le mip 4 de l'écran, extrait les hautes lumières (> 0,52) et ajoute un halo contenu (`bloom_strength` 0,16, 0 en mode performance/adaptatif) ; aucun render pass ni texture supplémentaire.

@@ -16,6 +16,7 @@ uniform vec3 weather_color = vec3(0.62, 0.78, 0.88);
 uniform float boss_pressure = 0.0;
 uniform float colorblind_safe = 0.0;
 uniform float overdrive = 0.0;
+uniform float bloom_strength = 0.16;
 
 float hash13(vec3 p) {
     p = fract(p * 0.1031); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z);
@@ -51,6 +52,9 @@ void fragment() {
     col.g = texture(screen_tex, uv).g;
     col.b = texture(screen_tex, uv - dir).b;
     col = pow(max(col, vec3(0.0)), vec3(1.0 / 1.02));
+    vec3 bloom_sample = textureLod(screen_tex, uv, 4.0).rgb;
+    vec3 bloom = max(bloom_sample - vec3(0.52), vec3(0.0)) * 1.35;
+    col += bloom * bloom_strength * (1.0 - pressure * 0.15);
     col *= tint;
     float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
     vec3 shadows = vec3(0.92, 0.98, 1.10);
