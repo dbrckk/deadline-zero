@@ -416,6 +416,7 @@ godot/
     CombatFeel.gd
     CombatGroundMark.gd
     CryoStatusFx.gd
+    DailyContract.gd
     DamageDirectionArc.gd
     Enemy.gd
     EnemyProjectile.gd
@@ -26353,6 +26354,90 @@ func _process(delta: float) -> void:
         crystals.rotation.y += maxf(delta, 0.0) * 0.55
 ````
 
+## File: godot/scripts/DailyContract.gd
+````
+class_name DZDailyContract
+extends RefCounted
+
+const CONTRACTS := [
+    {"id": "sector_sweep", "title": "SECTOR SWEEP", "detail": "Clear any sector", "metric": "clears", "goal": 1, "reward": 60},
+    {"id": "horde_control", "title": "HORDE CONTROL", "detail": "Eliminate 60 enemies in one run", "metric": "kills", "goal": 60, "reward": 50},
+    {"id": "field_promotion", "title": "FIELD PROMOTION", "detail": "Reach level 8 in one run", "metric": "level", "goal": 8, "reward": 55},
+    {"id": "containment_proof", "title": "CONTAINMENT PROOF", "detail": "Defeat a sector boss", "metric": "boss_win", "goal": 1, "reward": 80}
+]
+
+static func day_key(now_unix: int = 0) -> String:
+    var stamp := now_unix if now_unix > 0 else int(Time.get_unix_time_from_system())
+    return Time.get_date_string_from_unix_time(stamp)
+
+static func for_day(day: String) -> Dictionary:
+    var index := absi(hash(day)) % CONTRACTS.size()
+    return (CONTRACTS[index] as Dictionary).duplicate(true)
+
+static func defaults(now_unix: int = 0) -> Dictionary:
+    var day := day_key(now_unix)
+    var contract := for_day(day)
+    return {"day": day, "id": String(contract["id"]), "progress": 0, "claimed": false}
+
+static func refresh(profile: Dictionary, now_unix: int = 0) -> Dictionary:
+    var today := day_key(now_unix)
+    var current = profile.get("daily_contract", {})
+    if not (current is Dictionary) or String(current.get("day", "")) != today:
+        current = defaults(now_unix)
+        profile["daily_contract"] = current
+    return current
+
+static func current(profile: Dictionary, now_unix: int = 0) -> Dictionary:
+    return refresh(profile, now_unix)
+
+static func sanitize_state(raw, now_unix: int = 0) -> Dictionary:
+    var out := defaults(now_unix)
+    if not (raw is Dictionary):
+        return out
+    var today := day_key(now_unix)
+    var data := for_day(today)
+    if String(raw.get("day", "")) != today or String(raw.get("id", "")) != String(data["id"]):
+        return out
+    out["day"] = today
+    out["id"] = String(data["id"])
+    out["progress"] = clampi(int(raw.get("progress", 0)), 0, int(data["goal"]))
+    out["claimed"] = bool(raw.get("claimed", false))
+    return out
+
+static func record_run(profile: Dictionary, won: bool, run_stats: Dictionary, now_unix: int = 0) -> Dictionary:
+    var state := refresh(profile, now_unix)
+    var data := for_day(String(state.get("day", day_key(now_unix))))
+    if String(state.get("id", "")) != String(data.get("id", "")) or bool(state.get("claimed", false)):
+        return {"scrap": 0, "completed": false, "contract": data, "state": state}
+    var value := 0
+    match String(data["metric"]):
+        "clears":
+            value = 1 if won else 0
+        "kills":
+            value = maxi(0, int(run_stats.get("kills", 0)))
+        "level":
+            value = maxi(1, int(run_stats.get("level", 1)))
+        "boss_win":
+            value = 1 if won else 0
+    state["progress"] = clampi(maxi(int(state.get("progress", 0)), value), 0, int(data["goal"]))
+    var completed := int(state["progress"]) >= int(data["goal"])
+    var scrap := 0
+    if completed and not bool(state.get("claimed", false)):
+        state["claimed"] = true
+        scrap = int(data["reward"])
+    profile["daily_contract"] = state
+    return {"scrap": scrap, "completed": completed, "contract": data, "state": state}
+
+static func describe(state: Dictionary) -> String:
+    var data := for_day(String(state.get("day", day_key())))
+    var status := "CLAIMED" if bool(state.get("claimed", false)) else "ACTIVE"
+    return "%s  //  %s  [%d/%d]  //  +%d SCRAP  //  %s" % [
+        String(data["title"]), String(data["detail"]),
+        int(state.get("progress", 0)), int(data["goal"]),
+        int(data["reward"]), status
+    ]
+````
+
 ## File: godot/scripts/DamageDirectionArc.gd
 ````
 class_name DZDamageDirectionArc
@@ -26878,6 +26963,12 @@ func _update_boss_phase() -> void:
         _play_cue("boss_roar", -3.0)
         _refresh_boss_presence_style()
         boss_phase_changed.emit(boss_phase, global_position + Vector3(0.0, 0.78, 0.0))
+        # Phase break: a readable 0.72 s recovery + telegraphed ring the player
+        # can dash out of; the existing aftershock warning/damage helpers are reused.
+        recovery_left = maxf(recovery_left, 0.72)
+        attack_cooldown = maxf(attack_cooldown, 1.05)
+        if get_tree() != null and get_tree().current_scene != null:
+            _show_boss_aftershock(global_position, 3.35, 0.72, 0.52)
     else:
         boss_phase = next_phase
     match boss_phase:
@@ -28788,6 +28879,32 @@ func _build_codex_cards() -> void:
     note.add_child(note_label)
     card_list.add_child(note)
 
+    var hero_heading := Label.new()
+    hero_heading.text = "HERO MASTERY CODEX"
+    hero_heading.add_theme_font_size_override("font_size", 16)
+    hero_heading.add_theme_color_override("font_color", Color(0.42, 0.82, 0.94))
+    card_list.add_child(hero_heading)
+    var hero_rows: Array = []
+    for hero_id in DZLoadoutCatalog.hero_ids():
+        var hero_data := DZLoadoutCatalog.hero(String(hero_id))
+        var hero_mastery: Dictionary = hero_data.get("mastery", {})
+        hero_rows.append("%s  //  %s — %s" % [
+            String(hero_data.get("title", hero_id)),
+            String(hero_mastery.get("title", "MASTERY")),
+            String(hero_mastery.get("detail", ""))
+        ])
+    var hero_panel := PanelContainer.new()
+    hero_panel.add_theme_stylebox_override("panel", _style_box(
+        Color(0.030, 0.050, 0.062, 0.92), Color(0.28, 0.62, 0.78, 0.48), 1, 8
+    ))
+    var hero_label := Label.new()
+    hero_label.text = "\n".join(hero_rows)
+    hero_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    hero_label.add_theme_font_size_override("font_size", 13)
+    hero_label.add_theme_color_override("font_color", Color(0.72, 0.84, 0.92))
+    hero_panel.add_child(hero_label)
+    card_list.add_child(hero_panel)
+
     var mastery_heading := Label.new()
     mastery_heading.text = "WEAPON MASTERY CODEX"
     mastery_heading.add_theme_font_size_override("font_size", 16)
@@ -29078,7 +29195,9 @@ func _refresh_briefing() -> void:
             String(hero_mastery.get("title", "MASTERY")),
             String(hero_mastery.get("detail", ""))
         ]
-    briefing_body.text = "BOSS  %s  //  ETA %s  //  +%d SCRAP\nSECTOR TRAIT  %s\nTHREAT CAP  %d  //  DIFFICULTY  x%.2f\nLOADOUT  %s%s  //  %s%s%s" % [
+    var daily_state := DZDailyContract.current(profile)
+    var daily_line := "\nDAILY CONTRACT  %s" % DZDailyContract.describe(daily_state)
+    briefing_body.text = "BOSS  %s  //  ETA %s  //  +%d SCRAP\nSECTOR TRAIT  %s\nTHREAT CAP  %d  //  DIFFICULTY  x%.2f\nLOADOUT  %s%s  //  %s%s%s%s" % [
         String(stage["boss_name"]),
         _time_text(float(stage["boss_at"])),
         int(stage["reward"]),
@@ -29089,7 +29208,8 @@ func _refresh_briefing() -> void:
         hero_mastery_suffix,
         String(weapon["title"]),
         mastery_suffix,
-        mastery_line
+        mastery_line,
+        daily_line
     ]
 
 func _camp_stats_text() -> String:
@@ -29573,6 +29693,7 @@ var evolution_toast_panel: PanelContainer
 var evolution_toast_title: Label
 var evolution_toast_detail: Label
 var evolution_toast_tween: Tween
+var tutorial_hint_tween: Tween
 var touch_stick_root: Control
 var touch_stick_knob: Control
 var onboarding_panel: PanelContainer
@@ -29785,11 +29906,27 @@ func hide_touch_stick() -> void:
     if touch_stick_root != null:
         touch_stick_root.visible = false
 
-func show_onboarding_hint() -> void:
+func show_onboarding_hint(text: String = "") -> void:
     if onboarding_panel != null:
+        if not text.is_empty() and onboarding_label != null:
+            onboarding_label.text = text
         onboarding_panel.visible = true
 
+func show_tutorial_hint(text: String, duration: float = 4.5) -> void:
+    if onboarding_panel == null or onboarding_label == null:
+        return
+    onboarding_label.text = text
+    onboarding_panel.visible = true
+    if tutorial_hint_tween != null and tutorial_hint_tween.is_valid():
+        tutorial_hint_tween.kill()
+    tutorial_hint_tween = create_tween()
+    tutorial_hint_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+    tutorial_hint_tween.tween_interval(duration)
+    tutorial_hint_tween.tween_callback(hide_onboarding_hint)
+
 func hide_onboarding_hint() -> void:
+    if tutorial_hint_tween != null and tutorial_hint_tween.is_valid():
+        tutorial_hint_tween.kill()
     if onboarding_panel != null:
         onboarding_panel.visible = false
 
@@ -29844,12 +29981,12 @@ func hide_upgrade() -> void:
     upgrade_panel.scale = Vector2.ONE
     upgrade_panel.modulate = Color.WHITE
 
-func show_evolution_toast(title: String, detail: String) -> void:
+func show_evolution_toast(title: String, detail: String, prefix := "EVOLUTION ONLINE") -> void:
     if evolution_toast_panel == null:
         return
     if evolution_toast_tween != null and evolution_toast_tween.is_valid():
         evolution_toast_tween.kill()
-    evolution_toast_title.text = "EVOLUTION ONLINE  //  %s" % title
+    evolution_toast_title.text = "%s  //  %s" % [prefix, title]
     evolution_toast_detail.text = detail
     evolution_toast_panel.visible = true
     evolution_toast_panel.modulate = Color(1.0, 1.0, 1.0, 0.0)
@@ -31803,6 +31940,7 @@ var stage_boss_spawned := false
 var run_won := false
 var pending_upgrades: Array = []
 var upgrade_rerolls := 1
+var tutorial_seen := false
 var touch_id := -1
 var touch_origin := Vector2.ZERO
 var last_touch_direction := Vector2.ZERO
@@ -31824,6 +31962,7 @@ var impact_audio: AudioStreamPlayer
 var impact_audio_voices: Array[AudioStreamPlayer] = []
 var impact_voice_index := 0
 var boss_audio: AudioStreamPlayer
+var boss_phase_level := 1
 var ui_audio_voices: Array[AudioStreamPlayer] = []
 var extra_audio_voices: Array[AudioStreamPlayer] = []
 var extra_audio_index := 0
@@ -31909,6 +32048,8 @@ const DEBUG_FRAME_HITCH_THRESHOLD_US := 33333
 func _ready() -> void:
     randomize()
     spawn_rng.randomize()
+    boss_phase_level = 1
+    tutorial_seen = bool(DZSaveProfile.load_profile().get("tutorial_seen", false))
     upgrade_rerolls = 1
     if DZRunSession.active:
         stage_id = DZRunSession.stage_id
@@ -31937,6 +32078,7 @@ func _ready() -> void:
     player.global_position = Vector3.ZERO
     player.health_changed.connect(_on_health_changed)
     player.damaged.connect(_on_player_damaged)
+    player.second_wind_triggered.connect(_on_second_wind_triggered)
     player.died.connect(_on_player_died)
 
     camera = Camera3D.new()
@@ -31970,7 +32112,10 @@ func _ready() -> void:
     hud.set_health(player.health, player.max_health)
     hud.set_progress(xp, xp_next, level, kills, elapsed, get_tree().get_node_count_in_group("enemies"))
     hud.set_wave_phase(_wave_phase_text())
-    hud.show_onboarding_hint()
+    if not tutorial_seen:
+        hud.show_tutorial_hint("DRAG LEFT TO MOVE  •  AUTO-FIRE LOCKS THE NEAREST THREAT  •  DOUBLE-TAP DASH", 6.0)
+    else:
+        hud.show_onboarding_hint()
     _build_combat_audio()
 
     for opening_kind in run_director.opening_roster():
@@ -32326,6 +32471,11 @@ func _update_music_pressure(delta: float) -> void:
         _music_pressure_target_db(),
         maxf(delta, 0.0) * 8.0
     )
+    music_pressure_audio.pitch_scale = move_toward(
+        music_pressure_audio.pitch_scale,
+        1.0 + 0.055 * float(maxi(boss_phase_level - 1, 0)),
+        maxf(delta, 0.0) * 0.8
+    )
 
 func _has_active_boss() -> bool:
     return current_boss != null and is_instance_valid(current_boss) and not current_boss.dead
@@ -32392,6 +32542,9 @@ func _on_boss_health_changed(current: float, maximum: float) -> void:
         next_boss_time = maxf(next_boss_time, elapsed + BOSS_RETRY_DELAY)
 
 func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
+    boss_phase_level = maxi(boss_phase_level, phase)
+    if post_grade != null:
+        post_grade.set_boss_pressure(phase)
     if hud != null:
         hud.pulse_boss_phase(phase)
     var fx := ImpactFx.new()
@@ -32411,6 +32564,9 @@ func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
     _spawn_boss_phase_adds(phase)
 
 func _begin_victory_beat() -> void:
+    boss_phase_level = 1
+    if post_grade != null:
+        post_grade.set_boss_pressure(0)
     _play_extra_cue("ui_sector_clear", 0.96, -4.0)
     boss_banner_timer = 0.0
     boss_defeat_relief_left = maxf(boss_defeat_relief_left, VICTORY_BEAT_SECONDS + 0.90)
@@ -32634,6 +32790,30 @@ func _on_upgrade_chosen(index: int) -> void:
         return
     get_tree().paused = false
 
+func _on_second_wind_triggered(at: Vector3) -> void:
+    _play_ui_audio("level_up", 0.72)
+    if hud != null:
+        hud.show_evolution_toast(
+            "SECOND WIND",
+            "38% HP RESTORED  //  1.25 s INVULNERABILITY  //  STUN PULSE",
+            "EMERGENCY PROTOCOL"
+        )
+    if camera_shake_enabled:
+        camera_kick = maxf(camera_kick, 0.18)
+        impact_fov_pulse = maxf(impact_fov_pulse, 0.75)
+    var fx := ImpactFx.new()
+    fx.name = "SecondWindPulse"
+    fx.color = Color(1.0, 0.78, 0.28)
+    fx.scale_boost = 1.85
+    add_child(fx)
+    fx.global_position = at
+    for node in query_enemies_near(at, 4.2):
+        var enemy := node as DZEnemy
+        if enemy == null or enemy.dead:
+            continue
+        enemy.apply_shock(1.35)
+        enemy.take_damage(22.0, false, false, at)
+
 func _on_player_damaged(_amount: float, source_position: Vector3) -> void:
     if hud == null or player == null or not is_instance_valid(player):
         return
@@ -32812,6 +32992,8 @@ func _finish_run(won: bool) -> void:
     _sync_overdrive()
     if post_grade != null:
         post_grade.set_low_health(0.0)
+        post_grade.set_boss_pressure(0)
+    boss_phase_level = 1
     run_won = won
     _play_ui_audio("level_up" if won else "game_over")
     touch_id = -1
@@ -32839,6 +33021,8 @@ func _finish_run(won: bool) -> void:
                 unlocked_title = String(DZStageCatalog.stage(next_stage).get("title", next_stage))
             else:
                 unlocked_title = "CAMPAIGN COMPLETE // ALL SECTORS SECURED"
+        stored["tutorial_seen"] = true
+        tutorial_seen = true
         stored["last_seen_unix"] = int(Time.get_unix_time_from_system())
         if not DZSaveProfile.save_profile(stored):
             push_error("DEADLINE_ZERO_PROFILE_SAVE_FAILED")
@@ -33966,12 +34150,22 @@ static func grant_run(profile: Dictionary, stage_id: String, won: bool, run_stat
             }
             profile["best_runs"] = best_runs
 
+    var daily: Dictionary = DZDailyContract.record_run(profile, won, {
+        "kills": kills,
+        "time_sec": time_sec,
+        "level": level
+    })
+    scrap += int(daily.get("scrap", 0))
+    profile["scrap"] = int(profile.get("scrap", 0)) + int(daily.get("scrap", 0))
+
     return {
         "scrap": scrap,
         "first_clear": first_clear,
         "next_stage": next_stage,
         "new_record": new_record,
-        "best_record": (best_runs.get(stage_id, {}) as Dictionary).duplicate(true)
+        "best_record": (best_runs.get(stage_id, {}) as Dictionary).duplicate(true),
+        "daily_contract": (daily.get("state", {}) as Dictionary).duplicate(true),
+        "daily_reward": int(daily.get("scrap", 0))
     }
 
 static func unlock_or_select(profile: Dictionary, kind: String, id: String) -> bool:
@@ -34053,6 +34247,7 @@ extends CharacterBody3D
 signal health_changed(current: float, maximum: float)
 signal damaged(amount: float, source_position: Vector3)
 signal died
+signal second_wind_triggered(at: Vector3)
 
 var move_speed := 6.2
 var max_health := 100.0
@@ -34070,10 +34265,13 @@ var hero_id := "rook"
 var hero_accent := Color(0.18, 0.90, 1.0)
 var hero_mastery_unlocked := false
 var hero_mastery_title := ""
+var evolution_active := false
+var evolution_title := ""
 var weapon_tint := Color(0.18, 0.90, 1.0)
 var touch_move := Vector2.ZERO
 var fire_clock := 0.0
 var invulnerability := 0.0
+var revive_charges := 0
 var last_damage_source := Vector3(0.0, -9999.0, 0.0)
 var authored_visual: Node3D
 var authored_anim: AnimationPlayer
@@ -34339,13 +34537,25 @@ func _refresh_player_marker_style() -> void:
         player_marker_material.emission_energy_multiplier = 2.55
         player_marker_ring.scale = Vector3(1.07, 1.0, 1.07)
     else:
-        player_marker_material.albedo_color = Color(hero_accent.r, hero_accent.g, hero_accent.b, 0.78)
-        player_marker_material.emission = Color(hero_accent.r * 0.35, hero_accent.g * 0.35, hero_accent.b * 0.35)
-        player_marker_material.emission_energy_multiplier = 1.9
-        player_marker_ring.scale = Vector3.ONE
+        var marker_tint := hero_accent.lerp(Color(1.0, 0.82, 0.32), 0.55) if evolution_active else hero_accent
+        player_marker_material.albedo_color = Color(marker_tint.r, marker_tint.g, marker_tint.b, 0.78)
+        player_marker_material.emission = Color(marker_tint.r * 0.35, marker_tint.g * 0.35, marker_tint.b * 0.35)
+        player_marker_material.emission_energy_multiplier = 2.25 if evolution_active else 1.9
+        player_marker_ring.scale = Vector3(1.04, 1.0, 1.04) if evolution_active else Vector3.ONE
     var locator := get_node_or_null("PlayerPressureLocator") as Node3D
     if locator != null:
         locator.visible = player_marker_pressure
+
+func _refresh_evolution_style() -> void:
+    var evolved := Color(1.0, 0.82, 0.32)
+    weapon_accent_base_emission = 2.75 if evolution_active else (2.35 if weapon_mastery_unlocked else 1.85)
+    if weapon_accent_material != null:
+        weapon_accent_material.emission_energy_multiplier = weapon_accent_base_emission
+    if hero_edge_material != null:
+        hero_edge_material.emission_energy_multiplier = 1.95 if evolution_active else 1.35
+        if evolution_active:
+            hero_edge_material.emission = hero_accent.lerp(evolved, 0.55)
+    _refresh_player_marker_style()
 
 func _constrain_to_arena() -> void:
     var clamped_x := clampf(global_position.x, -ARENA_HALF_EXTENT, ARENA_HALF_EXTENT)
@@ -34405,12 +34615,22 @@ func take_damage(amount: float, source_position: Vector3 = Vector3(0.0, -9999.0,
     if invulnerability > 0.0 or health <= 0.0:
         return
     var applied := amount * damage_taken_multiplier
-    health = max(0.0, health - applied)
+    health = maxf(0.0, health - applied)
     invulnerability = 0.18
     last_damage_source = source_position
     health_changed.emit(health, max_health)
     damaged.emit(applied, source_position)
     _trigger_damage_feedback()
+    if health <= 0.0 and revive_charges > 0:
+        revive_charges -= 1
+        health = maxf(1.0, max_health * 0.38)
+        invulnerability = 1.25
+        hit_reaction_left = 0.0
+        health_changed.emit(health, max_health)
+        if authored_anim != null and authored_anim.has_animation("Idle_Gun"):
+            _play_authored("Idle_Gun")
+        second_wind_triggered.emit(global_position)
+        return
     if health <= 0.0:
         hit_reaction_left = 0.0
         if authored_anim != null and authored_anim.has_animation("Death"):
@@ -34498,6 +34718,10 @@ func apply_upgrade(id: String) -> void:
     if DZUpgradeCatalog.has_upgrade(id):
         _apply_catalog_upgrade(id)
         upgrade_stacks[id] = int(upgrade_stacks.get(id, 0)) + 1
+        if DZUpgradeCatalog.is_evolution(id):
+            evolution_active = true
+            evolution_title = String(DZUpgradeCatalog.entry(id).get("title", id))
+        _refresh_evolution_style()
         return
     if id.ends_with("_protocol"):
         if applied_protocols.has(id):
@@ -34598,6 +34822,8 @@ func _apply_catalog_upgrade(id: String) -> void:
                 dash_shock_damage += value
             "dash_shock_stun_add":
                 dash_shock_stun += value
+            "revive_charges_add":
+                revive_charges += int(value)
     if health_changed_now:
         health_changed.emit(health, max_health)
 
@@ -34608,8 +34834,11 @@ func configure_loadout(hero_choice: String, weapon_choice: String, hero_level: i
     hero_id = hero_choice if DZLoadoutCatalog.has_hero(hero_choice) else "rook"
     hero_accent = Color(hero.get("accent", Color(0.18, 0.90, 1.0)))
     overdrive_active = false
+    evolution_active = false
+    evolution_title = ""
     upgrade_stacks.clear()
     applied_protocols.clear()
+    revive_charges = 0
     max_health = float(hero["max_health"]) * (1.0 + 0.08 * float(hero_level))
     var plating_rank := clampi(int(workshop.get("plating", 0)), 0, DZWorkshopCatalog.MAX_RANK)
     max_health += DZWorkshopCatalog.PLATING_HP_PER_RANK * float(plating_rank)
@@ -35629,12 +35858,22 @@ func configure(theme: Dictionary) -> void:
     material.set_shader_parameter("aberration", 0.0 if reduced_flashes else 0.35)
     material.set_shader_parameter("low_health", 0.0)
     material.set_shader_parameter("low_health_pulse", 0.0 if reduced_flashes else 1.0)
+    material.set_shader_parameter("weather_mode", float(theme.get("weather_mode", 0.0)))
+    material.set_shader_parameter("weather_intensity", float(theme.get("weather_intensity", 0.30)))
+    material.set_shader_parameter("weather_speed", float(theme.get("weather_speed", 0.5)))
+    material.set_shader_parameter("weather_color", theme.get("motes_color", Color(0.62, 0.78, 0.88, 0.22)))
+    material.set_shader_parameter("boss_pressure", 0.0)
 
 func set_reduced_flashes(enabled: bool) -> void:
     reduced_flashes = enabled
     if material != null:
         material.set_shader_parameter("aberration", 0.0 if enabled else 0.35)
         material.set_shader_parameter("low_health_pulse", 0.0 if enabled else 1.0)
+
+func set_boss_pressure(phase: int) -> void:
+    if material == null:
+        return
+    material.set_shader_parameter("boss_pressure", clampf(float(maxi(phase, 0)), 0.0, 3.0))
 
 func set_low_health(value: float) -> void:
     _low_health = clampf(value, 0.0, 1.0)
@@ -36296,6 +36535,8 @@ static func defaults() -> Dictionary:
         "weapon_levels": {"vanguard": 0},
         "best_runs": {},
         "workshop_levels": _default_workshop_levels(),
+        "daily_contract": DZDailyContract.defaults(),
+        "tutorial_seen": false,
         "last_seen_unix": 0
     }
 
@@ -36355,6 +36596,8 @@ static func sanitize(raw: Dictionary) -> Dictionary:
     out["weapon_levels"] = _levels(raw.get("weapon_levels", {}), weapons)
     out["best_runs"] = _best_runs(raw.get("best_runs", {}))
     out["workshop_levels"] = _workshop_levels(raw.get("workshop_levels", {}))
+    out["daily_contract"] = DZDailyContract.sanitize_state(raw.get("daily_contract", {}))
+    out["tutorial_seen"] = bool(raw.get("tutorial_seen", false))
 
     out["last_seen_unix"] = maxi(0, int(raw.get("last_seen_unix", 0)))
     return out
@@ -36973,6 +37216,11 @@ const UPGRADES := {
         "title": "SHOCKWAVE DRIVE", "detail": "Dash ends in a stunning blast", "family": "MOBILITY",
         "rarity": "epic", "max_stacks": 2, "mods": {"dash_shock_damage_add": 16.0, "dash_shock_stun_add": 0.55}
     },
+    "second_wind": {
+        "title": "SECOND WIND", "detail": "Survive one lethal hit: restore 38% HP and stun enemies nearby",
+        "family": "SURVIVAL", "rarity": "epic", "max_stacks": 1,
+        "mods": {"revive_charges_add": 1}
+    },
     "storm_cyclone": {
         "title": "CYCLONE BREACH", "detail": "EVOLUTION // AP Rounds + Split Barrel maxed: +2 pierce, +30% damage, +15% projectile speed",
         "family": "EVOLUTION", "rarity": "epic", "max_stacks": 1, "kind": "evolution",
@@ -37094,6 +37342,7 @@ const THEMES := {
         "accent": Color(0.184, 0.820, 1.0), "hazard": Color(1.0, 0.56, 0.16),
         "post_tint": Color(0.94, 1.0, 1.05), "vignette": 0.24, "grain": 0.025,
         "motes_color": Color(0.62, 0.78, 0.88, 0.22), "motes_kind": "dust",
+        "weather_mode": 0.0, "weather_intensity": 0.30, "weather_speed": 0.45,
         "puddle_amount": 0.20, "wetness": 0.24
     },
     "cinder_foundry": {
@@ -37107,6 +37356,7 @@ const THEMES := {
         "accent": Color(1.0, 0.561, 0.161), "hazard": Color(1.0, 0.42, 0.08),
         "post_tint": Color(1.05, 0.98, 0.90), "vignette": 0.28, "grain": 0.030,
         "motes_color": Color(1.0, 0.45, 0.16, 0.30), "motes_kind": "embers",
+        "weather_mode": 1.0, "weather_intensity": 0.48, "weather_speed": 0.62,
         "puddle_amount": 0.06, "wetness": 0.12
     },
     "reactor_core": {
@@ -37120,6 +37370,7 @@ const THEMES := {
         "accent": Color(0.302, 1.0, 0.690), "hazard": Color(0.34, 1.0, 0.60),
         "post_tint": Color(0.93, 1.04, 0.98), "vignette": 0.26, "grain": 0.028,
         "motes_color": Color(0.35, 0.95, 0.68, 0.25), "motes_kind": "spores",
+        "weather_mode": 2.0, "weather_intensity": 0.40, "weather_speed": 0.38,
         "puddle_amount": 0.16, "wetness": 0.30
     },
     "drowned_relay": {
@@ -37133,6 +37384,7 @@ const THEMES := {
         "accent": Color(0.518, 0.580, 1.0), "hazard": Color(0.52, 0.72, 1.0),
         "post_tint": Color(0.93, 0.97, 1.06), "vignette": 0.30, "grain": 0.032,
         "motes_color": Color(0.58, 0.66, 1.0, 0.28), "motes_kind": "rain",
+        "weather_mode": 3.0, "weather_intensity": 0.68, "weather_speed": 1.10,
         "puddle_amount": 0.34, "wetness": 0.55
     }
 }

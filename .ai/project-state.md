@@ -47,27 +47,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-21T23:26:47Z
+Generated: 2026-12-22T00:26:40Z
 
 ### Git
 - Branch: `main`
-- Head: `26fe9ce5835b`
-- Commit date: 2026-12-21T23:26:11Z
-- Commit: docs(store): record reroll runtime screenshot approval
-- Tracked files: 1310
+- Head: `a33b17d7da67`
+- Commit date: 2026-12-22T00:26:21Z
+- Commit: feat(meta): add daily contracts, hero codex and first-run guidance
+- Tracked files: 1311
 
 ### Recently changed files
+- `docs/QUALITY_VOCABULARY.md`
+- `godot/README.md`
+- `godot/scripts/DailyContract.gd`
+- `godot/scripts/Home.gd`
+- `godot/scripts/Hud.gd`
+- `godot/scripts/Main.gd`
+- `godot/scripts/MetaProgression.gd`
+- `godot/scripts/SaveProfile.gd`
+- `godot/scripts/Player.gd`
+- `godot/scripts/PostGrade.gd`
+- `godot/scripts/VisualTheme.gd`
+- `godot/shaders/post_grade.gdshader`
+- `godot/scripts/Enemy.gd`
+- `godot/scripts/UpgradeCatalog.gd`
+- `godot/tests/play_store_claims_test.gd`
+- `play/store/LISTING.md`
+- `play/store/RELEASE_NOTES.md`
 - `play/store/RELEASE_READINESS.md`
 - `play/store/VISUAL_APPROVAL.md`
 - `play/store/phone-screenshots/01-first-playable.png`
-- `play/store/phone-screenshots/02-midrun-pressure.png`
-- `play/store/phone-screenshots/03-boss-encounter.png`
-- `play/store/phone-screenshots/04-upgrade-choice.png`
-- `play/store/phone-screenshots/05-run-end.png`
-- `docs/QUALITY_VOCABULARY.md`
-- `godot/README.md`
-- `godot/scripts/Hud.gd`
-- `godot/scripts/Main.gd`
 
 ### Project signals
 - `build.gradle`

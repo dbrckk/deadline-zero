@@ -1371,6 +1371,7 @@
         "core/src/test/java/com/deadlinezero/game/visual/ActorMaterialProfileTest.java",
         "core/src/test/java/com/deadlinezero/game/visual/WeaponLegendaryPresentationTest.java",
         "godot/scripts/AssetLibrary.gd",
+        "godot/scripts/Enemy.gd",
         "godot/scripts/Home.gd",
         "godot/scripts/Main.gd",
         "godot/scripts/Player.gd",
@@ -1385,8 +1386,7 @@
         "godot/tests/enemy_hit_reaction_test.gd",
         "godot/tests/first_playable_run_path_test.gd",
         "godot/tests/native_enemy_behavior_test.gd",
-        "godot/tests/play_feature_graphic_render_test.gd",
-        "godot/tests/player_damage_feedback_test.gd"
+        "godot/tests/play_feature_graphic_render_test.gd"
       ],
       "in_degree": 63,
       "out_degree": 15
@@ -1571,6 +1571,7 @@
         "core/src/test/java/com/deadlinezero/game/meta/BalanceHealthRulesTest.java",
         "core/src/test/java/com/deadlinezero/game/meta/BalanceTelemetryReportTest.java",
         "godot/scripts/AssetLibrary.gd",
+        "godot/scripts/DailyContract.gd",
         "godot/scripts/Enemy.gd",
         "godot/tests/burn_status_fx_test.gd",
         "godot/tests/cryo_status_fx_test.gd",
@@ -1580,7 +1581,7 @@
         "tools/sprites/validate_actor_production_contracts.py",
         "tools/sprites/validate_final_art_promotion_consistency.py"
       ],
-      "in_degree": 20,
+      "in_degree": 21,
       "out_degree": 1
     },
     "core/src/main/java/com/deadlinezero/game/meta/BalanceRunSample.java": {
@@ -3408,13 +3409,14 @@
         "core/src/test/java/com/deadlinezero/game/meta/EndgameMutatorRulesTest.java",
         "core/src/test/java/com/deadlinezero/game/meta/StageRulesTest.java",
         "core/src/test/java/com/deadlinezero/game/meta/ThreatProgressionServiceTest.java",
+        "godot/scripts/DailyContract.gd",
         "godot/scripts/Home.gd",
         "godot/scripts/Hud.gd",
         "godot/scripts/MetaProgression.gd",
         "godot/scripts/StageCatalog.gd",
         "godot/tests/first_playable_run_path_test.gd"
       ],
-      "in_degree": 22,
+      "in_degree": 23,
       "out_degree": 1
     },
     "core/src/main/java/com/deadlinezero/game/services/BillingService.java": {
@@ -3639,6 +3641,7 @@
         "core/src/test/java/com/deadlinezero/game/progression/WeaponFamilyLegendaryBalanceTest.java",
         "core/src/test/java/com/deadlinezero/game/progression/WeaponFamilyLegendaryTest.java",
         "core/src/test/java/com/deadlinezero/game/services/ThermalServiceTest.java",
+        "godot/scripts/DailyContract.gd",
         "godot/scripts/Home.gd",
         "godot/scripts/Hud.gd",
         "godot/scripts/Main.gd",
@@ -3653,7 +3656,7 @@
         "godot/tests/upgrade_choice_render_test.gd",
         "tools/audio/generate_deadline_zero_audio.py"
       ],
-      "in_degree": 61,
+      "in_degree": 62,
       "out_degree": 0
     },
     "core/src/main/java/com/deadlinezero/game/ui/MetaLayout.java": {
@@ -4949,6 +4952,7 @@
         "godot/scripts/Hud.gd",
         "godot/scripts/LightingDirector.gd",
         "godot/scripts/Main.gd",
+        "godot/scripts/PostGrade.gd",
         "godot/scripts/Projectile.gd",
         "godot/scripts/RunDirector.gd",
         "godot/scripts/VisualTheme.gd",
@@ -4964,7 +4968,7 @@
         "tools/blender/build_enemy_signatures.py",
         "tools/blender/build_industrial_kit.py"
       ],
-      "in_degree": 56,
+      "in_degree": 57,
       "out_degree": 6
     },
     "core/src/main/java/com/deadlinezero/game/world/BiomeEnemyBehaviorRules.java": {
@@ -7056,6 +7060,20 @@
       "in_degree": 3,
       "out_degree": 3
     },
+    "godot/scripts/DailyContract.gd": {
+      "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/meta/BalanceHealthRules.java",
+        "core/src/main/java/com/deadlinezero/game/services/AdsService.java",
+        "core/src/main/java/com/deadlinezero/game/services/ThermalService.java"
+      ],
+      "dependents": [
+        "godot/scripts/Home.gd",
+        "godot/scripts/MetaProgression.gd",
+        "godot/scripts/SaveProfile.gd"
+      ],
+      "in_degree": 3,
+      "out_degree": 3
+    },
     "godot/scripts/DamageDirectionArc.gd": {
       "dependencies": [],
       "dependents": [
@@ -7069,6 +7087,7 @@
         "core/src/main/java/com/deadlinezero/game/combat/WeaponSignatureRuntime.java",
         "core/src/main/java/com/deadlinezero/game/config/GraphicsSettings.java",
         "core/src/main/java/com/deadlinezero/game/entities/Enemy.java",
+        "core/src/main/java/com/deadlinezero/game/entities/Player.java",
         "core/src/main/java/com/deadlinezero/game/meta/BalanceHealthRules.java",
         "core/src/main/java/com/deadlinezero/game/meta/BalanceTelemetrySegments.java",
         "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
@@ -7162,7 +7181,7 @@
         "godot/tests/world_target_lock_test.gd"
       ],
       "in_degree": 79,
-      "out_degree": 13
+      "out_degree": 14
     },
     "godot/scripts/EnemyProjectile.gd": {
       "dependencies": [
@@ -7207,6 +7226,7 @@
         "godot/scripts/AssetLibrary.gd",
         "godot/scripts/AudioMix.gd",
         "godot/scripts/CombatAudio.gd",
+        "godot/scripts/DailyContract.gd",
         "godot/scripts/GameSettings.gd",
         "godot/scripts/LoadoutCatalog.gd",
         "godot/scripts/MetaProgression.gd",
@@ -7220,7 +7240,7 @@
       ],
       "dependents": [],
       "in_degree": 0,
-      "out_degree": 20
+      "out_degree": 21
     },
     "godot/scripts/Hud.gd": {
       "dependencies": [
@@ -7349,6 +7369,7 @@
         "core/src/main/java/com/deadlinezero/game/combat/WeaponSignatureRuntime.java",
         "core/src/main/java/com/deadlinezero/game/services/AdsService.java",
         "core/src/main/java/com/deadlinezero/game/services/ThermalService.java",
+        "godot/scripts/DailyContract.gd",
         "godot/scripts/LoadoutCatalog.gd",
         "godot/scripts/StageCatalog.gd",
         "godot/scripts/WorkshopCatalog.gd"
@@ -7358,7 +7379,7 @@
         "godot/scripts/Main.gd"
       ],
       "in_degree": 2,
-      "out_degree": 6
+      "out_degree": 7
     },
     "godot/scripts/Player.gd": {
       "dependencies": [
@@ -7430,12 +7451,14 @@
       "out_degree": 16
     },
     "godot/scripts/PostGrade.gd": {
-      "dependencies": [],
+      "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java"
+      ],
       "dependents": [
         "godot/scripts/Main.gd"
       ],
       "in_degree": 1,
-      "out_degree": 0
+      "out_degree": 1
     },
     "godot/scripts/Projectile.gd": {
       "dependencies": [
@@ -7499,6 +7522,7 @@
       "dependencies": [
         "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGraphicsProfileProbeTest.java",
         "core/src/main/java/com/deadlinezero/game/services/ThermalService.java",
+        "godot/scripts/DailyContract.gd",
         "godot/scripts/LoadoutCatalog.gd",
         "godot/scripts/StageCatalog.gd",
         "godot/scripts/WorkshopCatalog.gd"
@@ -7508,7 +7532,7 @@
         "godot/scripts/Main.gd"
       ],
       "in_degree": 2,
-      "out_degree": 5
+      "out_degree": 6
     },
     "godot/scripts/SectorHazard.gd": {
       "dependencies": [
@@ -7969,14 +7993,6 @@
       "dependents": [],
       "in_degree": 0,
       "out_degree": 2
-    },
-    "godot/tests/player_damage_feedback_test.gd": {
-      "dependencies": [
-        "core/src/main/java/com/deadlinezero/game/entities/Player.java"
-      ],
-      "dependents": [],
-      "in_degree": 0,
-      "out_degree": 1
     },
     "godot/tests/player_targeting_stability_test.gd": {
       "dependencies": [

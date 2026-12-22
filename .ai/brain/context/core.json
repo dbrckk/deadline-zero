@@ -2,117 +2,141 @@
   "area": "core",
   "files": [
     {
-      "path": "core/src/test/java/com/deadlinezero/game/visual/CombatHudLayoutTest.java",
+      "path": "core/src/main/java/com/deadlinezero/game/entities/Enemy.java",
       "reasons": [
-        "selected-test",
+        "dependency-neighbor",
+        "reverse-dependency-neighbor"
+      ],
+      "score": 2685
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/entities/Player.java",
+      "reasons": [
+        "dependency-neighbor",
+        "reverse-dependency-neighbor"
+      ],
+      "score": 1890
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
         "symbol-indexed"
       ],
-      "score": 75
+      "score": 1625
     },
     {
-      "path": "core/src/main/java/com/deadlinezero/game/entities/Projectile.java",
+      "path": "core/src/main/java/com/deadlinezero/game/DeadlineZeroGame.java",
+      "reasons": [
+        "dependency-neighbor",
+        "reverse-dependency-neighbor"
+      ],
+      "score": 1510
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/meta/RunStageContext.java",
       "reasons": [
         "dependency-neighbor"
       ],
-      "score": 50
+      "score": 1050
     },
     {
-      "path": "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
+      "path": "core/src/main/java/com/deadlinezero/game/world/BiomeEnemyRoster.java",
       "reasons": [
-        "dependency-neighbor"
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
       ],
-      "score": 50
+      "score": 940
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/ui/UiRenderer.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 880
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/progression/Upgrade.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 825
     },
     {
       "path": "core/src/main/java/com/deadlinezero/game/services/ThermalService.java",
       "reasons": [
         "dependency-neighbor"
       ],
-      "score": 50
+      "score": 775
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/visual/VisualTheme.java",
+      "reasons": [
+        "dependency-neighbor"
+      ],
+      "score": 775
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/visual/GameArt.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 770
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
+      "reasons": [
+        "dependency-neighbor"
+      ],
+      "score": 700
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 670
     },
     {
       "path": "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
       "reasons": [
-        "dependency-neighbor"
+        "dependency-neighbor",
+        "reverse-dependency-neighbor"
       ],
-      "score": 50
+      "score": 605
     },
     {
-      "path": "core/src/main/java/com/deadlinezero/game/combat/WeaponSignatureRuntime.java",
+      "path": "core/src/main/java/com/deadlinezero/game/ui/UiTypography.java",
       "reasons": [
         "dependency-neighbor"
       ],
-      "score": 25
+      "score": 600
     },
     {
-      "path": "core/src/main/java/com/deadlinezero/game/entities/Player.java",
+      "path": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
       "reasons": [
-        "dependency-neighbor"
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
       ],
-      "score": 25
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/meta/BalanceTelemetrySegments.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 25
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/meta/MasteryProgress.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 25
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/meta/RunRecoveryAdvice.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 25
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/meta/RunRewardCalculator.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 25
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/progression/Upgrade.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 25
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/services/AdsService.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 25
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/util/Pools.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 25
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/visual/ChampionVariantPresentation.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 25
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 25
+      "score": 600
     }
   ],
   "generated_by": "dbrckk/repo-brain-v6",
