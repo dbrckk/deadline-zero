@@ -72,9 +72,9 @@ static func record_run(profile: Dictionary, won: bool, run_stats: Dictionary, no
 
 static func describe(state: Dictionary) -> String:
     var data := for_day(String(state.get("day", day_key())))
-    var status := "CLAIMED" if bool(state.get("claimed", false)) else "ACTIVE"
+    var status := DZLocale.t("CLAIMED") if bool(state.get("claimed", false)) else DZLocale.t("ACTIVE")
     return "%s  //  %s  [%d/%d]  //  +%d SCRAP  //  %s" % [
-        String(data["title"]), String(data["detail"]),
+        DZLocale.t(String(data["title"])), DZLocale.t(String(data["detail"])),
         int(state.get("progress", 0)), int(data["goal"]),
         int(data["reward"]), status
     ]

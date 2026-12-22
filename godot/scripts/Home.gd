@@ -294,7 +294,7 @@ func _build_stage_cards() -> void:
         var detail := ""
         if not unlocked:
             var previous_data := DZStageCatalog.stage(String(ordered[index - 1]))
-            detail = "LOCKED  ·  CLEAR %s FIRST" % String(previous_data["title"])
+            detail = DZLocale.t("LOCKED  ·  CLEAR %s FIRST") % String(previous_data["title"])
         elif cleared.has(stage_key):
             var best_entry: Dictionary = best_runs.get(stage_key, {}) if best_runs.has(stage_key) else {}
             var best_time := float(best_entry.get("time_sec", 0.0)) if bool(best_entry.get("won", false)) else 0.0
@@ -628,7 +628,7 @@ func _build_milestone_cards() -> void:
         row.add_child(status)
         var text := Label.new()
         text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        text.text = "%s  //  %s" % [String(item["title"]), String(item["detail"])]
+        text.text = "%s  //  %s" % [DZLocale.t(String(item["title"])), DZLocale.t(String(item["detail"]))]
         text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         text.add_theme_font_size_override("font_size", 14)
         text.add_theme_color_override("font_color", Color(0.92, 0.95, 0.98) if unlocked else Color(0.68, 0.78, 0.86))

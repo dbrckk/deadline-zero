@@ -1193,7 +1193,7 @@ func _finish_run(won: bool) -> void:
             var milestone_titles: Array = []
             for milestone_entry in unlocked_milestones:
                 if milestone_entry is Dictionary:
-                    milestone_titles.append(String((milestone_entry as Dictionary).get("title", "")))
+                    milestone_titles.append(DZLocale.t(String((milestone_entry as Dictionary).get("title", ""))))
             var milestone_line := "CAREER MILESTONE  //  %s" % " · ".join(milestone_titles)
             extra_unlock_line = milestone_line if extra_unlock_line.is_empty() else extra_unlock_line + "\n" + milestone_line
         stored["tutorial_seen"] = true

@@ -21,7 +21,10 @@ static func entry(id: String) -> Dictionary:
     for raw in MILESTONES:
         var item := raw as Dictionary
         if String(item["id"]) == id:
-            return item.duplicate(true)
+            var out: Dictionary = item.duplicate(true)
+            out["title"] = DZLocale.t(String(out.get("title", "")))
+            out["detail"] = DZLocale.t(String(out.get("detail", "")))
+            return out
     return {}
 
 static func sanitize(raw) -> Array:
