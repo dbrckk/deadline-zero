@@ -71,6 +71,7 @@ blender/
   refine_rex_rifle_attack.py
   render_actor_8dir.py
   repair_rex_weights.py
+  retarget_v2_animations.py
   style_rex_materials.py
   validate_rex_weapon_visibility.py
   validate_rig.py
@@ -3889,6 +3890,53 @@ args = parse_args()
 reports = [repair_mesh(m, arm, lo, hi, args) for m in meshes]
 residual = sum(r["suspicious_after"] for r in reports)
 payload = {
+```
+
+## File: blender/retarget_v2_animations.py
+```python
+#!/usr/bin/env python3
+"""Copy the Quaternius zombie-apocalypse actions onto the MPFB2 survivor rig.
+
+Run:
+  LD_LIBRARY_PATH=/opt/data/tools/blender/libs/usr/lib/x86_64-linux-gnu:/opt/data/tools/blender \
+    /opt/data/tools/blender/blender -b --factory-startup -P tools/blender/retarget_v2_animations.py
+"""
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+BLEND = ROOT / "art_sources/characters_v2/survivor_rook.blend"
+SRC = ROOT / "godot/assets/third_party/quaternius/zombie_apocalypse/player_matt.gltf"
+⋮----
+def main() -> None
+⋮----
+rig = next((o for o in bpy.data.objects if o.type == "ARMATURE"), None)
+⋮----
+before_objects = set(bpy.data.objects.keys())
+before_actions = set(bpy.data.actions.keys())
+⋮----
+imported = [o for o in bpy.data.objects if o.name not in before_objects]
+source_actions = [a for a in bpy.data.actions if a.name not in before_actions]
+⋮----
+bone_names = {b.name for b in rig.data.bones}
+bone_map = {
+copied = []
+⋮----
+original_name = action.name
+clip = action.copy()
+⋮----
+path = fc.data_path
+⋮----
+bone = path.split('"')[1]
+⋮----
+mapped = bone_map.get(bone)
+⋮----
+# Remove the imported duplicate action so the copy can reclaim the
+# original clip name (otherwise glTF exports Idle_Gun.001 etc.).
+⋮----
+track = rig.animation_data.nla_tracks.new()
+⋮----
+strip = track.strips.new(original_name, 0, clip)
+⋮----
+# Remove imported source objects so only the v2 survivor is exported.
 ```
 
 ## File: blender/style_rex_materials.py

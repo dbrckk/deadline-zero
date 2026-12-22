@@ -1,22 +1,19 @@
 # Change impact
 
-Base: f29594fcd60aa1053a66730864ce9caa7c738fa8
-Head: 2c0e1440fb60fa03e977f57b0609c24992da2470
+Base: 0a05ed591877333685b905636cbc7d15ac916d3e
+Head: 17d7da23654b016cb13e4952de4d765e715600fe
 
 ## Changed files
-- M art_sources/characters_v2/README.md
-- A art_sources/characters_v2/survivor_rook.blend
-- A docs/FREE_3D_ASSETS.md
 - M docs/QUALITY_VOCABULARY.md
 - M godot/README.md
-- A godot/assets/generated/actors/dz_rook_v2.glb
-- A tools/blender/generate_mpfb_character.py
+- M godot/scripts/Hud.gd
+- M godot/scripts/Locale.gd
+- M godot/scripts/Main.gd
+- A godot/scripts/PulseSkill.gd
 
 ## Affected areas
-- art_sources
 - docs
 - godot
-- tools
 
 ## Related test candidates
 - No direct filename-based test match detected.

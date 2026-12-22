@@ -2,23 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "Add debug performance telemetry for physical QA",
-      "terms": [
-        "add",
-        "debug",
-        "performance",
-        "physical",
-        "qa",
-        "telemetry"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/scripts/Main.gd",
-        "godot/tests/first_playable_run_path_test.gd"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "Type debug performance snapshot in first-playable test",
       "terms": [
         "debug",
@@ -1406,6 +1389,31 @@
       "useful": [
         "tools/blender/generate_mpfb_character.py"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(combat): add pulse active skill with HUD button and Q binding",
+      "terms": [
+        "active",
+        "add",
+        "binding",
+        "button",
+        "combat",
+        "feat",
+        "hud",
+        "pulse",
+        "skill"
+      ],
+      "tests": [],
+      "useful": [
+        "godot/scripts/AssetLibrary.gd",
+        "godot/scripts/Hud.gd",
+        "godot/scripts/Locale.gd",
+        "godot/scripts/Main.gd",
+        "godot/scripts/Player.gd",
+        "godot/scripts/PulseSkill.gd",
+        "tools/blender/retarget_v2_animations.py"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -1937,10 +1945,15 @@
       "core/src/main/java/com/deadlinezero/game/visual/ActiveBuildStatus.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/ActiveBuildStatusTest.java": 4,
-      "godot/scripts/Hud.gd": 4,
-      "godot/scripts/Main.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Hud.gd": 8,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 8,
+      "godot/scripts/Player.gd": 4,
+      "godot/scripts/PulseSkill.gd": 4,
       "godot/tests/hud_readability_hierarchy_test.gd": 4,
-      "godot/tests/rendered_frame_smoke_test.gd": 4
+      "godot/tests/rendered_frame_smoke_test.gd": 4,
+      "tools/blender/retarget_v2_animations.py": 4
     },
     "actor": {
       "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java": 4,
@@ -2011,7 +2024,7 @@
       "core/src/test/java/com/deadlinezero/game/visual/EnvironmentArtCatalogTest.java": 4,
       "godot/scripts/Accessibility.gd": 4,
       "godot/scripts/ArcLinkFx.gd": 4,
-      "godot/scripts/AssetLibrary.gd": 8,
+      "godot/scripts/AssetLibrary.gd": 12,
       "godot/scripts/BurnStatusFx.gd": 4,
       "godot/scripts/CombatAudio.gd": 12,
       "godot/scripts/CombatFeel.gd": 4,
@@ -2022,16 +2035,16 @@
       "godot/scripts/FieldCache.gd": 4,
       "godot/scripts/GameSettings.gd": 16,
       "godot/scripts/Home.gd": 32,
-      "godot/scripts/Hud.gd": 28,
+      "godot/scripts/Hud.gd": 32,
       "godot/scripts/ImpactFx.gd": 12,
       "godot/scripts/InfernoBlastFx.gd": 4,
       "godot/scripts/LightingDirector.gd": 4,
       "godot/scripts/LoadoutCatalog.gd": 4,
-      "godot/scripts/Locale.gd": 20,
+      "godot/scripts/Locale.gd": 24,
       "godot/scripts/Main.gd": 40,
       "godot/scripts/MetaProgression.gd": 12,
       "godot/scripts/MilestoneCatalog.gd": 8,
-      "godot/scripts/Player.gd": 16,
+      "godot/scripts/Player.gd": 20,
       "godot/scripts/PostGrade.gd": 24,
       "godot/scripts/Projectile.gd": 16,
       "godot/scripts/SaveProfile.gd": 12,
@@ -2393,8 +2406,15 @@
       "tools/blender/build_enemy_armor.py": 4
     },
     "binding": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Player.gd": 4,
       "godot/scripts/Projectile.gd": 4,
-      "godot/tests/weapon_presentation_test.gd": 4
+      "godot/scripts/PulseSkill.gd": 4,
+      "godot/tests/weapon_presentation_test.gd": 4,
+      "tools/blender/retarget_v2_animations.py": 4
     },
     "biome": {
       "core/src/main/java/com/deadlinezero/game/visual/EnvironmentArtCatalog.java": 4,
@@ -2657,6 +2677,15 @@
       "godot/scripts/EnemyProjectile.gd": 4,
       "godot/scripts/Main.gd": 8,
       "godot/scripts/SectorHazard.gd": 4
+    },
+    "button": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "godot/scripts/PulseSkill.gd": 4,
+      "tools/blender/retarget_v2_animations.py": 4
     },
     "by": {
       "godot/scripts/Projectile.gd": 4,
@@ -2953,11 +2982,14 @@
       "core/src/test/java/com/deadlinezero/game/visual/CompanionRendererTest.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/EnemyHealthBarPresentationTest.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/OnboardingHintPolicyTest.java": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
       "godot/scripts/CombatAudio.gd": 4,
       "godot/scripts/Enemy.gd": 4,
-      "godot/scripts/Hud.gd": 16,
-      "godot/scripts/Main.gd": 36,
-      "godot/scripts/Player.gd": 4,
+      "godot/scripts/Hud.gd": 20,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 40,
+      "godot/scripts/Player.gd": 8,
+      "godot/scripts/PulseSkill.gd": 4,
       "godot/scripts/RunDirector.gd": 4,
       "godot/tests/authored_world_dressing_test.gd": 4,
       "godot/tests/combat_audio_feedback_test.gd": 4,
@@ -2966,7 +2998,8 @@
       "godot/tests/hud_readability_hierarchy_test.gd": 12,
       "godot/tests/pressure_frame_render_test.gd": 4,
       "godot/tests/rendered_frame_smoke_test.gd": 4,
-      "godot/tests/run_director_escalation_test.gd": 4
+      "godot/tests/run_director_escalation_test.gd": 4,
+      "tools/blender/retarget_v2_animations.py": 4
     },
     "combat-frame": {
       "godot/scripts/Main.gd": 4,
@@ -3671,7 +3704,7 @@
     "feat": {
       "godot/scripts/Accessibility.gd": 4,
       "godot/scripts/ArcLinkFx.gd": 8,
-      "godot/scripts/AssetLibrary.gd": 24,
+      "godot/scripts/AssetLibrary.gd": 28,
       "godot/scripts/BurnStatusFx.gd": 4,
       "godot/scripts/CombatAudio.gd": 4,
       "godot/scripts/CombatGroundMark.gd": 4,
@@ -3682,12 +3715,12 @@
       "godot/scripts/FieldCache.gd": 4,
       "godot/scripts/GameSettings.gd": 16,
       "godot/scripts/Home.gd": 32,
-      "godot/scripts/Hud.gd": 24,
+      "godot/scripts/Hud.gd": 28,
       "godot/scripts/ImpactFx.gd": 8,
       "godot/scripts/InfernoBlastFx.gd": 8,
       "godot/scripts/LightingDirector.gd": 4,
       "godot/scripts/LoadoutCatalog.gd": 4,
-      "godot/scripts/Locale.gd": 24,
+      "godot/scripts/Locale.gd": 28,
       "godot/scripts/Main.gd": 40,
       "godot/scripts/MetaProgression.gd": 12,
       "godot/scripts/MilestoneCatalog.gd": 8,
@@ -3695,6 +3728,7 @@
       "godot/scripts/Player.gd": 40,
       "godot/scripts/PostGrade.gd": 24,
       "godot/scripts/Projectile.gd": 20,
+      "godot/scripts/PulseSkill.gd": 4,
       "godot/scripts/RunSession.gd": 4,
       "godot/scripts/SaveProfile.gd": 12,
       "godot/scripts/SectorHazard.gd": 4,
@@ -3731,8 +3765,7 @@
       "godot/tests/world_target_lock_test.gd": 4,
       "tools/audio/generate_deadline_zero_audio.py": 4,
       "tools/blender/build_enemy_armor.py": 4,
-      "tools/blender/build_industrial_kit.py": 4,
-      "tools/blender/generate_mpfb_character.py": 4
+      "tools/blender/build_industrial_kit.py": 4
     },
     "feature": {
       "godot/tests/play_feature_graphic_render_test.gd": 12,
@@ -4349,22 +4382,26 @@
       "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java": 12,
       "core/src/test/java/com/deadlinezero/game/visual/ActiveBuildStatusTest.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/BossRevealCameraProfileTest.java": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
       "godot/scripts/DailyContract.gd": 4,
       "godot/scripts/Enemy.gd": 4,
       "godot/scripts/GameSettings.gd": 4,
       "godot/scripts/Home.gd": 4,
-      "godot/scripts/Hud.gd": 24,
+      "godot/scripts/Hud.gd": 28,
       "godot/scripts/LoadoutCatalog.gd": 4,
-      "godot/scripts/Locale.gd": 4,
-      "godot/scripts/Main.gd": 16,
+      "godot/scripts/Locale.gd": 8,
+      "godot/scripts/Main.gd": 20,
       "godot/scripts/MilestoneCatalog.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "godot/scripts/PulseSkill.gd": 4,
       "godot/scripts/StageCatalog.gd": 4,
       "godot/scripts/TextScale.gd": 4,
       "godot/scripts/UpgradeCatalog.gd": 4,
       "godot/scripts/WorkshopCatalog.gd": 4,
       "godot/tests/boss_hud_identity_test.gd": 8,
       "godot/tests/environment_identity_test.gd": 4,
-      "godot/tests/hud_readability_hierarchy_test.gd": 12
+      "godot/tests/hud_readability_hierarchy_test.gd": 12,
+      "tools/blender/retarget_v2_animations.py": 4
     },
     "human": {
       "tools/blender/generate_mpfb_character.py": 4
@@ -5692,6 +5729,15 @@
       "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java": 4,
       "tools/sprites/validate_final_art_promotion_consistency.py": 4
     },
+    "pulse": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "godot/scripts/PulseSkill.gd": 4,
+      "tools/blender/retarget_v2_animations.py": 4
+    },
     "pylon": {
       "godot/scripts/Main.gd": 4,
       "godot/tests/environment_identity_test.gd": 4
@@ -6507,7 +6553,14 @@
       "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/UpgradeIconRenderer.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/UpgradePresentation.java": 4,
-      "core/src/test/java/com/deadlinezero/game/visual/UpgradePresentationTest.java": 4
+      "core/src/test/java/com/deadlinezero/game/visual/UpgradePresentationTest.java": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "godot/scripts/PulseSkill.gd": 4,
+      "tools/blender/retarget_v2_animations.py": 4
     },
     "skinned": {
       "godot/scripts/AssetLibrary.gd": 4,

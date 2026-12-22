@@ -55,32 +55,35 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T18:42:01Z
+Generated: 2026-12-22T19:06:10Z
 
 ### Git
 - Branch: `main`
-- Head: `2c0e1440fb60`
-- Commit date: 2026-12-22T18:41:34Z
-- Commit: feat(art): generate free CC0 base human with MPFB2 and export validated rook v2 GLB
-- Tracked files: 1334
+- Head: `17d7da23654b`
+- Commit date: 2026-12-22T19:05:43Z
+- Commit: feat(combat): add pulse active skill with HUD button and Q binding
+- Tracked files: 1336
 
 ### Recently changed files
-- `art_sources/characters_v2/README.md`
-- `art_sources/characters_v2/survivor_rook.blend`
-- `docs/FREE_3D_ASSETS.md`
 - `docs/QUALITY_VOCABULARY.md`
 - `godot/README.md`
+- `godot/scripts/Hud.gd`
+- `godot/scripts/Locale.gd`
+- `godot/scripts/Main.gd`
+- `godot/scripts/PulseSkill.gd`
+- `art_sources/characters_v2/survivor_rook.blend`
+- `docs/FREE_3D_ASSETS.md`
 - `godot/assets/generated/actors/dz_rook_v2.glb`
-- `tools/blender/generate_mpfb_character.py`
+- `godot/scripts/AssetLibrary.gd`
+- `godot/scripts/Player.gd`
+- `tools/blender/retarget_v2_animations.py`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `godot/scripts/CombatAudio.gd`
-- `godot/scripts/Main.gd`
-- `tools/audio/generate_deadline_zero_audio.py`
-- `docs/UNREAL_EVALUATION.md`
+- `art_sources/characters_v2/README.md`
+- `tools/blender/generate_mpfb_character.py`
 
 ### Project signals
 - `build.gradle`

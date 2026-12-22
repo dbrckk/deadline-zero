@@ -70,6 +70,7 @@ scripts/
   Player.gd
   PostGrade.gd
   Projectile.gd
+  PulseSkill.gd
   RunDirector.gd
   RunSession.gd
   SaveProfile.gd
@@ -1043,7 +1044,12 @@ static func _load_v2_or_fallback(v2_path: String, fallback_path: String) -> Node
 
 static func survivor_v2(hero_id: String) -> Node3D:
     var v2_path := String(SURVIVOR_V2.get(hero_id, ""))
-    return _load_v2_or_fallback(v2_path, PLAYER)
+    var node := _load_v2_or_fallback(v2_path, PLAYER)
+    if node != null and not v2_path.is_empty() and ResourceLoader.exists(v2_path):
+        # MPFB ships a pale default skin material; grade the v2 base into the
+        # dark containment palette so it sits under the authored armor.
+        _grade_mesh_tree(node, Color(0.26, 0.32, 0.38), 0.84, 0.08)
+    return node
 
 static func enemy_v2(kind: String, variant: String = "") -> Node3D:
     var suffix := "_chubby" if kind in ["brute", "elite", "boss"] else "_basic"
@@ -5578,6 +5584,7 @@ signal restart_requested
 signal camp_requested
 signal next_sector_requested
 signal pause_requested
+signal pulse_requested
 signal resume_requested
 signal master_volume_changed(value: float)
 signal sfx_volume_changed(value: float)
@@ -5637,6 +5644,7 @@ var threat_panel: PanelContainer
 var threat_label: Label
 var pause_panel: PanelContainer
 var pause_button: Button
+var pulse_button: Button
 var pause_build_label: Label
 var pause_abandon_button: Button
 var pause_abandon_confirmed := false
@@ -5668,6 +5676,16 @@ var wave_style_ref: StyleBoxFlat
 var pause_normal_ref: StyleBoxFlat
 var pause_hover_ref: StyleBoxFlat
 var xp_bg_style_ref: StyleBoxFlat
+
+func set_pulse_state(ready_now: bool, cooldown_left: float) -> void:
+    if pulse_button == null:
+        return
+    if ready_now:
+        pulse_button.text = DZLocale.t("PULSE // READY")
+        pulse_button.add_theme_color_override("font_color", Color(0.72, 0.95, 1.0))
+    else:
+        pulse_button.text = "PULSE // %.1fs" % maxf(cooldown_left, 0.0)
+        pulse_button.add_theme_color_override("font_color", Color(0.48, 0.62, 0.68))
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
@@ -6601,6 +6619,28 @@ func _build() -> void:
     pause_button.add_theme_color_override("font_color", Color(0.78, 0.90, 0.96))
     pause_button.pressed.connect(func() -> void: pause_requested.emit())
     add_child(pause_button)
+
+    pulse_button = Button.new()
+    pulse_button.name = "PulseButton"
+    pulse_button.text = "PULSE"
+    pulse_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+    pulse_button.position = Vector2(-104.0, safe_top + 56.0)
+    pulse_button.size = Vector2(88, 42)
+    pulse_button.add_theme_font_size_override("font_size", 12)
+    var pulse_style := StyleBoxFlat.new()
+    pulse_style.bg_color = Color(0.010, 0.030, 0.042, 0.90)
+    pulse_style.border_color = Color(0.20, 0.82, 1.0, 0.62)
+    pulse_style.set_border_width_all(1)
+    pulse_style.corner_radius_top_left = 6
+    pulse_style.corner_radius_top_right = 6
+    pulse_style.corner_radius_bottom_left = 6
+    pulse_style.corner_radius_bottom_right = 6
+    pulse_button.add_theme_stylebox_override("normal", pulse_style)
+    pulse_button.add_theme_stylebox_override("hover", pulse_style)
+    pulse_button.add_theme_stylebox_override("pressed", pulse_style)
+    pulse_button.add_theme_color_override("font_color", Color(0.72, 0.93, 1.0))
+    pulse_button.pressed.connect(func() -> void: pulse_requested.emit())
+    add_child(pulse_button)
 
     pause_panel = PanelContainer.new()
     pause_panel.name = "PausePanel"
@@ -8188,6 +8228,10 @@ const FR_CATALOG := {
 	"PRIORITY TARGET": "CIBLE PRIORITAIRE",
 	"BOUNTY CLAIMED": "PRIME RÉCLAMÉE",
 	"RESUPPLY SECURED": "RAVITAILLEMENT SÉCURISÉ",
+	"PULSE": "PULSE",
+	"PULSE // READY": "PULSE // PRÊTE",
+	"THREAT STAGGERED  //  %d": "MENACES ÉTOURDIES  //  %d",
+	"CONTAINMENT TOOL": "OUTIL DE CONFINEMENT",
 }
 
 static func set_language(value: String) -> void:
@@ -8258,6 +8302,7 @@ var hit_freeze_left := 0.0
 var boss_reveal_target: DZEnemy
 var boss_reveal_left := 0.0
 var current_boss: DZEnemy
+var pulse_skill := DZPulseSkill.new()
 var impact_audio: AudioStreamPlayer
 var impact_audio_voices: Array[AudioStreamPlayer] = []
 var impact_voice_index := 0
@@ -8418,6 +8463,7 @@ func _ready() -> void:
     hud.next_sector_requested.connect(_on_next_sector_requested)
     hud.camp_requested.connect(_on_camp_requested)
     hud.pause_requested.connect(_on_pause_requested)
+    hud.pulse_requested.connect(_trigger_pulse)
     hud.resume_requested.connect(_on_resume_requested)
     hud.master_volume_changed.connect(_on_master_volume_changed)
     hud.sfx_volume_changed.connect(_on_sfx_volume_changed)
@@ -8714,6 +8760,9 @@ func _physics_process(delta: float) -> void:
         if not elite_bounty_spawned and elapsed >= float(stage["boss_at"]) * ELITE_BOUNTY_AT_RATIO:
             _spawn_elite_bounty()
     _update_music_pressure(delta)
+    pulse_skill.tick(delta)
+    if hud != null and player != null and is_instance_valid(player):
+        hud.set_pulse_state(pulse_skill.ready(), pulse_skill.cooldown_left)
     if elapsed >= next_boss_time and _has_active_boss():
         next_boss_time = elapsed + BOSS_RETRY_DELAY
     if not stage_boss_spawned and elapsed >= float(stage["boss_at"]):
@@ -8769,6 +8818,10 @@ func _dismiss_onboarding_hint() -> void:
         hud.hide_onboarding_hint()
 
 func _unhandled_input(event: InputEvent) -> void:
+    if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_Q:
+        _trigger_pulse()
+        get_viewport().set_input_as_handled()
+        return
     if player == null or game_over or not pending_upgrades.is_empty() or get_tree().paused:
         return
     if event is InputEventKey:
@@ -8958,6 +9011,34 @@ func _on_bounty_enemy_died(_xp_value: int, at: Vector3, enemy: DZEnemy) -> void:
         )
     if field_cache_spawned < FIELD_CACHE_MAX_SPAWNS and get_tree().get_nodes_in_group("field_caches").is_empty():
         _spawn_field_cache()
+
+func _trigger_pulse() -> void:
+    if player == null or not is_instance_valid(player) or game_over or player.health <= 0.0:
+        return
+    var result := pulse_skill.trigger(player.global_position)
+    if not bool(result.get("fired", false)):
+        return
+    var radius := float(result.get("radius", 4.2))
+    var damage := float(result.get("damage", 26.0))
+    var origin := player.global_position
+    var affected := 0
+    for enemy in get_tree().get_nodes_in_group("enemies"):
+        var e := enemy as DZEnemy
+        if e == null or e.dead:
+            continue
+        if e.global_position.distance_to(origin) <= radius:
+            e.apply_shock(float(result.get("stagger", 0.85)))
+            e.take_damage(damage, false)
+            affected += 1
+    var fx := ImpactFx.new()
+    fx.name = "PulseSkillBurst"
+    fx.color = Color(0.25, 0.86, 1.0)
+    fx.scale_boost = 2.2
+    add_child(fx)
+    fx.global_position = origin + Vector3(0.0, 0.55, 0.0)
+    _play_extra_cue("ui_bounty_claimed", 0.78, -7.0)
+    if hud != null:
+        hud.show_evolution_toast(DZLocale.t("PULSE"), DZLocale.t("THREAT STAGGERED  //  %d") % affected, DZLocale.t("CONTAINMENT TOOL"))
 
 func _on_boss_health_changed(current: float, maximum: float) -> void:
     if hud:
@@ -11729,7 +11810,18 @@ func _projectile_muzzle_origin(direction: Vector3) -> Vector3:
     return muzzle_position + direction * 0.12
 
 func _build_visual() -> void:
-    authored_visual = DZAssetLibrary.player()
+    authored_visual = DZAssetLibrary.survivor_v2(hero_id)
+    if authored_visual == null:
+        authored_visual = DZAssetLibrary.player()
+    # Only use the v2 MPFB mesh when its animation player actually exposes
+    # the authored clips; otherwise keep the Quaternius fallback so the
+    # survivor never freezes in a T-pose.
+    var v2_anim := DZAssetLibrary.animation_player(authored_visual)
+    if hero_id == "rook" and v2_anim != null and not v2_anim.has_animation("Idle_Gun"):
+        var fallback := DZAssetLibrary.player()
+        if fallback != null:
+            authored_visual.queue_free()
+            authored_visual = fallback
     if authored_visual != null:
         authored_visual.name = "Visual"
         authored_visual.scale = Vector3.ONE * 1.02
@@ -13096,6 +13188,37 @@ func _apply_chain(primary: DZEnemy, dealt_damage: float) -> void:
             fx.scale_boost = 0.78
             fx_parent.add_child(fx)
             fx.global_position = endpoint
+```
+
+## File: scripts/PulseSkill.gd
+```
+class_name DZPulseSkill
+extends RefCounted
+
+const COOLDOWN := 12.0
+const RADIUS := 4.2
+const BASE_DAMAGE := 26.0
+const STAGGER := 0.85
+
+var cooldown_left := 0.0
+
+func ready() -> bool:
+    return cooldown_left <= 0.0
+
+func trigger(player_position: Vector3) -> Dictionary:
+    if not ready():
+        return {"fired": false, "cooldown": cooldown_left}
+    cooldown_left = COOLDOWN
+    return {
+        "fired": true,
+        "radius": RADIUS,
+        "damage": BASE_DAMAGE,
+        "stagger": STAGGER,
+        "position": player_position
+    }
+
+func tick(delta: float) -> void:
+    cooldown_left = maxf(0.0, cooldown_left - delta)
 ```
 
 ## File: scripts/RunDirector.gd
