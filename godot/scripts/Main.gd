@@ -748,6 +748,8 @@ func _sync_overdrive() -> void:
     overdrive_active = active
     if player != null and is_instance_valid(player):
         player.set_overdrive(active)
+    if post_grade != null:
+        post_grade.set_overdrive(active)
 
 func _spawn_kill_confirmation_fx(at: Vector3, boss: bool) -> void:
     var fx := ImpactFx.new()
@@ -1164,6 +1166,7 @@ func _finish_run(won: bool) -> void:
     if post_grade != null:
         post_grade.set_low_health(0.0)
         post_grade.set_boss_pressure(0)
+        post_grade.set_overdrive(false)
     if lighting != null:
         lighting.set_boss_phase(1)
     boss_phase_level = 1

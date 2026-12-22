@@ -15,6 +15,7 @@ uniform float weather_speed = 0.5;
 uniform vec3 weather_color = vec3(0.62, 0.78, 0.88);
 uniform float boss_pressure = 0.0;
 uniform float colorblind_safe = 0.0;
+uniform float overdrive = 0.0;
 
 float hash13(vec3 p) {
     p = fract(p * 0.1031); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z);
@@ -57,7 +58,10 @@ void fragment() {
     col *= mix(shadows, highlights, smoothstep(0.08, 0.72, luma));
     float vig = 1.0 - smoothstep(0.35, 1.55, edge) * vignette_strength;
     col *= vig;
-    col = mix(vec3(luma), col, 1.0 - pressure * 0.12);
+    float overdrive_amount = clamp(overdrive, 0.0, 1.0);
+    float od_pulse = mix(1.0, 0.74 + 0.26 * sin(TIME * 3.6), low_health_pulse);
+    col = mix(vec3(luma), col, clamp(1.0 - pressure * 0.12 + overdrive_amount * 0.08, 0.72, 1.12));
+    col = mix(col, vec3(1.0, 0.70, 0.24), smoothstep(0.42, 1.5, edge) * overdrive_amount * od_pulse * 0.085);
     col += vec3(0.55, 0.08, 0.04) * smoothstep(0.65, 1.6, edge) * pressure * 0.16;
     vec3 damage_tint = mix(vec3(0.85, 0.08, 0.04), vec3(1.0, 0.58, 0.08), colorblind_safe);
     col = mix(col, damage_tint, clamp(damage_flash * smoothstep(0.15, 1.3, edge), 0.0, 0.55));

@@ -7,6 +7,8 @@ var _clock := 0.0
 var _damage_flash := 0.0
 var _colorblind_safe := false
 var _low_health := 0.0
+var _overdrive := 0.0
+var _overdrive_target := 0.0
 var reduced_flashes := false
 
 func _ready() -> void:
@@ -36,6 +38,10 @@ func configure(theme: Dictionary) -> void:
     material.set_shader_parameter("weather_color", theme.get("motes_color", Color(0.62, 0.78, 0.88, 0.22)))
     material.set_shader_parameter("boss_pressure", 0.0)
     material.set_shader_parameter("colorblind_safe", 1.0 if _colorblind_safe else 0.0)
+    material.set_shader_parameter("overdrive", _overdrive)
+
+func set_overdrive(active: bool) -> void:
+    _overdrive_target = 1.0 if active else 0.0
 
 func set_reduced_flashes(enabled: bool) -> void:
     reduced_flashes = enabled
@@ -68,6 +74,8 @@ func set_pressure(value: float) -> void:
 func _process(delta: float) -> void:
     _clock += delta
     _damage_flash = maxf(0.0, _damage_flash - delta * 2.8)
+    _overdrive = move_toward(_overdrive, _overdrive_target, delta * 4.2)
     if material != null:
         material.set_shader_parameter("damage_flash", _damage_flash)
         material.set_shader_parameter("time_offset", fmod(_clock, 10.0))
+        material.set_shader_parameter("overdrive", _overdrive)

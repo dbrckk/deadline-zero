@@ -259,3 +259,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] LOD performance armure ennemie : les 13 pièces authored par ennemi sont masquées au-delà de 20 m du joueur (boss toujours visibles), contrôle dans `Enemy._physics_process`.
 
 - [x] Sol vivant : `floor_arena.gdshader` ajoute des ondulations de pluie procédurales dans les flaques (expansion, fondu, rugosité et émission modulées) et une respiration lente du sceau de confinement ; zéro texture/draw call supplémentaire, tokens PBR existants conservés.
+
+- [x] Overdrive v2 : `OverdriveAura` (14 particules dorées montantes, un seul GPUParticles3D émettant uniquement pendant l'overdrive, sans lumière ni ombre) + post-grade `overdrive` (bord doré pulsé, saturation +8 %, pulsation statique en reduced flashes) synchronisé par `Main._sync_overdrive` et coupé en fin de run.
