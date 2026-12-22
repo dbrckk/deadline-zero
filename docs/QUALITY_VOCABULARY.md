@@ -269,3 +269,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Optimisation armure ennemie : les sangles/visières partagent le matériau `M_Enemy_Armor` (fin du matériau séparé `M_Enemy_Strap`) ; chaque pièce rigide n'a plus que 2 surfaces de rendu (armure + glow) au lieu de 3, soit ~33 % de draw calls d'armure en moins par ennemi, à géométrie et LOD inchangés (3296 tris).
 
 - [x] Traînée de projectile ennemi (Harrier) : matériau standard remplacé par `projectile_trail.gdshader` partagé en bleu additif (énergie 3,6), même mesh/cache/draw call, halo et cœur inchangés ; aucune lumière par projectile.
+
+- [x] Teinte des projectiles de puissance : en overdrive, les projectiles mélangent la teinte de l'arme vers l'or (62 %) ; avec une évolution active (hors overdrive), mélange doré à 35 % ; les variantes restent dans le cache de matériaux par teinte et les effets de flash/impact suivent le profil.

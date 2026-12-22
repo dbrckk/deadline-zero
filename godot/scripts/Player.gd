@@ -748,6 +748,11 @@ func _fire_at(enemy: DZEnemy) -> void:
     _play_shot_audio()
     _trigger_muzzle_flash()
     _trigger_rifle_recoil()
+    var shot_tint := weapon_tint
+    if overdrive_active:
+        shot_tint = weapon_tint.lerp(Color(1.0, 0.78, 0.26), 0.62)
+    elif evolution_active:
+        shot_tint = weapon_tint.lerp(Color(1.0, 0.82, 0.32), 0.35)
     for i in range(multishot):
         var offset := float(i) - float(multishot - 1) * 0.5
         var dir := base_dir.rotated(Vector3.UP, deg_to_rad(offset * spread_degrees))
@@ -755,7 +760,7 @@ func _fire_at(enemy: DZEnemy) -> void:
         # Use the actual visible muzzle rather than a point inside the torso.
         # Every pellet starts on the same barrel, independent of spread angle.
         projectile.setup(_projectile_muzzle_origin(dir),
-            dir, projectile_speed, _shot_damage(), weapon_tint, weapon_profile)
+            dir, projectile_speed, _shot_damage(), shot_tint, weapon_profile)
         projectile.pierce_remaining += bonus_pierce
         projectile.chain_targets += bonus_chain_targets
         projectile.critical_chance = critical_chance
