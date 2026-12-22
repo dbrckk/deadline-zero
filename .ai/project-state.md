@@ -52,33 +52,34 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T01:13:03Z
+Generated: 2026-12-22T01:16:44Z
 
 ### Git
 - Branch: `main`
-- Head: `aed9e38fcd3b`
-- Commit date: 2026-12-22T01:12:37Z
-- Commit: feat(i18n): add English/French core UI toggle
+- Head: `354e24c500ca`
+- Commit date: 2026-12-22T01:16:11Z
+- Commit: feat(accessibility): add colorblind-safe danger palette toggle
 - Tracked files: 1315
 
 ### Recently changed files
 - `docs/QUALITY_VOCABULARY.md`
 - `godot/README.md`
+- `godot/scripts/DamageDirectionArc.gd`
 - `godot/scripts/GameSettings.gd`
 - `godot/scripts/Home.gd`
 - `godot/scripts/Hud.gd`
 - `godot/scripts/Locale.gd`
 - `godot/scripts/Main.gd`
+- `godot/scripts/PostGrade.gd`
+- `godot/shaders/post_grade.gdshader`
 - `play/store/RELEASE_NOTES.md`
-- `play/store/RELEASE_READINESS.md`
-- `play/store/VISUAL_APPROVAL.md`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `godot/scripts/FieldCache.gd`
-- `play/store/LISTING.md`
+- `play/store/RELEASE_READINESS.md`
+- `play/store/VISUAL_APPROVAL.md`
 
 ### Project signals
 - `build.gradle`

@@ -1994,6 +1994,7 @@ extends Control
 var _direction := Vector2.DOWN
 var _strength := 0.0
 var _reduced := false
+var colorblind_safe := false
 
 func _ready() -> void:
     mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2007,6 +2008,10 @@ func flash(direction: Vector2, reduced: bool = false) -> void:
     _reduced = reduced
     _strength = 1.0
     visible = true
+    queue_redraw()
+
+func set_colorblind_safe(enabled: bool) -> void:
+    colorblind_safe = enabled
     queue_redraw()
 
 func clear() -> void:
@@ -2040,8 +2045,10 @@ func _draw() -> void:
     var width := 8.0 if _reduced else 16.0
     var span := 0.36 if _reduced else 0.42
     draw_arc(center, radius, angle - span, angle + span, 28, Color(0.02, 0.01, 0.01, 0.62 * alpha), width + 12.0, true)
-    draw_arc(center, radius, angle - span, angle + span, 28, Color(1.0, 0.14, 0.06, alpha), width, true)
-    draw_arc(center, radius, angle - span * 0.72, angle + span * 0.72, 24, Color(1.0, 0.80, 0.58, alpha * 0.92), maxf(3.0, width * 0.30), true)
+    var arc_color := Color(1.0, 0.62, 0.08, alpha) if colorblind_safe else Color(1.0, 0.14, 0.06, alpha)
+    var core_color := Color(0.72, 0.92, 1.0, alpha * 0.92) if colorblind_safe else Color(1.0, 0.80, 0.58, alpha * 0.92)
+    draw_arc(center, radius, angle - span, angle + span, 28, arc_color, width, true)
+    draw_arc(center, radius, angle - span * 0.72, angle + span * 0.72, 24, core_color, maxf(3.0, width * 0.30), true)
 ```
 
 ## File: scripts/Enemy.gd
@@ -3949,7 +3956,8 @@ const DEFAULTS := {
     "reduced_flashes": false,
     "camera_shake_enabled": true,
     "hit_stop_enabled": true,
-    "language": "en"
+    "language": "en",
+    "colorblind_safe": false
 }
 
 static func save(path: String, settings: Dictionary) -> Error:
@@ -3962,6 +3970,7 @@ static func save(path: String, settings: Dictionary) -> Error:
     config.set_value("comfort", "camera_shake_enabled", bool(settings.get("camera_shake_enabled", DEFAULTS["camera_shake_enabled"])))
     config.set_value("comfort", "hit_stop_enabled", bool(settings.get("hit_stop_enabled", DEFAULTS["hit_stop_enabled"])))
     config.set_value("comfort", "language", "fr" if String(settings.get("language", DEFAULTS["language"])) == "fr" else "en")
+    config.set_value("comfort", "colorblind_safe", bool(settings.get("colorblind_safe", DEFAULTS["colorblind_safe"])))
     return config.save(path)
 
 static func load_settings(path: String) -> Dictionary:
@@ -3977,6 +3986,7 @@ static func load_settings(path: String) -> Dictionary:
     result["camera_shake_enabled"] = bool(config.get_value("comfort", "camera_shake_enabled", DEFAULTS["camera_shake_enabled"]))
     result["hit_stop_enabled"] = bool(config.get_value("comfort", "hit_stop_enabled", DEFAULTS["hit_stop_enabled"]))
     result["language"] = "fr" if String(config.get_value("comfort", "language", DEFAULTS["language"])) == "fr" else "en"
+    result["colorblind_safe"] = bool(config.get_value("comfort", "colorblind_safe", DEFAULTS["colorblind_safe"]))
     return result
 ```
 
@@ -5033,7 +5043,8 @@ func _build_settings_overlay() -> void:
 
     for spec in [
         ["haptics_enabled", "HAPTICS"], ["reduced_flashes", "REDUCED FLASHES"],
-        ["camera_shake_enabled", "CAMERA SHAKE"], ["hit_stop_enabled", "HIT STOP"]
+        ["camera_shake_enabled", "CAMERA SHAKE"], ["hit_stop_enabled", "HIT STOP"],
+        ["colorblind_safe", "COLORBLIND MODE"]
     ]:
         var key := String(spec[0])
         var toggle := CheckButton.new()
@@ -5426,6 +5437,7 @@ var evolution_toast_title: Label
 var evolution_toast_detail: Label
 var evolution_toast_tween: Tween
 var tutorial_hint_tween: Tween
+var colorblind_safe := false
 var touch_stick_root: Control
 var touch_stick_knob: Control
 var onboarding_panel: PanelContainer
@@ -5661,6 +5673,13 @@ func hide_onboarding_hint() -> void:
         tutorial_hint_tween.kill()
     if onboarding_panel != null:
         onboarding_panel.visible = false
+
+func set_colorblind_safe(enabled: bool) -> void:
+    colorblind_safe = enabled
+    if damage_direction_arc != null:
+        damage_direction_arc.set_colorblind_safe(enabled)
+    if low_health_label != null:
+        low_health_label.add_theme_color_override("font_color", Color(0.55, 0.86, 1.0) if enabled else Color(1.0, 0.48, 0.36))
 
 func set_reduced_flashes(enabled: bool) -> void:
     reduced_flashes = enabled
@@ -7694,6 +7713,7 @@ const FR := {
     "REDUCED FLASHES": "FLASHES RÉDUITS",
     "CAMERA SHAKE": "TREMBLEMENT CAMÉRA",
     "HIT STOP": "ARRÊT SUR IMPACT",
+    "COLORBLIND MODE": "MODE DALTONIEN",
     "CLOSE": "FERMER",
     "LANGUAGE": "LANGUE",
     "ENGLISH": "ÉCRAN ANGLAIS",
@@ -7780,6 +7800,7 @@ var run_won := false
 var pending_upgrades: Array = []
 var upgrade_rerolls := 1
 var tutorial_seen := false
+var colorblind_safe := false
 var touch_id := -1
 var touch_origin := Vector2.ZERO
 var last_touch_direction := Vector2.ZERO
@@ -8770,7 +8791,11 @@ func _load_audio_settings(path := SETTINGS_PATH) -> void:
     reduced_flashes = bool(settings.get("reduced_flashes", false))
     camera_shake_enabled = bool(settings.get("camera_shake_enabled", true))
     hit_stop_enabled = bool(settings.get("hit_stop_enabled", true))
+    colorblind_safe = bool(settings.get("colorblind_safe", false))
+    if post_grade != null:
+        post_grade.set_colorblind_safe(colorblind_safe)
     if hud != null:
+        hud.set_colorblind_safe(colorblind_safe)
         hud.master_volume.set_value_no_signal(master)
         hud.sfx_volume.set_value_no_signal(sfx)
         hud.music_volume.set_value_no_signal(music)
@@ -11880,6 +11905,7 @@ var rect: ColorRect
 var material: ShaderMaterial
 var _clock := 0.0
 var _damage_flash := 0.0
+var _colorblind_safe := false
 var _low_health := 0.0
 var reduced_flashes := false
 
@@ -11909,12 +11935,18 @@ func configure(theme: Dictionary) -> void:
     material.set_shader_parameter("weather_speed", float(theme.get("weather_speed", 0.5)))
     material.set_shader_parameter("weather_color", theme.get("motes_color", Color(0.62, 0.78, 0.88, 0.22)))
     material.set_shader_parameter("boss_pressure", 0.0)
+    material.set_shader_parameter("colorblind_safe", 1.0 if _colorblind_safe else 0.0)
 
 func set_reduced_flashes(enabled: bool) -> void:
     reduced_flashes = enabled
     if material != null:
         material.set_shader_parameter("aberration", 0.0 if enabled else 0.35)
         material.set_shader_parameter("low_health_pulse", 0.0 if enabled else 1.0)
+
+func set_colorblind_safe(enabled: bool) -> void:
+    _colorblind_safe = enabled
+    if material != null:
+        material.set_shader_parameter("colorblind_safe", 1.0 if _colorblind_safe else 0.0)
 
 func set_boss_pressure(phase: int) -> void:
     if material == null:

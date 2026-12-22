@@ -2,10 +2,10 @@
 
 - Index mode: incremental
 - Files indexed: 601
-- Files reparsed this run: 5
-- Symbols: 3479
+- Files reparsed this run: 7
+- Symbols: 3482
 - Internal import edges: 829
-- Impacted files: 6
+- Impacted files: 8
 - Selected tests: 1
 
 ## Languages
@@ -20,7 +20,7 @@
 - godot/scripts/Enemy.gd: 69 symbols
 - tools/audio/generate_deadline_zero_audio.py: 59 symbols
 - android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java: 55 symbols
-- godot/scripts/Hud.gd: 48 symbols
+- godot/scripts/Hud.gd: 49 symbols
 - core/src/main/java/com/deadlinezero/game/screen/GameScreen.java: 45 symbols
 - godot/scripts/Home.gd: 45 symbols
 - core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java: 36 symbols
