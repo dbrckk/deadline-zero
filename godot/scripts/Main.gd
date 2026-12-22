@@ -746,6 +746,7 @@ func _on_bounty_enemy_died(_xp_value: int, at: Vector3, enemy: DZEnemy) -> void:
     fx.scale_boost = 1.75
     add_child(fx)
     fx.global_position = at + Vector3(0.0, 0.55, 0.0)
+    _play_extra_cue("ui_bounty_claimed", 1.0, -6.5)
     if hud != null:
         hud.show_evolution_toast(
             DZLocale.t("BOUNTY CLAIMED"),
@@ -773,6 +774,7 @@ func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
     phase_fx.scale_boost = 2.05 if phase == 2 else 2.35
     add_child(phase_fx)
     phase_fx.global_position = at - Vector3(0.0, 0.45, 0.0)
+    _play_extra_cue("boss_phase_break", 1.0, -5.0)
     if camera_shake_enabled:
         camera_kick = maxf(camera_kick, 0.10 + 0.03 * float(phase))
         impact_fov_pulse = maxf(impact_fov_pulse, 0.55 + 0.15 * float(phase))
@@ -865,6 +867,8 @@ func _on_enemy_impact(at: Vector3, critical: bool, killed: bool, boss: bool) -> 
             boss_defeat_relief_left = BOSS_DEFEAT_RELIEF_DURATION
             boss_banner_timer = 0.0
     _play_impact_audio(critical, killed, boss)
+    if boss and not killed:
+        _play_extra_cue("impact_armor_heavy", randf_range(0.94, 1.04), -10.5)
 
 func _sync_overdrive() -> void:
     var active := kill_chain >= OVERDRIVE_CHAIN_THRESHOLD and kill_chain_left > 0.0 and not game_over

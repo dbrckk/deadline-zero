@@ -828,6 +828,19 @@ def build_impacts() -> None:
     out = out + reverb_mono(out, 0.5, 0.5, -10.0, SEED + 240)
     finish_cue("impact_boss", out)
 
+    # armor heavy 0.34: metal transient + low body + short tail
+    n = int(0.34 * SR)
+    out = np.zeros(n, dtype=np.float32)
+    armor = pitch_shift(load_src("impact-sounds", "impactMetal_heavy_000.wav"), -2.0)
+    armor = spectral_gain(take(armor, 0.30), hp=70.0, lp=7000.0, pad=True)
+    out = add_at(out, fade(armor, 0.0006, 0.05), 0.0, -5.0)
+    out = add_at(out, sub_impulse(0.30, 88, 44, 0.08), 0.0, -3.0)
+    rng = np.random.default_rng(SEED + 25)
+    grit = rng.standard_normal(n).astype(np.float32)
+    grit = spectral_gain(grit, hp=1600.0, lp=8500.0, lp_order=2.0, hp_order=2.0, pad=True)
+    out += grit * exp_env(n, 0.022, 0.0005) * 0.20
+    finish_cue("impact_armor_heavy", out)
+
     # extra: boss_slam 0.70
     n = int(0.70 * SR)
     out = np.zeros(n, dtype=np.float32)
@@ -977,6 +990,34 @@ def build_ui() -> None:
     out += rumble
     out = out + reverb_mono(out, 0.9, 0.9, -14.0, SEED + 320)
     finish_cue("ui_game_over", out)
+
+    # ui_bounty_claimed 0.70: rising confirmation with metallic ping
+    n = int(0.70 * SR)
+    out = np.zeros(n, dtype=np.float32)
+    for i, midi in enumerate([69, 74, 81]):
+        nt = spectral_gain(take(load_note("arp", midi), 0.45), hp=300.0, pad=True)
+        out = add_at(out, fade(nt, 0.001, 0.12), i * 0.09, -6.0 - i * 0.5)
+    click = pitch_shift(load_src("rpg-audio", "metalClick.wav"), 3.0)
+    click = spectral_gain(take(click, 0.20), hp=250.0, lp=9000.0, pad=True)
+    out = add_at(out, fade(click, 0.0004, 0.04), 0.0, -9.0)
+    t = np.arange(n, dtype=np.float32) / SR
+    out += (np.sin(2 * math.pi * 1760.0 * t) * np.exp(-t / 0.16) * 0.14).astype(np.float32)
+    finish_cue("ui_bounty_claimed", out)
+
+    # boss_phase_break 0.95: slam + rising warning texture
+    n = int(0.95 * SR)
+    out = np.zeros(n, dtype=np.float32)
+    slam = pitch_shift(load_src("impact-sounds", "impactPlate_heavy_000.wav"), -8.0)
+    slam = spectral_gain(take(slam, 0.80), hp=45.0, lp=4500.0, pad=True)
+    out = add_at(out, fade(slam, 0.001, 0.12), 0.0, -4.0)
+    out = add_at(out, sub_impulse(0.90, 72, 32, 0.20, 0.002), 0.0, -2.0)
+    f = sweep_freq(85.0, 210.0, int(0.55 * SR), "exp")
+    rise = osc(f, int(0.55 * SR), "saw")
+    rise = spectral_gain(rise, hp=80.0, lp=1600.0, lp_order=2.0, hp_order=2.0, pad=True)
+    rise *= np.minimum(1.0, np.arange(len(rise)) / (0.05 * SR)) * np.exp(-np.arange(len(rise)) / (0.24 * SR))
+    out = add_at(out, rise.astype(np.float32), 0.12, -8.0)
+    out = out + reverb_mono(out, 0.6, 0.6, -11.0, SEED + 330)
+    finish_cue("boss_phase_break", out)
 
     # dash 0.32
     n = int(0.32 * SR)

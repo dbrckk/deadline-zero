@@ -54,7 +54,10 @@ const EXTRA_PATHS := {
     "enemy_growl": AUTHORED_AUDIO_ROOT + "enemy_growl.wav",
     "boss_roar": AUTHORED_AUDIO_ROOT + "boss_roar.wav",
     "ui_sector_clear": AUTHORED_AUDIO_ROOT + "ui_sector_clear.wav",
-    "ui_xp_collect": AUTHORED_AUDIO_ROOT + "ui_xp_collect.wav"
+    "ui_xp_collect": AUTHORED_AUDIO_ROOT + "ui_xp_collect.wav",
+    "impact_armor_heavy": AUTHORED_AUDIO_ROOT + "impact_armor_heavy.wav",
+    "ui_bounty_claimed": AUTHORED_AUDIO_ROOT + "ui_bounty_claimed.wav",
+    "boss_phase_break": AUTHORED_AUDIO_ROOT + "boss_phase_break.wav"
 }
 
 static var _authored_cache := {}
