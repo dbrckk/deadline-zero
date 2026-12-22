@@ -5,6 +5,7 @@ Outputs 1024px skin albedo/normal/ORM and 512px weave fabric albedo/normal/ORM
 under godot/assets/generated/textures/. Uses numpy + Pillow only.
 """
 from __future__ import annotations
+import math
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -41,7 +42,7 @@ def normal_from_height(height: np.ndarray, strength: float) -> np.ndarray:
     return np.stack([(nx / length) * 0.5 + 0.5, (ny / length) * 0.5 + 0.5, (nz / length) * 0.5 + 0.5], axis=-1)
 
 
-def build_skin(size: int = 1024) -> None:
+def build_skin(size: int = 2048) -> None:
     rng = np.random.default_rng(SEED)
     coarse = _blur(_noise(size, size, rng), 6)
     mid = _blur(_noise(size, size, rng), 2)
@@ -62,7 +63,7 @@ def build_skin(size: int = 1024) -> None:
     save_map("hero_skin_orm.png", orm)
 
 
-def build_fabric(size: int = 512) -> None:
+def build_fabric(size: int = 2048) -> None:
     rng = np.random.default_rng(SEED + 1)
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
     weave = (np.sin(xx * 0.78) * np.sin(yy * 0.78) * 0.5 + 0.5)
@@ -81,8 +82,37 @@ def build_fabric(size: int = 512) -> None:
     save_map("hero_fabric_orm.png", orm)
 
 
+def build_armor(size: int = 2048) -> None:
+    rng = np.random.default_rng(SEED + 2)
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+    brushed = np.sin(yy * 5.5 + np.sin(xx * 0.10) * 1.5) * 0.5 + 0.5
+    coarse = _blur(_noise(size, size, rng), 7)
+    fine = _noise(size, size, rng)
+    scratches = np.zeros((size, size), dtype=np.float32)
+    for _ in range(140):
+        x0 = int(rng.integers(0, size)); y0 = int(rng.integers(0, size))
+        length = int(rng.integers(30, 180)); angle = rng.random() * 0.9 + 0.3
+        for step in range(length):
+            px = int(x0 + math.cos(angle) * step) % size
+            py = int(y0 + math.sin(angle) * step) % size
+            scratches[py, px] = max(scratches[py, px], float(rng.random()) * 0.7)
+    base = np.array([0.050, 0.072, 0.088], dtype=np.float32)
+    albedo = base[None, None, :] * (0.76 + brushed[..., None] * 0.22 + (coarse[..., None] - 0.5) * 0.28)
+    albedo += (scratches[..., None] * np.array([0.34, 0.40, 0.44], dtype=np.float32))
+    albedo += (fine[..., None] - 0.5) * 0.025
+    save_map("hero_armor_albedo.png", albedo)
+    height = brushed * 0.25 + coarse * 0.45 + scratches * 2.0 + fine * 0.15
+    save_map("hero_armor_normal.png", normal_from_height(height, 2.6))
+    orm = np.zeros((size, size, 3), dtype=np.float32)
+    orm[..., 0] = 1.0 - (1.0 - coarse) * 0.18 - scratches * 0.25
+    orm[..., 1] = np.clip(0.46 + (coarse - 0.5) * 0.35 - scratches * 0.22, 0.12, 0.85)
+    orm[..., 2] = np.clip(0.62 + (brushed - 0.5) * 0.18 - scratches * 0.35, 0.15, 0.95)
+    save_map("hero_armor_orm.png", orm)
+
+
 if __name__ == "__main__":
     build_skin()
     build_fabric()
+    build_armor()
     files = sorted(p.name for p in OUT.glob("hero_*_*.png"))
     print(f"CHARACTER_TEXTURES_OK files={len(files)} names={','.join(files)}")

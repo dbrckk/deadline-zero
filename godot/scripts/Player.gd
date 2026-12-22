@@ -1026,8 +1026,12 @@ func _mount_survivor_armor() -> void:
                 var source_name := String(src.resource_name).to_lower() if src != null else ""
                 if source_name.contains("glow"):
                     mesh.set_surface_override_material(surf, hero_edge_material)
-                elif source_name.contains("armor_main") and armor_main_material != null:
-                    mesh.set_surface_override_material(surf, armor_main_material)
+                elif source_name.contains("armor_main"):
+                    var armor_mat: Material = DZAssetLibrary.hero_armor_material()
+                    if armor_mat == null:
+                        armor_mat = armor_main_material
+                    if armor_mat != null:
+                        mesh.set_surface_override_material(surf, armor_mat)
                 elif source_name.contains("rubber"):
                     var fabric := DZAssetLibrary.hero_fabric_material()
                     if fabric != null:

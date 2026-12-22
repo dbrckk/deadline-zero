@@ -314,3 +314,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Sculpture visage/tête dédiée : 6 cibles de modelage MPFB2 par héros (crâne, menton, pommettes, nez, tempes) + plaques faciales authored distinctes dans `build_v2_headgear.py` (Rook respirateur double filtre, Vesper visière + ailettes de joues, Anvil grille de mâchoire à 4 fentes, Wraith masque + doubles filtres/yeux) ; 1 378–1 610 tris par casque, 4 variantes exportées.
 
 - [x] Combinaison v2 : surfaces MPFB2 séparées en `M_Hero_Skin` (tête, mains, doigts, cou) et `M_Hero_Fabric` (corps) dans `generate_mpfb_character.py` ; `DZAssetLibrary.survivor_v2` applique peau PBR ou tissu PBR par surface ; capture 720×1280 revue (silhouette blindée sombre cohérente, mains/tête en peau).
+
+- [x] Passe AAA textures/PBR : 9 maps 2048 px (peau, tissu, armure) générées par `tools/textures/generate_character_textures.py` ; shader `character_finish.gdshader` enrichi (normal détail ×4, SSS peau, wetness, anisotropie tissu) ; matériau armure PBR v2 partagé ; gate `tools/art/validate_aaa_art.py` → AAA_ART_AUTOMATED_OK ; grille `docs/AAA_ART_TARGET.md` (10/10 non déclaré, lignes restantes tracées).

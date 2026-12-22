@@ -733,8 +733,9 @@ static func _load_v2_or_fallback(v2_path: String, fallback_path: String) -> Node
 
 static var _hero_skin_material_cache: ShaderMaterial
 static var _hero_fabric_material_cache: ShaderMaterial
+static var _hero_armor_material_cache: ShaderMaterial
 
-static func _character_finish_material(albedo_path: String, normal_path: String, orm_path: String, tint: Color, rim: float) -> ShaderMaterial:
+static func _character_finish_material(albedo_path: String, normal_path: String, orm_path: String, tint: Color, rim: float, sss := 0.0, wetness := 0.0, anisotropy := 0.0) -> ShaderMaterial:
     var material := ShaderMaterial.new()
     material.shader = load("res://shaders/character_finish.gdshader")
     if material.shader == null:
@@ -744,6 +745,9 @@ static func _character_finish_material(albedo_path: String, normal_path: String,
     material.set_shader_parameter("orm_tex", load(orm_path))
     material.set_shader_parameter("tint", tint)
     material.set_shader_parameter("rim_strength", rim)
+    material.set_shader_parameter("sss_strength", sss)
+    material.set_shader_parameter("wetness", wetness)
+    material.set_shader_parameter("fabric_anisotropy", anisotropy)
     return material
 
 static func survivor_helmet_v2(hero_id: String) -> Node3D:
@@ -764,9 +768,19 @@ static func hero_skin_material() -> ShaderMaterial:
             "res://assets/generated/textures/hero_skin_albedo.png",
             "res://assets/generated/textures/hero_skin_normal.png",
             "res://assets/generated/textures/hero_skin_orm.png",
-            Color(0.86, 0.80, 0.78, 1.0), 0.18
+            Color(0.86, 0.80, 0.78, 1.0), 0.18, 0.10, 0.0, 0.0
         )
     return _hero_skin_material_cache
+
+static func hero_armor_material() -> ShaderMaterial:
+    if _hero_armor_material_cache == null:
+        _hero_armor_material_cache = _character_finish_material(
+            "res://assets/generated/textures/hero_armor_albedo.png",
+            "res://assets/generated/textures/hero_armor_normal.png",
+            "res://assets/generated/textures/hero_armor_orm.png",
+            Color(1.0, 1.0, 1.0, 1.0), 0.30, 0.0, 0.08, 0.0
+        )
+    return _hero_armor_material_cache
 
 static func hero_fabric_material() -> ShaderMaterial:
     if _hero_fabric_material_cache == null:
@@ -774,7 +788,7 @@ static func hero_fabric_material() -> ShaderMaterial:
             "res://assets/generated/textures/hero_fabric_albedo.png",
             "res://assets/generated/textures/hero_fabric_normal.png",
             "res://assets/generated/textures/hero_fabric_orm.png",
-            Color(1.0, 1.0, 1.0, 1.0), 0.26
+            Color(1.0, 1.0, 1.0, 1.0), 0.26, 0.0, 0.12, 1.0
         )
     return _hero_fabric_material_cache
 
