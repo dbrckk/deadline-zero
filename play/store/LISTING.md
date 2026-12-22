@@ -21,7 +21,7 @@ The current release includes:
 - 8 enemy archetypes, including runners, chargers, ranged harriers, regenerators, brutes, elites, and bosses
 - Four survivors with unique stats, traits and level-5 masteries
 - 6 weapon profiles and protocols: Vanguard, Scatter, Rail, Inferno, Cryo and Arc, each with a level-5 mastery
-- 20 run upgrades plus 3 forgeable evolutions, including CYCLONE BREACH, ABSOLUTE ZERO and ARC BREAKER
+- 21 run upgrades plus 3 forgeable evolutions, including CYCLONE BREACH, ABSOLUTE ZERO and ARC BREAKER
 - A field workshop with three persistent three-rank upgrades
 - Portrait touch controls with drag movement, dash, stable auto-aim, boss telegraphs, directional damage feedback, haptics, and readable off-screen threat guidance
 - Local JSON profile saves with scrap progression, unlocked survivors and weapons, workshop ranks, per-sector best runs and clear ranks

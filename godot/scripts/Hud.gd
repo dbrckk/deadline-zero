@@ -357,12 +357,12 @@ func hide_upgrade() -> void:
     upgrade_panel.scale = Vector2.ONE
     upgrade_panel.modulate = Color.WHITE
 
-func show_evolution_toast(title: String, detail: String) -> void:
+func show_evolution_toast(title: String, detail: String, prefix := "EVOLUTION ONLINE") -> void:
     if evolution_toast_panel == null:
         return
     if evolution_toast_tween != null and evolution_toast_tween.is_valid():
         evolution_toast_tween.kill()
-    evolution_toast_title.text = "EVOLUTION ONLINE  //  %s" % title
+    evolution_toast_title.text = "%s  //  %s" % [prefix, title]
     evolution_toast_detail.text = detail
     evolution_toast_panel.visible = true
     evolution_toast_panel.modulate = Color(1.0, 1.0, 1.0, 0.0)

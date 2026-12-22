@@ -463,6 +463,12 @@ func _update_boss_phase() -> void:
         _play_cue("boss_roar", -3.0)
         _refresh_boss_presence_style()
         boss_phase_changed.emit(boss_phase, global_position + Vector3(0.0, 0.78, 0.0))
+        # Phase break: a readable 0.72 s recovery + telegraphed ring the player
+        # can dash out of; the existing aftershock warning/damage helpers are reused.
+        recovery_left = maxf(recovery_left, 0.72)
+        attack_cooldown = maxf(attack_cooldown, 1.05)
+        if get_tree() != null and get_tree().current_scene != null:
+            _show_boss_aftershock(global_position, 3.35, 0.72, 0.52)
     else:
         boss_phase = next_phase
     match boss_phase:

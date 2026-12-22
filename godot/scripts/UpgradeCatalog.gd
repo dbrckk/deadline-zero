@@ -84,6 +84,11 @@ const UPGRADES := {
         "title": "SHOCKWAVE DRIVE", "detail": "Dash ends in a stunning blast", "family": "MOBILITY",
         "rarity": "epic", "max_stacks": 2, "mods": {"dash_shock_damage_add": 16.0, "dash_shock_stun_add": 0.55}
     },
+    "second_wind": {
+        "title": "SECOND WIND", "detail": "Survive one lethal hit: restore 38% HP and stun enemies nearby",
+        "family": "SURVIVAL", "rarity": "epic", "max_stacks": 1,
+        "mods": {"revive_charges_add": 1}
+    },
     "storm_cyclone": {
         "title": "CYCLONE BREACH", "detail": "EVOLUTION // AP Rounds + Split Barrel maxed: +2 pierce, +30% damage, +15% projectile speed",
         "family": "EVOLUTION", "rarity": "epic", "max_stacks": 1, "kind": "evolution",

@@ -4,6 +4,7 @@ extends CharacterBody3D
 signal health_changed(current: float, maximum: float)
 signal damaged(amount: float, source_position: Vector3)
 signal died
+signal second_wind_triggered(at: Vector3)
 
 var move_speed := 6.2
 var max_health := 100.0
@@ -25,6 +26,7 @@ var weapon_tint := Color(0.18, 0.90, 1.0)
 var touch_move := Vector2.ZERO
 var fire_clock := 0.0
 var invulnerability := 0.0
+var revive_charges := 0
 var last_damage_source := Vector3(0.0, -9999.0, 0.0)
 var authored_visual: Node3D
 var authored_anim: AnimationPlayer
@@ -356,12 +358,22 @@ func take_damage(amount: float, source_position: Vector3 = Vector3(0.0, -9999.0,
     if invulnerability > 0.0 or health <= 0.0:
         return
     var applied := amount * damage_taken_multiplier
-    health = max(0.0, health - applied)
+    health = maxf(0.0, health - applied)
     invulnerability = 0.18
     last_damage_source = source_position
     health_changed.emit(health, max_health)
     damaged.emit(applied, source_position)
     _trigger_damage_feedback()
+    if health <= 0.0 and revive_charges > 0:
+        revive_charges -= 1
+        health = maxf(1.0, max_health * 0.38)
+        invulnerability = 1.25
+        hit_reaction_left = 0.0
+        health_changed.emit(health, max_health)
+        if authored_anim != null and authored_anim.has_animation("Idle_Gun"):
+            _play_authored("Idle_Gun")
+        second_wind_triggered.emit(global_position)
+        return
     if health <= 0.0:
         hit_reaction_left = 0.0
         if authored_anim != null and authored_anim.has_animation("Death"):
@@ -549,6 +561,8 @@ func _apply_catalog_upgrade(id: String) -> void:
                 dash_shock_damage += value
             "dash_shock_stun_add":
                 dash_shock_stun += value
+            "revive_charges_add":
+                revive_charges += int(value)
     if health_changed_now:
         health_changed.emit(health, max_health)
 
@@ -561,6 +575,7 @@ func configure_loadout(hero_choice: String, weapon_choice: String, hero_level: i
     overdrive_active = false
     upgrade_stacks.clear()
     applied_protocols.clear()
+    revive_charges = 0
     max_health = float(hero["max_health"]) * (1.0 + 0.08 * float(hero_level))
     var plating_rank := clampi(int(workshop.get("plating", 0)), 0, DZWorkshopCatalog.MAX_RANK)
     max_health += DZWorkshopCatalog.PLATING_HP_PER_RANK * float(plating_rank)

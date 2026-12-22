@@ -162,6 +162,7 @@ func _ready() -> void:
     player.global_position = Vector3.ZERO
     player.health_changed.connect(_on_health_changed)
     player.damaged.connect(_on_player_damaged)
+    player.second_wind_triggered.connect(_on_second_wind_triggered)
     player.died.connect(_on_player_died)
 
     camera = Camera3D.new()
@@ -858,6 +859,30 @@ func _on_upgrade_chosen(index: int) -> void:
     if _try_offer_banked_level_up() and not pending_upgrades.is_empty():
         return
     get_tree().paused = false
+
+func _on_second_wind_triggered(at: Vector3) -> void:
+    _play_ui_audio("level_up", 0.72)
+    if hud != null:
+        hud.show_evolution_toast(
+            "SECOND WIND",
+            "38% HP RESTORED  //  1.25 s INVULNERABILITY  //  STUN PULSE",
+            "EMERGENCY PROTOCOL"
+        )
+    if camera_shake_enabled:
+        camera_kick = maxf(camera_kick, 0.18)
+        impact_fov_pulse = maxf(impact_fov_pulse, 0.75)
+    var fx := ImpactFx.new()
+    fx.name = "SecondWindPulse"
+    fx.color = Color(1.0, 0.78, 0.28)
+    fx.scale_boost = 1.85
+    add_child(fx)
+    fx.global_position = at
+    for node in query_enemies_near(at, 4.2):
+        var enemy := node as DZEnemy
+        if enemy == null or enemy.dead:
+            continue
+        enemy.apply_shock(1.35)
+        enemy.take_damage(22.0, false, false, at)
 
 func _on_player_damaged(_amount: float, source_position: Vector3) -> void:
     if hud == null or player == null or not is_instance_valid(player):

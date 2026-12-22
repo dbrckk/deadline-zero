@@ -14,7 +14,7 @@ func _initialize() -> void:
         "6 weapon profiles and protocols",
         "Four sectors",
         "Four survivors",
-        "20 run upgrades plus 3 forgeable evolutions",
+        "21 run upgrades plus 3 forgeable evolutions",
         "three persistent three-rank upgrades",
         "Local JSON profile saves",
         "Vanguard, Scatter, Rail, Inferno, Cryo and Arc"

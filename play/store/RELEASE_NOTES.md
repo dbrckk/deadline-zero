@@ -6,6 +6,6 @@ Versioned source for Google Play release notes. Keep the section matching the Go
 
 Initial Google Play closed-test release.
 - Four sectors and four named three-phase bosses.
-- Four survivors, six weapon profiles, 20 upgrades and 3 forgeable evolutions.
+- Four survivors, six weapon profiles, 21 upgrades and 3 forgeable evolutions.
 - Camp progression: unlock and level survivors and weapons, field workshop, local JSON saves, per-sector best runs and ranks.
 - Portrait touch controls, dash, auto-aim, boss telegraphs, directional damage feedback and haptics.

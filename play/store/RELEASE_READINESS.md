@@ -4,7 +4,7 @@ Single source of truth for the final path from green CI to Google Play rollout.
 
 ## Current Godot release scope
 
-The current Godot candidate contains four linked sectors, four named three-phase bosses, 8 enemy archetypes, four survivors, 6 weapon profiles/protocols, 20 standard run upgrades plus 3 forgeable evolutions, a three-upgrade field workshop and local JSON profile progression. Store claims must stay within this verified scope until the runtime expands.
+The current Godot candidate contains four linked sectors, four named three-phase bosses, 8 enemy archetypes, four survivors, 6 weapon profiles/protocols, 21 standard run upgrades plus 3 forgeable evolutions, a three-upgrade field workshop and local JSON profile progression. Store claims must stay within this verified scope until the runtime expands.
 
 The Godot candidate currently contains no Ads, UMP, Play Billing, Play Games Services, In-App Review, analytics, account, cloud-save, or developer-operated backend integration.
 
