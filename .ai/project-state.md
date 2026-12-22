@@ -55,24 +55,27 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T15:47:03Z
+Generated: 2026-12-22T16:05:39Z
 
 ### Git
 - Branch: `main`
-- Head: `c6c3d00aae94`
-- Commit date: 2026-12-22T15:46:40Z
-- Commit: feat(gamefeel): add cyan level-up burst around survivor
+- Head: `734c9eb511ee`
+- Commit date: 2026-12-22T16:05:07Z
+- Commit: perf(art): merge enemy armor strap surface into armor material
 - Tracked files: 1321
 
 ### Recently changed files
 - `docs/QUALITY_VOCABULARY.md`
-- `godot/scripts/Main.gd`
-- `play/store/feature-graphic.png`
+- `godot/assets/generated/enemies/dz_enemy_armor_basic.glb`
+- `godot/assets/generated/enemies/dz_enemy_armor_chubby.glb`
+- `tools/blender/build_enemy_armor.py`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
+- `godot/scripts/Main.gd`
+- `play/store/feature-graphic.png`
 - `godot/README.md`
 - `godot/scripts/Enemy.gd`
 - `godot/scripts/GameSettings.gd`
@@ -82,8 +85,6 @@ Generated: 2026-12-22T15:47:03Z
 - `godot/scripts/Performance.gd`
 - `godot/scripts/PostGrade.gd`
 - `play/store/RELEASE_NOTES.md`
-- `godot/scripts/Player.gd`
-- `godot/shaders/post_grade.gdshader`
 
 ### Project signals
 - `build.gradle`

@@ -1,15 +1,18 @@
 # Change impact
 
-Base: 5da1cb06014527817e7493928cf19350104d0a05
-Head: c6c3d00aae9434cb8e79a88419b7eba86df1f60c
+Base: a8bcc1f6a6902f371ad53f495d64767078f4e852
+Head: 734c9eb511ee61f8411b17e731ad108418566ab0
 
 ## Changed files
 - M docs/QUALITY_VOCABULARY.md
-- M godot/scripts/Main.gd
+- M godot/assets/generated/enemies/dz_enemy_armor_basic.glb
+- M godot/assets/generated/enemies/dz_enemy_armor_chubby.glb
+- M tools/blender/build_enemy_armor.py
 
 ## Affected areas
 - docs
 - godot
+- tools
 
 ## Related test candidates
 - No direct filename-based test match detected.
