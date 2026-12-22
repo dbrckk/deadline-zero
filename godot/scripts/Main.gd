@@ -144,6 +144,11 @@ const ALERT_LIGHT_REFRESH_INTERVAL := 0.12
 const DEBUG_PERF_PROBE_INTERVAL := 5.0
 const DEBUG_FRAME_SAMPLE_CAP := 240
 const DEBUG_FRAME_HITCH_THRESHOLD_US := 33333
+const ELITE_BOUNTY_AT_RATIO := 0.62
+var elite_bounty_spawned := false
+var elite_bounty_target: DZEnemy
+var low_health_heartbeat_clock := 0.0
+const LOW_HEALTH_BEAT_INTERVAL := 1.15
 
 func _ready() -> void:
     var boot_settings := DZGameSettings.load_settings(SETTINGS_PATH)
@@ -154,6 +159,9 @@ func _ready() -> void:
     boss_phase_level = 1
     field_cache_clock = FIELD_CACHE_FIRST
     field_cache_spawned = 0
+    elite_bounty_spawned = false
+    elite_bounty_target = null
+    low_health_heartbeat_clock = 0.0
     tutorial_seen = bool(DZSaveProfile.load_profile().get("tutorial_seen", false))
     upgrade_rerolls = 1
     if DZRunSession.active:
@@ -252,6 +260,7 @@ func _process(delta: float) -> void:
 
     if not get_tree().paused:
         _update_adaptive_quality(delta)
+        _update_low_health_audio(delta)
     alert_refresh_clock -= maxf(delta, 0.0)
     if alert_refresh_clock <= 0.0 and not game_over:
         alert_refresh_clock = ALERT_LIGHT_REFRESH_INTERVAL
@@ -439,6 +448,18 @@ func _emit_debug_perf_probe() -> void:
         ]
     )
 
+func _update_low_health_audio(delta: float) -> void:
+    if player == null or not is_instance_valid(player) or game_over or player.health <= 0.0:
+        low_health_heartbeat_clock = 0.0
+        return
+    if player.health / maxf(player.max_health, 1.0) >= 0.30:
+        low_health_heartbeat_clock = 0.0
+        return
+    low_health_heartbeat_clock -= delta
+    if low_health_heartbeat_clock <= 0.0:
+        low_health_heartbeat_clock = LOW_HEALTH_BEAT_INTERVAL
+        _play_extra_cue("ui_hit_player", 0.62 + 0.04 * sin(elapsed * 2.4), -13.0)
+
 func _update_adaptive_quality(delta: float) -> void:
     if DZPerformance.low_effects or DZPerformance.auto_low_effects or game_over:
         return
@@ -487,6 +508,8 @@ func _physics_process(delta: float) -> void:
             sector_surge_clock += SECTOR_SURGE_INTERVAL
             _trigger_sector_surge()
         _update_field_cache(delta)
+        if not elite_bounty_spawned and elapsed >= float(stage["boss_at"]) * ELITE_BOUNTY_AT_RATIO:
+            _spawn_elite_bounty()
     _update_music_pressure(delta)
     if elapsed >= next_boss_time and _has_active_boss():
         next_boss_time = elapsed + BOSS_RETRY_DELAY
@@ -615,9 +638,12 @@ func _music_pressure_target_db() -> float:
 func _update_music_pressure(delta: float) -> void:
     if music_pressure_audio == null or music_pressure_audio.stream == null:
         return
+    var boss_mix_lift := 0.0
+    if _has_active_boss():
+        boss_mix_lift = 1.2 * float(maxi(boss_phase_level - 1, 0))
     music_pressure_audio.volume_db = move_toward(
         music_pressure_audio.volume_db,
-        _music_pressure_target_db(),
+        _music_pressure_target_db() + boss_mix_lift,
         maxf(delta, 0.0) * 8.0
     )
     music_pressure_audio.pitch_scale = move_toward(
@@ -659,19 +685,22 @@ func _spawn_position_around_player(radius: float) -> Vector3:
         toward_center = Vector3.FORWARD
     return _clamp_spawn_position(player.global_position + toward_center.normalized() * safe_radius)
 
-func _spawn_enemy(forced_kind: String = "") -> void:
+func _spawn_enemy(forced_kind: String = "", bounty := false) -> DZEnemy:
     if player == null or game_over:
-        return
+        return null
     # Avoid allocating a full live-horde Array on every spawn in a batch.
-    if forced_kind != "boss" and get_tree().get_node_count_in_group("enemies") >= max_enemies:
-        return
+    if forced_kind != "boss" and not bounty and get_tree().get_node_count_in_group("enemies") >= max_enemies:
+        return null
     var radius := spawn_rng.randf_range(9.0, 13.0)
     var pos := _spawn_position_around_player(radius)
     var kind := forced_kind if not forced_kind.is_empty() else run_director.choose_enemy(elapsed, level, spawn_rng)
     var difficulty := float(director_profile["difficulty"])
     var enemy := DZEnemy.new()
     enemy.configure(kind, difficulty, player, stage_id, DZRunSession.threat_level if DZRunSession.active else 0)
+    enemy.bounty_target = bounty
     enemy.died.connect(_on_enemy_died)
+    if bounty:
+        enemy.died.connect(_on_bounty_enemy_died.bind(enemy))
     enemy.impact.connect(_on_enemy_impact)
     add_child(enemy)
     enemy.global_position = pos
@@ -683,6 +712,48 @@ func _spawn_enemy(forced_kind: String = "") -> void:
         enemy.health_changed.connect(_on_boss_health_changed)
         enemy.boss_phase_changed.connect(_on_boss_phase_changed)
         hud.show_boss(String(stage.get("boss_name", "REVENANT PRIME")), enemy.max_health)
+        var signature_title := String(stage.get("boss_signature", ""))
+        if not signature_title.is_empty():
+            hud.show_evolution_toast(
+                signature_title,
+                String(stage.get("boss_signature_detail", "")),
+                String(stage.get("boss_name", "BOSS"))
+            )
+    return enemy
+
+func _spawn_elite_bounty() -> void:
+    var bounty := _spawn_enemy("elite", true)
+    if bounty == null:
+        return
+    elite_bounty_spawned = true
+    elite_bounty_target = bounty
+    if hud != null:
+        hud.show_evolution_toast(
+            DZLocale.t("ELITE BOUNTY"),
+            DZLocale.t("ELIMINATE THE GOLD-TAGGED ELITE FOR A RESUPPLY"),
+            DZLocale.t("PRIORITY TARGET")
+        )
+
+func _on_bounty_enemy_died(_xp_value: int, at: Vector3, enemy: DZEnemy) -> void:
+    if enemy == null or enemy != elite_bounty_target:
+        return
+    elite_bounty_target = null
+    if player != null and is_instance_valid(player) and player.health > 0.0:
+        player.heal(player.max_health * 0.18)
+    var fx := ImpactFx.new()
+    fx.name = "BountyClaimedBurst"
+    fx.color = Color(1.0, 0.80, 0.22)
+    fx.scale_boost = 1.75
+    add_child(fx)
+    fx.global_position = at + Vector3(0.0, 0.55, 0.0)
+    if hud != null:
+        hud.show_evolution_toast(
+            DZLocale.t("BOUNTY CLAIMED"),
+            DZLocale.t("RESUPPLY SECURED"),
+            DZLocale.t("ELITE BOUNTY")
+        )
+    if field_cache_spawned < FIELD_CACHE_MAX_SPAWNS and get_tree().get_nodes_in_group("field_caches").is_empty():
+        _spawn_field_cache()
 
 func _on_boss_health_changed(current: float, maximum: float) -> void:
     if hud:

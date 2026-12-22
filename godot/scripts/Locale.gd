@@ -238,6 +238,19 @@ const FR_CATALOG := {
 	"Baseline deployment": "Déploiement standard",
 	"Enemies +28% durability, scrap +35%": "Ennemis +28 % résistance, ferraille +35 %",
 	"Enemies +60% durability, scrap +80%": "Ennemis +60 % résistance, ferraille +80 %",
+	"CONTAINMENT BREAK": "RUPTURE DE CONFINEMENT",
+	"Revenant Prime chains two crossed rings after every phase.": "Revenant Prime enchaîne deux anneaux croisés après chaque phase.",
+	"FORGE LINE": "LIGNE DE FORGE",
+	"Forge Tyrant brands a cross of flame around its locked target.": "Le Tyran de la Forge marque une croix de flammes autour de sa cible verrouillée.",
+	"TOXIC PURGE": "PURGE TOXIQUE",
+	"Zero Core closes three corrosive rings in waves.": "Zero Core referme trois anneaux corrosifs en vagues.",
+	"ABYSSAL PULL": "ATTRACTION ABYSSALE",
+	"Abyssal Warden strikes the survivor's last position, then the arena center.": "Le Gardien Abyssal frappe la dernière position du survivant, puis le centre de l'arène.",
+	"ELITE BOUNTY": "PRIME D'ÉLITE",
+	"ELIMINATE THE GOLD-TAGGED ELITE FOR A RESUPPLY": "ÉLIMINEZ L'ÉLITE MARQUÉ D'OR POUR UN RAVITAILLEMENT",
+	"PRIORITY TARGET": "CIBLE PRIORITAIRE",
+	"BOUNTY CLAIMED": "PRIME RÉCLAMÉE",
+	"RESUPPLY SECURED": "RAVITAILLEMENT SÉCURISÉ",
 }
 
 static func set_language(value: String) -> void:

@@ -288,3 +288,7 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Bloom léger : `post_grade.gdshader` échantillonne le mip 4 de l'écran, extrait les hautes lumières (> 0,52) et ajoute un halo contenu (`bloom_strength` 0,16, 0 en mode performance/adaptatif) ; aucun render pass ni texture supplémentaire.
 
 - [x] Toasts localisés : `DZThreatTierCatalog.tier` traduit titre/détail (STANDARD/VÉTÉRAN/CAUCHEMAR), toast `THREAT TIER // ...` affiché au démarrage d'une run Veteran/Nightmare, toast de qualité adaptative et libellé `ADAPTIVE QUALITY` passés par `DZLocale`.
+
+- [x] Signatures de boss data-driven : `StageCatalog` porte titre/détail localisés (`CONTAINMENT BREAK`, `FORGE LINE`, `TOXIC PURGE`, `ABYSSAL PULL`), annonce HUD au spawn ; patterns d'aftershock distincts (croix 4 flammes Chanter, 3 vagues Reactor, frappe dernière position Drowned, anneau croisé Quarantine phase III).
+- [x] Événement Elite Bounty : un élite doré par run à 62 % du timer boss, soin 18 % + ImpactFx or + Field Cache garanti à sa mort ; toast localisé.
+- [x] Audio adaptatif : battement santé basse sous 30 % PV (`ui_hit_player` pitch 0.62–0.66, -13 dB, 1.15 s) et lift de volume musique +1.2 dB par phase de boss.

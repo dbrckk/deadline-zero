@@ -31,6 +31,8 @@ var boss_slam_clock := 3.6
 var boss_phase := 1
 var boss_presence_clock := 0.0
 var enemy_armor_root: Node3D
+var bounty_target := false
+const BOSS_ARENA_HALF_EXTENT := 34.0
 var enemy_armor_pieces: Array[MeshInstance3D] = []
 var boss_aura_root: Node3D
 var boss_aura_inner: MeshInstance3D
@@ -534,11 +536,39 @@ func _schedule_boss_aftershocks(at: Vector3) -> void:
     elif variant == "drowned_relay":
         radius_scale = 0.92
         damage_multiplier = 1.25
+    if variant == "cinder_foundry":
+        # Forge line: four crossing fire rings around the locked target point.
+        var offsets := [Vector3(2.1, 0.0, 0.0), Vector3(-2.1, 0.0, 0.0),
+            Vector3(0.0, 0.0, 2.1), Vector3(0.0, 0.0, -2.1)]
+        for i in range(offsets.size()):
+            var point: Vector3 = at + (offsets[i] as Vector3)
+            _show_boss_aftershock(point, 1.9, 0.46 + 0.06 * float(i), 0.34 * damage_multiplier)
+        return
+    if variant == "reactor_core":
+        # Toxic purge: three closing rings on the boss.
+        for i in range(3):
+            _show_boss_aftershock(at, (1.25 + 0.70 * float(i)) * radius_scale,
+                0.36 + 0.27 * float(i), (0.30 - 0.04 * float(i)) * damage_multiplier)
+        return
+    if variant == "drowned_relay":
+        if target != null and is_instance_valid(target):
+            var last_pos := target.global_position
+            last_pos.y = 0.0
+            last_pos.x = clampf(last_pos.x, -BOSS_ARENA_HALF_EXTENT, BOSS_ARENA_HALF_EXTENT)
+            last_pos.z = clampf(last_pos.z, -BOSS_ARENA_HALF_EXTENT, BOSS_ARENA_HALF_EXTENT)
+            _show_boss_aftershock(last_pos, 2.35 * radius_scale, 0.55, 0.34 * damage_multiplier)
+        for index in range(count):
+            var delay := (0.30 + float(index) * 0.28) if boss_phase >= 3 else 0.36
+            var radius := (2.50 + float(index) * 0.66) * radius_scale
+            _show_boss_aftershock(at, radius, delay, (0.38 if index == 0 else 0.30) * damage_multiplier)
+        return
     for index in range(count):
         var delay := (0.30 + float(index) * 0.28) if boss_phase >= 3 else 0.36
         var radius := (2.50 + float(index) * 0.66) * radius_scale
         var damage_scale := (0.42 if index == 0 else 0.32) * damage_multiplier
         _show_boss_aftershock(at, radius, delay, damage_scale)
+    if variant == "quarantine_yard" and boss_phase >= 3:
+        _show_boss_aftershock(at + Vector3(1.9, 0.0, 0.0), 2.4, 0.46, 0.28)
 
 func _show_boss_aftershock(at: Vector3, radius: float, delay: float, damage_scale: float) -> void:
     var scene := get_tree().current_scene if get_tree() != null else null
@@ -1293,6 +1323,8 @@ func _mount_enemy_armor() -> void:
             accent = Color(0.18, 1.0, 0.48)
         "boss":
             accent = _boss_accent_color()
+    if bounty_target:
+        accent = Color(1.0, 0.80, 0.22)
     var armor_material := DZAssetLibrary.production_material("signature_metal")
     for raw in armor.find_children("*", "MeshInstance3D", true, false):
         var mesh := raw as MeshInstance3D
@@ -1350,6 +1382,8 @@ func _add_archetype_signature() -> void:
             signature_key = "boss_frame"
         _:
             accent = Color(0.82, 0.18, 0.10)
+    if bounty_target:
+        accent = Color(1.0, 0.80, 0.22)
     if signature_key.is_empty():
         _add_eye_beacon(accent, Vector3(0.0, 1.62, -0.28), 0.055)
         return

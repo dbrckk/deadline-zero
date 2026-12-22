@@ -16,6 +16,8 @@ const STAGES := {
         "fog": Color(0.08, 0.16, 0.20),
         "sun_color": Color(0.70, 0.84, 1.0),
         "trait": "BALANCED HORDE",
+        "boss_signature": "CONTAINMENT BREAK",
+        "boss_signature_detail": "Revenant Prime chains two crossed rings after every phase.",
         "ui_accent": Color(0.18, 0.82, 1.0),
         "enemy_bias": {},
         "background": Color(0.008, 0.014, 0.020),
@@ -39,6 +41,8 @@ const STAGES := {
         "fog": Color(0.17, 0.10, 0.06),
         "sun_color": Color(1.0, 0.82, 0.62),
         "trait": "HEAVY RUSHER SURGE",
+        "boss_signature": "FORGE LINE",
+        "boss_signature_detail": "Forge Tyrant brands a cross of flame around its locked target.",
         "ui_accent": Color(1.0, 0.56, 0.16),
         "enemy_bias": {"charger": 1.35, "brute": 1.30, "regenerator": 0.72, "harrier": 0.85},
         "background": Color(0.024, 0.011, 0.007),
@@ -62,6 +66,8 @@ const STAGES := {
         "fog": Color(0.05, 0.15, 0.11),
         "sun_color": Color(0.72, 1.0, 0.84),
         "trait": "TOXIC REGENERATORS",
+        "boss_signature": "TOXIC PURGE",
+        "boss_signature_detail": "Zero Core closes three corrosive rings in waves.",
         "ui_accent": Color(0.30, 1.0, 0.62),
         "enemy_bias": {"regenerator": 1.40, "harrier": 1.30, "elite": 1.25, "charger": 0.80, "brute": 0.85},
         "background": Color(0.004, 0.020, 0.014),
@@ -82,6 +88,8 @@ const STAGES := {
         "max_enemies": 88,
         "reward": 240,
         "trait": "ELITE WARBANDS",
+        "boss_signature": "ABYSSAL PULL",
+        "boss_signature_detail": "Abyssal Warden strikes the survivor's last position, then the arena center.",
         "ui_accent": Color(0.52, 0.58, 1.0),
         "enemy_bias": {"elite": 1.45, "brute": 1.25, "harrier": 1.15, "charger": 0.85, "regenerator": 0.85},
         "ambient": Color(0.17, 0.20, 0.34),
@@ -110,6 +118,8 @@ static func stage(stage_id: String) -> Dictionary:
     data["title"] = DZLocale.t(String(data.get("title", key)))
     data["boss_name"] = DZLocale.t(String(data.get("boss_name", "")))
     data["trait"] = DZLocale.t(String(data.get("trait", "")))
+    data["boss_signature"] = DZLocale.t(String(data.get("boss_signature", "")))
+    data["boss_signature_detail"] = DZLocale.t(String(data.get("boss_signature_detail", "")))
     return data
 
 static func first_id() -> String:
