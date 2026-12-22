@@ -39,8 +39,8 @@ for hero in ["rook", "vesper", "anvil", "wraith"]:
     jlen, _ = struct.unpack_from("<II", data, off)
     meta = json.loads(data[off + 8: off + 8 + jlen])
     clips = len(meta.get("animations", []))
-    if clips < 7:
-        errors.append(f"{p.name}: clips {clips} < 7")
+    if clips < 9:
+        errors.append(f"{p.name}: clips {clips} < 9")
     materials = {m.get("name") for m in meta.get("materials", [])}
     if "M_Hero_Skin" not in materials or "M_Hero_Fabric" not in materials:
         errors.append(f"{p.name}: missing skin/fabric material split")

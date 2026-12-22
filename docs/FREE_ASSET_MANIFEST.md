@@ -7,7 +7,7 @@ committed.
 | Asset | Source URL | License | Local archive SHA256 | Installed to | Status |
 | --- | --- | --- | --- | --- | --- |
 | MakeHuman system assets | `https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html` → `https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip` | CC0 1.0 | `b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107` (verified locally on 2026-12-22) | `/opt/data/.config/blender/4.5/extensions/.user/user_default/mpfb/data` | **Downloaded & installed** (skins, eyes, teeth, eyebrows, eyelashes, hair) |
-| Quaternius Universal Animation Library 2 (Standard, free CC0 subset) | `https://quaternius.itch.io/universal-animation-library-2` | CC0 1.0 | — | `/opt/data/tools/ual2/` | **Blocked**: anonymous curl returns HTTP 403; download from official itch page in a browser, then drop archive in `/opt/data/cache/free_assets/` and run `tools/art/install_mpfb_assets.sh`-style extraction. Procedural native clips remain active as fallback. |
+| Quaternius Universal Animation Library 2 (Standard, free CC0 subset) | `https://quaternius.itch.io/universal-animation-library-2` | CC0 1.0 | `4008ea208a604773a2b2177d965f0f5d3195498b5bf838c3f5785d68e95f2a68` (verified locally on 2026-12-22) | `/opt/data/tools/ual2/` | **Downloaded via guided browser** (43 clips, License.txt CC0) and retargeted: `Hit_Knockback→HitReact`, `Shield_Dash→Dash`, `Yes→Victory` for 4 heroes. |
 | CMU Motion Capture Database | `https://mocap.cs.cmu.edu/faqs.php` | Free for all uses, including commercial products; do not resell the data alone | — | — | Fallback if UAL2 unavailable; ASF/AMC conversion required. |
 
 ## What was derived from MakeHuman system assets

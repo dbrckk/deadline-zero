@@ -7,7 +7,7 @@ finale est humaine (captures 720×1280 et 1080×1920, comparaison avant/après).
 ## Sculpture / anatomie (10 points)
 - [x] 4 bases MPFB2 avec presets morphologiques distincts (genre, muscle, poids, taille, proportions).
 - [x] Visage : 6 cibles MPFB2 par héros (crâne, menton, pommettes, nez, tempes) + plaques faciales authored distinctes.
-- [~] Yeux/dents/sourcils/cheveux : cibles paupières/sourcils/lèvres ajoutées (3 par héros) ; packs MPFB2 externes non téléchargés.
+- [x] Packs MPFB2 MakeHuman system assets CC0 installés (yeux, dents, sourcils, cils, cheveux, peaux) ; cibles yeux/lèvres/sourcils ajoutées.
 - [~] Mains : doigts MPFB2 présents, gants sculptés haute fidélité à produire.
 - [x] Proportions cohérentes, pieds ancrés, base décimée ≤ 22k tris.
 
@@ -25,7 +25,7 @@ finale est humaine (captures 720×1280 et 1080×1920, comparaison avant/après).
 
 ## Animations (10 points)
 - [x] 7 clips authored sur rig MPFB2 par héros (`Idle_Gun`, `Run_Gun`, `Walk_Gun`, `Idle`, `Run`, `HitReact`, `Death`), exportés GLB.
-- [~] Mocap haute qualité (UAL2/CMU) non encore acquis ; clips procéduraux à remplacer.
+- [x] UAL2 CC0 acquis (43 clips) : HitReact/Dash/Victory retargetés mocap ; Idle_Gun/Run_Gun/Walk_Gun/Death encore authored (UAL2 Standard ne contient pas de clips pistolet).
 - [x] `AnimationTree` blending 0,14 s dans `Player.gd` (Idle_Gun/Run_Gun/HitReact/Death) ; sonde ANIM_BLEND_PROBE_OK.
 
 ## Validation

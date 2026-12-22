@@ -318,3 +318,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Passe AAA textures/PBR : 9 maps 2048 px (peau, tissu, armure) générées par `tools/textures/generate_character_textures.py` ; shader `character_finish.gdshader` enrichi (normal détail ×4, SSS peau, wetness, anisotropie tissu) ; matériau armure PBR v2 partagé ; gate `tools/art/validate_aaa_art.py` → AAA_ART_AUTOMATED_OK ; grille `docs/AAA_ART_TARGET.md` (10/10 non déclaré, lignes restantes tracées).
 
 - [x] Passe AAA suite : `AnimationTree` 4 états avec crossfade 0,14 s dans `Player.gd` ; LOD1/LOD2 d'armure générées (1 012 / 338 tris) ; cibles faciales supplémentaires sourcils/yeux/lèvres par héros ; gate AAA étendu aux LOD ; ANIM_BLEND_PROBE_OK.
+
+- [x] Mocap CC0 UAL2 acquis (browser guidé, SHA 4008ea20…, 43 clips) et retargeté sur les 4 rigs MPFB2 : HitReact (Hit_Knockback), Dash (Shield_Dash), Victory (Yes) ; les GLB v2 exportent désormais 9 clips ; peaux MakeHuman CC0 2K par héros intégrées.
