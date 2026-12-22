@@ -275,3 +275,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Lisibilité Drowned Relay : key/fill/rim relevés (1.68/1.30/3.1), saturation post-grade de base 1.07, émission du marqueur joueur 2.15 (2.35 en évolution) ; capture comparée avant/après, accents ennemis et position du joueur plus lisibles.
 
 - [x] Orage de Drowned Relay : éclairs lointains rares et brefs dans `post_grade.gdshader` (créneaux déterministes, désactivés par `reduced_flashes` via `low_health_pulse`), ondulations de flaques renforcées (0.16 / émission 0.18) ; zéro lumière ou draw call ajouté.
+
+- [x] Palette daltonienne complète : `DZAccessibility` centralise danger ambre (1.0, 0.62, 0.08) / cœur bleu clair (0.78, 0.94, 1.0) ; appliquée aux télégraphes ennemis (`Enemy._show_telegraph`), aux hazards (`SectorHazard` accent/colonne/éruption) et aux bolts Harrier (`EnemyProjectile` cœur/halo/trail, cache invalidé au changement de mode) ; mode normal strictement inchangé.

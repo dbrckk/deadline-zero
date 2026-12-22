@@ -119,10 +119,11 @@ func _play_cue(key: String) -> void:
     audio.play()
 
 func _build_visual() -> void:
+    var display_accent := DZAccessibility.hazard_accent(accent)
     core_material = StandardMaterial3D.new()
-    core_material.albedo_color = accent
+    core_material.albedo_color = display_accent
     core_material.emission_enabled = true
-    core_material.emission = accent
+    core_material.emission = display_accent
     core_material.emission_energy_multiplier = 1.15
     core_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     var authored_vent := DZAssetLibrary.sector_vent()
@@ -149,16 +150,16 @@ func _build_visual() -> void:
     telegraph.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     telegraph_material = ShaderMaterial.new()
     telegraph_material.shader = load("res://shaders/hazard_telegraph.gdshader")
-    telegraph_material.set_shader_parameter("accent", accent)
+    telegraph_material.set_shader_parameter("accent", display_accent)
     telegraph_material.set_shader_parameter("radius_ratio", BLAST_RADIUS / 4.4)
     telegraph.material_override = telegraph_material
     telegraph.visible = false
     add_child(telegraph)
 
     column_material = StandardMaterial3D.new()
-    column_material.albedo_color = Color(accent.r, accent.g, accent.b, 0.42)
+    column_material.albedo_color = Color(display_accent.r, display_accent.g, display_accent.b, 0.42)
     column_material.emission_enabled = true
-    column_material.emission = accent
+    column_material.emission = display_accent
     eruption_column = MeshInstance3D.new()
     eruption_column.name = "EruptionColumn"
     var cross := ArrayMesh.new()
@@ -180,7 +181,7 @@ func _build_visual() -> void:
     eruption_column.mesh = st.commit()
     var eruption_mat := ShaderMaterial.new()
     eruption_mat.shader = load("res://shaders/hazard_eruption.gdshader")
-    eruption_mat.set_shader_parameter("accent", Color(accent.r, accent.g, accent.b, 0.82))
+    eruption_mat.set_shader_parameter("accent", Color(display_accent.r, display_accent.g, display_accent.b, 0.82))
     eruption_flash_material = eruption_mat
     eruption_column.material_override = eruption_mat
     eruption_column.position.y = 0.05

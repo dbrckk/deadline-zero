@@ -1038,6 +1038,7 @@ func _load_audio_settings(path := SETTINGS_PATH) -> void:
     camera_shake_enabled = bool(settings.get("camera_shake_enabled", true))
     hit_stop_enabled = bool(settings.get("hit_stop_enabled", true))
     colorblind_safe = bool(settings.get("colorblind_safe", false))
+    DZAccessibility.colorblind_safe = colorblind_safe
     large_text = bool(settings.get("large_text", false))
     DZPerformance.low_effects = bool(settings.get("performance_mode", false))
     if post_grade != null:

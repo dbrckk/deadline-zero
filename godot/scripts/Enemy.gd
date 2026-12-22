@@ -691,10 +691,10 @@ func _show_telegraph(radius: float, duration: float) -> void:
     get_tree().current_scene.add_child(telegraph_visual)
     telegraph_visual.global_position = global_position.lerp(attack_target_position, 0.58) + Vector3(0.0, 0.035, 0.0)
     telegraph_material = StandardMaterial3D.new()
-    telegraph_material.albedo_color = Color(1.0, 0.22, 0.025, 0.42)
+    telegraph_material.albedo_color = DZAccessibility.danger_albedo_alpha(0.42)
     telegraph_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
     telegraph_material.emission_enabled = true
-    telegraph_material.emission = Color(1.0, 0.075, 0.006)
+    telegraph_material.emission = DZAccessibility.danger_hot()
     telegraph_material.emission_energy_multiplier = 1.7
     telegraph_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     telegraph_visual.material_override = telegraph_material
@@ -733,7 +733,10 @@ func _show_telegraph(radius: float, duration: float) -> void:
     elif kind == "elite":
         tween.tween_property(telegraph_visual, "rotation:y", PI / 6.0, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
     tween.tween_property(telegraph_material, "emission_energy_multiplier", 5.8 if kind == "boss" else 4.6, duration).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
-    tween.tween_property(telegraph_material, "albedo_color", Color(1.0, 0.07, 0.008, 0.92 if kind == "boss" else 0.78), duration).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+    var hot_final := DZAccessibility.danger_hot()
+    tween.tween_property(telegraph_material, "albedo_color",
+        Color(hot_final.r, hot_final.g, hot_final.b, 0.92 if kind == "boss" else 0.78),
+        duration).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
     tween.chain().tween_callback(telegraph_visual.queue_free)
 
 func _add_directional_telegraph_lane() -> void:

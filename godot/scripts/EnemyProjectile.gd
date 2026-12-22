@@ -15,6 +15,7 @@ static var _trail_mesh: BoxMesh
 static var _core_material: StandardMaterial3D
 static var _halo_material: StandardMaterial3D
 static var _trail_material: ShaderMaterial
+static var _material_mode := -1
 
 func configure(target_position: Vector3, chase_target: Node3D, amount: float, speed := 8.6) -> void:
     target = chase_target
@@ -87,35 +88,50 @@ static func _shared_trail_mesh() -> BoxMesh:
     _trail_mesh.size = Vector3(0.07, 0.07, 0.78)
     return _trail_mesh
 
+static func _sync_material_mode() -> void:
+    var mode := 1 if DZAccessibility.colorblind_safe else 0
+    if _material_mode == mode:
+        return
+    _material_mode = mode
+    _core_material = null
+    _halo_material = null
+    _trail_material = null
+
 static func _shared_core_material() -> StandardMaterial3D:
+    _sync_material_mode()
     if _core_material != null:
         return _core_material
+    var bolt := DZAccessibility.hostile_bolt_color()
     _core_material = StandardMaterial3D.new()
-    _core_material.albedo_color = Color(0.08, 0.78, 1.0)
+    _core_material.albedo_color = bolt.lightened(0.08)
     _core_material.emission_enabled = true
-    _core_material.emission = Color(0.04, 0.66, 1.0)
+    _core_material.emission = bolt.darkened(0.12)
     _core_material.emission_energy_multiplier = 5.2
     _core_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     return _core_material
 
 static func _shared_halo_material() -> StandardMaterial3D:
+    _sync_material_mode()
     if _halo_material != null:
         return _halo_material
+    var bolt := DZAccessibility.hostile_bolt_color()
     _halo_material = StandardMaterial3D.new()
-    _halo_material.albedo_color = Color(0.08, 0.72, 1.0, 0.18)
+    _halo_material.albedo_color = Color(bolt.r, bolt.g, bolt.b, 0.18)
     _halo_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
     _halo_material.emission_enabled = true
-    _halo_material.emission = Color(0.04, 0.55, 1.0)
+    _halo_material.emission = bolt.darkened(0.18)
     _halo_material.emission_energy_multiplier = 2.6
     _halo_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     return _halo_material
 
 static func _shared_trail_material() -> ShaderMaterial:
+    _sync_material_mode()
     if _trail_material != null:
         return _trail_material
+    var bolt := DZAccessibility.hostile_bolt_color()
     var material := ShaderMaterial.new()
     material.shader = load("res://shaders/projectile_trail.gdshader")
-    material.set_shader_parameter("trail_color", Color(0.18, 0.72, 1.0, 0.86))
+    material.set_shader_parameter("trail_color", Color(bolt.r, bolt.g, bolt.b, 0.86))
     material.set_shader_parameter("energy", 3.6)
     _trail_material = material
     return _trail_material
