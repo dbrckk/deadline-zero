@@ -18,6 +18,8 @@ static func defaults() -> Dictionary:
         "weapon_levels": {"vanguard": 0},
         "best_runs": {},
         "workshop_levels": _default_workshop_levels(),
+        "daily_contract": DZDailyContract.defaults(),
+        "tutorial_seen": false,
         "last_seen_unix": 0
     }
 
@@ -77,6 +79,8 @@ static func sanitize(raw: Dictionary) -> Dictionary:
     out["weapon_levels"] = _levels(raw.get("weapon_levels", {}), weapons)
     out["best_runs"] = _best_runs(raw.get("best_runs", {}))
     out["workshop_levels"] = _workshop_levels(raw.get("workshop_levels", {}))
+    out["daily_contract"] = DZDailyContract.sanitize_state(raw.get("daily_contract", {}))
+    out["tutorial_seen"] = bool(raw.get("tutorial_seen", false))
 
     out["last_seen_unix"] = maxi(0, int(raw.get("last_seen_unix", 0)))
     return out

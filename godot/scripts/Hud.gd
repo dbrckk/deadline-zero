@@ -86,6 +86,7 @@ var evolution_toast_panel: PanelContainer
 var evolution_toast_title: Label
 var evolution_toast_detail: Label
 var evolution_toast_tween: Tween
+var tutorial_hint_tween: Tween
 var touch_stick_root: Control
 var touch_stick_knob: Control
 var onboarding_panel: PanelContainer
@@ -298,11 +299,27 @@ func hide_touch_stick() -> void:
     if touch_stick_root != null:
         touch_stick_root.visible = false
 
-func show_onboarding_hint() -> void:
+func show_onboarding_hint(text: String = "") -> void:
     if onboarding_panel != null:
+        if not text.is_empty() and onboarding_label != null:
+            onboarding_label.text = text
         onboarding_panel.visible = true
 
+func show_tutorial_hint(text: String, duration: float = 4.5) -> void:
+    if onboarding_panel == null or onboarding_label == null:
+        return
+    onboarding_label.text = text
+    onboarding_panel.visible = true
+    if tutorial_hint_tween != null and tutorial_hint_tween.is_valid():
+        tutorial_hint_tween.kill()
+    tutorial_hint_tween = create_tween()
+    tutorial_hint_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+    tutorial_hint_tween.tween_interval(duration)
+    tutorial_hint_tween.tween_callback(hide_onboarding_hint)
+
 func hide_onboarding_hint() -> void:
+    if tutorial_hint_tween != null and tutorial_hint_tween.is_valid():
+        tutorial_hint_tween.kill()
     if onboarding_panel != null:
         onboarding_panel.visible = false
 

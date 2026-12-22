@@ -456,6 +456,32 @@ func _build_codex_cards() -> void:
     note.add_child(note_label)
     card_list.add_child(note)
 
+    var hero_heading := Label.new()
+    hero_heading.text = "HERO MASTERY CODEX"
+    hero_heading.add_theme_font_size_override("font_size", 16)
+    hero_heading.add_theme_color_override("font_color", Color(0.42, 0.82, 0.94))
+    card_list.add_child(hero_heading)
+    var hero_rows: Array = []
+    for hero_id in DZLoadoutCatalog.hero_ids():
+        var hero_data := DZLoadoutCatalog.hero(String(hero_id))
+        var hero_mastery: Dictionary = hero_data.get("mastery", {})
+        hero_rows.append("%s  //  %s — %s" % [
+            String(hero_data.get("title", hero_id)),
+            String(hero_mastery.get("title", "MASTERY")),
+            String(hero_mastery.get("detail", ""))
+        ])
+    var hero_panel := PanelContainer.new()
+    hero_panel.add_theme_stylebox_override("panel", _style_box(
+        Color(0.030, 0.050, 0.062, 0.92), Color(0.28, 0.62, 0.78, 0.48), 1, 8
+    ))
+    var hero_label := Label.new()
+    hero_label.text = "\n".join(hero_rows)
+    hero_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    hero_label.add_theme_font_size_override("font_size", 13)
+    hero_label.add_theme_color_override("font_color", Color(0.72, 0.84, 0.92))
+    hero_panel.add_child(hero_label)
+    card_list.add_child(hero_panel)
+
     var mastery_heading := Label.new()
     mastery_heading.text = "WEAPON MASTERY CODEX"
     mastery_heading.add_theme_font_size_override("font_size", 16)
@@ -746,7 +772,9 @@ func _refresh_briefing() -> void:
             String(hero_mastery.get("title", "MASTERY")),
             String(hero_mastery.get("detail", ""))
         ]
-    briefing_body.text = "BOSS  %s  //  ETA %s  //  +%d SCRAP\nSECTOR TRAIT  %s\nTHREAT CAP  %d  //  DIFFICULTY  x%.2f\nLOADOUT  %s%s  //  %s%s%s" % [
+    var daily_state := DZDailyContract.current(profile)
+    var daily_line := "\nDAILY CONTRACT  %s" % DZDailyContract.describe(daily_state)
+    briefing_body.text = "BOSS  %s  //  ETA %s  //  +%d SCRAP\nSECTOR TRAIT  %s\nTHREAT CAP  %d  //  DIFFICULTY  x%.2f\nLOADOUT  %s%s  //  %s%s%s%s" % [
         String(stage["boss_name"]),
         _time_text(float(stage["boss_at"])),
         int(stage["reward"]),
@@ -757,7 +785,8 @@ func _refresh_briefing() -> void:
         hero_mastery_suffix,
         String(weapon["title"]),
         mastery_suffix,
-        mastery_line
+        mastery_line,
+        daily_line
     ]
 
 func _camp_stats_text() -> String:

@@ -28,6 +28,7 @@ var stage_boss_spawned := false
 var run_won := false
 var pending_upgrades: Array = []
 var upgrade_rerolls := 1
+var tutorial_seen := false
 var touch_id := -1
 var touch_origin := Vector2.ZERO
 var last_touch_direction := Vector2.ZERO
@@ -136,6 +137,7 @@ func _ready() -> void:
     randomize()
     spawn_rng.randomize()
     boss_phase_level = 1
+    tutorial_seen = bool(DZSaveProfile.load_profile().get("tutorial_seen", false))
     upgrade_rerolls = 1
     if DZRunSession.active:
         stage_id = DZRunSession.stage_id
@@ -198,7 +200,10 @@ func _ready() -> void:
     hud.set_health(player.health, player.max_health)
     hud.set_progress(xp, xp_next, level, kills, elapsed, get_tree().get_node_count_in_group("enemies"))
     hud.set_wave_phase(_wave_phase_text())
-    hud.show_onboarding_hint()
+    if not tutorial_seen:
+        hud.show_tutorial_hint("DRAG LEFT TO MOVE  •  AUTO-FIRE LOCKS THE NEAREST THREAT  •  DOUBLE-TAP DASH", 6.0)
+    else:
+        hud.show_onboarding_hint()
     _build_combat_audio()
 
     for opening_kind in run_director.opening_roster():
@@ -1104,6 +1109,8 @@ func _finish_run(won: bool) -> void:
                 unlocked_title = String(DZStageCatalog.stage(next_stage).get("title", next_stage))
             else:
                 unlocked_title = "CAMPAIGN COMPLETE // ALL SECTORS SECURED"
+        stored["tutorial_seen"] = true
+        tutorial_seen = true
         stored["last_seen_unix"] = int(Time.get_unix_time_from_system())
         if not DZSaveProfile.save_profile(stored):
             push_error("DEADLINE_ZERO_PROFILE_SAVE_FAILED")

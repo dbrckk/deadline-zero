@@ -56,12 +56,22 @@ static func grant_run(profile: Dictionary, stage_id: String, won: bool, run_stat
             }
             profile["best_runs"] = best_runs
 
+    var daily: Dictionary = DZDailyContract.record_run(profile, won, {
+        "kills": kills,
+        "time_sec": time_sec,
+        "level": level
+    })
+    scrap += int(daily.get("scrap", 0))
+    profile["scrap"] = int(profile.get("scrap", 0)) + int(daily.get("scrap", 0))
+
     return {
         "scrap": scrap,
         "first_clear": first_clear,
         "next_stage": next_stage,
         "new_record": new_record,
-        "best_record": (best_runs.get(stage_id, {}) as Dictionary).duplicate(true)
+        "best_record": (best_runs.get(stage_id, {}) as Dictionary).duplicate(true),
+        "daily_contract": (daily.get("state", {}) as Dictionary).duplicate(true),
+        "daily_reward": int(daily.get("scrap", 0))
     }
 
 static func unlock_or_select(profile: Dictionary, kind: String, id: String) -> bool:

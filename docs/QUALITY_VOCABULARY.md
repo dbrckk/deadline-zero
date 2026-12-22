@@ -235,3 +235,7 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Météo de secteur dans `post_grade.gdshader` : poussière (Quarantine), braises (Cinder), spores (Reactor), pluie fine (Drowned Relay), pilotée par `VisualTheme` (`weather_mode`, `weather_intensity`, `weather_speed`, `weather_color`) ; masque central pondéré, intensité bornée, aucun draw call ni texture supplémentaire.
 - [x] Pression de boss : `PostGrade.set_boss_pressure(phase)` teinte les bords en phase II/III (pulsation désactivée en reduced flashes) et `Main` élève progressivement le pitch de la couche pression (`1.0 + 0.055 × (phase-1)`), sans nouveau WAV.
 - [x] Aura d'évolution : `Player.evolution_active` / `evolution_title` ; après une évolution, émission d'arme 2.75, émission d'arête renforcée et marqueur au sol doré (priorité pression de mêlée conservée).
+
+- [x] Contrat quotidien offline : un objectif déterministe par date locale (`DZDailyContract`, 4 contrats : clear, 60 kills, niveau 8, boss), progression persistée dans `daily_contract` (assainie, reset au changement de jour), récompense scrap unique, ligne `DAILY CONTRACT` dans le briefing du camp.
+- [x] Onboarding premier run : `tutorial_seen` dans le profil, hint contextuel 6 s (`DRAG LEFT TO MOVE • AUTO-FIRE LOCKS THE NEAREST THREAT • DOUBLE-TAP DASH`) affiché via `Hud.show_tutorial_hint`, marqué vu à la fin du premier run ; le hint standard reste affiché aux runs suivants.
+- [x] Codex héros : section `HERO MASTERY CODEX` ajoutée avant le codex maîtrise d'arme, listant les quatre maîtrises de héros.
