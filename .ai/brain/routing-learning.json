@@ -2,23 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "fix(ci,godot): stabilize runtime QA and Android smoke",
-      "terms": [
-        "android",
-        "ci",
-        "godot",
-        "qa",
-        "runtime",
-        "smoke",
-        "stabilize"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/tests/first_playable_run_path_test.gd"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "perf(godot): reserve dynamic shadows for elite and boss bodies",
       "terms": [
         "bodies",
@@ -1425,6 +1408,28 @@
         "tools/blender/build_v2_armor.py",
         "tools/blender/generate_mpfb_character.py"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(art): install CC0 MakeHuman skins for 4 heroes and add emulator QA workflow",
+      "terms": [
+        "add",
+        "art",
+        "cc0",
+        "emulator",
+        "feat",
+        "heroes",
+        "install",
+        "makehuman",
+        "qa",
+        "skins",
+        "workflow"
+      ],
+      "tests": [],
+      "useful": [
+        "godot/scripts/AssetLibrary.gd",
+        "tools/textures/generate_character_textures.py"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -2045,7 +2050,7 @@
       "core/src/test/java/com/deadlinezero/game/visual/EnvironmentArtCatalogTest.java": 4,
       "godot/scripts/Accessibility.gd": 4,
       "godot/scripts/ArcLinkFx.gd": 4,
-      "godot/scripts/AssetLibrary.gd": 16,
+      "godot/scripts/AssetLibrary.gd": 20,
       "godot/scripts/BurnStatusFx.gd": 4,
       "godot/scripts/CombatAudio.gd": 12,
       "godot/scripts/CombatFeel.gd": 4,
@@ -2242,7 +2247,7 @@
       "core/src/main/java/com/deadlinezero/game/screen/SurvivorScreen.java": 4
     },
     "art": {
-      "godot/scripts/AssetLibrary.gd": 20,
+      "godot/scripts/AssetLibrary.gd": 24,
       "godot/scripts/Enemy.gd": 8,
       "godot/scripts/Main.gd": 4,
       "godot/scripts/Player.gd": 16,
@@ -2259,7 +2264,7 @@
       "tools/blender/build_v2_headgear.py": 8,
       "tools/blender/generate_mpfb_character.py": 20,
       "tools/sprites/audit_final_art_status.py": 4,
-      "tools/textures/generate_character_textures.py": 8
+      "tools/textures/generate_character_textures.py": 12
     },
     "assertion": {
       "godot/scripts/AssetLibrary.gd": 4,
@@ -2826,7 +2831,7 @@
       "godot/scripts/SaveProfile.gd": 4
     },
     "cc0": {
-      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 8,
       "godot/scripts/Enemy.gd": 4,
       "godot/scripts/Main.gd": 4,
       "godot/scripts/SpatialHash.gd": 4,
@@ -2835,7 +2840,8 @@
       "godot/tests/environment_identity_test.gd": 4,
       "godot/tests/first_playable_run_path_test.gd": 4,
       "godot/tests/spatial_hash_test.gd": 4,
-      "tools/blender/generate_mpfb_character.py": 4
+      "tools/blender/generate_mpfb_character.py": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "celebration": {
       "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java": 4
@@ -3520,6 +3526,10 @@
       "godot/scripts/Projectile.gd": 4,
       "godot/tests/enemy_silhouette_identity_test.gd": 4,
       "godot/tests/weapon_protocol_behavior_test.gd": 4
+    },
+    "emulator": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "enable": {
       "core/src/main/java/com/deadlinezero/game/ui/UiRenderer.java": 4
@@ -4386,6 +4396,10 @@
       "godot/tests/play_icon_render_test.gd": 4,
       "godot/tests/play_store_claims_test.gd": 4
     },
+    "heroes": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "tools/textures/generate_character_textures.py": 4
+    },
     "hidpi": {
       "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/CombatOverlayViewport.java": 4,
@@ -4654,6 +4668,10 @@
       "godot/scripts/Main.gd": 4,
       "godot/tests/environment_identity_test.gd": 4
     },
+    "install": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "tools/textures/generate_character_textures.py": 4
+    },
     "integrate": {
       "godot/scripts/AssetLibrary.gd": 12,
       "godot/tests/environment_identity_test.gd": 12,
@@ -4891,6 +4909,10 @@
       "godot/tests/boss_hud_identity_test.gd": 4,
       "godot/tests/first_playable_run_path_test.gd": 4,
       "godot/tests/weapon_presentation_test.gd": 4
+    },
+    "makehuman": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "map": {
       "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java": 4,
@@ -5903,6 +5925,7 @@
       "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/screen/ShopScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/ui/UiRenderer.java": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
       "godot/scripts/Enemy.gd": 8,
       "godot/scripts/Hud.gd": 4,
       "godot/scripts/Locale.gd": 4,
@@ -5920,7 +5943,8 @@
       "tools/environment/generate_cryogenic_depths_candidate.py": 4,
       "tools/environment/generate_null_sector_candidate.py": 4,
       "tools/environment/qa_environment_candidates.py": 4,
-      "tools/sprites/audit_final_art_status.py": 4
+      "tools/sprites/audit_final_art_status.py": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "quality": {
       "godot/scripts/Enemy.gd": 4,
@@ -6743,8 +6767,9 @@
       "godot/tests/weapon_protocol_behavior_test.gd": 4
     },
     "skins": {
-      "godot/scripts/AssetLibrary.gd": 4,
-      "godot/tests/environment_identity_test.gd": 4
+      "godot/scripts/AssetLibrary.gd": 8,
+      "godot/tests/environment_identity_test.gd": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "smoke": {
       "godot/tests/first_playable_run_path_test.gd": 4
@@ -7527,6 +7552,10 @@
       "godot/tests/rifle_muzzle_ballistics_test.gd": 4,
       "godot/tests/status_effects_test.gd": 4,
       "godot/tests/xp_orb_runtime_test.gd": 4
+    },
+    "workflow": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "world": {
       "godot/scripts/AssetLibrary.gd": 4,

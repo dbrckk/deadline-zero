@@ -55,36 +55,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T23:00:42Z
+Generated: 2026-12-22T23:20:00Z
 
 ### Git
 - Branch: `main`
-- Head: `8e0ede3508e2`
-- Commit date: 2026-12-22T23:00:09Z
-- Commit: feat(art): add animation tree blending, armor LODs and extra face targets
-- Tracked files: 1374
+- Head: `d789558ec82e`
+- Commit date: 2026-12-22T23:19:10Z
+- Commit: feat(art): install CC0 MakeHuman skins for 4 heroes and add emulator QA workflow
+- Tracked files: 1381
 
 ### Recently changed files
+- `.github/workflows/godot-android-emulator-qa.yml`
+- `docs/FREE_ASSET_MANIFEST.md`
+- `godot/assets/generated/textures/hero_skin_albedo.png`
+- `godot/assets/generated/textures/hero_skin_albedo_anvil.png`
+- `godot/assets/generated/textures/hero_skin_albedo_rook.png`
+- `godot/assets/generated/textures/hero_skin_albedo_vesper.png`
+- `godot/assets/generated/textures/hero_skin_albedo_wraith.png`
+- `godot/scripts/AssetLibrary.gd`
+- `tools/art/install_mpfb_assets.sh`
+- `tools/art/validate_aaa_art.py`
+- `tools/textures/generate_character_textures.py`
+- `play/store/phone-screenshots/01-first-playable.png`
+- `play/store/phone-screenshots/02-midrun-pressure.png`
+- `play/store/phone-screenshots/03-boss-encounter.png`
+- `play/store/phone-screenshots/04-upgrade-choice.png`
+- `play/store/phone-screenshots/05-run-end.png`
 - `art_sources/characters_v2/survivor_anvil.blend`
 - `art_sources/characters_v2/survivor_rook.blend`
 - `art_sources/characters_v2/survivor_vesper.blend`
 - `art_sources/characters_v2/survivor_wraith.blend`
-- `docs/AAA_ART_TARGET.md`
-- `docs/QUALITY_VOCABULARY.md`
-- `godot/README.md`
-- `godot/assets/generated/actors/dz_anvil_v2.glb`
-- `godot/assets/generated/actors/dz_rook_v2.glb`
-- `godot/assets/generated/actors/dz_v2_armor_anvil_lod1.glb`
-- `godot/assets/generated/actors/dz_v2_armor_anvil_lod2.glb`
-- `godot/assets/generated/actors/dz_v2_armor_rook_lod1.glb`
-- `godot/assets/generated/actors/dz_v2_armor_rook_lod2.glb`
-- `godot/assets/generated/actors/dz_v2_armor_vesper_lod1.glb`
-- `godot/assets/generated/actors/dz_v2_armor_vesper_lod2.glb`
-- `godot/assets/generated/actors/dz_v2_armor_wraith_lod1.glb`
-- `godot/assets/generated/actors/dz_v2_armor_wraith_lod2.glb`
-- `godot/assets/generated/actors/dz_vesper_v2.glb`
-- `godot/assets/generated/actors/dz_wraith_v2.glb`
-- `godot/scripts/Player.gd`
 
 ### Project signals
 - `build.gradle`

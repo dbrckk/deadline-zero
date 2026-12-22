@@ -1055,7 +1055,7 @@ static func _load_v2_or_fallback(v2_path: String, fallback_path: String) -> Node
             return fb_packed.instantiate() as Node3D
     return null
 
-static var _hero_skin_material_cache: ShaderMaterial
+static var _hero_skin_material_cache: Dictionary = {}
 static var _hero_fabric_material_cache: ShaderMaterial
 static var _hero_armor_material_cache: ShaderMaterial
 
@@ -1086,15 +1086,20 @@ static func survivor_v2_armor(hero_id: String) -> Node3D:
         return null
     return _production_asset(path)
 
-static func hero_skin_material() -> ShaderMaterial:
-    if _hero_skin_material_cache == null:
-        _hero_skin_material_cache = _character_finish_material(
-            "res://assets/generated/textures/hero_skin_albedo.png",
-            "res://assets/generated/textures/hero_skin_normal.png",
-            "res://assets/generated/textures/hero_skin_orm.png",
-            Color(0.86, 0.80, 0.78, 1.0), 0.18, 0.10, 0.0, 0.0
-        )
-    return _hero_skin_material_cache
+static func hero_skin_material(hero_id: String = "rook") -> ShaderMaterial:
+    if _hero_skin_material_cache.has(hero_id):
+        return _hero_skin_material_cache[hero_id] as ShaderMaterial
+    var albedo_path := "res://assets/generated/textures/hero_skin_albedo_%s.png" % hero_id
+    if not ResourceLoader.exists(albedo_path):
+        albedo_path = "res://assets/generated/textures/hero_skin_albedo.png"
+    var mat := _character_finish_material(
+        albedo_path,
+        "res://assets/generated/textures/hero_skin_normal.png",
+        "res://assets/generated/textures/hero_skin_orm.png",
+        Color(0.95, 0.92, 0.90, 1.0), 0.18, 0.10, 0.0, 0.0
+    )
+    _hero_skin_material_cache[hero_id] = mat
+    return mat
 
 static func hero_armor_material() -> ShaderMaterial:
     if _hero_armor_material_cache == null:
@@ -1122,7 +1127,7 @@ static func survivor_v2(hero_id: String) -> Node3D:
     if node != null and not v2_path.is_empty() and ResourceLoader.exists(v2_path):
         # Authored PBR skin material shared by every v2 survivor; armor covers
         # most of the body and soft/rubber pieces use the fabric material.
-        var skin := hero_skin_material()
+        var skin := hero_skin_material(hero_id)
         var fabric := hero_fabric_material()
         for raw in node.find_children("*", "MeshInstance3D", true, false):
             var v2_mesh := raw as MeshInstance3D

@@ -6328,6 +6328,24 @@ albedo = base[None, None, :] * (0.76 + brushed[..., None] * 0.22 + (coarse[..., 
 ⋮----
 height = brushed * 0.25 + coarse * 0.45 + scratches * 2.0 + fine * 0.15
 ⋮----
+MPFB_SKIN_SOURCES = {
+MPFB_SKINS_ROOT = Path("/opt/data/.config/blender/4.5/extensions/.user/user_default/mpfb/data/skins")
+⋮----
+def build_mpfb_skin_maps(size: int = 2048) -> None
+⋮----
+"""Use installed MakeHuman CC0 skin diffuse maps when available; otherwise
+    keep the procedural skin albedo as fallback."""
+⋮----
+src = MPFB_SKINS_ROOT / rel
+⋮----
+im = Image.open(src).convert("RGB")
+⋮----
+im = im.resize((size, size), Image.LANCZOS)
+# Keep a small warm grade so the pale MakeHuman diffuse sits in the
+# dark containment palette without losing pore/detail contrast.
+arr = np.asarray(im, dtype=np.float32) / 255.0
+arr = np.clip(arr * np.array([0.90, 0.82, 0.78], dtype=np.float32), 0.0, 1.0)
+⋮----
 files = sorted(p.name for p in OUT.glob("hero_*_*.png"))
 ```
 

@@ -55,6 +55,7 @@ The content is organized as follows:
     deadline-zero-work-watch.yml
     enemy-source-catalog.yml
     environment-semantic-qa.yml
+    godot-android-emulator-qa.yml
     godot-android-first-playable.yml
     godot-firebase-physical-qa.yml
     godot-play-aab-verify.yml
@@ -463,6 +464,7 @@ tools/
     test_scan_runtime_log.py
     verify_play_aab.sh
   art/
+    install_mpfb_assets.sh
     validate_aaa_art.py
   assets/
     acquire_polyhaven.py
@@ -2258,6 +2260,69 @@ jobs:
           path: build/environment_art/semantic_qa/
           if-no-files-found: error
           retention-days: 14
+````
+
+## File: .github/workflows/godot-android-emulator-qa.yml
+````yaml
+name: Godot Android Emulator QA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  emulator-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages and emulator
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.1" \
+            "emulator" "system-images;android-35;google_apis;x86_64"
+      - name: Download Godot and export templates
+        run: |
+          curl -fL --retry 3 \
+            https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip \
+            -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.7.2-stable_linux.x86_64
+          curl -fL --retry 3 \
+            https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz \
+            -o /tmp/templates.tpz
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.7.2.stable"
+          unzip -q /tmp/templates.tpz -d /tmp/tpl
+          cp -R /tmp/tpl/templates/. "$HOME/.local/share/godot/export_templates/4.7.2.stable/"
+      - name: Export debug APK
+        run: |
+          GODOT=/tmp/godot/Godot_v4.7.2-stable_linux.x86_64
+          "$GODOT" --headless --path godot --export-debug "Android Debug" "$PWD/deadline-zero-debug.apk"
+      - name: Boot emulator and smoke launch
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            adb install -r deadline-zero-debug.apk
+            adb shell monkey -p com.deadlinezero.game -c android.intent.category.LAUNCHER 1
+            sleep 15
+            adb logcat -d > emulator-logcat.txt
+            adb exec-out screencap -p > emulator-home.png
+            if grep -E "FATAL EXCEPTION|SCRIPT ERROR" emulator-logcat.txt; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-emulator-qa
+          path: |
+            emulator-logcat.txt
+            emulator-home.png
 ````
 
 ## File: .github/workflows/godot-android-first-playable.yml
@@ -25522,7 +25587,7 @@ static func _load_v2_or_fallback(v2_path: String, fallback_path: String) -> Node
             return fb_packed.instantiate() as Node3D
     return null
 
-static var _hero_skin_material_cache: ShaderMaterial
+static var _hero_skin_material_cache: Dictionary = {}
 static var _hero_fabric_material_cache: ShaderMaterial
 static var _hero_armor_material_cache: ShaderMaterial
 
@@ -25553,15 +25618,20 @@ static func survivor_v2_armor(hero_id: String) -> Node3D:
         return null
     return _production_asset(path)
 
-static func hero_skin_material() -> ShaderMaterial:
-    if _hero_skin_material_cache == null:
-        _hero_skin_material_cache = _character_finish_material(
-            "res://assets/generated/textures/hero_skin_albedo.png",
-            "res://assets/generated/textures/hero_skin_normal.png",
-            "res://assets/generated/textures/hero_skin_orm.png",
-            Color(0.86, 0.80, 0.78, 1.0), 0.18, 0.10, 0.0, 0.0
-        )
-    return _hero_skin_material_cache
+static func hero_skin_material(hero_id: String = "rook") -> ShaderMaterial:
+    if _hero_skin_material_cache.has(hero_id):
+        return _hero_skin_material_cache[hero_id] as ShaderMaterial
+    var albedo_path := "res://assets/generated/textures/hero_skin_albedo_%s.png" % hero_id
+    if not ResourceLoader.exists(albedo_path):
+        albedo_path = "res://assets/generated/textures/hero_skin_albedo.png"
+    var mat := _character_finish_material(
+        albedo_path,
+        "res://assets/generated/textures/hero_skin_normal.png",
+        "res://assets/generated/textures/hero_skin_orm.png",
+        Color(0.95, 0.92, 0.90, 1.0), 0.18, 0.10, 0.0, 0.0
+    )
+    _hero_skin_material_cache[hero_id] = mat
+    return mat
 
 static func hero_armor_material() -> ShaderMaterial:
     if _hero_armor_material_cache == null:
@@ -25589,7 +25659,7 @@ static func survivor_v2(hero_id: String) -> Node3D:
     if node != null and not v2_path.is_empty() and ResourceLoader.exists(v2_path):
         # Authored PBR skin material shared by every v2 survivor; armor covers
         # most of the body and soft/rubber pieces use the fabric material.
-        var skin := hero_skin_material()
+        var skin := hero_skin_material(hero_id)
         var fabric := hero_fabric_material()
         for raw in node.find_children("*", "MeshInstance3D", true, false):
             var v2_mesh := raw as MeshInstance3D
@@ -39699,6 +39769,18 @@ PY
 echo "PLAY_AAB_VERIFY_OK package=com.deadlinezero.game versionCode=${VERSION_CODE} versionName=${VERSION_NAME} targetSdk=36 minSdk=26 abi=arm64-v8a"
 ````
 
+## File: tools/art/install_mpfb_assets.sh
+````bash
+#!/usr/bin/env bash
+set -euo pipefail
+ARCHIVE="${1:?usage: install_mpfb_assets.sh <makehuman_system_assets_cc0.zip>}"
+DEST="/opt/data/.config/blender/4.5/extensions/.user/user_default/mpfb/data"
+mkdir -p "$DEST"
+python3 -m zipfile -e "$ARCHIVE" "$DEST"
+test -d "$DEST/skins" -o -d "$DEST/eyes" -o -d "$DEST/hair"
+echo "MPFB_ASSETS_INSTALLED $DEST"
+````
+
 ## File: tools/art/validate_aaa_art.py
 ````python
 #!/usr/bin/env python3
@@ -39712,6 +39794,8 @@ errors = []
 p = TEXTURES / f"{name}.png"
 ⋮----
 im = Image.open(p)
+⋮----
+sp = TEXTURES / f"hero_skin_albedo_{hero}.png"
 ⋮----
 p = GLB_DIR / f"dz_{hero}_v2.glb"
 ⋮----
@@ -45827,6 +45911,24 @@ base = np.array([0.050, 0.072, 0.088], dtype=np.float32)
 albedo = base[None, None, :] * (0.76 + brushed[..., None] * 0.22 + (coarse[..., None] - 0.5) * 0.28)
 ⋮----
 height = brushed * 0.25 + coarse * 0.45 + scratches * 2.0 + fine * 0.15
+⋮----
+MPFB_SKIN_SOURCES = {
+MPFB_SKINS_ROOT = Path("/opt/data/.config/blender/4.5/extensions/.user/user_default/mpfb/data/skins")
+⋮----
+def build_mpfb_skin_maps(size: int = 2048) -> None
+⋮----
+"""Use installed MakeHuman CC0 skin diffuse maps when available; otherwise
+    keep the procedural skin albedo as fallback."""
+⋮----
+src = MPFB_SKINS_ROOT / rel
+⋮----
+im = Image.open(src).convert("RGB")
+⋮----
+im = im.resize((size, size), Image.LANCZOS)
+# Keep a small warm grade so the pale MakeHuman diffuse sits in the
+# dark containment palette without losing pore/detail contrast.
+arr = np.asarray(im, dtype=np.float32) / 255.0
+arr = np.clip(arr * np.array([0.90, 0.82, 0.78], dtype=np.float32), 0.0, 1.0)
 ⋮----
 files = sorted(p.name for p in OUT.glob("hero_*_*.png"))
 ````
