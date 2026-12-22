@@ -1,23 +1,25 @@
 # Change impact
 
-Base: 0c38b0a3a18f6ea61bb8790adb617e13b4e71beb
-Head: d789558ec82e2b8de15ac1f05abb14ea2630949e
+Base: 5496c5b87182d8aeee0dc3fcd296964dc81ab9b8
+Head: 0516c8e3bf177a08b4b5f3445640550f7ae0d2be
 
 ## Changed files
-- A .github/workflows/godot-android-emulator-qa.yml
-- A docs/FREE_ASSET_MANIFEST.md
-- M godot/assets/generated/textures/hero_skin_albedo.png
-- A godot/assets/generated/textures/hero_skin_albedo_anvil.png
-- A godot/assets/generated/textures/hero_skin_albedo_rook.png
-- A godot/assets/generated/textures/hero_skin_albedo_vesper.png
-- A godot/assets/generated/textures/hero_skin_albedo_wraith.png
-- M godot/scripts/AssetLibrary.gd
-- A tools/art/install_mpfb_assets.sh
+- M art_sources/characters_v2/survivor_anvil.blend
+- M art_sources/characters_v2/survivor_rook.blend
+- M art_sources/characters_v2/survivor_vesper.blend
+- M art_sources/characters_v2/survivor_wraith.blend
+- M docs/AAA_ART_TARGET.md
+- M docs/FREE_ASSET_MANIFEST.md
+- M docs/QUALITY_VOCABULARY.md
+- M godot/assets/generated/actors/dz_anvil_v2.glb
+- M godot/assets/generated/actors/dz_rook_v2.glb
+- M godot/assets/generated/actors/dz_vesper_v2.glb
+- M godot/assets/generated/actors/dz_wraith_v2.glb
 - M tools/art/validate_aaa_art.py
-- M tools/textures/generate_character_textures.py
+- A tools/blender/retarget_ual2_selected.py
 
 ## Affected areas
-- .github
+- art_sources
 - docs
 - godot
 - tools

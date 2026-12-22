@@ -501,6 +501,7 @@ tools/
     refine_rex_rifle_attack.py
     render_actor_8dir.py
     repair_rex_weights.py
+    retarget_ual2_selected.py
     retarget_v2_animations.py
     style_rex_materials.py
     validate_rex_weapon_visibility.py
@@ -43632,6 +43633,56 @@ args = parse_args()
 reports = [repair_mesh(m, arm, lo, hi, args) for m in meshes]
 residual = sum(r["suspicious_after"] for r in reports)
 payload = {
+````
+
+## File: tools/blender/retarget_ual2_selected.py
+````python
+#!/usr/bin/env python3
+"""Retarget selected CC0 UAL2 mocap clips onto an MPFB2 survivor blend.
+
+Selected clips: Hit_Knockback -> HitReact, Shield_Dash -> Dash, Yes -> Victory.
+Keeps authored Idle_Gun/Run_Gun/Walk_Gun/Death for weapon locomotion.
+Run:
+  blender -b --factory-startup -P tools/blender/retarget_ual2_selected.py -- \
+    --hero rook --source "/opt/data/tools/ual2/Universal Animation Library 2[Standard]/Unreal-Godot/UAL2_Standard.glb"
+"""
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+BONE_MAP = {
+PICK = {"Hit_Knockback": "HitReact", "Shield_Dash": "Dash", "Yes": "Victory"}
+⋮----
+def main() -> None
+⋮----
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+parser = argparse.ArgumentParser()
+⋮----
+args = parser.parse_args(argv)
+blend = ROOT / f"art_sources/characters_v2/survivor_{args.hero}.blend"
+⋮----
+rig = next((o for o in bpy.data.objects if o.type == "ARMATURE"), None)
+⋮----
+bone_names = {b.name for b in rig.data.bones}
+before_objects = set(bpy.data.objects.keys())
+before_actions = set(bpy.data.actions.keys())
+⋮----
+imported = [o for o in bpy.data.objects if o.name not in before_objects]
+source_actions = {a.name: a for a in bpy.data.actions if a.name not in before_actions}
+copied = []
+⋮----
+action = source_actions.get(source_name)
+⋮----
+clip = action.copy()
+⋮----
+path = fc.data_path
+⋮----
+bone = path.split('"')[1]
+mapped = BONE_MAP.get(bone)
+⋮----
+mapped = bone
+⋮----
+track = rig.animation_data.nla_tracks.new()
+⋮----
+strip = track.strips.new(target_name, 0, clip)
 ````
 
 ## File: tools/blender/retarget_v2_animations.py

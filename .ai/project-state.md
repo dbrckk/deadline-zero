@@ -55,36 +55,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T23:20:00Z
+Generated: 2026-12-22T23:39:38Z
 
 ### Git
 - Branch: `main`
-- Head: `d789558ec82e`
-- Commit date: 2026-12-22T23:19:10Z
-- Commit: feat(art): install CC0 MakeHuman skins for 4 heroes and add emulator QA workflow
-- Tracked files: 1381
+- Head: `0516c8e3bf17`
+- Commit date: 2026-12-22T23:39:01Z
+- Commit: feat(anim): retarget CC0 UAL2 mocap clips onto MPFB2 survivors
+- Tracked files: 1382
 
 ### Recently changed files
-- `.github/workflows/godot-android-emulator-qa.yml`
+- `art_sources/characters_v2/survivor_anvil.blend`
+- `art_sources/characters_v2/survivor_rook.blend`
+- `art_sources/characters_v2/survivor_vesper.blend`
+- `art_sources/characters_v2/survivor_wraith.blend`
+- `docs/AAA_ART_TARGET.md`
 - `docs/FREE_ASSET_MANIFEST.md`
-- `godot/assets/generated/textures/hero_skin_albedo.png`
-- `godot/assets/generated/textures/hero_skin_albedo_anvil.png`
-- `godot/assets/generated/textures/hero_skin_albedo_rook.png`
-- `godot/assets/generated/textures/hero_skin_albedo_vesper.png`
-- `godot/assets/generated/textures/hero_skin_albedo_wraith.png`
-- `godot/scripts/AssetLibrary.gd`
-- `tools/art/install_mpfb_assets.sh`
+- `docs/QUALITY_VOCABULARY.md`
+- `godot/assets/generated/actors/dz_anvil_v2.glb`
+- `godot/assets/generated/actors/dz_rook_v2.glb`
+- `godot/assets/generated/actors/dz_vesper_v2.glb`
+- `godot/assets/generated/actors/dz_wraith_v2.glb`
 - `tools/art/validate_aaa_art.py`
-- `tools/textures/generate_character_textures.py`
+- `tools/blender/retarget_ual2_selected.py`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `art_sources/characters_v2/survivor_anvil.blend`
-- `art_sources/characters_v2/survivor_rook.blend`
-- `art_sources/characters_v2/survivor_vesper.blend`
-- `art_sources/characters_v2/survivor_wraith.blend`
+- `.github/workflows/godot-android-emulator-qa.yml`
+- `godot/assets/generated/textures/hero_skin_albedo.png`
 
 ### Project signals
 - `build.gradle`

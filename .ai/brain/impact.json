@@ -1,40 +1,52 @@
 {
   "schema_version": 1,
   "generated_by": "dbrckk/repo-brain",
-  "base": "8e0ede3508e2b4735251bdb0cd64837dfd148ba1",
-  "head": "d789558ec82e2b8de15ac1f05abb14ea2630949e",
+  "base": "d789558ec82e2b8de15ac1f05abb14ea2630949e",
+  "head": "0516c8e3bf177a08b4b5f3445640550f7ae0d2be",
   "index_mode": "incremental",
   "changed_files": [
     {
-      "path": ".github/workflows/godot-android-emulator-qa.yml",
-      "status": "A"
-    },
-    {
-      "path": "docs/FREE_ASSET_MANIFEST.md",
-      "status": "A"
-    },
-    {
-      "path": "godot/assets/generated/textures/hero_skin_albedo.png",
+      "path": "art_sources/characters_v2/survivor_anvil.blend",
       "status": "M"
     },
     {
-      "path": "godot/assets/generated/textures/hero_skin_albedo_anvil.png",
-      "status": "A"
+      "path": "art_sources/characters_v2/survivor_rook.blend",
+      "status": "M"
     },
     {
-      "path": "godot/assets/generated/textures/hero_skin_albedo_rook.png",
-      "status": "A"
+      "path": "art_sources/characters_v2/survivor_vesper.blend",
+      "status": "M"
     },
     {
-      "path": "godot/assets/generated/textures/hero_skin_albedo_vesper.png",
-      "status": "A"
+      "path": "art_sources/characters_v2/survivor_wraith.blend",
+      "status": "M"
     },
     {
-      "path": "godot/assets/generated/textures/hero_skin_albedo_wraith.png",
-      "status": "A"
+      "path": "docs/AAA_ART_TARGET.md",
+      "status": "M"
     },
     {
-      "path": "godot/scripts/AssetLibrary.gd",
+      "path": "docs/FREE_ASSET_MANIFEST.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/QUALITY_VOCABULARY.md",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_anvil_v2.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_rook_v2.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_vesper_v2.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_wraith_v2.glb",
       "status": "M"
     },
     {
@@ -58,80 +70,26 @@
       "status": "M"
     },
     {
-      "path": "tools/art/install_mpfb_assets.sh",
-      "status": "A"
-    },
-    {
       "path": "tools/art/validate_aaa_art.py",
       "status": "M"
     },
     {
-      "path": "tools/textures/generate_character_textures.py",
-      "status": "M"
+      "path": "tools/blender/retarget_ual2_selected.py",
+      "status": "A"
     }
   ],
   "changed_source_files": [
-    "godot/scripts/AssetLibrary.gd",
-    "tools/textures/generate_character_textures.py"
+    "tools/blender/retarget_ual2_selected.py"
   ],
   "impacted_files": [
-    "godot/scripts/AssetLibrary.gd",
-    "tools/textures/generate_character_textures.py"
+    "tools/blender/retarget_ual2_selected.py"
   ],
   "impacted_symbols": [
     {
-      "name": "DZAssetLibrary",
-      "kind": "class",
-      "file": "godot/scripts/AssetLibrary.gd",
-      "line": 1
-    },
-    {
-      "name": "_noise",
+      "name": "main",
       "kind": "function",
-      "file": "tools/textures/generate_character_textures.py",
-      "line": 18
-    },
-    {
-      "name": "_blur",
-      "kind": "function",
-      "file": "tools/textures/generate_character_textures.py",
-      "line": 22
-    },
-    {
-      "name": "save_map",
-      "kind": "function",
-      "file": "tools/textures/generate_character_textures.py",
-      "line": 29
-    },
-    {
-      "name": "normal_from_height",
-      "kind": "function",
-      "file": "tools/textures/generate_character_textures.py",
-      "line": 35
-    },
-    {
-      "name": "build_skin",
-      "kind": "function",
-      "file": "tools/textures/generate_character_textures.py",
-      "line": 45
-    },
-    {
-      "name": "build_fabric",
-      "kind": "function",
-      "file": "tools/textures/generate_character_textures.py",
-      "line": 66
-    },
-    {
-      "name": "build_armor",
-      "kind": "function",
-      "file": "tools/textures/generate_character_textures.py",
-      "line": 85
-    },
-    {
-      "name": "build_mpfb_skin_maps",
-      "kind": "function",
-      "file": "tools/textures/generate_character_textures.py",
-      "line": 122
+      "file": "tools/blender/retarget_ual2_selected.py",
+      "line": 31
     }
   ],
   "selected_tests": []
