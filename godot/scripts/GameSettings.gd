@@ -8,7 +8,8 @@ const DEFAULTS := {
     "haptics_enabled": true,
     "reduced_flashes": false,
     "camera_shake_enabled": true,
-    "hit_stop_enabled": true
+    "hit_stop_enabled": true,
+    "language": "en"
 }
 
 static func save(path: String, settings: Dictionary) -> Error:
@@ -20,6 +21,7 @@ static func save(path: String, settings: Dictionary) -> Error:
     config.set_value("comfort", "reduced_flashes", bool(settings.get("reduced_flashes", DEFAULTS["reduced_flashes"])))
     config.set_value("comfort", "camera_shake_enabled", bool(settings.get("camera_shake_enabled", DEFAULTS["camera_shake_enabled"])))
     config.set_value("comfort", "hit_stop_enabled", bool(settings.get("hit_stop_enabled", DEFAULTS["hit_stop_enabled"])))
+    config.set_value("comfort", "language", "fr" if String(settings.get("language", DEFAULTS["language"])) == "fr" else "en")
     return config.save(path)
 
 static func load_settings(path: String) -> Dictionary:
@@ -34,4 +36,5 @@ static func load_settings(path: String) -> Dictionary:
     result["reduced_flashes"] = bool(config.get_value("comfort", "reduced_flashes", DEFAULTS["reduced_flashes"]))
     result["camera_shake_enabled"] = bool(config.get_value("comfort", "camera_shake_enabled", DEFAULTS["camera_shake_enabled"]))
     result["hit_stop_enabled"] = bool(config.get_value("comfort", "hit_stop_enabled", DEFAULTS["hit_stop_enabled"]))
+    result["language"] = "fr" if String(config.get_value("comfort", "language", DEFAULTS["language"])) == "fr" else "en"
     return result

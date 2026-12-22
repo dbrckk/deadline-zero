@@ -44,14 +44,16 @@ const TEXT_MUTED := Color(0.52, 0.64, 0.72)
 
 func _ready() -> void:
     profile = DZSaveProfile.load_profile()
+    DZLocale.set_language(String(camp_settings.get("language", "en")))
     profile["selected_threat"] = DZThreatTierCatalog.selected_index(profile)
     camp_settings = DZGameSettings.load_settings(camp_settings_path)
+    DZLocale.set_language(String(camp_settings.get("language", "en")))
     var now := int(Time.get_unix_time_from_system())
     var idle_scrap := DZMetaProgression.grant_idle(profile, now)
     if idle_scrap > 0:
         status_message = "OFFLINE SALVAGE +%d SCRAP" % idle_scrap
         if not DZSaveProfile.save_profile(profile):
-            status_message = "SAVE FAILED"
+            status_message = DZLocale.t("SAVE FAILED")
     _ensure_home_audio_buses()
     _build()
     _build_settings_overlay()
@@ -123,7 +125,7 @@ func _build() -> void:
     header.add_child(titles)
 
     var kicker := Label.new()
-    kicker.text = "FIELD CAMP // STANDING BY"
+    kicker.text = DZLocale.t("FIELD CAMP // STANDING BY")
     kicker.add_theme_font_size_override("font_size", 12)
     kicker.add_theme_color_override("font_color", Color(0.34, 0.72, 0.86))
     titles.add_child(kicker)
@@ -150,7 +152,7 @@ func _build() -> void:
     settings_button = Button.new()
     settings_button.name = "SettingsButton"
     settings_button.text = "⚙"
-    settings_button.tooltip_text = "Settings"
+    settings_button.tooltip_text = DZLocale.t("SETTINGS")
     settings_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     _style_button(settings_button, Color(0.34, 0.72, 0.86), 44.0, 22)
     settings_button.custom_minimum_size = Vector2(50, 44)
@@ -167,7 +169,7 @@ func _build() -> void:
         var tab_id := String(entry[0])
         var tab := Button.new()
         tab.name = "Tab_%s" % tab_id
-        tab.text = String(entry[1])
+        tab.text = DZLocale.t(String(entry[1]))
         tab.toggle_mode = true
         tab.button_group = tab_group
         _style_button(tab, ACCENT_CYAN, 54.0, 15)
@@ -210,7 +212,7 @@ func _build() -> void:
     briefing_box.add_theme_constant_override("separation", 5)
     briefing_row.add_child(briefing_box)
     var briefing_kicker := Label.new()
-    briefing_kicker.text = "DEPLOYMENT BRIEFING"
+    briefing_kicker.text = DZLocale.t("DEPLOYMENT BRIEFING")
     briefing_kicker.add_theme_font_size_override("font_size", 11)
     briefing_kicker.add_theme_color_override("font_color", Color(0.38, 0.72, 0.84))
     briefing_box.add_child(briefing_kicker)
@@ -241,14 +243,14 @@ func _build() -> void:
 
     upgrade_button = Button.new()
     upgrade_button.name = "UpgradeButton"
-    upgrade_button.text = "UPGRADE"
+    upgrade_button.text = DZLocale.t("UPGRADE")
     _style_button(upgrade_button, ACCENT_AMBER, 58.0, 19)
     upgrade_button.pressed.connect(_upgrade_selected)
     column.add_child(upgrade_button)
 
     deploy_button = Button.new()
     deploy_button.name = "DeployButton"
-    deploy_button.text = "DEPLOY"
+    deploy_button.text = DZLocale.t("DEPLOY")
     _style_primary_button(deploy_button, ACCENT_CYAN, 78.0, 26)
     deploy_button.pressed.connect(_deploy)
     column.add_child(deploy_button)
@@ -386,12 +388,12 @@ func _build_workshop_cards() -> void:
     var heading := VBoxContainer.new()
     heading.add_theme_constant_override("separation", 2)
     var title := Label.new()
-    title.text = "FIELD WORKSHOP"
+    title.text = DZLocale.t("FIELD WORKSHOP")
     title.add_theme_font_size_override("font_size", 22)
     title.add_theme_color_override("font_color", Color(0.52, 0.90, 1.0))
     heading.add_child(title)
     var subtitle := Label.new()
-    subtitle.text = "PERMANENT ACCOUNT UPGRADES // PURCHASED WITH SCRAP"
+    subtitle.text = DZLocale.t("PERMANENT ACCOUNT UPGRADES // PURCHASED WITH SCRAP")
     subtitle.add_theme_font_size_override("font_size", 12)
     subtitle.add_theme_color_override("font_color", Color(0.52, 0.74, 0.84))
     heading.add_child(subtitle)
@@ -419,12 +421,12 @@ func _build_codex_cards() -> void:
     var heading := VBoxContainer.new()
     heading.add_theme_constant_override("separation", 2)
     var title := Label.new()
-    title.text = "EVOLUTION CODEX"
+    title.text = DZLocale.t("EVOLUTION CODEX")
     title.add_theme_font_size_override("font_size", 22)
     title.add_theme_color_override("font_color", Color(1.0, 0.82, 0.36))
     heading.add_child(title)
     var subtitle := Label.new()
-    subtitle.text = "COMBINE TWO UPGRADE TYPES TO FORGE A LEGENDARY WEAPON PROTOCOL"
+    subtitle.text = DZLocale.t("COMBINE TWO UPGRADE TYPES TO FORGE A LEGENDARY WEAPON PROTOCOL")
     subtitle.add_theme_font_size_override("font_size", 12)
     subtitle.add_theme_color_override("font_color", Color(0.52, 0.74, 0.84))
     heading.add_child(subtitle)
@@ -470,7 +472,7 @@ func _build_codex_cards() -> void:
     card_list.add_child(note)
 
     var hero_heading := Label.new()
-    hero_heading.text = "HERO MASTERY CODEX"
+    hero_heading.text = DZLocale.t("HERO MASTERY CODEX")
     hero_heading.add_theme_font_size_override("font_size", 16)
     hero_heading.add_theme_color_override("font_color", Color(0.42, 0.82, 0.94))
     card_list.add_child(hero_heading)
@@ -496,7 +498,7 @@ func _build_codex_cards() -> void:
     card_list.add_child(hero_panel)
 
     var mastery_heading := Label.new()
-    mastery_heading.text = "WEAPON MASTERY CODEX"
+    mastery_heading.text = DZLocale.t("WEAPON MASTERY CODEX")
     mastery_heading.add_theme_font_size_override("font_size", 16)
     mastery_heading.add_theme_color_override("font_color", Color(0.42, 0.82, 0.94))
     card_list.add_child(mastery_heading)
@@ -562,7 +564,7 @@ func _make_codex_card(title_text: String, detail_text: String, accent: Color) ->
     return panel
 
 func _refresh_controls() -> void:
-    scrap_label.text = "SCRAP %d" % int(profile.get("scrap", 0))
+    scrap_label.text = "%s %d" % [DZLocale.t("SCRAP"), int(profile.get("scrap", 0))]
     stats_label.text = _camp_stats_text()
     briefing_panel.visible = not (active_tab in ["codex", "workshop", "medals"])
     _refresh_briefing()
@@ -582,22 +584,22 @@ func _refresh_controls() -> void:
     var levels: Dictionary = profile["hero_levels"] if is_hero else profile["weapon_levels"]
     var level := int(levels.get(selected_id, 0))
     if level >= DZLoadoutCatalog.MAX_LEVEL:
-        upgrade_button.text = "MASTERED" if not is_hero else "MAX LEVEL"
+        upgrade_button.text = DZLocale.t("MASTERED" if not is_hero else "MAX LEVEL")
         upgrade_button.disabled = true
     else:
-        upgrade_button.text = "UPGRADE  ·  %d SCRAP" % DZMetaProgression.upgrade_cost(level)
+        upgrade_button.text = DZLocale.t("UPGRADE  ·  %d SCRAP") % DZMetaProgression.upgrade_cost(level)
         upgrade_button.disabled = false
 
 func _build_milestone_cards() -> void:
     var heading := VBoxContainer.new()
     heading.add_theme_constant_override("separation", 2)
     var title := Label.new()
-    title.text = "CAREER MILESTONES"
+    title.text = DZLocale.t("CAREER MILESTONES")
     title.add_theme_font_size_override("font_size", 22)
     title.add_theme_color_override("font_color", Color(1.0, 0.80, 0.42))
     heading.add_child(title)
     var subtitle := Label.new()
-    subtitle.text = "PERMANENT ACCOMPLISHMENTS // REWARDS GRANTED AUTOMATICALLY"
+    subtitle.text = DZLocale.t("PERMANENT ACCOMPLISHMENTS // REWARDS GRANTED AUTOMATICALLY")
     subtitle.add_theme_font_size_override("font_size", 12)
     subtitle.add_theme_color_override("font_color", Color(0.62, 0.74, 0.82))
     heading.add_child(subtitle)
@@ -619,7 +621,7 @@ func _build_milestone_cards() -> void:
         var row := HBoxContainer.new()
         row.add_theme_constant_override("separation", 10)
         var status := Label.new()
-        status.text = "SECURED" if unlocked else "LOCKED"
+        status.text = DZLocale.t("SECURED") if unlocked else DZLocale.t("LOCKED")
         status.custom_minimum_size = Vector2(86, 0)
         status.add_theme_font_size_override("font_size", 12)
         status.add_theme_color_override("font_color", accent)
@@ -882,7 +884,7 @@ func _refresh_briefing() -> void:
         ]
     var daily_state := DZDailyContract.current(profile)
     var daily_line := "\nDAILY CONTRACT  %s" % DZDailyContract.describe(daily_state)
-    briefing_body.text = "BOSS  %s  //  ETA %s  //  +%d SCRAP\nSECTOR TRAIT  %s\nTHREAT CAP  %d  //  DIFFICULTY  x%.2f\nLOADOUT  %s%s  //  %s%s%s%s" % [
+    briefing_body.text = DZLocale.t("BOSS  %s  //  ETA %s  //  +%d SCRAP\nSECTOR TRAIT  %s\nTHREAT CAP  %d  //  DIFFICULTY  x%.2f\nLOADOUT  %s%s  //  %s%s%s%s") % [
         String(stage["boss_name"]),
         _time_text(float(stage["boss_at"])),
         int(stage["reward"]),
@@ -912,7 +914,7 @@ func _camp_stats_text() -> String:
             if t > 0.0 and (best_clear <= 0.0 or t < best_clear):
                 best_clear = t
     var best_text := "--:--" if best_clear <= 0.0 else "%02d:%02d" % [int(best_clear) / 60, int(best_clear) % 60]
-    return "SECTORS %d/%d  ·  BEST CLEAR %s  ·  TOTAL KILLS %d" % [
+    return DZLocale.t("SECTORS %d/%d  ·  BEST CLEAR %s  ·  TOTAL KILLS %d") % [
         cleared.size(), DZStageCatalog.ordered_ids().size(), best_text, total_kills
     ]
 
@@ -939,6 +941,14 @@ func _close_settings() -> void:
     if settings_overlay != null:
         settings_overlay.visible = false
     _play_camp_click()
+
+func _toggle_language() -> void:
+    var next_lang := "en" if String(camp_settings.get("language", "en")) == "fr" else "fr"
+    camp_settings["language"] = next_lang
+    DZGameSettings.save(camp_settings_path, camp_settings)
+    DZLocale.set_language(next_lang)
+    _play_camp_click()
+    get_tree().reload_current_scene()
 
 func _on_camp_setting_changed(value, key: String) -> void:
     camp_settings[key] = value
@@ -973,7 +983,7 @@ func _build_settings_overlay() -> void:
     box.add_theme_constant_override("separation", 10)
     settings_panel.add_child(box)
     var title := Label.new()
-    title.text = "FIELD SETTINGS"
+    title.text = DZLocale.t("FIELD SETTINGS")
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     title.add_theme_font_size_override("font_size", 26)
     title.add_theme_color_override("font_color", Color(0.72, 0.92, 1.0))
@@ -984,7 +994,7 @@ func _build_settings_overlay() -> void:
     ]:
         var key := String(spec[0])
         var label := Label.new()
-        label.text = String(spec[1])
+        label.text = DZLocale.t(String(spec[1]))
         label.add_theme_font_size_override("font_size", 14)
         box.add_child(label)
         var slider := HSlider.new()
@@ -1004,15 +1014,23 @@ func _build_settings_overlay() -> void:
         var key := String(spec[0])
         var toggle := CheckButton.new()
         toggle.name = "Camp_%s" % key
-        toggle.text = String(spec[1])
+        toggle.text = DZLocale.t(String(spec[1]))
         toggle.button_pressed = bool(camp_settings.get(key, DZGameSettings.DEFAULTS[key]))
         toggle.custom_minimum_size = Vector2(520, 44)
         toggle.toggled.connect(_on_camp_setting_changed.bind(key))
         box.add_child(toggle)
 
+    var language_button := Button.new()
+    language_button.name = "CampSettingsLanguage"
+    language_button.custom_minimum_size = Vector2(520, 48)
+    language_button.text = "%s  //  %s" % [DZLocale.t("LANGUAGE"), "FRANÇAIS" if String(camp_settings.get("language", "en")) == "fr" else "ENGLISH"]
+    _style_button(language_button, ACCENT_CYAN, 48.0, 15)
+    language_button.pressed.connect(_toggle_language)
+    box.add_child(language_button)
+
     var close_button := Button.new()
     close_button.name = "CampSettingsClose"
-    close_button.text = "CLOSE"
+    close_button.text = DZLocale.t("CLOSE")
     close_button.custom_minimum_size = Vector2(520, 54)
     _style_button(close_button, ACCENT_CYAN, 54.0, 18)
     close_button.pressed.connect(_close_settings)
@@ -1096,7 +1114,7 @@ func _choose_loadout(kind: String, item_id: String) -> void:
         _refresh()
         return
     if not DZMetaProgression.unlock_or_select(profile, kind, item_id):
-        status_message = "NOT ENOUGH SCRAP"
+        status_message = DZLocale.t("NOT ENOUGH SCRAP")
         _refresh()
         return
     if not _claim_milestones_and_save():

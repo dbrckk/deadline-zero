@@ -139,6 +139,7 @@ const DEBUG_FRAME_SAMPLE_CAP := 240
 const DEBUG_FRAME_HITCH_THRESHOLD_US := 33333
 
 func _ready() -> void:
+    DZLocale.set_language(String(DZGameSettings.load_settings(SETTINGS_PATH).get("language", "en")))
     randomize()
     spawn_rng.randomize()
     boss_phase_level = 1

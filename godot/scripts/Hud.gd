@@ -125,16 +125,16 @@ func set_health(value: float, maximum: float) -> void:
     hp_bar.max_value = max(1.0, maximum)
     hp_bar.value = value
     if health_value_label != null:
-        health_value_label.text = "HP %d / %d" % [int(round(value)), int(round(maximum))]
+        health_value_label.text = DZLocale.t("HP %d / %d") % [int(round(value)), int(round(maximum))]
     var ratio: float = clampf(value / max(1.0, maximum), 0.0, 1.0)
     low_health_panel.visible = value > 0.0 and ratio <= 0.30
     if low_health_panel.visible:
-        low_health_label.text = "CRITICAL INTEGRITY  •  %d%%" % int(round(ratio * 100.0))
+        low_health_label.text = "%s  •  %d%%" % [DZLocale.t("CRITICAL INTEGRITY"), int(round(ratio * 100.0))]
 
 func set_progress(xp: int, next_xp: int, level: int, kills: int, elapsed: float, threats := 0) -> void:
     xp_bar.max_value = max(1, next_xp)
     xp_bar.value = xp
-    status_label.text = "LV %d   KILLS %d   THREATS %d   %02d:%02d" % [level, kills, threats, int(elapsed) / 60, int(elapsed) % 60]
+    status_label.text = DZLocale.t("LV %d   KILLS %d   THREATS %d   %02d:%02d") % [level, kills, threats, int(elapsed) / 60, int(elapsed) % 60]
 
 func pulse_xp_collection(amount: int) -> void:
     if xp_bar == null:
@@ -193,7 +193,7 @@ func show_boss(name: String, maximum: float) -> void:
             boss_hp_ghost_tween.kill()
         boss_hp_ghost_bar.max_value = boss_hp_max
         boss_hp_ghost_bar.value = boss_hp_max
-    boss_phase_label.text = "THREAT LOCK"
+    boss_phase_label.text = DZLocale.t("THREAT LOCK")
     boss_phase_label.modulate = Color(1.0, 0.62, 0.22)
     boss_phase_label.scale = Vector2.ONE
     boss_panel.visible = true
@@ -214,7 +214,7 @@ func set_boss_health(value: float, maximum: float) -> void:
         boss_hp_ghost_tween.tween_interval(0.14)
         boss_hp_ghost_tween.tween_property(boss_hp_ghost_bar, "value", clamped, 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
     var ratio := clamped / boss_hp_max
-    boss_phase_label.text = "PHASE III // EXECUTE" if ratio <= 0.30 else ("PHASE II // ENRAGED" if ratio <= 0.65 else "PHASE I // HUNT")
+    boss_phase_label.text = DZLocale.t("PHASE III // EXECUTE") if ratio <= 0.30 else (DZLocale.t("PHASE II // ENRAGED") if ratio <= 0.65 else DZLocale.t("PHASE I // HUNT"))
     boss_phase_label.modulate = Color(1.0, 0.18, 0.18) if ratio <= 0.30 else (Color(1.0, 0.42, 0.18) if ratio <= 0.65 else Color(1.0, 0.68, 0.28))
     if boss_hp_fill_style != null:
         if ratio <= 0.30:
@@ -343,7 +343,7 @@ func show_upgrade(items: Array, rerolls_available: int = 0) -> void:
 
     if upgrade_reroll_button != null:
         var reroll_count := maxi(rerolls_available, 0)
-        upgrade_reroll_button.text = "REROLL  //  %d LEFT" % reroll_count if reroll_count > 0 else "REROLL  //  NONE LEFT"
+        upgrade_reroll_button.text = "%s  //  %d %s" % [DZLocale.t("REROLL"), reroll_count, DZLocale.t("LEFT")] if reroll_count > 0 else "%s  //  %s" % [DZLocale.t("REROLL"), DZLocale.t("NONE LEFT")]
         upgrade_reroll_button.disabled = reroll_count <= 0
 
     upgrade_panel.visible = true
@@ -419,12 +419,12 @@ func hide_pause_settings() -> void:
 func _reset_pause_abandon() -> void:
     pause_abandon_confirmed = false
     if pause_abandon_button != null:
-        pause_abandon_button.text = "ABANDON RUN"
+        pause_abandon_button.text = DZLocale.t("ABANDON RUN")
 
 func _on_pause_abandon_pressed() -> void:
     if not pause_abandon_confirmed:
         pause_abandon_confirmed = true
-        pause_abandon_button.text = "TAP AGAIN TO ABANDON"
+        pause_abandon_button.text = DZLocale.t("TAP AGAIN TO ABANDON")
         return
     _reset_pause_abandon()
     camp_requested.emit()
@@ -506,7 +506,7 @@ func show_health_pickup(healed: int) -> void:
     if pickup_toast_label != null:
         if pickup_toast_tween != null and pickup_toast_tween.is_valid():
             pickup_toast_tween.kill()
-        pickup_toast_label.text = "MEDKIT  +%d HP" % healed
+        pickup_toast_label.text = "MEDKIT  +%d PV" % healed if DZLocale.language == "fr" else "MEDKIT  +%d HP" % healed
         pickup_toast_label.visible = true
         pickup_toast_label.modulate.a = 1.0
         pickup_toast_label.pivot_offset = Vector2(0.0, pickup_toast_label.size.y * 0.5)
@@ -544,10 +544,10 @@ func show_game_over(kills: int, level: int, elapsed: float) -> void:
     hide_kill_chain()
     hide_health_pickup()
     hide_evolution_toast()
-    wave_label.text = "RUN TERMINATED"
-    game_over_title.text = "SIGNAL LOST"
+    wave_label.text = DZLocale.t("RUN TERMINATED")
+    game_over_title.text = DZLocale.t("SIGNAL LOST")
     game_over_title.add_theme_color_override("font_color", Color(1.0, 0.31, 0.16))
-    game_over_note.text = "COMBAT LOG SEALED // REDEPLOY WHEN READY"
+    game_over_note.text = DZLocale.t("COMBAT LOG SEALED // REDEPLOY WHEN READY")
     upgrade_panel.visible = false
     boss_panel.visible = false
     pause_panel.visible = false
@@ -558,7 +558,7 @@ func show_game_over(kills: int, level: int, elapsed: float) -> void:
     hide_onboarding_hint()
     var minutes := int(elapsed) / 60
     var seconds := int(elapsed) % 60
-    game_over_summary.text = "LEVEL %d   •   KILLS %d   •   %02d:%02d" % [level, kills, minutes, seconds]
+    game_over_summary.text = DZLocale.t("LEVEL %d   •   KILLS %d   •   %02d:%02d") % [level, kills, minutes, seconds]
     low_health_panel.visible = false
     threat_panel.visible = false
     if game_over_scrim != null:
@@ -574,10 +574,10 @@ func show_run_result(won: bool, kills: int, level: int, elapsed: float, scrap: i
     game_over_note.add_theme_font_size_override("font_size", 12)
     game_over_note.modulate = Color(0.44, 0.55, 0.62)
     if won:
-        wave_label.text = "SECTOR CLEARED"
-        game_over_title.text = "SECTOR CLEARED"
+        wave_label.text = DZLocale.t("SECTOR CLEARED")
+        game_over_title.text = DZLocale.t("SECTOR CLEARED")
         game_over_title.add_theme_color_override("font_color", Color(0.32, 0.95, 0.72))
-        game_over_note.text = "BOSS NEUTRALIZED // SECTOR SECURED"
+        game_over_note.text = "BOSS NEUTRALISÉ // SECTEUR SÉCURISÉ" if DZLocale.language == "fr" else "BOSS NEUTRALIZED // SECTOR SECURED"
     if scrap > 0:
         if won:
             game_over_note.text = "+%d SCRAP" % scrap
@@ -745,7 +745,7 @@ func _build() -> void:
 
     onboarding_label = Label.new()
     onboarding_label.name = "OnboardingLabel"
-    onboarding_label.text = "DRAG LEFT TO MOVE   •   AUTO-FIRE ONLINE   •   DOUBLE-TAP DASH"
+    onboarding_label.text = "GLISSER À GAUCHE POUR BOUGER   •   TIR AUTOMATIQUE   •   DOUBLE-TAP POUR DASH" if DZLocale.language == "fr" else "DRAG LEFT TO MOVE   •   AUTO-FIRE ONLINE   •   DOUBLE-TAP DASH"
     onboarding_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     onboarding_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
     onboarding_label.add_theme_font_size_override("font_size", 16)
@@ -788,7 +788,7 @@ func _build() -> void:
 
     var combat_link := Label.new()
     combat_link.name = "CombatLinkLabel"
-    combat_link.text = "SURVIVOR // COMBAT LINK"
+    combat_link.text = DZLocale.t("SURVIVOR // COMBAT LINK")
     combat_link.add_theme_font_size_override("font_size", 11)
     combat_link.modulate = Color(0.28, 0.78, 0.96)
     header_row.add_child(combat_link)
@@ -799,7 +799,7 @@ func _build() -> void:
 
     var signal_label := Label.new()
     signal_label.name = "SignalLabel"
-    signal_label.text = "ONLINE"
+    signal_label.text = DZLocale.t("ONLINE")
     signal_label.add_theme_font_size_override("font_size", 10)
     signal_label.modulate = Color(0.48, 0.92, 0.68)
     header_row.add_child(signal_label)
@@ -1037,7 +1037,7 @@ func _build() -> void:
     pause_panel.add_child(pause_box)
 
     var pause_title := Label.new()
-    pause_title.text = "SYSTEM PAUSED"
+    pause_title.text = DZLocale.t("SYSTEM PAUSED")
     pause_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     pause_title.add_theme_font_size_override("font_size", 30)
     pause_title.modulate = Color(0.72, 0.92, 1.0)
@@ -1066,7 +1066,7 @@ func _build() -> void:
     settings_columns.add_child(audio_column)
 
     var master_label := Label.new()
-    master_label.text = "MASTER VOLUME"
+    master_label.text = DZLocale.t("MASTER VOLUME")
     master_label.add_theme_font_size_override("font_size", 16)
     audio_column.add_child(master_label)
     master_volume = HSlider.new()
@@ -1080,7 +1080,7 @@ func _build() -> void:
     audio_column.add_child(master_volume)
 
     var sfx_label := Label.new()
-    sfx_label.text = "SFX VOLUME"
+    sfx_label.text = DZLocale.t("SFX VOLUME")
     sfx_label.add_theme_font_size_override("font_size", 16)
     audio_column.add_child(sfx_label)
     sfx_volume = HSlider.new()
@@ -1094,7 +1094,7 @@ func _build() -> void:
     audio_column.add_child(sfx_volume)
 
     var music_label := Label.new()
-    music_label.text = "MUSIC VOLUME"
+    music_label.text = DZLocale.t("MUSIC VOLUME")
     music_label.add_theme_font_size_override("font_size", 16)
     audio_column.add_child(music_label)
     music_volume = HSlider.new()
@@ -1114,14 +1114,14 @@ func _build() -> void:
     settings_columns.add_child(comfort_column)
 
     var comfort_label := Label.new()
-    comfort_label.text = "COMFORT"
+    comfort_label.text = DZLocale.t("COMFORT")
     comfort_label.add_theme_font_size_override("font_size", 16)
     comfort_label.modulate = Color(0.68, 0.86, 0.94)
     comfort_column.add_child(comfort_label)
 
     haptics_toggle = CheckButton.new()
     haptics_toggle.name = "HapticsToggle"
-    haptics_toggle.text = "HAPTICS"
+    haptics_toggle.text = DZLocale.t("HAPTICS")
     haptics_toggle.button_pressed = true
     haptics_toggle.custom_minimum_size = Vector2(260, 48)
     haptics_toggle.add_theme_font_size_override("font_size", 16)
@@ -1130,7 +1130,7 @@ func _build() -> void:
 
     reduced_flashes_toggle = CheckButton.new()
     reduced_flashes_toggle.name = "ReducedFlashesToggle"
-    reduced_flashes_toggle.text = "REDUCED FLASHES"
+    reduced_flashes_toggle.text = DZLocale.t("REDUCED FLASHES")
     reduced_flashes_toggle.button_pressed = false
     reduced_flashes_toggle.custom_minimum_size = Vector2(260, 48)
     reduced_flashes_toggle.add_theme_font_size_override("font_size", 16)
@@ -1142,7 +1142,7 @@ func _build() -> void:
 
     camera_shake_toggle = CheckButton.new()
     camera_shake_toggle.name = "CameraShakeToggle"
-    camera_shake_toggle.text = "CAMERA SHAKE"
+    camera_shake_toggle.text = DZLocale.t("CAMERA SHAKE")
     camera_shake_toggle.button_pressed = true
     camera_shake_toggle.custom_minimum_size = Vector2(260, 48)
     camera_shake_toggle.add_theme_font_size_override("font_size", 16)
@@ -1151,7 +1151,7 @@ func _build() -> void:
 
     hit_stop_toggle = CheckButton.new()
     hit_stop_toggle.name = "HitStopToggle"
-    hit_stop_toggle.text = "HIT STOP"
+    hit_stop_toggle.text = DZLocale.t("HIT STOP")
     hit_stop_toggle.button_pressed = true
     hit_stop_toggle.custom_minimum_size = Vector2(260, 48)
     hit_stop_toggle.add_theme_font_size_override("font_size", 16)
@@ -1160,7 +1160,7 @@ func _build() -> void:
 
     var resume_button := Button.new()
     resume_button.name = "ResumeButton"
-    resume_button.text = "RESUME"
+    resume_button.text = DZLocale.t("RESUME")
     resume_button.custom_minimum_size = Vector2(260, 58)
     resume_button.add_theme_font_size_override("font_size", 21)
     resume_button.pressed.connect(func() -> void: resume_requested.emit())
@@ -1168,7 +1168,7 @@ func _build() -> void:
 
     pause_abandon_button = Button.new()
     pause_abandon_button.name = "AbandonRunButton"
-    pause_abandon_button.text = "ABANDON RUN"
+    pause_abandon_button.text = DZLocale.t("ABANDON RUN")
     pause_abandon_button.custom_minimum_size = Vector2(220, 44)
     pause_abandon_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
     pause_abandon_button.add_theme_font_size_override("font_size", 14)
@@ -1274,7 +1274,7 @@ func _build() -> void:
 
     var game_over_kicker := Label.new()
     game_over_kicker.name = "GameOverKicker"
-    game_over_kicker.text = "QUARANTINE LINK // OFFLINE"
+    game_over_kicker.text = DZLocale.t("QUARANTINE LINK // OFFLINE")
     game_over_kicker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     game_over_kicker.add_theme_font_size_override("font_size", 13)
     game_over_kicker.modulate = Color(0.42, 0.78, 0.90)
@@ -1324,7 +1324,7 @@ func _build() -> void:
 
     var restart_button := Button.new()
     restart_button.name = "RestartButton"
-    restart_button.text = "REDEPLOY"
+    restart_button.text = DZLocale.t("REDEPLOY")
     restart_button.custom_minimum_size = Vector2(300, 60)
     restart_button.add_theme_font_size_override("font_size", 21)
     var restart_normal := StyleBoxFlat.new()
@@ -1347,7 +1347,7 @@ func _build() -> void:
 
     var camp_button := Button.new()
     camp_button.name = "CampButton"
-    camp_button.text = "RETURN TO CAMP"
+    camp_button.text = DZLocale.t("RETURN TO CAMP")
     camp_button.custom_minimum_size = Vector2(300, 56)
     camp_button.add_theme_font_size_override("font_size", 21)
     var camp_normal := restart_normal.duplicate() as StyleBoxFlat
@@ -1365,7 +1365,7 @@ func _build() -> void:
 
     next_sector_button = Button.new()
     next_sector_button.name = "NextSectorButton"
-    next_sector_button.text = "DEPLOY NEXT"
+    next_sector_button.text = DZLocale.t("DEPLOY NEXT")
     next_sector_button.custom_minimum_size = Vector2(300, 56)
     next_sector_button.add_theme_font_size_override("font_size", 21)
     var next_normal := StyleBoxFlat.new()
@@ -1532,7 +1532,7 @@ func _build() -> void:
     upgrade_panel.add_child(box)
 
     var title := Label.new()
-    title.text = "SELECT COMBAT UPGRADE"
+    title.text = DZLocale.t("SELECT COMBAT UPGRADE")
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     title.add_theme_font_size_override("font_size", 30)
     title.add_theme_color_override("font_color", Color(0.91, 0.96, 0.99))
@@ -1540,7 +1540,7 @@ func _build() -> void:
 
     var subtitle := Label.new()
     subtitle.name = "UpgradeSubtitle"
-    subtitle.text = "CHOOSE ONE // ADAPT THE BUILD"
+    subtitle.text = DZLocale.t("CHOOSE ONE // ADAPT THE BUILD")
     subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     subtitle.add_theme_font_size_override("font_size", 12)
     subtitle.add_theme_color_override("font_color", Color(0.36, 0.72, 0.86))
