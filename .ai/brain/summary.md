@@ -5,8 +5,8 @@
 - Files reparsed this run: 1
 - Symbols: 3496
 - Internal import edges: 830
-- Impacted files: 9
-- Selected tests: 2
+- Impacted files: 34
+- Selected tests: 12
 
 ## Languages
 - java: 422 files

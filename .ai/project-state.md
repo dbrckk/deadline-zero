@@ -55,28 +55,28 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T16:09:10Z
+Generated: 2026-12-22T16:19:10Z
 
 ### Git
 - Branch: `main`
-- Head: `2988d2e45fd2`
-- Commit date: 2026-12-22T16:08:40Z
-- Commit: feat(vfx): use additive trail shader for harrier bolts
+- Head: `8bfaf9fd783a`
+- Commit date: 2026-12-22T16:18:47Z
+- Commit: feat(vfx): tint power projectiles gold during overdrive and evolutions
 - Tracked files: 1321
 
 ### Recently changed files
 - `docs/QUALITY_VOCABULARY.md`
-- `godot/scripts/EnemyProjectile.gd`
-- `play/store/feature-graphic.png`
+- `godot/scripts/Player.gd`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
+- `godot/scripts/EnemyProjectile.gd`
+- `play/store/feature-graphic.png`
 - `godot/assets/generated/enemies/dz_enemy_armor_basic.glb`
 - `godot/assets/generated/enemies/dz_enemy_armor_chubby.glb`
 - `tools/blender/build_enemy_armor.py`
-- `godot/scripts/Main.gd`
 
 ### Project signals
 - `build.gradle`

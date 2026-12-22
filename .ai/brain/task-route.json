@@ -4,15 +4,15 @@
     "expand_to": 12,
     "max_files": 6,
     "requested_max_files": 12,
-    "score_margin": 6,
+    "score_margin": 0,
     "tier": "bounded",
     "top_score": 33
   },
   "cache": {
-    "fingerprint": "ef2bc9b642bd9639cf1574ceff9183c391417251bc69c4927a886dda408cf97a",
+    "fingerprint": "74ddadc85e8b4cbf9ed113ca96a6ca141f1580d64a1a9e4ba5dc3b1d100b38d6",
     "hit": false
   },
-  "candidate_count": 440,
+  "candidate_count": 439,
   "fallback": "If bounded context is insufficient, expand only to budget.expand_to, then use architecture/segmented maps and targeted source search.",
   "files": [
     {
@@ -46,6 +46,24 @@
         "updateMissiles",
         "updateOrbital",
         "updateTesla"
+      ]
+    },
+    {
+      "learning_score": 0,
+      "matched_terms": [
+        "game"
+      ],
+      "path": "core/src/main/java/com/deadlinezero/game/abilities/AbilityUpgradeGuidance.java",
+      "reasons": [
+        "impact",
+        "search-index"
+      ],
+      "score": 33,
+      "symbols": [
+        "AbilityUpgradeGuidance",
+        "abilityType",
+        "activatingSynergy",
+        "key"
       ]
     },
     {
@@ -134,29 +152,6 @@
         "assertAttachedAndAlive",
         "launcherCreatesRealLibgdxSurfaceAndStaysAlive",
         "launcherSurvivesBackgroundForegroundAndActivityRecreation"
-      ]
-    },
-    {
-      "learning_score": 0,
-      "matched_terms": [
-        "game"
-      ],
-      "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidPerformanceProbeTest.java",
-      "reasons": [
-        "search-index"
-      ],
-      "score": 27,
-      "symbols": [
-        "AndroidPerformanceProbeTest",
-        "activity",
-        "game",
-        "injectLoad",
-        "injectStressLoad",
-        "recordsHordeProjectileStressTelemetry",
-        "recordsLoadedGameplayPerformanceTelemetry",
-        "runOnGameThread",
-        "waitForTelemetry",
-        "writeBenchmarkJson"
       ]
     }
   ],

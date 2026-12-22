@@ -1,11 +1,11 @@
 # Change impact
 
-Base: 8abadf54697174cda95f4f0f31bdf067b782938e
-Head: 2988d2e45fd22c98bb33e7eb0cf3f52137998fad
+Base: b0bbe29baf4f54b5625e2a0d94d9dbe95d600be8
+Head: 8bfaf9fd783a04fc3c8adfe0de13721b321ffdb2
 
 ## Changed files
 - M docs/QUALITY_VOCABULARY.md
-- M godot/scripts/EnemyProjectile.gd
+- M godot/scripts/Player.gd
 
 ## Affected areas
 - docs
