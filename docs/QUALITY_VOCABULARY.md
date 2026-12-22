@@ -263,3 +263,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Overdrive v2 : `OverdriveAura` (14 particules dorées montantes, un seul GPUParticles3D émettant uniquement pendant l'overdrive, sans lumière ni ombre) + post-grade `overdrive` (bord doré pulsé, saturation +8 %, pulsation statique en reduced flashes) synchronisé par `Main._sync_overdrive` et coupé en fin de run.
 
 - [x] Mode performance : réglage `performance_mode` (camp, libellé `MODE PERFORMANCE`), `DZPerformance.low_effects` ; réduit les motes ambiantes 32→16, coupe les étincelles `ImpactSparks` des impacts, divise par deux l'intensité météo et rapproche le LOD armure ennemie de 20 m à 12 m ; aucun changement de gameplay.
+
+- [x] Montée de niveau : `LevelUpBurst` (ImpactFx cyan, scale 1.65) déclenché au centre du survivant en même temps que le cue `level_up`, avant l'ouverture du panneau d'amélioration ; aucune lumière ni particule persistante supplémentaire.

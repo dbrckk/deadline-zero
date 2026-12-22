@@ -882,6 +882,13 @@ func _try_offer_banked_level_up() -> bool:
     level += 1
     director_refresh_clock = 0.0
     _play_ui_audio("level_up")
+    if player != null and is_instance_valid(player):
+        var level_fx := ImpactFx.new()
+        level_fx.name = "LevelUpBurst"
+        level_fx.color = Color(0.28, 0.92, 1.0)
+        level_fx.scale_boost = 1.65
+        add_child(level_fx)
+        level_fx.global_position = player.global_position + Vector3(0.0, 0.65, 0.0)
     xp_next = int(round(float(xp_next) * 1.24 + 4.0))
     _offer_upgrade()
     return true
