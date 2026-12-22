@@ -298,7 +298,7 @@ func _refresh_player_marker_style() -> void:
         var marker_tint := hero_accent.lerp(Color(1.0, 0.82, 0.32), 0.55) if evolution_active else hero_accent
         player_marker_material.albedo_color = Color(marker_tint.r, marker_tint.g, marker_tint.b, 0.78)
         player_marker_material.emission = Color(marker_tint.r * 0.35, marker_tint.g * 0.35, marker_tint.b * 0.35)
-        player_marker_material.emission_energy_multiplier = 2.25 if evolution_active else 1.9
+        player_marker_material.emission_energy_multiplier = 2.35 if evolution_active else 2.15
         player_marker_ring.scale = Vector3(1.04, 1.0, 1.04) if evolution_active else Vector3.ONE
     var locator := get_node_or_null("PlayerPressureLocator") as Node3D
     if locator != null:

@@ -45,9 +45,9 @@ const THEMES := {
         "puddle_amount": 0.16, "wetness": 0.30
     },
     "drowned_relay": {
-        "key_color": Color(0.725, 0.788, 1.0), "key_energy": 1.42, "key_rot": Vector3(-60.0, -26.0, 0.0),
-        "fill_color": Color(0.188, 0.282, 0.659), "fill_energy": 1.05, "fill_range": 26.0, "fill_y": 8.0,
-        "rim_l": Color(0.549, 0.482, 1.0), "rim_r": Color(0.490, 0.910, 1.0), "rim_energy": 2.7, "rim_range": 16.0,
+        "key_color": Color(0.760, 0.820, 1.0), "key_energy": 1.68, "key_rot": Vector3(-60.0, -26.0, 0.0),
+        "fill_color": Color(0.220, 0.330, 0.720), "fill_energy": 1.30, "fill_range": 26.0, "fill_y": 8.0,
+        "rim_l": Color(0.600, 0.530, 1.0), "rim_r": Color(0.520, 0.950, 1.0), "rim_energy": 3.1, "rim_range": 16.0,
         "ambient": Color(0.145, 0.169, 0.271), "ambient_energy": 0.70,
         "background": Color(0.011, 0.016, 0.035), "fog_color": Color(0.071, 0.102, 0.227), "fog_density": 0.015,
         "sun_sky": Color(0.045, 0.055, 0.110), "sun_horizon": Color(0.100, 0.125, 0.250),
