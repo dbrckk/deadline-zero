@@ -2582,13 +2582,14 @@
         "godot/tests/player_targeting_stability_test.gd",
         "godot/tests/rifle_muzzle_ballistics_test.gd",
         "tools/blender/build_survivor_armor.py",
+        "tools/blender/import_character_v2.py",
         "tools/environment/test_upsert_environment_atlas.py",
         "tools/import_pixellab_idle.py",
         "tools/slice_sprite_sheet.py",
         "tools/test_verify_final_atlas.py",
         "tools/validate_rex_reference.py"
       ],
-      "in_degree": 62,
+      "in_degree": 63,
       "out_degree": 0
     },
     "core/src/main/java/com/deadlinezero/game/meta/SurvivorProgression.java": {
@@ -8455,6 +8456,14 @@
         "tools/blender/build_weapons.py"
       ],
       "in_degree": 8,
+      "out_degree": 1
+    },
+    "tools/blender/import_character_v2.py": {
+      "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java"
+      ],
+      "dependents": [],
+      "in_degree": 0,
       "out_degree": 1
     },
     "tools/blender/inspect_actor_source.py": {

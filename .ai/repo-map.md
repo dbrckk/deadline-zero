@@ -483,6 +483,7 @@ tools/
     build_weapons.py
     catalog_blend_actions.py
     dz_hard_surface.py
+    import_character_v2.py
     inspect_actor_source.py
     optimize_game_asset.py
     prepare_meshy_actor.py
@@ -24791,6 +24792,12 @@ const STREET_LIGHTS := "res://assets/third_party/quaternius/zombie_apocalypse/st
 const TRAFFIC_CONE := "res://assets/third_party/quaternius/zombie_apocalypse/trafficcone-1.gltf"
 const TRASH_BAG := "res://assets/third_party/quaternius/zombie_apocalypse/trashbag-1.gltf"
 const STREET_CRACK := "res://assets/third_party/quaternius/zombie_apocalypse/street-straight-crack1.gltf"
+const SURVIVOR_V2 := {
+    "rook": "res://assets/generated/actors/dz_rook_v2.glb",
+    "vesper": "res://assets/generated/actors/dz_vesper_v2.glb",
+    "anvil": "res://assets/generated/actors/dz_anvil_v2.glb",
+    "wraith": "res://assets/generated/actors/dz_wraith_v2.glb"
+}
 const HERO_KIT_ROOK := "res://assets/generated/heroes/dz_hero_kit_rook.glb"
 const HERO_KIT_VESPER := "res://assets/generated/heroes/dz_hero_kit_vesper.glb"
 const HERO_KIT_ANVIL := "res://assets/generated/heroes/dz_hero_kit_anvil.glb"
@@ -25478,6 +25485,30 @@ static func _production_glow(finish: String, color: Color) -> StandardMaterial3D
     mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     _production_glow_cache[finish] = mat
     return mat
+
+static func _load_v2_or_fallback(v2_path: String, fallback_path: String) -> Node3D:
+    if not v2_path.is_empty() and ResourceLoader.exists(v2_path):
+        var packed := load(v2_path) as PackedScene
+        if packed != null:
+            var v2_node := packed.instantiate() as Node3D
+            if v2_node != null:
+                return v2_node
+    if ResourceLoader.exists(fallback_path):
+        var fb_packed := load(fallback_path) as PackedScene
+        if fb_packed != null:
+            return fb_packed.instantiate() as Node3D
+    return null
+
+static func survivor_v2(hero_id: String) -> Node3D:
+    var v2_path := String(SURVIVOR_V2.get(hero_id, ""))
+    return _load_v2_or_fallback(v2_path, PLAYER)
+
+static func enemy_v2(kind: String, variant: String = "") -> Node3D:
+    var suffix := "_chubby" if kind in ["brute", "elite", "boss"] else "_basic"
+    var v2_path := "res://assets/generated/enemies/dz_enemy_v2_%s.glb" % kind
+    if not variant.is_empty() and kind == "boss":
+        v2_path = "res://assets/generated/enemies/dz_boss_v2_%s.glb" % variant
+    return _load_v2_or_fallback(v2_path, ZOMBIE_CHUBBY if suffix == "_chubby" else ZOMBIE_BASIC)
 
 static func production_material(finish: String) -> StandardMaterial3D:
     if _production_material_cache.has(finish):
@@ -42279,6 +42310,53 @@ path = Path(path)
 root = bpy.data.objects.new(asset_id, None)
 ⋮----
 tris = tri_budget(objects)
+````
+
+## File: tools/blender/import_character_v2.py
+````python
+#!/usr/bin/env python3
+"""Import an authored character source, validate skeleton/budget and export GLB.
+
+Usage:
+  blender -b --factory-startup -P tools/blender/import_character_v2.py -- \
+    --source art_sources/characters_v2/survivor_rook.blend \
+    --output godot/assets/generated/actors/dz_rook_v2.glb \
+    --role survivor
+"""
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+REQUIRED_BONES = ["Hips", "Torso", "Head", "UpperArm.L", "UpperArm.R",
+BUDGETS = {"survivor": 22000, "enemy": 9000, "elite": 14000, "boss": 30000}
+⋮----
+def parse_args()
+⋮----
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+parser = argparse.ArgumentParser()
+⋮----
+def count_tris(objs)
+⋮----
+total = 0
+⋮----
+mesh = obj.data
+⋮----
+def main()
+⋮----
+args = parse_args()
+source = Path(args.source)
+⋮----
+source = (ROOT / source).resolve()
+output = Path(args.output)
+⋮----
+output = (ROOT / output).resolve()
+⋮----
+arm = next((o for o in bpy.data.objects if o.type == "ARMATURE"), None)
+⋮----
+bones = {b.name for b in arm.data.bones}
+missing = [name for name in REQUIRED_BONES if name not in bones and name.replace(".", "_") not in bones]
+⋮----
+meshes = [o for o in bpy.data.objects if o.type == "MESH"]
+tris = count_tris(meshes)
+budget = BUDGETS[args.role]
 ````
 
 ## File: tools/blender/inspect_actor_source.py

@@ -62,6 +62,7 @@ blender/
   build_weapons.py
   catalog_blend_actions.py
   dz_hard_surface.py
+  import_character_v2.py
   inspect_actor_source.py
   optimize_game_asset.py
   prepare_meshy_actor.py
@@ -3169,6 +3170,53 @@ path = Path(path)
 root = bpy.data.objects.new(asset_id, None)
 ⋮----
 tris = tri_budget(objects)
+```
+
+## File: blender/import_character_v2.py
+```python
+#!/usr/bin/env python3
+"""Import an authored character source, validate skeleton/budget and export GLB.
+
+Usage:
+  blender -b --factory-startup -P tools/blender/import_character_v2.py -- \
+    --source art_sources/characters_v2/survivor_rook.blend \
+    --output godot/assets/generated/actors/dz_rook_v2.glb \
+    --role survivor
+"""
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+REQUIRED_BONES = ["Hips", "Torso", "Head", "UpperArm.L", "UpperArm.R",
+BUDGETS = {"survivor": 22000, "enemy": 9000, "elite": 14000, "boss": 30000}
+⋮----
+def parse_args()
+⋮----
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+parser = argparse.ArgumentParser()
+⋮----
+def count_tris(objs)
+⋮----
+total = 0
+⋮----
+mesh = obj.data
+⋮----
+def main()
+⋮----
+args = parse_args()
+source = Path(args.source)
+⋮----
+source = (ROOT / source).resolve()
+output = Path(args.output)
+⋮----
+output = (ROOT / output).resolve()
+⋮----
+arm = next((o for o in bpy.data.objects if o.type == "ARMATURE"), None)
+⋮----
+bones = {b.name for b in arm.data.bones}
+missing = [name for name in REQUIRED_BONES if name not in bones and name.replace(".", "_") not in bones]
+⋮----
+meshes = [o for o in bpy.data.objects if o.type == "MESH"]
+tris = count_tris(meshes)
+budget = BUDGETS[args.role]
 ```
 
 ## File: blender/inspect_actor_source.py

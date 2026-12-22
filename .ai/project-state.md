@@ -55,29 +55,35 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T17:07:39Z
+Generated: 2026-12-22T17:17:55Z
 
 ### Git
 - Branch: `main`
-- Head: `565d757ad312`
-- Commit date: 2026-12-22T17:07:00Z
-- Commit: docs(qa): document physical Android performance protocol and pass notes
-- Tracked files: 1324
+- Head: `9868a9f0724f`
+- Commit date: 2026-12-22T17:16:55Z
+- Commit: docs(engine): add Unreal 5 evaluation gate and character v2 readme link
+- Tracked files: 1330
 
 ### Recently changed files
-- `docs/ANDROID_PERFORMANCE_QA.md`
-- `docs/QUALITY_VOCABULARY.md`
+- `docs/UNREAL_EVALUATION.md`
 - `godot/README.md`
-- `godot/scripts/Enemy.gd`
-- `godot/scripts/Locale.gd`
-- `godot/scripts/Main.gd`
-- `godot/scripts/StageCatalog.gd`
+- `art_sources/characters_v2/README.md`
+- `docs/ART_PIPELINE_V2.md`
+- `docs/CHARACTER_V2_CONTRACT.md`
+- `docs/QUALITY_VOCABULARY.md`
+- `godot/scripts/AssetLibrary.gd`
+- `godot/shaders/character_finish.gdshader`
+- `tools/blender/import_character_v2.py`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `godot/scripts/ThreatTierCatalog.gd`
+- `docs/ANDROID_PERFORMANCE_QA.md`
+- `godot/scripts/Enemy.gd`
+- `godot/scripts/Locale.gd`
+- `godot/scripts/Main.gd`
+- `godot/scripts/StageCatalog.gd`
 
 ### Project signals
 - `build.gradle`
