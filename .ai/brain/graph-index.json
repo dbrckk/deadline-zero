@@ -2203,6 +2203,37 @@
       "path": "core/src/main/java/com/deadlinezero/game/combat/DamageElement.java"
     },
     {
+      "dependencies": [],
+      "dependents": [
+        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java",
+        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGraphicsProfileProbeTest.java",
+        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidPerformanceProbeTest.java",
+        "core/src/main/java/com/deadlinezero/game/DeadlineZeroGame.java",
+        "core/src/main/java/com/deadlinezero/game/perf/PerformanceTelemetry.java",
+        "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java",
+        "core/src/main/java/com/deadlinezero/game/screen/SettingsScreen.java",
+        "core/src/main/java/com/deadlinezero/game/visual/AdaptiveFxBudget.java",
+        "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+        "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
+        "core/src/main/java/com/deadlinezero/game/visual/FinalArtContract.java",
+        "core/src/main/java/com/deadlinezero/game/visual/GraphicsQuality.java",
+        "core/src/main/java/com/deadlinezero/game/visual/LegendaryFxRenderer.java",
+        "core/src/main/java/com/deadlinezero/game/visual/WorldFxRenderer.java",
+        "core/src/test/java/com/deadlinezero/game/config/GraphicsSettingsTest.java",
+        "core/src/test/java/com/deadlinezero/game/visual/AdaptiveFxBudgetTest.java",
+        "godot/scripts/Enemy.gd",
+        "godot/scripts/Locale.gd",
+        "godot/scripts/Main.gd",
+        "tools/android/build_runtime_release_evidence.py",
+        "tools/android/test_build_runtime_release_evidence.py",
+        "tools/blender/validate_rig.py",
+        "tools/perf/compare_android_benchmark.py"
+      ],
+      "in_degree": 23,
+      "out_degree": 0,
+      "path": "core/src/main/java/com/deadlinezero/game/config/GraphicsSettings.java"
+    },
+    {
       "dependencies": [
         "core/src/main/java/com/deadlinezero/game/meta/BalanceTelemetrySummary.java"
       ],
@@ -2426,36 +2457,6 @@
       "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java"
     },
     {
-      "dependencies": [],
-      "dependents": [
-        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java",
-        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGraphicsProfileProbeTest.java",
-        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidPerformanceProbeTest.java",
-        "core/src/main/java/com/deadlinezero/game/DeadlineZeroGame.java",
-        "core/src/main/java/com/deadlinezero/game/perf/PerformanceTelemetry.java",
-        "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java",
-        "core/src/main/java/com/deadlinezero/game/screen/SettingsScreen.java",
-        "core/src/main/java/com/deadlinezero/game/visual/AdaptiveFxBudget.java",
-        "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-        "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-        "core/src/main/java/com/deadlinezero/game/visual/FinalArtContract.java",
-        "core/src/main/java/com/deadlinezero/game/visual/GraphicsQuality.java",
-        "core/src/main/java/com/deadlinezero/game/visual/LegendaryFxRenderer.java",
-        "core/src/main/java/com/deadlinezero/game/visual/WorldFxRenderer.java",
-        "core/src/test/java/com/deadlinezero/game/config/GraphicsSettingsTest.java",
-        "core/src/test/java/com/deadlinezero/game/visual/AdaptiveFxBudgetTest.java",
-        "godot/scripts/Enemy.gd",
-        "godot/scripts/Main.gd",
-        "tools/android/build_runtime_release_evidence.py",
-        "tools/android/test_build_runtime_release_evidence.py",
-        "tools/blender/validate_rig.py",
-        "tools/perf/compare_android_benchmark.py"
-      ],
-      "in_degree": 22,
-      "out_degree": 0,
-      "path": "core/src/main/java/com/deadlinezero/game/config/GraphicsSettings.java"
-    },
-    {
       "dependencies": [
         "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGraphicsProfileProbeTest.java",
         "core/src/main/java/com/deadlinezero/game/DeadlineZeroGame.java",
@@ -2604,6 +2605,35 @@
       "in_degree": 17,
       "out_degree": 3,
       "path": "core/src/main/java/com/deadlinezero/game/meta/RunRewardCalculator.java"
+    },
+    {
+      "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/config/GraphicsSettings.java",
+        "core/src/main/java/com/deadlinezero/game/entities/Projectile.java",
+        "core/src/main/java/com/deadlinezero/game/meta/MasteryProgress.java",
+        "core/src/main/java/com/deadlinezero/game/meta/RunRewardCalculator.java",
+        "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
+        "core/src/main/java/com/deadlinezero/game/progression/Upgrade.java",
+        "core/src/main/java/com/deadlinezero/game/services/ThermalService.java",
+        "core/src/main/java/com/deadlinezero/game/visual/SingularityImpactTracker.java",
+        "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java"
+      ],
+      "dependents": [
+        "core/src/main/java/com/deadlinezero/game/config/Localization.java",
+        "godot/scripts/DailyContract.gd",
+        "godot/scripts/Home.gd",
+        "godot/scripts/Hud.gd",
+        "godot/scripts/LoadoutCatalog.gd",
+        "godot/scripts/Main.gd",
+        "godot/scripts/MilestoneCatalog.gd",
+        "godot/scripts/StageCatalog.gd",
+        "godot/scripts/ThreatTierCatalog.gd",
+        "godot/scripts/UpgradeCatalog.gd",
+        "godot/scripts/WorkshopCatalog.gd"
+      ],
+      "in_degree": 11,
+      "out_degree": 9,
+      "path": "godot/scripts/Locale.gd"
     },
     {
       "dependencies": [
@@ -2802,37 +2832,9 @@
       "in_degree": 2,
       "out_degree": 17,
       "path": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java"
-    },
-    {
-      "dependencies": [
-        "core/src/main/java/com/deadlinezero/game/abilities/AbilityType.java",
-        "core/src/main/java/com/deadlinezero/game/combat/DamageElement.java",
-        "core/src/main/java/com/deadlinezero/game/combat/WeaponSignatureRuntime.java",
-        "core/src/main/java/com/deadlinezero/game/config/GraphicsSettings.java",
-        "core/src/main/java/com/deadlinezero/game/entities/Enemy.java",
-        "core/src/main/java/com/deadlinezero/game/entities/EnemyProjectile.java",
-        "core/src/main/java/com/deadlinezero/game/entities/HomingMissile.java",
-        "core/src/main/java/com/deadlinezero/game/entities/Player.java",
-        "core/src/main/java/com/deadlinezero/game/entities/Projectile.java",
-        "core/src/main/java/com/deadlinezero/game/fx/ArcFx.java",
-        "core/src/main/java/com/deadlinezero/game/visual/AdaptiveFxBudget.java",
-        "core/src/main/java/com/deadlinezero/game/visual/PlayerProjectilePresentation.java",
-        "core/src/main/java/com/deadlinezero/game/visual/VisualTheme.java",
-        "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
-        "godot/scripts/Enemy.gd",
-        "godot/scripts/EnemyProjectile.gd",
-        "godot/scripts/Player.gd",
-        "godot/scripts/Projectile.gd"
-      ],
-      "dependents": [
-        "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java"
-      ],
-      "in_degree": 1,
-      "out_degree": 18,
-      "path": "core/src/main/java/com/deadlinezero/game/visual/WorldFxRenderer.java"
     }
   ],
-  "edge_count": 2980,
+  "edge_count": 2982,
   "generated_by": "dbrckk/repo-brain-v7-graph",
   "node_count": 571,
   "schema_version": 1

@@ -1,13 +1,13 @@
 # Change impact
 
-Base: 25e76f5fddbff4b18434caa2addac1868039bf20
-Head: 073dc74699344393e9f9727becd0d1083c19fff8
+Base: f34b4504489d4dbce774d7fbe3fc778ea80426c2
+Head: 514441a8c1b13059d12ff54d6af9021c597728a0
 
 ## Changed files
 - M docs/QUALITY_VOCABULARY.md
-- M godot/README.md
-- M godot/scripts/PostGrade.gd
-- M godot/shaders/post_grade.gdshader
+- M godot/scripts/Locale.gd
+- M godot/scripts/Main.gd
+- M godot/scripts/ThreatTierCatalog.gd
 
 ## Affected areas
 - docs

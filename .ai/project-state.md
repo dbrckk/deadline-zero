@@ -55,36 +55,33 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T16:52:43Z
+Generated: 2026-12-22T16:56:37Z
 
 ### Git
 - Branch: `main`
-- Head: `073dc7469934`
-- Commit date: 2026-12-22T16:52:19Z
-- Commit: feat(shader): add cheap mip bloom to post-grade
+- Head: `514441a8c1b1`
+- Commit date: 2026-12-22T16:56:14Z
+- Commit: feat(i18n): localize threat/tier and adaptive toasts with start-of-run banner
 - Tracked files: 1323
 
 ### Recently changed files
 - `docs/QUALITY_VOCABULARY.md`
-- `godot/README.md`
-- `godot/scripts/PostGrade.gd`
-- `godot/shaders/post_grade.gdshader`
-- `play/store/feature-graphic.png`
+- `godot/scripts/Locale.gd`
+- `godot/scripts/Main.gd`
+- `godot/scripts/ThreatTierCatalog.gd`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
+- `godot/README.md`
+- `godot/scripts/PostGrade.gd`
+- `godot/shaders/post_grade.gdshader`
+- `play/store/feature-graphic.png`
 - `godot/scripts/Enemy.gd`
 - `godot/scripts/ImpactFx.gd`
-- `godot/scripts/Main.gd`
 - `godot/scripts/Performance.gd`
 - `play/store/RELEASE_NOTES.md`
-- `godot/scripts/Home.gd`
-- `godot/scripts/Locale.gd`
-- `godot/scripts/WorkshopCatalog.gd`
-- `play/store/LISTING_FR.md`
-- `play/store/README.md`
 
 ### Project signals
 - `build.gradle`

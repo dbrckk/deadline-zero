@@ -1126,13 +1126,14 @@
         "core/src/test/java/com/deadlinezero/game/config/GraphicsSettingsTest.java",
         "core/src/test/java/com/deadlinezero/game/visual/AdaptiveFxBudgetTest.java",
         "godot/scripts/Enemy.gd",
+        "godot/scripts/Locale.gd",
         "godot/scripts/Main.gd",
         "tools/android/build_runtime_release_evidence.py",
         "tools/android/test_build_runtime_release_evidence.py",
         "tools/blender/validate_rig.py",
         "tools/perf/compare_android_benchmark.py"
       ],
-      "in_degree": 22,
+      "in_degree": 23,
       "out_degree": 0
     },
     "core/src/main/java/com/deadlinezero/game/config/Localization.java": {
@@ -7366,6 +7367,7 @@
     },
     "godot/scripts/Locale.gd": {
       "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/config/GraphicsSettings.java",
         "core/src/main/java/com/deadlinezero/game/entities/Projectile.java",
         "core/src/main/java/com/deadlinezero/game/meta/MasteryProgress.java",
         "core/src/main/java/com/deadlinezero/game/meta/RunRewardCalculator.java",
@@ -7384,11 +7386,12 @@
         "godot/scripts/Main.gd",
         "godot/scripts/MilestoneCatalog.gd",
         "godot/scripts/StageCatalog.gd",
+        "godot/scripts/ThreatTierCatalog.gd",
         "godot/scripts/UpgradeCatalog.gd",
         "godot/scripts/WorkshopCatalog.gd"
       ],
-      "in_degree": 10,
-      "out_degree": 8
+      "in_degree": 11,
+      "out_degree": 9
     },
     "godot/scripts/Main.gd": {
       "dependencies": [
@@ -7708,6 +7711,7 @@
     },
     "godot/scripts/ThreatTierCatalog.gd": {
       "dependencies": [
+        "godot/scripts/Locale.gd",
         "godot/scripts/StageCatalog.gd"
       ],
       "dependents": [
@@ -7718,7 +7722,7 @@
         "godot/scripts/SaveProfile.gd"
       ],
       "in_degree": 5,
-      "out_degree": 1
+      "out_degree": 2
     },
     "godot/scripts/UpgradeCatalog.gd": {
       "dependencies": [

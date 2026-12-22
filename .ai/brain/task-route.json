@@ -4,17 +4,36 @@
     "expand_to": 12,
     "max_files": 6,
     "requested_max_files": 12,
-    "score_margin": 0,
+    "score_margin": 6,
     "tier": "bounded",
-    "top_score": 27
+    "top_score": 33
   },
   "cache": {
-    "fingerprint": "17660207157a8c94b5b526b8c2a7abb26e5f337057503a4334c11bb4e5784a4e",
+    "fingerprint": "0a12472b311e2b801160c09c797282af2844a408f3ae11731554f87f04a0bc5c",
     "hit": false
   },
-  "candidate_count": 442,
+  "candidate_count": 440,
   "fallback": "If bounded context is insufficient, expand only to budget.expand_to, then use architecture/segmented maps and targeted source search.",
   "files": [
+    {
+      "learning_score": 0,
+      "matched_terms": [
+        "game"
+      ],
+      "path": "core/src/main/java/com/deadlinezero/game/config/Localization.java",
+      "reasons": [
+        "impact",
+        "search-index"
+      ],
+      "score": 33,
+      "symbols": [
+        "Localization",
+        "format",
+        "loadEnglish",
+        "sanitizeForBitmapFont",
+        "text"
+      ]
+    },
     {
       "learning_score": 0,
       "matched_terms": [
@@ -124,26 +143,6 @@
         "runOnGameThread",
         "waitForTelemetry",
         "writeBenchmarkJson"
-      ]
-    },
-    {
-      "learning_score": 0,
-      "matched_terms": [
-        "game"
-      ],
-      "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidProcessPersistenceTest.java",
-      "reasons": [
-        "search-index"
-      ],
-      "score": 27,
-      "symbols": [
-        "AndroidProcessPersistenceTest",
-        "activity",
-        "game",
-        "phase",
-        "runOnGameThread",
-        "seedProfileBeforeExternalProcessDeath",
-        "verifyProfileAfterExternalProcessRestart"
       ]
     }
   ],

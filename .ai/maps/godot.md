@@ -8103,6 +8103,11 @@ const FR_CATALOG := {
 	"+%d MAX HP": "+%d PV MAX",
 	"+%d%% WEAPON DAMAGE": "+%d%% DÉGÂTS D'ARME",
 	"+%d%% SCRAP EARNED": "+%d%% FERRAILLE GAGNÉE",
+	"ADAPTIVE QUALITY": "QUALITÉ ADAPTATIVE",
+	"AUTO-ENGAGED  //  EFFECTS REDUCED": "ACTIVÉ AUTOMATIQUEMENT  //  EFFETS RÉDUITS",
+	"Baseline deployment": "Déploiement standard",
+	"Enemies +28% durability, scrap +35%": "Ennemis +28 % résistance, ferraille +35 %",
+	"Enemies +60% durability, scrap +80%": "Ennemis +60 % résistance, ferraille +80 %",
 }
 
 static func set_language(value: String) -> void:
@@ -8344,6 +8349,13 @@ func _ready() -> void:
     else:
         hud.show_onboarding_hint()
     _build_combat_audio()
+    if DZRunSession.active and DZRunSession.threat_level > 0:
+        var start_tier := DZThreatTierCatalog.tier(DZRunSession.threat_level)
+        hud.show_evolution_toast(
+            String(start_tier.get("title", "")),
+            String(start_tier.get("detail", "")),
+            DZLocale.t("THREAT TIER")
+        )
 
     for opening_kind in run_director.opening_roster():
         _spawn_enemy(String(opening_kind))
@@ -8574,7 +8586,11 @@ func _update_adaptive_quality(delta: float) -> void:
     if post_grade != null:
         post_grade.set_weather_scale(0.5)
     if hud != null:
-        hud.show_evolution_toast("PERFORMANCE MODE", "AUTO-ENGAGED  //  EFFECTS REDUCED", "ADAPTIVE QUALITY")
+        hud.show_evolution_toast(
+            DZLocale.t("PERFORMANCE MODE"),
+            DZLocale.t("AUTO-ENGAGED  //  EFFECTS REDUCED"),
+            DZLocale.t("ADAPTIVE QUALITY")
+        )
 
 func _physics_process(delta: float) -> void:
     if game_over:
@@ -13749,7 +13765,10 @@ static func max_index() -> int:
     return TIERS.size() - 1
 
 static func tier(index: int) -> Dictionary:
-    return (TIERS[clampi(index, 0, max_index())] as Dictionary).duplicate(true)
+    var data := (TIERS[clampi(index, 0, max_index())] as Dictionary).duplicate(true)
+    data["title"] = DZLocale.t(String(data.get("title", "STANDARD")))
+    data["detail"] = DZLocale.t(String(data.get("detail", "")))
+    return data
 
 static func sanitize_unlocked(raw) -> Dictionary:
     var out: Dictionary = {}
