@@ -42163,6 +42163,9 @@ def helmet_rook(m, r, g, main, rubber, glow)
 ⋮----
 # sealed filter canister on the right cheek
 ⋮----
+# Rear shell detail: the camera sees the survivor from behind, so the
+# occipital plating, nape guard and vents carry the AAA silhouette read.
+⋮----
 def helmet_vesper(m, r, g, main, rubber, glow)
 ⋮----
 def helmet_anvil(m, r, g, main, rubber, glow)

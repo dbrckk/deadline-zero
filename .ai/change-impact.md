@@ -1,19 +1,17 @@
 # Change impact
 
-Base: 91a4a934e95891e2d0128c8daf6b943ac29640ac
-Head: d644c2188b66aa95e18a021bf7442be52d8e6ccf
+Base: e19bf6f0928ca3d8e3544a4173861f6f3d501d70
+Head: dafa3778e66a20533dd948a839e911b523140bea
 
 ## Changed files
 - M docs/QUALITY_VOCABULARY.md
-- M godot/README.md
-- A godot/scripts/EliteAffixCatalog.gd
-- M godot/scripts/Enemy.gd
-- M godot/scripts/Locale.gd
-- M godot/scripts/Main.gd
+- M godot/assets/generated/actors/dz_survivor_armor_rook.glb
+- M tools/blender/build_survivor_armor.py
 
 ## Affected areas
 - docs
 - godot
+- tools
 
 ## Related test candidates
 - No direct filename-based test match detected.

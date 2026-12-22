@@ -55,17 +55,25 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T19:07:19Z
+Generated: 2026-12-22T19:28:54Z
 
 ### Git
 - Branch: `main`
-- Head: `d644c2188b66`
-- Commit date: 2026-12-22T19:06:56Z
-- Commit: feat(enemies): add elite affixes with tinted armor and stat modifiers
+- Head: `dafa3778e66a`
+- Commit date: 2026-12-22T19:28:29Z
+- Commit: feat(art): add authored rear helmet detail to survivor armor kits
 - Tracked files: 1337
 
 ### Recently changed files
 - `docs/QUALITY_VOCABULARY.md`
+- `godot/assets/generated/actors/dz_survivor_armor_rook.glb`
+- `tools/blender/build_survivor_armor.py`
+- `play/store/feature-graphic.png`
+- `play/store/phone-screenshots/01-first-playable.png`
+- `play/store/phone-screenshots/02-midrun-pressure.png`
+- `play/store/phone-screenshots/03-boss-encounter.png`
+- `play/store/phone-screenshots/04-upgrade-choice.png`
+- `play/store/phone-screenshots/05-run-end.png`
 - `godot/README.md`
 - `godot/scripts/EliteAffixCatalog.gd`
 - `godot/scripts/Enemy.gd`
@@ -77,14 +85,6 @@ Generated: 2026-12-22T19:07:19Z
 - `docs/FREE_3D_ASSETS.md`
 - `godot/assets/generated/actors/dz_rook_v2.glb`
 - `godot/scripts/AssetLibrary.gd`
-- `godot/scripts/Player.gd`
-- `tools/blender/retarget_v2_animations.py`
-- `play/store/phone-screenshots/01-first-playable.png`
-- `play/store/phone-screenshots/02-midrun-pressure.png`
-- `play/store/phone-screenshots/03-boss-encounter.png`
-- `play/store/phone-screenshots/04-upgrade-choice.png`
-- `play/store/phone-screenshots/05-run-end.png`
-- `art_sources/characters_v2/README.md`
 
 ### Project signals
 - `build.gradle`

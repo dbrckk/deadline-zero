@@ -2,47 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "Build premium 3D asset production stack",
-      "terms": [
-        "3d",
-        "asset",
-        "build",
-        "premium",
-        "production",
-        "stack"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/scripts/AssetLibrary.gd",
-        "godot/scripts/CombatFeel.gd",
-        "godot/scripts/Enemy.gd",
-        "godot/scripts/Hud.gd",
-        "godot/scripts/ImpactFx.gd",
-        "godot/scripts/Main.gd",
-        "godot/scripts/Player.gd",
-        "godot/scripts/Projectile.gd",
-        "godot/scripts/WeaponProfiles.gd",
-        "godot/scripts/XpOrb.gd",
-        "godot/tests/attack_telegraph_escalation_test.gd",
-        "godot/tests/boss_hud_identity_test.gd",
-        "godot/tests/boss_phase_runtime_test.gd",
-        "godot/tests/combat_feel_test.gd",
-        "godot/tests/enemy_archetype_combat_test.gd",
-        "godot/tests/enemy_silhouette_identity_test.gd",
-        "godot/tests/environment_identity_test.gd",
-        "godot/tests/first_playable_run_path_test.gd",
-        "godot/tests/hud_readability_hierarchy_test.gd",
-        "godot/tests/impact_fx_mobile_test.gd",
-        "godot/tests/projectile_profile_runtime_visual_test.gd",
-        "godot/tests/run_director_runtime_integration_test.gd",
-        "godot/tests/upgrade_choice_render_test.gd",
-        "godot/tests/upgrade_presentation_test.gd",
-        "godot/tests/xp_orb_runtime_test.gd",
-        "tools/blender/optimize_game_asset.py"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "Align projectile presentation test with premium trail pass",
       "terms": [
         "align",
@@ -1420,6 +1379,26 @@
         "godot/scripts/Locale.gd",
         "godot/scripts/Main.gd"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(art): add authored rear helmet detail to survivor armor kits",
+      "terms": [
+        "add",
+        "armor",
+        "art",
+        "authored",
+        "detail",
+        "feat",
+        "helmet",
+        "kits",
+        "rear",
+        "survivor"
+      ],
+      "tests": [],
+      "useful": [
+        "tools/blender/build_survivor_armor.py"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -2202,7 +2181,8 @@
       "godot/scripts/Projectile.gd": 4,
       "godot/tests/weapon_presentation_test.gd": 4,
       "tools/audio/generate_deadline_zero_audio.py": 4,
-      "tools/blender/build_enemy_armor.py": 8
+      "tools/blender/build_enemy_armor.py": 8,
+      "tools/blender/build_survivor_armor.py": 4
     },
     "around": {
       "godot/scripts/Main.gd": 4
@@ -2230,6 +2210,7 @@
       "godot/tests/first_playable_run_path_test.gd": 4,
       "godot/tests/spatial_hash_test.gd": 4,
       "tools/blender/build_enemy_armor.py": 8,
+      "tools/blender/build_survivor_armor.py": 4,
       "tools/blender/generate_mpfb_character.py": 4,
       "tools/sprites/audit_final_art_status.py": 4
     },
@@ -2344,7 +2325,8 @@
       "godot/tests/industrial_prop_material_test.gd": 4,
       "godot/tests/play_feature_graphic_render_test.gd": 4,
       "tools/audio/generate_deadline_zero_audio.py": 4,
-      "tools/blender/build_enemy_armor.py": 4
+      "tools/blender/build_enemy_armor.py": 4,
+      "tools/blender/build_survivor_armor.py": 4
     },
     "autoaim": {
       "godot/scripts/AssetLibrary.gd": 4,
@@ -3293,7 +3275,8 @@
     },
     "detail": {
       "godot/scripts/Main.gd": 4,
-      "godot/tests/environment_identity_test.gd": 4
+      "godot/tests/environment_identity_test.gd": 4,
+      "tools/blender/build_survivor_armor.py": 4
     },
     "deterministic": {
       "godot/tests/player_damage_feedback_test.gd": 4
@@ -4283,6 +4266,9 @@
       "godot/tests/elemental_protocols_render_test.gd": 4,
       "godot/tests/inferno_blast_wave_test.gd": 4
     },
+    "helmet": {
+      "tools/blender/build_survivor_armor.py": 4
+    },
     "hero": {
       "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java": 4,
@@ -4650,7 +4636,8 @@
       "godot/scripts/AssetLibrary.gd": 4,
       "godot/scripts/Enemy.gd": 4,
       "godot/scripts/Player.gd": 4,
-      "tools/blender/build_enemy_armor.py": 4
+      "tools/blender/build_enemy_armor.py": 4,
+      "tools/blender/build_survivor_armor.py": 4
     },
     "lanes": {
       "godot/scripts/Enemy.gd": 4,
@@ -5905,6 +5892,9 @@
       "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/ui/UiRenderer.java": 4
     },
+    "rear": {
+      "tools/blender/build_survivor_armor.py": 4
+    },
     "rebase": {
       "core/src/main/java/com/deadlinezero/game/visual/ArtProfileCatalog.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/ArtProfileCatalogPhoneReadabilityTest.java": 4
@@ -6814,7 +6804,8 @@
       "godot/tests/first_playable_run_path_test.gd": 4,
       "godot/tests/native_enemy_behavior_test.gd": 4,
       "godot/tests/weapon_presentation_test.gd": 4,
-      "tools/blender/build_enemy_armor.py": 4
+      "tools/blender/build_enemy_armor.py": 4,
+      "tools/blender/build_survivor_armor.py": 4
     },
     "survivor-shooter": {
       "godot/scripts/AssetLibrary.gd": 4,
