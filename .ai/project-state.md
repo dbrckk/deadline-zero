@@ -49,16 +49,23 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T00:47:56Z
+Generated: 2026-12-22T00:52:59Z
 
 ### Git
 - Branch: `main`
-- Head: `c2cd83b260a5`
-- Commit date: 2026-12-22T00:47:35Z
-- Commit: feat(progression): add career milestones with medals tab and scrap rewards
+- Head: `7a514aa13095`
+- Commit date: 2026-12-22T00:52:36Z
+- Commit: docs(store): record career milestones runtime approval
 - Tracked files: 1313
 
 ### Recently changed files
+- `play/store/RELEASE_READINESS.md`
+- `play/store/VISUAL_APPROVAL.md`
+- `play/store/phone-screenshots/01-first-playable.png`
+- `play/store/phone-screenshots/02-midrun-pressure.png`
+- `play/store/phone-screenshots/03-boss-encounter.png`
+- `play/store/phone-screenshots/04-upgrade-choice.png`
+- `play/store/phone-screenshots/05-run-end.png`
 - `docs/QUALITY_VOCABULARY.md`
 - `godot/scripts/Home.gd`
 - `godot/scripts/Main.gd`
@@ -67,18 +74,6 @@ Generated: 2026-12-22T00:47:56Z
 - `godot/scripts/SaveProfile.gd`
 - `play/store/LISTING.md`
 - `play/store/RELEASE_NOTES.md`
-- `play/store/RELEASE_READINESS.md`
-- `play/store/VISUAL_APPROVAL.md`
-- `play/store/phone-screenshots/01-first-playable.png`
-- `play/store/phone-screenshots/02-midrun-pressure.png`
-- `play/store/phone-screenshots/03-boss-encounter.png`
-- `play/store/phone-screenshots/04-upgrade-choice.png`
-- `play/store/phone-screenshots/05-run-end.png`
-- `godot/README.md`
-- `godot/scripts/Enemy.gd`
-- `godot/scripts/Hud.gd`
-- `godot/scripts/RunSession.gd`
-- `godot/scripts/ThreatTierCatalog.gd`
 
 ### Project signals
 - `build.gradle`

@@ -1,21 +1,13 @@
 # Change impact
 
-Base: 263b89ca7f75effe6535f13d0b0409dd9d28ebb7
-Head: c2cd83b260a57aafb73e3b9caf178e44497366d0
+Base: e5b0b538af93bb30e9200268aac091af3a4b47b8
+Head: 7a514aa1309555b3f9c96f7a1864071f97979d41
 
 ## Changed files
-- M docs/QUALITY_VOCABULARY.md
-- M godot/scripts/Home.gd
-- M godot/scripts/Main.gd
-- M godot/scripts/MetaProgression.gd
-- A godot/scripts/MilestoneCatalog.gd
-- M godot/scripts/SaveProfile.gd
-- M play/store/LISTING.md
-- M play/store/RELEASE_NOTES.md
+- M play/store/RELEASE_READINESS.md
+- M play/store/VISUAL_APPROVAL.md
 
 ## Affected areas
-- docs
-- godot
 - play
 
 ## Related test candidates
