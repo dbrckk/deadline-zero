@@ -306,3 +306,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Compétence active PULSE : `DZPulseSkill` (cooldown 12 s, rayon 4,2 m, 26 dégâts, shock 0,85 s), bouton HUD `PULSE // READY` / `PULSE // Ns`, touche Q, burst cyan + cue audio, appliquée aux ennemis dans le rayon ; sonde PULSE_SKILL_PROBE_OK.
 
 - [x] Affixes d'élite : `DZEliteAffixCatalog` (Volatile ×1.10 vitesse/×1.15 dégâts, Armored ×0.90/×0.95, Frigid ×0.95/×1.0), teinte d'armure/signature dédiée, toast limité à 1/8 s, Elite Bounty prioritaire ; sonde ELITE_AFFIX_PROBE_OK.
+
+- [x] Casque Rook v2 niveau supérieur : détail arrière authored (`RearCrest`, `OccipitalPlate`, `NapeGuard`, `RearTempleL/R`, `RearVent` + glow, `NapeBolt`) visible caméra troisième personne ; kit 4410 tris / 16 pièces, capture 720×1280 revue.

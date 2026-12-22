@@ -182,6 +182,17 @@ def helmet_rook(m, r, g, main, rubber, glow):
     for i in range(2):
         bbox(r, f"FilterSlat_{i}", (0.075, 0.014, 0.012), (-0.150, -0.322, 1.032 + i * 0.024), rubber, 0.003)
     hexbolt(m, "HelmetBolt", (0.318, 0.100, 1.330), main, r=0.018, depth=0.022, axis="x")
+    # Rear shell detail: the camera sees the survivor from behind, so the
+    # occipital plating, nape guard and vents carry the AAA silhouette read.
+    bbox(m, "RearCrest", (0.070, 0.290, 0.060), (0, 0.170, 1.400), main, 0.010, rot=(18, 0, 0))
+    bbox(m, "OccipitalPlate", (0.340, 0.085, 0.210), (0, 0.240, 1.175), main, 0.014)
+    bbox(m, "NapeGuard", (0.390, 0.135, 0.085), (0, 0.245, 1.050), main, 0.012)
+    bbox(m, "RearTempleL", (0.055, 0.170, 0.185), (0.205, 0.170, 1.205), main, 0.010, rot=(0, 0, -8))
+    bbox(m, "RearTempleR", (0.055, 0.170, 0.185), (-0.205, 0.170, 1.205), main, 0.010, rot=(0, 0, 8))
+    for sx in (-1, 1):
+        bcyl(m, f"RearVent_{sx}", 0.040, 0.060, (sx * 0.120, 0.296, 1.245), main, axis="y", vertices=8)
+        bcyl(g, f"RearVentGlow_{sx}", 0.018, 0.016, (sx * 0.120, 0.328, 1.245), glow, axis="y", vertices=6, bevel=0.0)
+        hexbolt(m, f"NapeBolt_{sx}", (sx * 0.150, 0.318, 1.055), main, r=0.014, depth=0.018, axis="y")
 
 
 def helmet_vesper(m, r, g, main, rubber, glow):
