@@ -1,17 +1,12 @@
 # Change impact
 
-Base: 95f4fbeca96d6a134be1095b2d19cce540280627
-Head: 802d5c895a4f1f166391b4be62de98bfb05dcbf1
+Base: de2c71cf23a507ce5a1d08f377a830af923f52b0
+Head: cd99f5d63aa19452474221f5dc97294a1d6ad6e8
 
 ## Changed files
 - M docs/QUALITY_VOCABULARY.md
 - M godot/README.md
-- M godot/scripts/Enemy.gd
-- M godot/scripts/LightingDirector.gd
-- M godot/scripts/Main.gd
-- M godot/scripts/Projectile.gd
-- A godot/shaders/projectile_trail.gdshader
-- M godot/tests/weapon_presentation_test.gd
+- M godot/shaders/floor_arena.gdshader
 
 ## Affected areas
 - docs

@@ -55,18 +55,24 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T15:01:56Z
+Generated: 2026-12-22T15:13:40Z
 
 ### Git
 - Branch: `main`
-- Head: `802d5c895a4f`
-- Commit date: 2026-12-22T15:01:20Z
-- Commit: feat(vfx): add additive projectile trail shader, boss phase lighting and armor LOD
+- Head: `cd99f5d63aa1`
+- Commit date: 2026-12-22T15:13:18Z
+- Commit: feat(shader): add puddle rain ripples and containment seal breathing
 - Tracked files: 1320
 
 ### Recently changed files
 - `docs/QUALITY_VOCABULARY.md`
 - `godot/README.md`
+- `godot/shaders/floor_arena.gdshader`
+- `play/store/phone-screenshots/01-first-playable.png`
+- `play/store/phone-screenshots/02-midrun-pressure.png`
+- `play/store/phone-screenshots/03-boss-encounter.png`
+- `play/store/phone-screenshots/04-upgrade-choice.png`
+- `play/store/phone-screenshots/05-run-end.png`
 - `godot/scripts/Enemy.gd`
 - `godot/scripts/LightingDirector.gd`
 - `godot/scripts/Main.gd`
@@ -74,17 +80,11 @@ Generated: 2026-12-22T15:01:56Z
 - `godot/shaders/projectile_trail.gdshader`
 - `godot/tests/weapon_presentation_test.gd`
 - `play/store/feature-graphic.png`
-- `play/store/phone-screenshots/01-first-playable.png`
-- `play/store/phone-screenshots/02-midrun-pressure.png`
-- `play/store/phone-screenshots/03-boss-encounter.png`
-- `play/store/phone-screenshots/04-upgrade-choice.png`
-- `play/store/phone-screenshots/05-run-end.png`
 - `godot/assets/generated/enemies/dz_enemy_armor_basic.glb`
 - `godot/assets/generated/enemies/dz_enemy_armor_chubby.glb`
 - `godot/scripts/AssetLibrary.gd`
 - `godot/scripts/Player.gd`
 - `tools/blender/build_enemy_armor.py`
-- `godot/scripts/GameSettings.gd`
 
 ### Project signals
 - `build.gradle`

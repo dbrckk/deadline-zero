@@ -2,11 +2,11 @@
 
 - Index mode: incremental
 - Files indexed: 603
-- Files reparsed this run: 5
+- Files reparsed this run: 0
 - Symbols: 3493
 - Internal import edges: 830
-- Impacted files: 65
-- Selected tests: 38
+- Impacted files: 0
+- Selected tests: 0
 
 ## Languages
 - java: 422 files
