@@ -2,22 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "Type first-playable motion feedback probes",
-      "terms": [
-        "feedback",
-        "first-playable",
-        "motion",
-        "probes",
-        "type"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/tests/first_playable_run_path_test.gd",
-        "tools/blender/build_industrial_kit.py"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "Keep run-end orb fixture local to test root",
       "terms": [
         "fixture",
@@ -1418,6 +1402,29 @@
         "godot/scripts/AssetLibrary.gd",
         "tools/blender/generate_mpfb_character.py"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(art): upgrade character PBR to 2K maps, detail shader and AAA gate",
+      "terms": [
+        "2k",
+        "aaa",
+        "art",
+        "character",
+        "detail",
+        "feat",
+        "gate",
+        "maps",
+        "pbr",
+        "shader",
+        "upgrade"
+      ],
+      "tests": [],
+      "useful": [
+        "godot/scripts/AssetLibrary.gd",
+        "godot/scripts/Player.gd",
+        "tools/textures/generate_character_textures.py"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -1634,6 +1641,11 @@
       "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/BossRevealCameraProfile.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/BossRevealCameraProfileTest.java": 4
+    },
+    "2k": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "302": {
       "godot/scripts/AssetLibrary.gd": 4,
@@ -1881,6 +1893,11 @@
       "tools/environment/test_validate_environment_art_contract.py": 4,
       "tools/environment/upsert_environment_atlas.py": 4,
       "tools/environment/validate_environment_art_contract.py": 4
+    },
+    "aaa": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "ability": {
       "core/src/main/java/com/deadlinezero/game/abilities/AbilitySynergyUnlockDetector.java": 4,
@@ -2223,10 +2240,10 @@
       "core/src/main/java/com/deadlinezero/game/screen/SurvivorScreen.java": 4
     },
     "art": {
-      "godot/scripts/AssetLibrary.gd": 16,
+      "godot/scripts/AssetLibrary.gd": 20,
       "godot/scripts/Enemy.gd": 8,
       "godot/scripts/Main.gd": 4,
-      "godot/scripts/Player.gd": 8,
+      "godot/scripts/Player.gd": 12,
       "godot/scripts/SpatialHash.gd": 4,
       "godot/tests/attack_lane_gradient_test.gd": 4,
       "godot/tests/enemy_silhouette_identity_test.gd": 4,
@@ -2240,7 +2257,7 @@
       "tools/blender/build_v2_headgear.py": 8,
       "tools/blender/generate_mpfb_character.py": 16,
       "tools/sprites/audit_final_art_status.py": 4,
-      "tools/textures/generate_character_textures.py": 4
+      "tools/textures/generate_character_textures.py": 8
     },
     "assertion": {
       "godot/scripts/AssetLibrary.gd": 4,
@@ -2839,8 +2856,10 @@
       "core/src/test/java/com/deadlinezero/game/visual/ChampionVariantPresentationTest.java": 4
     },
     "character": {
-      "godot/scripts/AssetLibrary.gd": 4,
-      "tools/blender/import_character_v2.py": 4
+      "godot/scripts/AssetLibrary.gd": 8,
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/import_character_v2.py": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "cheap": {
       "godot/scripts/PostGrade.gd": 4
@@ -3313,9 +3332,12 @@
       "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java": 4
     },
     "detail": {
+      "godot/scripts/AssetLibrary.gd": 4,
       "godot/scripts/Main.gd": 4,
+      "godot/scripts/Player.gd": 4,
       "godot/tests/environment_identity_test.gd": 4,
-      "tools/blender/build_survivor_armor.py": 4
+      "tools/blender/build_survivor_armor.py": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "deterministic": {
       "godot/tests/player_damage_feedback_test.gd": 4
@@ -3756,7 +3778,7 @@
     "feat": {
       "godot/scripts/Accessibility.gd": 4,
       "godot/scripts/ArcLinkFx.gd": 8,
-      "godot/scripts/AssetLibrary.gd": 36,
+      "godot/scripts/AssetLibrary.gd": 40,
       "godot/scripts/BurnStatusFx.gd": 4,
       "godot/scripts/CombatAudio.gd": 4,
       "godot/scripts/CombatGroundMark.gd": 4,
@@ -4148,14 +4170,16 @@
       "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java": 4
     },
     "gate": {
-      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 8,
+      "godot/scripts/Player.gd": 4,
       "tools/blender/import_character_v2.py": 4,
       "tools/environment/candidate_utils.py": 4,
       "tools/environment/generate_cinder_foundry_candidate.py": 4,
       "tools/environment/generate_cryo_vault_candidate.py": 4,
       "tools/environment/generate_cryogenic_depths_candidate.py": 4,
       "tools/environment/generate_null_sector_candidate.py": 4,
-      "tools/environment/qa_environment_candidates.py": 4
+      "tools/environment/qa_environment_candidates.py": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "gates": {
       "core/src/test/java/com/deadlinezero/game/config/AccessibilityReleaseContractTest.java": 4
@@ -4896,13 +4920,13 @@
       "godot/tests/weapon_protocol_behavior_test.gd": 4
     },
     "maps": {
-      "godot/scripts/AssetLibrary.gd": 4,
-      "godot/scripts/Player.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 8,
+      "godot/scripts/Player.gd": 8,
       "tools/blender/animate_v2_character.py": 4,
       "tools/blender/build_v2_armor.py": 4,
       "tools/blender/build_v2_headgear.py": 4,
       "tools/blender/generate_mpfb_character.py": 4,
-      "tools/textures/generate_character_textures.py": 4
+      "tools/textures/generate_character_textures.py": 8
     },
     "marker": {
       "godot/scripts/Player.gd": 8,
@@ -5416,10 +5440,10 @@
       "godot/tests/player_pressure_marker_test.gd": 4
     },
     "pbr": {
-      "godot/scripts/AssetLibrary.gd": 20,
+      "godot/scripts/AssetLibrary.gd": 24,
       "godot/scripts/Enemy.gd": 4,
       "godot/scripts/Main.gd": 4,
-      "godot/scripts/Player.gd": 4,
+      "godot/scripts/Player.gd": 8,
       "godot/scripts/SpatialHash.gd": 4,
       "godot/tests/attack_lane_gradient_test.gd": 4,
       "godot/tests/enemy_silhouette_identity_test.gd": 8,
@@ -5432,7 +5456,7 @@
       "tools/blender/build_v2_armor.py": 4,
       "tools/blender/build_v2_headgear.py": 4,
       "tools/blender/generate_mpfb_character.py": 4,
-      "tools/textures/generate_character_textures.py": 4
+      "tools/textures/generate_character_textures.py": 8
     },
     "per-hero": {
       "tools/blender/build_v2_headgear.py": 4,
@@ -6532,14 +6556,17 @@
       "godot/tests/pressure_frame_render_test.gd": 4
     },
     "shader": {
+      "godot/scripts/AssetLibrary.gd": 4,
       "godot/scripts/Enemy.gd": 4,
       "godot/scripts/EnemyProjectile.gd": 4,
       "godot/scripts/LightingDirector.gd": 4,
       "godot/scripts/Main.gd": 4,
+      "godot/scripts/Player.gd": 4,
       "godot/scripts/PostGrade.gd": 4,
       "godot/scripts/Projectile.gd": 4,
       "godot/tests/mobile_orientation_test.gd": 4,
-      "godot/tests/weapon_presentation_test.gd": 4
+      "godot/tests/weapon_presentation_test.gd": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "shaders": {
       "godot/tests/mobile_orientation_test.gd": 4
@@ -7249,8 +7276,11 @@
       "core/src/main/java/com/deadlinezero/game/visual/UpgradeIconRenderer.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/UpgradePresentation.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/UpgradePresentationTest.java": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
       "godot/scripts/Hud.gd": 4,
-      "godot/scripts/Main.gd": 4
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "upgrades": {
       "godot/scripts/Hud.gd": 4,

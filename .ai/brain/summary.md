@@ -2,11 +2,11 @@
 
 - Index mode: incremental
 - Files indexed: 614
-- Files reparsed this run: 2
-- Symbols: 3534
+- Files reparsed this run: 3
+- Symbols: 3535
 - Internal import edges: 832
-- Impacted files: 2
-- Selected tests: 0
+- Impacted files: 36
+- Selected tests: 12
 
 ## Languages
 - java: 422 files
@@ -46,7 +46,7 @@
 - AST index mode: incremental
 - AST files reparsed this run: 1
 - outline files retained: 497
-- top-level items retained: 3475
+- top-level items retained: 3477
 - direct members retained: 3472
 - symbol shards: 27
 - route named symbols via ast-routing.json, then fetch one ast-symbols/<initial>.json shard

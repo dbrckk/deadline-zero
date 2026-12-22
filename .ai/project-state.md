@@ -55,36 +55,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T19:48:53Z
+Generated: 2026-12-22T22:56:21Z
 
 ### Git
 - Branch: `main`
-- Head: `5a41d26b73fa`
-- Commit date: 2026-12-22T19:48:26Z
-- Commit: feat(art): split v2 survivor skin and fabric surfaces
-- Tracked files: 1361
+- Head: `e703d07b7cff`
+- Commit date: 2026-12-22T22:55:44Z
+- Commit: feat(art): upgrade character PBR to 2K maps, detail shader and AAA gate
+- Tracked files: 1366
 
 ### Recently changed files
-- `art_sources/characters_v2/survivor_anvil.blend`
-- `art_sources/characters_v2/survivor_rook.blend`
-- `art_sources/characters_v2/survivor_vesper.blend`
-- `art_sources/characters_v2/survivor_wraith.blend`
+- `docs/AAA_ART_TARGET.md`
 - `docs/QUALITY_VOCABULARY.md`
-- `godot/assets/generated/actors/dz_anvil_v2.glb`
-- `godot/assets/generated/actors/dz_rook_v2.glb`
-- `godot/assets/generated/actors/dz_vesper_v2.glb`
-- `godot/assets/generated/actors/dz_wraith_v2.glb`
+- `godot/assets/generated/textures/hero_armor_albedo.png`
+- `godot/assets/generated/textures/hero_armor_normal.png`
+- `godot/assets/generated/textures/hero_armor_orm.png`
+- `godot/assets/generated/textures/hero_fabric_albedo.png`
+- `godot/assets/generated/textures/hero_fabric_normal.png`
+- `godot/assets/generated/textures/hero_fabric_orm.png`
+- `godot/assets/generated/textures/hero_skin_albedo.png`
+- `godot/assets/generated/textures/hero_skin_normal.png`
+- `godot/assets/generated/textures/hero_skin_orm.png`
 - `godot/scripts/AssetLibrary.gd`
-- `tools/blender/generate_mpfb_character.py`
-- `play/store/feature-graphic.png`
+- `godot/scripts/Player.gd`
+- `godot/shaders/character_finish.gdshader`
+- `tools/art/validate_aaa_art.py`
+- `tools/textures/generate_character_textures.py`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
-- `play/store/phone-screenshots/05-run-end.png`
-- `godot/assets/generated/actors/dz_v2_helmet_anvil.glb`
-- `godot/assets/generated/actors/dz_v2_helmet_rook.glb`
-- `godot/assets/generated/actors/dz_v2_helmet_vesper.glb`
 
 ### Project signals
 - `build.gradle`

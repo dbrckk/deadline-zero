@@ -6272,7 +6272,7 @@ ny = -dy * strength
 nz = np.ones_like(height)
 length = np.sqrt(nx * nx + ny * ny + nz * nz) + 1e-6
 ⋮----
-def build_skin(size: int = 1024) -> None
+def build_skin(size: int = 2048) -> None
 ⋮----
 rng = np.random.default_rng(SEED)
 coarse = _blur(_noise(size, size, rng), 6)
@@ -6288,7 +6288,7 @@ height = _blur(pores, 1) * 0.6 + mid * 0.4
 ⋮----
 orm = np.zeros((size, size, 3), dtype=np.float32)
 ⋮----
-def build_fabric(size: int = 512) -> None
+def build_fabric(size: int = 2048) -> None
 ⋮----
 rng = np.random.default_rng(SEED + 1)
 ⋮----
@@ -6299,6 +6299,26 @@ base = np.array([0.055, 0.070, 0.082], dtype=np.float32)
 albedo = base[None, None, :] * (0.78 + weave[..., None] * 0.30 + (noise[..., None] - 0.5) * 0.10)
 ⋮----
 height = weave * 0.55 + thread * 0.25 + noise * 0.20
+⋮----
+def build_armor(size: int = 2048) -> None
+⋮----
+rng = np.random.default_rng(SEED + 2)
+⋮----
+brushed = np.sin(yy * 5.5 + np.sin(xx * 0.10) * 1.5) * 0.5 + 0.5
+coarse = _blur(_noise(size, size, rng), 7)
+fine = _noise(size, size, rng)
+scratches = np.zeros((size, size), dtype=np.float32)
+⋮----
+x0 = int(rng.integers(0, size)); y0 = int(rng.integers(0, size))
+length = int(rng.integers(30, 180)); angle = rng.random() * 0.9 + 0.3
+⋮----
+px = int(x0 + math.cos(angle) * step) % size
+py = int(y0 + math.sin(angle) * step) % size
+⋮----
+base = np.array([0.050, 0.072, 0.088], dtype=np.float32)
+albedo = base[None, None, :] * (0.76 + brushed[..., None] * 0.22 + (coarse[..., None] - 0.5) * 0.28)
+⋮----
+height = brushed * 0.25 + coarse * 0.45 + scratches * 2.0 + fine * 0.15
 ⋮----
 files = sorted(p.name for p in OUT.glob("hero_*_*.png"))
 ```

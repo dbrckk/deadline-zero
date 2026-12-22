@@ -1,23 +1,27 @@
 # Change impact
 
-Base: 7b506269d1b7ea172d38f134eaa479d5d1489186
-Head: 5a41d26b73fa55ff7ba3339647e6143530a43ff0
+Base: 373a3d0904830928137e7dce3f4229646c733891
+Head: e703d07b7cffa6a5190f9523d42c02ece4fd916c
 
 ## Changed files
-- M art_sources/characters_v2/survivor_anvil.blend
-- M art_sources/characters_v2/survivor_rook.blend
-- M art_sources/characters_v2/survivor_vesper.blend
-- M art_sources/characters_v2/survivor_wraith.blend
+- A docs/AAA_ART_TARGET.md
 - M docs/QUALITY_VOCABULARY.md
-- M godot/assets/generated/actors/dz_anvil_v2.glb
-- M godot/assets/generated/actors/dz_rook_v2.glb
-- M godot/assets/generated/actors/dz_vesper_v2.glb
-- M godot/assets/generated/actors/dz_wraith_v2.glb
+- A godot/assets/generated/textures/hero_armor_albedo.png
+- A godot/assets/generated/textures/hero_armor_normal.png
+- A godot/assets/generated/textures/hero_armor_orm.png
+- M godot/assets/generated/textures/hero_fabric_albedo.png
+- M godot/assets/generated/textures/hero_fabric_normal.png
+- M godot/assets/generated/textures/hero_fabric_orm.png
+- M godot/assets/generated/textures/hero_skin_albedo.png
+- M godot/assets/generated/textures/hero_skin_normal.png
+- M godot/assets/generated/textures/hero_skin_orm.png
 - M godot/scripts/AssetLibrary.gd
-- M tools/blender/generate_mpfb_character.py
+- M godot/scripts/Player.gd
+- M godot/shaders/character_finish.gdshader
+- A tools/art/validate_aaa_art.py
+- M tools/textures/generate_character_textures.py
 
 ## Affected areas
-- art_sources
 - docs
 - godot
 - tools
