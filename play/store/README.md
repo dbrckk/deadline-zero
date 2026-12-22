@@ -13,3 +13,5 @@ For this game, the production gate intentionally requires recommendation-grade p
 The `Godot Play Screenshots` workflow produces five real 1080×1920 portrait gameplay candidates (opening combat, mid-run pressure, boss encounter, upgrade choice, run end) plus authored branding candidates. Those artifacts are review inputs only. Do not promote them to the final filenames until they pass visual review.
 
 Do not commit temporary mockups under the final filenames. Store copy and graphics must match the exact Godot AAB being submitted.
+
+- `LISTING_FR.md` — French mirror of the listing and release notes for manual Play Console localization.

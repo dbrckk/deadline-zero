@@ -44,9 +44,9 @@ static func effect_text(id: String, rank: int) -> String:
     var clamped := clampi(rank, 0, MAX_RANK)
     match id:
         "plating":
-            return "+%d MAX HP" % int(PLATING_HP_PER_RANK * float(clamped))
+            return DZLocale.t("+%d MAX HP") % int(PLATING_HP_PER_RANK * float(clamped))
         "ballistics":
-            return "+%d%% WEAPON DAMAGE" % int(round(BALLISTICS_DAMAGE_PER_RANK * 100.0 * float(clamped)))
+            return DZLocale.t("+%d%% WEAPON DAMAGE") % int(round(BALLISTICS_DAMAGE_PER_RANK * 100.0 * float(clamped)))
         "salvage":
             return "+%d%% RUN SCRAP" % int(round(SALVAGE_SCRAP_PER_RANK * 100.0 * float(clamped)))
         _:

@@ -218,6 +218,21 @@ const FR_CATALOG := {
 	"LOCKED  ·  CLEAR %s FIRST": "VERROUILLÉ  ·  NETTOYER %s D'ABORD",
 	"UNLOCK %d SCRAP": "DÉBLOQUER %d FERRAILLE",
 	"BOSS NEUTRALIZED // SECTOR SECURED": "BOSS NEUTRALISÉ // SECTEUR SÉCURISÉ",
+	"  ·  SELECTED": "  ·  SÉLECTIONNÉ",
+	"CLEARED  ·  RANK %s  ·  BOSS ETA %s  ·  +%d SCRAP": "NETTOYÉ  ·  RANG %s  ·  BOSS DANS %s  ·  +%d FERRAILLE",
+	"UNLOCKED  ·  BOSS ETA %s  ·  +%d SCRAP": "DÉBLOQUÉ  ·  BOSS DANS %s  ·  +%d FERRAILLE",
+	"\nBEST %s  %02d:%02d  ·  %d KILLS": "\nMEILLEUR %s  %02d:%02d  ·  %d KILLS",
+	"LOCKED  ·  UNLOCK %d SCRAP": "VERROUILLÉ  ·  DÉBLOQUER %d FERRAILLE",
+	"MAX RANK": "RANG MAX",
+	"OFFLINE SALVAGE +%d SCRAP": "RÉCUPÉRATION HORS LIGNE +%d FERRAILLE",
+	"WORKSHOP UPGRADED // %s": "ATELIER AMÉLIORÉ // %s",
+	"CLEAR SECTOR TO UNLOCK VETERAN THREAT": "NETTOYER LE SECTEUR POUR DÉBLOQUER VÉTÉRAN",
+	"THREAT TIER  //  %s  ·  +%d%% SCRAP%s": "NIVEAU DE MENACE  //  %s  ·  +%d%% FERRAILLE%s",
+	"THREAT TIER SET // %s  ·  +%d%% SCRAP": "NIVEAU DE MENACE RÉGLÉ // %s  ·  +%d%% FERRAILLE",
+	"MILESTONE UNLOCKED // %s  (+%d SCRAP)": "JALON DÉBLOQUÉ // %s  (+%d FERRAILLE)",
+	"+%d MAX HP": "+%d PV MAX",
+	"+%d%% WEAPON DAMAGE": "+%d%% DÉGÂTS D'ARME",
+	"+%d%% SCRAP EARNED": "+%d%% FERRAILLE GAGNÉE",
 }
 
 static func set_language(value: String) -> void:
