@@ -9,9 +9,35 @@ uniform float pressure = 0.0;
 uniform float low_health = 0.0;
 uniform float low_health_pulse = 1.0;
 uniform float time_offset = 0.0;
+uniform float weather_mode = 0.0;
+uniform float weather_intensity = 0.30;
+uniform float weather_speed = 0.5;
+uniform vec3 weather_color = vec3(0.62, 0.78, 0.88);
+uniform float boss_pressure = 0.0;
 
 float hash13(vec3 p) {
     p = fract(p * 0.1031); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z);
+}
+float w_hash(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+float weather_cells(vec2 uv, float t, float density, float rise, float size, float seed_gate) {
+    vec2 p = uv * vec2(density, density * 1.35) + vec2(0.0, t * rise);
+    vec2 cell = floor(p);
+    vec2 f = fract(p) - 0.5;
+    float seed = w_hash(cell);
+    vec2 jitter = vec2(w_hash(cell + 1.3), w_hash(cell + 4.7)) - 0.5;
+    float shape = smoothstep(size, 0.0, length(f - jitter * 0.45));
+    return shape * step(seed_gate, seed);
+}
+float weather_rain(vec2 uv, float t) {
+    vec2 p = vec2(uv.x * 58.0 + sin(uv.y * 9.0 + t * 0.7) * 0.035, uv.y * 1.25 + t * 2.3);
+    vec2 cell = floor(p);
+    vec2 f = fract(p);
+    float seed = w_hash(cell);
+    float column = smoothstep(0.10, 0.0, abs(f.x - 0.5));
+    float streak = smoothstep(0.92, 0.45, f.y);
+    return column * streak * step(0.86, seed);
 }
 void fragment() {
     vec2 uv = SCREEN_UV;
@@ -36,6 +62,24 @@ void fragment() {
     float critical_pulse = mix(1.0, 0.72 + 0.28 * sin(TIME * 4.6), low_health_pulse);
     float critical_mask = smoothstep(0.55, 1.55, edge) * low_health * critical_pulse;
     col = mix(col, vec3(0.78, 0.055, 0.025), clamp(critical_mask * 0.34, 0.0, 0.42));
+    float weather = 0.0;
+    if (weather_mode > 2.5) {
+        weather = weather_rain(uv, TIME * weather_speed);
+    } else if (weather_mode > 1.5) {
+        weather = weather_cells(uv, TIME * weather_speed, 18.0, -0.045, 0.20, 0.86) * 0.8
+                + weather_cells(uv, TIME * weather_speed * 1.4, 11.0, 0.025, 0.16, 0.91) * 0.55;
+    } else if (weather_mode > 0.5) {
+        weather = weather_cells(uv, TIME * weather_speed, 15.0, -0.10, 0.13, 0.88)
+                + weather_cells(uv, TIME * weather_speed * 1.7, 9.0, -0.16, 0.10, 0.94) * 0.65;
+    } else {
+        weather = weather_cells(uv, TIME * weather_speed, 9.0, -0.018, 0.26, 0.90) * 0.7;
+    }
+    float weather_mask = smoothstep(0.02, 0.25, 0.35 + 0.65 * edge);
+    col += weather_color.rgb * weather * weather_intensity * weather_mask * 0.16;
+    float boss_edge = smoothstep(0.55, 1.55, edge);
+    float boss_pulse = mix(1.0, 0.62 + 0.38 * sin(TIME * (3.2 + boss_pressure * 1.3)), low_health_pulse);
+    vec3 boss_tint = mix(vec3(1.0, 0.32, 0.10), vec3(1.0, 0.08, 0.16), clamp(boss_pressure - 1.0, 0.0, 1.0));
+    col = mix(col, boss_tint, clamp(boss_edge * clamp(boss_pressure, 0.0, 2.0) * 0.075 * boss_pulse, 0.0, 0.18));
     float g = hash13(vec3(FRAGCOORD.xy, floor((TIME + time_offset) * 24.0))) - 0.5;
     col += g * grain_strength * (1.0 - luma * 0.55);
     COLOR = vec4(clamp(col, vec3(0.0), vec3(1.0)), 1.0);

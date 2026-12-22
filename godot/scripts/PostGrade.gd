@@ -29,12 +29,22 @@ func configure(theme: Dictionary) -> void:
     material.set_shader_parameter("aberration", 0.0 if reduced_flashes else 0.35)
     material.set_shader_parameter("low_health", 0.0)
     material.set_shader_parameter("low_health_pulse", 0.0 if reduced_flashes else 1.0)
+    material.set_shader_parameter("weather_mode", float(theme.get("weather_mode", 0.0)))
+    material.set_shader_parameter("weather_intensity", float(theme.get("weather_intensity", 0.30)))
+    material.set_shader_parameter("weather_speed", float(theme.get("weather_speed", 0.5)))
+    material.set_shader_parameter("weather_color", theme.get("motes_color", Color(0.62, 0.78, 0.88, 0.22)))
+    material.set_shader_parameter("boss_pressure", 0.0)
 
 func set_reduced_flashes(enabled: bool) -> void:
     reduced_flashes = enabled
     if material != null:
         material.set_shader_parameter("aberration", 0.0 if enabled else 0.35)
         material.set_shader_parameter("low_health_pulse", 0.0 if enabled else 1.0)
+
+func set_boss_pressure(phase: int) -> void:
+    if material == null:
+        return
+    material.set_shader_parameter("boss_pressure", clampf(float(maxi(phase, 0)), 0.0, 3.0))
 
 func set_low_health(value: float) -> void:
     _low_health = clampf(value, 0.0, 1.0)

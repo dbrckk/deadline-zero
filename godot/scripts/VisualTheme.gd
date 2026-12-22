@@ -13,6 +13,7 @@ const THEMES := {
         "accent": Color(0.184, 0.820, 1.0), "hazard": Color(1.0, 0.56, 0.16),
         "post_tint": Color(0.94, 1.0, 1.05), "vignette": 0.24, "grain": 0.025,
         "motes_color": Color(0.62, 0.78, 0.88, 0.22), "motes_kind": "dust",
+        "weather_mode": 0.0, "weather_intensity": 0.30, "weather_speed": 0.45,
         "puddle_amount": 0.20, "wetness": 0.24
     },
     "cinder_foundry": {
@@ -26,6 +27,7 @@ const THEMES := {
         "accent": Color(1.0, 0.561, 0.161), "hazard": Color(1.0, 0.42, 0.08),
         "post_tint": Color(1.05, 0.98, 0.90), "vignette": 0.28, "grain": 0.030,
         "motes_color": Color(1.0, 0.45, 0.16, 0.30), "motes_kind": "embers",
+        "weather_mode": 1.0, "weather_intensity": 0.48, "weather_speed": 0.62,
         "puddle_amount": 0.06, "wetness": 0.12
     },
     "reactor_core": {
@@ -39,6 +41,7 @@ const THEMES := {
         "accent": Color(0.302, 1.0, 0.690), "hazard": Color(0.34, 1.0, 0.60),
         "post_tint": Color(0.93, 1.04, 0.98), "vignette": 0.26, "grain": 0.028,
         "motes_color": Color(0.35, 0.95, 0.68, 0.25), "motes_kind": "spores",
+        "weather_mode": 2.0, "weather_intensity": 0.40, "weather_speed": 0.38,
         "puddle_amount": 0.16, "wetness": 0.30
     },
     "drowned_relay": {
@@ -52,6 +55,7 @@ const THEMES := {
         "accent": Color(0.518, 0.580, 1.0), "hazard": Color(0.52, 0.72, 1.0),
         "post_tint": Color(0.93, 0.97, 1.06), "vignette": 0.30, "grain": 0.032,
         "motes_color": Color(0.58, 0.66, 1.0, 0.28), "motes_kind": "rain",
+        "weather_mode": 3.0, "weather_intensity": 0.68, "weather_speed": 1.10,
         "puddle_amount": 0.34, "wetness": 0.55
     }
 }

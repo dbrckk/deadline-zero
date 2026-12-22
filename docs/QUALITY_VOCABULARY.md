@@ -231,3 +231,7 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 
 - [x] `SECOND WIND` (épique, 1 stack) : survit à un coup létal, restaure 38 % des PV, accorde 1,25 s d'invulnérabilité et déclenche une impulsion de stun 4,2 m / 22 dégâts ; bannière `EMERGENCY PROTOCOL // SECOND WIND`, son `level_up` grave, ImpactFx ambre et kick caméra borné.
 - [x] Phase break de boss : au passage en phase II/III, le boss subit 0,72 s de récupération (immobile) et déclenche une onde télégraphiée 3,35 m / délai 0,72 s / dégâts 52 % via le helper aftershock existant ; le joueur peut l'esquiver au dash.
+
+- [x] Météo de secteur dans `post_grade.gdshader` : poussière (Quarantine), braises (Cinder), spores (Reactor), pluie fine (Drowned Relay), pilotée par `VisualTheme` (`weather_mode`, `weather_intensity`, `weather_speed`, `weather_color`) ; masque central pondéré, intensité bornée, aucun draw call ni texture supplémentaire.
+- [x] Pression de boss : `PostGrade.set_boss_pressure(phase)` teinte les bords en phase II/III (pulsation désactivée en reduced flashes) et `Main` élève progressivement le pitch de la couche pression (`1.0 + 0.055 × (phase-1)`), sans nouveau WAV.
+- [x] Aura d'évolution : `Player.evolution_active` / `evolution_title` ; après une évolution, émission d'arme 2.75, émission d'arête renforcée et marqueur au sol doré (priorité pression de mêlée conservée).

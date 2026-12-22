@@ -49,6 +49,7 @@ var impact_audio: AudioStreamPlayer
 var impact_audio_voices: Array[AudioStreamPlayer] = []
 var impact_voice_index := 0
 var boss_audio: AudioStreamPlayer
+var boss_phase_level := 1
 var ui_audio_voices: Array[AudioStreamPlayer] = []
 var extra_audio_voices: Array[AudioStreamPlayer] = []
 var extra_audio_index := 0
@@ -134,6 +135,7 @@ const DEBUG_FRAME_HITCH_THRESHOLD_US := 33333
 func _ready() -> void:
     randomize()
     spawn_rng.randomize()
+    boss_phase_level = 1
     upgrade_rerolls = 1
     if DZRunSession.active:
         stage_id = DZRunSession.stage_id
@@ -552,6 +554,11 @@ func _update_music_pressure(delta: float) -> void:
         _music_pressure_target_db(),
         maxf(delta, 0.0) * 8.0
     )
+    music_pressure_audio.pitch_scale = move_toward(
+        music_pressure_audio.pitch_scale,
+        1.0 + 0.055 * float(maxi(boss_phase_level - 1, 0)),
+        maxf(delta, 0.0) * 0.8
+    )
 
 func _has_active_boss() -> bool:
     return current_boss != null and is_instance_valid(current_boss) and not current_boss.dead
@@ -618,6 +625,9 @@ func _on_boss_health_changed(current: float, maximum: float) -> void:
         next_boss_time = maxf(next_boss_time, elapsed + BOSS_RETRY_DELAY)
 
 func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
+    boss_phase_level = maxi(boss_phase_level, phase)
+    if post_grade != null:
+        post_grade.set_boss_pressure(phase)
     if hud != null:
         hud.pulse_boss_phase(phase)
     var fx := ImpactFx.new()
@@ -637,6 +647,9 @@ func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
     _spawn_boss_phase_adds(phase)
 
 func _begin_victory_beat() -> void:
+    boss_phase_level = 1
+    if post_grade != null:
+        post_grade.set_boss_pressure(0)
     _play_extra_cue("ui_sector_clear", 0.96, -4.0)
     boss_banner_timer = 0.0
     boss_defeat_relief_left = maxf(boss_defeat_relief_left, VICTORY_BEAT_SECONDS + 0.90)
@@ -1062,6 +1075,8 @@ func _finish_run(won: bool) -> void:
     _sync_overdrive()
     if post_grade != null:
         post_grade.set_low_health(0.0)
+        post_grade.set_boss_pressure(0)
+    boss_phase_level = 1
     run_won = won
     _play_ui_audio("level_up" if won else "game_over")
     touch_id = -1

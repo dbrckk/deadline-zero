@@ -22,6 +22,8 @@ var hero_id := "rook"
 var hero_accent := Color(0.18, 0.90, 1.0)
 var hero_mastery_unlocked := false
 var hero_mastery_title := ""
+var evolution_active := false
+var evolution_title := ""
 var weapon_tint := Color(0.18, 0.90, 1.0)
 var touch_move := Vector2.ZERO
 var fire_clock := 0.0
@@ -292,13 +294,25 @@ func _refresh_player_marker_style() -> void:
         player_marker_material.emission_energy_multiplier = 2.55
         player_marker_ring.scale = Vector3(1.07, 1.0, 1.07)
     else:
-        player_marker_material.albedo_color = Color(hero_accent.r, hero_accent.g, hero_accent.b, 0.78)
-        player_marker_material.emission = Color(hero_accent.r * 0.35, hero_accent.g * 0.35, hero_accent.b * 0.35)
-        player_marker_material.emission_energy_multiplier = 1.9
-        player_marker_ring.scale = Vector3.ONE
+        var marker_tint := hero_accent.lerp(Color(1.0, 0.82, 0.32), 0.55) if evolution_active else hero_accent
+        player_marker_material.albedo_color = Color(marker_tint.r, marker_tint.g, marker_tint.b, 0.78)
+        player_marker_material.emission = Color(marker_tint.r * 0.35, marker_tint.g * 0.35, marker_tint.b * 0.35)
+        player_marker_material.emission_energy_multiplier = 2.25 if evolution_active else 1.9
+        player_marker_ring.scale = Vector3(1.04, 1.0, 1.04) if evolution_active else Vector3.ONE
     var locator := get_node_or_null("PlayerPressureLocator") as Node3D
     if locator != null:
         locator.visible = player_marker_pressure
+
+func _refresh_evolution_style() -> void:
+    var evolved := Color(1.0, 0.82, 0.32)
+    weapon_accent_base_emission = 2.75 if evolution_active else (2.35 if weapon_mastery_unlocked else 1.85)
+    if weapon_accent_material != null:
+        weapon_accent_material.emission_energy_multiplier = weapon_accent_base_emission
+    if hero_edge_material != null:
+        hero_edge_material.emission_energy_multiplier = 1.95 if evolution_active else 1.35
+        if evolution_active:
+            hero_edge_material.emission = hero_accent.lerp(evolved, 0.55)
+    _refresh_player_marker_style()
 
 func _constrain_to_arena() -> void:
     var clamped_x := clampf(global_position.x, -ARENA_HALF_EXTENT, ARENA_HALF_EXTENT)
@@ -461,6 +475,10 @@ func apply_upgrade(id: String) -> void:
     if DZUpgradeCatalog.has_upgrade(id):
         _apply_catalog_upgrade(id)
         upgrade_stacks[id] = int(upgrade_stacks.get(id, 0)) + 1
+        if DZUpgradeCatalog.is_evolution(id):
+            evolution_active = true
+            evolution_title = String(DZUpgradeCatalog.entry(id).get("title", id))
+        _refresh_evolution_style()
         return
     if id.ends_with("_protocol"):
         if applied_protocols.has(id):
@@ -573,6 +591,8 @@ func configure_loadout(hero_choice: String, weapon_choice: String, hero_level: i
     hero_id = hero_choice if DZLoadoutCatalog.has_hero(hero_choice) else "rook"
     hero_accent = Color(hero.get("accent", Color(0.18, 0.90, 1.0)))
     overdrive_active = false
+    evolution_active = false
+    evolution_title = ""
     upgrade_stacks.clear()
     applied_protocols.clear()
     revive_charges = 0
