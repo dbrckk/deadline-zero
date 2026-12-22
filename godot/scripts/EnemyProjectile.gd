@@ -14,7 +14,7 @@ static var _halo_mesh: SphereMesh
 static var _trail_mesh: BoxMesh
 static var _core_material: StandardMaterial3D
 static var _halo_material: StandardMaterial3D
-static var _trail_material: StandardMaterial3D
+static var _trail_material: ShaderMaterial
 
 func configure(target_position: Vector3, chase_target: Node3D, amount: float, speed := 8.6) -> void:
     target = chase_target
@@ -110,16 +110,14 @@ static func _shared_halo_material() -> StandardMaterial3D:
     _halo_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     return _halo_material
 
-static func _shared_trail_material() -> StandardMaterial3D:
+static func _shared_trail_material() -> ShaderMaterial:
     if _trail_material != null:
         return _trail_material
-    _trail_material = StandardMaterial3D.new()
-    _trail_material.albedo_color = Color(0.05, 0.64, 1.0, 0.42)
-    _trail_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-    _trail_material.emission_enabled = true
-    _trail_material.emission = Color(0.04, 0.58, 1.0)
-    _trail_material.emission_energy_multiplier = 3.8
-    _trail_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    var material := ShaderMaterial.new()
+    material.shader = load("res://shaders/projectile_trail.gdshader")
+    material.set_shader_parameter("trail_color", Color(0.18, 0.72, 1.0, 0.86))
+    material.set_shader_parameter("energy", 3.6)
+    _trail_material = material
     return _trail_material
 
 func _build_visual() -> void:
