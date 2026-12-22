@@ -5,39 +5,122 @@
   "semantic": false,
   "note": "Occurrences are lexical word matches; verify source/LSP/compiler data before relying on them.",
   "symbols": {
-    "DZDamageDirectionArc": {
+    "DZDailyContract": {
       "definition": {
-        "file": "godot/scripts/DamageDirectionArc.gd",
+        "file": "godot/scripts/DailyContract.gd",
         "line": 1,
         "kind": "class",
         "language": "gdscript"
       },
       "occurrences": [
         {
-          "file": "godot/scripts/DamageDirectionArc.gd",
+          "file": "godot/scripts/DailyContract.gd",
           "line": 1,
-          "preview": "class_name DZDamageDirectionArc",
+          "preview": "class_name DZDailyContract",
           "definition_candidate": true
         },
         {
-          "file": "godot/scripts/Hud.gd",
-          "line": 84,
-          "preview": "var damage_direction_arc: DZDamageDirectionArc",
+          "file": "godot/scripts/Home.gd",
+          "line": 885,
+          "preview": "var daily_state := DZDailyContract.current(profile)",
           "definition_candidate": false
         },
         {
-          "file": "godot/scripts/Hud.gd",
-          "line": 688,
-          "preview": "damage_direction_arc = DZDamageDirectionArc.new()",
+          "file": "godot/scripts/Home.gd",
+          "line": 886,
+          "preview": "var daily_line := \"\\nDAILY CONTRACT  %s\" % DZDailyContract.describe(daily_state)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/MetaProgression.gd",
+          "line": 62,
+          "preview": "var daily: Dictionary = DZDailyContract.record_run(profile, won, {",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/SaveProfile.gd",
+          "line": 21,
+          "preview": "\"daily_contract\": DZDailyContract.defaults(),",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/SaveProfile.gd",
+          "line": 85,
+          "preview": "out[\"daily_contract\"] = DZDailyContract.sanitize_state(raw.get(\"daily_contract\", {}))",
           "definition_candidate": false
         }
       ],
-      "occurrence_count": 3
+      "occurrence_count": 6
+    },
+    "DZGameSettings": {
+      "definition": {
+        "file": "godot/scripts/GameSettings.gd",
+        "line": 1,
+        "kind": "class",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/GameSettings.gd",
+          "line": 1,
+          "preview": "class_name DZGameSettings",
+          "definition_candidate": true
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 49,
+          "preview": "camp_settings = DZGameSettings.load_settings(camp_settings_path)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 948,
+          "preview": "DZGameSettings.save(camp_settings_path, camp_settings)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 955,
+          "preview": "DZGameSettings.save(camp_settings_path, camp_settings)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 1008,
+          "preview": "slider.value = float(camp_settings.get(key, DZGameSettings.DEFAULTS[key]))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 1023,
+          "preview": "toggle.button_pressed = bool(camp_settings.get(key, DZGameSettings.DEFAULTS[key]))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 145,
+          "preview": "DZLocale.set_language(String(DZGameSettings.load_settings(SETTINGS_PATH).get(\"language\", \"en\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1017,
+          "preview": "var settings := DZGameSettings.load_settings(path)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1051,
+          "preview": "DZGameSettings.save(path, {",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 9
     },
     "_ready": {
       "definition": {
-        "file": "godot/scripts/DamageDirectionArc.gd",
-        "line": 8,
+        "file": "godot/scripts/Home.gd",
+        "line": 44,
         "kind": "function",
         "language": "gdscript"
       },
@@ -116,7 +199,7 @@
         },
         {
           "file": "godot/scripts/Main.gd",
-          "line": 142,
+          "line": 144,
           "preview": "func _ready() -> void:",
           "definition_candidate": false
         },
@@ -159,697 +242,33 @@
       ],
       "occurrence_count": 19
     },
-    "flash": {
+    "_ensure_home_audio_buses": {
       "definition": {
-        "file": "godot/scripts/DamageDirectionArc.gd",
-        "line": 13,
+        "file": "godot/scripts/Home.gd",
+        "line": 71,
         "kind": "function",
         "language": "gdscript"
       },
       "occurrences": [
         {
-          "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
-          "line": 43,
-          "preview": "// Rex now carries the rifle inside the authored character frames. Keep the transient flash",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-          "line": 139,
-          "preview": "float flash = Math.min(1f, Math.max(0f, enemy.hitFlash));",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-          "line": 142,
-          "preview": "float g = 1f - flash * .22f;",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-          "line": 143,
-          "preview": "float b = 1f - flash * .22f;",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 582,
-          "preview": "// paint flash. Idle zombies skip the matrix/distance calculation entirely.",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/DamageDirectionArc.gd",
-          "line": 14,
-          "preview": "func flash(direction: Vector2, reduced: bool = false) -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Enemy.gd",
-          "line": 922,
-          "preview": "# ticks must not retrigger gunshot hit-stop, HUD flash, recoil, or audio.",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Enemy.gd",
-          "line": 975,
-          "preview": "return {\"id\": \"boss_hit\", \"punch\": 1.035, \"flash\": 5.0, \"duration\": 0.13, \"recoil\": 0.025}",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Enemy.gd",
-          "line": 977,
-          "preview": "return {\"id\": \"elite_hit\", \"punch\": 1.075, \"flash\": 6.2, \"duration\": 0.12, \"recoil\": 0.055}",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Enemy.gd",
-          "line": 978,
-          "preview": "return {\"id\": \"normal_hit\", \"punch\": 1.10, \"flash\": 7.0, \"duration\": 0.10, \"recoil\": 0.085}",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Enemy.gd",
-          "line": 1008,
-          "preview": "hit_flash_material.emission_energy_multiplier = float(profile[\"flash\"]) * (1.18 if critical else 1.0)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 123,
-          "preview": "damage_direction_arc.flash(direction, reduced_flashes)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/InfernoBlastFx.gd",
-          "line": 5,
-          "preview": "# unrelated flash on each enemy. The ring radius matches gameplay splash.",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 323,
-          "preview": "# Slow, restrained breathing signal, not a flash/strobe. Accessibility:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Player.gd",
-          "line": 802,
-          "preview": "# places the projectile just outside the transient 3D flash silhouette.",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Player.gd",
-          "line": 1430,
-          "preview": "# glowing orb into a directional weapon flash visible from the combat",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Player.gd",
-          "line": 1460,
-          "preview": "# and projectiles. Keep the accessibility flash ceiling independent of",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/WeaponProfiles.gd",
-          "line": 6,
-          "preview": "# Live barrel flash and recoil signature; no additional particles/lights.",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/WeaponProfiles.gd",
-          "line": 21,
-          "preview": "# Live barrel flash and recoil signature; no additional particles/lights.",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/WeaponProfiles.gd",
-          "line": 39,
-          "preview": "# Live barrel flash and recoil signature; no additional particles/lights.",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/WeaponProfiles.gd",
+          "file": "godot/scripts/Home.gd",
           "line": 57,
-          "preview": "# Live barrel flash and recoil signature; no additional particles/lights.",
+          "preview": "_ensure_home_audio_buses()",
           "definition_candidate": false
         },
         {
-          "file": "godot/scripts/WeaponProfiles.gd",
-          "line": 73,
-          "preview": "# Live barrel flash and recoil signature; no additional particles/lights.",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/WeaponProfiles.gd",
-          "line": 89,
-          "preview": "# Live barrel flash and recoil signature; no additional particles/lights.",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_hit_reaction_test.gd",
-          "line": 11,
-          "preview": "\"hit_flash_material\": \"Hit reaction must include a material flash without dynamic lights\",",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_hit_reaction_test.gd",
-          "line": 43,
-          "preview": "push_error(\"Enemy hit-flash visual is missing\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_hit_reaction_test.gd",
-          "line": 51,
-          "preview": "push_error(\"Enemy hit-flash geometry must not cast dynamic shadows\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_hit_reaction_test.gd",
-          "line": 55,
-          "preview": "push_error(\"Enemy hit-flash materials must stay instance-local for independent animation\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_shadow_budget_test.gd",
-          "line": 21,
-          "preview": "push_error(\"Shadow budget fixture missing authored body/contact shadow/hit flash: %s\" % enemy_kind)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_shadow_budget_test.gd",
-          "line": 29,
-          "preview": "push_error(\"Hit flash must never cast a dynamic shadow\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/first_playable_run_path_test.gd",
-          "line": 375,
-          "preview": "push_error(\"Cryo protocol fired an orange starter muzzle flash instead of its authored 3D signature\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/multihit_silhouette_stability_test.gd",
-          "line": 65,
-          "preview": "push_error(\"Repeated hit flash did not finish: %s\" % kind)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/muzzle_flare_3d_test.gd",
-          "line": 73,
-          "preview": "push_error(\"Short muzzle flash envelope was not triggered\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/screen_space_fx_test.gd",
-          "line": 14,
-          "preview": "push_error(\"HUD screen-space impact flash API is missing\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/screen_space_fx_test.gd",
-          "line": 20,
-          "preview": "push_error(\"Critical enemy hit did not trigger screen-space impact flash\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/screen_space_fx_test.gd",
-          "line": 24,
-          "preview": "push_error(\"Impact flash alpha was not visible\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/screen_space_fx_test.gd",
-          "line": 32,
-          "preview": "push_error(\"Reduced-flashes mode did not substantially lower impact flash intensity\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/screen_space_fx_test.gd",
-          "line": 48,
-          "preview": "push_error(\"Reduced-flashes mode did not lower player muzzle-flash emission\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/screen_space_fx_test.gd",
-          "line": 52,
-          "preview": "push_error(\"Reduced-flashes mode did not reduce player muzzle-flash footprint\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/weapon_presentation_test.gd",
-          "line": 38,
-          "preview": "[\"MuzzleFlash\", \"Player muzzle flash presentation is missing\"],",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/weapon_presentation_test.gd",
-          "line": 39,
-          "preview": "[\"_trigger_muzzle_flash()\", \"Muzzle flash is not triggered during fire\"],",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/weapon_protocol_behavior_test.gd",
-          "line": 52,
-          "preview": "# 3D rifle: authored flash colors/width and kick/recovery, no per-shot",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/weapon_protocol_behavior_test.gd",
-          "line": 69,
-          "preview": "push_error(\"Weapon flash exceeded safe rapid-fire visual lifetime for %s\" % id)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/validate_rex_reference.py",
-          "line": 47,
-          "preview": "\"no baked muzzle flash\",",
+          "file": "godot/scripts/Home.gd",
+          "line": 72,
+          "preview": "func _ensure_home_audio_buses() -> void:",
           "definition_candidate": false
         }
       ],
-      "occurrence_count": 43
-    },
-    "set_colorblind_safe": {
-      "definition": {
-        "file": "godot/scripts/DamageDirectionArc.gd",
-        "line": 22,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/DamageDirectionArc.gd",
-          "line": 23,
-          "preview": "func set_colorblind_safe(enabled: bool) -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 327,
-          "preview": "func set_colorblind_safe(enabled: bool) -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 330,
-          "preview": "damage_direction_arc.set_colorblind_safe(enabled)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 1025,
-          "preview": "post_grade.set_colorblind_safe(colorblind_safe)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 1027,
-          "preview": "hud.set_colorblind_safe(colorblind_safe)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/PostGrade.gd",
-          "line": 46,
-          "preview": "func set_colorblind_safe(enabled: bool) -> void:",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 6
-    },
-    "clear": {
-      "definition": {
-        "file": "godot/scripts/DamageDirectionArc.gd",
-        "line": 26,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java",
-          "line": 232,
-          "preview": "enemies.clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "android/src/main/java/com/deadlinezero/game/android/AndroidBillingService.java",
-          "line": 65,
-          "preview": "owned.clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/audio/AudioDirector.java",
-          "line": 177,
-          "preview": "sounds.clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/audio/AudioDirector.java",
-          "line": 179,
-          "preview": "combatMusic.clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/meta/MasteryRunNotice.java",
-          "line": 20,
-          "preview": "public static void clear() { current = null; }",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/meta/MasteryRunNotice.java",
-          "line": 35,
-          "preview": "clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/meta/ProfileStore.java",
-          "line": 114,
-          "preview": "p.clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/meta/ProfileStore.java",
-          "line": 135,
-          "preview": "p.clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/meta/RunRecoveryAdvice.java",
-          "line": 32,
-          "preview": "\"Your clear speed is viable. Preserve dash charges and add mitigation/HP for the last pressure band and boss signal.\",",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/meta/RunSettlement.java",
-          "line": 16,
-          "preview": "MasteryRunNotice.clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/meta/RunShareText.java",
-          "line": 23,
-          "preview": ".append(\"\\nCan you clear it?\\n\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/meta/ThreatProgressionService.java",
-          "line": 3,
-          "preview": "/** Applies one successful endgame clear to persistent threat progression. */",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
-          "line": 30,
-          "preview": "/** Responsive production Arsenal with clear focus/equipped/locked states. */",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-          "line": 476,
-          "preview": "leaperRenderEnemies.clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-          "line": 477,
-          "preview": "bossRenderEnemies.clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
-          "line": 378,
-          "preview": "// floor, create depth cues and environmental storytelling, and deliberately keep a clear",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/world/SpatialHash.java",
-          "line": 38,
-          "preview": "for (Array<Enemy> bucket : activeBuckets) bucket.clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/world/SpatialHash.java",
-          "line": 39,
-          "preview": "activeBuckets.clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/main/java/com/deadlinezero/game/world/SpatialHash.java",
-          "line": 46,
-          "preview": "out.clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/test/java/com/deadlinezero/game/meta/BalanceCurveRegressionTest.java",
-          "line": 64,
-          "preview": "check(StageMissionRules.firstClearGems(20) <= 30, \"first-clear gems must stay bounded\");",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/test/java/com/deadlinezero/game/meta/MasteryRunNoticeTest.java",
-          "line": 13,
-          "preview": "@AfterEach void clear() { MasteryRunNotice.clear(); }",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/test/java/com/deadlinezero/game/meta/P0RunRegressionTest.java",
-          "line": 39,
-          "preview": "preferences.clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/test/java/com/deadlinezero/game/meta/ProfileStoreBackupTest.java",
-          "line": 31,
-          "preview": "prefs.clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/test/java/com/deadlinezero/game/meta/RunRecoveryAdviceTest.java",
-          "line": 17,
-          "preview": "// Stage 10 targets 495s; 300s is past the opening gate while 8 kills is clearly below target clear speed.",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/test/java/com/deadlinezero/game/meta/RunRecoveryAdviceTest.java",
-          "line": 26,
-          "preview": "// Keep clear speed above the 14 KPM offense threshold so late-run defense is the deciding branch.",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/test/java/com/deadlinezero/game/world/SpatialHashTest.java",
-          "line": 121,
-          "preview": "enemies.clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/test/java/com/deadlinezero/game/world/SpatialHashTest.java",
-          "line": 130,
-          "preview": "enemies.clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "core/src/test/java/com/deadlinezero/game/world/SpatialHashTest.java",
-          "line": 149,
-          "preview": "enemies.clear();",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/DamageDirectionArc.gd",
-          "line": 27,
-          "preview": "func clear() -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Enemy.gd",
-          "line": 172,
-          "preview": "authored_skin_meshes.clear()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 565,
-          "preview": "damage_direction_arc.clear()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 881,
-          "preview": "pending_upgrades.clear()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 898,
-          "preview": "pending_upgrades.clear()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 941,
-          "preview": "pending_upgrades.clear()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 1267,
-          "preview": "DZRunSession.clear()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 1916,
-          "preview": "impact_audio_voices.clear()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 1926,
-          "preview": "ui_audio_voices.clear()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 1970,
-          "preview": "extra_audio_voices.clear()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/MilestoneCatalog.gd",
-          "line": 10,
-          "preview": "{\"id\": \"rank_s\", \"title\": \"PERFECT SWEEP\", \"detail\": \"Earn an S rank clear\", \"reward\": 100},",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Player.gd",
-          "line": 596,
-          "preview": "upgrade_stacks.clear()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Player.gd",
-          "line": 597,
-          "preview": "applied_protocols.clear()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Player.gd",
-          "line": 1561,
-          "preview": "shot_audio_voices.clear()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/RunSession.gd",
-          "line": 26,
-          "preview": "static func clear() -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/SpatialHash.gd",
-          "line": 18,
-          "preview": "bucket.clear()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/SpatialHash.gd",
-          "line": 20,
-          "preview": "buckets.clear()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/SpatialHash.gd",
-          "line": 40,
-          "preview": "result.clear()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/combat_danger_hud_test.gd",
-          "line": 28,
-          "preview": "push_error(\"Damage vignette did not clear after pulse\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/combat_danger_hud_test.gd",
-          "line": 44,
-          "preview": "push_error(\"Low-health warning should clear above threshold\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/combat_danger_hud_test.gd",
-          "line": 60,
-          "preview": "push_error(\"Zero direction should clear threat indicator\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/combat_feel_test.gd",
-          "line": 36,
-          "preview": "\"disabling camera shake must clear active camera kick\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/combat_feel_test.gd",
-          "line": 38,
-          "preview": "\"disabling hit stop must clear active freeze\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/first_playable_run_path_test.gd",
-          "line": 110,
-          "preview": "main.debug_frame_samples_us.clear()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/first_playable_run_path_test.gd",
-          "line": 499,
-          "preview": "push_error(\"Pause overlay must clear stale combat pressure feedback\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/first_playable_run_path_test.gd",
-          "line": 616,
-          "preview": "main.pending_upgrades.clear()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/offscreen_threat_priority_test.gd",
-          "line": 56,
-          "preview": "push_error(\"Empty threat list should clear offscreen indicator\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/player_damage_feedback_test.gd",
-          "line": 66,
-          "preview": "push_error(\"Damage pulse did not clear after its presentation window\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/player_pressure_marker_test.gd",
-          "line": 39,
-          "preview": "push_error(\"Combat shutdown must clear stale player pressure state\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/player_targeting_stability_test.gd",
-          "line": 133,
-          "preview": "push_error(\"Combat shutdown did not clear auto-aim/threat target state\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/spatial_hash_test.gd",
-          "line": 44,
-          "preview": "push_error(\"Spatial reusable query failed to clear stale enemy references\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/promote_kenney_space_kit.py",
-          "line": 77,
-          "preview": "obj.data.materials.clear()",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 60
+      "occurrence_count": 2
     },
     "_process": {
       "definition": {
-        "file": "godot/scripts/DamageDirectionArc.gd",
-        "line": 31,
+        "file": "godot/scripts/Home.gd",
+        "line": 74,
         "kind": "function",
         "language": "gdscript"
       },
@@ -904,7 +323,7 @@
         },
         {
           "file": "godot/scripts/Main.gd",
-          "line": 225,
+          "line": 227,
           "preview": "func _process(delta: float) -> void:",
           "definition_candidate": false
         },
@@ -1055,111 +474,6 @@
       ],
       "occurrence_count": 33
     },
-    "_draw": {
-      "definition": {
-        "file": "godot/scripts/DamageDirectionArc.gd",
-        "line": 39,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/DamageDirectionArc.gd",
-          "line": 40,
-          "preview": "func _draw() -> void:",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 1
-    },
-    "DZGameSettings": {
-      "definition": {
-        "file": "godot/scripts/GameSettings.gd",
-        "line": 1,
-        "kind": "class",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/GameSettings.gd",
-          "line": 1,
-          "preview": "class_name DZGameSettings",
-          "definition_candidate": true
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 49,
-          "preview": "camp_settings = DZGameSettings.load_settings(camp_settings_path)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 948,
-          "preview": "DZGameSettings.save(camp_settings_path, camp_settings)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 955,
-          "preview": "DZGameSettings.save(camp_settings_path, camp_settings)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 1005,
-          "preview": "slider.value = float(camp_settings.get(key, DZGameSettings.DEFAULTS[key]))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 1019,
-          "preview": "toggle.button_pressed = bool(camp_settings.get(key, DZGameSettings.DEFAULTS[key]))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 143,
-          "preview": "DZLocale.set_language(String(DZGameSettings.load_settings(SETTINGS_PATH).get(\"language\", \"en\")))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 1015,
-          "preview": "var settings := DZGameSettings.load_settings(path)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 1045,
-          "preview": "DZGameSettings.save(path, {",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 9
-    },
-    "_ensure_home_audio_buses": {
-      "definition": {
-        "file": "godot/scripts/Home.gd",
-        "line": 71,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 57,
-          "preview": "_ensure_home_audio_buses()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 72,
-          "preview": "func _ensure_home_audio_buses() -> void:",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 2
-    },
     "_notification": {
       "definition": {
         "file": "godot/scripts/Home.gd",
@@ -1176,7 +490,7 @@
         },
         {
           "file": "godot/scripts/Main.gd",
-          "line": 2089,
+          "line": 2095,
           "preview": "func _notification(what: int) -> void:",
           "definition_candidate": false
         }
@@ -1252,25 +566,19 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1084,
+          "line": 1088,
           "preview": "_refresh()",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1097,
+          "line": 1101,
           "preview": "_refresh()",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1103,
-          "preview": "_refresh()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Home.gd",
-          "line": 1115,
+          "line": 1107,
           "preview": "_refresh()",
           "definition_candidate": false
         },
@@ -1282,13 +590,13 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1127,
+          "line": 1123,
           "preview": "_refresh()",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1138,
+          "line": 1131,
           "preview": "_refresh()",
           "definition_candidate": false
         },
@@ -1300,13 +608,13 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1150,
+          "line": 1146,
           "preview": "_refresh()",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1158,
+          "line": 1154,
           "preview": "_refresh()",
           "definition_candidate": false
         },
@@ -1318,13 +626,19 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1168,
+          "line": 1166,
           "preview": "_refresh()",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1174,
+          "line": 1172,
+          "preview": "_refresh()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 1178,
           "preview": "_refresh()",
           "definition_candidate": false
         }
@@ -1554,19 +868,19 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1121,
+          "line": 1125,
           "preview": "if not _claim_milestones_and_save():",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1144,
+          "line": 1148,
           "preview": "if not _claim_milestones_and_save():",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1164,
+          "line": 1168,
           "preview": "if not _claim_milestones_and_save():",
           "definition_candidate": false
         }
@@ -1733,7 +1047,7 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 956,
+          "line": 959,
           "preview": "_apply_camp_audio_settings()",
           "definition_candidate": false
         }
@@ -1814,7 +1128,7 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1037,
+          "line": 1041,
           "preview": "close_button.pressed.connect(_close_settings)",
           "definition_candidate": false
         }
@@ -1837,7 +1151,7 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1029,
+          "line": 1033,
           "preview": "language_button.pressed.connect(_toggle_language)",
           "definition_candidate": false
         }
@@ -1860,13 +1174,13 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1007,
+          "line": 1010,
           "preview": "slider.value_changed.connect(_on_camp_setting_changed.bind(key))",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1021,
+          "line": 1025,
           "preview": "toggle.toggled.connect(_on_camp_setting_changed.bind(key))",
           "definition_candidate": false
         }
@@ -1876,7 +1190,7 @@
     "_build_settings_overlay": {
       "definition": {
         "file": "godot/scripts/Home.gd",
-        "line": 957,
+        "line": 960,
         "kind": "function",
         "language": "gdscript"
       },
@@ -1889,7 +1203,7 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 958,
+          "line": 961,
           "preview": "func _build_settings_overlay() -> void:",
           "definition_candidate": false
         }
@@ -1899,7 +1213,7 @@
     "_start_camp_audio": {
       "definition": {
         "file": "godot/scripts/Home.gd",
-        "line": 1039,
+        "line": 1043,
         "kind": "function",
         "language": "gdscript"
       },
@@ -1912,7 +1226,7 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1040,
+          "line": 1044,
           "preview": "func _start_camp_audio() -> void:",
           "definition_candidate": false
         }
@@ -1922,7 +1236,7 @@
     "_refresh_camp_ambience": {
       "definition": {
         "file": "godot/scripts/Home.gd",
-        "line": 1051,
+        "line": 1055,
         "kind": "function",
         "language": "gdscript"
       },
@@ -1935,7 +1249,7 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1052,
+          "line": 1056,
           "preview": "func _refresh_camp_ambience() -> void:",
           "definition_candidate": false
         }
@@ -1945,7 +1259,7 @@
     "_play_camp_click": {
       "definition": {
         "file": "godot/scripts/Home.gd",
-        "line": 1068,
+        "line": 1072,
         "kind": "function",
         "language": "gdscript"
       },
@@ -1976,43 +1290,43 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1069,
+          "line": 1073,
           "preview": "func _play_camp_click() -> void:",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1082,
+          "line": 1086,
           "preview": "_play_camp_click()",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1087,
+          "line": 1091,
           "preview": "_play_camp_click()",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1106,
+          "line": 1110,
           "preview": "_play_camp_click()",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1130,
+          "line": 1134,
           "preview": "_play_camp_click()",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1153,
+          "line": 1157,
           "preview": "_play_camp_click()",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1176,
+          "line": 1180,
           "preview": "_play_camp_click()",
           "definition_candidate": false
         }
@@ -2022,7 +1336,7 @@
     "_select_tab": {
       "definition": {
         "file": "godot/scripts/Home.gd",
-        "line": 1078,
+        "line": 1082,
         "kind": "function",
         "language": "gdscript"
       },
@@ -2035,7 +1349,7 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1079,
+          "line": 1083,
           "preview": "func _select_tab(tab_id: String) -> void:",
           "definition_candidate": false
         }
@@ -2045,7 +1359,7 @@
     "_select_stage": {
       "definition": {
         "file": "godot/scripts/Home.gd",
-        "line": 1085,
+        "line": 1089,
         "kind": "function",
         "language": "gdscript"
       },
@@ -2058,7 +1372,7 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1086,
+          "line": 1090,
           "preview": "func _select_stage(stage_to_select: String) -> void:",
           "definition_candidate": false
         }
@@ -2068,7 +1382,7 @@
     "_choose_loadout": {
       "definition": {
         "file": "godot/scripts/Home.gd",
-        "line": 1104,
+        "line": 1108,
         "kind": "function",
         "language": "gdscript"
       },
@@ -2087,7 +1401,7 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1105,
+          "line": 1109,
           "preview": "func _choose_loadout(kind: String, item_id: String) -> void:",
           "definition_candidate": false
         }
@@ -2097,7 +1411,7 @@
     "_upgrade_selected": {
       "definition": {
         "file": "godot/scripts/Home.gd",
-        "line": 1128,
+        "line": 1132,
         "kind": "function",
         "language": "gdscript"
       },
@@ -2110,7 +1424,7 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1129,
+          "line": 1133,
           "preview": "func _upgrade_selected() -> void:",
           "definition_candidate": false
         }
@@ -2120,7 +1434,7 @@
     "_buy_workshop": {
       "definition": {
         "file": "godot/scripts/Home.gd",
-        "line": 1151,
+        "line": 1155,
         "kind": "function",
         "language": "gdscript"
       },
@@ -2133,7 +1447,7 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1152,
+          "line": 1156,
           "preview": "func _buy_workshop(id: String) -> void:",
           "definition_candidate": false
         }
@@ -2143,7 +1457,7 @@
     "_deploy": {
       "definition": {
         "file": "godot/scripts/Home.gd",
-        "line": 1169,
+        "line": 1173,
         "kind": "function",
         "language": "gdscript"
       },
@@ -2156,7 +1470,7 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1170,
+          "line": 1174,
           "preview": "func _deploy() -> void:",
           "definition_candidate": false
         }
@@ -2166,7 +1480,7 @@
     "_save_or_error": {
       "definition": {
         "file": "godot/scripts/Home.gd",
-        "line": 1179,
+        "line": 1183,
         "kind": "function",
         "language": "gdscript"
       },
@@ -2179,19 +1493,19 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1101,
+          "line": 1105,
           "preview": "if _save_or_error():",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1113,
+          "line": 1117,
           "preview": "if _save_or_error():",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1180,
+          "line": 1184,
           "preview": "func _save_or_error() -> bool:",
           "definition_candidate": false
         }
@@ -2201,7 +1515,7 @@
     "_make_card": {
       "definition": {
         "file": "godot/scripts/Home.gd",
-        "line": 1185,
+        "line": 1189,
         "kind": "function",
         "language": "gdscript"
       },
@@ -2232,7 +1546,7 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1186,
+          "line": 1190,
           "preview": "func _make_card(text: String, accent: Color, selected: bool, locked: bool, min_height := 84.0) -> Button:",
           "definition_candidate": false
         }
@@ -2242,20 +1556,20 @@
     "_style_card": {
       "definition": {
         "file": "godot/scripts/Home.gd",
-        "line": 1196,
+        "line": 1200,
         "kind": "function",
         "language": "gdscript"
       },
       "occurrences": [
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1194,
+          "line": 1198,
           "preview": "_style_card(button, accent, selected, locked)",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1197,
+          "line": 1201,
           "preview": "func _style_card(button: Button, accent: Color, selected: bool, locked: bool) -> void:",
           "definition_candidate": false
         }
@@ -2265,7 +1579,7 @@
     "_style_button": {
       "definition": {
         "file": "godot/scripts/Home.gd",
-        "line": 1228,
+        "line": 1232,
         "kind": "function",
         "language": "gdscript"
       },
@@ -2296,19 +1610,19 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1028,
+          "line": 1032,
           "preview": "_style_button(language_button, ACCENT_CYAN, 48.0, 15)",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1036,
+          "line": 1040,
           "preview": "_style_button(close_button, ACCENT_CYAN, 54.0, 18)",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1229,
+          "line": 1233,
           "preview": "func _style_button(button: Button, accent: Color, min_height: float, font_size: int) -> void:",
           "definition_candidate": false
         }
@@ -2318,7 +1632,7 @@
     "_style_primary_button": {
       "definition": {
         "file": "godot/scripts/Home.gd",
-        "line": 1259,
+        "line": 1263,
         "kind": "function",
         "language": "gdscript"
       },
@@ -2331,7 +1645,7 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1260,
+          "line": 1264,
           "preview": "func _style_primary_button(button: Button, accent: Color, min_height: float, font_size: int) -> void:",
           "definition_candidate": false
         }
@@ -2341,7 +1655,7 @@
     "_style_box": {
       "definition": {
         "file": "godot/scripts/Home.gd",
-        "line": 1294,
+        "line": 1298,
         "kind": "function",
         "language": "gdscript"
       },
@@ -2396,43 +1710,43 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 978,
+          "line": 981,
           "preview": "\"panel\", _style_box(Color(0.018, 0.028, 0.038, 0.99), Color(0.20, 0.78, 1.0, 0.72), 2, 12)",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1206,
+          "line": 1210,
           "preview": "var normal := _style_box(",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1233,
+          "line": 1237,
           "preview": "var normal := _style_box(",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1247,
+          "line": 1251,
           "preview": "var disabled := _style_box(",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1264,
+          "line": 1268,
           "preview": "var normal := _style_box(",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1282,
+          "line": 1286,
           "preview": "var disabled := _style_box(",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1295,
+          "line": 1299,
           "preview": "func _style_box(bg: Color, border: Color, border_width: int, radius: int) -> StyleBoxFlat:",
           "definition_candidate": false
         }
@@ -2442,7 +1756,7 @@
     "_time_text": {
       "definition": {
         "file": "godot/scripts/Home.gd",
-        "line": 1309,
+        "line": 1313,
         "kind": "function",
         "language": "gdscript"
       },
@@ -2467,1063 +1781,1947 @@
         },
         {
           "file": "godot/scripts/Home.gd",
-          "line": 1310,
+          "line": 1314,
           "preview": "func _time_text(seconds: float) -> String:",
           "definition_candidate": false
         }
       ],
       "occurrence_count": 4
     },
-    "DZHud": {
+    "DZLoadoutCatalog": {
       "definition": {
-        "file": "godot/scripts/Hud.gd",
+        "file": "godot/scripts/LoadoutCatalog.gd",
         "line": 1,
         "kind": "class",
         "language": "gdscript"
       },
       "occurrences": [
         {
-          "file": "godot/scripts/Hud.gd",
+          "file": "godot/scripts/Home.gd",
+          "line": 324,
+          "preview": "for raw_id in DZLoadoutCatalog.hero_ids():",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 326,
+          "preview": "var data := DZLoadoutCatalog.hero(hero_key)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 339,
+          "preview": "if hero_level >= DZLoadoutCatalog.MAX_LEVEL:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 360,
+          "preview": "for raw_id in DZLoadoutCatalog.weapon_ids():",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 362,
+          "preview": "var data := DZLoadoutCatalog.weapon(weapon_key)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 369,
+          "preview": "if weapon_level >= DZLoadoutCatalog.MAX_LEVEL:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 480,
+          "preview": "for hero_id in DZLoadoutCatalog.hero_ids():",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 481,
+          "preview": "var hero_data := DZLoadoutCatalog.hero(String(hero_id))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 507,
+          "preview": "for raw_weapon in DZLoadoutCatalog.weapon_ids():",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 509,
+          "preview": "var weapon_data := DZLoadoutCatalog.weapon(weapon_id)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 586,
+          "preview": "if level >= DZLoadoutCatalog.MAX_LEVEL:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 859,
+          "preview": "var hero := DZLoadoutCatalog.hero(String(profile.get(\"selected_hero\", \"rook\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 860,
+          "preview": "var weapon := DZLoadoutCatalog.weapon(String(profile.get(\"selected_weapon\", \"vanguard\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 876,
+          "preview": "var hero_mastery_suffix := \"  //  MASTERED\" if int(hero_levels.get(selected_hero_id, 0)) >= DZLoadoutCatalog.MAX_LEVEL else \"\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 877,
+          "preview": "var mastery_suffix := \"  //  MASTERED\" if int(weapon_levels.get(selected_weapon_id, 0)) >= DZLoadoutCatalog.MAX_LEVEL else \"\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 879,
+          "preview": "if int(hero_levels.get(selected_hero_id, 0)) >= DZLoadoutCatalog.MAX_LEVEL:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 1140,
+          "preview": "if int(levels.get(selected_id, 0)) >= DZLoadoutCatalog.MAX_LEVEL:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/LoadoutCatalog.gd",
           "line": 1,
-          "preview": "class_name DZHud",
+          "preview": "class_name DZLoadoutCatalog",
           "definition_candidate": true
         },
         {
           "file": "godot/scripts/Main.gd",
-          "line": 7,
-          "preview": "var hud: DZHud",
+          "line": 1125,
+          "preview": "var weapon := DZLoadoutCatalog.weapon(player.weapon_profile)",
           "definition_candidate": false
         },
         {
-          "file": "godot/scripts/Main.gd",
-          "line": 193,
-          "preview": "hud = DZHud.new()",
+          "file": "godot/scripts/MetaProgression.gd",
+          "line": 102,
+          "preview": "if is_hero and not DZLoadoutCatalog.has_hero(id):",
           "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 3
-    },
-    "pulse_damage_screen": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 104,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 105,
-          "preview": "func pulse_damage_screen() -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 988,
-          "preview": "hud.pulse_damage_screen()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/combat_danger_hud_test.gd",
-          "line": 21,
-          "preview": "hud.pulse_damage_screen()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/screen_space_fx_test.gd",
-          "line": 35,
-          "preview": "hud.pulse_damage_screen()",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 4
-    },
-    "pulse_directional_damage": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 120,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 121,
-          "preview": "func pulse_directional_damage(direction: Vector2) -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 980,
-          "preview": "hud.pulse_directional_damage(Vector2(delta.x, delta.z))",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 2
-    },
-    "set_health": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 124,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 125,
-          "preview": "func set_health(value: float, maximum: float) -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 213,
-          "preview": "hud.set_health(player.health, player.max_health)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 993,
-          "preview": "hud.set_health(current, maximum)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/combat_danger_hud_test.gd",
-          "line": 32,
-          "preview": "hud.set_health(30.0, 100.0)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/combat_danger_hud_test.gd",
-          "line": 42,
-          "preview": "hud.set_health(31.0, 100.0)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/hud_readability_hierarchy_test.gd",
-          "line": 38,
-          "preview": "hud.set_health(73.0, 100.0)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/hud_readability_hierarchy_test.gd",
-          "line": 96,
-          "preview": "hud.set_health(24.0, 100.0)",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 7
-    },
-    "set_progress": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 134,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 135,
-          "preview": "func set_progress(xp: int, next_xp: int, level: int, kills: int, elapsed: float, threats := 0) -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 214,
-          "preview": "hud.set_progress(xp, xp_next, level, kills, elapsed, get_tree().get_node_count_in_group(\"enemies\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 478,
-          "preview": "hud.set_progress(xp, xp_next, level, kills, elapsed, enemies.size())",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 677,
-          "preview": "hud.set_progress(xp, xp_next, level, kills, elapsed, get_tree().get_node_count_in_group(\"enemies\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/hud_readability_hierarchy_test.gd",
-          "line": 43,
-          "preview": "hud.set_progress(5, 10, 3, 12, 65.0, 7)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/upgrade_choice_render_test.gd",
-          "line": 25,
-          "preview": "scene.hud.set_progress(scene.xp, scene.xp_next, scene.level, scene.kills, scene.elapsed, get_nodes_in_group(\"enemies\").size())",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 6
-    },
-    "pulse_xp_collection": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 139,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 140,
-          "preview": "func pulse_xp_collection(amount: int) -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 864,
-          "preview": "hud.pulse_xp_collection(gained)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/hud_readability_hierarchy_test.gd",
-          "line": 54,
-          "preview": "hud.pulse_xp_collection(2)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/hud_readability_hierarchy_test.gd",
-          "line": 57,
-          "preview": "hud.pulse_xp_collection(8)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/hud_readability_hierarchy_test.gd",
-          "line": 60,
-          "preview": "hud.pulse_xp_collection(35)",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 5
-    },
-    "set_wave": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 161,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 162,
-          "preview": "func set_wave(text: String) -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 479,
-          "preview": "hud.set_wave(_wave_name())",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 678,
-          "preview": "hud.set_wave(_wave_name())",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 704,
-          "preview": "hud.set_wave(_wave_name())",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/hud_readability_hierarchy_test.gd",
-          "line": 84,
-          "preview": "hud.set_wave(\"CINDER SURGE\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/hud_readability_hierarchy_test.gd",
-          "line": 90,
-          "preview": "hud.set_wave(\"CINDER SURGE\")",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 6
-    },
-    "_pulse_wave_transition": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 170,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 169,
-          "preview": "_pulse_wave_transition(text)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 171,
-          "preview": "func _pulse_wave_transition(text: String) -> void:",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 2
-    },
-    "show_boss": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 186,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 187,
-          "preview": "func show_boss(name: String, maximum: float) -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 638,
-          "preview": "hud.show_boss(String(stage.get(\"boss_name\", \"REVENANT PRIME\")), enemy.max_health)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/boss_encounter_render_test.gd",
-          "line": 76,
-          "preview": "scene.hud.show_boss(\"REVENANT PRIME\", boss.max_health)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/boss_hud_identity_test.gd",
-          "line": 9,
-          "preview": "[\"func show_boss(\", \"Boss HUD show contract is missing\"],",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/boss_hud_identity_test.gd",
-          "line": 31,
-          "preview": "if not _require(main_source.contains(\"hud.show_boss(\"), \"Boss spawn does not reveal HUD\"):",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 5
-    },
-    "set_boss_health": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 201,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 202,
-          "preview": "func set_boss_health(value: float, maximum: float) -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 642,
-          "preview": "hud.set_boss_health(current, maximum)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/boss_encounter_render_test.gd",
-          "line": 77,
-          "preview": "scene.hud.set_boss_health(boss.health, boss.max_health)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/boss_hud_identity_test.gd",
-          "line": 10,
-          "preview": "[\"func set_boss_health(\", \"Boss HUD health update contract is missing\"],",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 4
-    },
-    "pulse_boss_phase": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 232,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 233,
-          "preview": "func pulse_boss_phase(phase: int) -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 651,
-          "preview": "hud.pulse_boss_phase(phase)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/boss_hud_identity_test.gd",
-          "line": 15,
-          "preview": "[\"func pulse_boss_phase(\", \"Boss phase transition pulse is missing\"],",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 3
-    },
-    "hide_boss": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 246,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 247,
-          "preview": "func hide_boss() -> void:",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 1
-    },
-    "set_offscreen_threat": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 251,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 252,
-          "preview": "func set_offscreen_threat(direction: Vector2, threat_kind: String, distance: float) -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 2087,
-          "preview": "hud.set_offscreen_threat(direction.normalized(), best.kind, best_distance)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/combat_danger_hud_test.gd",
-          "line": 48,
-          "preview": "hud.set_offscreen_threat(Vector2(-1.0, -1.0), \"boss\", 27.6)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/combat_danger_hud_test.gd",
-          "line": 58,
-          "preview": "hud.set_offscreen_threat(Vector2.ZERO, \"boss\", 10.0)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/hud_readability_hierarchy_test.gd",
-          "line": 106,
-          "preview": "hud.set_offscreen_threat(Vector2.RIGHT, \"boss\", 18.0)",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 5
-    },
-    "hide_offscreen_threat": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 259,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 254,
-          "preview": "hide_offscreen_threat()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 260,
-          "preview": "func hide_offscreen_threat() -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 2067,
-          "preview": "hud.hide_offscreen_threat()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 2075,
-          "preview": "hud.hide_offscreen_threat()",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 4
-    },
-    "_direction_arrow": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 262,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 256,
-          "preview": "var arrow := _direction_arrow(direction.normalized())",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 263,
-          "preview": "func _direction_arrow(direction: Vector2) -> String:",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 2
-    },
-    "show_touch_stick": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 276,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 277,
-          "preview": "func show_touch_stick(origin: Vector2) -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 294,
-          "preview": "show_touch_stick(origin)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 521,
-          "preview": "hud.show_touch_stick(touch_origin)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/first_playable_run_path_test.gd",
-          "line": 385,
-          "preview": "main.hud.show_touch_stick(Vector2(4.0, 716.0))",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 4
-    },
-    "update_touch_stick": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 289,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 290,
-          "preview": "func update_touch_stick(origin: Vector2, input_vector: Vector2) -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 537,
-          "preview": "hud.update_touch_stick(touch_origin, vector)",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 2
-    },
-    "hide_touch_stick": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 298,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 299,
-          "preview": "func hide_touch_stick() -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 526,
-          "preview": "hud.hide_touch_stick()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 887,
-          "preview": "hud.hide_touch_stick()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 1110,
-          "preview": "hud.hide_touch_stick()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 1162,
-          "preview": "hud.hide_touch_stick()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/first_playable_run_path_test.gd",
-          "line": 397,
-          "preview": "main.hud.hide_touch_stick()",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 6
-    },
-    "show_onboarding_hint": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 302,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 303,
-          "preview": "func show_onboarding_hint(text: String = \"\") -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 219,
-          "preview": "hud.show_onboarding_hint()",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 2
-    },
-    "show_tutorial_hint": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 308,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 309,
-          "preview": "func show_tutorial_hint(text: String, duration: float = 4.5) -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 217,
-          "preview": "hud.show_tutorial_hint(\"DRAG LEFT TO MOVE  \u2022  AUTO-FIRE LOCKS THE NEAREST THREAT  \u2022  DOUBLE-TAP DASH\", 6.0)",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 2
-    },
-    "hide_onboarding_hint": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 320,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 319,
-          "preview": "tutorial_hint_tween.tween_callback(hide_onboarding_hint)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 321,
-          "preview": "func hide_onboarding_hint() -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 566,
-          "preview": "hide_onboarding_hint()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 496,
-          "preview": "hud.hide_onboarding_hint()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/boss_encounter_render_test.gd",
-          "line": 17,
-          "preview": "scene.hud.hide_onboarding_hint()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/elemental_protocols_render_test.gd",
-          "line": 24,
-          "preview": "scene.hud.hide_onboarding_hint()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/pressure_frame_render_test.gd",
-          "line": 18,
-          "preview": "scene.hud.hide_onboarding_hint()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/rendered_frame_smoke_test.gd",
-          "line": 24,
-          "preview": "scene.hud.hide_onboarding_hint()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/upgrade_choice_render_test.gd",
-          "line": 17,
-          "preview": "scene.hud.hide_onboarding_hint()",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 9
-    },
-    "set_reduced_flashes": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 333,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 334,
-          "preview": "func set_reduced_flashes(enabled: bool) -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/LightingDirector.gd",
-          "line": 63,
-          "preview": "func set_reduced_flashes(enabled: bool) -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 1032,
-          "preview": "hud.set_reduced_flashes(reduced_flashes)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 1036,
-          "preview": "player.set_reduced_flashes(reduced_flashes)",
-          "definition_candidate": false
         },
         {
-          "file": "godot/scripts/Main.gd",
-          "line": 1074,
-          "preview": "hud.set_reduced_flashes(enabled)",
+          "file": "godot/scripts/MetaProgression.gd",
+          "line": 104,
+          "preview": "if not is_hero and not DZLoadoutCatalog.has_weapon(id):",
           "definition_candidate": false
         },
         {
-          "file": "godot/scripts/Main.gd",
-          "line": 1076,
-          "preview": "player.set_reduced_flashes(enabled)",
+          "file": "godot/scripts/MetaProgression.gd",
+          "line": 108,
+          "preview": "var data := DZLoadoutCatalog.hero(id) if is_hero else DZLoadoutCatalog.weapon(id)",
           "definition_candidate": false
         },
         {
-          "file": "godot/scripts/Main.gd",
-          "line": 1078,
-          "preview": "lighting.set_reduced_flashes(enabled)",
+          "file": "godot/scripts/MetaProgression.gd",
+          "line": 128,
+          "preview": "if level >= DZLoadoutCatalog.MAX_LEVEL:",
           "definition_candidate": false
         },
         {
-          "file": "godot/scripts/Main.gd",
-          "line": 1080,
-          "preview": "post_grade.set_reduced_flashes(enabled)",
+          "file": "godot/scripts/MilestoneCatalog.gd",
+          "line": 45,
+          "preview": "if int((raw as Dictionary)[key]) >= DZLoadoutCatalog.MAX_LEVEL:",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Player.gd",
-          "line": 368,
-          "preview": "func set_reduced_flashes(enabled: bool) -> void:",
+          "line": 589,
+          "preview": "var hero := DZLoadoutCatalog.hero(hero_choice)",
           "definition_candidate": false
         },
         {
-          "file": "godot/scripts/PostGrade.gd",
-          "line": 40,
-          "preview": "func set_reduced_flashes(enabled: bool) -> void:",
+          "file": "godot/scripts/Player.gd",
+          "line": 590,
+          "preview": "var weapon := DZLoadoutCatalog.weapon(weapon_choice)",
           "definition_candidate": false
         },
         {
-          "file": "godot/tests/muzzle_flare_3d_test.gd",
-          "line": 59,
-          "preview": "survivor.set_reduced_flashes(false)",
+          "file": "godot/scripts/Player.gd",
+          "line": 591,
+          "preview": "hero_id = hero_choice if DZLoadoutCatalog.has_hero(hero_choice) else \"rook\"",
           "definition_candidate": false
         },
         {
-          "file": "godot/tests/muzzle_flare_3d_test.gd",
-          "line": 66,
-          "preview": "survivor.set_reduced_flashes(true)",
+          "file": "godot/scripts/Player.gd",
+          "line": 631,
+          "preview": "if weapon_level >= DZLoadoutCatalog.MAX_LEVEL:",
           "definition_candidate": false
         },
         {
-          "file": "godot/tests/screen_space_fx_test.gd",
-          "line": 29,
-          "preview": "hud.set_reduced_flashes(true)",
+          "file": "godot/scripts/Player.gd",
+          "line": 647,
+          "preview": "if hero_level >= DZLoadoutCatalog.MAX_LEVEL and hero.has(\"mastery\"):",
           "definition_candidate": false
         },
         {
-          "file": "godot/tests/screen_space_fx_test.gd",
-          "line": 45,
-          "preview": "player.set_reduced_flashes(true)",
+          "file": "godot/scripts/SaveProfile.gd",
+          "line": 74,
+          "preview": "var heroes := _unlocked(raw.get(\"unlocked_heroes\", []), DZLoadoutCatalog.hero_ids(), [\"rook\"])",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/SaveProfile.gd",
+          "line": 79,
+          "preview": "var weapons := _unlocked(raw.get(\"unlocked_weapons\", []), DZLoadoutCatalog.weapon_ids(), [\"vanguard\"])",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/SaveProfile.gd",
+          "line": 132,
+          "preview": "result[id] = clampi(level, 0, DZLoadoutCatalog.MAX_LEVEL)",
           "definition_candidate": false
         }
       ],
-      "occurrence_count": 14
+      "occurrence_count": 32
     },
-    "show_upgrade": {
+    "DZLocale": {
       "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 338,
+        "file": "godot/scripts/Locale.gd",
+        "line": 1,
+        "kind": "class",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/DailyContract.gd",
+          "line": 75,
+          "preview": "var status := DZLocale.t(\"CLAIMED\") if bool(state.get(\"claimed\", false)) else DZLocale.t(\"ACTIVE\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/DailyContract.gd",
+          "line": 77,
+          "preview": "DZLocale.t(String(data[\"title\"])), DZLocale.t(String(data[\"detail\"])),",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 47,
+          "preview": "DZLocale.set_language(String(camp_settings.get(\"language\", \"en\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 50,
+          "preview": "DZLocale.set_language(String(camp_settings.get(\"language\", \"en\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 56,
+          "preview": "status_message = DZLocale.t(\"SAVE FAILED\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 128,
+          "preview": "kicker.text = DZLocale.t(\"FIELD CAMP // STANDING BY\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 155,
+          "preview": "settings_button.tooltip_text = DZLocale.t(\"SETTINGS\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 172,
+          "preview": "tab.text = DZLocale.t(String(entry[1]))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 215,
+          "preview": "briefing_kicker.text = DZLocale.t(\"DEPLOYMENT BRIEFING\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 246,
+          "preview": "upgrade_button.text = DZLocale.t(\"UPGRADE\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 253,
+          "preview": "deploy_button.text = DZLocale.t(\"DEPLOY\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 297,
+          "preview": "detail = DZLocale.t(\"LOCKED  \u00b7  CLEAR %s FIRST\") % String(previous_data[\"title\"])",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 391,
+          "preview": "title.text = DZLocale.t(\"FIELD WORKSHOP\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 396,
+          "preview": "subtitle.text = DZLocale.t(\"PERMANENT ACCOUNT UPGRADES // PURCHASED WITH SCRAP\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 424,
+          "preview": "title.text = DZLocale.t(\"EVOLUTION CODEX\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 429,
+          "preview": "subtitle.text = DZLocale.t(\"COMBINE TWO UPGRADE TYPES TO FORGE A LEGENDARY WEAPON PROTOCOL\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 475,
+          "preview": "hero_heading.text = DZLocale.t(\"HERO MASTERY CODEX\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 501,
+          "preview": "mastery_heading.text = DZLocale.t(\"WEAPON MASTERY CODEX\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 567,
+          "preview": "scrap_label.text = \"%s %d\" % [DZLocale.t(\"SCRAP\"), int(profile.get(\"scrap\", 0))]",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 587,
+          "preview": "upgrade_button.text = DZLocale.t(\"MASTERED\" if not is_hero else \"MAX LEVEL\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 590,
+          "preview": "upgrade_button.text = DZLocale.t(\"UPGRADE  \u00b7  %d SCRAP\") % DZMetaProgression.upgrade_cost(level)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 597,
+          "preview": "title.text = DZLocale.t(\"CAREER MILESTONES\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 602,
+          "preview": "subtitle.text = DZLocale.t(\"PERMANENT ACCOMPLISHMENTS // REWARDS GRANTED AUTOMATICALLY\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 624,
+          "preview": "status.text = DZLocale.t(\"SECURED\") if unlocked else DZLocale.t(\"LOCKED\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 631,
+          "preview": "text.text = \"%s  //  %s\" % [DZLocale.t(String(item[\"title\"])), DZLocale.t(String(item[\"detail\"]))]",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 887,
+          "preview": "briefing_body.text = DZLocale.t(\"BOSS  %s  //  ETA %s  //  +%d SCRAP\\nSECTOR TRAIT  %s\\nTHREAT CAP  %d  //  DIFFICULTY  x%.2f\\nLOADOUT  %s%s  //  %s%s%s%s\") % [",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 917,
+          "preview": "return DZLocale.t(\"SECTORS %d/%d  \u00b7  BEST CLEAR %s  \u00b7  TOTAL KILLS %d\") % [",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 949,
+          "preview": "DZLocale.set_language(next_lang)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 989,
+          "preview": "title.text = DZLocale.t(\"FIELD SETTINGS\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 1000,
+          "preview": "label.text = DZLocale.t(String(spec[1]))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 1022,
+          "preview": "toggle.text = DZLocale.t(String(spec[1]))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 1031,
+          "preview": "language_button.text = \"%s  //  %s\" % [DZLocale.t(\"LANGUAGE\"), \"FRAN\u00c7AIS\" if String(camp_settings.get(\"language\", \"en\")) == \"fr\" else \"ENGLISH\"]",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 1038,
+          "preview": "close_button.text = DZLocale.t(\"CLOSE\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 1122,
+          "preview": "status_message = DZLocale.t(\"NOT ENOUGH SCRAP\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 129,
+          "preview": "health_value_label.text = DZLocale.t(\"HP %d / %d\") % [int(round(value)), int(round(maximum))]",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 133,
+          "preview": "low_health_label.text = \"%s  \u2022  %d%%\" % [DZLocale.t(\"CRITICAL INTEGRITY\"), int(round(ratio * 100.0))]",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 138,
+          "preview": "status_label.text = DZLocale.t(\"LV %d   KILLS %d   THREATS %d   %02d:%02d\") % [level, kills, threats, int(elapsed) / 60, int(elapsed) % 60]",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 197,
+          "preview": "boss_phase_label.text = DZLocale.t(\"THREAT LOCK\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 218,
+          "preview": "boss_phase_label.text = DZLocale.t(\"PHASE III // EXECUTE\") if ratio <= 0.30 else (DZLocale.t(\"PHASE II // ENRAGED\") if ratio <= 0.65 else DZLocale.t(\"PHASE I // HUNT\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 354,
+          "preview": "upgrade_reroll_button.text = \"%s  //  %d %s\" % [DZLocale.t(\"REROLL\"), reroll_count, DZLocale.t(\"LEFT\")] if reroll_count > 0 else \"%s  //  %s\" % [DZLocale.t(\"REROLL\"), DZLocale.t(\"N",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 430,
+          "preview": "pause_abandon_button.text = DZLocale.t(\"ABANDON RUN\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 435,
+          "preview": "pause_abandon_button.text = DZLocale.t(\"TAP AGAIN TO ABANDON\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 517,
+          "preview": "pickup_toast_label.text = \"MEDKIT  +%d PV\" % healed if DZLocale.language == \"fr\" else \"MEDKIT  +%d HP\" % healed",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 555,
+          "preview": "wave_label.text = DZLocale.t(\"RUN TERMINATED\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 556,
+          "preview": "game_over_title.text = DZLocale.t(\"SIGNAL LOST\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 558,
+          "preview": "game_over_note.text = DZLocale.t(\"COMBAT LOG SEALED // REDEPLOY WHEN READY\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 569,
+          "preview": "game_over_summary.text = DZLocale.t(\"LEVEL %d   \u2022   KILLS %d   \u2022   %02d:%02d\") % [level, kills, minutes, seconds]",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 585,
+          "preview": "wave_label.text = DZLocale.t(\"SECTOR CLEARED\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 586,
+          "preview": "game_over_title.text = DZLocale.t(\"SECTOR CLEARED\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 588,
+          "preview": "game_over_note.text = \"BOSS NEUTRALIS\u00c9 // SECTEUR S\u00c9CURIS\u00c9\" if DZLocale.language == \"fr\" else \"BOSS NEUTRALIZED // SECTOR SECURED\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 756,
+          "preview": "onboarding_label.text = \"GLISSER \u00c0 GAUCHE POUR BOUGER   \u2022   TIR AUTOMATIQUE   \u2022   DOUBLE-TAP POUR DASH\" if DZLocale.language == \"fr\" else \"DRAG LEFT TO MOVE   \u2022   AUTO-FIRE ONLINE ",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 799,
+          "preview": "combat_link.text = DZLocale.t(\"SURVIVOR // COMBAT LINK\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 810,
+          "preview": "signal_label.text = DZLocale.t(\"ONLINE\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 1048,
+          "preview": "pause_title.text = DZLocale.t(\"SYSTEM PAUSED\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 1077,
+          "preview": "master_label.text = DZLocale.t(\"MASTER VOLUME\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 1091,
+          "preview": "sfx_label.text = DZLocale.t(\"SFX VOLUME\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 1105,
+          "preview": "music_label.text = DZLocale.t(\"MUSIC VOLUME\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 1125,
+          "preview": "comfort_label.text = DZLocale.t(\"COMFORT\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 1132,
+          "preview": "haptics_toggle.text = DZLocale.t(\"HAPTICS\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 1141,
+          "preview": "reduced_flashes_toggle.text = DZLocale.t(\"REDUCED FLASHES\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 1153,
+          "preview": "camera_shake_toggle.text = DZLocale.t(\"CAMERA SHAKE\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 1162,
+          "preview": "hit_stop_toggle.text = DZLocale.t(\"HIT STOP\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 1171,
+          "preview": "resume_button.text = DZLocale.t(\"RESUME\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 1179,
+          "preview": "pause_abandon_button.text = DZLocale.t(\"ABANDON RUN\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 1285,
+          "preview": "game_over_kicker.text = DZLocale.t(\"QUARANTINE LINK // OFFLINE\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 1335,
+          "preview": "restart_button.text = DZLocale.t(\"REDEPLOY\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 1358,
+          "preview": "camp_button.text = DZLocale.t(\"RETURN TO CAMP\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 1376,
+          "preview": "next_sector_button.text = DZLocale.t(\"DEPLOY NEXT\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 1543,
+          "preview": "title.text = DZLocale.t(\"SELECT COMBAT UPGRADE\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Hud.gd",
+          "line": 1551,
+          "preview": "subtitle.text = DZLocale.t(\"CHOOSE ONE // ADAPT THE BUILD\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/LoadoutCatalog.gd",
+          "line": 87,
+          "preview": "data[\"title\"] = DZLocale.t(String(data.get(\"title\", key)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/LoadoutCatalog.gd",
+          "line": 88,
+          "preview": "data[\"trait\"] = DZLocale.t(String(data.get(\"trait\", \"\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/LoadoutCatalog.gd",
+          "line": 92,
+          "preview": "m[\"title\"] = DZLocale.t(String(m.get(\"title\", \"\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/LoadoutCatalog.gd",
+          "line": 93,
+          "preview": "m[\"detail\"] = DZLocale.t(String(m.get(\"detail\", \"\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/LoadoutCatalog.gd",
+          "line": 100,
+          "preview": "data[\"title\"] = DZLocale.t(String(data.get(\"title\", key)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/LoadoutCatalog.gd",
+          "line": 101,
+          "preview": "data[\"affinity\"] = DZLocale.t(String(data.get(\"affinity\", \"\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/LoadoutCatalog.gd",
+          "line": 105,
+          "preview": "m[\"title\"] = DZLocale.t(String(m.get(\"title\", \"\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/LoadoutCatalog.gd",
+          "line": 106,
+          "preview": "m[\"detail\"] = DZLocale.t(String(m.get(\"detail\", \"\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Locale.gd",
+          "line": 1,
+          "preview": "class_name DZLocale",
+          "definition_candidate": true
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 145,
+          "preview": "DZLocale.set_language(String(DZGameSettings.load_settings(SETTINGS_PATH).get(\"language\", \"en\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1202,
+          "preview": "milestone_titles.append(DZLocale.t(String((milestone_entry as Dictionary).get(\"title\", \"\"))))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/MilestoneCatalog.gd",
+          "line": 25,
+          "preview": "out[\"title\"] = DZLocale.t(String(out.get(\"title\", \"\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/MilestoneCatalog.gd",
+          "line": 26,
+          "preview": "out[\"detail\"] = DZLocale.t(String(out.get(\"detail\", \"\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/StageCatalog.gd",
+          "line": 110,
+          "preview": "data[\"title\"] = DZLocale.t(String(data.get(\"title\", key)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/StageCatalog.gd",
+          "line": 111,
+          "preview": "data[\"boss_name\"] = DZLocale.t(String(data.get(\"boss_name\", \"\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/StageCatalog.gd",
+          "line": 112,
+          "preview": "data[\"trait\"] = DZLocale.t(String(data.get(\"trait\", \"\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/UpgradeCatalog.gd",
+          "line": 145,
+          "preview": "data[\"title\"] = DZLocale.t(String(data.get(\"title\", id)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/UpgradeCatalog.gd",
+          "line": 146,
+          "preview": "data[\"detail\"] = DZLocale.t(String(data.get(\"detail\", \"\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/UpgradeCatalog.gd",
+          "line": 147,
+          "preview": "data[\"family\"] = DZLocale.t(String(data.get(\"family\", \"\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/WorkshopCatalog.gd",
+          "line": 36,
+          "preview": "data[\"title\"] = DZLocale.t(String(data.get(\"title\", id)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/WorkshopCatalog.gd",
+          "line": 37,
+          "preview": "data[\"detail\"] = DZLocale.t(String(data.get(\"detail\", \"\")))",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 91
+    },
+    "_update_world_alert_lighting": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 314,
         "kind": "function",
         "language": "gdscript"
       },
       "occurrences": [
         {
-          "file": "godot/scripts/Hud.gd",
-          "line": 339,
-          "preview": "func show_upgrade(items: Array, rerolls_available: int = 0) -> void:",
+          "file": "godot/scripts/Main.gd",
+          "line": 213,
+          "preview": "_update_world_alert_lighting()",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Main.gd",
-          "line": 894,
-          "preview": "hud.show_upgrade(pending_upgrades, upgrade_rerolls)",
+          "line": 243,
+          "preview": "_update_world_alert_lighting()",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Main.gd",
-          "line": 931,
-          "preview": "hud.show_upgrade(pending_upgrades, upgrade_rerolls)",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 3
-    },
-    "hide_upgrade": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 377,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 378,
-          "preview": "func hide_upgrade() -> void:",
+          "line": 315,
+          "preview": "func _update_world_alert_lighting() -> void:",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Main.gd",
-          "line": 888,
-          "preview": "hud.hide_upgrade()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 924,
-          "preview": "hud.hide_upgrade()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 927,
-          "preview": "hud.hide_upgrade()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 942,
-          "preview": "hud.hide_upgrade()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/first_playable_run_path_test.gd",
-          "line": 617,
-          "preview": "main.hud.hide_upgrade()",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 6
-    },
-    "show_evolution_toast": {
-      "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 384,
-        "kind": "function",
-        "language": "gdscript"
-      },
-      "occurrences": [
-        {
-          "file": "godot/scripts/Hud.gd",
-          "line": 385,
-          "preview": "func show_evolution_toast(title: String, detail: String, prefix := \"EVOLUTION ONLINE\") -> void:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 834,
-          "preview": "hud.show_evolution_toast(\"FIELD CACHE\", detail, \"SUPPLY DROP\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 945,
-          "preview": "hud.show_evolution_toast(String(entry.get(\"title\", chosen_id)), String(entry.get(\"detail\", \"\")))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 953,
-          "preview": "hud.show_evolution_toast(",
+          "line": 1087,
+          "preview": "_update_world_alert_lighting()",
           "definition_candidate": false
         }
       ],
       "occurrence_count": 4
     },
-    "hide_evolution_toast": {
+    "_camera_smooth_vector": {
       "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 408,
+        "file": "godot/scripts/Main.gd",
+        "line": 351,
         "kind": "function",
         "language": "gdscript"
       },
       "occurrences": [
         {
-          "file": "godot/scripts/Hud.gd",
-          "line": 340,
-          "preview": "hide_evolution_toast()",
+          "file": "godot/scripts/Main.gd",
+          "line": 271,
+          "preview": "camera_look_ahead = _camera_smooth_vector(camera_look_ahead,",
           "definition_candidate": false
         },
         {
-          "file": "godot/scripts/Hud.gd",
-          "line": 409,
-          "preview": "func hide_evolution_toast() -> void:",
+          "file": "godot/scripts/Main.gd",
+          "line": 307,
+          "preview": "camera_focus_position = _camera_smooth_vector(camera_focus_position,",
           "definition_candidate": false
         },
         {
-          "file": "godot/scripts/Hud.gd",
-          "line": 554,
-          "preview": "hide_evolution_toast()",
+          "file": "godot/scripts/Main.gd",
+          "line": 352,
+          "preview": "func _camera_smooth_vector(previous: Vector3, desired: Vector3, delta: float, response: float) -> Vector3:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 70,
+          "preview": "var frame_smooth: Vector3 = main._camera_smooth_vector(focus_start, focus_target, 1.0 / 60.0, main.CAMERA_FOCUS_RESPONSE)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 71,
+          "preview": "var half_smooth: Vector3 = main._camera_smooth_vector(focus_start, focus_target, 1.0 / 120.0, main.CAMERA_FOCUS_RESPONSE)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 72,
+          "preview": "var double_half: Vector3 = main._camera_smooth_vector(half_smooth, focus_target, 1.0 / 120.0, main.CAMERA_FOCUS_RESPONSE)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 81,
+          "preview": "if main._camera_smooth_vector(focus_start, focus_target, 0.0, main.CAMERA_FOCUS_RESPONSE) != focus_start:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 85,
+          "preview": "var travel_focus: Vector3 = main._camera_smooth_vector(Vector3.ZERO, camera_look, 1.0 / 60.0, main.CAMERA_LOOK_AHEAD_RESPONSE)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 8
+    },
+    "_camera_motion_look_ahead": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 354,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 272,
+          "preview": "_camera_motion_look_ahead(player.velocity), delta, CAMERA_LOOK_AHEAD_RESPONSE)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 355,
+          "preview": "func _camera_motion_look_ahead(velocity: Vector3) -> Vector3:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 56,
+          "preview": "var camera_look: Vector3 = main._camera_motion_look_ahead(Vector3(8.0, 0.0, 0.0))",
           "definition_candidate": false
         }
       ],
       "occurrence_count": 3
     },
-    "show_pause_settings": {
+    "_record_debug_frame_interval_us": {
       "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 416,
+        "file": "godot/scripts/Main.gd",
+        "line": 361,
         "kind": "function",
         "language": "gdscript"
       },
       "occurrences": [
         {
-          "file": "godot/scripts/Hud.gd",
-          "line": 417,
-          "preview": "func show_pause_settings(build_summary: String = \"\") -> void:",
+          "file": "godot/scripts/Main.gd",
+          "line": 233,
+          "preview": "_record_debug_frame_interval_us(ticks_us - debug_frame_last_ticks_us)",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Main.gd",
-          "line": 1112,
-          "preview": "hud.show_pause_settings(_pause_build_summary())",
+          "line": 362,
+          "preview": "func _record_debug_frame_interval_us(interval_us: int) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 113,
+          "preview": "main._record_debug_frame_interval_us(16667)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 115,
+          "preview": "main._record_debug_frame_interval_us(46000)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 116,
+          "preview": "main._record_debug_frame_interval_us(750000)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 132,
+          "preview": "main._record_debug_frame_interval_us(16667)",
           "definition_candidate": false
         }
       ],
-      "occurrence_count": 2
+      "occurrence_count": 6
     },
-    "hide_pause_settings": {
+    "_debug_frame_pacing": {
       "definition": {
-        "file": "godot/scripts/Hud.gd",
-        "line": 422,
+        "file": "godot/scripts/Main.gd",
+        "line": 372,
         "kind": "function",
         "language": "gdscript"
       },
       "occurrences": [
         {
-          "file": "godot/scripts/Hud.gd",
-          "line": 423,
-          "preview": "func hide_pause_settings() -> void:",
+          "file": "godot/scripts/Main.gd",
+          "line": 373,
+          "preview": "func _debug_frame_pacing() -> Dictionary:",
           "definition_candidate": false
         },
         {
           "file": "godot/scripts/Main.gd",
-          "line": 1133,
-          "preview": "hud.hide_pause_settings()",
+          "line": 393,
+          "preview": "var pacing := _debug_frame_pacing()",
           "definition_candidate": false
         }
       ],
       "occurrence_count": 2
     },
-    "_reset_pause_abandon": {
+    "_performance_snapshot": {
       "definition": {
-        "file": "godot/scripts/Hud.gd",
+        "file": "godot/scripts/Main.gd",
+        "line": 391,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 392,
+          "preview": "func _performance_snapshot() -> Dictionary:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 409,
+          "preview": "var snapshot := _performance_snapshot()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 91,
+          "preview": "var perf_snapshot: Dictionary = main._performance_snapshot()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 117,
+          "preview": "var hitched_snapshot: Dictionary = main._performance_snapshot()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 133,
+          "preview": "var settled_snapshot: Dictionary = main._performance_snapshot()",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 5
+    },
+    "_emit_debug_perf_probe": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 407,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 238,
+          "preview": "_emit_debug_perf_probe()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 408,
+          "preview": "func _emit_debug_perf_probe() -> void:",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_physics_process": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
         "line": 426,
         "kind": "function",
         "language": "gdscript"
       },
       "occurrences": [
         {
-          "file": "godot/scripts/Hud.gd",
-          "line": 420,
-          "preview": "_reset_pause_abandon()",
+          "file": "godot/scripts/Enemy.gd",
+          "line": 210,
+          "preview": "func _physics_process(delta: float) -> void:",
           "definition_candidate": false
         },
         {
-          "file": "godot/scripts/Hud.gd",
-          "line": 424,
-          "preview": "_reset_pause_abandon()",
+          "file": "godot/scripts/EnemyProjectile.gd",
+          "line": 32,
+          "preview": "func _physics_process(delta: float) -> void:",
           "definition_candidate": false
         },
         {
-          "file": "godot/scripts/Hud.gd",
+          "file": "godot/scripts/Main.gd",
           "line": 427,
-          "preview": "func _reset_pause_abandon() -> void:",
+          "preview": "func _physics_process(delta: float) -> void:",
           "definition_candidate": false
         },
         {
-          "file": "godot/scripts/Hud.gd",
-          "line": 437,
-          "preview": "_reset_pause_abandon()",
+          "file": "godot/scripts/Player.gd",
+          "line": 126,
+          "preview": "func _physics_process(delta: float) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Projectile.gd",
+          "line": 253,
+          "preview": "func _physics_process(delta: float) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/attack_facing_lock_test.gd",
+          "line": 51,
+          "preview": "enemy._physics_process(0.10)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_gait_sync_test.gd",
+          "line": 89,
+          "preview": "enemy._physics_process(0.02)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 638,
+          "preview": "main._physics_process(0.016)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 732,
+          "preview": "main.player._physics_process(0.016)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 139,
+          "preview": "shot._physics_process(0.10)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 155,
+          "preview": "dodge_shot._physics_process(0.10)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/shock_expiry_recovery_test.gd",
+          "line": 18,
+          "preview": "# hidden move_and_slide errors when the test calls _physics_process().",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/shock_expiry_recovery_test.gd",
+          "line": 28,
+          "preview": "enemy._physics_process(0.016)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/shock_expiry_recovery_test.gd",
+          "line": 38,
+          "preview": "enemy._physics_process(0.016)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 14
+    },
+    "_try_player_dash": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 483,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 484,
+          "preview": "func _try_player_dash(input_hint: Vector2 = Vector2.ZERO) -> bool:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 506,
+          "preview": "if _try_player_dash():",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 515,
+          "preview": "_try_player_dash(last_touch_direction)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 3
+    },
+    "_dismiss_onboarding_hint": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 491,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 266,
+          "preview": "_dismiss_onboarding_hint()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 492,
+          "preview": "func _dismiss_onboarding_hint() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 535,
+          "preview": "_dismiss_onboarding_hint()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 895,
+          "preview": "_dismiss_onboarding_hint()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1117,
+          "preview": "_dismiss_onboarding_hint()",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 5
+    },
+    "_unhandled_input": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 499,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 500,
+          "preview": "func _unhandled_input(event: InputEvent) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 403,
+          "preview": "main._unhandled_input(touch_press)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 412,
+          "preview": "main._unhandled_input(micro_drag)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 430,
+          "preview": "main._unhandled_input(touch_drag)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 455,
+          "preview": "main._unhandled_input(touch_release)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 541,
+          "preview": "main._unhandled_input(upgrade_touch_press)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 546,
+          "preview": "main._unhandled_input(upgrade_touch_drag)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 724,
+          "preview": "main._unhandled_input(game_over_touch)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 8
+    },
+    "_touch_input_vector": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 540,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 532,
+          "preview": "var vector := _touch_input_vector(drag.position)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 541,
+          "preview": "func _touch_input_vector(current_position: Vector2) -> Vector2:",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_music_pressure_target_db": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 552,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 553,
+          "preview": "func _music_pressure_target_db() -> float:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 575,
+          "preview": "_music_pressure_target_db(),",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/combat_audio_feedback_test.gd",
+          "line": 99,
+          "preview": "assert(main_source.contains(\"_music_pressure_target_db\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 664,
+          "preview": "if not is_equal_approx(main._music_pressure_target_db(), main.MUSIC_PRESSURE_RELIEF_DB):",
           "definition_candidate": false
         }
       ],
       "occurrence_count": 4
+    },
+    "_update_music_pressure": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 569,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 445,
+          "preview": "_update_music_pressure(delta)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 570,
+          "preview": "func _update_music_pressure(delta: float) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 228,
+          "preview": "main._update_music_pressure(1.0)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 3
+    },
+    "_has_active_boss": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 583,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 320,
+          "preview": "if _has_active_boss():",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 343,
+          "preview": "lighting.update(elapsed, pressure, _has_active_boss(), boss_defeat_relief_left)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 446,
+          "preview": "if elapsed >= next_boss_time and _has_active_boss():",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 556,
+          "preview": "if _has_active_boss():",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 584,
+          "preview": "func _has_active_boss() -> bool:",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 5
+    },
+    "query_enemies_near": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 586,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 423,
+          "preview": "if scene != null and scene.has_method(\"query_enemies_near\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 424,
+          "preview": "return scene.query_enemies_near(global_position, radius)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 587,
+          "preview": "func query_enemies_near(position: Vector3, radius: float) -> Array:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 969,
+          "preview": "for node in query_enemies_near(at, 4.2):",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 711,
+          "preview": "if scene != null and scene.has_method(\"query_enemies_near\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 712,
+          "preview": "candidates = scene.query_enemies_near(global_position, TARGET_ACQUIRE_RADIUS)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Projectile.gd",
+          "line": 357,
+          "preview": "if scene != null and scene.has_method(\"query_enemies_near\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Projectile.gd",
+          "line": 358,
+          "preview": "return scene.query_enemies_near(position, range_radius)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 30,
+          "preview": "var allocated_nearby: Array = main.query_enemies_near(main.player.global_position, 30.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/player_targeting_stability_test.gd",
+          "line": 9,
+          "preview": "func query_enemies_near(_position: Vector3, radius: float) -> Array:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/spatial_hash_test.gd",
+          "line": 9,
+          "preview": "func query_enemies_near(_position: Vector3, _radius: float) -> Array:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/weapon_protocol_behavior_test.gd",
+          "line": 8,
+          "preview": "func query_enemies_near(_position: Vector3, radius: float) -> Array:",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 12
+    },
+    "query_enemies_near_into": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 589,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 419,
+          "preview": "if scene != null and scene.has_method(\"query_enemies_near_into\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 420,
+          "preview": "scene.query_enemies_near_into(global_position, radius, separation_candidates)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 590,
+          "preview": "func query_enemies_near_into(position: Vector3, radius: float, result: Array) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 29,
+          "preview": "main.query_enemies_near_into(main.player.global_position, 30.0, reusable_nearby)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 50,
+          "preview": "main.query_enemies_near_into(Vector3(999.0, 0.0, 999.0), 1.0, reusable_nearby)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 5
+    },
+    "_clamp_spawn_position": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 595,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 596,
+          "preview": "func _clamp_spawn_position(position: Vector3) -> Vector3:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 615,
+          "preview": "return _clamp_spawn_position(player.global_position + toward_center.normalized() * safe_radius)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 818,
+          "preview": "var at := _clamp_spawn_position(player.global_position + Vector3(cos(angle) * distance, 0.0, sin(angle) * distance))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 309,
+          "preview": "var clamped_spawn: Vector3 = main._clamp_spawn_position(Vector3(60.0, 0.0, -60.0))",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 4
+    },
+    "_spawn_position_around_player": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 602,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 603,
+          "preview": "func _spawn_position_around_player(radius: float) -> Vector3:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 624,
+          "preview": "var pos := _spawn_position_around_player(radius)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 317,
+          "preview": "var edge_spawn: Vector3 = main._spawn_position_around_player(18.0)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 3
+    },
+    "_spawn_enemy": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 616,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 225,
+          "preview": "_spawn_enemy(String(opening_kind))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 452,
+          "preview": "_spawn_enemy(String(stage[\"boss_kind\"]))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 473,
+          "preview": "_spawn_enemy()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 617,
+          "preview": "func _spawn_enemy(forced_kind: String = \"\") -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 698,
+          "preview": "_spawn_enemy(String(kind))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 723,
+          "preview": "_spawn_enemy(String(kind))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/boss_encounter_render_test.gd",
+          "line": 40,
+          "preview": "scene._spawn_enemy(\"boss\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/boss_encounter_render_test.gd",
+          "line": 41,
+          "preview": "scene._spawn_enemy(\"runner\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/boss_encounter_render_test.gd",
+          "line": 42,
+          "preview": "scene._spawn_enemy(\"elite\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 621,
+          "preview": "main._spawn_enemy(\"boss\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/pressure_frame_render_test.gd",
+          "line": 52,
+          "preview": "scene._spawn_enemy(kind)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 11
+    },
+    "_on_boss_health_changed": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 641,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 638,
+          "preview": "enemy.health_changed.connect(_on_boss_health_changed)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 642,
+          "preview": "func _on_boss_health_changed(current: float, maximum: float) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/boss_hud_identity_test.gd",
+          "line": 29,
+          "preview": "if not _require(main_source.contains(\"enemy.health_changed.connect(_on_boss_health_changed)\"), \"Boss health is not connected to HUD\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 649,
+          "preview": "main._on_boss_health_changed(0.0, 100.0)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 4
+    },
+    "_on_boss_phase_changed": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 647,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 639,
+          "preview": "enemy.boss_phase_changed.connect(_on_boss_phase_changed)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 648,
+          "preview": "func _on_boss_phase_changed(phase: int, at: Vector3) -> void:",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_begin_victory_beat": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 669,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 463,
+          "preview": "_begin_victory_beat()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 670,
+          "preview": "func _begin_victory_beat() -> void:",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_trigger_sector_surge": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 682,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 443,
+          "preview": "_trigger_sector_surge()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 683,
+          "preview": "func _trigger_sector_surge() -> void:",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_spawn_boss_phase_adds": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 708,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 668,
+          "preview": "_spawn_boss_phase_adds(phase)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 709,
+          "preview": "func _spawn_boss_phase_adds(phase: int) -> void:",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_on_enemy_impact": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 724,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 630,
+          "preview": "enemy.impact.connect(_on_enemy_impact)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 725,
+          "preview": "func _on_enemy_impact(at: Vector3, critical: bool, killed: bool, boss: bool) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 283,
+          "preview": "main._on_enemy_impact(Vector3.ZERO, true, true, false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 655,
+          "preview": "main._on_enemy_impact(Vector3.ZERO, false, true, true)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 4
+    },
+    "_sync_overdrive": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 739,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 258,
+          "preview": "_sync_overdrive()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 740,
+          "preview": "func _sync_overdrive() -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 768,
+          "preview": "_sync_overdrive()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 831,
+          "preview": "_sync_overdrive()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1159,
+          "preview": "_sync_overdrive()",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 5
+    },
+    "_spawn_kill_confirmation_fx": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 747,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 734,
+          "preview": "_spawn_kill_confirmation_fx(at, boss)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 748,
+          "preview": "func _spawn_kill_confirmation_fx(at: Vector3, boss: bool) -> void:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/combat_feel_test.gd",
+          "line": 31,
+          "preview": "_assert(main_source.contains(\"_spawn_kill_confirmation_fx\"),",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 3
+    },
+    "_on_enemy_died": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 755,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 629,
+          "preview": "enemy.died.connect(_on_enemy_died)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 756,
+          "preview": "func _on_enemy_died(xp_value: int, at: Vector3) -> void:",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_maybe_spawn_medkit": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 779,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 778,
+          "preview": "_maybe_spawn_medkit(xp_value, at)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 780,
+          "preview": "func _maybe_spawn_medkit(xp_value: int, at: Vector3) -> void:",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "_update_field_cache": {
+      "definition": {
+        "file": "godot/scripts/Main.gd",
+        "line": 795,
+        "kind": "function",
+        "language": "gdscript"
+      },
+      "occurrences": [
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 444,
+          "preview": "_update_field_cache(delta)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 796,
+          "preview": "func _update_field_cache(delta: float) -> void:",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 2
     }
   }
 }

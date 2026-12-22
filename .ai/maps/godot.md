@@ -74,6 +74,7 @@ scripts/
   SectorHazard.gd
   SpatialHash.gd
   StageCatalog.gd
+  TextScale.gd
   ThreatTierCatalog.gd
   UpgradeCatalog.gd
   VisualTheme.gd
@@ -1978,9 +1979,9 @@ static func record_run(profile: Dictionary, won: bool, run_stats: Dictionary, no
 
 static func describe(state: Dictionary) -> String:
     var data := for_day(String(state.get("day", day_key())))
-    var status := "CLAIMED" if bool(state.get("claimed", false)) else "ACTIVE"
+    var status := DZLocale.t("CLAIMED") if bool(state.get("claimed", false)) else DZLocale.t("ACTIVE")
     return "%s  //  %s  [%d/%d]  //  +%d SCRAP  //  %s" % [
-        String(data["title"]), String(data["detail"]),
+        DZLocale.t(String(data["title"])), DZLocale.t(String(data["detail"])),
         int(state.get("progress", 0)), int(data["goal"]),
         int(data["reward"]), status
     ]
@@ -3957,7 +3958,8 @@ const DEFAULTS := {
     "camera_shake_enabled": true,
     "hit_stop_enabled": true,
     "language": "en",
-    "colorblind_safe": false
+    "colorblind_safe": false,
+    "large_text": false
 }
 
 static func save(path: String, settings: Dictionary) -> Error:
@@ -3971,6 +3973,7 @@ static func save(path: String, settings: Dictionary) -> Error:
     config.set_value("comfort", "hit_stop_enabled", bool(settings.get("hit_stop_enabled", DEFAULTS["hit_stop_enabled"])))
     config.set_value("comfort", "language", "fr" if String(settings.get("language", DEFAULTS["language"])) == "fr" else "en")
     config.set_value("comfort", "colorblind_safe", bool(settings.get("colorblind_safe", DEFAULTS["colorblind_safe"])))
+    config.set_value("comfort", "large_text", bool(settings.get("large_text", DEFAULTS["large_text"])))
     return config.save(path)
 
 static func load_settings(path: String) -> Dictionary:
@@ -3987,6 +3990,7 @@ static func load_settings(path: String) -> Dictionary:
     result["hit_stop_enabled"] = bool(config.get_value("comfort", "hit_stop_enabled", DEFAULTS["hit_stop_enabled"]))
     result["language"] = "fr" if String(config.get_value("comfort", "language", DEFAULTS["language"])) == "fr" else "en"
     result["colorblind_safe"] = bool(config.get_value("comfort", "colorblind_safe", DEFAULTS["colorblind_safe"]))
+    result["large_text"] = bool(config.get_value("comfort", "large_text", DEFAULTS["large_text"]))
     return result
 ```
 
@@ -4328,7 +4332,7 @@ func _build_stage_cards() -> void:
         var detail := ""
         if not unlocked:
             var previous_data := DZStageCatalog.stage(String(ordered[index - 1]))
-            detail = "LOCKED  ·  CLEAR %s FIRST" % String(previous_data["title"])
+            detail = DZLocale.t("LOCKED  ·  CLEAR %s FIRST") % String(previous_data["title"])
         elif cleared.has(stage_key):
             var best_entry: Dictionary = best_runs.get(stage_key, {}) if best_runs.has(stage_key) else {}
             var best_time := float(best_entry.get("time_sec", 0.0)) if bool(best_entry.get("won", false)) else 0.0
@@ -4662,7 +4666,7 @@ func _build_milestone_cards() -> void:
         row.add_child(status)
         var text := Label.new()
         text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        text.text = "%s  //  %s" % [String(item["title"]), String(item["detail"])]
+        text.text = "%s  //  %s" % [DZLocale.t(String(item["title"])), DZLocale.t(String(item["detail"]))]
         text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         text.add_theme_font_size_override("font_size", 14)
         text.add_theme_color_override("font_color", Color(0.92, 0.95, 0.98) if unlocked else Color(0.68, 0.78, 0.86))
@@ -4987,6 +4991,9 @@ func _toggle_language() -> void:
 func _on_camp_setting_changed(value, key: String) -> void:
     camp_settings[key] = value
     DZGameSettings.save(camp_settings_path, camp_settings)
+    if key == "large_text":
+        get_tree().reload_current_scene()
+        return
     _apply_camp_audio_settings()
 
 func _build_settings_overlay() -> void:
@@ -5044,7 +5051,8 @@ func _build_settings_overlay() -> void:
     for spec in [
         ["haptics_enabled", "HAPTICS"], ["reduced_flashes", "REDUCED FLASHES"],
         ["camera_shake_enabled", "CAMERA SHAKE"], ["hit_stop_enabled", "HIT STOP"],
-        ["colorblind_safe", "COLORBLIND MODE"]
+        ["colorblind_safe", "COLORBLIND MODE"],
+        ["large_text", "LARGE TEXT"]
     ]:
         var key := String(spec[0])
         var toggle := CheckButton.new()
@@ -7661,11 +7669,29 @@ static func has_weapon(id: String) -> bool:
 
 static func hero(id: String) -> Dictionary:
     var key := id if HEROES.has(id) else "rook"
-    return (HEROES[key] as Dictionary).duplicate(true)
+    var data: Dictionary = (HEROES[key] as Dictionary).duplicate(true)
+    data["title"] = DZLocale.t(String(data.get("title", key)))
+    data["trait"] = DZLocale.t(String(data.get("trait", "")))
+    var mastery: Dictionary = data.get("mastery", {}) if data.get("mastery", {}) is Dictionary else {}
+    if not mastery.is_empty():
+        var m: Dictionary = mastery.duplicate(true)
+        m["title"] = DZLocale.t(String(m.get("title", "")))
+        m["detail"] = DZLocale.t(String(m.get("detail", "")))
+        data["mastery"] = m
+    return data
 
 static func weapon(id: String) -> Dictionary:
     var key := id if WEAPONS.has(id) else "vanguard"
-    return (WEAPONS[key] as Dictionary).duplicate(true)
+    var data: Dictionary = (WEAPONS[key] as Dictionary).duplicate(true)
+    data["title"] = DZLocale.t(String(data.get("title", key)))
+    data["affinity"] = DZLocale.t(String(data.get("affinity", "")))
+    var mastery: Dictionary = data.get("mastery", {}) if data.get("mastery", {}) is Dictionary else {}
+    if not mastery.is_empty():
+        var m: Dictionary = mastery.duplicate(true)
+        m["title"] = DZLocale.t(String(m.get("title", "")))
+        m["detail"] = DZLocale.t(String(m.get("detail", "")))
+        data["mastery"] = m
+    return data
 ```
 
 ## File: scripts/Locale.gd
@@ -7714,6 +7740,7 @@ const FR := {
     "CAMERA SHAKE": "TREMBLEMENT CAMÉRA",
     "HIT STOP": "ARRÊT SUR IMPACT",
     "COLORBLIND MODE": "MODE DALTONIEN",
+    "LARGE TEXT": "TEXTE AGRANDI",
     "CLOSE": "FERMER",
     "LANGUAGE": "LANGUE",
     "ENGLISH": "ÉCRAN ANGLAIS",
@@ -7758,13 +7785,145 @@ const FR := {
     "SAVE FAILED": "ÉCHEC SAUVEGARDE"
 }
 
+const FR_CATALOG := {
+	"QUARANTINE YARD": "COUR DE QUARANTAINE",
+	"CINDER FOUNDRY": "FONDERIE DE BRAISE",
+	"REACTOR CORE": "CŒUR DU RÉACTEUR",
+	"DROWNED RELAY": "RELAIS NOYÉ",
+	"BALANCED HORDE": "HORDE ÉQUILIBRÉE",
+	"HEAVY RUSHER SURGE": "VAGUE DE CHARGES LOURDES",
+	"TOXIC REGENERATORS": "RÉGÉNÉRATEURS TOXIQUES",
+	"ELITE WARBANDS": "BANDES D'ÉLITE",
+	"FORGE TYRANT": "TYRAN DE LA FORGE",
+	"ZERO CORE": "NOYAU ZÉRO",
+	"ABYSSAL WARDEN": "GARDIEN ABYSSAL",
+	"FIELD COMMAND": "COMMANDEMENT TERRAIN",
+	"OVERCLOCKED TRIGGER": "DÉTENTE SURCHARGÉE",
+	"SIEGE PLATFORM": "PLATEFORME DE SIÈGE",
+	"PHANTOM STEP": "PAS FANTÔME",
+	"+10% fire rate, +20 max health": "+10 % cadence, +20 PV max",
+	"+8% fire rate, +12% projectile speed": "+8 % cadence, +12 % vitesse projectile",
+	"+14% damage, +15 max health": "+14 % dégâts, +15 PV max",
+	"Dash cooldown -25%, move speed +8%": "Recharge dash -25 %, vitesse +8 %",
+	"FIELD STANDARD": "STANDARD TERRAIN",
+	"FAST TRIGGER // +6% FIRE RATE": "DÉTENTE RAPIDE // +6 % CADENCE",
+	"HEAVY ROUNDS // +12% DAMAGE": "BALLES LOURDES // +12 % DÉGÂTS",
+	"QUICK DRAW // +10% FIRE RATE": "DÉGAIN RAPIDE // +10 % CADENCE",
+	"Scatter": "DISPERSION",
+	"VANGUARD APEX": "AVANT-GARDE SUPRÊME",
+	"SCATTER STORM": "TEMPÊTE DE DISPERSION",
+	"RAIL LANCE": "LANCE RAIL",
+	"INFERNO CORE": "CŒUR INFERNO",
+	"CRYO SHATTER": "BRIS CRYO",
+	"ARC TEMPEST": "TEMPÊTE D'ARC",
+	"OFFENSE": "ATTAQUE",
+	"BARRAGE": "BARRAGE",
+	"PRECISION": "PRÉCISION",
+	"ELEMENTAL": "ÉLÉMENTAIRE",
+	"SURVIVAL": "SURVIE",
+	"MOBILITY": "MOBILITÉ",
+	"UTILITY": "UTILITAIRE",
+	"EVOLUTION": "ÉVOLUTION",
+	"Piercing shots +1": "Tirs perforants +1",
+	"One extra pellet": "Un projectile supplémentaire",
+	"Pierce +1, projectile speed +10%": "Perforation +1, vitesse projectile +10 %",
+	"Burn +8%, blast radius +30 cm": "Brûlure +8 %, rayon d'explosion +30 cm",
+	"Slow +8%, freeze +0.4 s": "Ralentissement +8 %, gel +0,4 s",
+	"Chain +1, damage +8%": "Chaîne +1, dégâts +8 %",
+	"HEAVY ROUNDS": "BALLES LOURDES",
+	"RAPID FIRE": "TIR RAPIDE",
+	"SPLIT BARREL": "CANON DOUBLE",
+	"AP ROUNDS": "BALLES PERFORANTES",
+	"INCENDIARY": "INCENDIAIRE",
+	"CRYO COATING": "REVÊTEMENT CRYO",
+	"ARC CONDUIT": "CONDUIT ARC",
+	"FRAG ROUNDS": "BALLES À FRAGMENTATION",
+	"WEAK POINT": "POINT FAIBLE",
+	"GIANT SLAYER": "TUEUR DE GÉANTS",
+	"PLATE CARRIER": "PORTE-PLAQUE",
+	"LIGHT BOOTS": "BOTTES LÉGÈRES",
+	"HARDENED PLATING": "BLINDAGE DURCI",
+	"NANO REPAIR": "NANO-RÉPARATION",
+	"DATA FILTER": "FILTRE DE DONNÉES",
+	"SALVAGE MAGNET": "AIMANT DE RÉCUPÉRATION",
+	"SERVO SPRINT": "SPRINT SERVO",
+	"SALVAGE SIPHON": "SIPHON DE RÉCUPÉRATION",
+	"TRAUMA KIT": "TROUSSE DE TRAUMA",
+	"SHOCKWAVE DRIVE": "MOTEUR À ONDE DE CHOC",
+	"SECOND WIND": "SECOND SOUFFLE",
+	"CYCLONE BREACH": "BRÈCHE CYCLONE",
+	"ABSOLUTE ZERO": "ZÉRO ABSOLU",
+	"ARC BREAKER": "BRISEUR D'ARC",
+	"Damage +18%": "Dégâts +18 %",
+	"Fire rate +12%": "Cadence +12 %",
+	"+1 projectile": "+1 projectile",
+	"+1 pierced enemy": "+1 ennemi perforé",
+	"Hits burn for 12% damage/s": "Les tirs brûlent 12 % des dégâts/s",
+	"Hits slow enemies": "Les tirs ralentissent les ennemis",
+	"+1 chained target": "+1 cible en chaîne",
+	"Hits deal 20% splash damage": "Les tirs infligent 20 % de dégâts de zone",
+	"+6% critical chance": "+6 % chances de critique",
+	"+20% damage to elites and bosses": "+20 % dégâts aux élites et boss",
+	"+25 max HP and heal 25": "+25 PV max et soigne 25",
+	"+8% move speed": "+8 % vitesse de déplacement",
+	"Take 8% less damage": "Subir 8 % de dégâts en moins",
+	"Regenerate 1.5 HP/s": "Régénération 1,5 PV/s",
+	"XP gain +15%": "Gain d'XP +15 %",
+	"Pickup range +25%": "Portée de ramassage +25 %",
+	"Dash cooldown -15%": "Recharge dash -15 %",
+	"Heal 1 HP per kill": "Soigne 1 PV par ennemi tué",
+	"Medkits heal +30%": "Soins des trousses +30 %",
+	"Dash ends in a stunning blast": "Le dash finit par une explosion étourdissante",
+	"Survive one lethal hit: restore 38% HP and stun enemies nearby": "Survit à un coup létal : restaure 38 % des PV et étourdit les ennemis proches",
+	"EVOLUTION // AP Rounds + Split Barrel maxed: +2 pierce, +30% damage, +15% projectile speed": "ÉVOLUTION // Balles perforantes + Canon double maxés : +2 perforation, +30 % dégâts, +15 % vitesse projectile",
+	"EVOLUTION // Incendiary + Cryo maxed: burning frost bursts, stronger slow and splash": "ÉVOLUTION // Incendiaire + Cryo maxés : rafales de givre brûlant, ralentissement et zone renforcés",
+	"EVOLUTION // Shockwave Drive + Servo Sprint maxed: dash blast hits harder and recharges faster": "ÉVOLUTION // Moteur à onde de choc + Sprint servo maxés : explosion de dash plus forte et recharge plus rapide",
+	"BULWARK PLATING": "BLINDAGE RENFORCÉ",
+	"MATCH-GRADE BALLISTICS": "BALISTIQUE HAUT DE GAMME",
+	"SALVAGE PROTOCOL": "PROTOCOLE DE RÉCUPÉRATION",
+	"+8 max health per rank": "+8 PV max par rang",
+	"+4% weapon damage per rank": "+4 % dégâts d'arme par rang",
+	"+10% scrap earned per rank": "+10 % ferraille gagnée par rang",
+	"SECTOR SWEEP": "BALAYAGE DE SECTEUR",
+	"HORDE CONTROL": "CONTRÔLE DE LA HORDE",
+	"FIELD PROMOTION": "PROMOTION TERRAIN",
+	"CONTAINMENT PROOF": "PREUVE DE CONFINEMENT",
+	"Clear any sector": "Nettoyer n'importe quel secteur",
+	"Eliminate 60 enemies in one run": "Éliminer 60 ennemis en une run",
+	"Reach level 8 in one run": "Atteindre le niveau 8 en une run",
+	"Defeat a sector boss": "Vaincre le boss d'un secteur",
+	"ACTIVE": "ACTIF",
+	"CLAIMED": "RÉCLAMÉ",
+	"FIRST CONTACT": "PREMIER CONTACT",
+	"CONTAINMENT LINE": "LIGNE DE CONFINEMENT",
+	"APEX SURVIVOR": "SURVIVANT SUPRÊME",
+	"FORGE MASTER": "MAÎTRE DE LA FORGE",
+	"PERFECT SWEEP": "BALAYAGE PARFAIT",
+	"FIELD ENGINEER": "INGÉNIEUR DE TERRAIN",
+	"Clear two sectors": "Nettoyer deux secteurs",
+	"Clear all four sectors": "Nettoyer les quatre secteurs",
+	"Reach hero level 5": "Atteindre le niveau 5 avec un héros",
+	"Reach weapon level 5": "Atteindre le niveau 5 avec une arme",
+	"Earn an S rank clear": "Obtenir un rang S",
+	"Reach workshop rank 2": "Atteindre le rang 2 à l'atelier",
+	"SELECTED": "SÉLECTIONNÉ",
+	"UNLOCKED": "DÉBLOQUÉ",
+	"CLEARED": "NETTOYÉ",
+	"CLEAR": "NETTOYÉ",
+	"RUN": "RUN",
+	"BOSS ETA": "BOSS DANS",
+	"LOCKED  ·  CLEAR %s FIRST": "VERROUILLÉ  ·  NETTOYER %s D'ABORD",
+	"UNLOCK %d SCRAP": "DÉBLOQUER %d FERRAILLE",
+	"BOSS NEUTRALIZED // SECTOR SECURED": "BOSS NEUTRALISÉ // SECTEUR SÉCURISÉ",
+}
+
 static func set_language(value: String) -> void:
     language = "fr" if value == "fr" else "en"
 
 static func t(text: String) -> String:
     if language != "fr":
         return text
-    return String(FR.get(text, text))
+    return String(FR_CATALOG.get(text, FR.get(text, text)))
 ```
 
 ## File: scripts/Main.gd
@@ -7801,6 +7960,8 @@ var pending_upgrades: Array = []
 var upgrade_rerolls := 1
 var tutorial_seen := false
 var colorblind_safe := false
+var large_text := false
+var _large_text_applied := false
 var touch_id := -1
 var touch_origin := Vector2.ZERO
 var last_touch_direction := Vector2.ZERO
@@ -8792,10 +8953,14 @@ func _load_audio_settings(path := SETTINGS_PATH) -> void:
     camera_shake_enabled = bool(settings.get("camera_shake_enabled", true))
     hit_stop_enabled = bool(settings.get("hit_stop_enabled", true))
     colorblind_safe = bool(settings.get("colorblind_safe", false))
+    large_text = bool(settings.get("large_text", false))
     if post_grade != null:
         post_grade.set_colorblind_safe(colorblind_safe)
     if hud != null:
         hud.set_colorblind_safe(colorblind_safe)
+        if large_text and not _large_text_applied:
+            _large_text_applied = true
+            DZTextScale.apply(hud, true)
         hud.master_volume.set_value_no_signal(master)
         hud.sfx_volume.set_value_no_signal(sfx)
         hud.music_volume.set_value_no_signal(music)
@@ -8964,7 +9129,7 @@ func _finish_run(won: bool) -> void:
             var milestone_titles: Array = []
             for milestone_entry in unlocked_milestones:
                 if milestone_entry is Dictionary:
-                    milestone_titles.append(String((milestone_entry as Dictionary).get("title", "")))
+                    milestone_titles.append(DZLocale.t(String((milestone_entry as Dictionary).get("title", ""))))
             var milestone_line := "CAREER MILESTONE  //  %s" % " · ".join(milestone_titles)
             extra_unlock_line = milestone_line if extra_unlock_line.is_empty() else extra_unlock_line + "\n" + milestone_line
         stored["tutorial_seen"] = true
@@ -10237,7 +10402,10 @@ static func entry(id: String) -> Dictionary:
     for raw in MILESTONES:
         var item := raw as Dictionary
         if String(item["id"]) == id:
-            return item.duplicate(true)
+            var out: Dictionary = item.duplicate(true)
+            out["title"] = DZLocale.t(String(out.get("title", "")))
+            out["detail"] = DZLocale.t(String(out.get("detail", "")))
+            return out
     return {}
 
 static func sanitize(raw) -> Array:
@@ -13180,7 +13348,11 @@ static func has_stage(stage_id: String) -> bool:
 
 static func stage(stage_id: String) -> Dictionary:
     var key := stage_id if STAGES.has(stage_id) else ORDER[0]
-    return (STAGES[key] as Dictionary).duplicate(true)
+    var data: Dictionary = (STAGES[key] as Dictionary).duplicate(true)
+    data["title"] = DZLocale.t(String(data.get("title", key)))
+    data["boss_name"] = DZLocale.t(String(data.get("boss_name", "")))
+    data["trait"] = DZLocale.t(String(data.get("trait", "")))
+    return data
 
 static func first_id() -> String:
     return ORDER[0]
@@ -13213,6 +13385,26 @@ static func rank_color(rank: String) -> Color:
         "S": return Color(1.0, 0.82, 0.28)
         "A": return Color(0.36, 0.94, 0.72)
         _: return Color(0.62, 0.78, 0.88)
+```
+
+## File: scripts/TextScale.gd
+```
+class_name DZTextScale
+extends RefCounted
+
+static func apply(root: Node, enabled: bool) -> void:
+    if not enabled or root == null:
+        return
+    _walk(root)
+
+static func _walk(node: Node) -> void:
+    if node is Label or node is Button:
+        var control := node as Control
+        var current := control.get_theme_font_size("font_size")
+        if current > 0 and current < 48:
+            control.add_theme_font_size_override("font_size", int(round(float(current) * 1.14)))
+    for child in node.get_children():
+        _walk(child)
 ```
 
 ## File: scripts/ThreatTierCatalog.gd
@@ -13404,6 +13596,9 @@ static func presentation(id: String, affinity: String) -> Dictionary:
     data["id"] = id
     data["boosted"] = String(data["family"]) == affinity and affinity != ""
     data["evolution"] = is_evolution(id)
+    data["title"] = DZLocale.t(String(data.get("title", id)))
+    data["detail"] = DZLocale.t(String(data.get("detail", "")))
+    data["family"] = DZLocale.t(String(data.get("family", "")))
     return data
 
 static func is_evolution(id: String) -> bool:
@@ -13674,7 +13869,10 @@ static func has_upgrade(id: String) -> bool:
     return UPGRADES.has(id)
 
 static func entry(id: String) -> Dictionary:
-    return (UPGRADES.get(id, {}) as Dictionary).duplicate(true)
+    var data: Dictionary = (UPGRADES.get(id, {}) as Dictionary).duplicate(true)
+    data["title"] = DZLocale.t(String(data.get("title", id)))
+    data["detail"] = DZLocale.t(String(data.get("detail", "")))
+    return data
 
 static func cost(rank: int) -> int:
     return BASE_COST * (clampi(rank, 0, MAX_RANK) + 1)

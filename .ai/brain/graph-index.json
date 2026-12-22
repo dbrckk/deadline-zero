@@ -1112,6 +1112,7 @@
         "godot/scripts/Hud.gd",
         "godot/scripts/ImpactFx.gd",
         "godot/scripts/LoadoutCatalog.gd",
+        "godot/scripts/Locale.gd",
         "godot/scripts/Main.gd",
         "godot/scripts/Player.gd",
         "godot/scripts/UpgradeCatalog.gd",
@@ -1130,7 +1131,7 @@
         "tools/android/test_build_runtime_release_evidence.py",
         "tools/perf/test_compare_android_benchmark.py"
       ],
-      "in_degree": 41,
+      "in_degree": 42,
       "out_degree": 5,
       "path": "core/src/main/java/com/deadlinezero/game/entities/Projectile.java"
     },
@@ -1329,6 +1330,7 @@
         "godot/scripts/SectorHazard.gd",
         "godot/scripts/SpatialHash.gd",
         "godot/scripts/StageCatalog.gd",
+        "godot/scripts/TextScale.gd",
         "godot/scripts/ThreatTierCatalog.gd",
         "godot/scripts/UpgradeCatalog.gd",
         "godot/scripts/VisualTheme.gd",
@@ -1336,7 +1338,7 @@
       ],
       "dependents": [],
       "in_degree": 0,
-      "out_degree": 40,
+      "out_degree": 41,
       "path": "godot/scripts/Main.gd"
     },
     {
@@ -2001,6 +2003,39 @@
     },
     {
       "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/combat/WeaponCatalog.java",
+        "core/src/main/java/com/deadlinezero/game/combat/WeaponDefinition.java",
+        "core/src/main/java/com/deadlinezero/game/meta/RunRewardCalculator.java",
+        "core/src/main/java/com/deadlinezero/game/meta/WeaponProgression.java",
+        "core/src/main/java/com/deadlinezero/game/visual/EnvironmentBiomeRules.java"
+      ],
+      "dependents": [
+        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java",
+        "core/src/main/java/com/deadlinezero/game/ai/RevenantBossProfile.java",
+        "core/src/main/java/com/deadlinezero/game/meta/MasteryRunNotice.java",
+        "core/src/main/java/com/deadlinezero/game/meta/PlayerProfile.java",
+        "core/src/main/java/com/deadlinezero/game/meta/RunSettlement.java",
+        "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+        "core/src/test/java/com/deadlinezero/game/entities/EnemySpecialistTest.java",
+        "core/src/test/java/com/deadlinezero/game/meta/MasteryEconomyGuardrailTest.java",
+        "core/src/test/java/com/deadlinezero/game/meta/MasteryProgressTest.java",
+        "core/src/test/java/com/deadlinezero/game/meta/MasteryRunNoticeTest.java",
+        "godot/scripts/CombatAudio.gd",
+        "godot/scripts/Hud.gd",
+        "godot/scripts/Locale.gd",
+        "godot/scripts/UpgradeCatalog.gd",
+        "godot/tests/attack_telegraph_escalation_test.gd",
+        "godot/tests/boss_phase_runtime_test.gd",
+        "godot/tests/player_targeting_stability_test.gd",
+        "tools/audio/generate_deadline_zero_audio.py",
+        "tools/audio/render_soundfont_stems.py"
+      ],
+      "in_degree": 19,
+      "out_degree": 5,
+      "path": "core/src/main/java/com/deadlinezero/game/meta/MasteryProgress.java"
+    },
+    {
+      "dependencies": [
         "android/src/main/java/com/deadlinezero/game/android/AndroidAdsService.java",
         "android/src/main/java/com/deadlinezero/game/android/AndroidBillingService.java",
         "android/src/main/java/com/deadlinezero/game/android/AndroidConsentManager.java",
@@ -2257,38 +2292,6 @@
       "in_degree": 20,
       "out_degree": 3,
       "path": "core/src/main/java/com/deadlinezero/game/meta/ProfileSchema.java"
-    },
-    {
-      "dependencies": [
-        "core/src/main/java/com/deadlinezero/game/combat/WeaponCatalog.java",
-        "core/src/main/java/com/deadlinezero/game/combat/WeaponDefinition.java",
-        "core/src/main/java/com/deadlinezero/game/meta/RunRewardCalculator.java",
-        "core/src/main/java/com/deadlinezero/game/meta/WeaponProgression.java",
-        "core/src/main/java/com/deadlinezero/game/visual/EnvironmentBiomeRules.java"
-      ],
-      "dependents": [
-        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java",
-        "core/src/main/java/com/deadlinezero/game/ai/RevenantBossProfile.java",
-        "core/src/main/java/com/deadlinezero/game/meta/MasteryRunNotice.java",
-        "core/src/main/java/com/deadlinezero/game/meta/PlayerProfile.java",
-        "core/src/main/java/com/deadlinezero/game/meta/RunSettlement.java",
-        "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
-        "core/src/test/java/com/deadlinezero/game/entities/EnemySpecialistTest.java",
-        "core/src/test/java/com/deadlinezero/game/meta/MasteryEconomyGuardrailTest.java",
-        "core/src/test/java/com/deadlinezero/game/meta/MasteryProgressTest.java",
-        "core/src/test/java/com/deadlinezero/game/meta/MasteryRunNoticeTest.java",
-        "godot/scripts/CombatAudio.gd",
-        "godot/scripts/Hud.gd",
-        "godot/scripts/UpgradeCatalog.gd",
-        "godot/tests/attack_telegraph_escalation_test.gd",
-        "godot/tests/boss_phase_runtime_test.gd",
-        "godot/tests/player_targeting_stability_test.gd",
-        "tools/audio/generate_deadline_zero_audio.py",
-        "tools/audio/render_soundfont_stems.py"
-      ],
-      "in_degree": 18,
-      "out_degree": 5,
-      "path": "core/src/main/java/com/deadlinezero/game/meta/MasteryProgress.java"
     },
     {
       "dependencies": [
@@ -2823,8 +2826,8 @@
       "path": "core/src/main/java/com/deadlinezero/game/visual/WorldFxRenderer.java"
     }
   ],
-  "edge_count": 2961,
+  "edge_count": 2970,
   "generated_by": "dbrckk/repo-brain-v7-graph",
-  "node_count": 567,
+  "node_count": 568,
   "schema_version": 1
 }

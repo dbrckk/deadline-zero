@@ -1,19 +1,16 @@
 # Change impact
 
-Base: 14655684db80cce4807cb4eba5ec7be8f19563f0
-Head: 354e24c500ca748584751115da2345ed447623aa
+Base: 5106f945097a37cc6cfc6bb2a0b487aedc53170d
+Head: 24d28bc5dafd89c56afc6501fecb5b26e7d1b4e9
 
 ## Changed files
 - M docs/QUALITY_VOCABULARY.md
 - M godot/README.md
-- M godot/scripts/DamageDirectionArc.gd
 - M godot/scripts/GameSettings.gd
 - M godot/scripts/Home.gd
-- M godot/scripts/Hud.gd
 - M godot/scripts/Locale.gd
 - M godot/scripts/Main.gd
-- M godot/scripts/PostGrade.gd
-- M godot/shaders/post_grade.gdshader
+- A godot/scripts/TextScale.gd
 - M play/store/RELEASE_NOTES.md
 
 ## Affected areas

@@ -53,34 +53,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T01:16:44Z
+Generated: 2026-12-22T01:23:55Z
 
 ### Git
 - Branch: `main`
-- Head: `354e24c500ca`
-- Commit date: 2026-12-22T01:16:11Z
-- Commit: feat(accessibility): add colorblind-safe danger palette toggle
-- Tracked files: 1315
+- Head: `24d28bc5dafd`
+- Commit date: 2026-12-22T01:23:29Z
+- Commit: feat(accessibility): add enlarged HUD text option
+- Tracked files: 1316
 
 ### Recently changed files
 - `docs/QUALITY_VOCABULARY.md`
 - `godot/README.md`
-- `godot/scripts/DamageDirectionArc.gd`
 - `godot/scripts/GameSettings.gd`
 - `godot/scripts/Home.gd`
-- `godot/scripts/Hud.gd`
 - `godot/scripts/Locale.gd`
 - `godot/scripts/Main.gd`
-- `godot/scripts/PostGrade.gd`
-- `godot/shaders/post_grade.gdshader`
+- `godot/scripts/TextScale.gd`
 - `play/store/RELEASE_NOTES.md`
+- `godot/scripts/DailyContract.gd`
+- `godot/scripts/MilestoneCatalog.gd`
+- `godot/scripts/LoadoutCatalog.gd`
+- `godot/scripts/StageCatalog.gd`
+- `godot/scripts/UpgradeCatalog.gd`
+- `godot/scripts/WorkshopCatalog.gd`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `play/store/RELEASE_READINESS.md`
-- `play/store/VISUAL_APPROVAL.md`
+- `godot/scripts/DamageDirectionArc.gd`
 
 ### Project signals
 - `build.gradle`

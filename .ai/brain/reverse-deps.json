@@ -1426,6 +1426,7 @@
         "godot/scripts/Hud.gd",
         "godot/scripts/ImpactFx.gd",
         "godot/scripts/LoadoutCatalog.gd",
+        "godot/scripts/Locale.gd",
         "godot/scripts/Main.gd",
         "godot/scripts/Player.gd",
         "godot/scripts/UpgradeCatalog.gd",
@@ -1444,7 +1445,7 @@
         "tools/android/test_build_runtime_release_evidence.py",
         "tools/perf/test_compare_android_benchmark.py"
       ],
-      "in_degree": 41,
+      "in_degree": 42,
       "out_degree": 5
     },
     "core/src/main/java/com/deadlinezero/game/fx/ArcFx.java": {
@@ -1953,6 +1954,7 @@
         "core/src/test/java/com/deadlinezero/game/meta/MasteryRunNoticeTest.java",
         "godot/scripts/CombatAudio.gd",
         "godot/scripts/Hud.gd",
+        "godot/scripts/Locale.gd",
         "godot/scripts/UpgradeCatalog.gd",
         "godot/tests/attack_telegraph_escalation_test.gd",
         "godot/tests/boss_phase_runtime_test.gd",
@@ -1960,7 +1962,7 @@
         "tools/audio/generate_deadline_zero_audio.py",
         "tools/audio/render_soundfont_stems.py"
       ],
-      "in_degree": 18,
+      "in_degree": 19,
       "out_degree": 5
     },
     "core/src/main/java/com/deadlinezero/game/meta/MasteryRunNotice.java": {
@@ -7079,7 +7081,8 @@
       "dependencies": [
         "core/src/main/java/com/deadlinezero/game/meta/BalanceHealthRules.java",
         "core/src/main/java/com/deadlinezero/game/services/AdsService.java",
-        "core/src/main/java/com/deadlinezero/game/services/ThermalService.java"
+        "core/src/main/java/com/deadlinezero/game/services/ThermalService.java",
+        "godot/scripts/Locale.gd"
       ],
       "dependents": [
         "godot/scripts/Home.gd",
@@ -7087,7 +7090,7 @@
         "godot/scripts/SaveProfile.gd"
       ],
       "in_degree": 3,
-      "out_degree": 3
+      "out_degree": 4
     },
     "godot/scripts/DamageDirectionArc.gd": {
       "dependencies": [],
@@ -7331,7 +7334,8 @@
     },
     "godot/scripts/LoadoutCatalog.gd": {
       "dependencies": [
-        "core/src/main/java/com/deadlinezero/game/entities/Projectile.java"
+        "core/src/main/java/com/deadlinezero/game/entities/Projectile.java",
+        "godot/scripts/Locale.gd"
       ],
       "dependents": [
         "godot/scripts/Home.gd",
@@ -7342,10 +7346,12 @@
         "godot/scripts/SaveProfile.gd"
       ],
       "in_degree": 6,
-      "out_degree": 1
+      "out_degree": 2
     },
     "godot/scripts/Locale.gd": {
       "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/entities/Projectile.java",
+        "core/src/main/java/com/deadlinezero/game/meta/MasteryProgress.java",
         "core/src/main/java/com/deadlinezero/game/meta/RunRewardCalculator.java",
         "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
         "core/src/main/java/com/deadlinezero/game/progression/Upgrade.java",
@@ -7355,12 +7361,18 @@
       ],
       "dependents": [
         "core/src/main/java/com/deadlinezero/game/config/Localization.java",
+        "godot/scripts/DailyContract.gd",
         "godot/scripts/Home.gd",
         "godot/scripts/Hud.gd",
-        "godot/scripts/Main.gd"
+        "godot/scripts/LoadoutCatalog.gd",
+        "godot/scripts/Main.gd",
+        "godot/scripts/MilestoneCatalog.gd",
+        "godot/scripts/StageCatalog.gd",
+        "godot/scripts/UpgradeCatalog.gd",
+        "godot/scripts/WorkshopCatalog.gd"
       ],
-      "in_degree": 4,
-      "out_degree": 6
+      "in_degree": 10,
+      "out_degree": 8
     },
     "godot/scripts/Main.gd": {
       "dependencies": [
@@ -7400,6 +7412,7 @@
         "godot/scripts/SectorHazard.gd",
         "godot/scripts/SpatialHash.gd",
         "godot/scripts/StageCatalog.gd",
+        "godot/scripts/TextScale.gd",
         "godot/scripts/ThreatTierCatalog.gd",
         "godot/scripts/UpgradeCatalog.gd",
         "godot/scripts/VisualTheme.gd",
@@ -7407,7 +7420,7 @@
       ],
       "dependents": [],
       "in_degree": 0,
-      "out_degree": 40
+      "out_degree": 41
     },
     "godot/scripts/MedKitDrop.gd": {
       "dependencies": [
@@ -7444,6 +7457,7 @@
         "core/src/main/java/com/deadlinezero/game/services/AdsService.java",
         "core/src/main/java/com/deadlinezero/game/services/ThermalService.java",
         "godot/scripts/LoadoutCatalog.gd",
+        "godot/scripts/Locale.gd",
         "godot/scripts/StageCatalog.gd"
       ],
       "dependents": [
@@ -7452,7 +7466,7 @@
         "godot/scripts/SaveProfile.gd"
       ],
       "in_degree": 3,
-      "out_degree": 5
+      "out_degree": 6
     },
     "godot/scripts/Player.gd": {
       "dependencies": [
@@ -7637,7 +7651,8 @@
     },
     "godot/scripts/StageCatalog.gd": {
       "dependencies": [
-        "core/src/main/java/com/deadlinezero/game/services/AdsService.java"
+        "core/src/main/java/com/deadlinezero/game/services/AdsService.java",
+        "godot/scripts/Locale.gd"
       ],
       "dependents": [
         "godot/scripts/Home.gd",
@@ -7649,7 +7664,15 @@
         "godot/scripts/ThreatTierCatalog.gd"
       ],
       "in_degree": 7,
-      "out_degree": 1
+      "out_degree": 2
+    },
+    "godot/scripts/TextScale.gd": {
+      "dependencies": [],
+      "dependents": [
+        "godot/scripts/Main.gd"
+      ],
+      "in_degree": 1,
+      "out_degree": 0
     },
     "godot/scripts/ThreatTierCatalog.gd": {
       "dependencies": [
@@ -7670,7 +7693,8 @@
         "core/src/main/java/com/deadlinezero/game/combat/WeaponSignatureRuntime.java",
         "core/src/main/java/com/deadlinezero/game/entities/Projectile.java",
         "core/src/main/java/com/deadlinezero/game/meta/MasteryProgress.java",
-        "core/src/main/java/com/deadlinezero/game/services/ThermalService.java"
+        "core/src/main/java/com/deadlinezero/game/services/ThermalService.java",
+        "godot/scripts/Locale.gd"
       ],
       "dependents": [
         "godot/scripts/Home.gd",
@@ -7678,7 +7702,7 @@
         "godot/scripts/Player.gd"
       ],
       "in_degree": 3,
-      "out_degree": 4
+      "out_degree": 5
     },
     "godot/scripts/VisualTheme.gd": {
       "dependencies": [
@@ -7716,7 +7740,9 @@
       "out_degree": 0
     },
     "godot/scripts/WorkshopCatalog.gd": {
-      "dependencies": [],
+      "dependencies": [
+        "godot/scripts/Locale.gd"
+      ],
       "dependents": [
         "godot/scripts/Home.gd",
         "godot/scripts/MetaProgression.gd",
@@ -7724,7 +7750,7 @@
         "godot/scripts/SaveProfile.gd"
       ],
       "in_degree": 4,
-      "out_degree": 0
+      "out_degree": 1
     },
     "godot/scripts/XpOrb.gd": {
       "dependencies": [
