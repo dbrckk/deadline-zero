@@ -14,3 +14,4 @@ Initial Google Play closed-test release.
 - Field Cache supply drops: authored crates spawn during runs, granting 16% HP recovery, a short dash reset and 7.5 seconds of overdrive.
 - Core UI language option: English / French toggle in camp settings (core camp, HUD, pause, result and upgrade panels).
 - Colorblind-safe mode: swaps red/green danger and critical-health tints for high-contrast amber/blue.
+- Large HUD text option in camp settings.

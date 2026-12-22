@@ -10,7 +10,8 @@ const DEFAULTS := {
     "camera_shake_enabled": true,
     "hit_stop_enabled": true,
     "language": "en",
-    "colorblind_safe": false
+    "colorblind_safe": false,
+    "large_text": false
 }
 
 static func save(path: String, settings: Dictionary) -> Error:
@@ -24,6 +25,7 @@ static func save(path: String, settings: Dictionary) -> Error:
     config.set_value("comfort", "hit_stop_enabled", bool(settings.get("hit_stop_enabled", DEFAULTS["hit_stop_enabled"])))
     config.set_value("comfort", "language", "fr" if String(settings.get("language", DEFAULTS["language"])) == "fr" else "en")
     config.set_value("comfort", "colorblind_safe", bool(settings.get("colorblind_safe", DEFAULTS["colorblind_safe"])))
+    config.set_value("comfort", "large_text", bool(settings.get("large_text", DEFAULTS["large_text"])))
     return config.save(path)
 
 static func load_settings(path: String) -> Dictionary:
@@ -40,4 +42,5 @@ static func load_settings(path: String) -> Dictionary:
     result["hit_stop_enabled"] = bool(config.get_value("comfort", "hit_stop_enabled", DEFAULTS["hit_stop_enabled"]))
     result["language"] = "fr" if String(config.get_value("comfort", "language", DEFAULTS["language"])) == "fr" else "en"
     result["colorblind_safe"] = bool(config.get_value("comfort", "colorblind_safe", DEFAULTS["colorblind_safe"]))
+    result["large_text"] = bool(config.get_value("comfort", "large_text", DEFAULTS["large_text"]))
     return result

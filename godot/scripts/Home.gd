@@ -953,6 +953,9 @@ func _toggle_language() -> void:
 func _on_camp_setting_changed(value, key: String) -> void:
     camp_settings[key] = value
     DZGameSettings.save(camp_settings_path, camp_settings)
+    if key == "large_text":
+        get_tree().reload_current_scene()
+        return
     _apply_camp_audio_settings()
 
 func _build_settings_overlay() -> void:
@@ -1010,7 +1013,8 @@ func _build_settings_overlay() -> void:
     for spec in [
         ["haptics_enabled", "HAPTICS"], ["reduced_flashes", "REDUCED FLASHES"],
         ["camera_shake_enabled", "CAMERA SHAKE"], ["hit_stop_enabled", "HIT STOP"],
-        ["colorblind_safe", "COLORBLIND MODE"]
+        ["colorblind_safe", "COLORBLIND MODE"],
+        ["large_text", "LARGE TEXT"]
     ]:
         var key := String(spec[0])
         var toggle := CheckButton.new()

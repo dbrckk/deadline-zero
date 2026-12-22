@@ -249,3 +249,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Interface française (noyau) : `DZLocale` + réglage `language` (`en`/`fr`) dans `DZGameSettings`, bouton `LANGUAGE` dans les réglages du camp avec rechargement immédiat ; traduction des onglets, boutons, briefings, HUD, pause, résultat, panneau d'amélioration et contrôles de confort ; les catalogues de secteurs, héros/armes, améliorations et atelier passent aussi par `DZLocale` (98 entrées FR_CATALOG) ; contrats quotidiens et jalons de carrière également traduits (titres, détails, statuts).
 
 - [x] Mode daltonien : réglage `colorblind_safe` (camp + pause, persisté dans `DZGameSettings`), bascule les teintes de dégâts/PV critiques/phase de boss/arc directionnel du rouge-vert vers ambre/bleu à fort contraste ; le HUD et `PostGrade`/`post_grade.gdshader` reçoivent l'état au chargement du run.
+
+- [x] Texte agrandi : réglage `large_text` (réglages du camp, libellé `TEXTE AGRANDI`, persisté) ; `DZTextScale.apply(hud, true)` augmente de 14 % les polices des labels/boutons du HUD en run ; le camp garde sa mise en page compacte pour éviter tout débordement des 6 onglets.

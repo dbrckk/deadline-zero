@@ -30,6 +30,8 @@ var pending_upgrades: Array = []
 var upgrade_rerolls := 1
 var tutorial_seen := false
 var colorblind_safe := false
+var large_text := false
+var _large_text_applied := false
 var touch_id := -1
 var touch_origin := Vector2.ZERO
 var last_touch_direction := Vector2.ZERO
@@ -1021,10 +1023,14 @@ func _load_audio_settings(path := SETTINGS_PATH) -> void:
     camera_shake_enabled = bool(settings.get("camera_shake_enabled", true))
     hit_stop_enabled = bool(settings.get("hit_stop_enabled", true))
     colorblind_safe = bool(settings.get("colorblind_safe", false))
+    large_text = bool(settings.get("large_text", false))
     if post_grade != null:
         post_grade.set_colorblind_safe(colorblind_safe)
     if hud != null:
         hud.set_colorblind_safe(colorblind_safe)
+        if large_text and not _large_text_applied:
+            _large_text_applied = true
+            DZTextScale.apply(hud, true)
         hud.master_volume.set_value_no_signal(master)
         hud.sfx_volume.set_value_no_signal(sfx)
         hud.music_volume.set_value_no_signal(music)
