@@ -164,16 +164,14 @@ func _cached_core_material() -> StandardMaterial3D:
     _core_material_cache[key] = material
     return material
 
-func _cached_trail_material() -> StandardMaterial3D:
+func _cached_trail_material() -> ShaderMaterial:
     var key := _visual_cache_key()
     if _trail_material_cache.has(key):
-        return _trail_material_cache[key] as StandardMaterial3D
-    var material := StandardMaterial3D.new()
-    material.albedo_color = Color(tint.r * 0.76, tint.g * 0.76, tint.b * 0.76)
-    material.emission_enabled = true
-    material.emission = Color(tint.r * 0.86, tint.g * 0.86, tint.b * 0.86)
-    material.emission_energy_multiplier = 2.15
-    material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+        return _trail_material_cache[key] as ShaderMaterial
+    var material := ShaderMaterial.new()
+    material.shader = load("res://shaders/projectile_trail.gdshader")
+    material.set_shader_parameter("trail_color", Color(tint.r * 0.86, tint.g * 0.86, tint.b * 0.86, 0.92))
+    material.set_shader_parameter("energy", 2.35)
     _trail_material_cache[key] = material
     return material
 

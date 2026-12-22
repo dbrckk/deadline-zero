@@ -30,6 +30,8 @@ var elite_burst_clock := 2.4
 var boss_slam_clock := 3.6
 var boss_phase := 1
 var boss_presence_clock := 0.0
+var enemy_armor_root: Node3D
+var enemy_armor_pieces: Array[MeshInstance3D] = []
 var boss_aura_root: Node3D
 var boss_aura_inner: MeshInstance3D
 var boss_aura_outer: MeshInstance3D
@@ -223,6 +225,7 @@ func _physics_process(delta: float) -> void:
         if authored_anim != null:
             authored_anim.speed_scale = 0.0
         return
+    _update_enemy_armor_lod()
     if kind == "boss":
         _update_boss_phase()
         _update_boss_presence(delta)
@@ -1269,6 +1272,7 @@ func _mount_enemy_armor() -> void:
     if armor == null:
         return
     armor.name = "EnemyArmor"
+    enemy_armor_root = armor
     authored_visual.add_child(armor)
     var accent := Color(0.82, 0.18, 0.10)
     match kind:
@@ -1298,7 +1302,20 @@ func _mount_enemy_armor() -> void:
                 mesh.set_surface_override_material(surf, _signature_material(accent, 1.65))
             elif source_name.contains("enemy_armor"):
                 mesh.set_surface_override_material(surf, armor_material)
+    enemy_armor_pieces.clear()
+    for raw in armor.find_children("*", "MeshInstance3D", true, false):
+        var piece := raw as MeshInstance3D
+        if piece != null:
+            enemy_armor_pieces.append(piece)
     DZAssetLibrary.bind_bone_extras(armor, authored_visual)
+
+func _update_enemy_armor_lod() -> void:
+    if enemy_armor_pieces.is_empty() or target == null or not is_instance_valid(target):
+        return
+    var visible_now := kind == "boss" or target.global_position.distance_squared_to(global_position) < 400.0
+    for piece in enemy_armor_pieces:
+        if is_instance_valid(piece) and piece.visible != visible_now:
+            piece.visible = visible_now
 
 func _add_archetype_signature() -> void:
     if authored_visual == null:

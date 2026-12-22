@@ -649,6 +649,8 @@ func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
     boss_phase_level = maxi(boss_phase_level, phase)
     if post_grade != null:
         post_grade.set_boss_pressure(phase)
+    if lighting != null:
+        lighting.set_boss_phase(phase)
     if hud != null:
         hud.pulse_boss_phase(phase)
     var fx := ImpactFx.new()
@@ -669,6 +671,8 @@ func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
 
 func _begin_victory_beat() -> void:
     boss_phase_level = 1
+    if lighting != null:
+        lighting.set_boss_phase(1)
     if post_grade != null:
         post_grade.set_boss_pressure(0)
     _play_extra_cue("ui_sector_clear", 0.96, -4.0)
@@ -1160,6 +1164,8 @@ func _finish_run(won: bool) -> void:
     if post_grade != null:
         post_grade.set_low_health(0.0)
         post_grade.set_boss_pressure(0)
+    if lighting != null:
+        lighting.set_boss_phase(1)
     boss_phase_level = 1
     run_won = won
     _play_ui_audio("level_up" if won else "game_over")

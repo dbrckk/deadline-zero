@@ -8,6 +8,7 @@ var practical_lights: Array[OmniLight3D] = []
 var landmark_glows: Array[StandardMaterial3D] = []
 var stage_theme: Dictionary = {}
 var reduced_flashes := false
+var boss_phase := 1
 
 func build(theme: Dictionary) -> void:
     stage_theme = theme
@@ -63,6 +64,9 @@ func register_landmark_glows(materials: Array[StandardMaterial3D]) -> void:
 func set_reduced_flashes(enabled: bool) -> void:
     reduced_flashes = enabled
 
+func set_boss_phase(phase: int) -> void:
+    boss_phase = clampi(phase, 1, 3)
+
 func update(elapsed: float, pressure: float, boss_active: bool, relief: float) -> void:
     var t := elapsed
     var p := clampf(pressure, 0.0, 1.0)
@@ -80,6 +84,26 @@ func update(elapsed: float, pressure: float, boss_active: bool, relief: float) -
     for rim in rim_lights:
         if rim != null:
             rim.light_energy = float(stage_theme.get("rim_energy", 2.6)) * (0.94 + 0.06 * breath)
+    if boss_active and boss_phase >= 2:
+        var phase_pulse := 1.0 if reduced_flashes else 0.84 + 0.16 * sin(t * (5.0 + float(boss_phase) * 0.9))
+        var surge := 0.22 if boss_phase == 2 else 0.42
+        var hot := Color(1.0, 0.24, 0.06) if boss_phase == 2 else Color(1.0, 0.10, 0.14)
+        for lamp in practical_lights:
+            if lamp == null:
+                continue
+            lamp.light_energy = (0.86 + 0.22 * surge + 0.18 * p) * phase_pulse
+            lamp.light_color = (stage_theme.get("hazard", Color(1.0, 0.38, 0.12)) as Color).lerp(hot, 0.45)
+        for i in range(rim_lights.size()):
+            var rim := rim_lights[i]
+            if rim != null:
+                var side_hot := Color(1.0, 0.22, 0.06) if i == 0 else hot
+                rim.light_color = (stage_theme.get("rim_l", Color(1.0, 0.32, 0.10)) as Color).lerp(side_hot, 0.5)
+                rim.light_energy = float(stage_theme.get("rim_energy", 2.6)) * (1.0 + surge) * (0.94 + 0.06 * phase_pulse)
+    else:
+        for i in range(rim_lights.size()):
+            var rim := rim_lights[i]
+            if rim != null:
+                rim.light_color = stage_theme.get("rim_l", Color(1.0, 0.32, 0.10)) if i == 0 else stage_theme.get("rim_r", stage_theme.get("rim_l", Color(1.0, 0.32, 0.10)))
     for i in range(landmark_glows.size()):
         var mat := landmark_glows[i]
         if mat != null:
