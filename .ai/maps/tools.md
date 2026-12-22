@@ -50,6 +50,7 @@ audio/
   render_soundfont_stems.py
 blender/
   add_rex_rifle.py
+  animate_v2_character.py
   build_arena_kit.py
   build_enemy_armor.py
   build_enemy_signatures.py
@@ -59,6 +60,8 @@ blender/
   build_props.py
   build_rex_actions.py
   build_survivor_armor.py
+  build_v2_armor.py
+  build_v2_headgear.py
   build_weapons.py
   catalog_blend_actions.py
   dz_hard_surface.py
@@ -107,6 +110,8 @@ sprites/
   validate_actor_role_metrics.py
   validate_final_art_promotion_consistency.py
   validate_ranged_attack_readability.py
+textures/
+  generate_character_textures.py
 build_final_sprite_frames.py
 import_pixellab_idle.py
 slice_sprite_sheet.py
@@ -1762,6 +1767,45 @@ desired = rot
 grip_error = (rifle.matrix_world.translation - desired.translation).length
 ```
 
+## File: blender/animate_v2_character.py
+```python
+#!/usr/bin/env python3
+"""Author procedural MPFB2-native clips (no Quaternius retarget needed).
+
+Creates Idle_Gun, Run_Gun, HitReact, Death plus Idle/Walk/Run NLA tracks on the
+v2 survivor rig. Inputs are Blender pose-bone euler rotations in radians.
+Run with:
+  blender -b -P tools/blender/animate_v2_character.py -- --hero rook
+"""
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+HEROES = ["rook", "vesper", "anvil", "wraith"]
+D = math.radians
+⋮----
+def r(x=0.0, y=0.0, z=0.0)
+⋮----
+def clips() -> dict
+⋮----
+def main() -> None
+⋮----
+parser = argparse.ArgumentParser()
+⋮----
+args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+blend = ROOT / f"art_sources/characters_v2/survivor_{args.hero}.blend"
+⋮----
+rig = next((o for o in bpy.data.objects if o.type == "ARMATURE"), None)
+⋮----
+built = []
+⋮----
+action = bpy.data.actions.new(name)
+⋮----
+pb = rig.pose.bones.get(bone_name)
+⋮----
+track = rig.animation_data.nla_tracks.new()
+⋮----
+strip = track.strips.new(name, int(spec["range"][0]), action)
+```
+
 ## File: blender/build_arena_kit.py
 ```python
 #!/usr/bin/env python3
@@ -2897,6 +2941,72 @@ tris = hs.tri_budget(objects)
 asset_id = f"dz_survivor_armor_{hero}"
 ```
 
+## File: blender/build_v2_armor.py
+```python
+#!/usr/bin/env python3
+"""Build full MPFB2-space body armor kits for survivor v2 characters."""
+⋮----
+import bpy  # noqa: E402
+import dz_hard_surface as hs  # noqa: E402
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "godot/assets/generated/actors"
+HEROES = ["rook", "vesper", "anvil", "wraith"]
+⋮----
+def mats(hero: str)
+⋮----
+main = hs.material("M_Armor_Main", (0.075, 0.105, 0.125), 0.78, 0.36)
+rubber = hs.material("M_Rubber", (0.022, 0.024, 0.028), 0.0, 0.86)
+color = {
+glow = hs.material("M_Accent_Glow", (0.35, 0.50, 0.58), 0.0, 0.30, color, 2.0)
+⋮----
+def finish(parts, name, bone)
+⋮----
+obj = hs.join_objects(parts, name)
+⋮----
+def build_hero(hero: str) -> None
+⋮----
+objects = []
+⋮----
+m = []
+⋮----
+tris = hs.tri_budget(objects)
+```
+
+## File: blender/build_v2_headgear.py
+```python
+#!/usr/bin/env python3
+"""Build MPFB2-space helmets (dz_bone=Head) for survivor v2 characters.
+
+The Quaternius-space survivor armor sits lower than the taller MPFB2 head
+(z 1.55..1.81), so these authored helmets cover the v2 head directly while the
+body armor remains bound to the torso/limb bones.
+"""
+⋮----
+import bpy  # noqa: E402
+import dz_hard_surface as hs  # noqa: E402
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "godot/assets/generated/actors"
+HEROES = ["rook", "vesper", "anvil", "wraith"]
+⋮----
+def mat_main()
+⋮----
+def mat_rubber()
+⋮----
+def mat_glow(hero: str)
+⋮----
+color = {
+⋮----
+def build_hero(hero: str) -> None
+⋮----
+dome = hs.lathe(
+⋮----
+obj = hs.join_objects(m + r + g, "V2Helmet")
+⋮----
+tris = hs.tri_budget([obj])
+```
+
 ## File: blender/build_weapons.py
 ```python
 #!/usr/bin/env python3
@@ -3230,7 +3340,7 @@ decimated to <= 22000 triangles.
 """
 ⋮----
 ROOT = Path(__file__).resolve().parents[2]
-OUT_BLEND = ROOT / "art_sources/characters_v2/survivor_rook.blend"
+PRESETS = {
 BONE_MAP = {
 ⋮----
 def _service(name: str, key: str)
@@ -3243,7 +3353,17 @@ HumanService = _service("mpfb.services.humanservice", "HumanService")
 ⋮----
 # factory reset can unload the extension module; re-enable and re-import.
 ⋮----
+HumanObjectProperties = _service("mpfb.entities.objectproperties", "HumanObjectProperties")
+TargetService = _service("mpfb.services.targetservice", "TargetService")
+⋮----
+parser = argparse.ArgumentParser()
+⋮----
+args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+preset = PRESETS[args.hero]
+out_blend = ROOT / f"art_sources/characters_v2/survivor_{args.hero}.blend"
+⋮----
 human = HumanService.create_human()
+⋮----
 rig = HumanService.add_builtin_rig(human, "game_engine")
 ⋮----
 # Bake MPFB shape keys, then decimate while preserving vertex groups/weights.
@@ -6089,6 +6209,71 @@ args = ap.parse_args()
 rows = [directional_extension(args.input, "e"), directional_extension(args.input, "w")]
 minimum = min(r["forward_extension_px"] for r in rows)
 payload = {
+```
+
+## File: textures/generate_character_textures.py
+```python
+#!/usr/bin/env python3
+"""Generate deterministic CC0-style PBR textures for survivor skin and fabric.
+
+Outputs 1024px skin albedo/normal/ORM and 512px weave fabric albedo/normal/ORM
+under godot/assets/generated/textures/. Uses numpy + Pillow only.
+"""
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "godot/assets/generated/textures"
+SEED = 20261222
+⋮----
+def _noise(h: int, w: int, rng: np.random.Generator) -> np.ndarray
+⋮----
+def _blur(a: np.ndarray, passes: int = 2) -> np.ndarray
+⋮----
+out = a.copy()
+⋮----
+out = (out + np.roll(out, 1, 0) + np.roll(out, -1, 0) + np.roll(out, 1, 1) + np.roll(out, -1, 1)) / 5.0
+⋮----
+def save_map(name: str, rgb: np.ndarray) -> None
+⋮----
+arr = np.clip(rgb, 0.0, 1.0)
+⋮----
+def normal_from_height(height: np.ndarray, strength: float) -> np.ndarray
+⋮----
+dx = np.roll(height, -1, 1) - np.roll(height, 1, 1)
+dy = np.roll(height, -1, 0) - np.roll(height, 1, 0)
+nx = -dx * strength
+ny = -dy * strength
+nz = np.ones_like(height)
+length = np.sqrt(nx * nx + ny * ny + nz * nz) + 1e-6
+⋮----
+def build_skin(size: int = 1024) -> None
+⋮----
+rng = np.random.default_rng(SEED)
+coarse = _blur(_noise(size, size, rng), 6)
+mid = _blur(_noise(size, size, rng), 2)
+pores = _noise(size, size, rng)
+variation = (coarse - 0.5) * 0.16 + (mid - 0.5) * 0.08 + (pores - 0.5) * 0.035
+base = np.array([0.56, 0.38, 0.29], dtype=np.float32)
+albedo = base[None, None, :] + variation[..., None] * np.array([1.0, 0.72, 0.58], dtype=np.float32)
+# Subtle redder micro-veins / mottling.
+mottle = _blur(_noise(size, size, rng), 4)
+⋮----
+height = _blur(pores, 1) * 0.6 + mid * 0.4
+⋮----
+orm = np.zeros((size, size, 3), dtype=np.float32)
+⋮----
+def build_fabric(size: int = 512) -> None
+⋮----
+rng = np.random.default_rng(SEED + 1)
+⋮----
+weave = (np.sin(xx * 0.78) * np.sin(yy * 0.78) * 0.5 + 0.5)
+thread = np.sin(yy * 1.56) * 0.5 + 0.5
+noise = _blur(_noise(size, size, rng), 2)
+base = np.array([0.055, 0.070, 0.082], dtype=np.float32)
+albedo = base[None, None, :] * (0.78 + weave[..., None] * 0.30 + (noise[..., None] - 0.5) * 0.10)
+⋮----
+height = weave * 0.55 + thread * 0.25 + noise * 0.20
+⋮----
+files = sorted(p.name for p in OUT.glob("hero_*_*.png"))
 ```
 
 ## File: build_final_sprite_frames.py

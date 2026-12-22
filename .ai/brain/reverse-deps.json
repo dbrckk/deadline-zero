@@ -2588,13 +2588,13 @@
         "godot/tests/first_playable_run_path_test.gd",
         "godot/tests/player_targeting_stability_test.gd",
         "godot/tests/rifle_muzzle_ballistics_test.gd",
+        "tools/blender/animate_v2_character.py",
         "tools/blender/build_survivor_armor.py",
+        "tools/blender/build_v2_armor.py",
+        "tools/blender/build_v2_headgear.py",
         "tools/blender/import_character_v2.py",
         "tools/environment/test_upsert_environment_atlas.py",
-        "tools/import_pixellab_idle.py",
-        "tools/slice_sprite_sheet.py",
-        "tools/test_verify_final_atlas.py",
-        "tools/validate_rex_reference.py"
+        "tools/import_pixellab_idle.py"
       ],
       "in_degree": 63,
       "out_degree": 0
@@ -8394,6 +8394,14 @@
       "in_degree": 0,
       "out_degree": 1
     },
+    "tools/blender/animate_v2_character.py": {
+      "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java"
+      ],
+      "dependents": [],
+      "in_degree": 0,
+      "out_degree": 1
+    },
     "tools/blender/build_arena_kit.py": {
       "dependencies": [
         "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
@@ -8467,6 +8475,24 @@
       "in_degree": 0,
       "out_degree": 3
     },
+    "tools/blender/build_v2_armor.py": {
+      "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
+        "tools/blender/dz_hard_surface.py"
+      ],
+      "dependents": [],
+      "in_degree": 0,
+      "out_degree": 2
+    },
+    "tools/blender/build_v2_headgear.py": {
+      "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
+        "tools/blender/dz_hard_surface.py"
+      ],
+      "dependents": [],
+      "in_degree": 0,
+      "out_degree": 2
+    },
     "tools/blender/build_weapons.py": {
       "dependencies": [
         "tools/blender/dz_hard_surface.py"
@@ -8487,9 +8513,11 @@
         "tools/blender/build_landmarks.py",
         "tools/blender/build_props.py",
         "tools/blender/build_survivor_armor.py",
+        "tools/blender/build_v2_armor.py",
+        "tools/blender/build_v2_headgear.py",
         "tools/blender/build_weapons.py"
       ],
-      "in_degree": 8,
+      "in_degree": 10,
       "out_degree": 1
     },
     "tools/blender/generate_mpfb_character.py": {
@@ -8753,13 +8781,12 @@
     },
     "tools/slice_sprite_sheet.py": {
       "dependencies": [
-        "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
         "core/src/main/java/com/deadlinezero/game/ui/UiLayout.java",
         "core/src/main/java/com/deadlinezero/game/visual/GameArt.java"
       ],
       "dependents": [],
       "in_degree": 0,
-      "out_degree": 3
+      "out_degree": 2
     },
     "tools/sprites/assemble_actor_sheet.py": {
       "dependencies": [
@@ -8871,12 +8898,11 @@
     },
     "tools/test_verify_final_atlas.py": {
       "dependencies": [
-        "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
         "tools/verify_final_atlas.py"
       ],
       "dependents": [],
       "in_degree": 0,
-      "out_degree": 2
+      "out_degree": 1
     },
     "tools/validate_final_sprite_layout.py": {
       "dependencies": [
@@ -8888,12 +8914,11 @@
     },
     "tools/validate_rex_reference.py": {
       "dependencies": [
-        "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
         "core/src/main/java/com/deadlinezero/game/visual/GameArt.java"
       ],
       "dependents": [],
       "in_degree": 0,
-      "out_degree": 2
+      "out_degree": 1
     },
     "tools/verify_final_atlas.py": {
       "dependencies": [

@@ -55,36 +55,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T19:28:54Z
+Generated: 2026-12-22T19:40:57Z
 
 ### Git
 - Branch: `main`
-- Head: `dafa3778e66a`
-- Commit date: 2026-12-22T19:28:29Z
-- Commit: feat(art): add authored rear helmet detail to survivor armor kits
-- Tracked files: 1337
+- Head: `d13408899346`
+- Commit date: 2026-12-22T19:40:23Z
+- Commit: feat(art): add four varied MPFB2 survivors with PBR maps, native clips and v2 armor kits
+- Tracked files: 1361
 
 ### Recently changed files
-- `docs/QUALITY_VOCABULARY.md`
-- `godot/assets/generated/actors/dz_survivor_armor_rook.glb`
-- `tools/blender/build_survivor_armor.py`
-- `play/store/feature-graphic.png`
-- `play/store/phone-screenshots/01-first-playable.png`
-- `play/store/phone-screenshots/02-midrun-pressure.png`
-- `play/store/phone-screenshots/03-boss-encounter.png`
-- `play/store/phone-screenshots/04-upgrade-choice.png`
-- `play/store/phone-screenshots/05-run-end.png`
-- `godot/README.md`
-- `godot/scripts/EliteAffixCatalog.gd`
-- `godot/scripts/Enemy.gd`
-- `godot/scripts/Locale.gd`
-- `godot/scripts/Main.gd`
-- `godot/scripts/Hud.gd`
-- `godot/scripts/PulseSkill.gd`
+- `art_sources/characters_v2/survivor_anvil.blend`
 - `art_sources/characters_v2/survivor_rook.blend`
+- `art_sources/characters_v2/survivor_vesper.blend`
+- `art_sources/characters_v2/survivor_wraith.blend`
 - `docs/FREE_3D_ASSETS.md`
+- `docs/QUALITY_VOCABULARY.md`
+- `godot/README.md`
+- `godot/assets/generated/actors/dz_anvil_v2.glb`
 - `godot/assets/generated/actors/dz_rook_v2.glb`
-- `godot/scripts/AssetLibrary.gd`
+- `godot/assets/generated/actors/dz_v2_armor_anvil.glb`
+- `godot/assets/generated/actors/dz_v2_armor_rook.glb`
+- `godot/assets/generated/actors/dz_v2_armor_vesper.glb`
+- `godot/assets/generated/actors/dz_v2_armor_wraith.glb`
+- `godot/assets/generated/actors/dz_v2_helmet_anvil.glb`
+- `godot/assets/generated/actors/dz_v2_helmet_rook.glb`
+- `godot/assets/generated/actors/dz_v2_helmet_vesper.glb`
+- `godot/assets/generated/actors/dz_v2_helmet_wraith.glb`
+- `godot/assets/generated/actors/dz_vesper_v2.glb`
+- `godot/assets/generated/actors/dz_wraith_v2.glb`
+- `godot/assets/generated/textures/hero_fabric_albedo.png`
 
 ### Project signals
 - `build.gradle`

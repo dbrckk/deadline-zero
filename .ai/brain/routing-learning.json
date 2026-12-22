@@ -2,23 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "Align projectile presentation test with premium trail pass",
-      "terms": [
-        "align",
-        "pass",
-        "premium",
-        "presentation",
-        "projectile",
-        "test",
-        "trail"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/tests/weapon_presentation_test.gd"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "Promote project-owned floor decals into Godot arena",
       "terms": [
         "arena",
@@ -1399,6 +1382,36 @@
       "useful": [
         "tools/blender/build_survivor_armor.py"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(art): add four varied MPFB2 survivors with PBR maps, native clips and v2 armor kits",
+      "terms": [
+        "add",
+        "armor",
+        "art",
+        "clips",
+        "feat",
+        "four",
+        "kits",
+        "maps",
+        "mpfb2",
+        "native",
+        "pbr",
+        "survivors",
+        "v2",
+        "varied"
+      ],
+      "tests": [],
+      "useful": [
+        "godot/scripts/AssetLibrary.gd",
+        "godot/scripts/Player.gd",
+        "tools/blender/animate_v2_character.py",
+        "tools/blender/build_v2_armor.py",
+        "tools/blender/build_v2_headgear.py",
+        "tools/blender/generate_mpfb_character.py",
+        "tools/textures/generate_character_textures.py"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -2009,7 +2022,7 @@
       "core/src/test/java/com/deadlinezero/game/visual/EnvironmentArtCatalogTest.java": 4,
       "godot/scripts/Accessibility.gd": 4,
       "godot/scripts/ArcLinkFx.gd": 4,
-      "godot/scripts/AssetLibrary.gd": 12,
+      "godot/scripts/AssetLibrary.gd": 16,
       "godot/scripts/BurnStatusFx.gd": 4,
       "godot/scripts/CombatAudio.gd": 12,
       "godot/scripts/CombatFeel.gd": 4,
@@ -2029,7 +2042,7 @@
       "godot/scripts/Main.gd": 40,
       "godot/scripts/MetaProgression.gd": 12,
       "godot/scripts/MilestoneCatalog.gd": 8,
-      "godot/scripts/Player.gd": 20,
+      "godot/scripts/Player.gd": 24,
       "godot/scripts/PostGrade.gd": 24,
       "godot/scripts/Projectile.gd": 16,
       "godot/scripts/SaveProfile.gd": 12,
@@ -2170,19 +2183,24 @@
       "godot/tests/environment_identity_test.gd": 24
     },
     "armor": {
-      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 8,
       "godot/scripts/CombatAudio.gd": 4,
       "godot/scripts/EliteAffixCatalog.gd": 4,
       "godot/scripts/Enemy.gd": 12,
       "godot/scripts/LightingDirector.gd": 4,
       "godot/scripts/Locale.gd": 4,
       "godot/scripts/Main.gd": 12,
-      "godot/scripts/Player.gd": 4,
+      "godot/scripts/Player.gd": 8,
       "godot/scripts/Projectile.gd": 4,
       "godot/tests/weapon_presentation_test.gd": 4,
       "tools/audio/generate_deadline_zero_audio.py": 4,
+      "tools/blender/animate_v2_character.py": 4,
       "tools/blender/build_enemy_armor.py": 8,
-      "tools/blender/build_survivor_armor.py": 4
+      "tools/blender/build_survivor_armor.py": 4,
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/build_v2_headgear.py": 4,
+      "tools/blender/generate_mpfb_character.py": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "around": {
       "godot/scripts/Main.gd": 4
@@ -2199,20 +2217,24 @@
       "core/src/main/java/com/deadlinezero/game/screen/SurvivorScreen.java": 4
     },
     "art": {
-      "godot/scripts/AssetLibrary.gd": 8,
+      "godot/scripts/AssetLibrary.gd": 12,
       "godot/scripts/Enemy.gd": 8,
       "godot/scripts/Main.gd": 4,
-      "godot/scripts/Player.gd": 4,
+      "godot/scripts/Player.gd": 8,
       "godot/scripts/SpatialHash.gd": 4,
       "godot/tests/attack_lane_gradient_test.gd": 4,
       "godot/tests/enemy_silhouette_identity_test.gd": 4,
       "godot/tests/environment_identity_test.gd": 4,
       "godot/tests/first_playable_run_path_test.gd": 4,
       "godot/tests/spatial_hash_test.gd": 4,
+      "tools/blender/animate_v2_character.py": 4,
       "tools/blender/build_enemy_armor.py": 8,
       "tools/blender/build_survivor_armor.py": 4,
-      "tools/blender/generate_mpfb_character.py": 4,
-      "tools/sprites/audit_final_art_status.py": 4
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/build_v2_headgear.py": 4,
+      "tools/blender/generate_mpfb_character.py": 8,
+      "tools/sprites/audit_final_art_status.py": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "assertion": {
       "godot/scripts/AssetLibrary.gd": 4,
@@ -2890,6 +2912,15 @@
       "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/CombatOverlayViewport.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/CombatOverlayViewportTest.java": 4
+    },
+    "clips": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/animate_v2_character.py": 4,
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/build_v2_headgear.py": 4,
+      "tools/blender/generate_mpfb_character.py": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "close": {
       "android/src/androidTest/java/com/deadlinezero/game/android/AndroidResponsiveUiVisualProbeTest.java": 4,
@@ -3705,7 +3736,7 @@
     "feat": {
       "godot/scripts/Accessibility.gd": 4,
       "godot/scripts/ArcLinkFx.gd": 8,
-      "godot/scripts/AssetLibrary.gd": 28,
+      "godot/scripts/AssetLibrary.gd": 32,
       "godot/scripts/BurnStatusFx.gd": 4,
       "godot/scripts/CombatAudio.gd": 4,
       "godot/scripts/CombatGroundMark.gd": 4,
@@ -3766,7 +3797,7 @@
       "godot/tests/weapon_protocol_behavior_test.gd": 8,
       "godot/tests/world_target_lock_test.gd": 4,
       "tools/audio/generate_deadline_zero_audio.py": 4,
-      "tools/blender/build_enemy_armor.py": 4
+      "tools/blender/animate_v2_character.py": 4
     },
     "feature": {
       "godot/tests/play_feature_graphic_render_test.gd": 12,
@@ -3927,6 +3958,15 @@
       "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/ui/UiIconRenderer.java": 4,
       "core/src/main/java/com/deadlinezero/game/ui/UiRenderer.java": 4
+    },
+    "four": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/animate_v2_character.py": 4,
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/build_v2_headgear.py": 4,
+      "tools/blender/generate_mpfb_character.py": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "frame": {
       "godot/scripts/Enemy.gd": 4,
@@ -4633,11 +4673,16 @@
       "tools/blender/build_industrial_kit.py": 4
     },
     "kits": {
-      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 8,
       "godot/scripts/Enemy.gd": 4,
-      "godot/scripts/Player.gd": 4,
+      "godot/scripts/Player.gd": 8,
+      "tools/blender/animate_v2_character.py": 4,
       "tools/blender/build_enemy_armor.py": 4,
-      "tools/blender/build_survivor_armor.py": 4
+      "tools/blender/build_survivor_armor.py": 4,
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/build_v2_headgear.py": 4,
+      "tools/blender/generate_mpfb_character.py": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "lanes": {
       "godot/scripts/Enemy.gd": 4,
@@ -4827,6 +4872,15 @@
       "godot/tests/upgrade_presentation_test.gd": 4,
       "godot/tests/weapon_profile_data_test.gd": 4,
       "godot/tests/weapon_protocol_behavior_test.gd": 4
+    },
+    "maps": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/animate_v2_character.py": 4,
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/build_v2_headgear.py": 4,
+      "tools/blender/generate_mpfb_character.py": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "marker": {
       "godot/scripts/Player.gd": 8,
@@ -5062,7 +5116,13 @@
       "godot/tests/upgrade_choice_render_test.gd": 4
     },
     "mpfb2": {
-      "tools/blender/generate_mpfb_character.py": 4
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/animate_v2_character.py": 4,
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/build_v2_headgear.py": 4,
+      "tools/blender/generate_mpfb_character.py": 8,
+      "tools/textures/generate_character_textures.py": 4
     },
     "music": {
       "godot/scripts/Hud.gd": 4,
@@ -5074,13 +5134,13 @@
       "godot/tests/weapon_presentation_test.gd": 4
     },
     "native": {
-      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 8,
       "godot/scripts/CombatAudio.gd": 4,
       "godot/scripts/Enemy.gd": 12,
       "godot/scripts/Hud.gd": 16,
       "godot/scripts/ImpactFx.gd": 8,
       "godot/scripts/Main.gd": 28,
-      "godot/scripts/Player.gd": 12,
+      "godot/scripts/Player.gd": 16,
       "godot/scripts/Projectile.gd": 8,
       "godot/scripts/XpOrb.gd": 4,
       "godot/tests/authored_asset_validation.gd": 4,
@@ -5091,7 +5151,12 @@
       "godot/tests/run_end_ux_test.gd": 4,
       "godot/tests/smoke_test.gd": 4,
       "godot/tests/upgrade_presentation_test.gd": 4,
-      "godot/tests/weapon_presentation_test.gd": 4
+      "godot/tests/weapon_presentation_test.gd": 4,
+      "tools/blender/animate_v2_character.py": 4,
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/build_v2_headgear.py": 4,
+      "tools/blender/generate_mpfb_character.py": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "newly": {
       "core/src/main/java/com/deadlinezero/game/abilities/AbilitySynergyUnlockDetector.java": 4,
@@ -5325,9 +5390,10 @@
       "godot/tests/player_pressure_marker_test.gd": 4
     },
     "pbr": {
-      "godot/scripts/AssetLibrary.gd": 16,
+      "godot/scripts/AssetLibrary.gd": 20,
       "godot/scripts/Enemy.gd": 4,
       "godot/scripts/Main.gd": 4,
+      "godot/scripts/Player.gd": 4,
       "godot/scripts/SpatialHash.gd": 4,
       "godot/tests/attack_lane_gradient_test.gd": 4,
       "godot/tests/enemy_silhouette_identity_test.gd": 8,
@@ -5335,7 +5401,12 @@
       "godot/tests/first_playable_run_path_test.gd": 4,
       "godot/tests/industrial_material_sharing_test.gd": 4,
       "godot/tests/industrial_prop_material_test.gd": 4,
-      "godot/tests/spatial_hash_test.gd": 4
+      "godot/tests/spatial_hash_test.gd": 4,
+      "tools/blender/animate_v2_character.py": 4,
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/build_v2_headgear.py": 4,
+      "tools/blender/generate_mpfb_character.py": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "per-sector": {
       "godot/scripts/Enemy.gd": 4,
@@ -6819,6 +6890,15 @@
       "godot/tests/authored_asset_validation.gd": 4,
       "godot/tests/smoke_test.gd": 4
     },
+    "survivors": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/animate_v2_character.py": 4,
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/build_v2_headgear.py": 4,
+      "tools/blender/generate_mpfb_character.py": 4,
+      "tools/textures/generate_character_textures.py": 4
+    },
     "swangle": {
       "godot/tests/mobile_orientation_test.gd": 4
     },
@@ -7143,9 +7223,14 @@
       "core/src/test/java/com/deadlinezero/game/visual/PlayerProjectilePresentationTest.java": 4
     },
     "v2": {
-      "godot/scripts/AssetLibrary.gd": 4,
-      "tools/blender/generate_mpfb_character.py": 4,
-      "tools/blender/import_character_v2.py": 4
+      "godot/scripts/AssetLibrary.gd": 8,
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/animate_v2_character.py": 4,
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/build_v2_headgear.py": 4,
+      "tools/blender/generate_mpfb_character.py": 8,
+      "tools/blender/import_character_v2.py": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "validate": {
       "godot/scripts/ArcLinkFx.gd": 4,
@@ -7161,6 +7246,15 @@
     "validation": {
       "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java": 4,
       "tools/sprites/normalize_actor_frames.py": 4
+    },
+    "varied": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/animate_v2_character.py": 4,
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/build_v2_headgear.py": 4,
+      "tools/blender/generate_mpfb_character.py": 4,
+      "tools/textures/generate_character_textures.py": 4
     },
     "vault": {
       "tools/environment/generate_cryo_vault_candidate.py": 4,
