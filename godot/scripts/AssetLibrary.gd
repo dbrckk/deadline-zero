@@ -18,6 +18,18 @@ const SURVIVOR_V2 := {
     "anvil": "res://assets/generated/actors/dz_anvil_v2.glb",
     "wraith": "res://assets/generated/actors/dz_wraith_v2.glb"
 }
+const SURVIVOR_V2_HELMET := {
+    "rook": "res://assets/generated/actors/dz_v2_helmet_rook.glb",
+    "vesper": "res://assets/generated/actors/dz_v2_helmet_vesper.glb",
+    "anvil": "res://assets/generated/actors/dz_v2_helmet_anvil.glb",
+    "wraith": "res://assets/generated/actors/dz_v2_helmet_wraith.glb"
+}
+const SURVIVOR_V2_ARMOR := {
+    "rook": "res://assets/generated/actors/dz_v2_armor_rook.glb",
+    "vesper": "res://assets/generated/actors/dz_v2_armor_vesper.glb",
+    "anvil": "res://assets/generated/actors/dz_v2_armor_anvil.glb",
+    "wraith": "res://assets/generated/actors/dz_v2_armor_wraith.glb"
+}
 const HERO_KIT_ROOK := "res://assets/generated/heroes/dz_hero_kit_rook.glb"
 const HERO_KIT_VESPER := "res://assets/generated/heroes/dz_hero_kit_vesper.glb"
 const HERO_KIT_ANVIL := "res://assets/generated/heroes/dz_hero_kit_anvil.glb"
@@ -719,13 +731,63 @@ static func _load_v2_or_fallback(v2_path: String, fallback_path: String) -> Node
             return fb_packed.instantiate() as Node3D
     return null
 
+static var _hero_skin_material_cache: ShaderMaterial
+static var _hero_fabric_material_cache: ShaderMaterial
+
+static func _character_finish_material(albedo_path: String, normal_path: String, orm_path: String, tint: Color, rim: float) -> ShaderMaterial:
+    var material := ShaderMaterial.new()
+    material.shader = load("res://shaders/character_finish.gdshader")
+    if material.shader == null:
+        return null
+    material.set_shader_parameter("albedo_tex", load(albedo_path))
+    material.set_shader_parameter("normal_tex", load(normal_path))
+    material.set_shader_parameter("orm_tex", load(orm_path))
+    material.set_shader_parameter("tint", tint)
+    material.set_shader_parameter("rim_strength", rim)
+    return material
+
+static func survivor_helmet_v2(hero_id: String) -> Node3D:
+    var path := String(SURVIVOR_V2_HELMET.get(hero_id, ""))
+    if path.is_empty() or not ResourceLoader.exists(path):
+        return null
+    return _production_asset(path)
+
+static func survivor_v2_armor(hero_id: String) -> Node3D:
+    var path := String(SURVIVOR_V2_ARMOR.get(hero_id, ""))
+    if path.is_empty() or not ResourceLoader.exists(path):
+        return null
+    return _production_asset(path)
+
+static func hero_skin_material() -> ShaderMaterial:
+    if _hero_skin_material_cache == null:
+        _hero_skin_material_cache = _character_finish_material(
+            "res://assets/generated/textures/hero_skin_albedo.png",
+            "res://assets/generated/textures/hero_skin_normal.png",
+            "res://assets/generated/textures/hero_skin_orm.png",
+            Color(0.86, 0.80, 0.78, 1.0), 0.18
+        )
+    return _hero_skin_material_cache
+
+static func hero_fabric_material() -> ShaderMaterial:
+    if _hero_fabric_material_cache == null:
+        _hero_fabric_material_cache = _character_finish_material(
+            "res://assets/generated/textures/hero_fabric_albedo.png",
+            "res://assets/generated/textures/hero_fabric_normal.png",
+            "res://assets/generated/textures/hero_fabric_orm.png",
+            Color(1.0, 1.0, 1.0, 1.0), 0.26
+        )
+    return _hero_fabric_material_cache
+
 static func survivor_v2(hero_id: String) -> Node3D:
     var v2_path := String(SURVIVOR_V2.get(hero_id, ""))
     var node := _load_v2_or_fallback(v2_path, PLAYER)
     if node != null and not v2_path.is_empty() and ResourceLoader.exists(v2_path):
-        # MPFB ships a pale default skin material; grade the v2 base into the
-        # dark containment palette so it sits under the authored armor.
-        _grade_mesh_tree(node, Color(0.26, 0.32, 0.38), 0.84, 0.08)
+        # Authored PBR skin material shared by every v2 survivor; armor covers
+        # most of the body and soft/rubber pieces use the fabric material.
+        var skin := hero_skin_material()
+        if skin != null:
+            for raw in node.find_children("*", "MeshInstance3D", true, false):
+                (raw as MeshInstance3D).material_override = skin
     return node
 
 static func enemy_v2(kind: String, variant: String = "") -> Node3D:

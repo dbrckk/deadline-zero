@@ -821,7 +821,7 @@ func _build_visual() -> void:
     # the authored clips; otherwise keep the Quaternius fallback so the
     # survivor never freezes in a T-pose.
     var v2_anim := DZAssetLibrary.animation_player(authored_visual)
-    if hero_id == "rook" and v2_anim != null and not v2_anim.has_animation("Idle_Gun"):
+    if v2_anim == null or not v2_anim.has_animation("Idle_Gun"):
         var fallback := DZAssetLibrary.player()
         if fallback != null:
             authored_visual.queue_free()
@@ -996,24 +996,42 @@ func _add_hero_kit_cylinder(parent: Node3D, name_value: String, top_radius: floa
 func _mount_survivor_armor() -> void:
     if authored_visual == null or hero_edge_material == null:
         return
-    var armor := DZAssetLibrary.survivor_armor(hero_id)
-    if armor == null:
-        return
-    armor.name = "SurvivorArmor"
-    authored_visual.add_child(armor)
-    DZAssetLibrary.bind_bone_extras(armor, authored_visual)
-    for node in armor.find_children("*", "MeshInstance3D", true, false):
-        var mesh := node as MeshInstance3D
-        if mesh == null or mesh.mesh == null:
-            continue
-        mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-        for surf in range(mesh.mesh.get_surface_count()):
-            var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
-            var source_name := String(src.resource_name).to_lower() if src != null else ""
-            if source_name.contains("glow"):
-                mesh.set_surface_override_material(surf, hero_edge_material)
-            elif source_name.contains("armor_main") and armor_main_material != null:
-                mesh.set_surface_override_material(surf, armor_main_material)
+    var using_v2 := ResourceLoader.exists(String(DZAssetLibrary.SURVIVOR_V2.get(hero_id, "")))
+    var armor: Node3D
+    var v2_helmet: Node3D
+    if using_v2:
+        armor = DZAssetLibrary.survivor_v2_armor(hero_id)
+        v2_helmet = DZAssetLibrary.survivor_helmet_v2(hero_id)
+    else:
+        armor = DZAssetLibrary.survivor_armor(hero_id)
+    var roots: Array = []
+    if armor != null:
+        armor.name = "SurvivorArmor"
+        authored_visual.add_child(armor)
+        DZAssetLibrary.bind_bone_extras(armor, authored_visual)
+        roots.append(armor)
+    if v2_helmet != null:
+        v2_helmet.name = "SurvivorV2Helmet"
+        authored_visual.add_child(v2_helmet)
+        DZAssetLibrary.bind_bone_extras(v2_helmet, authored_visual)
+        roots.append(v2_helmet)
+    for root_armor in roots:
+        for node in root_armor.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            if mesh == null or mesh.mesh == null:
+                continue
+            mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            for surf in range(mesh.mesh.get_surface_count()):
+                var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+                var source_name := String(src.resource_name).to_lower() if src != null else ""
+                if source_name.contains("glow"):
+                    mesh.set_surface_override_material(surf, hero_edge_material)
+                elif source_name.contains("armor_main") and armor_main_material != null:
+                    mesh.set_surface_override_material(surf, armor_main_material)
+                elif source_name.contains("rubber"):
+                    var fabric := DZAssetLibrary.hero_fabric_material()
+                    if fabric != null:
+                        mesh.set_surface_override_material(surf, fabric)
 
 func _build_weapon_kit() -> void:
     if rifle_visual == null or weapon_accent_material == null:

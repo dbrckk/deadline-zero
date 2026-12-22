@@ -84,6 +84,12 @@ uniquement avec attribution tracée dans `godot/assets/third_party/ASSET_SOURCES
 - - Animations : `tools/blender/retarget_v2_animations.py` copie les 20 actions
   Quaternius (`Idle_Gun`, `Run_Gun`, `HitReact`, etc.) sur le rig v2 ; le GLB
   exporte 20 clips et `Player.gd` active v2 pour Rook avec garde-fou anti-T-pose.
-- Prochaine étape : habiller plus finement la tête/casque de cette base, puis
-  produire les 3 autres survivants avec le même script (paramètres morphologiques
-  dans MPFB).
+- Variations : `generate_mpfb_character.py -- --hero <rook|vesper|anvil|wraith>`
+  applique des presets morphologiques (genre, muscle, poids, taille, proportions)
+  et produit 4 bases distinctes.
+- Textures : `tools/textures/generate_character_textures.py` génère les maps PBR
+  peau (1024) et tissu (512), appliquées via `character_finish.gdshader`.
+- Armures v2 : `build_v2_armor.py` et `build_v2_headgear.py` créent les kits
+  complets dans l'espace MPFB2 (torse, épaulières, brassards, jambières, bottes,
+  casque) ; `animate_v2_character.py` remplace le retarget Quaternius par des
+  clips authored sur le rig MPFB2 (`Idle_Gun`, `Run_Gun`, `HitReact`, `Death`).

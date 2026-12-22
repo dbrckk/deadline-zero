@@ -308,3 +308,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Affixes d'élite : `DZEliteAffixCatalog` (Volatile ×1.10 vitesse/×1.15 dégâts, Armored ×0.90/×0.95, Frigid ×0.95/×1.0), teinte d'armure/signature dédiée, toast limité à 1/8 s, Elite Bounty prioritaire ; sonde ELITE_AFFIX_PROBE_OK.
 
 - [x] Casque Rook v2 niveau supérieur : détail arrière authored (`RearCrest`, `OccipitalPlate`, `NapeGuard`, `RearTempleL/R`, `RearVent` + glow, `NapeBolt`) visible caméra troisième personne ; kit 4410 tris / 16 pièces, capture 720×1280 revue.
+
+- [x] Personnages v2 niveau supérieur : 4 survivants MPFB2 distincts (presets genre/muscle/poids/taille/proportions) exportés en GLB ; animations natives MPFB2 (`Idle_Gun`, `Run_Gun`, `Walk_Gun`, `Idle`, `Run`, `HitReact`, `Death`) générées par `animate_v2_character.py` ; textures PBR procédurales peau (1024) et tissu (512) avec shader `character_finish.gdshader` ; kits d'armure complets authored dans l'espace MPFB2 (`dz_v2_armor_*` 2 560 tris/12 pièces + casques `dz_v2_helmet_*` 1 202 tris) remplaçant les kits Quaternius sur les héros v2 ; capture 720×1280 revue.

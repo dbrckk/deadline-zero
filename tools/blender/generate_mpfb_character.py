@@ -16,13 +16,19 @@ Quaternius-compatible bone names (MPFB game_engine rig renamed) and the mesh
 decimated to <= 22000 triangles.
 """
 from __future__ import annotations
+import argparse
 import importlib
 import sys
 from pathlib import Path
 import bpy
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT_BLEND = ROOT / "art_sources/characters_v2/survivor_rook.blend"
+PRESETS = {
+    "rook": {"gender": 1.0, "muscle": 0.62, "weight": 0.50, "height": 0.56, "proportions": 0.66},
+    "vesper": {"gender": 0.0, "muscle": 0.46, "weight": 0.40, "height": 0.50, "proportions": 0.36},
+    "anvil": {"gender": 1.0, "muscle": 0.84, "weight": 0.78, "height": 0.68, "proportions": 0.82},
+    "wraith": {"gender": 0.0, "muscle": 0.56, "weight": 0.38, "height": 0.72, "proportions": 0.48},
+}
 BONE_MAP = {
     "pelvis": "Hips",
     "spine_01": "Torso",
@@ -64,8 +70,19 @@ def main() -> None:
     if "bl_ext.user_default.mpfb" not in bpy.context.preferences.addons:
         bpy.ops.preferences.addon_enable(module="bl_ext.user_default.mpfb")
     HumanService = _service("mpfb.services.humanservice", "HumanService")
+    HumanObjectProperties = _service("mpfb.entities.objectproperties", "HumanObjectProperties")
+    TargetService = _service("mpfb.services.targetservice", "TargetService")
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--hero", choices=sorted(PRESETS.keys()), default="rook")
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    preset = PRESETS[args.hero]
+    out_blend = ROOT / f"art_sources/characters_v2/survivor_{args.hero}.blend"
 
     human = HumanService.create_human()
+    for key, value in preset.items():
+        HumanObjectProperties.set_value(key, float(value), entity_reference=human)
+    TargetService.reapply_macro_details(human)
     rig = HumanService.add_builtin_rig(human, "game_engine")
 
     # Bake MPFB shape keys, then decimate while preserving vertex groups/weights.
@@ -88,9 +105,9 @@ def main() -> None:
             bone.name = new
     for obj in bpy.data.objects:
         obj.select_set(False)
-    OUT_BLEND.parent.mkdir(parents=True, exist_ok=True)
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUT_BLEND))
-    print(f"MPFB_CHARACTER_OK source={OUT_BLEND} tris={tri_count(human.data)} bones={len(rig.data.bones)}")
+    out_blend.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out_blend))
+    print(f"MPFB_CHARACTER_OK hero={args.hero} source={out_blend} tris={tri_count(human.data)} bones={len(rig.data.bones)}")
 
 
 if __name__ == "__main__":
