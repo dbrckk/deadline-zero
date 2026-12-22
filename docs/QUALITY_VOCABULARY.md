@@ -294,3 +294,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Audio adaptatif : battement santé basse sous 30 % PV (`ui_hit_player` pitch 0.62–0.66, -13 dB, 1.15 s) et lift de volume musique +1.2 dB par phase de boss.
 
 - [x] QA Android physique : protocole `docs/ANDROID_PERFORMANCE_QA.md` (4 secteurs × Performance ON/OFF, boss phase III, Elite Bounty, critères p95 < 33/40 ms, captures `performance-probe.json`/`graphics-profile-matrix.json`/`performance-stress.json`) ; toujours bloqué par l'absence de téléphone réel et des secrets Play.
+
+- [x] Pipeline personnages v2 : `tools/blender/import_character_v2.py` valide 13 os + budget tris par rôle et exporte GLB (`CHARACTER_V2_OK role=survivor tris=9458 bones=13` sur la référence Quaternius) ; hooks `DZAssetLibrary.survivor_v2`/`enemy_v2` avec fallback strict ; shader `character_finish.gdshader` (PBR + rim 0,22, sans lumière) ; contrat `docs/CHARACTER_V2_CONTRACT.md` et `docs/ART_PIPELINE_V2.md` ; sources artistiques v2 encore en attente.
