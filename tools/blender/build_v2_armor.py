@@ -102,6 +102,26 @@ def build_hero(hero: str) -> None:
     assert 1500 <= tris <= 7000, f"v2 armor {hero} tris {tris} out of budget"
     hs.export_glb(OUT / f"dz_v2_armor_{hero}.glb", objects, f"dz_v2_armor_{hero}", "survivor_v2_armor")
     print(f"V2_ARMOR_EXPORTED hero={hero} tris={tris} nodes={len(objects)}")
+    for suffix, ratio in (("lod1", 0.40), ("lod2", 0.15)):
+        copies = []
+        for src in objects:
+            copy = src.copy()
+            copy.data = src.data.copy()
+            bpy.context.collection.objects.link(copy)
+            copy.name = f"{src.name}_{suffix}"
+            mod = copy.modifiers.new(name="LOD_Decimate", type="DECIMATE")
+            mod.decimate_type = "COLLAPSE"
+            mod.ratio = ratio
+            bpy.context.view_layer.objects.active = copy
+            bpy.ops.object.modifier_apply(modifier=mod.name)
+            copy["dz_bone"] = src["dz_bone"]
+            copy["dz_bone_role"] = "rigid"
+            copies.append(copy)
+        hs.export_glb(OUT / f"dz_v2_armor_{hero}_{suffix}.glb", copies,
+                      f"dz_v2_armor_{hero}_{suffix}", "survivor_v2_armor")
+        print(f"V2_ARMOR_LOD_EXPORTED hero={hero} lod={suffix} tris={hs.tri_budget(copies)}")
+        for copy in copies:
+            bpy.data.objects.remove(copy, do_unlink=True)
 
 
 if __name__ == "__main__":

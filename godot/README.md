@@ -46,3 +46,5 @@ Active skill: press `Q` or the HUD `PULSE` button (12 s cooldown, 4.2 m radius, 
 Elite affixes: elites roll Volatile, Armored or Frigid modifiers with tinted armor and speed/damage adjustments (more likely on Veteran/Nightmare); Elite Bounty keeps its gold marker and guaranteed cache.
 
 Survivor v2: all four MPFB2 bases are generated with distinct morphological presets, PBR skin/fabric maps, authored v2 armor/helmet kits and native MPFB2 animation clips (`Idle_Gun`, `Run_Gun`, `Walk_Gun`, `HitReact`, `Death`); Quaternius armor remains the fallback when a v2 GLB is absent.
+
+AAA art pass: 2K PBR maps for skin/fabric/armor, detail/SSS shader, AnimationTree state blending and LOD1/LOD2 armor kits; gate `python3 tools/art/validate_aaa_art.py` checks the full character asset contract.

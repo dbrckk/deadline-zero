@@ -316,3 +316,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Combinaison v2 : surfaces MPFB2 séparées en `M_Hero_Skin` (tête, mains, doigts, cou) et `M_Hero_Fabric` (corps) dans `generate_mpfb_character.py` ; `DZAssetLibrary.survivor_v2` applique peau PBR ou tissu PBR par surface ; capture 720×1280 revue (silhouette blindée sombre cohérente, mains/tête en peau).
 
 - [x] Passe AAA textures/PBR : 9 maps 2048 px (peau, tissu, armure) générées par `tools/textures/generate_character_textures.py` ; shader `character_finish.gdshader` enrichi (normal détail ×4, SSS peau, wetness, anisotropie tissu) ; matériau armure PBR v2 partagé ; gate `tools/art/validate_aaa_art.py` → AAA_ART_AUTOMATED_OK ; grille `docs/AAA_ART_TARGET.md` (10/10 non déclaré, lignes restantes tracées).
+
+- [x] Passe AAA suite : `AnimationTree` 4 états avec crossfade 0,14 s dans `Player.gd` ; LOD1/LOD2 d'armure générées (1 012 / 338 tris) ; cibles faciales supplémentaires sourcils/yeux/lèvres par héros ; gate AAA étendu aux LOD ; ANIM_BLEND_PROBE_OK.

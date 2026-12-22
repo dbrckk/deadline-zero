@@ -134,6 +134,16 @@ def main() -> None:
         full = os.path.join(targets_root, target_path)
         if os.path.exists(full):
             TargetService.load_target(human, full, weight=weight)
+    extra_targets = {
+        "rook": [("eyebrows/eyebrows-trans-forward.target.gz", 0.45), ("eyes/l-eye-scale-incr.target.gz", 0.40), ("mouth/mouth-upperlip-height-incr.target.gz", 0.35)],
+        "vesper": [("eyebrows/eyebrows-angle-up.target.gz", 0.35), ("eyes/r-eye-scale-incr.target.gz", 0.45), ("mouth/mouth-lowerlip-volume-incr.target.gz", 0.40)],
+        "anvil": [("eyebrows/eyebrows-trans-down.target.gz", 0.45), ("eyes/l-eye-height1-incr.target.gz", 0.35), ("mouth/mouth-upperlip-volume-incr.target.gz", 0.35)],
+        "wraith": [("eyebrows/eyebrows-angle-down.target.gz", 0.40), ("eyes/r-eye-height2-incr.target.gz", 0.40), ("mouth/mouth-lowerlip-width-incr.target.gz", 0.35)],
+    }[args.hero]
+    for target_path, weight in extra_targets:
+        full = os.path.join(targets_root, target_path)
+        if os.path.exists(full):
+            TargetService.load_target(human, full, weight=weight)
     rig = HumanService.add_builtin_rig(human, "game_engine")
 
     # Bake MPFB shape keys, then decimate while preserving vertex groups/weights.

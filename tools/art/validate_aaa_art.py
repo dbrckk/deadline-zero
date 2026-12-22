@@ -45,6 +45,10 @@ for hero in ["rook", "vesper", "anvil", "wraith"]:
         ap = GLB_DIR / f"dz_v2_{armor}_{hero}.glb"
         if not ap.exists():
             errors.append(f"missing {ap.name}")
+    for lod in ["lod1", "lod2"]:
+        lp = GLB_DIR / f"dz_v2_armor_{hero}_{lod}.glb"
+        if not lp.exists():
+            errors.append(f"missing {lp.name}")
 
 if errors:
     print("AAA_ART_AUTOMATED_FAIL")
