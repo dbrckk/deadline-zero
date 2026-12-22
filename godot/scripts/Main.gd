@@ -653,6 +653,15 @@ func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
         post_grade.set_boss_pressure(phase)
     if lighting != null:
         lighting.set_boss_phase(phase)
+    var phase_fx := ImpactFx.new()
+    phase_fx.name = "BossPhaseBreakBurst"
+    phase_fx.color = Color(1.0, 0.44, 0.12) if phase == 2 else Color(1.0, 0.20, 0.16)
+    phase_fx.scale_boost = 2.05 if phase == 2 else 2.35
+    add_child(phase_fx)
+    phase_fx.global_position = at - Vector3(0.0, 0.45, 0.0)
+    if camera_shake_enabled:
+        camera_kick = maxf(camera_kick, 0.10 + 0.03 * float(phase))
+        impact_fov_pulse = maxf(impact_fov_pulse, 0.55 + 0.15 * float(phase))
     if hud != null:
         hud.pulse_boss_phase(phase)
     var fx := ImpactFx.new()
@@ -770,7 +779,7 @@ func _on_enemy_died(xp_value: int, at: Vector3) -> void:
     if hud != null and kill_chain >= 2:
         hud.show_kill_chain(kill_chain)
     if kill_chain >= 5 and kill_chain % 5 == 0:
-        _play_ui_audio("chain")
+        _play_ui_audio("chain", clampf(0.92 + float(kill_chain) * 0.012, 0.92, 1.34))
         if camera_shake_enabled:
             camera_kick = maxf(camera_kick, 0.080 + minf(float(kill_chain), 25.0) * 0.002)
     _sync_overdrive()

@@ -277,3 +277,6 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Orage de Drowned Relay : éclairs lointains rares et brefs dans `post_grade.gdshader` (créneaux déterministes, désactivés par `reduced_flashes` via `low_health_pulse`), ondulations de flaques renforcées (0.16 / émission 0.18) ; zéro lumière ou draw call ajouté.
 
 - [x] Palette daltonienne complète : `DZAccessibility` centralise danger ambre (1.0, 0.62, 0.08) / cœur bleu clair (0.78, 0.94, 1.0) ; appliquée aux télégraphes ennemis (`Enemy._show_telegraph`), aux hazards (`SectorHazard` accent/colonne/éruption) et aux bolts Harrier (`EnemyProjectile` cœur/halo/trail, cache invalidé au changement de mode) ; mode normal strictement inchangé.
+
+- [x] Spectacle boss : `BossPhaseBreakBurst` (ImpactFx ambre en phase II, rouge en phase III, échelle 2,05/2,35, décalé de -0,45 m) + kick caméra 0,10–0,19 et FOV pulse 0,55–0,85 borné par `camera_shake_enabled`, sans nouvelle lumière.
+- [x] Kill-chain : pitch du cue `chain` progressif `clampf(0.92 + 0.012 × kills, 0.92, 1.34)` à chaque palier de 5 kills (1,04 à 10, plafond 1,34 à 35+).
