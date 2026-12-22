@@ -8800,6 +8800,8 @@ func _sync_overdrive() -> void:
     overdrive_active = active
     if player != null and is_instance_valid(player):
         player.set_overdrive(active)
+    if post_grade != null:
+        post_grade.set_overdrive(active)
 
 func _spawn_kill_confirmation_fx(at: Vector3, boss: bool) -> void:
     var fx := ImpactFx.new()
@@ -9216,6 +9218,7 @@ func _finish_run(won: bool) -> void:
     if post_grade != null:
         post_grade.set_low_health(0.0)
         post_grade.set_boss_pressure(0)
+        post_grade.set_overdrive(false)
     if lighting != null:
         lighting.set_boss_phase(1)
     boss_phase_level = 1
@@ -10650,6 +10653,7 @@ var shot_streams := {}
 var damage_pulse: MeshInstance3D
 var damage_pulse_material: StandardMaterial3D
 var muzzle_flash: MeshInstance3D
+var overdrive_aura: GPUParticles3D
 var muzzle_flash_material: StandardMaterial3D
 var muzzle_flash_tween: Tween
 var rifle_visual: Node3D
@@ -11346,6 +11350,8 @@ func set_overdrive(enabled: bool) -> void:
     overdrive_active = enabled
     if enabled:
         fire_clock = minf(fire_clock, _shot_interval())
+    if overdrive_aura != null:
+        overdrive_aura.emitting = enabled
     _refresh_player_marker_style()
 
 func _fire_at(enemy: DZEnemy) -> void:
@@ -11447,6 +11453,7 @@ func _build_visual() -> void:
         _build_dash_feedback()
         _build_target_lock_marker()
         _build_muzzle_flash()
+        _build_overdrive_aura()
         _build_damage_feedback()
         return
 
@@ -11495,6 +11502,7 @@ func _build_visual() -> void:
     _build_dash_feedback()
     _build_target_lock_marker()
     _build_muzzle_flash()
+    _build_overdrive_aura()
     _build_damage_feedback()
 
 func _build_tactical_rig() -> void:
@@ -12061,6 +12069,45 @@ func _build_muzzle_flash() -> void:
         muzzle_flash.add_child(spike)
     add_child(muzzle_flash)
 
+func _build_overdrive_aura() -> void:
+    if overdrive_aura != null:
+        return
+    overdrive_aura = GPUParticles3D.new()
+    overdrive_aura.name = "OverdriveAura"
+    overdrive_aura.amount = 14
+    overdrive_aura.lifetime = 0.55
+    overdrive_aura.randomness = 0.6
+    overdrive_aura.local_coords = false
+    overdrive_aura.position = Vector3(0.0, 0.22, 0.0)
+    overdrive_aura.visibility_aabb = AABB(Vector3(-1.0, -0.5, -1.0), Vector3(2.0, 2.2, 2.0))
+    overdrive_aura.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    overdrive_aura.emitting = overdrive_active
+    var process := ParticleProcessMaterial.new()
+    process.direction = Vector3(0.0, 1.0, 0.0)
+    process.spread = 24.0
+    process.initial_velocity_min = 0.65
+    process.initial_velocity_max = 1.55
+    process.gravity = Vector3(0.0, 0.55, 0.0)
+    process.scale_min = 0.45
+    process.scale_max = 1.0
+    process.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
+    process.emission_sphere_radius = 0.34
+    process.color = Color(1.0, 0.72, 0.24, 0.72)
+    overdrive_aura.process_material = process
+    var mesh := QuadMesh.new()
+    mesh.size = Vector2(0.055, 0.13)
+    var mat := StandardMaterial3D.new()
+    mat.albedo_color = Color(1.0, 0.70, 0.22, 0.78)
+    mat.emission_enabled = true
+    mat.emission = Color(1.0, 0.58, 0.16)
+    mat.emission_energy_multiplier = 2.6
+    mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+    mesh.material = mat
+    overdrive_aura.draw_pass_1 = mesh
+    add_child(overdrive_aura)
+
 func _trigger_muzzle_flash() -> void:
     if muzzle_flash == null or not is_instance_valid(muzzle_flash):
         return
@@ -12204,6 +12251,8 @@ var _clock := 0.0
 var _damage_flash := 0.0
 var _colorblind_safe := false
 var _low_health := 0.0
+var _overdrive := 0.0
+var _overdrive_target := 0.0
 var reduced_flashes := false
 
 func _ready() -> void:
@@ -12233,6 +12282,10 @@ func configure(theme: Dictionary) -> void:
     material.set_shader_parameter("weather_color", theme.get("motes_color", Color(0.62, 0.78, 0.88, 0.22)))
     material.set_shader_parameter("boss_pressure", 0.0)
     material.set_shader_parameter("colorblind_safe", 1.0 if _colorblind_safe else 0.0)
+    material.set_shader_parameter("overdrive", _overdrive)
+
+func set_overdrive(active: bool) -> void:
+    _overdrive_target = 1.0 if active else 0.0
 
 func set_reduced_flashes(enabled: bool) -> void:
     reduced_flashes = enabled
@@ -12265,9 +12318,11 @@ func set_pressure(value: float) -> void:
 func _process(delta: float) -> void:
     _clock += delta
     _damage_flash = maxf(0.0, _damage_flash - delta * 2.8)
+    _overdrive = move_toward(_overdrive, _overdrive_target, delta * 4.2)
     if material != null:
         material.set_shader_parameter("damage_flash", _damage_flash)
         material.set_shader_parameter("time_offset", fmod(_clock, 10.0))
+        material.set_shader_parameter("overdrive", _overdrive)
 ```
 
 ## File: scripts/Projectile.gd

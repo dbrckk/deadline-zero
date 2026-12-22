@@ -1,12 +1,15 @@
 # Change impact
 
-Base: de2c71cf23a507ce5a1d08f377a830af923f52b0
-Head: cd99f5d63aa19452474221f5dc97294a1d6ad6e8
+Base: 81c75a3e43a4547acabcce7501f70fdac3a960b6
+Head: 6dcd5615fa6c4c5d36aaad3da3f586980be73d9c
 
 ## Changed files
 - M docs/QUALITY_VOCABULARY.md
 - M godot/README.md
-- M godot/shaders/floor_arena.gdshader
+- M godot/scripts/Main.gd
+- M godot/scripts/Player.gd
+- M godot/scripts/PostGrade.gd
+- M godot/shaders/post_grade.gdshader
 
 ## Affected areas
 - docs
