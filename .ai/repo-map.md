@@ -26585,6 +26585,8 @@ var elite_burst_clock := 2.4
 var boss_slam_clock := 3.6
 var boss_phase := 1
 var boss_presence_clock := 0.0
+var enemy_armor_root: Node3D
+var enemy_armor_pieces: Array[MeshInstance3D] = []
 var boss_aura_root: Node3D
 var boss_aura_inner: MeshInstance3D
 var boss_aura_outer: MeshInstance3D
@@ -26778,6 +26780,7 @@ func _physics_process(delta: float) -> void:
         if authored_anim != null:
             authored_anim.speed_scale = 0.0
         return
+    _update_enemy_armor_lod()
     if kind == "boss":
         _update_boss_phase()
         _update_boss_presence(delta)
@@ -27824,6 +27827,7 @@ func _mount_enemy_armor() -> void:
     if armor == null:
         return
     armor.name = "EnemyArmor"
+    enemy_armor_root = armor
     authored_visual.add_child(armor)
     var accent := Color(0.82, 0.18, 0.10)
     match kind:
@@ -27853,7 +27857,20 @@ func _mount_enemy_armor() -> void:
                 mesh.set_surface_override_material(surf, _signature_material(accent, 1.65))
             elif source_name.contains("enemy_armor"):
                 mesh.set_surface_override_material(surf, armor_material)
+    enemy_armor_pieces.clear()
+    for raw in armor.find_children("*", "MeshInstance3D", true, false):
+        var piece := raw as MeshInstance3D
+        if piece != null:
+            enemy_armor_pieces.append(piece)
     DZAssetLibrary.bind_bone_extras(armor, authored_visual)
+
+func _update_enemy_armor_lod() -> void:
+    if enemy_armor_pieces.is_empty() or target == null or not is_instance_valid(target):
+        return
+    var visible_now := kind == "boss" or target.global_position.distance_squared_to(global_position) < 400.0
+    for piece in enemy_armor_pieces:
+        if is_instance_valid(piece) and piece.visible != visible_now:
+            piece.visible = visible_now
 
 func _add_archetype_signature() -> void:
     if authored_visual == null:
@@ -32040,6 +32057,7 @@ var practical_lights: Array[OmniLight3D] = []
 var landmark_glows: Array[StandardMaterial3D] = []
 var stage_theme: Dictionary = {}
 var reduced_flashes := false
+var boss_phase := 1
 
 func build(theme: Dictionary) -> void:
     stage_theme = theme
@@ -32095,6 +32113,9 @@ func register_landmark_glows(materials: Array[StandardMaterial3D]) -> void:
 func set_reduced_flashes(enabled: bool) -> void:
     reduced_flashes = enabled
 
+func set_boss_phase(phase: int) -> void:
+    boss_phase = clampi(phase, 1, 3)
+
 func update(elapsed: float, pressure: float, boss_active: bool, relief: float) -> void:
     var t := elapsed
     var p := clampf(pressure, 0.0, 1.0)
@@ -32112,6 +32133,26 @@ func update(elapsed: float, pressure: float, boss_active: bool, relief: float) -
     for rim in rim_lights:
         if rim != null:
             rim.light_energy = float(stage_theme.get("rim_energy", 2.6)) * (0.94 + 0.06 * breath)
+    if boss_active and boss_phase >= 2:
+        var phase_pulse := 1.0 if reduced_flashes else 0.84 + 0.16 * sin(t * (5.0 + float(boss_phase) * 0.9))
+        var surge := 0.22 if boss_phase == 2 else 0.42
+        var hot := Color(1.0, 0.24, 0.06) if boss_phase == 2 else Color(1.0, 0.10, 0.14)
+        for lamp in practical_lights:
+            if lamp == null:
+                continue
+            lamp.light_energy = (0.86 + 0.22 * surge + 0.18 * p) * phase_pulse
+            lamp.light_color = (stage_theme.get("hazard", Color(1.0, 0.38, 0.12)) as Color).lerp(hot, 0.45)
+        for i in range(rim_lights.size()):
+            var rim := rim_lights[i]
+            if rim != null:
+                var side_hot := Color(1.0, 0.22, 0.06) if i == 0 else hot
+                rim.light_color = (stage_theme.get("rim_l", Color(1.0, 0.32, 0.10)) as Color).lerp(side_hot, 0.5)
+                rim.light_energy = float(stage_theme.get("rim_energy", 2.6)) * (1.0 + surge) * (0.94 + 0.06 * phase_pulse)
+    else:
+        for i in range(rim_lights.size()):
+            var rim := rim_lights[i]
+            if rim != null:
+                rim.light_color = stage_theme.get("rim_l", Color(1.0, 0.32, 0.10)) if i == 0 else stage_theme.get("rim_r", stage_theme.get("rim_l", Color(1.0, 0.32, 0.10)))
     for i in range(landmark_glows.size()):
         var mat := landmark_glows[i]
         if mat != null:
@@ -33117,6 +33158,8 @@ func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
     boss_phase_level = maxi(boss_phase_level, phase)
     if post_grade != null:
         post_grade.set_boss_pressure(phase)
+    if lighting != null:
+        lighting.set_boss_phase(phase)
     if hud != null:
         hud.pulse_boss_phase(phase)
     var fx := ImpactFx.new()
@@ -33137,6 +33180,8 @@ func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
 
 func _begin_victory_beat() -> void:
     boss_phase_level = 1
+    if lighting != null:
+        lighting.set_boss_phase(1)
     if post_grade != null:
         post_grade.set_boss_pressure(0)
     _play_extra_cue("ui_sector_clear", 0.96, -4.0)
@@ -33628,6 +33673,8 @@ func _finish_run(won: bool) -> void:
     if post_grade != null:
         post_grade.set_low_health(0.0)
         post_grade.set_boss_pressure(0)
+    if lighting != null:
+        lighting.set_boss_phase(1)
     boss_phase_level = 1
     run_won = won
     _play_ui_audio("level_up" if won else "game_over")
@@ -36848,16 +36895,14 @@ func _cached_core_material() -> StandardMaterial3D:
     _core_material_cache[key] = material
     return material
 
-func _cached_trail_material() -> StandardMaterial3D:
+func _cached_trail_material() -> ShaderMaterial:
     var key := _visual_cache_key()
     if _trail_material_cache.has(key):
-        return _trail_material_cache[key] as StandardMaterial3D
-    var material := StandardMaterial3D.new()
-    material.albedo_color = Color(tint.r * 0.76, tint.g * 0.76, tint.b * 0.76)
-    material.emission_enabled = true
-    material.emission = Color(tint.r * 0.86, tint.g * 0.86, tint.b * 0.86)
-    material.emission_energy_multiplier = 2.15
-    material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+        return _trail_material_cache[key] as ShaderMaterial
+    var material := ShaderMaterial.new()
+    material.shader = load("res://shaders/projectile_trail.gdshader")
+    material.set_shader_parameter("trail_color", Color(tint.r * 0.86, tint.g * 0.86, tint.b * 0.86, 0.92))
+    material.set_shader_parameter("energy", 2.35)
     _trail_material_cache[key] = material
     return material
 

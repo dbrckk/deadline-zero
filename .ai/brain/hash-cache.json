@@ -8,13 +8,13 @@
       "sha256": "f8cd437717a84b33a6e7dfeae8c06da94982b63ff29b616b4c3353d07ca2d89f",
       "size": 16534
     },
+    "core/src/main/java/com/deadlinezero/game/DeadlineZeroGame.java": {
+      "sha256": "41f391f8b157e6a521168f401989566788a2563a88262bf3256e0862fdf61c4b",
+      "size": 11146
+    },
     "core/src/main/java/com/deadlinezero/game/abilities/AbilitySystem.java": {
       "sha256": "7eaea7874dee7e878a2c2eca18d80aca6d9a92bc2921c399067808895a75e8e6",
       "size": 15517
-    },
-    "core/src/main/java/com/deadlinezero/game/abilities/AbilityType.java": {
-      "sha256": "eacea625f285c5d5866fc47a7e8c66be1cb3030cb2be7b599bb05b92fc6bbb21",
-      "size": 148
     },
     "core/src/main/java/com/deadlinezero/game/ai/BossIdentity.java": {
       "sha256": "b49a1734e6bdd2dfec6b2e6458f662c047951756d90764682239be456141a79b",
@@ -44,9 +44,9 @@
       "sha256": "efef3526eb5f3b6dfccf4397facfe1eefb2d21266a37f0427c21336d8a3ba15a",
       "size": 2808
     },
-    "core/src/main/java/com/deadlinezero/game/meta/RunLoadoutContext.java": {
-      "sha256": "df8b291c53f3aee81f247ee048f22a916151d270a1c17dff927b34bf936b2ebe",
-      "size": 6968
+    "core/src/main/java/com/deadlinezero/game/fx/DeathFx.java": {
+      "sha256": "ad84d28f55d22f92c78783cb1d2a20e1b6d8519df9e340083049431b6fe76bd9",
+      "size": 993
     },
     "core/src/main/java/com/deadlinezero/game/meta/RunStageContext.java": {
       "sha256": "5f180d8c6a5ed01ad6151720b5be2651dc33e4f79b131579830cf9e35b81dff9",
@@ -56,21 +56,9 @@
       "sha256": "94f499515ff68bd337efb7deb62755e1fd490331e6313674270f6a0df7f8eab7",
       "size": 1751
     },
-    "core/src/main/java/com/deadlinezero/game/progression/LegendaryChoice.java": {
-      "sha256": "dd8f117b587caf7bb787cef70c923eb35d976b1131108228b4ca24e96ae48e16",
-      "size": 5073
-    },
-    "core/src/main/java/com/deadlinezero/game/progression/Upgrade.java": {
-      "sha256": "dea1d1a2128e091a8bfe148a06ff9332daf9b470f544928e14c9c0c6aace88bc",
-      "size": 19457
-    },
     "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java": {
       "sha256": "46ee5995a21374358e141783902e70305a2581d0dfb2dc63d1bc9d7c9f6e5f08",
       "size": 58527
-    },
-    "core/src/main/java/com/deadlinezero/game/services/ThermalService.java": {
-      "sha256": "391e3cd969067e2cf32fa0a6bdebc2fce279da21f85f24211e53dc710f9dd7a9",
-      "size": 675
     },
     "core/src/main/java/com/deadlinezero/game/util/Pools.java": {
       "sha256": "0488ea523f482eb9f5f7f26b4a6467bfa163b7889340c35ec5a940d88f7e5f25",
@@ -100,6 +88,10 @@
       "sha256": "bc67ea0ee3ff5190a0ec97d314a240c1de5a36ba85cc28e56be25ccfb4572ade",
       "size": 18044
     },
+    "core/src/main/java/com/deadlinezero/game/visual/SingularityImpactTracker.java": {
+      "sha256": "ba6e29d7cc9b3d92191f72780cf2bcbf2e73b3e69b4b93153337b3a8ad4a8811",
+      "size": 3398
+    },
     "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java": {
       "sha256": "29472a6838a7528ab86793e9fe3e5ffa369e7d0a267b77acd852d88b52e76b41",
       "size": 13042
@@ -112,21 +104,29 @@
       "sha256": "855132060e816df35abbd8522e4b719e9ca34e9a79beb92bf58bd5232c00d07a",
       "size": 9760
     },
-    "godot/scripts/AssetLibrary.gd": {
-      "sha256": "5a4abda9fe2c73b0bd1471bb61552fc758de82c7df4292580cd0d792aea22e20",
-      "size": 45821
-    },
     "godot/scripts/Enemy.gd": {
-      "sha256": "6880f76bfb4f8c5569c48e17e94443e48fa25ab1239b0f1b736585802d4d27ff",
-      "size": 74424
+      "sha256": "062c105f6e8ff434bdbe8963d08c41fbd223efccf0d11772fbffe746c4518def",
+      "size": 75181
+    },
+    "godot/scripts/LightingDirector.gd": {
+      "sha256": "3e940a6b70ec45ca7869d3ddfabdf1e5a13986f4794e93f6cc73e655fa22888c",
+      "size": 4984
+    },
+    "godot/scripts/Main.gd": {
+      "sha256": "683604e42e330647fdde4b2efa0e93a9ff658fbc8d4c20a9bad2116959ee83ee",
+      "size": 92332
     },
     "godot/scripts/Player.gd": {
       "sha256": "16ebb785ff5b88194b62c2ca4b06eafad56a06cec5c074ffd5aec22feb614162",
       "size": 71299
     },
-    "tools/blender/build_enemy_armor.py": {
-      "sha256": "6958bb88f9148aefbef8d8b50d8cbcfcfa9842bd5b2eb0d806e7ee8ae826b05e",
-      "size": 9769
+    "godot/scripts/Projectile.gd": {
+      "sha256": "b62d2f1664acbe5b001c6fa2a4a9bd47c4c3a7a9347cd9cdffd166968f00343e",
+      "size": 18542
+    },
+    "godot/tests/weapon_presentation_test.gd": {
+      "sha256": "67c705dcb4463b02fb7bbf94ba67c87f923b0cd4c023ba682b06e0cb2f6a12f1",
+      "size": 3945
     }
   },
   "generated_by": "dbrckk/repo-brain-v6",

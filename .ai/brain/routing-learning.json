@@ -2,22 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "Test procedural quarantine floor material",
-      "terms": [
-        "floor",
-        "material",
-        "procedural",
-        "quarantine",
-        "test"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/scripts/Main.gd",
-        "godot/tests/environment_identity_test.gd"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "Make boss HUD identity QA fail fast",
       "terms": [
         "boss",
@@ -1350,6 +1334,32 @@
         "godot/scripts/Player.gd",
         "tools/blender/build_enemy_armor.py"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(vfx): add additive projectile trail shader, boss phase lighting and armor LOD",
+      "terms": [
+        "add",
+        "additive",
+        "armor",
+        "boss",
+        "feat",
+        "lighting",
+        "lod",
+        "phase",
+        "projectile",
+        "shader",
+        "trail",
+        "vfx"
+      ],
+      "tests": [],
+      "useful": [
+        "godot/scripts/Enemy.gd",
+        "godot/scripts/LightingDirector.gd",
+        "godot/scripts/Main.gd",
+        "godot/scripts/Projectile.gd",
+        "godot/tests/weapon_presentation_test.gd"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -1944,13 +1954,14 @@
       "godot/scripts/CombatFeel.gd": 4,
       "godot/scripts/DailyContract.gd": 8,
       "godot/scripts/DamageDirectionArc.gd": 4,
-      "godot/scripts/Enemy.gd": 16,
+      "godot/scripts/Enemy.gd": 20,
       "godot/scripts/FieldCache.gd": 4,
       "godot/scripts/GameSettings.gd": 12,
       "godot/scripts/Home.gd": 24,
       "godot/scripts/Hud.gd": 28,
       "godot/scripts/ImpactFx.gd": 4,
       "godot/scripts/InfernoBlastFx.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
       "godot/scripts/LoadoutCatalog.gd": 4,
       "godot/scripts/Locale.gd": 12,
       "godot/scripts/Main.gd": 40,
@@ -1958,11 +1969,10 @@
       "godot/scripts/MilestoneCatalog.gd": 8,
       "godot/scripts/Player.gd": 12,
       "godot/scripts/PostGrade.gd": 8,
-      "godot/scripts/Projectile.gd": 12,
+      "godot/scripts/Projectile.gd": 16,
       "godot/scripts/RunSession.gd": 4,
       "godot/scripts/SaveProfile.gd": 12,
       "godot/scripts/StageCatalog.gd": 4,
-      "godot/scripts/TextScale.gd": 4,
       "godot/scripts/UpgradeCatalog.gd": 8,
       "godot/tests/combat_audio_feedback_test.gd": 8,
       "godot/tests/elemental_protocols_render_test.gd": 8,
@@ -1972,6 +1982,13 @@
       "tools/environment/generate_cryo_vault_candidate.py": 8,
       "tools/environment/generate_cryogenic_depths_candidate.py": 8,
       "tools/environment/generate_null_sector_candidate.py": 8
+    },
+    "additive": {
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Projectile.gd": 4,
+      "godot/tests/weapon_presentation_test.gd": 4
     },
     "after": {
       "android/src/main/java/com/deadlinezero/game/android/AndroidLauncher.java": 4,
@@ -2084,8 +2101,12 @@
     },
     "armor": {
       "godot/scripts/AssetLibrary.gd": 4,
-      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Enemy.gd": 8,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 4,
       "godot/scripts/Player.gd": 4,
+      "godot/scripts/Projectile.gd": 4,
+      "godot/tests/weapon_presentation_test.gd": 4,
       "tools/blender/build_enemy_armor.py": 4
     },
     "array": {
@@ -2366,14 +2387,17 @@
       "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/BossRevealCameraProfileTest.java": 8,
       "godot/scripts/AssetLibrary.gd": 4,
-      "godot/scripts/Enemy.gd": 8,
+      "godot/scripts/Enemy.gd": 12,
       "godot/scripts/Hud.gd": 4,
-      "godot/scripts/Main.gd": 8,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 12,
+      "godot/scripts/Projectile.gd": 4,
       "godot/tests/boss_hud_identity_test.gd": 4,
       "godot/tests/boss_reveal_camera_test.gd": 4,
       "godot/tests/enemy_shadow_budget_test.gd": 4,
       "godot/tests/enemy_silhouette_identity_test.gd": 4,
-      "godot/tests/offscreen_threat_priority_test.gd": 4
+      "godot/tests/offscreen_threat_priority_test.gd": 4,
+      "godot/tests/weapon_presentation_test.gd": 4
     },
     "bosses": {
       "godot/scripts/Enemy.gd": 8,
@@ -3471,6 +3495,7 @@
       "godot/scripts/Home.gd": 24,
       "godot/scripts/Hud.gd": 24,
       "godot/scripts/InfernoBlastFx.gd": 8,
+      "godot/scripts/LightingDirector.gd": 4,
       "godot/scripts/LoadoutCatalog.gd": 4,
       "godot/scripts/Locale.gd": 12,
       "godot/scripts/Main.gd": 40,
@@ -3478,7 +3503,7 @@
       "godot/scripts/MilestoneCatalog.gd": 8,
       "godot/scripts/Player.gd": 28,
       "godot/scripts/PostGrade.gd": 8,
-      "godot/scripts/Projectile.gd": 16,
+      "godot/scripts/Projectile.gd": 20,
       "godot/scripts/RunSession.gd": 4,
       "godot/scripts/SaveProfile.gd": 12,
       "godot/scripts/StageCatalog.gd": 4,
@@ -3509,6 +3534,7 @@
       "godot/tests/play_store_claims_test.gd": 4,
       "godot/tests/player_targeting_stability_test.gd": 4,
       "godot/tests/soft_contact_shadow_budget_test.gd": 4,
+      "godot/tests/weapon_presentation_test.gd": 4,
       "godot/tests/weapon_protocol_behavior_test.gd": 8,
       "godot/tests/world_target_lock_test.gd": 4,
       "tools/blender/build_enemy_armor.py": 4,
@@ -4380,8 +4406,12 @@
       "godot/tests/weapon_presentation_test.gd": 4
     },
     "lighting": {
-      "godot/scripts/Main.gd": 4,
-      "godot/tests/environment_identity_test.gd": 4
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 8,
+      "godot/scripts/Projectile.gd": 4,
+      "godot/tests/environment_identity_test.gd": 4,
+      "godot/tests/weapon_presentation_test.gd": 4
     },
     "lightning": {
       "godot/scripts/ArcLinkFx.gd": 4,
@@ -4437,6 +4467,13 @@
       "godot/scripts/Enemy.gd": 4,
       "godot/tests/attack_facing_lock_test.gd": 4,
       "godot/tests/multihit_silhouette_stability_test.gd": 4
+    },
+    "lod": {
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Projectile.gd": 4,
+      "godot/tests/weapon_presentation_test.gd": 4
     },
     "losing": {
       "godot/scripts/Enemy.gd": 4,
@@ -5019,7 +5056,12 @@
       "core/src/main/java/com/deadlinezero/game/visual/WorldFxRenderer.java": 4
     },
     "phase": {
-      "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java": 4
+      "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Projectile.gd": 4,
+      "godot/tests/weapon_presentation_test.gd": 4
     },
     "phone-scale": {
       "core/src/main/java/com/deadlinezero/game/visual/ArtProfileCatalog.java": 4,
@@ -5279,14 +5321,15 @@
       "core/src/test/java/com/deadlinezero/game/audio/AudioDirectorFallbackTest.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/ActiveBuildStatusTest.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/CombatVisualEventsProtocolTest.java": 4,
-      "godot/scripts/Enemy.gd": 4,
-      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Enemy.gd": 8,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 8,
       "godot/scripts/Player.gd": 8,
-      "godot/scripts/Projectile.gd": 12,
+      "godot/scripts/Projectile.gd": 16,
       "godot/tests/projectile_profile_runtime_visual_test.gd": 4,
       "godot/tests/rifle_muzzle_ballistics_test.gd": 4,
       "godot/tests/shock_expiry_recovery_test.gd": 4,
-      "godot/tests/weapon_presentation_test.gd": 8,
+      "godot/tests/weapon_presentation_test.gd": 12,
       "godot/tests/weapon_protocol_behavior_test.gd": 8
     },
     "promote": {
@@ -5950,7 +5993,12 @@
       "godot/tests/pressure_frame_render_test.gd": 4
     },
     "shader": {
-      "godot/tests/mobile_orientation_test.gd": 4
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Projectile.gd": 4,
+      "godot/tests/mobile_orientation_test.gd": 4,
+      "godot/tests/weapon_presentation_test.gd": 4
     },
     "shaders": {
       "godot/tests/mobile_orientation_test.gd": 4
@@ -6489,7 +6537,11 @@
       "core/src/test/java/com/deadlinezero/game/config/AccessibilityReleaseContractTest.java": 4
     },
     "trail": {
-      "godot/tests/weapon_presentation_test.gd": 4
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Projectile.gd": 4,
+      "godot/tests/weapon_presentation_test.gd": 8
     },
     "treatment": {
       "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java": 4
@@ -6637,6 +6689,13 @@
     "vertical": {
       "godot/scripts/Main.gd": 4,
       "godot/tests/environment_identity_test.gd": 4
+    },
+    "vfx": {
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Projectile.gd": 4,
+      "godot/tests/weapon_presentation_test.gd": 4
     },
     "victories": {
       "android/src/main/java/com/deadlinezero/game/android/AndroidLauncher.java": 4,
