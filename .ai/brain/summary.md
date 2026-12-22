@@ -1,17 +1,17 @@
 # Repo Brain
 
 - Index mode: incremental
-- Files indexed: 606
-- Files reparsed this run: 3
-- Symbols: 3505
+- Files indexed: 607
+- Files reparsed this run: 1
+- Symbols: 3508
 - Internal import edges: 830
-- Impacted files: 3
+- Impacted files: 1
 - Selected tests: 0
 
 ## Languages
 - java: 422 files
 - gdscript: 118 files
-- python: 66 files
+- python: 67 files
 
 ## Highest-density symbol files
 - godot/scripts/Main.gd: 95 symbols
@@ -45,8 +45,8 @@
 - ast-grep outline: available
 - AST index mode: incremental
 - AST files reparsed this run: 1
-- outline files retained: 491
-- top-level items retained: 3408
+- outline files retained: 492
+- top-level items retained: 3418
 - direct members retained: 3472
 - symbol shards: 27
 - route named symbols via ast-routing.json, then fetch one ast-symbols/<initial>.json shard

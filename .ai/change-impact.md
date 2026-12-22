@@ -1,16 +1,19 @@
 # Change impact
 
-Base: 4c96e104d8bb9fdf0c3010a9fb5c38960aea2093
-Head: aff199747a41602a31a7c3f6f7c5d8ea98da30d0
+Base: f29594fcd60aa1053a66730864ce9caa7c738fa8
+Head: 2c0e1440fb60fa03e977f57b0609c24992da2470
 
 ## Changed files
+- M art_sources/characters_v2/README.md
+- A art_sources/characters_v2/survivor_rook.blend
+- A docs/FREE_3D_ASSETS.md
 - M docs/QUALITY_VOCABULARY.md
 - M godot/README.md
-- M godot/scripts/CombatAudio.gd
-- M godot/scripts/Main.gd
-- M tools/audio/generate_deadline_zero_audio.py
+- A godot/assets/generated/actors/dz_rook_v2.glb
+- A tools/blender/generate_mpfb_character.py
 
 ## Affected areas
+- art_sources
 - docs
 - godot
 - tools

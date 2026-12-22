@@ -2288,12 +2288,13 @@
         "desktop/src/main/java/com/deadlinezero/game/desktop/DesktopSmokeLauncher.java",
         "tools/blender/build_industrial_kit.py",
         "tools/blender/dz_hard_surface.py",
+        "tools/blender/generate_mpfb_character.py",
         "tools/blender/inspect_actor_source.py",
         "tools/blender/optimize_game_asset.py",
         "tools/blender/prepare_meshy_actor.py",
         "tools/blender/promote_kenney_space_kit.py"
       ],
-      "in_degree": 26,
+      "in_degree": 27,
       "out_degree": 5
     },
     "core/src/main/java/com/deadlinezero/game/meta/RunRecoveryAdvice.java": {
@@ -8456,6 +8457,14 @@
         "tools/blender/build_weapons.py"
       ],
       "in_degree": 8,
+      "out_degree": 1
+    },
+    "tools/blender/generate_mpfb_character.py": {
+      "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/meta/RunModifierContext.java"
+      ],
+      "dependents": [],
+      "in_degree": 0,
       "out_degree": 1
     },
     "tools/blender/import_character_v2.py": {
