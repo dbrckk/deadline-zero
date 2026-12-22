@@ -149,6 +149,7 @@ const ELITE_BOUNTY_AT_RATIO := 0.62
 var elite_bounty_spawned := false
 var elite_bounty_target: DZEnemy
 var low_health_heartbeat_clock := 0.0
+var elite_affix_toast_clock := 0.0
 const LOW_HEALTH_BEAT_INTERVAL := 1.15
 
 func _ready() -> void:
@@ -163,6 +164,7 @@ func _ready() -> void:
     elite_bounty_spawned = false
     elite_bounty_target = null
     low_health_heartbeat_clock = 0.0
+    elite_affix_toast_clock = 0.0
     tutorial_seen = bool(DZSaveProfile.load_profile().get("tutorial_seen", false))
     upgrade_rerolls = 1
     if DZRunSession.active:
@@ -502,6 +504,7 @@ func _physics_process(delta: float) -> void:
         director_profile = run_director.profile(elapsed, level)
         max_enemies = int(director_profile["max_enemies"])
     boss_banner_timer = max(0.0, boss_banner_timer - delta)
+    elite_affix_toast_clock = maxf(0.0, elite_affix_toast_clock - delta)
     boss_defeat_relief_left = maxf(0.0, boss_defeat_relief_left - delta)
     sector_surge_banner_left = maxf(0.0, sector_surge_banner_left - delta)
     if not stage_boss_spawned:
@@ -705,7 +708,10 @@ func _spawn_enemy(forced_kind: String = "", bounty := false) -> DZEnemy:
     var kind := forced_kind if not forced_kind.is_empty() else run_director.choose_enemy(elapsed, level, spawn_rng)
     var difficulty := float(director_profile["difficulty"])
     var enemy := DZEnemy.new()
-    enemy.configure(kind, difficulty, player, stage_id, DZRunSession.threat_level if DZRunSession.active else 0)
+    var affix_id := ""
+    if kind == "elite" and not bounty:
+        affix_id = DZEliteAffixCatalog.pick(spawn_rng.randi(), DZRunSession.threat_level if DZRunSession.active else 0)
+    enemy.configure(kind, difficulty, player, stage_id, DZRunSession.threat_level if DZRunSession.active else 0, affix_id)
     enemy.bounty_target = bounty
     enemy.died.connect(_on_enemy_died)
     if bounty:
@@ -713,6 +719,10 @@ func _spawn_enemy(forced_kind: String = "", bounty := false) -> DZEnemy:
     enemy.impact.connect(_on_enemy_impact)
     add_child(enemy)
     enemy.global_position = pos
+    if kind == "elite" and not affix_id.is_empty() and not bounty and elite_affix_toast_clock <= 0.0 and hud != null:
+        var affix_data := DZEliteAffixCatalog.affix(affix_id)
+        hud.show_evolution_toast(String(affix_data.get("title", affix_id)), DZLocale.t("ELITE MODIFIER ACTIVE"), DZLocale.t("AFFIX"))
+        elite_affix_toast_clock = 8.0
     if kind == "boss":
         current_boss = enemy
         _play_boss_stinger()

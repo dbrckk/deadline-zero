@@ -255,6 +255,8 @@ const FR_CATALOG := {
 	"PULSE // READY": "PULSE // PRÊTE",
 	"THREAT STAGGERED  //  %d": "MENACES ÉTOURDIES  //  %d",
 	"CONTAINMENT TOOL": "OUTIL DE CONFINEMENT",
+	"ELITE MODIFIER ACTIVE": "MODIFICATEUR D'ÉLITE ACTIF",
+	"AFFIX": "AFFIXE",
 }
 
 static func set_language(value: String) -> void:

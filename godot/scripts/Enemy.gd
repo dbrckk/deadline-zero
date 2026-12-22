@@ -9,6 +9,7 @@ signal boss_phase_changed(phase: int, at: Vector3)
 var target: Node3D
 var kind := "shambler"
 var variant := ""
+var elite_affix := ""
 var max_health := 60.0
 var health := 60.0
 var move_speed := 2.1
@@ -87,9 +88,10 @@ const ARENA_HALF_EXTENT := 34.0
 # The broad-phase queries this upper bound; smaller actors retain tight hit areas.
 const MAX_PROJECTILE_HIT_RADIUS := 0.82
 
-func configure(enemy_kind: String, difficulty: float, chase_target: Node3D, variant_id := "", threat_level := 0) -> void:
+func configure(enemy_kind: String, difficulty: float, chase_target: Node3D, variant_id := "", threat_level := 0, affix_id := "") -> void:
     kind = enemy_kind
     variant = variant_id
+    elite_affix = affix_id if kind == "elite" else ""
     target = chase_target
     match kind:
         "boss":
@@ -133,9 +135,19 @@ func configure(enemy_kind: String, difficulty: float, chase_target: Node3D, vari
             contact_damage = 8.0
             xp_value = 2
     _apply_boss_variant_modifiers()
+    _apply_elite_affix()
     contact_damage *= 1.0 + 0.14 * float(maxi(threat_level, 0))
     health = max_health
     health_changed.emit(health, max_health)
+
+func _apply_elite_affix() -> void:
+    if kind != "elite" or elite_affix.is_empty():
+        return
+    var data := DZEliteAffixCatalog.affix(elite_affix)
+    if data.is_empty():
+        return
+    move_speed *= float(data.get("speed", 1.0))
+    contact_damage *= float(data.get("damage", 1.0))
 
 func _apply_boss_variant_modifiers() -> void:
     if kind != "boss":
@@ -1323,6 +1335,10 @@ func _mount_enemy_armor() -> void:
             accent = Color(0.18, 1.0, 0.48)
         "boss":
             accent = _boss_accent_color()
+    if kind == "elite" and not elite_affix.is_empty():
+        var affix_data := DZEliteAffixCatalog.affix(elite_affix)
+        if not affix_data.is_empty():
+            accent = affix_data.get("tint", accent)
     if bounty_target:
         accent = Color(1.0, 0.80, 0.22)
     var armor_material := DZAssetLibrary.production_material("signature_metal")
@@ -1382,6 +1398,10 @@ func _add_archetype_signature() -> void:
             signature_key = "boss_frame"
         _:
             accent = Color(0.82, 0.18, 0.10)
+    if kind == "elite" and not elite_affix.is_empty():
+        var affix_data := DZEliteAffixCatalog.affix(elite_affix)
+        if not affix_data.is_empty():
+            accent = affix_data.get("tint", accent)
     if bounty_target:
         accent = Color(1.0, 0.80, 0.22)
     if signature_key.is_empty():

@@ -304,3 +304,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Survivant v2 activé : `retarget_v2_animations.py` copie les 20 actions Quaternius (dont `Idle_Gun`, `Run_Gun`, `HitReact`) sur le rig MPFB2 ; `Player._build_visual` utilise `DZAssetLibrary.survivor_v2` avec garde-fou anti-T-pose ; base MPFB teintée sombre (0.26/0.32/0.38), V2_RIG_PROBE_OK bones=53 anims=20, V2_PLAYER_PROBE_OK, capture 720×1280 revue.
 
 - [x] Compétence active PULSE : `DZPulseSkill` (cooldown 12 s, rayon 4,2 m, 26 dégâts, shock 0,85 s), bouton HUD `PULSE // READY` / `PULSE // Ns`, touche Q, burst cyan + cue audio, appliquée aux ennemis dans le rayon ; sonde PULSE_SKILL_PROBE_OK.
+
+- [x] Affixes d'élite : `DZEliteAffixCatalog` (Volatile ×1.10 vitesse/×1.15 dégâts, Armored ×0.90/×0.95, Frigid ×0.95/×1.0), teinte d'armure/signature dédiée, toast limité à 1/8 s, Elite Bounty prioritaire ; sonde ELITE_AFFIX_PROBE_OK.
