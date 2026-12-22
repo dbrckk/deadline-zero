@@ -814,7 +814,18 @@ func _projectile_muzzle_origin(direction: Vector3) -> Vector3:
     return muzzle_position + direction * 0.12
 
 func _build_visual() -> void:
-    authored_visual = DZAssetLibrary.player()
+    authored_visual = DZAssetLibrary.survivor_v2(hero_id)
+    if authored_visual == null:
+        authored_visual = DZAssetLibrary.player()
+    # Only use the v2 MPFB mesh when its animation player actually exposes
+    # the authored clips; otherwise keep the Quaternius fallback so the
+    # survivor never freezes in a T-pose.
+    var v2_anim := DZAssetLibrary.animation_player(authored_visual)
+    if hero_id == "rook" and v2_anim != null and not v2_anim.has_animation("Idle_Gun"):
+        var fallback := DZAssetLibrary.player()
+        if fallback != null:
+            authored_visual.queue_free()
+            authored_visual = fallback
     if authored_visual != null:
         authored_visual.name = "Visual"
         authored_visual.scale = Vector3.ONE * 1.02

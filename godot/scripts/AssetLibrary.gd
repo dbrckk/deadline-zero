@@ -721,7 +721,12 @@ static func _load_v2_or_fallback(v2_path: String, fallback_path: String) -> Node
 
 static func survivor_v2(hero_id: String) -> Node3D:
     var v2_path := String(SURVIVOR_V2.get(hero_id, ""))
-    return _load_v2_or_fallback(v2_path, PLAYER)
+    var node := _load_v2_or_fallback(v2_path, PLAYER)
+    if node != null and not v2_path.is_empty() and ResourceLoader.exists(v2_path):
+        # MPFB ships a pale default skin material; grade the v2 base into the
+        # dark containment palette so it sits under the authored armor.
+        _grade_mesh_tree(node, Color(0.26, 0.32, 0.38), 0.84, 0.08)
+    return node
 
 static func enemy_v2(kind: String, variant: String = "") -> Node3D:
     var suffix := "_chubby" if kind in ["brute", "elite", "boss"] else "_basic"

@@ -81,7 +81,9 @@ uniquement avec attribution tracée dans `godot/assets/third_party/ASSET_SOURCES
   (`CHARACTER_V2_OK role=survivor tris=21120 bones=13`), chargé en priorité par
   `DZAssetLibrary.survivor_v2("rook")` ; le jeu conserve le fallback Quaternius
   tant que l'activation runtime/animations n'est pas validée visuellement.
-- Prochaine étape : habiller cette base avec les armures hard-surface
-  `dz_survivor_armor_*`, vérifier les animations Quaternius sur le rig renommé,
-  puis remplacer le mesh du joueur et produire les 3 autres survivants avec le
-  même script (paramètres morphologiques/gender dans MPFB).
+- - Animations : `tools/blender/retarget_v2_animations.py` copie les 20 actions
+  Quaternius (`Idle_Gun`, `Run_Gun`, `HitReact`, etc.) sur le rig v2 ; le GLB
+  exporte 20 clips et `Player.gd` active v2 pour Rook avec garde-fou anti-T-pose.
+- Prochaine étape : habiller plus finement la tête/casque de cette base, puis
+  produire les 3 autres survivants avec le même script (paramètres morphologiques
+  dans MPFB).

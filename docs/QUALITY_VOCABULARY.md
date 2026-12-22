@@ -300,3 +300,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Audio v2 : trois cues authored ajoutés au générateur déterministe (`impact_armor_heavy.wav` 0,34 s, `ui_bounty_claimed.wav` 0,70 s, `boss_phase_break.wav` 0,95 s) → pack 37 WAV 48 kHz ; branchés dans `CombatAudio.EXTRA_PATHS` (impact boss blindé, prime Elite, phase break) ; vols de voix et limites -1 dBFS conservés, mode performance non affecté.
 
 - [x] Personnage base gratuit : MPFB2 (MakeHuman) installé via extension Blender ; `tools/blender/generate_mpfb_character.py` génère `art_sources/characters_v2/survivor_rook.blend` (21 120 tris, rig `game_engine`, 13 os renommés Quaternius) puis `dz_rook_v2.glb` validé `CHARACTER_V2_OK` — pipeline 100 % gratuit, assets CC0, code GPLv3.
+
+- [x] Survivant v2 activé : `retarget_v2_animations.py` copie les 20 actions Quaternius (dont `Idle_Gun`, `Run_Gun`, `HitReact`) sur le rig MPFB2 ; `Player._build_visual` utilise `DZAssetLibrary.survivor_v2` avec garde-fou anti-T-pose ; base MPFB teintée sombre (0.26/0.32/0.38), V2_RIG_PROBE_OK bones=53 anims=20, V2_PLAYER_PROBE_OK, capture 720×1280 revue.
