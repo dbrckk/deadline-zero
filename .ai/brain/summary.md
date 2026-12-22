@@ -1,16 +1,16 @@
 # Repo Brain
 
 - Index mode: incremental
-- Files indexed: 598
-- Files reparsed this run: 0
-- Symbols: 3467
+- Files indexed: 599
+- Files reparsed this run: 5
+- Symbols: 3470
 - Internal import edges: 828
-- Impacted files: 0
+- Impacted files: 5
 - Selected tests: 0
 
 ## Languages
 - java: 422 files
-- gdscript: 112 files
+- gdscript: 113 files
 - python: 64 files
 
 ## Highest-density symbol files
@@ -22,7 +22,7 @@
 - android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java: 55 symbols
 - godot/scripts/Hud.gd: 48 symbols
 - core/src/main/java/com/deadlinezero/game/screen/GameScreen.java: 45 symbols
-- godot/scripts/Home.gd: 42 symbols
+- godot/scripts/Home.gd: 44 symbols
 - core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java: 36 symbols
 - core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java: 36 symbols
 - core/src/main/java/com/deadlinezero/game/visual/GameArt.java: 34 symbols

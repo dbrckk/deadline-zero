@@ -49,16 +49,24 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T00:44:21Z
+Generated: 2026-12-22T00:47:56Z
 
 ### Git
 - Branch: `main`
-- Head: `b8a81b9c8d99`
-- Commit date: 2026-12-22T00:44:01Z
-- Commit: docs(store): record threat tier runtime approval
-- Tracked files: 1312
+- Head: `c2cd83b260a5`
+- Commit date: 2026-12-22T00:47:35Z
+- Commit: feat(progression): add career milestones with medals tab and scrap rewards
+- Tracked files: 1313
 
 ### Recently changed files
+- `docs/QUALITY_VOCABULARY.md`
+- `godot/scripts/Home.gd`
+- `godot/scripts/Main.gd`
+- `godot/scripts/MetaProgression.gd`
+- `godot/scripts/MilestoneCatalog.gd`
+- `godot/scripts/SaveProfile.gd`
+- `play/store/LISTING.md`
+- `play/store/RELEASE_NOTES.md`
 - `play/store/RELEASE_READINESS.md`
 - `play/store/VISUAL_APPROVAL.md`
 - `play/store/phone-screenshots/01-first-playable.png`
@@ -66,19 +74,11 @@ Generated: 2026-12-22T00:44:21Z
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `docs/QUALITY_VOCABULARY.md`
 - `godot/README.md`
 - `godot/scripts/Enemy.gd`
-- `godot/scripts/Home.gd`
 - `godot/scripts/Hud.gd`
-- `godot/scripts/Main.gd`
-- `godot/scripts/MetaProgression.gd`
 - `godot/scripts/RunSession.gd`
-- `godot/scripts/SaveProfile.gd`
 - `godot/scripts/ThreatTierCatalog.gd`
-- `play/store/LISTING.md`
-- `play/store/RELEASE_NOTES.md`
-- `play/store/feature-graphic.png`
 
 ### Project signals
 - `build.gradle`

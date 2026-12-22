@@ -62,6 +62,7 @@ scripts/
   Main.gd
   MedKitDrop.gd
   MetaProgression.gd
+  MilestoneCatalog.gd
   Player.gd
   PostGrade.gd
   Projectile.gd
@@ -4026,6 +4027,14 @@ func _ready() -> void:
     _build_settings_overlay()
     _apply_camp_audio_settings()
     _start_camp_audio()
+    var ready_milestones: Dictionary = DZMilestoneCatalog.claim_eligible(profile)
+    if not (ready_milestones.get("unlocked", []) as Array).is_empty():
+        var ready_titles: Array = []
+        for entry in (ready_milestones.get("unlocked", []) as Array):
+            if entry is Dictionary:
+                ready_titles.append(String((entry as Dictionary).get("title", "")))
+        status_message = "MILESTONE UNLOCKED // %s  (+%d SCRAP)" % [" · ".join(ready_titles), int(ready_milestones.get("scrap", 0))]
+        DZSaveProfile.save_profile(profile)
     _refresh()
 
 func _ensure_home_audio_buses() -> void:
@@ -4124,7 +4133,7 @@ func _build() -> void:
     column.add_child(tabs)
 
     var tab_group := ButtonGroup.new()
-    for entry in [["stages", "STAGES"], ["heroes", "SURVIVORS"], ["weapons", "WEAPONS"], ["codex", "CODEX"], ["workshop", "WORKSHOP"]]:
+    for entry in [["stages", "STAGES"], ["heroes", "SURVIVORS"], ["weapons", "WEAPONS"], ["codex", "CODEX"], ["workshop", "WORKSHOP"], ["medals", "MEDALS"]]:
         var tab_id := String(entry[0])
         var tab := Button.new()
         tab.name = "Tab_%s" % tab_id
@@ -4237,6 +4246,8 @@ func _refresh_cards() -> void:
             _build_codex_cards()
         "workshop":
             _build_workshop_cards()
+        "medals":
+            _build_milestone_cards()
 
 func _build_stage_cards() -> void:
     var ordered: Array = DZStageCatalog.ordered_ids()
@@ -4523,7 +4534,7 @@ func _make_codex_card(title_text: String, detail_text: String, accent: Color) ->
 func _refresh_controls() -> void:
     scrap_label.text = "SCRAP %d" % int(profile.get("scrap", 0))
     stats_label.text = _camp_stats_text()
-    briefing_panel.visible = not (active_tab in ["codex", "workshop"])
+    briefing_panel.visible = not (active_tab in ["codex", "workshop", "medals"])
     _refresh_briefing()
     status_label.text = status_message
     status_label.add_theme_color_override(
@@ -4546,6 +4557,69 @@ func _refresh_controls() -> void:
     else:
         upgrade_button.text = "UPGRADE  ·  %d SCRAP" % DZMetaProgression.upgrade_cost(level)
         upgrade_button.disabled = false
+
+func _build_milestone_cards() -> void:
+    var heading := VBoxContainer.new()
+    heading.add_theme_constant_override("separation", 2)
+    var title := Label.new()
+    title.text = "CAREER MILESTONES"
+    title.add_theme_font_size_override("font_size", 22)
+    title.add_theme_color_override("font_color", Color(1.0, 0.80, 0.42))
+    heading.add_child(title)
+    var subtitle := Label.new()
+    subtitle.text = "PERMANENT ACCOMPLISHMENTS // REWARDS GRANTED AUTOMATICALLY"
+    subtitle.add_theme_font_size_override("font_size", 12)
+    subtitle.add_theme_color_override("font_color", Color(0.62, 0.74, 0.82))
+    heading.add_child(subtitle)
+    card_list.add_child(heading)
+    var owned: Array = DZMilestoneCatalog.sanitize(profile.get("milestones", []))
+    for raw in DZMilestoneCatalog.MILESTONES:
+        var item := raw as Dictionary
+        var id := String(item["id"])
+        var unlocked := owned.has(id)
+        var accent := Color(1.0, 0.78, 0.34) if unlocked else Color(0.38, 0.48, 0.56)
+        var panel := PanelContainer.new()
+        panel.name = "MilestoneCard_%s" % id
+        panel.custom_minimum_size = Vector2(0, 72)
+        panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        panel.add_theme_stylebox_override("panel", _style_box(
+            Color(0.045, 0.038, 0.024, 0.96) if unlocked else Color(0.024, 0.034, 0.044, 0.94),
+            Color(accent.r, accent.g, accent.b, 0.68 if unlocked else 0.34), 1, 10
+        ))
+        var row := HBoxContainer.new()
+        row.add_theme_constant_override("separation", 10)
+        var status := Label.new()
+        status.text = "SECURED" if unlocked else "LOCKED"
+        status.custom_minimum_size = Vector2(86, 0)
+        status.add_theme_font_size_override("font_size", 12)
+        status.add_theme_color_override("font_color", accent)
+        row.add_child(status)
+        var text := Label.new()
+        text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        text.text = "%s  //  %s" % [String(item["title"]), String(item["detail"])]
+        text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        text.add_theme_font_size_override("font_size", 14)
+        text.add_theme_color_override("font_color", Color(0.92, 0.95, 0.98) if unlocked else Color(0.68, 0.78, 0.86))
+        row.add_child(text)
+        var reward := Label.new()
+        reward.text = "+%d" % int(item["reward"])
+        reward.custom_minimum_size = Vector2(48, 0)
+        reward.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+        reward.add_theme_font_size_override("font_size", 13)
+        reward.add_theme_color_override("font_color", accent)
+        row.add_child(reward)
+        panel.add_child(row)
+        card_list.add_child(panel)
+
+func _claim_milestones_and_save() -> bool:
+    var result: Dictionary = DZMilestoneCatalog.claim_eligible(profile)
+    if not (result.get("unlocked", []) as Array).is_empty():
+        var titles: Array = []
+        for entry in (result.get("unlocked", []) as Array):
+            if entry is Dictionary:
+                titles.append(String((entry as Dictionary).get("title", "")))
+        status_message = "MILESTONE UNLOCKED // %s  (+%d SCRAP)" % [" · ".join(titles), int(result.get("scrap", 0))]
+    return DZSaveProfile.save_profile(profile)
 
 func _refresh_threat_controls() -> void:
     if threat_button == null:
@@ -4954,7 +5028,7 @@ func _play_camp_click() -> void:
     camp_ui_player.play()
 
 func _select_tab(tab_id: String) -> void:
-    if not ["stages", "heroes", "weapons", "codex", "workshop"].has(tab_id):
+    if not ["stages", "heroes", "weapons", "codex", "workshop", "medals"].has(tab_id):
         return
     _play_camp_click()
     active_tab = tab_id
@@ -4995,8 +5069,10 @@ func _choose_loadout(kind: String, item_id: String) -> void:
         status_message = "NOT ENOUGH SCRAP"
         _refresh()
         return
-    if not DZSaveProfile.save_profile(profile):
+    if not _claim_milestones_and_save():
         status_message = "SAVE FAILED"
+    elif status_message.begins_with("MILESTONE"):
+        pass
     else:
         status_message = ""
     _refresh()
@@ -5016,8 +5092,10 @@ func _upgrade_selected() -> void:
         status_message = "NOT ENOUGH SCRAP"
         _refresh()
         return
-    if not DZSaveProfile.save_profile(profile):
+    if not _claim_milestones_and_save():
         status_message = "SAVE FAILED"
+    elif status_message.begins_with("MILESTONE"):
+        pass
     else:
         status_message = ""
     _refresh()
@@ -5034,9 +5112,9 @@ func _buy_workshop(id: String) -> void:
         status_message = "NOT ENOUGH SCRAP"
         _refresh()
         return
-    if not DZSaveProfile.save_profile(profile):
+    if not _claim_milestones_and_save():
         status_message = "SAVE FAILED"
-    else:
+    elif not status_message.begins_with("MILESTONE"):
         status_message = "WORKSHOP UPGRADED // %s" % String(DZWorkshopCatalog.entry(id).get("title", id))
     _refresh()
 
@@ -8622,6 +8700,14 @@ func _finish_run(won: bool) -> void:
         if won and bool(payout.get("threat_unlocked_new", false)):
             var next_threat := DZThreatTierCatalog.tier(int(payout.get("threat_unlocked", 0)))
             extra_unlock_line = "THREAT TIER UNLOCKED  //  %s" % String(next_threat.get("title", ""))
+        var unlocked_milestones: Array = payout.get("milestones_unlocked", [])
+        if not unlocked_milestones.is_empty():
+            var milestone_titles: Array = []
+            for milestone_entry in unlocked_milestones:
+                if milestone_entry is Dictionary:
+                    milestone_titles.append(String((milestone_entry as Dictionary).get("title", "")))
+            var milestone_line := "CAREER MILESTONE  //  %s" % " · ".join(milestone_titles)
+            extra_unlock_line = milestone_line if extra_unlock_line.is_empty() else extra_unlock_line + "\n" + milestone_line
         stored["tutorial_seen"] = true
         tutorial_seen = true
         stored["last_seen_unix"] = int(Time.get_unix_time_from_system())
@@ -9773,6 +9859,10 @@ static func grant_run(profile: Dictionary, stage_id: String, won: bool, run_stat
             unlocked_map[stage_id] = threat_unlocked
             profile["threat_unlocked"] = unlocked_map
 
+    var milestone_result: Dictionary = DZMilestoneCatalog.claim_eligible(profile)
+    var milestone_scrap := int(milestone_result.get("scrap", 0))
+    scrap += milestone_scrap
+
     return {
         "scrap": scrap,
         "first_clear": first_clear,
@@ -9783,7 +9873,9 @@ static func grant_run(profile: Dictionary, stage_id: String, won: bool, run_stat
         "daily_reward": int(daily.get("scrap", 0)),
         "threat_reward_mult": float(threat_data["reward_mult"]),
         "threat_unlocked": threat_unlocked,
-        "threat_unlocked_new": threat_unlocked > previous_threat_unlocked
+        "threat_unlocked_new": threat_unlocked > previous_threat_unlocked,
+        "milestones_unlocked": (milestone_result.get("unlocked", []) as Array).duplicate(true),
+        "milestone_reward": milestone_scrap
     }
 
 static func unlock_or_select(profile: Dictionary, kind: String, id: String) -> bool:
@@ -9855,6 +9947,104 @@ static func grant_idle(profile: Dictionary, now_unix: int) -> int:
     var earned := int(floor(float(rate) * float(elapsed) / 3600.0))
     profile["scrap"] = int(profile.get("scrap", 0)) + earned
     return earned
+```
+
+## File: scripts/MilestoneCatalog.gd
+```
+class_name DZMilestoneCatalog
+extends RefCounted
+
+const MILESTONES := [
+    {"id": "first_clear", "title": "FIRST CONTACT", "detail": "Clear any sector", "reward": 40},
+    {"id": "two_sectors", "title": "CONTAINMENT LINE", "detail": "Clear two sectors", "reward": 70},
+    {"id": "all_sectors", "title": "SECTOR SWEEP", "detail": "Clear all four sectors", "reward": 140},
+    {"id": "hero_mastery", "title": "APEX SURVIVOR", "detail": "Reach hero level 5", "reward": 80},
+    {"id": "weapon_mastery", "title": "FORGE MASTER", "detail": "Reach weapon level 5", "reward": 80},
+    {"id": "rank_s", "title": "PERFECT SWEEP", "detail": "Earn an S rank clear", "reward": 100},
+    {"id": "workshop_rank", "title": "FIELD ENGINEER", "detail": "Reach workshop rank 2", "reward": 60}
+]
+
+static func ids() -> Array:
+    var out: Array = []
+    for entry in MILESTONES:
+        out.append(String((entry as Dictionary)["id"]))
+    return out
+
+static func entry(id: String) -> Dictionary:
+    for raw in MILESTONES:
+        var item := raw as Dictionary
+        if String(item["id"]) == id:
+            return item.duplicate(true)
+    return {}
+
+static func sanitize(raw) -> Array:
+    var out: Array = []
+    if not (raw is Array):
+        return out
+    var known := ids()
+    for item in (raw as Array):
+        var id := String(item)
+        if known.has(id) and not out.has(id):
+            out.append(id)
+    return out
+
+static func _any_mastered(raw) -> bool:
+    if not (raw is Dictionary):
+        return false
+    for key in (raw as Dictionary):
+        if int((raw as Dictionary)[key]) >= DZLoadoutCatalog.MAX_LEVEL:
+            return true
+    return false
+
+static func eligible(profile: Dictionary, id: String) -> bool:
+    var cleared: Array = profile.get("cleared_stages", [])
+    match id:
+        "first_clear":
+            return cleared.size() >= 1
+        "two_sectors":
+            return cleared.size() >= 2
+        "all_sectors":
+            return cleared.size() >= DZStageCatalog.ordered_ids().size()
+        "hero_mastery":
+            return _any_mastered(profile.get("hero_levels", {}))
+        "weapon_mastery":
+            return _any_mastered(profile.get("weapon_levels", {}))
+        "rank_s":
+            var best_runs = profile.get("best_runs", {})
+            if not (best_runs is Dictionary):
+                return false
+            for stage_key in (best_runs as Dictionary):
+                var rec = (best_runs as Dictionary)[stage_key]
+                if rec is Dictionary and bool((rec as Dictionary).get("won", false)):
+                    if DZStageCatalog.clear_rank(String(stage_key), float((rec as Dictionary).get("time_sec", 0.0))) == "S":
+                        return true
+            return false
+        "workshop_rank":
+            var workshop = profile.get("workshop_levels", {})
+            if not (workshop is Dictionary):
+                return false
+            for key in (workshop as Dictionary):
+                if int((workshop as Dictionary)[key]) >= 2:
+                    return true
+            return false
+    return false
+
+static func claim_eligible(profile: Dictionary) -> Dictionary:
+    var owned: Array = sanitize(profile.get("milestones", []))
+    var fresh: Array = []
+    var scrap := 0
+    for raw in MILESTONES:
+        var item := raw as Dictionary
+        var id := String(item["id"])
+        if owned.has(id) or not eligible(profile, id):
+            continue
+        owned.append(id)
+        fresh.append(item.duplicate(true))
+        scrap += int(item["reward"])
+    profile["milestones"] = owned
+    if scrap > 0:
+        profile["scrap"] = int(profile.get("scrap", 0)) + scrap
+    return {"unlocked": fresh, "scrap": scrap}
 ```
 
 ## File: scripts/Player.gd
@@ -12159,6 +12349,7 @@ static func defaults() -> Dictionary:
         "daily_contract": DZDailyContract.defaults(),
         "threat_unlocked": {},
         "selected_threat": 0,
+        "milestones": [],
         "tutorial_seen": false,
         "last_seen_unix": 0
     }
@@ -12222,6 +12413,7 @@ static func sanitize(raw: Dictionary) -> Dictionary:
     out["daily_contract"] = DZDailyContract.sanitize_state(raw.get("daily_contract", {}))
     out["threat_unlocked"] = DZThreatTierCatalog.sanitize_unlocked(raw.get("threat_unlocked", {}))
     out["selected_threat"] = clampi(int(raw.get("selected_threat", 0)), 0, DZThreatTierCatalog.max_index())
+    out["milestones"] = DZMilestoneCatalog.sanitize(raw.get("milestones", []))
     out["tutorial_seen"] = bool(raw.get("tutorial_seen", false))
 
     out["last_seen_unix"] = maxi(0, int(raw.get("last_seen_unix", 0)))
