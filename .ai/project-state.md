@@ -47,16 +47,24 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T00:26:40Z
+Generated: 2026-12-22T00:31:35Z
 
 ### Git
 - Branch: `main`
-- Head: `a33b17d7da67`
-- Commit date: 2026-12-22T00:26:21Z
-- Commit: feat(meta): add daily contracts, hero codex and first-run guidance
+- Head: `5ca3c72cfa46`
+- Commit date: 2026-12-22T00:31:16Z
+- Commit: docs(store): record premium pass runtime approval
 - Tracked files: 1311
 
 ### Recently changed files
+- `play/store/RELEASE_READINESS.md`
+- `play/store/VISUAL_APPROVAL.md`
+- `play/store/feature-graphic.png`
+- `play/store/phone-screenshots/01-first-playable.png`
+- `play/store/phone-screenshots/02-midrun-pressure.png`
+- `play/store/phone-screenshots/03-boss-encounter.png`
+- `play/store/phone-screenshots/04-upgrade-choice.png`
+- `play/store/phone-screenshots/05-run-end.png`
 - `docs/QUALITY_VOCABULARY.md`
 - `godot/README.md`
 - `godot/scripts/DailyContract.gd`
@@ -69,14 +77,6 @@ Generated: 2026-12-22T00:26:40Z
 - `godot/scripts/PostGrade.gd`
 - `godot/scripts/VisualTheme.gd`
 - `godot/shaders/post_grade.gdshader`
-- `godot/scripts/Enemy.gd`
-- `godot/scripts/UpgradeCatalog.gd`
-- `godot/tests/play_store_claims_test.gd`
-- `play/store/LISTING.md`
-- `play/store/RELEASE_NOTES.md`
-- `play/store/RELEASE_READINESS.md`
-- `play/store/VISUAL_APPROVAL.md`
-- `play/store/phone-screenshots/01-first-playable.png`
 
 ### Project signals
 - `build.gradle`
