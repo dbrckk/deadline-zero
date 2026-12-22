@@ -1,25 +1,15 @@
 # Change impact
 
-Base: 6ab01ab7869fd8d7a1e98ea7f43bebf3e05af61e
-Head: 986198b8f910f49aba3dcb5121be1c52d89f979a
+Base: 5da1cb06014527817e7493928cf19350104d0a05
+Head: c6c3d00aae9434cb8e79a88419b7eba86df1f60c
 
 ## Changed files
 - M docs/QUALITY_VOCABULARY.md
-- M godot/README.md
-- M godot/scripts/Enemy.gd
-- M godot/scripts/GameSettings.gd
-- M godot/scripts/Home.gd
-- M godot/scripts/ImpactFx.gd
-- M godot/scripts/Locale.gd
 - M godot/scripts/Main.gd
-- A godot/scripts/Performance.gd
-- M godot/scripts/PostGrade.gd
-- M play/store/RELEASE_NOTES.md
 
 ## Affected areas
 - docs
 - godot
-- play
 
 ## Related test candidates
 - No direct filename-based test match detected.
