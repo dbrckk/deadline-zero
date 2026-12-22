@@ -45,7 +45,7 @@ func _ready() -> void:
     flare_instance.material_override = flare_material
     add_child(flare_instance)
 
-    if DZPerformance.low_effects:
+    if DZPerformance.effects_reduced():
         return
     var sparks := GPUParticles3D.new()
     sparks.name = "ImpactSparks"

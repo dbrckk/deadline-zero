@@ -31,6 +31,10 @@ var upgrade_rerolls := 1
 var tutorial_seen := false
 var colorblind_safe := false
 var large_text := false
+var motes: GPUParticles3D
+var adaptive_frame_accum := 0.0
+var adaptive_frame_count := 0
+var adaptive_low_timer := 0.0
 var _large_text_applied := false
 var touch_id := -1
 var touch_origin := Vector2.ZERO
@@ -239,6 +243,8 @@ func _process(delta: float) -> void:
             debug_perf_probe_clock = DEBUG_PERF_PROBE_INTERVAL
             _emit_debug_perf_probe()
 
+    if not get_tree().paused:
+        _update_adaptive_quality(delta)
     alert_refresh_clock -= maxf(delta, 0.0)
     if alert_refresh_clock <= 0.0 and not game_over:
         alert_refresh_clock = ALERT_LIGHT_REFRESH_INTERVAL
@@ -425,6 +431,32 @@ func _emit_debug_perf_probe() -> void:
             float(snapshot["elapsed"])
         ]
     )
+
+func _update_adaptive_quality(delta: float) -> void:
+    if DZPerformance.low_effects or DZPerformance.auto_low_effects or game_over:
+        return
+    if delta > 0.5:
+        return
+    adaptive_frame_accum += maxf(delta, 0.0)
+    adaptive_frame_count += 1
+    if adaptive_frame_accum < 4.0:
+        return
+    var average := adaptive_frame_accum / float(maxi(adaptive_frame_count, 1))
+    adaptive_frame_accum = 0.0
+    adaptive_frame_count = 0
+    if average <= 1.0 / 42.0:
+        adaptive_low_timer = 0.0
+        return
+    adaptive_low_timer += 1.0
+    if adaptive_low_timer < 2.0:
+        return
+    DZPerformance.auto_low_effects = true
+    if motes != null:
+        motes.amount = 16
+    if post_grade != null:
+        post_grade.set_weather_scale(0.5)
+    if hud != null:
+        hud.show_evolution_toast("PERFORMANCE MODE", "AUTO-ENGAGED  //  EFFECTS REDUCED", "ADAPTIVE QUALITY")
 
 func _physics_process(delta: float) -> void:
     if game_over:
@@ -1420,7 +1452,8 @@ func _build_ambient_motes() -> void:
     var motes_kind := String(visual_theme.get("motes_kind", "dust"))
     var particles := GPUParticles3D.new()
     particles.name = "AmbientMotes"
-    particles.amount = 16 if DZPerformance.low_effects else 32
+    particles.amount = 16 if DZPerformance.effects_reduced() else 32
+    motes = particles
     particles.lifetime = 6.0
     particles.preprocess = 6.0
     particles.randomness = 0.34

@@ -16,3 +16,4 @@ Initial Google Play closed-test release.
 - Colorblind-safe mode: swaps red/green danger and critical-health tints for high-contrast amber/blue.
 - Large HUD text option in camp settings.
 - Performance mode option: lighter ambient particles, no impact sparks, reduced weather and closer armor LOD for weaker phones.
+- Adaptive runtime quality fallback reduces effects automatically after sustained slow frames.

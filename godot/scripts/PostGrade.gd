@@ -9,6 +9,7 @@ var _colorblind_safe := false
 var _low_health := 0.0
 var _overdrive := 0.0
 var _overdrive_target := 0.0
+var _weather_base := 0.30
 var reduced_flashes := false
 
 func _ready() -> void:
@@ -33,9 +34,8 @@ func configure(theme: Dictionary) -> void:
     material.set_shader_parameter("low_health", 0.0)
     material.set_shader_parameter("low_health_pulse", 0.0 if reduced_flashes else 1.0)
     material.set_shader_parameter("weather_mode", float(theme.get("weather_mode", 0.0)))
-    var weather_intensity := float(theme.get("weather_intensity", 0.30))
-    if DZPerformance.low_effects:
-        weather_intensity *= 0.5
+    _weather_base = float(theme.get("weather_intensity", 0.30))
+    var weather_intensity := _weather_base * (0.5 if DZPerformance.effects_reduced() else 1.0)
     material.set_shader_parameter("weather_intensity", weather_intensity)
     material.set_shader_parameter("weather_speed", float(theme.get("weather_speed", 0.5)))
     material.set_shader_parameter("weather_color", theme.get("motes_color", Color(0.62, 0.78, 0.88, 0.22)))
@@ -45,6 +45,10 @@ func configure(theme: Dictionary) -> void:
 
 func set_overdrive(active: bool) -> void:
     _overdrive_target = 1.0 if active else 0.0
+
+func set_weather_scale(scale: float) -> void:
+    if material != null:
+        material.set_shader_parameter("weather_intensity", _weather_base * clampf(scale, 0.0, 1.0))
 
 func set_reduced_flashes(enabled: bool) -> void:
     reduced_flashes = enabled
