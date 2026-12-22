@@ -2155,6 +2155,8 @@ var boss_slam_clock := 3.6
 var boss_phase := 1
 var boss_presence_clock := 0.0
 var enemy_armor_root: Node3D
+var bounty_target := false
+const BOSS_ARENA_HALF_EXTENT := 34.0
 var enemy_armor_pieces: Array[MeshInstance3D] = []
 var boss_aura_root: Node3D
 var boss_aura_inner: MeshInstance3D
@@ -2658,11 +2660,39 @@ func _schedule_boss_aftershocks(at: Vector3) -> void:
     elif variant == "drowned_relay":
         radius_scale = 0.92
         damage_multiplier = 1.25
+    if variant == "cinder_foundry":
+        # Forge line: four crossing fire rings around the locked target point.
+        var offsets := [Vector3(2.1, 0.0, 0.0), Vector3(-2.1, 0.0, 0.0),
+            Vector3(0.0, 0.0, 2.1), Vector3(0.0, 0.0, -2.1)]
+        for i in range(offsets.size()):
+            var point: Vector3 = at + (offsets[i] as Vector3)
+            _show_boss_aftershock(point, 1.9, 0.46 + 0.06 * float(i), 0.34 * damage_multiplier)
+        return
+    if variant == "reactor_core":
+        # Toxic purge: three closing rings on the boss.
+        for i in range(3):
+            _show_boss_aftershock(at, (1.25 + 0.70 * float(i)) * radius_scale,
+                0.36 + 0.27 * float(i), (0.30 - 0.04 * float(i)) * damage_multiplier)
+        return
+    if variant == "drowned_relay":
+        if target != null and is_instance_valid(target):
+            var last_pos := target.global_position
+            last_pos.y = 0.0
+            last_pos.x = clampf(last_pos.x, -BOSS_ARENA_HALF_EXTENT, BOSS_ARENA_HALF_EXTENT)
+            last_pos.z = clampf(last_pos.z, -BOSS_ARENA_HALF_EXTENT, BOSS_ARENA_HALF_EXTENT)
+            _show_boss_aftershock(last_pos, 2.35 * radius_scale, 0.55, 0.34 * damage_multiplier)
+        for index in range(count):
+            var delay := (0.30 + float(index) * 0.28) if boss_phase >= 3 else 0.36
+            var radius := (2.50 + float(index) * 0.66) * radius_scale
+            _show_boss_aftershock(at, radius, delay, (0.38 if index == 0 else 0.30) * damage_multiplier)
+        return
     for index in range(count):
         var delay := (0.30 + float(index) * 0.28) if boss_phase >= 3 else 0.36
         var radius := (2.50 + float(index) * 0.66) * radius_scale
         var damage_scale := (0.42 if index == 0 else 0.32) * damage_multiplier
         _show_boss_aftershock(at, radius, delay, damage_scale)
+    if variant == "quarantine_yard" and boss_phase >= 3:
+        _show_boss_aftershock(at + Vector3(1.9, 0.0, 0.0), 2.4, 0.46, 0.28)
 
 func _show_boss_aftershock(at: Vector3, radius: float, delay: float, damage_scale: float) -> void:
     var scene := get_tree().current_scene if get_tree() != null else null
@@ -3417,6 +3447,8 @@ func _mount_enemy_armor() -> void:
             accent = Color(0.18, 1.0, 0.48)
         "boss":
             accent = _boss_accent_color()
+    if bounty_target:
+        accent = Color(1.0, 0.80, 0.22)
     var armor_material := DZAssetLibrary.production_material("signature_metal")
     for raw in armor.find_children("*", "MeshInstance3D", true, false):
         var mesh := raw as MeshInstance3D
@@ -3474,6 +3506,8 @@ func _add_archetype_signature() -> void:
             signature_key = "boss_frame"
         _:
             accent = Color(0.82, 0.18, 0.10)
+    if bounty_target:
+        accent = Color(1.0, 0.80, 0.22)
     if signature_key.is_empty():
         _add_eye_beacon(accent, Vector3(0.0, 1.62, -0.28), 0.055)
         return
@@ -8108,6 +8142,19 @@ const FR_CATALOG := {
 	"Baseline deployment": "Déploiement standard",
 	"Enemies +28% durability, scrap +35%": "Ennemis +28 % résistance, ferraille +35 %",
 	"Enemies +60% durability, scrap +80%": "Ennemis +60 % résistance, ferraille +80 %",
+	"CONTAINMENT BREAK": "RUPTURE DE CONFINEMENT",
+	"Revenant Prime chains two crossed rings after every phase.": "Revenant Prime enchaîne deux anneaux croisés après chaque phase.",
+	"FORGE LINE": "LIGNE DE FORGE",
+	"Forge Tyrant brands a cross of flame around its locked target.": "Le Tyran de la Forge marque une croix de flammes autour de sa cible verrouillée.",
+	"TOXIC PURGE": "PURGE TOXIQUE",
+	"Zero Core closes three corrosive rings in waves.": "Zero Core referme trois anneaux corrosifs en vagues.",
+	"ABYSSAL PULL": "ATTRACTION ABYSSALE",
+	"Abyssal Warden strikes the survivor's last position, then the arena center.": "Le Gardien Abyssal frappe la dernière position du survivant, puis le centre de l'arène.",
+	"ELITE BOUNTY": "PRIME D'ÉLITE",
+	"ELIMINATE THE GOLD-TAGGED ELITE FOR A RESUPPLY": "ÉLIMINEZ L'ÉLITE MARQUÉ D'OR POUR UN RAVITAILLEMENT",
+	"PRIORITY TARGET": "CIBLE PRIORITAIRE",
+	"BOUNTY CLAIMED": "PRIME RÉCLAMÉE",
+	"RESUPPLY SECURED": "RAVITAILLEMENT SÉCURISÉ",
 }
 
 static func set_language(value: String) -> void:
@@ -8267,6 +8314,11 @@ const ALERT_LIGHT_REFRESH_INTERVAL := 0.12
 const DEBUG_PERF_PROBE_INTERVAL := 5.0
 const DEBUG_FRAME_SAMPLE_CAP := 240
 const DEBUG_FRAME_HITCH_THRESHOLD_US := 33333
+const ELITE_BOUNTY_AT_RATIO := 0.62
+var elite_bounty_spawned := false
+var elite_bounty_target: DZEnemy
+var low_health_heartbeat_clock := 0.0
+const LOW_HEALTH_BEAT_INTERVAL := 1.15
 
 func _ready() -> void:
     var boot_settings := DZGameSettings.load_settings(SETTINGS_PATH)
@@ -8277,6 +8329,9 @@ func _ready() -> void:
     boss_phase_level = 1
     field_cache_clock = FIELD_CACHE_FIRST
     field_cache_spawned = 0
+    elite_bounty_spawned = false
+    elite_bounty_target = null
+    low_health_heartbeat_clock = 0.0
     tutorial_seen = bool(DZSaveProfile.load_profile().get("tutorial_seen", false))
     upgrade_rerolls = 1
     if DZRunSession.active:
@@ -8375,6 +8430,7 @@ func _process(delta: float) -> void:
 
     if not get_tree().paused:
         _update_adaptive_quality(delta)
+        _update_low_health_audio(delta)
     alert_refresh_clock -= maxf(delta, 0.0)
     if alert_refresh_clock <= 0.0 and not game_over:
         alert_refresh_clock = ALERT_LIGHT_REFRESH_INTERVAL
@@ -8562,6 +8618,18 @@ func _emit_debug_perf_probe() -> void:
         ]
     )
 
+func _update_low_health_audio(delta: float) -> void:
+    if player == null or not is_instance_valid(player) or game_over or player.health <= 0.0:
+        low_health_heartbeat_clock = 0.0
+        return
+    if player.health / maxf(player.max_health, 1.0) >= 0.30:
+        low_health_heartbeat_clock = 0.0
+        return
+    low_health_heartbeat_clock -= delta
+    if low_health_heartbeat_clock <= 0.0:
+        low_health_heartbeat_clock = LOW_HEALTH_BEAT_INTERVAL
+        _play_extra_cue("ui_hit_player", 0.62 + 0.04 * sin(elapsed * 2.4), -13.0)
+
 func _update_adaptive_quality(delta: float) -> void:
     if DZPerformance.low_effects or DZPerformance.auto_low_effects or game_over:
         return
@@ -8610,6 +8678,8 @@ func _physics_process(delta: float) -> void:
             sector_surge_clock += SECTOR_SURGE_INTERVAL
             _trigger_sector_surge()
         _update_field_cache(delta)
+        if not elite_bounty_spawned and elapsed >= float(stage["boss_at"]) * ELITE_BOUNTY_AT_RATIO:
+            _spawn_elite_bounty()
     _update_music_pressure(delta)
     if elapsed >= next_boss_time and _has_active_boss():
         next_boss_time = elapsed + BOSS_RETRY_DELAY
@@ -8738,9 +8808,12 @@ func _music_pressure_target_db() -> float:
 func _update_music_pressure(delta: float) -> void:
     if music_pressure_audio == null or music_pressure_audio.stream == null:
         return
+    var boss_mix_lift := 0.0
+    if _has_active_boss():
+        boss_mix_lift = 1.2 * float(maxi(boss_phase_level - 1, 0))
     music_pressure_audio.volume_db = move_toward(
         music_pressure_audio.volume_db,
-        _music_pressure_target_db(),
+        _music_pressure_target_db() + boss_mix_lift,
         maxf(delta, 0.0) * 8.0
     )
     music_pressure_audio.pitch_scale = move_toward(
@@ -8782,19 +8855,22 @@ func _spawn_position_around_player(radius: float) -> Vector3:
         toward_center = Vector3.FORWARD
     return _clamp_spawn_position(player.global_position + toward_center.normalized() * safe_radius)
 
-func _spawn_enemy(forced_kind: String = "") -> void:
+func _spawn_enemy(forced_kind: String = "", bounty := false) -> DZEnemy:
     if player == null or game_over:
-        return
+        return null
     # Avoid allocating a full live-horde Array on every spawn in a batch.
-    if forced_kind != "boss" and get_tree().get_node_count_in_group("enemies") >= max_enemies:
-        return
+    if forced_kind != "boss" and not bounty and get_tree().get_node_count_in_group("enemies") >= max_enemies:
+        return null
     var radius := spawn_rng.randf_range(9.0, 13.0)
     var pos := _spawn_position_around_player(radius)
     var kind := forced_kind if not forced_kind.is_empty() else run_director.choose_enemy(elapsed, level, spawn_rng)
     var difficulty := float(director_profile["difficulty"])
     var enemy := DZEnemy.new()
     enemy.configure(kind, difficulty, player, stage_id, DZRunSession.threat_level if DZRunSession.active else 0)
+    enemy.bounty_target = bounty
     enemy.died.connect(_on_enemy_died)
+    if bounty:
+        enemy.died.connect(_on_bounty_enemy_died.bind(enemy))
     enemy.impact.connect(_on_enemy_impact)
     add_child(enemy)
     enemy.global_position = pos
@@ -8806,6 +8882,48 @@ func _spawn_enemy(forced_kind: String = "") -> void:
         enemy.health_changed.connect(_on_boss_health_changed)
         enemy.boss_phase_changed.connect(_on_boss_phase_changed)
         hud.show_boss(String(stage.get("boss_name", "REVENANT PRIME")), enemy.max_health)
+        var signature_title := String(stage.get("boss_signature", ""))
+        if not signature_title.is_empty():
+            hud.show_evolution_toast(
+                signature_title,
+                String(stage.get("boss_signature_detail", "")),
+                String(stage.get("boss_name", "BOSS"))
+            )
+    return enemy
+
+func _spawn_elite_bounty() -> void:
+    var bounty := _spawn_enemy("elite", true)
+    if bounty == null:
+        return
+    elite_bounty_spawned = true
+    elite_bounty_target = bounty
+    if hud != null:
+        hud.show_evolution_toast(
+            DZLocale.t("ELITE BOUNTY"),
+            DZLocale.t("ELIMINATE THE GOLD-TAGGED ELITE FOR A RESUPPLY"),
+            DZLocale.t("PRIORITY TARGET")
+        )
+
+func _on_bounty_enemy_died(_xp_value: int, at: Vector3, enemy: DZEnemy) -> void:
+    if enemy == null or enemy != elite_bounty_target:
+        return
+    elite_bounty_target = null
+    if player != null and is_instance_valid(player) and player.health > 0.0:
+        player.heal(player.max_health * 0.18)
+    var fx := ImpactFx.new()
+    fx.name = "BountyClaimedBurst"
+    fx.color = Color(1.0, 0.80, 0.22)
+    fx.scale_boost = 1.75
+    add_child(fx)
+    fx.global_position = at + Vector3(0.0, 0.55, 0.0)
+    if hud != null:
+        hud.show_evolution_toast(
+            DZLocale.t("BOUNTY CLAIMED"),
+            DZLocale.t("RESUPPLY SECURED"),
+            DZLocale.t("ELITE BOUNTY")
+        )
+    if field_cache_spawned < FIELD_CACHE_MAX_SPAWNS and get_tree().get_nodes_in_group("field_caches").is_empty():
+        _spawn_field_cache()
 
 func _on_boss_health_changed(current: float, maximum: float) -> void:
     if hud:
@@ -13601,6 +13719,8 @@ const STAGES := {
         "fog": Color(0.08, 0.16, 0.20),
         "sun_color": Color(0.70, 0.84, 1.0),
         "trait": "BALANCED HORDE",
+        "boss_signature": "CONTAINMENT BREAK",
+        "boss_signature_detail": "Revenant Prime chains two crossed rings after every phase.",
         "ui_accent": Color(0.18, 0.82, 1.0),
         "enemy_bias": {},
         "background": Color(0.008, 0.014, 0.020),
@@ -13624,6 +13744,8 @@ const STAGES := {
         "fog": Color(0.17, 0.10, 0.06),
         "sun_color": Color(1.0, 0.82, 0.62),
         "trait": "HEAVY RUSHER SURGE",
+        "boss_signature": "FORGE LINE",
+        "boss_signature_detail": "Forge Tyrant brands a cross of flame around its locked target.",
         "ui_accent": Color(1.0, 0.56, 0.16),
         "enemy_bias": {"charger": 1.35, "brute": 1.30, "regenerator": 0.72, "harrier": 0.85},
         "background": Color(0.024, 0.011, 0.007),
@@ -13647,6 +13769,8 @@ const STAGES := {
         "fog": Color(0.05, 0.15, 0.11),
         "sun_color": Color(0.72, 1.0, 0.84),
         "trait": "TOXIC REGENERATORS",
+        "boss_signature": "TOXIC PURGE",
+        "boss_signature_detail": "Zero Core closes three corrosive rings in waves.",
         "ui_accent": Color(0.30, 1.0, 0.62),
         "enemy_bias": {"regenerator": 1.40, "harrier": 1.30, "elite": 1.25, "charger": 0.80, "brute": 0.85},
         "background": Color(0.004, 0.020, 0.014),
@@ -13667,6 +13791,8 @@ const STAGES := {
         "max_enemies": 88,
         "reward": 240,
         "trait": "ELITE WARBANDS",
+        "boss_signature": "ABYSSAL PULL",
+        "boss_signature_detail": "Abyssal Warden strikes the survivor's last position, then the arena center.",
         "ui_accent": Color(0.52, 0.58, 1.0),
         "enemy_bias": {"elite": 1.45, "brute": 1.25, "harrier": 1.15, "charger": 0.85, "regenerator": 0.85},
         "ambient": Color(0.17, 0.20, 0.34),
@@ -13695,6 +13821,8 @@ static func stage(stage_id: String) -> Dictionary:
     data["title"] = DZLocale.t(String(data.get("title", key)))
     data["boss_name"] = DZLocale.t(String(data.get("boss_name", "")))
     data["trait"] = DZLocale.t(String(data.get("trait", "")))
+    data["boss_signature"] = DZLocale.t(String(data.get("boss_signature", "")))
+    data["boss_signature_detail"] = DZLocale.t(String(data.get("boss_signature_detail", "")))
     return data
 
 static func first_id() -> String:

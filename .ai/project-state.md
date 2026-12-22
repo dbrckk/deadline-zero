@@ -55,33 +55,29 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T16:56:37Z
+Generated: 2026-12-22T17:07:39Z
 
 ### Git
 - Branch: `main`
-- Head: `514441a8c1b1`
-- Commit date: 2026-12-22T16:56:14Z
-- Commit: feat(i18n): localize threat/tier and adaptive toasts with start-of-run banner
-- Tracked files: 1323
+- Head: `565d757ad312`
+- Commit date: 2026-12-22T17:07:00Z
+- Commit: docs(qa): document physical Android performance protocol and pass notes
+- Tracked files: 1324
 
 ### Recently changed files
+- `docs/ANDROID_PERFORMANCE_QA.md`
 - `docs/QUALITY_VOCABULARY.md`
+- `godot/README.md`
+- `godot/scripts/Enemy.gd`
 - `godot/scripts/Locale.gd`
 - `godot/scripts/Main.gd`
-- `godot/scripts/ThreatTierCatalog.gd`
+- `godot/scripts/StageCatalog.gd`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `godot/README.md`
-- `godot/scripts/PostGrade.gd`
-- `godot/shaders/post_grade.gdshader`
-- `play/store/feature-graphic.png`
-- `godot/scripts/Enemy.gd`
-- `godot/scripts/ImpactFx.gd`
-- `godot/scripts/Performance.gd`
-- `play/store/RELEASE_NOTES.md`
+- `godot/scripts/ThreatTierCatalog.gd`
 
 ### Project signals
 - `build.gradle`

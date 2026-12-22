@@ -1,14 +1,14 @@
 # CI status
 
-Summary: 2 success / 0 failure / 6 active
+Summary: 0 success / 0 failure / 7 active
 
-- Godot Play AAB Verify: in_progress / pending (514441a8)
-- Godot Play Screenshots: in_progress / pending (514441a8)
-- Responsive UI QA: in_progress / pending (514441a8)
-- Godot 3D Verify: in_progress / pending (514441a8)
-- Verify: queued / pending (514441a8)
-- Godot Android First Playable: in_progress / pending (514441a8)
-- Godot Play Screenshots: completed / success (073dc746)
-- Responsive UI QA: completed / success (073dc746)
+- Verify: in_progress / pending (565d757a)
+- Godot Android First Playable: in_progress / pending (565d757a)
+- Godot Play Screenshots: in_progress / pending (565d757a)
+- Responsive UI QA: pending / pending (565d757a)
+- Godot 3D Verify: in_progress / pending (565d757a)
+- Godot Play AAB Verify: in_progress / pending (565d757a)
+- Godot 3D Verify: in_progress / pending (4d79966c)
+- Verify: completed / cancelled (4d79966c)
 
 > Generated summary only; inspect GitHub Actions for full logs when needed.

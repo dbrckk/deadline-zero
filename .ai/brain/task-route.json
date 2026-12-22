@@ -4,15 +4,15 @@
     "expand_to": 12,
     "max_files": 6,
     "requested_max_files": 12,
-    "score_margin": 6,
+    "score_margin": 0,
     "tier": "bounded",
     "top_score": 33
   },
   "cache": {
-    "fingerprint": "0a12472b311e2b801160c09c797282af2844a408f3ae11731554f87f04a0bc5c",
+    "fingerprint": "52a2414cd4e76aa1cea29b9827b90ac4ee7059029c096b7f00678b24d4d31eb7",
     "hit": false
   },
-  "candidate_count": 440,
+  "candidate_count": 443,
   "fallback": "If bounded context is insufficient, expand only to budget.expand_to, then use architecture/segmented maps and targeted source search.",
   "files": [
     {
@@ -20,48 +20,12 @@
       "matched_terms": [
         "game"
       ],
-      "path": "core/src/main/java/com/deadlinezero/game/config/Localization.java",
+      "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java",
       "reasons": [
         "impact",
         "search-index"
       ],
       "score": 33,
-      "symbols": [
-        "Localization",
-        "format",
-        "loadEnglish",
-        "sanitizeForBitmapFont",
-        "text"
-      ]
-    },
-    {
-      "learning_score": 0,
-      "matched_terms": [
-        "game"
-      ],
-      "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidFirstPlayableJourneyTest.java",
-      "reasons": [
-        "search-index"
-      ],
-      "score": 27,
-      "symbols": [
-        "AndroidFirstPlayableJourneyTest",
-        "activity",
-        "game",
-        "run",
-        "traversesContractCombatDefeatAndVictorySettlement"
-      ]
-    },
-    {
-      "learning_score": 0,
-      "matched_terms": [
-        "game"
-      ],
-      "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java",
-      "reasons": [
-        "search-index"
-      ],
-      "score": 27,
       "symbols": [
         "AndroidGameplayVisualProbeTest",
         "activity",
@@ -90,48 +54,12 @@
       "matched_terms": [
         "game"
       ],
-      "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGraphicsProfileProbeTest.java",
-      "reasons": [
-        "search-index"
-      ],
-      "score": 27,
-      "symbols": [
-        "AndroidGraphicsProfileProbeTest",
-        "Result",
-        "activity",
-        "everyGraphicsProfileAndFrameRateTargetReachesGameScreen",
-        "game",
-        "runOnGameThread",
-        "writeMatrix"
-      ]
-    },
-    {
-      "learning_score": 0,
-      "matched_terms": [
-        "game"
-      ],
-      "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidLauncherSmokeTest.java",
-      "reasons": [
-        "search-index"
-      ],
-      "score": 27,
-      "symbols": [
-        "AndroidLauncherSmokeTest",
-        "assertAttachedAndAlive",
-        "launcherCreatesRealLibgdxSurfaceAndStaysAlive",
-        "launcherSurvivesBackgroundForegroundAndActivityRecreation"
-      ]
-    },
-    {
-      "learning_score": 0,
-      "matched_terms": [
-        "game"
-      ],
       "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidPerformanceProbeTest.java",
       "reasons": [
+        "impact",
         "search-index"
       ],
-      "score": 27,
+      "score": 33,
       "symbols": [
         "AndroidPerformanceProbeTest",
         "activity",
@@ -143,6 +71,99 @@
         "runOnGameThread",
         "waitForTelemetry",
         "writeBenchmarkJson"
+      ]
+    },
+    {
+      "learning_score": 0,
+      "matched_terms": [
+        "game"
+      ],
+      "path": "core/src/main/java/com/deadlinezero/game/abilities/AbilitySystem.java",
+      "reasons": [
+        "impact",
+        "search-index"
+      ],
+      "score": 33,
+      "symbols": [
+        "AbilitySystem",
+        "Listener",
+        "arc",
+        "currentLeaperChance",
+        "damageEnemy",
+        "explode",
+        "impact",
+        "interceptHostileProjectile",
+        "nearest",
+        "onEnemySpawned",
+        "runtime",
+        "update",
+        "updateCryo",
+        "updateDrone",
+        "updateHomingMissiles",
+        "updateLeapers",
+        "updateMissiles",
+        "updateOrbital",
+        "updateTesla"
+      ]
+    },
+    {
+      "learning_score": 0,
+      "matched_terms": [
+        "game"
+      ],
+      "path": "core/src/main/java/com/deadlinezero/game/ai/EnemyPatternCatalog.java",
+      "reasons": [
+        "impact",
+        "search-index"
+      ],
+      "score": 33,
+      "symbols": [
+        "ChargePattern",
+        "EnemyPatternCatalog",
+        "RangedPattern",
+        "baseRanged",
+        "charge",
+        "cinderGunner",
+        "ranged",
+        "staticSeer"
+      ]
+    },
+    {
+      "learning_score": 0,
+      "matched_terms": [
+        "game"
+      ],
+      "path": "core/src/main/java/com/deadlinezero/game/ai/LeaperRegistry.java",
+      "reasons": [
+        "impact",
+        "search-index"
+      ],
+      "score": 33,
+      "symbols": [
+        "LeaperRegistry",
+        "contains",
+        "register"
+      ]
+    },
+    {
+      "learning_score": 0,
+      "matched_terms": [
+        "game"
+      ],
+      "path": "core/src/main/java/com/deadlinezero/game/ai/LeaperRuntime.java",
+      "reasons": [
+        "impact",
+        "search-index"
+      ],
+      "score": 33,
+      "symbols": [
+        "LeaperRuntime",
+        "State",
+        "consumeImpact",
+        "contains",
+        "register",
+        "telegraphing",
+        "update"
       ]
     }
   ],

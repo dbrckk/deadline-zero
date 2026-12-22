@@ -1,13 +1,12 @@
 # Change impact
 
-Base: f34b4504489d4dbce774d7fbe3fc778ea80426c2
-Head: 514441a8c1b13059d12ff54d6af9021c597728a0
+Base: 4d79966c7cec766579a6daccf8504efe689b10f7
+Head: 565d757ad3121c6031d89484a9ce8582f7ce2daa
 
 ## Changed files
+- A docs/ANDROID_PERFORMANCE_QA.md
 - M docs/QUALITY_VOCABULARY.md
-- M godot/scripts/Locale.gd
-- M godot/scripts/Main.gd
-- M godot/scripts/ThreatTierCatalog.gd
+- M godot/README.md
 
 ## Affected areas
 - docs

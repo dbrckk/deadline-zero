@@ -2574,6 +2574,7 @@
         "godot/scripts/Main.gd",
         "godot/scripts/MilestoneCatalog.gd",
         "godot/scripts/Player.gd",
+        "godot/scripts/StageCatalog.gd",
         "godot/tests/attack_facing_lock_test.gd",
         "godot/tests/attack_lane_gradient_test.gd",
         "godot/tests/authored_gait_sync_test.gd",
@@ -2587,7 +2588,7 @@
         "tools/test_verify_final_atlas.py",
         "tools/validate_rex_reference.py"
       ],
-      "in_degree": 61,
+      "in_degree": 62,
       "out_degree": 0
     },
     "core/src/main/java/com/deadlinezero/game/meta/SurvivorProgression.java": {
@@ -4973,6 +4974,7 @@
         "godot/scripts/PostGrade.gd",
         "godot/scripts/Projectile.gd",
         "godot/scripts/RunDirector.gd",
+        "godot/scripts/StageCatalog.gd",
         "godot/scripts/VisualTheme.gd",
         "godot/tests/attack_lane_gradient_test.gd",
         "godot/tests/boss_hud_identity_test.gd",
@@ -4986,7 +4988,7 @@
         "tools/blender/build_enemy_signatures.py",
         "tools/blender/build_industrial_kit.py"
       ],
-      "in_degree": 58,
+      "in_degree": 59,
       "out_degree": 6
     },
     "core/src/main/java/com/deadlinezero/game/world/BiomeEnemyBehaviorRules.java": {
@@ -7686,7 +7688,9 @@
     },
     "godot/scripts/StageCatalog.gd": {
       "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
         "core/src/main/java/com/deadlinezero/game/services/AdsService.java",
+        "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
         "godot/scripts/Locale.gd"
       ],
       "dependents": [
@@ -7699,7 +7703,7 @@
         "godot/scripts/ThreatTierCatalog.gd"
       ],
       "in_degree": 7,
-      "out_degree": 2
+      "out_degree": 4
     },
     "godot/scripts/TextScale.gd": {
       "dependencies": [],
