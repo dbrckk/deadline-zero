@@ -2,24 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "Add premium brand hierarchy to Play feature graphic",
-      "terms": [
-        "add",
-        "brand",
-        "feature",
-        "graphic",
-        "hierarchy",
-        "play",
-        "premium"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/tests/play_feature_graphic_render_test.gd",
-        "godot/tests/play_icon_render_test.gd"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "Test procedural quarantine floor material",
       "terms": [
         "floor",
@@ -1344,6 +1326,30 @@
         "godot/scripts/UpgradeCatalog.gd",
         "godot/scripts/WorkshopCatalog.gd"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(art): bind authored survivor armor to skeleton and add enemy containment armor kits",
+      "terms": [
+        "add",
+        "armor",
+        "art",
+        "authored",
+        "bind",
+        "containment",
+        "enemy",
+        "feat",
+        "kits",
+        "skeleton",
+        "survivor"
+      ],
+      "tests": [],
+      "useful": [
+        "godot/scripts/AssetLibrary.gd",
+        "godot/scripts/Enemy.gd",
+        "godot/scripts/Player.gd",
+        "tools/blender/build_enemy_armor.py"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -1932,12 +1938,13 @@
       "core/src/test/java/com/deadlinezero/game/visual/BossRevealCameraProfileTest.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/EnvironmentArtCatalogTest.java": 4,
       "godot/scripts/ArcLinkFx.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
       "godot/scripts/BurnStatusFx.gd": 4,
       "godot/scripts/CombatAudio.gd": 8,
       "godot/scripts/CombatFeel.gd": 4,
       "godot/scripts/DailyContract.gd": 8,
       "godot/scripts/DamageDirectionArc.gd": 4,
-      "godot/scripts/Enemy.gd": 12,
+      "godot/scripts/Enemy.gd": 16,
       "godot/scripts/FieldCache.gd": 4,
       "godot/scripts/GameSettings.gd": 12,
       "godot/scripts/Home.gd": 24,
@@ -1949,14 +1956,13 @@
       "godot/scripts/Main.gd": 40,
       "godot/scripts/MetaProgression.gd": 12,
       "godot/scripts/MilestoneCatalog.gd": 8,
-      "godot/scripts/Player.gd": 8,
+      "godot/scripts/Player.gd": 12,
       "godot/scripts/PostGrade.gd": 8,
       "godot/scripts/Projectile.gd": 12,
       "godot/scripts/RunSession.gd": 4,
       "godot/scripts/SaveProfile.gd": 12,
       "godot/scripts/StageCatalog.gd": 4,
       "godot/scripts/TextScale.gd": 4,
-      "godot/scripts/ThreatTierCatalog.gd": 4,
       "godot/scripts/UpgradeCatalog.gd": 8,
       "godot/tests/combat_audio_feedback_test.gd": 8,
       "godot/tests/elemental_protocols_render_test.gd": 8,
@@ -2076,6 +2082,12 @@
       "godot/scripts/Main.gd": 16,
       "godot/tests/environment_identity_test.gd": 24
     },
+    "armor": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/build_enemy_armor.py": 4
+    },
     "array": {
       "godot/scripts/Main.gd": 4,
       "tools/android/scan_runtime_log.py": 4
@@ -2088,15 +2100,17 @@
       "core/src/main/java/com/deadlinezero/game/screen/SurvivorScreen.java": 4
     },
     "art": {
-      "godot/scripts/AssetLibrary.gd": 4,
-      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 8,
+      "godot/scripts/Enemy.gd": 8,
       "godot/scripts/Main.gd": 4,
+      "godot/scripts/Player.gd": 4,
       "godot/scripts/SpatialHash.gd": 4,
       "godot/tests/attack_lane_gradient_test.gd": 4,
       "godot/tests/enemy_silhouette_identity_test.gd": 4,
       "godot/tests/environment_identity_test.gd": 4,
       "godot/tests/first_playable_run_path_test.gd": 4,
       "godot/tests/spatial_hash_test.gd": 4,
+      "tools/blender/build_enemy_armor.py": 4,
       "tools/sprites/audit_final_art_status.py": 4
     },
     "assertion": {
@@ -2188,12 +2202,12 @@
       "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/ui/UiIconRenderer.java": 4,
       "core/src/main/java/com/deadlinezero/game/ui/UiRenderer.java": 4,
-      "godot/scripts/AssetLibrary.gd": 28,
+      "godot/scripts/AssetLibrary.gd": 32,
       "godot/scripts/CombatGroundMark.gd": 4,
-      "godot/scripts/Enemy.gd": 8,
+      "godot/scripts/Enemy.gd": 12,
       "godot/scripts/FieldCache.gd": 4,
       "godot/scripts/Main.gd": 24,
-      "godot/scripts/Player.gd": 4,
+      "godot/scripts/Player.gd": 8,
       "godot/tests/android_play_export_contract_test.gd": 4,
       "godot/tests/authored_gait_sync_test.gd": 4,
       "godot/tests/authored_world_dressing_test.gd": 8,
@@ -2202,7 +2216,8 @@
       "godot/tests/environment_asset_validation_test.gd": 4,
       "godot/tests/environment_identity_test.gd": 24,
       "godot/tests/industrial_prop_material_test.gd": 4,
-      "godot/tests/play_feature_graphic_render_test.gd": 4
+      "godot/tests/play_feature_graphic_render_test.gd": 4,
+      "tools/blender/build_enemy_armor.py": 4
     },
     "autoaim": {
       "godot/scripts/AssetLibrary.gd": 4,
@@ -2262,6 +2277,12 @@
       "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/EnemyHealthBarPresentation.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/EnemyHealthBarPresentationTest.java": 4
+    },
+    "bind": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/build_enemy_armor.py": 4
     },
     "binding": {
       "godot/scripts/Projectile.gd": 4,
@@ -2852,7 +2873,11 @@
       "godot/tests/weapon_protocol_behavior_test.gd": 4
     },
     "containment": {
-      "godot/scripts/Main.gd": 4
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/build_enemy_armor.py": 4
     },
     "context": {
       "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java": 4,
@@ -3236,18 +3261,19 @@
       "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/EnemyHealthBarPresentation.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/EnemyHealthBarPresentationTest.java": 4,
-      "godot/scripts/AssetLibrary.gd": 20,
-      "godot/scripts/Enemy.gd": 24,
+      "godot/scripts/AssetLibrary.gd": 24,
+      "godot/scripts/Enemy.gd": 28,
       "godot/scripts/ImpactFx.gd": 4,
       "godot/scripts/Main.gd": 8,
-      "godot/scripts/Player.gd": 4,
+      "godot/scripts/Player.gd": 8,
       "godot/scripts/Projectile.gd": 4,
       "godot/tests/attack_lane_gradient_test.gd": 4,
       "godot/tests/authored_gait_sync_test.gd": 4,
       "godot/tests/enemy_silhouette_identity_test.gd": 24,
       "godot/tests/first_playable_run_path_test.gd": 4,
       "godot/tests/native_enemy_behavior_test.gd": 8,
-      "godot/tests/weapon_protocol_behavior_test.gd": 4
+      "godot/tests/weapon_protocol_behavior_test.gd": 4,
+      "tools/blender/build_enemy_armor.py": 4
     },
     "enforcing": {
       "godot/scripts/Main.gd": 4,
@@ -3434,12 +3460,12 @@
     },
     "feat": {
       "godot/scripts/ArcLinkFx.gd": 8,
-      "godot/scripts/AssetLibrary.gd": 20,
+      "godot/scripts/AssetLibrary.gd": 24,
       "godot/scripts/BurnStatusFx.gd": 4,
       "godot/scripts/CombatGroundMark.gd": 4,
       "godot/scripts/DailyContract.gd": 8,
       "godot/scripts/DamageDirectionArc.gd": 4,
-      "godot/scripts/Enemy.gd": 36,
+      "godot/scripts/Enemy.gd": 40,
       "godot/scripts/FieldCache.gd": 4,
       "godot/scripts/GameSettings.gd": 12,
       "godot/scripts/Home.gd": 24,
@@ -3450,7 +3476,7 @@
       "godot/scripts/Main.gd": 40,
       "godot/scripts/MetaProgression.gd": 12,
       "godot/scripts/MilestoneCatalog.gd": 8,
-      "godot/scripts/Player.gd": 24,
+      "godot/scripts/Player.gd": 28,
       "godot/scripts/PostGrade.gd": 8,
       "godot/scripts/Projectile.gd": 16,
       "godot/scripts/RunSession.gd": 4,
@@ -3485,6 +3511,7 @@
       "godot/tests/soft_contact_shadow_budget_test.gd": 4,
       "godot/tests/weapon_protocol_behavior_test.gd": 8,
       "godot/tests/world_target_lock_test.gd": 4,
+      "tools/blender/build_enemy_armor.py": 4,
       "tools/blender/build_industrial_kit.py": 4
     },
     "feature": {
@@ -4310,6 +4337,12 @@
     },
     "kit": {
       "tools/blender/build_industrial_kit.py": 4
+    },
+    "kits": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/build_enemy_armor.py": 4
     },
     "lanes": {
       "godot/scripts/Enemy.gd": 4,
@@ -6042,6 +6075,12 @@
     "simplify": {
       "godot/tests/play_icon_render_test.gd": 4
     },
+    "skeleton": {
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/build_enemy_armor.py": 4
+    },
     "skill": {
       "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/UpgradeIconRenderer.java": 4,
@@ -6253,13 +6292,14 @@
     },
     "survivor": {
       "core/src/main/java/com/deadlinezero/game/screen/SurvivorScreen.java": 4,
-      "godot/scripts/AssetLibrary.gd": 4,
-      "godot/scripts/Enemy.gd": 8,
-      "godot/scripts/Player.gd": 8,
+      "godot/scripts/AssetLibrary.gd": 8,
+      "godot/scripts/Enemy.gd": 12,
+      "godot/scripts/Player.gd": 12,
       "godot/tests/authored_gait_sync_test.gd": 4,
       "godot/tests/first_playable_run_path_test.gd": 4,
       "godot/tests/native_enemy_behavior_test.gd": 4,
-      "godot/tests/weapon_presentation_test.gd": 4
+      "godot/tests/weapon_presentation_test.gd": 4,
+      "tools/blender/build_enemy_armor.py": 4
     },
     "survivor-shooter": {
       "godot/scripts/AssetLibrary.gd": 4,

@@ -8328,6 +8328,14 @@
       "in_degree": 0,
       "out_degree": 2
     },
+    "tools/blender/build_enemy_armor.py": {
+      "dependencies": [
+        "tools/blender/dz_hard_surface.py"
+      ],
+      "dependents": [],
+      "in_degree": 0,
+      "out_degree": 1
+    },
     "tools/blender/build_enemy_signatures.py": {
       "dependencies": [
         "core/src/main/java/com/deadlinezero/game/visual/UpgradePresentation.java",
@@ -8398,6 +8406,7 @@
       ],
       "dependents": [
         "tools/blender/build_arena_kit.py",
+        "tools/blender/build_enemy_armor.py",
         "tools/blender/build_enemy_signatures.py",
         "tools/blender/build_hero_kits.py",
         "tools/blender/build_landmarks.py",
@@ -8405,7 +8414,7 @@
         "tools/blender/build_survivor_armor.py",
         "tools/blender/build_weapons.py"
       ],
-      "in_degree": 7,
+      "in_degree": 8,
       "out_degree": 1
     },
     "tools/blender/inspect_actor_source.py": {

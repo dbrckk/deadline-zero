@@ -1,23 +1,23 @@
 # Repo Brain
 
 - Index mode: incremental
-- Files indexed: 602
-- Files reparsed this run: 11
-- Symbols: 3483
-- Internal import edges: 829
-- Impacted files: 12
-- Selected tests: 0
+- Files indexed: 603
+- Files reparsed this run: 4
+- Symbols: 3491
+- Internal import edges: 830
+- Impacted files: 81
+- Selected tests: 45
 
 ## Languages
 - java: 422 files
 - gdscript: 116 files
-- python: 64 files
+- python: 65 files
 
 ## Highest-density symbol files
 - godot/scripts/Main.gd: 91 symbols
 - core/src/main/java/com/deadlinezero/game/progression/Upgrade.java: 75 symbols
+- godot/scripts/Enemy.gd: 70 symbols
 - godot/scripts/Player.gd: 70 symbols
-- godot/scripts/Enemy.gd: 69 symbols
 - tools/audio/generate_deadline_zero_audio.py: 59 symbols
 - android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java: 55 symbols
 - godot/scripts/Hud.gd: 49 symbols
@@ -44,9 +44,9 @@
 ## ast-grep enrichment
 - ast-grep outline: available
 - AST index mode: incremental
-- AST files reparsed this run: 0
-- outline files retained: 489
-- top-level items retained: 3382
+- AST files reparsed this run: 1
+- outline files retained: 490
+- top-level items retained: 3398
 - direct members retained: 3472
 - symbol shards: 27
 - route named symbols via ast-routing.json, then fetch one ast-symbols/<initial>.json shard

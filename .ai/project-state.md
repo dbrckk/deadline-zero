@@ -54,36 +54,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T01:23:55Z
+Generated: 2026-12-22T01:33:27Z
 
 ### Git
 - Branch: `main`
-- Head: `24d28bc5dafd`
-- Commit date: 2026-12-22T01:23:29Z
-- Commit: feat(accessibility): add enlarged HUD text option
-- Tracked files: 1316
+- Head: `651e65f6d231`
+- Commit date: 2026-12-22T01:33:04Z
+- Commit: feat(art): bind authored survivor armor to skeleton and add enemy containment armor kits
+- Tracked files: 1319
 
 ### Recently changed files
 - `docs/QUALITY_VOCABULARY.md`
 - `godot/README.md`
+- `godot/assets/generated/enemies/dz_enemy_armor_basic.glb`
+- `godot/assets/generated/enemies/dz_enemy_armor_chubby.glb`
+- `godot/scripts/AssetLibrary.gd`
+- `godot/scripts/Enemy.gd`
+- `godot/scripts/Player.gd`
+- `tools/blender/build_enemy_armor.py`
+- `play/store/feature-graphic.png`
+- `play/store/phone-screenshots/01-first-playable.png`
+- `play/store/phone-screenshots/02-midrun-pressure.png`
+- `play/store/phone-screenshots/03-boss-encounter.png`
+- `play/store/phone-screenshots/04-upgrade-choice.png`
+- `play/store/phone-screenshots/05-run-end.png`
 - `godot/scripts/GameSettings.gd`
 - `godot/scripts/Home.gd`
 - `godot/scripts/Locale.gd`
 - `godot/scripts/Main.gd`
 - `godot/scripts/TextScale.gd`
 - `play/store/RELEASE_NOTES.md`
-- `godot/scripts/DailyContract.gd`
-- `godot/scripts/MilestoneCatalog.gd`
-- `godot/scripts/LoadoutCatalog.gd`
-- `godot/scripts/StageCatalog.gd`
-- `godot/scripts/UpgradeCatalog.gd`
-- `godot/scripts/WorkshopCatalog.gd`
-- `play/store/phone-screenshots/01-first-playable.png`
-- `play/store/phone-screenshots/02-midrun-pressure.png`
-- `play/store/phone-screenshots/03-boss-encounter.png`
-- `play/store/phone-screenshots/04-upgrade-choice.png`
-- `play/store/phone-screenshots/05-run-end.png`
-- `godot/scripts/DamageDirectionArc.gd`
 
 ### Project signals
 - `build.gradle`

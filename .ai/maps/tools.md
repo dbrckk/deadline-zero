@@ -51,6 +51,7 @@ audio/
 blender/
   add_rex_rifle.py
   build_arena_kit.py
+  build_enemy_armor.py
   build_enemy_signatures.py
   build_hero_kits.py
   build_industrial_kit.py
@@ -1797,6 +1798,98 @@ signal = hs.material("M_Signal_Arena", (0.04, 0.32, 0.42), 0.20, 0.5, (0.02, 0.2
 a = math.tau * i / 8 + 0.2
 ⋮----
 a = i * math.pi / 2 + 0.2
+```
+
+## File: blender/build_enemy_armor.py
+```python
+#!/usr/bin/env python3
+"""Build Deadline: Zero authored containment-armor overlays for infected enemies.
+
+Run with Blender 4.5:
+  blender -b --factory-startup -P tools/blender/build_enemy_armor.py
+
+Two GLBs are produced in enemy rest-pose space, one for the standard zombie rig
+and one bulkier kit for the chubby rig (brute/elite/boss). Each rigid piece is
+a named mesh node carrying `dz_bone` extras so Godot can attach it to the
+Quaternius skeleton through BoneAttachment3D and keep the hard-surface gear
+animated with the host.
+"""
+⋮----
+import bpy  # noqa: E402
+import dz_hard_surface as hs  # noqa: E402
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "godot/assets/generated/enemies"
+SRC_BASIC = ROOT / "godot/assets/third_party/quaternius/zombie_apocalypse/zombie_basic.gltf"
+SRC_CHUBBY = ROOT / "godot/assets/third_party/quaternius/zombie_apocalypse/zombie_chubby.gltf"
+⋮----
+def read_joints(path: Path) -> dict
+⋮----
+arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+joints = {}
+⋮----
+b = arm.data.bones.get(name)
+⋮----
+h = arm.matrix_world @ b.head_local
+t = arm.matrix_world @ b.tail_local
+⋮----
+def mats()
+⋮----
+armor = hs.material("M_Enemy_Armor", (0.105, 0.115, 0.125), 0.62, 0.48)
+strap = hs.material("M_Enemy_Strap", (0.030, 0.032, 0.034), 0.05, 0.88)
+glow = hs.material("M_Enemy_Glow", (0.45, 0.95, 0.72), 0.0, 0.30,
+⋮----
+def box(parts, name, size, loc, mat, bevel=0.012, rot=(0.0, 0.0, 0.0))
+⋮----
+def cyl(parts, name, radius, depth, loc, mat, axis="x", vertices=10, bevel=0.006)
+⋮----
+rot = {"x": (0.0, math.pi / 2, 0.0), "y": (math.pi / 2, 0.0, 0.0),
+⋮----
+def bolt(parts, name, loc, mat, r=0.015, depth=0.02, axis="y")
+⋮----
+def finish(piece_objs, name, bone)
+⋮----
+obj = hs.join_objects(piece_objs, name)
+⋮----
+def build_kit(asset_id: str, src: Path, bulk: float)
+⋮----
+j = read_joints(src)
+⋮----
+objects = []
+⋮----
+h = j["Head"][0]
+⋮----
+# --- head cage / respirator ---
+⋮----
+t = j["Torso"][0]
+⋮----
+# --- torso harness + back pack ---
+⋮----
+# containment back module
+⋮----
+hip = j["Hips"][0]
+hipz = hip[2] + 0.065
+⋮----
+ua = j["UpperArm.L"][0]
+la = j["LowerArm.L"][0]
+⋮----
+ax = ua[0] * sx
+⋮----
+lx = la[0] * sx
+⋮----
+ul = j["UpperLeg.L"][0]
+ll = j["LowerLeg.L"][0]
+ft = j["Foot.L"][0]
+⋮----
+x = ul[0] * sx
+z = ul[2] - 0.07
+⋮----
+lx = ll[0] * sx
+⋮----
+m = []
+fx = ft[0] * sx
+⋮----
+tris = hs.tri_budget(objects)
 ```
 
 ## File: blender/build_enemy_signatures.py

@@ -324,6 +324,8 @@ const SURVIVOR_ARMOR := {
     "anvil": "res://assets/generated/actors/dz_survivor_armor_anvil.glb",
     "wraith": "res://assets/generated/actors/dz_survivor_armor_wraith.glb"
 }
+const ENEMY_ARMOR_BASIC := "res://assets/generated/enemies/dz_enemy_armor_basic.glb"
+const ENEMY_ARMOR_CHUBBY := "res://assets/generated/enemies/dz_enemy_armor_chubby.glb"
 const ENEMY_SIGNATURES := {
     "enemy_runner_blades": "res://assets/generated/enemies/dz_enemy_runner_blades.glb",
     "enemy_brute_shoulders": "res://assets/generated/enemies/dz_enemy_brute_shoulders.glb",
@@ -1203,6 +1205,46 @@ static func enemy_signature(key: String) -> Node3D:
                 mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     return root
 
+
+static func enemy_armor(kind: String) -> Node3D:
+    var path := ENEMY_ARMOR_CHUBBY if kind in ["brute", "elite", "boss"] else ENEMY_ARMOR_BASIC
+    var root := _production_asset(path)
+    if root != null:
+        for node in root.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            if mesh != null:
+                mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    return root
+
+static func bind_bone_extras(armor_root: Node3D, visual: Node3D) -> void:
+    if armor_root == null or visual == null:
+        return
+    var skel := visual.find_child("Skeleton3D", true, false) as Skeleton3D
+    if skel == null:
+        return
+    var meshes: Array = armor_root.find_children("*", "MeshInstance3D", true, false)
+    for raw in meshes:
+        var mesh := raw as MeshInstance3D
+        if mesh == null:
+            continue
+        var extras = mesh.get_meta("extras", {})
+        if not (extras is Dictionary):
+            continue
+        var bone_name := String((extras as Dictionary).get("dz_bone", ""))
+        if bone_name.is_empty():
+            continue
+        var bone_idx := skel.find_bone(bone_name)
+        if bone_idx < 0:
+            continue
+        var rest_in_skeleton := skel.global_transform.affine_inverse() * mesh.global_transform
+        var attachment := BoneAttachment3D.new()
+        attachment.name = "ArmorBone_%s_%s" % [bone_name.replace(".", "_"), mesh.name]
+        skel.add_child(attachment)
+        attachment.bone_idx = bone_idx
+        attachment.bone_name = bone_name
+        mesh.get_parent().remove_child(mesh)
+        attachment.add_child(mesh)
+        mesh.transform = skel.get_bone_global_rest(bone_idx).affine_inverse() * rest_in_skeleton
 
 static func survivor_armor(hero_id: String) -> Node3D:
     var path := String(SURVIVOR_ARMOR.get(hero_id, SURVIVOR_ARMOR["rook"]))
@@ -3248,6 +3290,7 @@ func _build_visual() -> void:
         authored_anim = DZAssetLibrary.animation_player(authored_visual)
         _play_authored("Run_Arms" if kind == "runner" else "Walk")
         _add_archetype_signature()
+        _mount_enemy_armor()
         return
 
     var root := Node3D.new()
@@ -3316,6 +3359,44 @@ func _play_cue(key: String, volume_db := -4.0) -> void:
     add_child(voice)
     voice.finished.connect(voice.queue_free)
     voice.play()
+
+func _mount_enemy_armor() -> void:
+    if authored_visual == null:
+        return
+    var armor := DZAssetLibrary.enemy_armor(kind)
+    if armor == null:
+        return
+    armor.name = "EnemyArmor"
+    authored_visual.add_child(armor)
+    var accent := Color(0.82, 0.18, 0.10)
+    match kind:
+        "runner":
+            accent = Color(0.58, 1.0, 0.18)
+        "brute":
+            accent = Color(1.0, 0.28, 0.10)
+        "charger":
+            accent = Color(1.0, 0.32, 0.08)
+        "harrier":
+            accent = Color(0.12, 0.82, 1.0)
+        "elite":
+            accent = Color(0.72, 0.30, 1.0)
+        "regenerator":
+            accent = Color(0.18, 1.0, 0.48)
+        "boss":
+            accent = _boss_accent_color()
+    var armor_material := DZAssetLibrary.production_material("signature_metal")
+    for raw in armor.find_children("*", "MeshInstance3D", true, false):
+        var mesh := raw as MeshInstance3D
+        if mesh == null or mesh.mesh == null:
+            continue
+        for surf in range(mesh.mesh.get_surface_count()):
+            var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+            var source_name := String(src.resource_name).to_lower() if src != null else ""
+            if source_name.contains("glow"):
+                mesh.set_surface_override_material(surf, _signature_material(accent, 1.65))
+            elif source_name.contains("enemy_armor"):
+                mesh.set_surface_override_material(surf, armor_material)
+    DZAssetLibrary.bind_bone_extras(armor, authored_visual)
 
 func _add_archetype_signature() -> void:
     if authored_visual == null:
@@ -11462,6 +11543,7 @@ func _mount_survivor_armor() -> void:
         return
     armor.name = "SurvivorArmor"
     authored_visual.add_child(armor)
+    DZAssetLibrary.bind_bone_extras(armor, authored_visual)
     for node in armor.find_children("*", "MeshInstance3D", true, false):
         var mesh := node as MeshInstance3D
         if mesh == null or mesh.mesh == null:

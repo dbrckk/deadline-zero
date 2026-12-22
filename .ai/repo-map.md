@@ -470,6 +470,7 @@ tools/
   blender/
     add_rex_rifle.py
     build_arena_kit.py
+    build_enemy_armor.py
     build_enemy_signatures.py
     build_hero_kits.py
     build_industrial_kit.py
@@ -24780,6 +24781,8 @@ const SURVIVOR_ARMOR := {
     "anvil": "res://assets/generated/actors/dz_survivor_armor_anvil.glb",
     "wraith": "res://assets/generated/actors/dz_survivor_armor_wraith.glb"
 }
+const ENEMY_ARMOR_BASIC := "res://assets/generated/enemies/dz_enemy_armor_basic.glb"
+const ENEMY_ARMOR_CHUBBY := "res://assets/generated/enemies/dz_enemy_armor_chubby.glb"
 const ENEMY_SIGNATURES := {
     "enemy_runner_blades": "res://assets/generated/enemies/dz_enemy_runner_blades.glb",
     "enemy_brute_shoulders": "res://assets/generated/enemies/dz_enemy_brute_shoulders.glb",
@@ -25659,6 +25662,46 @@ static func enemy_signature(key: String) -> Node3D:
                 mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     return root
 
+
+static func enemy_armor(kind: String) -> Node3D:
+    var path := ENEMY_ARMOR_CHUBBY if kind in ["brute", "elite", "boss"] else ENEMY_ARMOR_BASIC
+    var root := _production_asset(path)
+    if root != null:
+        for node in root.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            if mesh != null:
+                mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    return root
+
+static func bind_bone_extras(armor_root: Node3D, visual: Node3D) -> void:
+    if armor_root == null or visual == null:
+        return
+    var skel := visual.find_child("Skeleton3D", true, false) as Skeleton3D
+    if skel == null:
+        return
+    var meshes: Array = armor_root.find_children("*", "MeshInstance3D", true, false)
+    for raw in meshes:
+        var mesh := raw as MeshInstance3D
+        if mesh == null:
+            continue
+        var extras = mesh.get_meta("extras", {})
+        if not (extras is Dictionary):
+            continue
+        var bone_name := String((extras as Dictionary).get("dz_bone", ""))
+        if bone_name.is_empty():
+            continue
+        var bone_idx := skel.find_bone(bone_name)
+        if bone_idx < 0:
+            continue
+        var rest_in_skeleton := skel.global_transform.affine_inverse() * mesh.global_transform
+        var attachment := BoneAttachment3D.new()
+        attachment.name = "ArmorBone_%s_%s" % [bone_name.replace(".", "_"), mesh.name]
+        skel.add_child(attachment)
+        attachment.bone_idx = bone_idx
+        attachment.bone_name = bone_name
+        mesh.get_parent().remove_child(mesh)
+        attachment.add_child(mesh)
+        mesh.transform = skel.get_bone_global_rest(bone_idx).affine_inverse() * rest_in_skeleton
 
 static func survivor_armor(hero_id: String) -> Node3D:
     var path := String(SURVIVOR_ARMOR.get(hero_id, SURVIVOR_ARMOR["rook"]))
@@ -27704,6 +27747,7 @@ func _build_visual() -> void:
         authored_anim = DZAssetLibrary.animation_player(authored_visual)
         _play_authored("Run_Arms" if kind == "runner" else "Walk")
         _add_archetype_signature()
+        _mount_enemy_armor()
         return
 
     var root := Node3D.new()
@@ -27772,6 +27816,44 @@ func _play_cue(key: String, volume_db := -4.0) -> void:
     add_child(voice)
     voice.finished.connect(voice.queue_free)
     voice.play()
+
+func _mount_enemy_armor() -> void:
+    if authored_visual == null:
+        return
+    var armor := DZAssetLibrary.enemy_armor(kind)
+    if armor == null:
+        return
+    armor.name = "EnemyArmor"
+    authored_visual.add_child(armor)
+    var accent := Color(0.82, 0.18, 0.10)
+    match kind:
+        "runner":
+            accent = Color(0.58, 1.0, 0.18)
+        "brute":
+            accent = Color(1.0, 0.28, 0.10)
+        "charger":
+            accent = Color(1.0, 0.32, 0.08)
+        "harrier":
+            accent = Color(0.12, 0.82, 1.0)
+        "elite":
+            accent = Color(0.72, 0.30, 1.0)
+        "regenerator":
+            accent = Color(0.18, 1.0, 0.48)
+        "boss":
+            accent = _boss_accent_color()
+    var armor_material := DZAssetLibrary.production_material("signature_metal")
+    for raw in armor.find_children("*", "MeshInstance3D", true, false):
+        var mesh := raw as MeshInstance3D
+        if mesh == null or mesh.mesh == null:
+            continue
+        for surf in range(mesh.mesh.get_surface_count()):
+            var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+            var source_name := String(src.resource_name).to_lower() if src != null else ""
+            if source_name.contains("glow"):
+                mesh.set_surface_override_material(surf, _signature_material(accent, 1.65))
+            elif source_name.contains("enemy_armor"):
+                mesh.set_surface_override_material(surf, armor_material)
+    DZAssetLibrary.bind_bone_extras(armor, authored_visual)
 
 func _add_archetype_signature() -> void:
     if authored_visual == null:
@@ -35918,6 +36000,7 @@ func _mount_survivor_armor() -> void:
         return
     armor.name = "SurvivorArmor"
     authored_visual.add_child(armor)
+    DZAssetLibrary.bind_bone_extras(armor, authored_visual)
     for node in armor.find_children("*", "MeshInstance3D", true, false):
         var mesh := node as MeshInstance3D
         if mesh == null or mesh.mesh == null:
@@ -40433,6 +40516,98 @@ signal = hs.material("M_Signal_Arena", (0.04, 0.32, 0.42), 0.20, 0.5, (0.02, 0.2
 a = math.tau * i / 8 + 0.2
 ⋮----
 a = i * math.pi / 2 + 0.2
+````
+
+## File: tools/blender/build_enemy_armor.py
+````python
+#!/usr/bin/env python3
+"""Build Deadline: Zero authored containment-armor overlays for infected enemies.
+
+Run with Blender 4.5:
+  blender -b --factory-startup -P tools/blender/build_enemy_armor.py
+
+Two GLBs are produced in enemy rest-pose space, one for the standard zombie rig
+and one bulkier kit for the chubby rig (brute/elite/boss). Each rigid piece is
+a named mesh node carrying `dz_bone` extras so Godot can attach it to the
+Quaternius skeleton through BoneAttachment3D and keep the hard-surface gear
+animated with the host.
+"""
+⋮----
+import bpy  # noqa: E402
+import dz_hard_surface as hs  # noqa: E402
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "godot/assets/generated/enemies"
+SRC_BASIC = ROOT / "godot/assets/third_party/quaternius/zombie_apocalypse/zombie_basic.gltf"
+SRC_CHUBBY = ROOT / "godot/assets/third_party/quaternius/zombie_apocalypse/zombie_chubby.gltf"
+⋮----
+def read_joints(path: Path) -> dict
+⋮----
+arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+joints = {}
+⋮----
+b = arm.data.bones.get(name)
+⋮----
+h = arm.matrix_world @ b.head_local
+t = arm.matrix_world @ b.tail_local
+⋮----
+def mats()
+⋮----
+armor = hs.material("M_Enemy_Armor", (0.105, 0.115, 0.125), 0.62, 0.48)
+strap = hs.material("M_Enemy_Strap", (0.030, 0.032, 0.034), 0.05, 0.88)
+glow = hs.material("M_Enemy_Glow", (0.45, 0.95, 0.72), 0.0, 0.30,
+⋮----
+def box(parts, name, size, loc, mat, bevel=0.012, rot=(0.0, 0.0, 0.0))
+⋮----
+def cyl(parts, name, radius, depth, loc, mat, axis="x", vertices=10, bevel=0.006)
+⋮----
+rot = {"x": (0.0, math.pi / 2, 0.0), "y": (math.pi / 2, 0.0, 0.0),
+⋮----
+def bolt(parts, name, loc, mat, r=0.015, depth=0.02, axis="y")
+⋮----
+def finish(piece_objs, name, bone)
+⋮----
+obj = hs.join_objects(piece_objs, name)
+⋮----
+def build_kit(asset_id: str, src: Path, bulk: float)
+⋮----
+j = read_joints(src)
+⋮----
+objects = []
+⋮----
+h = j["Head"][0]
+⋮----
+# --- head cage / respirator ---
+⋮----
+t = j["Torso"][0]
+⋮----
+# --- torso harness + back pack ---
+⋮----
+# containment back module
+⋮----
+hip = j["Hips"][0]
+hipz = hip[2] + 0.065
+⋮----
+ua = j["UpperArm.L"][0]
+la = j["LowerArm.L"][0]
+⋮----
+ax = ua[0] * sx
+⋮----
+lx = la[0] * sx
+⋮----
+ul = j["UpperLeg.L"][0]
+ll = j["LowerLeg.L"][0]
+ft = j["Foot.L"][0]
+⋮----
+x = ul[0] * sx
+z = ul[2] - 0.07
+⋮----
+lx = ll[0] * sx
+⋮----
+m = []
+fx = ft[0] * sx
+⋮----
+tris = hs.tri_budget(objects)
 ````
 
 ## File: tools/blender/build_enemy_signatures.py
