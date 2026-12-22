@@ -1,15 +1,15 @@
 {
   "files": [
     {
-      "path": "core/src/main/java/com/deadlinezero/game/entities/Player.java",
+      "path": "core/src/main/java/com/deadlinezero/game/entities/Enemy.java",
       "reasons": [
         "dependency-neighbor",
         "reverse-dependency-neighbor"
       ],
-      "score": 1755
+      "score": 2685
     },
     {
-      "path": "godot/scripts/Player.gd",
+      "path": "godot/scripts/Enemy.gd",
       "reasons": [
         "changed",
         "changed-source",
@@ -18,7 +18,24 @@
         "reverse-dependency-neighbor",
         "symbol-indexed"
       ],
-      "score": 1565
+      "score": 2065
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 1145
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/meta/RunStageContext.java",
+      "reasons": [
+        "dependency-neighbor"
+      ],
+      "score": 1000
     },
     {
       "path": "godot/scripts/Main.gd",
@@ -30,123 +47,25 @@
         "reverse-dependency-neighbor",
         "symbol-indexed"
       ],
-      "score": 1000
+      "score": 970
     },
     {
-      "path": "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java",
-      "reasons": [
-        "impact",
-        "reverse-dependency-neighbor",
-        "symbol-indexed"
-      ],
-      "score": 995
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/progression/Upgrade.java",
+      "path": "core/src/main/java/com/deadlinezero/game/world/BiomeEnemyRoster.java",
       "reasons": [
         "dependency-neighbor",
         "impact",
         "reverse-dependency-neighbor",
         "symbol-indexed"
       ],
-      "score": 750
+      "score": 840
     },
     {
-      "path": "godot/scripts/Hud.gd",
-      "reasons": [
-        "changed",
-        "changed-source",
-        "dependency-neighbor",
-        "impact",
-        "reverse-dependency-neighbor",
-        "symbol-indexed"
-      ],
-      "score": 635
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/abilities/AbilityType.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 575
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/meta/RunLoadoutContext.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 550
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/entities/Enemy.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 525
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/services/ThermalService.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 500
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
+      "path": "core/src/main/java/com/deadlinezero/game/entities/Player.java",
       "reasons": [
         "dependency-neighbor",
         "reverse-dependency-neighbor"
       ],
-      "score": 430
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "reasons": [
-        "dependency-neighbor",
-        "impact",
-        "reverse-dependency-neighbor",
-        "symbol-indexed"
-      ],
-      "score": 420
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "reasons": [
-        "dependency-neighbor",
-        "impact",
-        "reverse-dependency-neighbor",
-        "symbol-indexed"
-      ],
-      "score": 415
-    },
-    {
-      "path": "godot/scripts/Locale.gd",
-      "reasons": [
-        "changed",
-        "changed-source",
-        "dependency-neighbor",
-        "impact",
-        "reverse-dependency-neighbor",
-        "symbol-indexed"
-      ],
-      "score": 410
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/progression/LegendaryChoice.java",
-      "reasons": [
-        "dependency-neighbor",
-        "impact",
-        "reverse-dependency-neighbor",
-        "symbol-indexed"
-      ],
-      "score": 380
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/combat/DamageElement.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 375
+      "score": 660
     },
     {
       "path": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
@@ -156,10 +75,137 @@
         "reverse-dependency-neighbor",
         "symbol-indexed"
       ],
-      "score": 370
+      "score": 610
     },
     {
-      "path": "godot/scripts/Enemy.gd",
+      "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java",
+      "reasons": [
+        "impact",
+        "reverse-dependency-neighbor",
+        "selected-test",
+        "symbol-indexed"
+      ],
+      "score": 605
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/visual/GameArt.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 595
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
+      "reasons": [
+        "dependency-neighbor"
+      ],
+      "score": 575
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/ai/BossIdentity.java",
+      "reasons": [
+        "dependency-neighbor",
+        "reverse-dependency-neighbor"
+      ],
+      "score": 555
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 510
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/world/WaveDirector.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 500
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/abilities/AbilitySystem.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 485
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
+      "reasons": [
+        "dependency-neighbor",
+        "reverse-dependency-neighbor"
+      ],
+      "score": 455
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 445
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/util/Pools.java",
+      "reasons": [
+        "dependency-neighbor",
+        "reverse-dependency-neighbor"
+      ],
+      "score": 435
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/entities/EnemyProjectile.java",
+      "reasons": [
+        "dependency-neighbor",
+        "reverse-dependency-neighbor"
+      ],
+      "score": 405
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 405
+    },
+    {
+      "path": "godot/scripts/Player.gd",
+      "reasons": [
+        "dependency-neighbor",
+        "reverse-dependency-neighbor"
+      ],
+      "score": 390
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/ai/EnemyPatternCatalog.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 365
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/DeadlineZeroGame.java",
       "reasons": [
         "dependency-neighbor",
         "reverse-dependency-neighbor"
@@ -167,7 +213,7 @@
       "score": 360
     },
     {
-      "path": "godot/scripts/AssetLibrary.gd",
+      "path": "godot/scripts/EliteAffixCatalog.gd",
       "reasons": [
         "changed",
         "changed-source",
@@ -178,14 +224,7 @@
       "score": 355
     },
     {
-      "path": "core/src/main/java/com/deadlinezero/game/world/BiomeEnemyRoster.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 350
-    },
-    {
-      "path": "godot/scripts/PulseSkill.gd",
+      "path": "godot/scripts/Locale.gd",
       "reasons": [
         "changed",
         "changed-source",
@@ -193,24 +232,34 @@
         "impact",
         "symbol-indexed"
       ],
-      "score": 345
+      "score": 355
     },
     {
-      "path": "core/src/main/java/com/deadlinezero/game/util/Pools.java",
+      "path": "core/src/main/java/com/deadlinezero/game/combat/DamageElement.java",
       "reasons": [
         "dependency-neighbor"
       ],
-      "score": 325
+      "score": 350
     },
     {
-      "path": "core/src/main/java/com/deadlinezero/game/progression/LegendaryEffects.java",
+      "path": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
       "reasons": [
         "dependency-neighbor",
         "impact",
         "reverse-dependency-neighbor",
         "symbol-indexed"
       ],
-      "score": 305
+      "score": 340
+    },
+    {
+      "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidPerformanceProbeTest.java",
+      "reasons": [
+        "impact",
+        "reverse-dependency-neighbor",
+        "selected-test",
+        "symbol-indexed"
+      ],
+      "score": 320
     },
     {
       "path": "core/src/main/java/com/deadlinezero/game/entities/Projectile.java",
@@ -220,77 +269,28 @@
       "score": 300
     },
     {
-      "path": "core/src/main/java/com/deadlinezero/game/meta/RunStageContext.java",
+      "path": "core/src/main/java/com/deadlinezero/game/meta/RunModifierContext.java",
       "reasons": [
         "dependency-neighbor"
       ],
       "score": 300
     },
     {
-      "path": "core/src/main/java/com/deadlinezero/game/progression/UpgradeSelector.java",
+      "path": "core/src/main/java/com/deadlinezero/game/visual/CombatVisualEvents.java",
+      "reasons": [
+        "dependency-neighbor"
+      ],
+      "score": 300
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/world/SpatialHash.java",
       "reasons": [
         "dependency-neighbor",
         "impact",
         "reverse-dependency-neighbor",
         "symbol-indexed"
       ],
-      "score": 300
-    },
-    {
-      "path": "tools/blender/retarget_v2_animations.py",
-      "reasons": [
-        "changed",
-        "changed-source",
-        "impact"
-      ],
-      "score": 300
-    },
-    {
-      "path": "core/src/test/java/com/deadlinezero/game/abilities/AbilityUpgradeGuidanceTest.java",
-      "reasons": [
-        "impact",
-        "reverse-dependency-neighbor",
-        "selected-test",
-        "symbol-indexed"
-      ],
-      "score": 280
-    },
-    {
-      "path": "core/src/test/java/com/deadlinezero/game/progression/UpgradeDraftPolicyTest.java",
-      "reasons": [
-        "impact",
-        "reverse-dependency-neighbor",
-        "selected-test",
-        "symbol-indexed"
-      ],
-      "score": 280
-    },
-    {
-      "path": "core/src/test/java/com/deadlinezero/game/progression/WeaponFamilyLegendaryTest.java",
-      "reasons": [
-        "impact",
-        "reverse-dependency-neighbor",
-        "selected-test",
-        "symbol-indexed"
-      ],
-      "score": 280
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/combat/WeaponSignatureRuntime.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 275
-    },
-    {
-      "path": "core/src/test/java/com/deadlinezero/game/progression/LegendarySelectorTest.java",
-      "reasons": [
-        "impact",
-        "reverse-dependency-neighbor",
-        "selected-test",
-        "symbol-indexed"
-      ],
-      "score": 275
+      "score": 285
     }
   ],
   "generated_by": "dbrckk/repo-brain-v6",

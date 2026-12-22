@@ -55,21 +55,23 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T19:06:10Z
+Generated: 2026-12-22T19:07:19Z
 
 ### Git
 - Branch: `main`
-- Head: `17d7da23654b`
-- Commit date: 2026-12-22T19:05:43Z
-- Commit: feat(combat): add pulse active skill with HUD button and Q binding
-- Tracked files: 1336
+- Head: `d644c2188b66`
+- Commit date: 2026-12-22T19:06:56Z
+- Commit: feat(enemies): add elite affixes with tinted armor and stat modifiers
+- Tracked files: 1337
 
 ### Recently changed files
 - `docs/QUALITY_VOCABULARY.md`
 - `godot/README.md`
-- `godot/scripts/Hud.gd`
+- `godot/scripts/EliteAffixCatalog.gd`
+- `godot/scripts/Enemy.gd`
 - `godot/scripts/Locale.gd`
 - `godot/scripts/Main.gd`
+- `godot/scripts/Hud.gd`
 - `godot/scripts/PulseSkill.gd`
 - `art_sources/characters_v2/survivor_rook.blend`
 - `docs/FREE_3D_ASSETS.md`
@@ -83,7 +85,6 @@ Generated: 2026-12-22T19:06:10Z
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
 - `art_sources/characters_v2/README.md`
-- `tools/blender/generate_mpfb_character.py`
 
 ### Project signals
 - `build.gradle`

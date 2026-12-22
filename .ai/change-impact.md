@@ -1,15 +1,15 @@
 # Change impact
 
-Base: 0a05ed591877333685b905636cbc7d15ac916d3e
-Head: 17d7da23654b016cb13e4952de4d765e715600fe
+Base: 91a4a934e95891e2d0128c8daf6b943ac29640ac
+Head: d644c2188b66aa95e18a021bf7442be52d8e6ccf
 
 ## Changed files
 - M docs/QUALITY_VOCABULARY.md
 - M godot/README.md
-- M godot/scripts/Hud.gd
+- A godot/scripts/EliteAffixCatalog.gd
+- M godot/scripts/Enemy.gd
 - M godot/scripts/Locale.gd
 - M godot/scripts/Main.gd
-- A godot/scripts/PulseSkill.gd
 
 ## Affected areas
 - docs

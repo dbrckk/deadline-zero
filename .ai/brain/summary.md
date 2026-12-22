@@ -1,22 +1,22 @@
 # Repo Brain
 
 - Index mode: incremental
-- Files indexed: 609
-- Files reparsed this run: 7
-- Symbols: 3515
+- Files indexed: 610
+- Files reparsed this run: 4
+- Symbols: 3517
 - Internal import edges: 830
-- Impacted files: 41
-- Selected tests: 13
+- Impacted files: 59
+- Selected tests: 33
 
 ## Languages
 - java: 422 files
-- gdscript: 119 files
+- gdscript: 120 files
 - python: 68 files
 
 ## Highest-density symbol files
 - godot/scripts/Main.gd: 96 symbols
 - core/src/main/java/com/deadlinezero/game/progression/Upgrade.java: 75 symbols
-- godot/scripts/Enemy.gd: 71 symbols
+- godot/scripts/Enemy.gd: 72 symbols
 - godot/scripts/Player.gd: 71 symbols
 - tools/audio/generate_deadline_zero_audio.py: 59 symbols
 - android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java: 55 symbols
@@ -44,7 +44,7 @@
 ## ast-grep enrichment
 - ast-grep outline: available
 - AST index mode: incremental
-- AST files reparsed this run: 1
+- AST files reparsed this run: 0
 - outline files retained: 493
 - top-level items retained: 3424
 - direct members retained: 3472

@@ -2,22 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "Type debug performance snapshot in first-playable test",
-      "terms": [
-        "debug",
-        "first-playable",
-        "performance",
-        "snapshot",
-        "test",
-        "type"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/tests/first_playable_run_path_test.gd"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "Build premium 3D asset production stack",
       "terms": [
         "3d",
@@ -1414,6 +1398,28 @@
         "godot/scripts/PulseSkill.gd",
         "tools/blender/retarget_v2_animations.py"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(enemies): add elite affixes with tinted armor and stat modifiers",
+      "terms": [
+        "add",
+        "affixes",
+        "armor",
+        "elite",
+        "enemies",
+        "feat",
+        "modifiers",
+        "stat",
+        "tinted"
+      ],
+      "tests": [],
+      "useful": [
+        "godot/scripts/EliteAffixCatalog.gd",
+        "godot/scripts/Enemy.gd",
+        "godot/scripts/Locale.gd",
+        "godot/scripts/Main.gd"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -2030,7 +2036,8 @@
       "godot/scripts/CombatFeel.gd": 4,
       "godot/scripts/DailyContract.gd": 8,
       "godot/scripts/DamageDirectionArc.gd": 4,
-      "godot/scripts/Enemy.gd": 32,
+      "godot/scripts/EliteAffixCatalog.gd": 4,
+      "godot/scripts/Enemy.gd": 36,
       "godot/scripts/EnemyProjectile.gd": 4,
       "godot/scripts/FieldCache.gd": 4,
       "godot/scripts/GameSettings.gd": 16,
@@ -2039,8 +2046,7 @@
       "godot/scripts/ImpactFx.gd": 12,
       "godot/scripts/InfernoBlastFx.gd": 4,
       "godot/scripts/LightingDirector.gd": 4,
-      "godot/scripts/LoadoutCatalog.gd": 4,
-      "godot/scripts/Locale.gd": 24,
+      "godot/scripts/Locale.gd": 28,
       "godot/scripts/Main.gd": 40,
       "godot/scripts/MetaProgression.gd": 12,
       "godot/scripts/MilestoneCatalog.gd": 8,
@@ -2065,6 +2071,12 @@
       "godot/scripts/Main.gd": 4,
       "godot/scripts/Projectile.gd": 4,
       "godot/tests/weapon_presentation_test.gd": 4
+    },
+    "affixes": {
+      "godot/scripts/EliteAffixCatalog.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 4
     },
     "after": {
       "android/src/main/java/com/deadlinezero/game/android/AndroidLauncher.java": 4,
@@ -2181,9 +2193,11 @@
     "armor": {
       "godot/scripts/AssetLibrary.gd": 4,
       "godot/scripts/CombatAudio.gd": 4,
-      "godot/scripts/Enemy.gd": 8,
+      "godot/scripts/EliteAffixCatalog.gd": 4,
+      "godot/scripts/Enemy.gd": 12,
       "godot/scripts/LightingDirector.gd": 4,
-      "godot/scripts/Main.gd": 8,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 12,
       "godot/scripts/Player.gd": 4,
       "godot/scripts/Projectile.gd": 4,
       "godot/tests/weapon_presentation_test.gd": 4,
@@ -3440,8 +3454,10 @@
       "godot/tests/play_feature_graphic_render_test.gd": 4
     },
     "elite": {
-      "godot/scripts/Enemy.gd": 4,
-      "godot/scripts/Main.gd": 4,
+      "godot/scripts/EliteAffixCatalog.gd": 4,
+      "godot/scripts/Enemy.gd": 8,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 8,
       "godot/tests/enemy_shadow_budget_test.gd": 4,
       "godot/tests/offscreen_threat_priority_test.gd": 4
     },
@@ -3465,8 +3481,10 @@
       "godot/tests/run_end_ux_test.gd": 4
     },
     "enemies": {
-      "godot/scripts/Enemy.gd": 4,
-      "godot/scripts/Main.gd": 4,
+      "godot/scripts/EliteAffixCatalog.gd": 4,
+      "godot/scripts/Enemy.gd": 8,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 8,
       "godot/tests/authored_asphalt_pbr_floor_test.gd": 4,
       "godot/tests/enemy_silhouette_identity_test.gd": 4,
       "godot/tests/soft_contact_shadow_budget_test.gd": 4
@@ -3710,6 +3728,7 @@
       "godot/scripts/CombatGroundMark.gd": 4,
       "godot/scripts/DailyContract.gd": 8,
       "godot/scripts/DamageDirectionArc.gd": 4,
+      "godot/scripts/EliteAffixCatalog.gd": 4,
       "godot/scripts/Enemy.gd": 40,
       "godot/scripts/EnemyProjectile.gd": 8,
       "godot/scripts/FieldCache.gd": 4,
@@ -3720,7 +3739,7 @@
       "godot/scripts/InfernoBlastFx.gd": 8,
       "godot/scripts/LightingDirector.gd": 4,
       "godot/scripts/LoadoutCatalog.gd": 4,
-      "godot/scripts/Locale.gd": 28,
+      "godot/scripts/Locale.gd": 32,
       "godot/scripts/Main.gd": 40,
       "godot/scripts/MetaProgression.gd": 12,
       "godot/scripts/MilestoneCatalog.gd": 8,
@@ -3764,8 +3783,7 @@
       "godot/tests/weapon_protocol_behavior_test.gd": 8,
       "godot/tests/world_target_lock_test.gd": 4,
       "tools/audio/generate_deadline_zero_audio.py": 4,
-      "tools/blender/build_enemy_armor.py": 4,
-      "tools/blender/build_industrial_kit.py": 4
+      "tools/blender/build_enemy_armor.py": 4
     },
     "feature": {
       "godot/tests/play_feature_graphic_render_test.gd": 12,
@@ -5033,6 +5051,12 @@
       "godot/scripts/Main.gd": 4,
       "godot/scripts/Performance.gd": 4,
       "godot/scripts/PostGrade.gd": 4
+    },
+    "modifiers": {
+      "godot/scripts/EliteAffixCatalog.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 4
     },
     "motion": {
       "godot/scripts/Enemy.gd": 4,
@@ -6709,7 +6733,11 @@
       "godot/tests/rendered_frame_smoke_test.gd": 4
     },
     "stat": {
-      "core/src/main/java/com/deadlinezero/game/screen/SurvivorScreen.java": 4
+      "core/src/main/java/com/deadlinezero/game/screen/SurvivorScreen.java": 4,
+      "godot/scripts/EliteAffixCatalog.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 4
     },
     "states": {
       "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java": 4,
@@ -6953,6 +6981,12 @@
     },
     "tint": {
       "godot/scripts/Player.gd": 4
+    },
+    "tinted": {
+      "godot/scripts/EliteAffixCatalog.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 4
     },
     "toasts": {
       "godot/scripts/Locale.gd": 4,

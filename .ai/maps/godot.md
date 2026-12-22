@@ -50,6 +50,7 @@ scripts/
   CryoStatusFx.gd
   DailyContract.gd
   DamageDirectionArc.gd
+  EliteAffixCatalog.gd
   Enemy.gd
   EnemyProjectile.gd
   FieldCache.gd
@@ -2159,6 +2160,27 @@ func _draw() -> void:
     draw_arc(center, radius, angle - span * 0.72, angle + span * 0.72, 24, core_color, maxf(3.0, width * 0.30), true)
 ```
 
+## File: scripts/EliteAffixCatalog.gd
+```
+class_name DZEliteAffixCatalog
+extends RefCounted
+
+const AFFIXES := {
+    "volatile": {"title": "VOLATILE", "tint": Color(1.0, 0.34, 0.10), "speed": 1.10, "damage": 1.15},
+    "armored": {"title": "ARMORED", "tint": Color(0.62, 0.78, 0.92), "speed": 0.90, "damage": 0.95},
+    "frigid": {"title": "FRIGID", "tint": Color(0.42, 0.86, 1.0), "speed": 0.95, "damage": 1.0}
+}
+
+static func pick(seed_value: int, threat_level: int) -> String:
+    if threat_level <= 0 and seed_value % 3 != 0:
+        return ""
+    var keys: Array = AFFIXES.keys()
+    return String(keys[absi(seed_value) % keys.size()])
+
+static func affix(key: String) -> Dictionary:
+    return (AFFIXES.get(key, {}) as Dictionary).duplicate(true)
+```
+
 ## File: scripts/Enemy.gd
 ```
 class_name DZEnemy
@@ -2172,6 +2194,7 @@ signal boss_phase_changed(phase: int, at: Vector3)
 var target: Node3D
 var kind := "shambler"
 var variant := ""
+var elite_affix := ""
 var max_health := 60.0
 var health := 60.0
 var move_speed := 2.1
@@ -2250,9 +2273,10 @@ const ARENA_HALF_EXTENT := 34.0
 # The broad-phase queries this upper bound; smaller actors retain tight hit areas.
 const MAX_PROJECTILE_HIT_RADIUS := 0.82
 
-func configure(enemy_kind: String, difficulty: float, chase_target: Node3D, variant_id := "", threat_level := 0) -> void:
+func configure(enemy_kind: String, difficulty: float, chase_target: Node3D, variant_id := "", threat_level := 0, affix_id := "") -> void:
     kind = enemy_kind
     variant = variant_id
+    elite_affix = affix_id if kind == "elite" else ""
     target = chase_target
     match kind:
         "boss":
@@ -2296,9 +2320,19 @@ func configure(enemy_kind: String, difficulty: float, chase_target: Node3D, vari
             contact_damage = 8.0
             xp_value = 2
     _apply_boss_variant_modifiers()
+    _apply_elite_affix()
     contact_damage *= 1.0 + 0.14 * float(maxi(threat_level, 0))
     health = max_health
     health_changed.emit(health, max_health)
+
+func _apply_elite_affix() -> void:
+    if kind != "elite" or elite_affix.is_empty():
+        return
+    var data := DZEliteAffixCatalog.affix(elite_affix)
+    if data.is_empty():
+        return
+    move_speed *= float(data.get("speed", 1.0))
+    contact_damage *= float(data.get("damage", 1.0))
 
 func _apply_boss_variant_modifiers() -> void:
     if kind != "boss":
@@ -3486,6 +3520,10 @@ func _mount_enemy_armor() -> void:
             accent = Color(0.18, 1.0, 0.48)
         "boss":
             accent = _boss_accent_color()
+    if kind == "elite" and not elite_affix.is_empty():
+        var affix_data := DZEliteAffixCatalog.affix(elite_affix)
+        if not affix_data.is_empty():
+            accent = affix_data.get("tint", accent)
     if bounty_target:
         accent = Color(1.0, 0.80, 0.22)
     var armor_material := DZAssetLibrary.production_material("signature_metal")
@@ -3545,6 +3583,10 @@ func _add_archetype_signature() -> void:
             signature_key = "boss_frame"
         _:
             accent = Color(0.82, 0.18, 0.10)
+    if kind == "elite" and not elite_affix.is_empty():
+        var affix_data := DZEliteAffixCatalog.affix(elite_affix)
+        if not affix_data.is_empty():
+            accent = affix_data.get("tint", accent)
     if bounty_target:
         accent = Color(1.0, 0.80, 0.22)
     if signature_key.is_empty():
@@ -8232,6 +8274,8 @@ const FR_CATALOG := {
 	"PULSE // READY": "PULSE // PRÊTE",
 	"THREAT STAGGERED  //  %d": "MENACES ÉTOURDIES  //  %d",
 	"CONTAINMENT TOOL": "OUTIL DE CONFINEMENT",
+	"ELITE MODIFIER ACTIVE": "MODIFICATEUR D'ÉLITE ACTIF",
+	"AFFIX": "AFFIXE",
 }
 
 static func set_language(value: String) -> void:
@@ -8396,6 +8440,7 @@ const ELITE_BOUNTY_AT_RATIO := 0.62
 var elite_bounty_spawned := false
 var elite_bounty_target: DZEnemy
 var low_health_heartbeat_clock := 0.0
+var elite_affix_toast_clock := 0.0
 const LOW_HEALTH_BEAT_INTERVAL := 1.15
 
 func _ready() -> void:
@@ -8410,6 +8455,7 @@ func _ready() -> void:
     elite_bounty_spawned = false
     elite_bounty_target = null
     low_health_heartbeat_clock = 0.0
+    elite_affix_toast_clock = 0.0
     tutorial_seen = bool(DZSaveProfile.load_profile().get("tutorial_seen", false))
     upgrade_rerolls = 1
     if DZRunSession.active:
@@ -8749,6 +8795,7 @@ func _physics_process(delta: float) -> void:
         director_profile = run_director.profile(elapsed, level)
         max_enemies = int(director_profile["max_enemies"])
     boss_banner_timer = max(0.0, boss_banner_timer - delta)
+    elite_affix_toast_clock = maxf(0.0, elite_affix_toast_clock - delta)
     boss_defeat_relief_left = maxf(0.0, boss_defeat_relief_left - delta)
     sector_surge_banner_left = maxf(0.0, sector_surge_banner_left - delta)
     if not stage_boss_spawned:
@@ -8952,7 +8999,10 @@ func _spawn_enemy(forced_kind: String = "", bounty := false) -> DZEnemy:
     var kind := forced_kind if not forced_kind.is_empty() else run_director.choose_enemy(elapsed, level, spawn_rng)
     var difficulty := float(director_profile["difficulty"])
     var enemy := DZEnemy.new()
-    enemy.configure(kind, difficulty, player, stage_id, DZRunSession.threat_level if DZRunSession.active else 0)
+    var affix_id := ""
+    if kind == "elite" and not bounty:
+        affix_id = DZEliteAffixCatalog.pick(spawn_rng.randi(), DZRunSession.threat_level if DZRunSession.active else 0)
+    enemy.configure(kind, difficulty, player, stage_id, DZRunSession.threat_level if DZRunSession.active else 0, affix_id)
     enemy.bounty_target = bounty
     enemy.died.connect(_on_enemy_died)
     if bounty:
@@ -8960,6 +9010,10 @@ func _spawn_enemy(forced_kind: String = "", bounty := false) -> DZEnemy:
     enemy.impact.connect(_on_enemy_impact)
     add_child(enemy)
     enemy.global_position = pos
+    if kind == "elite" and not affix_id.is_empty() and not bounty and elite_affix_toast_clock <= 0.0 and hud != null:
+        var affix_data := DZEliteAffixCatalog.affix(affix_id)
+        hud.show_evolution_toast(String(affix_data.get("title", affix_id)), DZLocale.t("ELITE MODIFIER ACTIVE"), DZLocale.t("AFFIX"))
+        elite_affix_toast_clock = 8.0
     if kind == "boss":
         current_boss = enemy
         _play_boss_stinger()

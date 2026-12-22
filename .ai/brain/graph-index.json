@@ -128,6 +128,7 @@
     },
     {
       "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/ai/BossAffixRules.java",
         "core/src/main/java/com/deadlinezero/game/combat/WeaponSignatureRuntime.java",
         "core/src/main/java/com/deadlinezero/game/config/GraphicsSettings.java",
         "core/src/main/java/com/deadlinezero/game/entities/Enemy.java",
@@ -141,6 +142,7 @@
         "godot/scripts/Accessibility.gd",
         "godot/scripts/AssetLibrary.gd",
         "godot/scripts/CombatAudio.gd",
+        "godot/scripts/EliteAffixCatalog.gd",
         "godot/scripts/EnemyProjectile.gd",
         "godot/scripts/Performance.gd",
         "godot/scripts/Player.gd"
@@ -227,7 +229,7 @@
         "godot/tests/world_target_lock_test.gd"
       ],
       "in_degree": 79,
-      "out_degree": 16,
+      "out_degree": 18,
       "path": "godot/scripts/Enemy.gd"
     },
     {
@@ -1030,6 +1032,62 @@
     },
     {
       "dependencies": [
+        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGraphicsProfileProbeTest.java",
+        "core/src/main/java/com/deadlinezero/game/ai/BossAffixRules.java",
+        "core/src/main/java/com/deadlinezero/game/combat/WeaponSignatureRuntime.java",
+        "core/src/main/java/com/deadlinezero/game/config/GraphicsSettings.java",
+        "core/src/main/java/com/deadlinezero/game/entities/Player.java",
+        "core/src/main/java/com/deadlinezero/game/entities/Projectile.java",
+        "core/src/main/java/com/deadlinezero/game/meta/BalanceTelemetrySegments.java",
+        "core/src/main/java/com/deadlinezero/game/meta/RunModifierContext.java",
+        "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
+        "core/src/main/java/com/deadlinezero/game/services/ThermalService.java",
+        "core/src/main/java/com/deadlinezero/game/util/Pools.java",
+        "core/src/main/java/com/deadlinezero/game/visual/ChampionVariantPresentation.java",
+        "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+        "core/src/main/java/com/deadlinezero/game/visual/SingularityImpactTracker.java",
+        "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
+        "godot/scripts/Accessibility.gd",
+        "godot/scripts/AssetLibrary.gd",
+        "godot/scripts/AudioMix.gd",
+        "godot/scripts/CombatAudio.gd",
+        "godot/scripts/CombatFeel.gd",
+        "godot/scripts/CombatGroundMark.gd",
+        "godot/scripts/EliteAffixCatalog.gd",
+        "godot/scripts/Enemy.gd",
+        "godot/scripts/EnemyProjectile.gd",
+        "godot/scripts/FieldCache.gd",
+        "godot/scripts/GameSettings.gd",
+        "godot/scripts/Hud.gd",
+        "godot/scripts/LightingDirector.gd",
+        "godot/scripts/LoadoutCatalog.gd",
+        "godot/scripts/Locale.gd",
+        "godot/scripts/MedKitDrop.gd",
+        "godot/scripts/MetaProgression.gd",
+        "godot/scripts/Performance.gd",
+        "godot/scripts/Player.gd",
+        "godot/scripts/PostGrade.gd",
+        "godot/scripts/Projectile.gd",
+        "godot/scripts/PulseSkill.gd",
+        "godot/scripts/RunDirector.gd",
+        "godot/scripts/RunSession.gd",
+        "godot/scripts/SaveProfile.gd",
+        "godot/scripts/SectorHazard.gd",
+        "godot/scripts/SpatialHash.gd",
+        "godot/scripts/StageCatalog.gd",
+        "godot/scripts/TextScale.gd",
+        "godot/scripts/ThreatTierCatalog.gd",
+        "godot/scripts/UpgradeCatalog.gd",
+        "godot/scripts/VisualTheme.gd",
+        "godot/scripts/XpOrb.gd"
+      ],
+      "dependents": [],
+      "in_degree": 0,
+      "out_degree": 48,
+      "path": "godot/scripts/Main.gd"
+    },
+    {
+      "dependencies": [
         "core/src/main/java/com/deadlinezero/game/meta/BalanceTelemetryRuntime.java",
         "core/src/main/java/com/deadlinezero/game/meta/ThreatTierRules.java"
       ],
@@ -1139,59 +1197,6 @@
       "in_degree": 42,
       "out_degree": 5,
       "path": "core/src/main/java/com/deadlinezero/game/entities/Projectile.java"
-    },
-    {
-      "dependencies": [
-        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGraphicsProfileProbeTest.java",
-        "core/src/main/java/com/deadlinezero/game/combat/WeaponSignatureRuntime.java",
-        "core/src/main/java/com/deadlinezero/game/config/GraphicsSettings.java",
-        "core/src/main/java/com/deadlinezero/game/entities/Player.java",
-        "core/src/main/java/com/deadlinezero/game/entities/Projectile.java",
-        "core/src/main/java/com/deadlinezero/game/meta/BalanceTelemetrySegments.java",
-        "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
-        "core/src/main/java/com/deadlinezero/game/services/ThermalService.java",
-        "core/src/main/java/com/deadlinezero/game/util/Pools.java",
-        "core/src/main/java/com/deadlinezero/game/visual/ChampionVariantPresentation.java",
-        "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-        "core/src/main/java/com/deadlinezero/game/visual/SingularityImpactTracker.java",
-        "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
-        "godot/scripts/Accessibility.gd",
-        "godot/scripts/AssetLibrary.gd",
-        "godot/scripts/AudioMix.gd",
-        "godot/scripts/CombatAudio.gd",
-        "godot/scripts/CombatFeel.gd",
-        "godot/scripts/CombatGroundMark.gd",
-        "godot/scripts/Enemy.gd",
-        "godot/scripts/EnemyProjectile.gd",
-        "godot/scripts/FieldCache.gd",
-        "godot/scripts/GameSettings.gd",
-        "godot/scripts/Hud.gd",
-        "godot/scripts/LightingDirector.gd",
-        "godot/scripts/LoadoutCatalog.gd",
-        "godot/scripts/Locale.gd",
-        "godot/scripts/MedKitDrop.gd",
-        "godot/scripts/MetaProgression.gd",
-        "godot/scripts/Performance.gd",
-        "godot/scripts/Player.gd",
-        "godot/scripts/PostGrade.gd",
-        "godot/scripts/Projectile.gd",
-        "godot/scripts/PulseSkill.gd",
-        "godot/scripts/RunDirector.gd",
-        "godot/scripts/RunSession.gd",
-        "godot/scripts/SaveProfile.gd",
-        "godot/scripts/SectorHazard.gd",
-        "godot/scripts/SpatialHash.gd",
-        "godot/scripts/StageCatalog.gd",
-        "godot/scripts/TextScale.gd",
-        "godot/scripts/ThreatTierCatalog.gd",
-        "godot/scripts/UpgradeCatalog.gd",
-        "godot/scripts/VisualTheme.gd",
-        "godot/scripts/XpOrb.gd"
-      ],
-      "dependents": [],
-      "in_degree": 0,
-      "out_degree": 45,
-      "path": "godot/scripts/Main.gd"
     },
     {
       "dependencies": [
@@ -1397,6 +1402,49 @@
     },
     {
       "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/meta/BalanceTelemetryRuntime.java",
+        "core/src/main/java/com/deadlinezero/game/meta/EndgameMutatorRules.java",
+        "core/src/main/java/com/deadlinezero/game/meta/RunStageContext.java",
+        "core/src/main/java/com/deadlinezero/game/meta/ThreatTierRules.java",
+        "core/src/main/java/com/deadlinezero/game/services/AdsService.java"
+      ],
+      "dependents": [
+        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidFirstPlayableJourneyTest.java",
+        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java",
+        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGraphicsProfileProbeTest.java",
+        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidPerformanceProbeTest.java",
+        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidResponsiveUiVisualProbeTest.java",
+        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidVerticalSliceTest.java",
+        "core/src/main/java/com/deadlinezero/game/DeadlineZeroGame.java",
+        "core/src/main/java/com/deadlinezero/game/meta/BalanceCoefficientAudit.java",
+        "core/src/main/java/com/deadlinezero/game/meta/StageRules.java",
+        "core/src/main/java/com/deadlinezero/game/screen/RunContractScreen.java",
+        "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
+        "core/src/main/java/com/deadlinezero/game/world/WaveDirector.java",
+        "core/src/test/java/com/deadlinezero/game/combat/WeaponSignatureBalanceTest.java",
+        "core/src/test/java/com/deadlinezero/game/meta/BalanceCurveRegressionTest.java",
+        "core/src/test/java/com/deadlinezero/game/meta/EndgameMutatorRulesTest.java",
+        "core/src/test/java/com/deadlinezero/game/meta/P0RunRegressionTest.java",
+        "core/src/test/java/com/deadlinezero/game/meta/RunModifierContextTest.java",
+        "core/src/test/java/com/deadlinezero/game/meta/ThreatTierRulesTest.java",
+        "core/src/test/java/com/deadlinezero/game/world/WaveDirectorTest.java",
+        "desktop/src/main/java/com/deadlinezero/game/desktop/DesktopSmokeLauncher.java",
+        "godot/scripts/Locale.gd",
+        "godot/scripts/Main.gd",
+        "tools/blender/build_industrial_kit.py",
+        "tools/blender/dz_hard_surface.py",
+        "tools/blender/generate_mpfb_character.py",
+        "tools/blender/inspect_actor_source.py",
+        "tools/blender/optimize_game_asset.py",
+        "tools/blender/prepare_meshy_actor.py",
+        "tools/blender/promote_kenney_space_kit.py"
+      ],
+      "in_degree": 29,
+      "out_degree": 5,
+      "path": "core/src/main/java/com/deadlinezero/game/meta/RunModifierContext.java"
+    },
+    {
+      "dependencies": [
         "core/src/main/java/com/deadlinezero/game/ai/BossIdentity.java",
         "core/src/main/java/com/deadlinezero/game/ai/LeaperRuntime.java",
         "core/src/main/java/com/deadlinezero/game/ai/LeaperSharedRuntime.java",
@@ -1437,47 +1485,6 @@
       "in_degree": 2,
       "out_degree": 32,
       "path": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java"
-    },
-    {
-      "dependencies": [
-        "core/src/main/java/com/deadlinezero/game/meta/BalanceTelemetryRuntime.java",
-        "core/src/main/java/com/deadlinezero/game/meta/EndgameMutatorRules.java",
-        "core/src/main/java/com/deadlinezero/game/meta/RunStageContext.java",
-        "core/src/main/java/com/deadlinezero/game/meta/ThreatTierRules.java",
-        "core/src/main/java/com/deadlinezero/game/services/AdsService.java"
-      ],
-      "dependents": [
-        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidFirstPlayableJourneyTest.java",
-        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java",
-        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGraphicsProfileProbeTest.java",
-        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidPerformanceProbeTest.java",
-        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidResponsiveUiVisualProbeTest.java",
-        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidVerticalSliceTest.java",
-        "core/src/main/java/com/deadlinezero/game/DeadlineZeroGame.java",
-        "core/src/main/java/com/deadlinezero/game/meta/BalanceCoefficientAudit.java",
-        "core/src/main/java/com/deadlinezero/game/meta/StageRules.java",
-        "core/src/main/java/com/deadlinezero/game/screen/RunContractScreen.java",
-        "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-        "core/src/main/java/com/deadlinezero/game/world/WaveDirector.java",
-        "core/src/test/java/com/deadlinezero/game/combat/WeaponSignatureBalanceTest.java",
-        "core/src/test/java/com/deadlinezero/game/meta/BalanceCurveRegressionTest.java",
-        "core/src/test/java/com/deadlinezero/game/meta/EndgameMutatorRulesTest.java",
-        "core/src/test/java/com/deadlinezero/game/meta/P0RunRegressionTest.java",
-        "core/src/test/java/com/deadlinezero/game/meta/RunModifierContextTest.java",
-        "core/src/test/java/com/deadlinezero/game/meta/ThreatTierRulesTest.java",
-        "core/src/test/java/com/deadlinezero/game/world/WaveDirectorTest.java",
-        "desktop/src/main/java/com/deadlinezero/game/desktop/DesktopSmokeLauncher.java",
-        "tools/blender/build_industrial_kit.py",
-        "tools/blender/dz_hard_surface.py",
-        "tools/blender/generate_mpfb_character.py",
-        "tools/blender/inspect_actor_source.py",
-        "tools/blender/optimize_game_asset.py",
-        "tools/blender/prepare_meshy_actor.py",
-        "tools/blender/promote_kenney_space_kit.py"
-      ],
-      "in_degree": 27,
-      "out_degree": 5,
-      "path": "core/src/main/java/com/deadlinezero/game/meta/RunModifierContext.java"
     },
     {
       "dependencies": [],
@@ -2463,6 +2470,37 @@
     },
     {
       "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/ai/BossAffixRules.java",
+        "core/src/main/java/com/deadlinezero/game/config/GraphicsSettings.java",
+        "core/src/main/java/com/deadlinezero/game/entities/Projectile.java",
+        "core/src/main/java/com/deadlinezero/game/meta/MasteryProgress.java",
+        "core/src/main/java/com/deadlinezero/game/meta/RunModifierContext.java",
+        "core/src/main/java/com/deadlinezero/game/meta/RunRewardCalculator.java",
+        "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
+        "core/src/main/java/com/deadlinezero/game/progression/Upgrade.java",
+        "core/src/main/java/com/deadlinezero/game/services/ThermalService.java",
+        "core/src/main/java/com/deadlinezero/game/visual/SingularityImpactTracker.java",
+        "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java"
+      ],
+      "dependents": [
+        "core/src/main/java/com/deadlinezero/game/config/Localization.java",
+        "godot/scripts/DailyContract.gd",
+        "godot/scripts/Home.gd",
+        "godot/scripts/Hud.gd",
+        "godot/scripts/LoadoutCatalog.gd",
+        "godot/scripts/Main.gd",
+        "godot/scripts/MilestoneCatalog.gd",
+        "godot/scripts/StageCatalog.gd",
+        "godot/scripts/ThreatTierCatalog.gd",
+        "godot/scripts/UpgradeCatalog.gd",
+        "godot/scripts/WorkshopCatalog.gd"
+      ],
+      "in_degree": 11,
+      "out_degree": 11,
+      "path": "godot/scripts/Locale.gd"
+    },
+    {
+      "dependencies": [
         "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGraphicsProfileProbeTest.java",
         "core/src/main/java/com/deadlinezero/game/DeadlineZeroGame.java",
         "core/src/main/java/com/deadlinezero/game/meta/BalanceTelemetrySummary.java",
@@ -2610,35 +2648,6 @@
       "in_degree": 17,
       "out_degree": 3,
       "path": "core/src/main/java/com/deadlinezero/game/meta/RunRewardCalculator.java"
-    },
-    {
-      "dependencies": [
-        "core/src/main/java/com/deadlinezero/game/config/GraphicsSettings.java",
-        "core/src/main/java/com/deadlinezero/game/entities/Projectile.java",
-        "core/src/main/java/com/deadlinezero/game/meta/MasteryProgress.java",
-        "core/src/main/java/com/deadlinezero/game/meta/RunRewardCalculator.java",
-        "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
-        "core/src/main/java/com/deadlinezero/game/progression/Upgrade.java",
-        "core/src/main/java/com/deadlinezero/game/services/ThermalService.java",
-        "core/src/main/java/com/deadlinezero/game/visual/SingularityImpactTracker.java",
-        "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java"
-      ],
-      "dependents": [
-        "core/src/main/java/com/deadlinezero/game/config/Localization.java",
-        "godot/scripts/DailyContract.gd",
-        "godot/scripts/Home.gd",
-        "godot/scripts/Hud.gd",
-        "godot/scripts/LoadoutCatalog.gd",
-        "godot/scripts/Main.gd",
-        "godot/scripts/MilestoneCatalog.gd",
-        "godot/scripts/StageCatalog.gd",
-        "godot/scripts/ThreatTierCatalog.gd",
-        "godot/scripts/UpgradeCatalog.gd",
-        "godot/scripts/WorkshopCatalog.gd"
-      ],
-      "in_degree": 11,
-      "out_degree": 9,
-      "path": "godot/scripts/Locale.gd"
     },
     {
       "dependencies": [
@@ -2839,8 +2848,8 @@
       "path": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java"
     }
   ],
-  "edge_count": 2987,
+  "edge_count": 2995,
   "generated_by": "dbrckk/repo-brain-v7-graph",
-  "node_count": 574,
+  "node_count": 575,
   "schema_version": 1
 }
