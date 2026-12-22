@@ -233,6 +233,11 @@ const FR_CATALOG := {
 	"+%d MAX HP": "+%d PV MAX",
 	"+%d%% WEAPON DAMAGE": "+%d%% DÉGÂTS D'ARME",
 	"+%d%% SCRAP EARNED": "+%d%% FERRAILLE GAGNÉE",
+	"ADAPTIVE QUALITY": "QUALITÉ ADAPTATIVE",
+	"AUTO-ENGAGED  //  EFFECTS REDUCED": "ACTIVÉ AUTOMATIQUEMENT  //  EFFETS RÉDUITS",
+	"Baseline deployment": "Déploiement standard",
+	"Enemies +28% durability, scrap +35%": "Ennemis +28 % résistance, ferraille +35 %",
+	"Enemies +60% durability, scrap +80%": "Ennemis +60 % résistance, ferraille +80 %",
 }
 
 static func set_language(value: String) -> void:

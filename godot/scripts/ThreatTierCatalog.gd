@@ -11,7 +11,10 @@ static func max_index() -> int:
     return TIERS.size() - 1
 
 static func tier(index: int) -> Dictionary:
-    return (TIERS[clampi(index, 0, max_index())] as Dictionary).duplicate(true)
+    var data := (TIERS[clampi(index, 0, max_index())] as Dictionary).duplicate(true)
+    data["title"] = DZLocale.t(String(data.get("title", "STANDARD")))
+    data["detail"] = DZLocale.t(String(data.get("detail", "")))
+    return data
 
 static func sanitize_unlocked(raw) -> Dictionary:
     var out: Dictionary = {}

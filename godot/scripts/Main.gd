@@ -226,6 +226,13 @@ func _ready() -> void:
     else:
         hud.show_onboarding_hint()
     _build_combat_audio()
+    if DZRunSession.active and DZRunSession.threat_level > 0:
+        var start_tier := DZThreatTierCatalog.tier(DZRunSession.threat_level)
+        hud.show_evolution_toast(
+            String(start_tier.get("title", "")),
+            String(start_tier.get("detail", "")),
+            DZLocale.t("THREAT TIER")
+        )
 
     for opening_kind in run_director.opening_roster():
         _spawn_enemy(String(opening_kind))
@@ -456,7 +463,11 @@ func _update_adaptive_quality(delta: float) -> void:
     if post_grade != null:
         post_grade.set_weather_scale(0.5)
     if hud != null:
-        hud.show_evolution_toast("PERFORMANCE MODE", "AUTO-ENGAGED  //  EFFECTS REDUCED", "ADAPTIVE QUALITY")
+        hud.show_evolution_toast(
+            DZLocale.t("PERFORMANCE MODE"),
+            DZLocale.t("AUTO-ENGAGED  //  EFFECTS REDUCED"),
+            DZLocale.t("ADAPTIVE QUALITY")
+        )
 
 func _physics_process(delta: float) -> void:
     if game_over:
