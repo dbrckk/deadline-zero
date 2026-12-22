@@ -55,26 +55,26 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T16:28:13Z
+Generated: 2026-12-22T16:35:25Z
 
 ### Git
 - Branch: `main`
-- Head: `21dfbce52914`
-- Commit date: 2026-12-22T16:27:36Z
-- Commit: feat(visuals): lift drowned relay lighting, saturation and player marker
+- Head: `df9a60063700`
+- Commit date: 2026-12-22T16:35:01Z
+- Commit: feat(shader): add rare rain-sector lightning and stronger puddle ripples
 - Tracked files: 1321
 
 ### Recently changed files
 - `docs/QUALITY_VOCABULARY.md`
-- `godot/scripts/Player.gd`
-- `godot/scripts/VisualTheme.gd`
+- `godot/shaders/floor_arena.gdshader`
 - `godot/shaders/post_grade.gdshader`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `godot/scripts/EnemyProjectile.gd`
+- `godot/scripts/Player.gd`
+- `godot/scripts/VisualTheme.gd`
 
 ### Project signals
 - `build.gradle`
