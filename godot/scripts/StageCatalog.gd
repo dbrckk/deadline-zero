@@ -106,7 +106,11 @@ static func has_stage(stage_id: String) -> bool:
 
 static func stage(stage_id: String) -> Dictionary:
     var key := stage_id if STAGES.has(stage_id) else ORDER[0]
-    return (STAGES[key] as Dictionary).duplicate(true)
+    var data: Dictionary = (STAGES[key] as Dictionary).duplicate(true)
+    data["title"] = DZLocale.t(String(data.get("title", key)))
+    data["boss_name"] = DZLocale.t(String(data.get("boss_name", "")))
+    data["trait"] = DZLocale.t(String(data.get("trait", "")))
+    return data
 
 static func first_id() -> String:
     return ORDER[0]

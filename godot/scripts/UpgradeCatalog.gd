@@ -142,6 +142,9 @@ static func presentation(id: String, affinity: String) -> Dictionary:
     data["id"] = id
     data["boosted"] = String(data["family"]) == affinity and affinity != ""
     data["evolution"] = is_evolution(id)
+    data["title"] = DZLocale.t(String(data.get("title", id)))
+    data["detail"] = DZLocale.t(String(data.get("detail", "")))
+    data["family"] = DZLocale.t(String(data.get("family", "")))
     return data
 
 static func is_evolution(id: String) -> bool:

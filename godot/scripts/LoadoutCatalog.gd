@@ -83,8 +83,26 @@ static func has_weapon(id: String) -> bool:
 
 static func hero(id: String) -> Dictionary:
     var key := id if HEROES.has(id) else "rook"
-    return (HEROES[key] as Dictionary).duplicate(true)
+    var data: Dictionary = (HEROES[key] as Dictionary).duplicate(true)
+    data["title"] = DZLocale.t(String(data.get("title", key)))
+    data["trait"] = DZLocale.t(String(data.get("trait", "")))
+    var mastery: Dictionary = data.get("mastery", {}) if data.get("mastery", {}) is Dictionary else {}
+    if not mastery.is_empty():
+        var m: Dictionary = mastery.duplicate(true)
+        m["title"] = DZLocale.t(String(m.get("title", "")))
+        m["detail"] = DZLocale.t(String(m.get("detail", "")))
+        data["mastery"] = m
+    return data
 
 static func weapon(id: String) -> Dictionary:
     var key := id if WEAPONS.has(id) else "vanguard"
-    return (WEAPONS[key] as Dictionary).duplicate(true)
+    var data: Dictionary = (WEAPONS[key] as Dictionary).duplicate(true)
+    data["title"] = DZLocale.t(String(data.get("title", key)))
+    data["affinity"] = DZLocale.t(String(data.get("affinity", "")))
+    var mastery: Dictionary = data.get("mastery", {}) if data.get("mastery", {}) is Dictionary else {}
+    if not mastery.is_empty():
+        var m: Dictionary = mastery.duplicate(true)
+        m["title"] = DZLocale.t(String(m.get("title", "")))
+        m["detail"] = DZLocale.t(String(m.get("detail", "")))
+        data["mastery"] = m
+    return data

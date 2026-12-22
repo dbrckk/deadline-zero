@@ -32,7 +32,10 @@ static func has_upgrade(id: String) -> bool:
     return UPGRADES.has(id)
 
 static func entry(id: String) -> Dictionary:
-    return (UPGRADES.get(id, {}) as Dictionary).duplicate(true)
+    var data: Dictionary = (UPGRADES.get(id, {}) as Dictionary).duplicate(true)
+    data["title"] = DZLocale.t(String(data.get("title", id)))
+    data["detail"] = DZLocale.t(String(data.get("detail", "")))
+    return data
 
 static func cost(rank: int) -> int:
     return BASE_COST * (clampi(rank, 0, MAX_RANK) + 1)
