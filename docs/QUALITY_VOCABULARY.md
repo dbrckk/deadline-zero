@@ -257,3 +257,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Traînée de projectile v2 : shader spatial `projectile_trail.gdshader` (additif, fondu le long de la traînée et vers les bords, cœur plus dense) partagé/caché par profil+teinte ; même mesh BoxMesh et même draw call, aucun matériau par instance.
 - [x] Éclairage de phase de boss : `LightingDirector.set_boss_phase` pousse les 4 lumières pratiques et les 2 rims vers l'ambre/rouge avec pulsation bornée (statique en reduced flashes), sans nouvelle lumière ; reset en fin de boss/run.
 - [x] LOD performance armure ennemie : les 13 pièces authored par ennemi sont masquées au-delà de 20 m du joueur (boss toujours visibles), contrôle dans `Enemy._physics_process`.
+
+- [x] Sol vivant : `floor_arena.gdshader` ajoute des ondulations de pluie procédurales dans les flaques (expansion, fondu, rugosité et émission modulées) et une respiration lente du sceau de confinement ; zéro texture/draw call supplémentaire, tokens PBR existants conservés.

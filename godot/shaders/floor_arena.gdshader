@@ -83,7 +83,8 @@ void fragment() {
     float gate_mask = (1.0 - smoothstep(0.04, 0.10, gate_distance));
     gate_mask *= smoothstep(0.050, 0.055, radial) * (1.0 - smoothstep(0.064, 0.070, radial));
     float seal_mask = clamp(seal_ring + spoke_mask * 0.85 + gate_mask * 0.55, 0.0, 1.0);
-    tone += hazard_color * seal_mask * 0.040;
+    float seal_breath = 0.88 + 0.12 * sin(TIME * 1.9);
+    tone += hazard_color * seal_mask * 0.040 * seal_breath;
 
     float puddle_noise = fbm(uv * 6.0 + vec2(31.0, 8.0));
     float puddle = smoothstep(0.62, 0.72, puddle_noise) * puddle_amount / 0.34;
@@ -92,9 +93,21 @@ void fragment() {
     roughness = mix(roughness, roughness * 0.80, wetness);
     tone = mix(tone, vec3(0.012, 0.015, 0.020) + tone * 0.25, puddle * 0.35);
 
+    // Raindrop rings bloom inside standing water and fade as they expand.
+    vec2 ripple_uv = uv * 46.0;
+    vec2 ripple_cell = floor(ripple_uv);
+    vec2 ripple_local = fract(ripple_uv) - 0.5;
+    float ripple_seed = hash21(ripple_cell);
+    vec2 ripple_center = (vec2(hash21(ripple_cell + 3.1), hash21(ripple_cell + 7.7)) - 0.5) * 0.34;
+    float ripple_phase = fract(TIME * (0.30 + ripple_seed * 0.28) + ripple_seed * 9.0);
+    float ripple_radius = ripple_phase * 0.44;
+    float ripple_ring = smoothstep(0.055, 0.0, abs(length(ripple_local - ripple_center) - ripple_radius));
+    float ripple = ripple_ring * (1.0 - ripple_phase) * puddle * smoothstep(0.52, 0.72, ripple_seed);
+    tone += vec3(0.32, 0.48, 0.62) * ripple * 0.10;
+
     ALBEDO = clamp(tone, vec3(0.008), vec3(0.60));
     METALLIC = mix(clamp(arm.b * 0.35 + panel_variation * 0.04, 0.0, 0.25), 0.02, puddle);
-    ROUGHNESS = clamp(roughness, 0.06, 0.98);
+    ROUGHNESS = clamp(roughness - ripple * 0.18, 0.04, 0.98);
     AO = clamp(mix(1.0, arm.r, 0.35), 0.72, 1.0);
     vec3 n_asphalt = texture(asphalt_normal, auv).rgb;
     vec3 n_concrete = texture(concrete_normal, cuv).rgb;
@@ -102,6 +115,7 @@ void fragment() {
     NORMAL_MAP_DEPTH = mix(0.42, 0.10, puddle);
     float fresnel = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 4.0);
     EMISSION = hazard_color * accent_energy * hazard_band * 0.10
-        + hazard_color * accent_energy * seal_mask * 0.24
-        + perimeter_tint * fresnel * wetness * 0.10;
+        + hazard_color * accent_energy * seal_mask * 0.24 * seal_breath
+        + perimeter_tint * fresnel * wetness * 0.10
+        + vec3(0.30, 0.46, 0.66) * ripple * wetness * 0.12;
 }
