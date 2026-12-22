@@ -1,7 +1,7 @@
 # Change impact
 
-Base: 216a77d28b497d7139570ab7a4590ba4041041a1
-Head: f57686f866072a749e3f9dbfea5f108526a45e43
+Base: 7b506269d1b7ea172d38f134eaa479d5d1489186
+Head: 5a41d26b73fa55ff7ba3339647e6143530a43ff0
 
 ## Changed files
 - M art_sources/characters_v2/survivor_anvil.blend
@@ -11,13 +11,9 @@ Head: f57686f866072a749e3f9dbfea5f108526a45e43
 - M docs/QUALITY_VOCABULARY.md
 - M godot/assets/generated/actors/dz_anvil_v2.glb
 - M godot/assets/generated/actors/dz_rook_v2.glb
-- M godot/assets/generated/actors/dz_v2_helmet_anvil.glb
-- M godot/assets/generated/actors/dz_v2_helmet_rook.glb
-- M godot/assets/generated/actors/dz_v2_helmet_vesper.glb
-- M godot/assets/generated/actors/dz_v2_helmet_wraith.glb
 - M godot/assets/generated/actors/dz_vesper_v2.glb
 - M godot/assets/generated/actors/dz_wraith_v2.glb
-- M tools/blender/build_v2_headgear.py
+- M godot/scripts/AssetLibrary.gd
 - M tools/blender/generate_mpfb_character.py
 
 ## Affected areas

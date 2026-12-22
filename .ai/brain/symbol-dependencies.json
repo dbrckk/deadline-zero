@@ -5,201 +5,27 @@
   "semantic": false,
   "note": "Dependencies are known symbol names lexically present inside the symbol's AST/source range.",
   "symbols": {
-    "mat_main": {
+    "DZAssetLibrary": {
       "source": {
-        "file": "tools/blender/build_v2_headgear.py",
-        "start": 22,
-        "end": 23
+        "file": "godot/scripts/AssetLibrary.gd",
+        "start": 1,
+        "end": 121
       },
       "symbol_dependencies": [
         {
-          "symbol": "material",
+          "symbol": "Enemy",
           "definitions": [
             {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 15,
-              "kind": "function",
-              "language": "python"
+              "file": "core/src/main/java/com/deadlinezero/game/entities/Enemy.java",
+              "line": 18,
+              "kind": "class",
+              "language": "java"
             }
           ],
-          "relation": "imported_module"
+          "relation": "class_like"
         }
       ],
       "dependency_count": 1
-    },
-    "mat_rubber": {
-      "source": {
-        "file": "tools/blender/build_v2_headgear.py",
-        "start": 26,
-        "end": 27
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "material",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 15,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        }
-      ],
-      "dependency_count": 1
-    },
-    "mat_glow": {
-      "source": {
-        "file": "tools/blender/build_v2_headgear.py",
-        "start": 30,
-        "end": 37
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "material",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 15,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        }
-      ],
-      "dependency_count": 1
-    },
-    "build_hero": {
-      "source": {
-        "file": "tools/blender/build_v2_headgear.py",
-        "start": 40,
-        "end": 112
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "box",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 53,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "cylinder",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 63,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "export_glb",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 168,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "join_objects",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 148,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "lathe",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 80,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "mat_glow",
-          "definitions": [
-            {
-              "file": "tools/blender/build_v2_headgear.py",
-              "line": 30,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "mat_main",
-          "definitions": [
-            {
-              "file": "tools/blender/build_v2_headgear.py",
-              "line": 22,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "mat_rubber",
-          "definitions": [
-            {
-              "file": "tools/blender/build_v2_headgear.py",
-              "line": 26,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "reset_scene",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 11,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "tri_budget",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 160,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        }
-      ],
-      "dependency_count": 10
     },
     "_service": {
       "source": {
@@ -219,13 +45,34 @@
       "symbol_dependencies": [],
       "dependency_count": 0
     },
+    "_assign_skin_fabric_surfaces": {
+      "source": {
+        "file": "tools/blender/generate_mpfb_character.py",
+        "start": 79,
+        "end": 103
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
     "main": {
       "source": {
         "file": "tools/blender/generate_mpfb_character.py",
-        "start": 78,
-        "end": 198
+        "start": 106,
+        "end": 226
       },
       "symbol_dependencies": [
+        {
+          "symbol": "_assign_skin_fabric_surfaces",
+          "definitions": [
+            {
+              "file": "tools/blender/generate_mpfb_character.py",
+              "line": 79,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
         {
           "symbol": "_service",
           "definitions": [
@@ -251,7 +98,7 @@
           "relation": "same_file"
         }
       ],
-      "dependency_count": 2
+      "dependency_count": 3
     }
   }
 }

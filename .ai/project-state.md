@@ -55,13 +55,13 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T19:42:47Z
+Generated: 2026-12-22T19:48:53Z
 
 ### Git
 - Branch: `main`
-- Head: `f57686f86607`
-- Commit date: 2026-12-22T19:42:15Z
-- Commit: feat(art): sculpt per-hero MPFB faces and dedicated helmet face plates
+- Head: `5a41d26b73fa`
+- Commit date: 2026-12-22T19:48:26Z
+- Commit: feat(art): split v2 survivor skin and fabric surfaces
 - Tracked files: 1361
 
 ### Recently changed files
@@ -72,19 +72,19 @@ Generated: 2026-12-22T19:42:47Z
 - `docs/QUALITY_VOCABULARY.md`
 - `godot/assets/generated/actors/dz_anvil_v2.glb`
 - `godot/assets/generated/actors/dz_rook_v2.glb`
+- `godot/assets/generated/actors/dz_vesper_v2.glb`
+- `godot/assets/generated/actors/dz_wraith_v2.glb`
+- `godot/scripts/AssetLibrary.gd`
+- `tools/blender/generate_mpfb_character.py`
+- `play/store/feature-graphic.png`
+- `play/store/phone-screenshots/01-first-playable.png`
+- `play/store/phone-screenshots/02-midrun-pressure.png`
+- `play/store/phone-screenshots/03-boss-encounter.png`
+- `play/store/phone-screenshots/04-upgrade-choice.png`
+- `play/store/phone-screenshots/05-run-end.png`
 - `godot/assets/generated/actors/dz_v2_helmet_anvil.glb`
 - `godot/assets/generated/actors/dz_v2_helmet_rook.glb`
 - `godot/assets/generated/actors/dz_v2_helmet_vesper.glb`
-- `godot/assets/generated/actors/dz_v2_helmet_wraith.glb`
-- `godot/assets/generated/actors/dz_vesper_v2.glb`
-- `godot/assets/generated/actors/dz_wraith_v2.glb`
-- `tools/blender/build_v2_headgear.py`
-- `tools/blender/generate_mpfb_character.py`
-- `docs/FREE_3D_ASSETS.md`
-- `godot/README.md`
-- `godot/assets/generated/actors/dz_v2_armor_anvil.glb`
-- `godot/assets/generated/actors/dz_v2_armor_rook.glb`
-- `godot/assets/generated/actors/dz_v2_armor_vesper.glb`
 
 ### Project signals
 - `build.gradle`

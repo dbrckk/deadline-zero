@@ -5,109 +5,478 @@
   "semantic": false,
   "note": "Occurrences are lexical word matches; verify source/LSP/compiler data before relying on them.",
   "symbols": {
-    "mat_main": {
+    "DZAssetLibrary": {
       "definition": {
-        "file": "tools/blender/build_v2_headgear.py",
-        "line": 22,
-        "kind": "function",
-        "language": "python"
+        "file": "godot/scripts/AssetLibrary.gd",
+        "line": 1,
+        "kind": "class",
+        "language": "gdscript"
       },
       "occurrences": [
         {
-          "file": "tools/blender/build_v2_headgear.py",
-          "line": 22,
-          "preview": "def mat_main():",
+          "file": "godot/scripts/AssetLibrary.gd",
+          "line": 1,
+          "preview": "class_name DZAssetLibrary",
           "definition_candidate": true
         },
         {
-          "file": "tools/blender/build_v2_headgear.py",
+          "file": "godot/scripts/Enemy.gd",
+          "line": 1226,
+          "preview": "authored_visual = DZAssetLibrary.enemy(kind, int(get_instance_id()), variant)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 1240,
+          "preview": "authored_anim = DZAssetLibrary.animation_player(authored_visual)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 1316,
+          "preview": "var armor := DZAssetLibrary.enemy_armor(kind)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 1344,
+          "preview": "var armor_material := DZAssetLibrary.production_material(\"signature_metal\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 1361,
+          "preview": "DZAssetLibrary.bind_bone_extras(armor, authored_visual)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 1422,
+          "preview": "var root := DZAssetLibrary.enemy_signature(key)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 1442,
+          "preview": "mesh.material_override = _signature_material(accent, energy) if is_glow else DZAssetLibrary.production_material(metal_finish)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/FieldCache.gd",
+          "line": 17,
+          "preview": "var authored := DZAssetLibrary.industrial_crate()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Home.gd",
+          "line": 758,
+          "preview": "var authored_plinth := DZAssetLibrary.diorama_plinth()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1718,
+          "preview": "var grate := DZAssetLibrary.industrial_floor_grate()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1734,
+          "preview": "\"cabinet\": Callable(DZAssetLibrary, \"industrial_utility_cabinet\"),",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1735,
+          "preview": "\"vent\": Callable(DZAssetLibrary, \"industrial_wall_vent\"),",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1736,
+          "preview": "\"hatch\": Callable(DZAssetLibrary, \"industrial_floor_hatch\"),",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1737,
+          "preview": "\"bollard\": Callable(DZAssetLibrary, \"industrial_hazard_bollard\"),",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1738,
+          "preview": "\"junction\": Callable(DZAssetLibrary, \"industrial_junction_box\"),",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1739,
+          "preview": "\"light\": Callable(DZAssetLibrary, \"industrial_emergency_light_bar\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1828,
+          "preview": "var landmark := DZAssetLibrary.landmark(stage_id)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1852,
+          "preview": "var plate := DZAssetLibrary.arena_floor_plate()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1866,
+          "preview": "var trench := DZAssetLibrary.arena_cable_trench()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1880,
+          "preview": "var pylon := DZAssetLibrary.arena_service_pylon()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1888,
+          "preview": "var gantry := DZAssetLibrary.arena_overhead_gantry()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1898,
+          "preview": "var wall := DZAssetLibrary.arena_bulkhead_wall()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 1925,
+          "preview": "var reactor := DZAssetLibrary.industrial_filtration_reactor()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 2011,
+          "preview": "var barrier := DZAssetLibrary.barrier()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 2023,
+          "preview": "Callable(DZAssetLibrary, \"barrel\"),",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 2024,
+          "preview": "Callable(DZAssetLibrary, \"pallet\"),",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 2025,
+          "preview": "Callable(DZAssetLibrary, \"traffic_cone\"),",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 2026,
+          "preview": "Callable(DZAssetLibrary, \"trash_bag\"),",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/MedKitDrop.gd",
+          "line": 121,
+          "preview": "var authored := DZAssetLibrary.medkit()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 817,
+          "preview": "authored_visual = DZAssetLibrary.survivor_v2(hero_id)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 819,
+          "preview": "authored_visual = DZAssetLibrary.player()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 823,
+          "preview": "var v2_anim := DZAssetLibrary.animation_player(authored_visual)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 825,
+          "preview": "var fallback := DZAssetLibrary.player()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 833,
+          "preview": "authored_anim = DZAssetLibrary.animation_player(authored_visual)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 841,
+          "preview": "rifle_visual = DZAssetLibrary.weapon(weapon_profile)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 931,
+          "preview": "DZAssetLibrary._apply_pbr_set(armor_main_material, \"asphalt_04\", \"2k\", Color(0.64, 0.74, 0.88).lerp(hero_accent, 0.16), 0.38, 0.34, 0.82)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 949,
+          "preview": "var authored := DZAssetLibrary.hero_kit(hero_id)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 999,
+          "preview": "var using_v2 := ResourceLoader.exists(String(DZAssetLibrary.SURVIVOR_V2.get(hero_id, \"\")))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 1003,
+          "preview": "armor = DZAssetLibrary.survivor_v2_armor(hero_id)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 1004,
+          "preview": "v2_helmet = DZAssetLibrary.survivor_helmet_v2(hero_id)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 1006,
+          "preview": "armor = DZAssetLibrary.survivor_armor(hero_id)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 1011,
+          "preview": "DZAssetLibrary.bind_bone_extras(armor, authored_visual)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 1016,
+          "preview": "DZAssetLibrary.bind_bone_extras(v2_helmet, authored_visual)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 1032,
+          "preview": "var fabric := DZAssetLibrary.hero_fabric_material()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/SectorHazard.gd",
+          "line": 129,
+          "preview": "var authored_vent := DZAssetLibrary.sector_vent()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/XpOrb.gd",
           "line": 42,
-          "preview": "main, rubber, glow = mat_main(), mat_rubber(), mat_glow(hero)",
+          "preview": "var authored := DZAssetLibrary.xp_orb()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_asset_validation.gd",
+          "line": 15,
+          "preview": "_assert_surface_preservation(DZAssetLibrary.player(), \"player\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_asset_validation.gd",
+          "line": 16,
+          "preview": "_assert_surface_preservation(DZAssetLibrary.rifle(), \"rifle\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/enemy_silhouette_identity_test.gd",
+          "line": 13,
+          "preview": "var visual := DZAssetLibrary.enemy(palette_kind)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/enemy_silhouette_identity_test.gd",
+          "line": 99,
+          "preview": "var runner_copy_a := DZAssetLibrary.enemy(\"runner\", 0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/enemy_silhouette_identity_test.gd",
+          "line": 100,
+          "preview": "var runner_copy_b := DZAssetLibrary.enemy(\"runner\", 6)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/enemy_silhouette_identity_test.gd",
+          "line": 101,
+          "preview": "var brute_copy := DZAssetLibrary.enemy(\"brute\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/environment_identity_test.gd",
+          "line": 145,
+          "preview": "var shared_a := DZAssetLibrary.production_material(\"steel_arena\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/environment_identity_test.gd",
+          "line": 146,
+          "preview": "var shared_b := DZAssetLibrary.production_material(\"steel_arena\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/industrial_kit_pbr_budget_test.gd",
+          "line": 10,
+          "preview": "{\"id\": \"grate\", \"factory\": Callable(DZAssetLibrary, \"industrial_floor_grate\"), \"min_meshes\": 18},",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/industrial_kit_pbr_budget_test.gd",
+          "line": 11,
+          "preview": "{\"id\": \"bulkhead\", \"factory\": Callable(DZAssetLibrary, \"industrial_bulkhead\"), \"min_meshes\": 10},",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/industrial_kit_pbr_budget_test.gd",
+          "line": 12,
+          "preview": "{\"id\": \"crate\", \"factory\": Callable(DZAssetLibrary, \"industrial_crate\"), \"min_meshes\": 10},",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/industrial_kit_pbr_budget_test.gd",
+          "line": 13,
+          "preview": "{\"id\": \"pipe\", \"factory\": Callable(DZAssetLibrary, \"industrial_pipe_rack\"), \"min_meshes\": 10},",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/industrial_kit_pbr_budget_test.gd",
+          "line": 14,
+          "preview": "{\"id\": \"pillar\", \"factory\": Callable(DZAssetLibrary, \"industrial_service_pillar\"), \"min_meshes\": 8},",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/industrial_material_sharing_test.gd",
+          "line": 7,
+          "preview": "{\"name\": \"barrier\", \"make\": Callable(DZAssetLibrary, \"barrier\")},",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/industrial_material_sharing_test.gd",
+          "line": 8,
+          "preview": "{\"name\": \"barrel\", \"make\": Callable(DZAssetLibrary, \"barrel\")},",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/industrial_material_sharing_test.gd",
+          "line": 9,
+          "preview": "{\"name\": \"pallet\", \"make\": Callable(DZAssetLibrary, \"pallet\")},",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/industrial_material_sharing_test.gd",
+          "line": 10,
+          "preview": "{\"name\": \"street_lights\", \"make\": Callable(DZAssetLibrary, \"street_lights\")},",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/industrial_material_sharing_test.gd",
+          "line": 11,
+          "preview": "{\"name\": \"traffic_cone\", \"make\": Callable(DZAssetLibrary, \"traffic_cone\")},",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/industrial_material_sharing_test.gd",
+          "line": 12,
+          "preview": "{\"name\": \"trash_bag\", \"make\": Callable(DZAssetLibrary, \"trash_bag\")},",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/industrial_prop_material_test.gd",
+          "line": 8,
+          "preview": "{\"id\": \"barrel\", \"factory\": Callable(DZAssetLibrary, \"barrel\"), \"roughness\": 0.83, \"metallic\": 0.28},",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/industrial_prop_material_test.gd",
+          "line": 9,
+          "preview": "{\"id\": \"pallet\", \"factory\": Callable(DZAssetLibrary, \"pallet\"), \"roughness\": 0.91, \"metallic\": 0.02},",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/industrial_prop_material_test.gd",
+          "line": 10,
+          "preview": "{\"id\": \"traffic_cone\", \"factory\": Callable(DZAssetLibrary, \"traffic_cone\"), \"roughness\": 0.86, \"metallic\": 0.01},",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/industrial_prop_material_test.gd",
+          "line": 11,
+          "preview": "{\"id\": \"trash_bag\", \"factory\": Callable(DZAssetLibrary, \"trash_bag\"), \"roughness\": 0.94, \"metallic\": 0.01},",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/industrial_prop_material_test.gd",
+          "line": 12,
+          "preview": "{\"id\": \"barrier\", \"factory\": Callable(DZAssetLibrary, \"barrier\"), \"roughness\": 0.84, \"metallic\": 0.34},",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/industrial_prop_material_test.gd",
+          "line": 13,
+          "preview": "{\"id\": \"street_lights\", \"factory\": Callable(DZAssetLibrary, \"street_lights\"), \"roughness\": 0.78, \"metallic\": 0.46},",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/play_feature_graphic_render_test.gd",
+          "line": 140,
+          "preview": "var barrier := DZAssetLibrary.barrier()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/play_feature_graphic_render_test.gd",
+          "line": 169,
+          "preview": "var player := DZAssetLibrary.player()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/play_feature_graphic_render_test.gd",
+          "line": 179,
+          "preview": "var rifle := DZAssetLibrary.rifle()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/weapon_presentation_test.gd",
+          "line": 47,
+          "preview": "[\"DZAssetLibrary.hero_kit(hero_id)\", \"Hero kit no longer loads the authored GLB per hero\"],",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/weapon_presentation_test.gd",
+          "line": 51,
+          "preview": "[\"DZAssetLibrary.weapon(weapon_profile)\", \"Player rifle no longer loads the authored weapon GLB\"],",
           "definition_candidate": false
         }
       ],
-      "occurrence_count": 2
-    },
-    "mat_rubber": {
-      "definition": {
-        "file": "tools/blender/build_v2_headgear.py",
-        "line": 26,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "tools/blender/build_v2_headgear.py",
-          "line": 26,
-          "preview": "def mat_rubber():",
-          "definition_candidate": true
-        },
-        {
-          "file": "tools/blender/build_v2_headgear.py",
-          "line": 42,
-          "preview": "main, rubber, glow = mat_main(), mat_rubber(), mat_glow(hero)",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 2
-    },
-    "mat_glow": {
-      "definition": {
-        "file": "tools/blender/build_v2_headgear.py",
-        "line": 30,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "tools/blender/build_v2_headgear.py",
-          "line": 30,
-          "preview": "def mat_glow(hero: str):",
-          "definition_candidate": true
-        },
-        {
-          "file": "tools/blender/build_v2_headgear.py",
-          "line": 42,
-          "preview": "main, rubber, glow = mat_main(), mat_rubber(), mat_glow(hero)",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 2
-    },
-    "build_hero": {
-      "definition": {
-        "file": "tools/blender/build_v2_headgear.py",
-        "line": 40,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 37,
-          "preview": "def build_hero(hero: str) -> None:",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 110,
-          "preview": "build_hero(hero)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_v2_headgear.py",
-          "line": 40,
-          "preview": "def build_hero(hero: str) -> None:",
-          "definition_candidate": true
-        },
-        {
-          "file": "tools/blender/build_v2_headgear.py",
-          "line": 118,
-          "preview": "build_hero(hero)",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 4
+      "occurrence_count": 77
     },
     "_service": {
       "definition": {
@@ -125,31 +494,31 @@
         },
         {
           "file": "tools/blender/generate_mpfb_character.py",
-          "line": 84,
+          "line": 112,
           "preview": "HumanService = _service(\"mpfb.services.humanservice\", \"HumanService\")",
           "definition_candidate": false
         },
         {
           "file": "tools/blender/generate_mpfb_character.py",
-          "line": 89,
+          "line": 117,
           "preview": "HumanService = _service(\"mpfb.services.humanservice\", \"HumanService\")",
           "definition_candidate": false
         },
         {
           "file": "tools/blender/generate_mpfb_character.py",
-          "line": 90,
+          "line": 118,
           "preview": "HumanObjectProperties = _service(\"mpfb.entities.objectproperties\", \"HumanObjectProperties\")",
           "definition_candidate": false
         },
         {
           "file": "tools/blender/generate_mpfb_character.py",
-          "line": 91,
+          "line": 119,
           "preview": "TargetService = _service(\"mpfb.services.targetservice\", \"TargetService\")",
           "definition_candidate": false
         },
         {
           "file": "tools/blender/generate_mpfb_character.py",
-          "line": 92,
+          "line": 120,
           "preview": "LocationService = _service(\"mpfb.services.locationservice\", \"LocationService\")",
           "definition_candidate": false
         }
@@ -172,23 +541,46 @@
         },
         {
           "file": "tools/blender/generate_mpfb_character.py",
-          "line": 116,
+          "line": 144,
           "preview": "tris = tri_count(human.data)",
           "definition_candidate": false
         },
         {
           "file": "tools/blender/generate_mpfb_character.py",
-          "line": 133,
+          "line": 162,
           "preview": "print(f\"MPFB_CHARACTER_OK hero={args.hero} source={out_blend} tris={tri_count(human.data)} bones={len(rig.data.bones)}\")",
           "definition_candidate": false
         }
       ],
       "occurrence_count": 3
     },
+    "_assign_skin_fabric_surfaces": {
+      "definition": {
+        "file": "tools/blender/generate_mpfb_character.py",
+        "line": 79,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "tools/blender/generate_mpfb_character.py",
+          "line": 79,
+          "preview": "def _assign_skin_fabric_surfaces(mesh_obj) -> None:",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/generate_mpfb_character.py",
+          "line": 157,
+          "preview": "_assign_skin_fabric_surfaces(human)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 2
+    },
     "main": {
       "definition": {
         "file": "tools/blender/generate_mpfb_character.py",
-        "line": 78,
+        "line": 106,
         "kind": "function",
         "language": "python"
       },

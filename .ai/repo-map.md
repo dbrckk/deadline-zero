@@ -25574,9 +25574,19 @@ static func survivor_v2(hero_id: String) -> Node3D:
         # Authored PBR skin material shared by every v2 survivor; armor covers
         # most of the body and soft/rubber pieces use the fabric material.
         var skin := hero_skin_material()
-        if skin != null:
-            for raw in node.find_children("*", "MeshInstance3D", true, false):
-                (raw as MeshInstance3D).material_override = skin
+        var fabric := hero_fabric_material()
+        for raw in node.find_children("*", "MeshInstance3D", true, false):
+            var v2_mesh := raw as MeshInstance3D
+            if v2_mesh == null or v2_mesh.mesh == null:
+                continue
+            v2_mesh.material_override = null
+            for surf in range(v2_mesh.mesh.get_surface_count()):
+                var src := v2_mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+                var src_name := String(src.resource_name).to_lower() if src != null else ""
+                if fabric != null and src_name.contains("fabric"):
+                    v2_mesh.set_surface_override_material(surf, fabric)
+                elif skin != null and src_name.contains("skin"):
+                    v2_mesh.set_surface_override_material(surf, skin)
     return node
 
 static func enemy_v2(kind: String, variant: String = "") -> Node3D:
@@ -42755,6 +42765,23 @@ BONE_MAP = {
 def _service(name: str, key: str)
 ⋮----
 def tri_count(mesh) -> int
+⋮----
+def _assign_skin_fabric_surfaces(mesh_obj) -> None
+⋮----
+"""Split surfaces into M_Hero_Skin (head/hands/neck) and M_Hero_Fabric."""
+mesh = mesh_obj.data
+skin_mat = bpy.data.materials.get("M_Hero_Skin") or bpy.data.materials.new("M_Hero_Skin")
+fabric_mat = bpy.data.materials.get("M_Hero_Fabric") or bpy.data.materials.new("M_Hero_Fabric")
+⋮----
+skin_groups = set()
+⋮----
+low = vg.name.lower()
+⋮----
+weights = {}
+⋮----
+total = 0.0
+⋮----
+avg = sum(weights.get(vi, 0.0) for vi in poly.vertices) / float(max(len(poly.vertices), 1))
 ⋮----
 def main() -> None
 ⋮----

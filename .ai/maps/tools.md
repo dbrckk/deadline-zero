@@ -3352,6 +3352,23 @@ def _service(name: str, key: str)
 ⋮----
 def tri_count(mesh) -> int
 ⋮----
+def _assign_skin_fabric_surfaces(mesh_obj) -> None
+⋮----
+"""Split surfaces into M_Hero_Skin (head/hands/neck) and M_Hero_Fabric."""
+mesh = mesh_obj.data
+skin_mat = bpy.data.materials.get("M_Hero_Skin") or bpy.data.materials.new("M_Hero_Skin")
+fabric_mat = bpy.data.materials.get("M_Hero_Fabric") or bpy.data.materials.new("M_Hero_Fabric")
+⋮----
+skin_groups = set()
+⋮----
+low = vg.name.lower()
+⋮----
+weights = {}
+⋮----
+total = 0.0
+⋮----
+avg = sum(weights.get(vi, 0.0) for vi in poly.vertices) / float(max(len(poly.vertices), 1))
+⋮----
 def main() -> None
 ⋮----
 HumanService = _service("mpfb.services.humanservice", "HumanService")
