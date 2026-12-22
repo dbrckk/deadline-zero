@@ -38,3 +38,5 @@ The native APK still requires representative **physical Android** runs covering 
 Bosses now have per-sector aftershock signatures, an Elite Bounty elite spawns once per run with a guaranteed Field Cache, low health triggers a controlled heartbeat cue, and boss phases lift the pressure mix. Android physical performance QA is documented in `../docs/ANDROID_PERFORMANCE_QA.md`.
 
 Character v2 pipeline: `tools/blender/import_character_v2.py` validates the 13 required bones and per-role triangle budget before exporting GLB; `DZAssetLibrary.survivor_v2`/`enemy_v2` prefer v2 assets when present and fall back to current Quaternius GLTFs. Contract and production notes: `../docs/CHARACTER_V2_CONTRACT.md`, `../docs/ART_PIPELINE_V2.md`, `../docs/UNREAL_EVALUATION.md`.
+
+Free character generation: `tools/blender/generate_mpfb_character.py` uses the free MPFB2 (MakeHuman) Blender extension (code GPLv3, assets CC0) to create `art_sources/characters_v2/survivor_rook.blend` and `godot/assets/generated/actors/dz_rook_v2.glb`; see `../docs/FREE_3D_ASSETS.md` for sources, install commands and licensing.

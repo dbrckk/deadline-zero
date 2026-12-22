@@ -14,3 +14,6 @@ Required skeleton, triangles, materials and textures are specified in
 sources may be imported; record provenance and license next to each source.
 The pipeline does not generate organic characters automatically and must not
 be replaced with primitive stand-ins.
+
+## Free generation path
+Run `tools/blender/generate_mpfb_character.py` (MPFB2 extension installed in Blender) to generate `survivor_rook.blend` from MakeHuman CC0 assets, then validate/export with `tools/blender/import_character_v2.py`. See `docs/FREE_3D_ASSETS.md` for installation and other CC0 sources.

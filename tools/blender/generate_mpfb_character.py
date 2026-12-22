@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Generate a free CC0-asset human base with MPFB2 (MakeHuman) in Blender.
+
+Prerequisites (one-time, free):
+  1. Build/install MPFB2 into Blender 4.5:
+       blender --command extension build --source-dir /opt/data/tools/mpfb2/src/mpfb \
+         --output-dir /opt/data/cache/scratch
+       blender --command extension install-file -r user_default -e \
+         /opt/data/cache/scratch/mpfb-2.0.18.zip
+  2. Run this script without --factory-startup so the extension is enabled:
+       blender -b -P tools/blender/generate_mpfb_character.py
+  3. Validate/export with import_character_v2.py.
+
+Outputs art_sources/characters_v2/survivor_rook.blend with the 13 required
+Quaternius-compatible bone names (MPFB game_engine rig renamed) and the mesh
+decimated to <= 22000 triangles.
+"""
+from __future__ import annotations
+import importlib
+import sys
+from pathlib import Path
+import bpy
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT_BLEND = ROOT / "art_sources/characters_v2/survivor_rook.blend"
+BONE_MAP = {
+    "pelvis": "Hips",
+    "spine_01": "Torso",
+    "head": "Head",
+    "upperarm_l": "UpperArm.L",
+    "upperarm_r": "UpperArm.R",
+    "lowerarm_l": "LowerArm.L",
+    "lowerarm_r": "LowerArm.R",
+    "thigh_l": "UpperLeg.L",
+    "thigh_r": "UpperLeg.R",
+    "calf_l": "LowerLeg.L",
+    "calf_r": "LowerLeg.R",
+    "foot_l": "Foot.L",
+    "foot_r": "Foot.R",
+}
+
+
+def _service(name: str, key: str):
+    for amod in list(sys.modules):
+        if amod.endswith(name):
+            return getattr(importlib.import_module(amod), key)
+    raise SystemExit("MPFB2 extension not loaded; install with blender --command extension install-file")
+
+
+def tri_count(mesh) -> int:
+    mesh.calc_loop_triangles()
+    return len(mesh.loop_triangles)
+
+
+def main() -> None:
+    if "bl_ext.user_default.mpfb" not in bpy.context.preferences.addons:
+        try:
+            bpy.ops.preferences.addon_enable(module="bl_ext.user_default.mpfb")
+        except Exception as exc:
+            raise SystemExit(f"MPFB2_UNAVAILABLE {exc}")
+    HumanService = _service("mpfb.services.humanservice", "HumanService")
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    # factory reset can unload the extension module; re-enable and re-import.
+    if "bl_ext.user_default.mpfb" not in bpy.context.preferences.addons:
+        bpy.ops.preferences.addon_enable(module="bl_ext.user_default.mpfb")
+    HumanService = _service("mpfb.services.humanservice", "HumanService")
+
+    human = HumanService.create_human()
+    rig = HumanService.add_builtin_rig(human, "game_engine")
+
+    # Bake MPFB shape keys, then decimate while preserving vertex groups/weights.
+    if human.data.shape_keys is not None:
+        bpy.context.view_layer.objects.active = human
+        human.select_set(True)
+        bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
+    tris = tri_count(human.data)
+    budget = 22000
+    if tris > budget:
+        mod = human.modifiers.new(name="DZ_Decimate", type="DECIMATE")
+        mod.decimate_type = "COLLAPSE"
+        mod.ratio = max(0.05, min(0.95, (budget * 0.96) / float(tris)))
+        bpy.context.view_layer.objects.active = human
+        human.select_set(True)
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+    for old, new in BONE_MAP.items():
+        bone = rig.data.bones.get(old)
+        if bone is not None and rig.data.bones.get(new) is None:
+            bone.name = new
+    for obj in bpy.data.objects:
+        obj.select_set(False)
+    OUT_BLEND.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(OUT_BLEND))
+    print(f"MPFB_CHARACTER_OK source={OUT_BLEND} tris={tri_count(human.data)} bones={len(rig.data.bones)}")
+
+
+if __name__ == "__main__":
+    main()
