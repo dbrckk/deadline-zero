@@ -2,23 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "Activate game-over backdrop on run end",
-      "terms": [
-        "activate",
-        "backdrop",
-        "end",
-        "game-over",
-        "run"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/scripts/Hud.gd",
-        "godot/tests/game_over_render_test.gd",
-        "godot/tests/run_end_ux_test.gd"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "Cover music volume in run-end settings contract",
       "terms": [
         "contract",
@@ -1376,6 +1359,26 @@
       "tests": [],
       "useful": [
         "godot/scripts/Player.gd"
+      ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(visuals): lift drowned relay lighting, saturation and player marker",
+      "terms": [
+        "drowned",
+        "feat",
+        "lift",
+        "lighting",
+        "marker",
+        "player",
+        "relay",
+        "saturation",
+        "visuals"
+      ],
+      "tests": [],
+      "useful": [
+        "godot/scripts/Player.gd",
+        "godot/scripts/VisualTheme.gd"
       ]
     }
   ],
@@ -3262,6 +3265,10 @@
       "godot/scripts/FieldCache.gd": 4,
       "godot/scripts/Main.gd": 4
     },
+    "drowned": {
+      "godot/scripts/Player.gd": 4,
+      "godot/scripts/VisualTheme.gd": 4
+    },
     "during": {
       "godot/scripts/Player.gd": 4
     },
@@ -3558,7 +3565,7 @@
       "godot/scripts/MetaProgression.gd": 12,
       "godot/scripts/MilestoneCatalog.gd": 8,
       "godot/scripts/Performance.gd": 4,
-      "godot/scripts/Player.gd": 36,
+      "godot/scripts/Player.gd": 40,
       "godot/scripts/PostGrade.gd": 16,
       "godot/scripts/Projectile.gd": 20,
       "godot/scripts/RunSession.gd": 4,
@@ -3567,7 +3574,7 @@
       "godot/scripts/TextScale.gd": 4,
       "godot/scripts/ThreatTierCatalog.gd": 4,
       "godot/scripts/UpgradeCatalog.gd": 8,
-      "godot/scripts/VisualTheme.gd": 4,
+      "godot/scripts/VisualTheme.gd": 8,
       "godot/scripts/WeaponProfiles.gd": 4,
       "godot/scripts/WorkshopCatalog.gd": 4,
       "godot/tests/arc_chain_link_fx_test.gd": 8,
@@ -4470,14 +4477,17 @@
       "godot/tests/pressure_frame_render_test.gd": 4
     },
     "lift": {
-      "godot/scripts/Player.gd": 4,
+      "godot/scripts/Player.gd": 8,
+      "godot/scripts/VisualTheme.gd": 4,
       "godot/tests/weapon_presentation_test.gd": 4
     },
     "lighting": {
       "godot/scripts/Enemy.gd": 4,
       "godot/scripts/LightingDirector.gd": 4,
       "godot/scripts/Main.gd": 8,
+      "godot/scripts/Player.gd": 4,
       "godot/scripts/Projectile.gd": 4,
+      "godot/scripts/VisualTheme.gd": 4,
       "godot/tests/environment_identity_test.gd": 4,
       "godot/tests/weapon_presentation_test.gd": 4
     },
@@ -4615,7 +4625,8 @@
       "godot/tests/weapon_protocol_behavior_test.gd": 4
     },
     "marker": {
-      "godot/scripts/Player.gd": 4,
+      "godot/scripts/Player.gd": 8,
+      "godot/scripts/VisualTheme.gd": 4,
       "godot/tests/weapon_presentation_test.gd": 4
     },
     "markers": {
@@ -5215,7 +5226,8 @@
     },
     "player": {
       "godot/scripts/AssetLibrary.gd": 4,
-      "godot/scripts/Player.gd": 16,
+      "godot/scripts/Player.gd": 20,
+      "godot/scripts/VisualTheme.gd": 4,
       "godot/tests/authored_asset_validation.gd": 4,
       "godot/tests/enemy_silhouette_identity_test.gd": 4,
       "godot/tests/player_damage_feedback_test.gd": 8,
@@ -5688,6 +5700,10 @@
       "godot/tests/rifle_muzzle_ballistics_test.gd": 4,
       "godot/tests/shock_expiry_recovery_test.gd": 4
     },
+    "relay": {
+      "godot/scripts/Player.gd": 4,
+      "godot/scripts/VisualTheme.gd": 4
+    },
     "release": {
       "core/src/test/java/com/deadlinezero/game/config/AccessibilityReleaseContractTest.java": 4,
       "core/src/test/java/com/deadlinezero/game/config/LocalizationReleaseContractTest.java": 4,
@@ -5993,6 +6009,10 @@
       "godot/tests/projectile_profile_runtime_visual_test.gd": 4,
       "godot/tests/weapon_presentation_test.gd": 4,
       "tools/environment/install_all_environment_candidates.py": 4
+    },
+    "saturation": {
+      "godot/scripts/Player.gd": 4,
+      "godot/scripts/VisualTheme.gd": 4
     },
     "save": {
       "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java": 4,
@@ -6890,6 +6910,8 @@
       "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/CompanionRenderer.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/CompanionRendererTest.java": 4,
+      "godot/scripts/Player.gd": 4,
+      "godot/scripts/VisualTheme.gd": 4,
       "godot/tests/projectile_profile_runtime_visual_test.gd": 4
     },
     "volume": {

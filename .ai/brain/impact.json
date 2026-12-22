@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_by": "dbrckk/repo-brain",
-  "base": "2988d2e45fd22c98bb33e7eb0cf3f52137998fad",
-  "head": "8bfaf9fd783a04fc3c8adfe0de13721b321ffdb2",
+  "base": "8bfaf9fd783a04fc3c8adfe0de13721b321ffdb2",
+  "head": "21dfbce529148ccf5772c70c1636241687e77188",
   "index_mode": "incremental",
   "changed_files": [
     {
@@ -11,6 +11,14 @@
     },
     {
       "path": "godot/scripts/Player.gd",
+      "status": "M"
+    },
+    {
+      "path": "godot/scripts/VisualTheme.gd",
+      "status": "M"
+    },
+    {
+      "path": "godot/shaders/post_grade.gdshader",
       "status": "M"
     },
     {
@@ -35,7 +43,8 @@
     }
   ],
   "changed_source_files": [
-    "godot/scripts/Player.gd"
+    "godot/scripts/Player.gd",
+    "godot/scripts/VisualTheme.gd"
   ],
   "impacted_files": [
     "core/src/main/java/com/deadlinezero/game/abilities/AbilitySystem.java",
@@ -47,7 +56,19 @@
     "core/src/main/java/com/deadlinezero/game/progression/Upgrade.java",
     "core/src/main/java/com/deadlinezero/game/progression/UpgradeDraftPolicy.java",
     "core/src/main/java/com/deadlinezero/game/progression/UpgradeSelector.java",
+    "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+    "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
     "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java",
+    "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+    "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+    "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+    "core/src/main/java/com/deadlinezero/game/screen/RunContractScreen.java",
+    "core/src/main/java/com/deadlinezero/game/screen/RunResultScreen.java",
+    "core/src/main/java/com/deadlinezero/game/screen/SettingsScreen.java",
+    "core/src/main/java/com/deadlinezero/game/screen/ShopScreen.java",
+    "core/src/main/java/com/deadlinezero/game/screen/SurvivorScreen.java",
+    "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java",
+    "core/src/main/java/com/deadlinezero/game/ui/UiRenderer.java",
     "core/src/main/java/com/deadlinezero/game/visual/ActiveBuildStatus.java",
     "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
     "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
@@ -71,7 +92,8 @@
     "core/src/test/java/com/deadlinezero/game/progression/WeaponFamilyLegendaryTest.java",
     "core/src/test/java/com/deadlinezero/game/visual/ActiveBuildStatusTest.java",
     "core/src/test/java/com/deadlinezero/game/visual/WeaponLegendaryPresentationTest.java",
-    "godot/scripts/Player.gd"
+    "godot/scripts/Player.gd",
+    "godot/scripts/VisualTheme.gd"
   ],
   "impacted_symbols": [
     {
@@ -909,6 +931,282 @@
       "line": 196
     },
     {
+      "name": "ArsenalScreen",
+      "kind": "class",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 31
+    },
+    {
+      "name": "drawShapes",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 96
+    },
+    {
+      "name": "drawWeaponCardChrome",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 133
+    },
+    {
+      "name": "drawDetailChrome",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 154
+    },
+    {
+      "name": "drawChevron",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 176
+    },
+    {
+      "name": "drawText",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 188
+    },
+    {
+      "name": "drawHeader",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 197
+    },
+    {
+      "name": "drawCard",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 218
+    },
+    {
+      "name": "drawDetail",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 248
+    },
+    {
+      "name": "drawStatBars",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 282
+    },
+    {
+      "name": "drawStatBar",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 297
+    },
+    {
+      "name": "drawAuthoredPreview",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 306
+    },
+    {
+      "name": "handleInput",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 318
+    },
+    {
+      "name": "select",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 353
+    },
+    {
+      "name": "normalizeDps",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 364
+    },
+    {
+      "name": "paperDps",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 366
+    },
+    {
+      "name": "role",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 367
+    },
+    {
+      "name": "elementName",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 368
+    },
+    {
+      "name": "description",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 369
+    },
+    {
+      "name": "pair",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 370
+    },
+    {
+      "name": "deltaText",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 371
+    },
+    {
+      "name": "deltaText",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 372
+    },
+    {
+      "name": "oneDecimal",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 373
+    },
+    {
+      "name": "elementColor",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 374
+    },
+    {
+      "name": "t",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 375
+    },
+    {
+      "name": "f",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java",
+      "line": 376
+    },
+    {
+      "name": "CloudSaveScreen",
+      "kind": "class",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 30
+    },
+    {
+      "name": "stateSummary",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 145
+    },
+    {
+      "name": "handleInput",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 153
+    },
+    {
+      "name": "primaryAction",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 180
+    },
+    {
+      "name": "authenticateAndRefresh",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 186
+    },
+    {
+      "name": "refresh",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 197
+    },
+    {
+      "name": "inspectComparisonOrConflict",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 208
+    },
+    {
+      "name": "applyComparison",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 217
+    },
+    {
+      "name": "resolveProviderConflict",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 230
+    },
+    {
+      "name": "requestUpload",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 238
+    },
+    {
+      "name": "requestDownload",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 251
+    },
+    {
+      "name": "runAsync",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 273
+    },
+    {
+      "name": "post",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 290
+    },
+    {
+      "name": "primaryLabel",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 295
+    },
+    {
+      "name": "confirmationLine",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 300
+    },
+    {
+      "name": "colorForState",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 310
+    },
+    {
+      "name": "resetConfirmations",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 318
+    },
+    {
+      "name": "t",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 320
+    },
+    {
+      "name": "f",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 321
+    },
+    {
+      "name": "safeMessage",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java",
+      "line": 322
+    },
+    {
       "name": "GameScreen",
       "kind": "class",
       "file": "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java",
@@ -1179,700 +1477,424 @@
       "line": 1149
     },
     {
-      "name": "ActiveBuildStatus",
+      "name": "GearScreen",
       "kind": "class",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/ActiveBuildStatus.java",
-      "line": 8
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+      "line": 30
     },
     {
-      "name": "fill",
+      "name": "drawShapes",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/ActiveBuildStatus.java",
-      "line": 10
-    },
-    {
-      "name": "primarySynergy",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/ActiveBuildStatus.java",
-      "line": 26
-    },
-    {
-      "name": "AuthoredVfxRenderer",
-      "kind": "class",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
-      "line": 16
-    },
-    {
-      "name": "draw",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
-      "line": 20
-    },
-    {
-      "name": "drawMuzzle",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
-      "line": 33
-    },
-    {
-      "name": "drawDash",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
-      "line": 52
-    },
-    {
-      "name": "drawLevelUp",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
-      "line": 63
-    },
-    {
-      "name": "drawLegendary",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
-      "line": 72
-    },
-    {
-      "name": "drawLegendaryLayer",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
-      "line": 81
-    },
-    {
-      "name": "drawNullArchon",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
       "line": 90
     },
     {
-      "name": "drawImpacts",
+      "name": "drawEmptyGearState",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
-      "line": 128
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+      "line": 119
     },
     {
-      "name": "drawBossDeath",
+      "name": "drawGearCardChrome",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
-      "line": 142
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+      "line": 132
     },
     {
-      "name": "classify",
+      "name": "drawDetailChrome",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
-      "line": 152
-    },
-    {
-      "name": "nearest",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
-      "line": 160
-    },
-    {
-      "name": "CharacterSpriteRenderer",
-      "kind": "class",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-      "line": 18
-    },
-    {
-      "name": "Clock",
-      "kind": "class",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-      "line": 19
-    },
-    {
-      "name": "update",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-      "line": 32
-    },
-    {
-      "name": "authoredAvailable",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-      "line": 34
-    },
-    {
-      "name": "draw",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-      "line": 36
-    },
-    {
-      "name": "drawPlayer",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-      "line": 44
-    },
-    {
-      "name": "resolvePlayerFacing",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-      "line": 86
-    },
-    {
-      "name": "nearestEnemy",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-      "line": 94
-    },
-    {
-      "name": "playerAttackWindow",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-      "line": 108
-    },
-    {
-      "name": "drawEnemy",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-      "line": 114
-    },
-    {
-      "name": "clock",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-      "line": 304
-    },
-    {
-      "name": "drawMaterialized",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-      "line": 322
-    },
-    {
-      "name": "drawCentered",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
-      "line": 336
-    },
-    {
-      "name": "CombatAudioLayer",
-      "kind": "class",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatAudioLayer.java",
-      "line": 16
-    },
-    {
-      "name": "update",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatAudioLayer.java",
-      "line": 47
-    },
-    {
-      "name": "playBiomeCue",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatAudioLayer.java",
-      "line": 116
-    },
-    {
-      "name": "load",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatAudioLayer.java",
-      "line": 131
-    },
-    {
-      "name": "play",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatAudioLayer.java",
-      "line": 140
-    },
-    {
-      "name": "dispose",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatAudioLayer.java",
-      "line": 162
-    },
-    {
-      "name": "CombatHudRenderer",
-      "kind": "class",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 28
-    },
-    {
-      "name": "triggerDamageFlash",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 42
-    },
-    {
-      "name": "update",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 46
-    },
-    {
-      "name": "render",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 52
-    },
-    {
-      "name": "ui",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 64
-    },
-    {
-      "name": "updateOnboarding",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 66
-    },
-    {
-      "name": "showOnboardingHint",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 85
-    },
-    {
-      "name": "drawBars",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 90
-    },
-    {
-      "name": "drawRailChrome",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 138
-    },
-    {
-      "name": "drawProgressTicks",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 165
-    },
-    {
-      "name": "drawBossWarningChrome",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 174
-    },
-    {
-      "name": "drawBossPhaseChrome",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 196
-    },
-    {
-      "name": "drawEventCueChrome",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 219
-    },
-    {
-      "name": "drawCuePlate",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 231
-    },
-    {
-      "name": "drawMobileControls",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 250
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+      "line": 153
     },
     {
       "name": "drawText",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 283
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+      "line": 177
     },
     {
-      "name": "drawBuildStatus",
+      "name": "drawCard",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 367
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+      "line": 212
     },
     {
-      "name": "drawSynergyUnlock",
+      "name": "drawDetail",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 380
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+      "line": 235
     },
     {
-      "name": "drawSentinelIntercept",
+      "name": "drawActions",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 392
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+      "line": 269
     },
     {
-      "name": "drawProtocolCue",
+      "name": "handleInput",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 402
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+      "line": 279
     },
     {
-      "name": "drawOnboardingHint",
+      "name": "move",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 421
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+      "line": 313
     },
     {
-      "name": "drawDamageVignette",
+      "name": "toggleEquip",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 438
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+      "line": 319
     },
     {
-      "name": "findBoss",
+      "name": "upgradeSelected",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 453
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+      "line": 330
     },
     {
-      "name": "bossIdentity",
+      "name": "fuseSelected",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 458
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+      "line": 343
     },
     {
-      "name": "bossName",
+      "name": "rarityColor",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 459
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+      "line": 360
+    },
+    {
+      "name": "localizedName",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+      "line": 370
     },
     {
       "name": "t",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 468
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+      "line": 377
     },
     {
       "name": "f",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 469
+      "file": "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java",
+      "line": 379
     },
     {
-      "name": "bossColor",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
-      "line": 470
-    },
-    {
-      "name": "CombatPolishController",
+      "name": "MenuScreen",
       "kind": "class",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+      "line": 33
+    },
+    {
+      "name": "drawShapes",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+      "line": 69
+    },
+    {
+      "name": "drawHomeChrome",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+      "line": 104
+    },
+    {
+      "name": "drawHomeIcons",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+      "line": 144
+    },
+    {
+      "name": "drawContent",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+      "line": 196
+    },
+    {
+      "name": "drawTopRail",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+      "line": 208
+    },
+    {
+      "name": "drawSurvivorCard",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+      "line": 224
+    },
+    {
+      "name": "drawLoadout",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+      "line": 268
+    },
+    {
+      "name": "drawThreat",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+      "line": 304
+    },
+    {
+      "name": "drawDeploy",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+      "line": 319
+    },
+    {
+      "name": "drawBottomNav",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+      "line": 329
+    },
+    {
+      "name": "drawBalanceDebug",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+      "line": 343
+    },
+    {
+      "name": "handleInput",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+      "line": 361
+    },
+    {
+      "name": "changeThreat",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+      "line": 413
+    },
+    {
+      "name": "selectCue",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+      "line": 422
+    },
+    {
+      "name": "t",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+      "line": 424
+    },
+    {
+      "name": "f",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+      "line": 425
+    },
+    {
+      "name": "MissionsScreen",
+      "kind": "class",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
       "line": 31
     },
     {
-      "name": "currentPools",
+      "name": "drawMissionIcons",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 66
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+      "line": 149
     },
     {
-      "name": "simulationScale",
+      "name": "drawMissionRowIcons",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 68
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+      "line": 173
     },
     {
-      "name": "updateVisual",
+      "name": "drawMissionProgressBars",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 72
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+      "line": 234
     },
     {
-      "name": "updateSimulation",
+      "name": "drawRowProgress",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 78
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+      "line": 244
     },
     {
-      "name": "onShot",
+      "name": "drawMissionStateCard",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 82
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+      "line": 249
     },
     {
-      "name": "onProjectileHit",
+      "name": "drawHeader",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 90
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+      "line": 271
     },
     {
-      "name": "onEnemyKilled",
+      "name": "drawDaily",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 97
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+      "line": 282
     },
     {
-      "name": "vibrate",
+      "name": "drawWeekly",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 127
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+      "line": 295
     },
     {
-      "name": "applyCameraRecoil",
+      "name": "drawProgress",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 132
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+      "line": 305
     },
     {
-      "name": "drawWorldUnderlay",
+      "name": "heading",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 138
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+      "line": 342
     },
     {
-      "name": "drawPlayerEventFx",
+      "name": "drawClaimRow",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 154
-    },
-    {
-      "name": "drawElementReactionFx",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 186
-    },
-    {
-      "name": "updateAndDrawSingularityImpacts",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 240
-    },
-    {
-      "name": "updateAndDrawHazards",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 284
-    },
-    {
-      "name": "drawFoundryHazard",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
       "line": 348
     },
     {
-      "name": "drawNullHazard",
+      "name": "progressText",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+      "line": 357
+    },
+    {
+      "name": "handleInput",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+      "line": 361
+    },
+    {
+      "name": "claimAchievement",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+      "line": 395
+    },
+    {
+      "name": "nextLabel",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+      "line": 401
+    },
+    {
+      "name": "inset",
+      "kind": "symbol",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
       "line": 406
     },
     {
-      "name": "collectRenderEnemySubsets",
+      "name": "t",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 474
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+      "line": 410
     },
     {
-      "name": "drawBossPhaseTransitions",
+      "name": "f",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 486
+      "file": "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java",
+      "line": 412
     },
     {
-      "name": "drawBossPeripheralRing",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 529
-    },
-    {
-      "name": "drawLeaperTelegraphs",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 539
-    },
-    {
-      "name": "drawRevenantIdentity",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 556
-    },
-    {
-      "name": "drawWardenIdentity",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 573
-    },
-    {
-      "name": "drawAuthoredDeaths",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 594
-    },
-    {
-      "name": "fxQuality",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
-      "line": 599
-    },
-    {
-      "name": "CombatSpritePass",
+      "name": "RunContractScreen",
       "kind": "class",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 13
+      "file": "core/src/main/java/com/deadlinezero/game/screen/RunContractScreen.java",
+      "line": 30
     },
     {
-      "name": "update",
+      "name": "drawHeader",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 35
+      "file": "core/src/main/java/com/deadlinezero/game/screen/RunContractScreen.java",
+      "line": 91
     },
     {
-      "name": "authoredAvailable",
+      "name": "drawCard",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 43
+      "file": "core/src/main/java/com/deadlinezero/game/screen/RunContractScreen.java",
+      "line": 112
     },
     {
-      "name": "quality",
+      "name": "hazardText",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 45
+      "file": "core/src/main/java/com/deadlinezero/game/screen/RunContractScreen.java",
+      "line": 158
     },
     {
-      "name": "setQuality",
+      "name": "cta",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 46
+      "file": "core/src/main/java/com/deadlinezero/game/screen/RunContractScreen.java",
+      "line": 169
     },
     {
-      "name": "renderEnvironmentFloor",
+      "name": "handleInput",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 49
+      "file": "core/src/main/java/com/deadlinezero/game/screen/RunContractScreen.java",
+      "line": 173
     },
     {
-      "name": "renderEnvironmentDressing",
+      "name": "choose",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 55
+      "file": "core/src/main/java/com/deadlinezero/game/screen/RunContractScreen.java",
+      "line": 188
     },
     {
-      "name": "renderEnvironment",
+      "name": "oneDecimal",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 61
+      "file": "core/src/main/java/com/deadlinezero/game/screen/RunContractScreen.java",
+      "line": 194
     },
     {
-      "name": "renderCombat",
+      "name": "accent",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 67
+      "file": "core/src/main/java/com/deadlinezero/game/screen/RunContractScreen.java",
+      "line": 196
     },
     {
-      "name": "renderCombat",
+      "name": "t",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 72
+      "file": "core/src/main/java/com/deadlinezero/game/screen/RunContractScreen.java",
+      "line": 206
     },
     {
-      "name": "render",
+      "name": "f",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 100
+      "file": "core/src/main/java/com/deadlinezero/game/screen/RunContractScreen.java",
+      "line": 207
     },
     {
-      "name": "render",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 105
+      "name": "RunResultScreen",
+      "kind": "class",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/RunResultScreen.java",
+      "line": 26
     },
     {
-      "name": "nearestEnemy",
+      "name": "drawResultHeroMark",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 109
-    },
-    {
-      "name": "fallbackAim",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
+      "file": "core/src/main/java/com/deadlinezero/game/screen/RunResultScreen.java",
       "line": 120
     },
     {
-      "name": "dispose",
+      "name": "drawRewardIcon",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-      "line": 124
+      "file": "core/src/main/java/com/deadlinezero/game/screen/RunResultScreen.java",
+      "line": 128
     },
     {
-      "name": "CompanionRenderer",
-      "kind": "class",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CompanionRenderer.java",
-      "line": 11
-    },
-    {
-      "name": "update",
+      "name": "drawHero",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CompanionRenderer.java",
-      "line": 16
+      "file": "core/src/main/java/com/deadlinezero/game/screen/RunResultScreen.java",
+      "line": 135
     },
     {
-      "name": "draw",
+      "name": "drawMetrics",
       "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CompanionRenderer.java",
-      "line": 18
-    },
-    {
-      "name": "orbitRadius",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CompanionRenderer.java",
-      "line": 41
-    },
-    {
-      "name": "orbitSpeedDegrees",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CompanionRenderer.java",
-      "line": 47
-    },
-    {
-      "name": "pulseSpeed",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CompanionRenderer.java",
-      "line": 53
-    },
-    {
-      "name": "baseSize",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/CompanionRenderer.java",
-      "line": 59
-    },
-    {
-      "name": "LegendaryFxRenderer",
-      "kind": "class",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/LegendaryFxRenderer.java",
-      "line": 8
-    },
-    {
-      "name": "render",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/LegendaryFxRenderer.java",
-      "line": 9
-    },
-    {
-      "name": "drawWeaponFamily",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/LegendaryFxRenderer.java",
-      "line": 44
-    },
-    {
-      "name": "LocalLightRenderer",
-      "kind": "class",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/LocalLightRenderer.java",
-      "line": 16
-    },
-    {
-      "name": "draw",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/LocalLightRenderer.java",
-      "line": 17
-    },
-    {
-      "name": "halo",
-      "kind": "symbol",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/LocalLightRenderer.java",
-      "line": 51
-    },
-    {
-      "name": "WeaponLegendaryPresentation",
-      "kind": "class",
-      "file": "core/src/main/java/com/deadlinezero/game/visual/WeaponLegendaryPresentation.java",
-      "line": 6
+      "file": "core/src/main/java/com/deadlinezero/game/screen/RunResultScreen.java",
+      "line": 154
     }
   ],
   "selected_tests": [

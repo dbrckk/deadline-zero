@@ -1,11 +1,13 @@
 # Change impact
 
-Base: b0bbe29baf4f54b5625e2a0d94d9dbe95d600be8
-Head: 8bfaf9fd783a04fc3c8adfe0de13721b321ffdb2
+Base: 3ead0a73f008382e9d4d2ea984bede524a6e422b
+Head: 21dfbce529148ccf5772c70c1636241687e77188
 
 ## Changed files
 - M docs/QUALITY_VOCABULARY.md
 - M godot/scripts/Player.gd
+- M godot/scripts/VisualTheme.gd
+- M godot/shaders/post_grade.gdshader
 
 ## Affected areas
 - docs
