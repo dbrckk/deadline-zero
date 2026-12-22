@@ -7,6 +7,7 @@ signal restart_requested
 signal camp_requested
 signal next_sector_requested
 signal pause_requested
+signal pulse_requested
 signal resume_requested
 signal master_volume_changed(value: float)
 signal sfx_volume_changed(value: float)
@@ -66,6 +67,7 @@ var threat_panel: PanelContainer
 var threat_label: Label
 var pause_panel: PanelContainer
 var pause_button: Button
+var pulse_button: Button
 var pause_build_label: Label
 var pause_abandon_button: Button
 var pause_abandon_confirmed := false
@@ -97,6 +99,16 @@ var wave_style_ref: StyleBoxFlat
 var pause_normal_ref: StyleBoxFlat
 var pause_hover_ref: StyleBoxFlat
 var xp_bg_style_ref: StyleBoxFlat
+
+func set_pulse_state(ready_now: bool, cooldown_left: float) -> void:
+    if pulse_button == null:
+        return
+    if ready_now:
+        pulse_button.text = DZLocale.t("PULSE // READY")
+        pulse_button.add_theme_color_override("font_color", Color(0.72, 0.95, 1.0))
+    else:
+        pulse_button.text = "PULSE // %.1fs" % maxf(cooldown_left, 0.0)
+        pulse_button.add_theme_color_override("font_color", Color(0.48, 0.62, 0.68))
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
@@ -1030,6 +1042,28 @@ func _build() -> void:
     pause_button.add_theme_color_override("font_color", Color(0.78, 0.90, 0.96))
     pause_button.pressed.connect(func() -> void: pause_requested.emit())
     add_child(pause_button)
+
+    pulse_button = Button.new()
+    pulse_button.name = "PulseButton"
+    pulse_button.text = "PULSE"
+    pulse_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+    pulse_button.position = Vector2(-104.0, safe_top + 56.0)
+    pulse_button.size = Vector2(88, 42)
+    pulse_button.add_theme_font_size_override("font_size", 12)
+    var pulse_style := StyleBoxFlat.new()
+    pulse_style.bg_color = Color(0.010, 0.030, 0.042, 0.90)
+    pulse_style.border_color = Color(0.20, 0.82, 1.0, 0.62)
+    pulse_style.set_border_width_all(1)
+    pulse_style.corner_radius_top_left = 6
+    pulse_style.corner_radius_top_right = 6
+    pulse_style.corner_radius_bottom_left = 6
+    pulse_style.corner_radius_bottom_right = 6
+    pulse_button.add_theme_stylebox_override("normal", pulse_style)
+    pulse_button.add_theme_stylebox_override("hover", pulse_style)
+    pulse_button.add_theme_stylebox_override("pressed", pulse_style)
+    pulse_button.add_theme_color_override("font_color", Color(0.72, 0.93, 1.0))
+    pulse_button.pressed.connect(func() -> void: pulse_requested.emit())
+    add_child(pulse_button)
 
     pause_panel = PanelContainer.new()
     pause_panel.name = "PausePanel"

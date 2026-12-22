@@ -55,6 +55,7 @@ var hit_freeze_left := 0.0
 var boss_reveal_target: DZEnemy
 var boss_reveal_left := 0.0
 var current_boss: DZEnemy
+var pulse_skill := DZPulseSkill.new()
 var impact_audio: AudioStreamPlayer
 var impact_audio_voices: Array[AudioStreamPlayer] = []
 var impact_voice_index := 0
@@ -215,6 +216,7 @@ func _ready() -> void:
     hud.next_sector_requested.connect(_on_next_sector_requested)
     hud.camp_requested.connect(_on_camp_requested)
     hud.pause_requested.connect(_on_pause_requested)
+    hud.pulse_requested.connect(_trigger_pulse)
     hud.resume_requested.connect(_on_resume_requested)
     hud.master_volume_changed.connect(_on_master_volume_changed)
     hud.sfx_volume_changed.connect(_on_sfx_volume_changed)
@@ -511,6 +513,9 @@ func _physics_process(delta: float) -> void:
         if not elite_bounty_spawned and elapsed >= float(stage["boss_at"]) * ELITE_BOUNTY_AT_RATIO:
             _spawn_elite_bounty()
     _update_music_pressure(delta)
+    pulse_skill.tick(delta)
+    if hud != null and player != null and is_instance_valid(player):
+        hud.set_pulse_state(pulse_skill.ready(), pulse_skill.cooldown_left)
     if elapsed >= next_boss_time and _has_active_boss():
         next_boss_time = elapsed + BOSS_RETRY_DELAY
     if not stage_boss_spawned and elapsed >= float(stage["boss_at"]):
@@ -566,6 +571,10 @@ func _dismiss_onboarding_hint() -> void:
         hud.hide_onboarding_hint()
 
 func _unhandled_input(event: InputEvent) -> void:
+    if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_Q:
+        _trigger_pulse()
+        get_viewport().set_input_as_handled()
+        return
     if player == null or game_over or not pending_upgrades.is_empty() or get_tree().paused:
         return
     if event is InputEventKey:
@@ -755,6 +764,34 @@ func _on_bounty_enemy_died(_xp_value: int, at: Vector3, enemy: DZEnemy) -> void:
         )
     if field_cache_spawned < FIELD_CACHE_MAX_SPAWNS and get_tree().get_nodes_in_group("field_caches").is_empty():
         _spawn_field_cache()
+
+func _trigger_pulse() -> void:
+    if player == null or not is_instance_valid(player) or game_over or player.health <= 0.0:
+        return
+    var result := pulse_skill.trigger(player.global_position)
+    if not bool(result.get("fired", false)):
+        return
+    var radius := float(result.get("radius", 4.2))
+    var damage := float(result.get("damage", 26.0))
+    var origin := player.global_position
+    var affected := 0
+    for enemy in get_tree().get_nodes_in_group("enemies"):
+        var e := enemy as DZEnemy
+        if e == null or e.dead:
+            continue
+        if e.global_position.distance_to(origin) <= radius:
+            e.apply_shock(float(result.get("stagger", 0.85)))
+            e.take_damage(damage, false)
+            affected += 1
+    var fx := ImpactFx.new()
+    fx.name = "PulseSkillBurst"
+    fx.color = Color(0.25, 0.86, 1.0)
+    fx.scale_boost = 2.2
+    add_child(fx)
+    fx.global_position = origin + Vector3(0.0, 0.55, 0.0)
+    _play_extra_cue("ui_bounty_claimed", 0.78, -7.0)
+    if hud != null:
+        hud.show_evolution_toast(DZLocale.t("PULSE"), DZLocale.t("THREAT STAGGERED  //  %d") % affected, DZLocale.t("CONTAINMENT TOOL"))
 
 func _on_boss_health_changed(current: float, maximum: float) -> void:
     if hud:
