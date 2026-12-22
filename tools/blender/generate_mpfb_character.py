@@ -75,6 +75,34 @@ def tri_count(mesh) -> int:
     return len(mesh.loop_triangles)
 
 
+
+def _assign_skin_fabric_surfaces(mesh_obj) -> None:
+    """Split surfaces into M_Hero_Skin (head/hands/neck) and M_Hero_Fabric."""
+    mesh = mesh_obj.data
+    skin_mat = bpy.data.materials.get("M_Hero_Skin") or bpy.data.materials.new("M_Hero_Skin")
+    fabric_mat = bpy.data.materials.get("M_Hero_Fabric") or bpy.data.materials.new("M_Hero_Fabric")
+    mesh.materials.clear()
+    mesh.materials.append(skin_mat)
+    mesh.materials.append(fabric_mat)
+    skin_groups = set()
+    for vg in mesh_obj.vertex_groups:
+        low = vg.name.lower()
+        if (low == "head" or low.startswith("hand") or low.startswith("neck")
+                or low.startswith("index") or low.startswith("middle")
+                or low.startswith("ring") or low.startswith("pinky") or low.startswith("thumb")):
+            skin_groups.add(vg.index)
+    weights = {}
+    for v in mesh.vertices:
+        total = 0.0
+        for g in v.groups:
+            if g.group in skin_groups:
+                total += g.weight
+        weights[v.index] = total
+    for poly in mesh.polygons:
+        avg = sum(weights.get(vi, 0.0) for vi in poly.vertices) / float(max(len(poly.vertices), 1))
+        poly.material_index = 0 if avg >= 0.45 else 1
+
+
 def main() -> None:
     if "bl_ext.user_default.mpfb" not in bpy.context.preferences.addons:
         try:
@@ -126,6 +154,7 @@ def main() -> None:
         bone = rig.data.bones.get(old)
         if bone is not None and rig.data.bones.get(new) is None:
             bone.name = new
+    _assign_skin_fabric_surfaces(human)
     for obj in bpy.data.objects:
         obj.select_set(False)
     out_blend.parent.mkdir(parents=True, exist_ok=True)

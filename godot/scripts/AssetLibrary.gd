@@ -785,9 +785,19 @@ static func survivor_v2(hero_id: String) -> Node3D:
         # Authored PBR skin material shared by every v2 survivor; armor covers
         # most of the body and soft/rubber pieces use the fabric material.
         var skin := hero_skin_material()
-        if skin != null:
-            for raw in node.find_children("*", "MeshInstance3D", true, false):
-                (raw as MeshInstance3D).material_override = skin
+        var fabric := hero_fabric_material()
+        for raw in node.find_children("*", "MeshInstance3D", true, false):
+            var v2_mesh := raw as MeshInstance3D
+            if v2_mesh == null or v2_mesh.mesh == null:
+                continue
+            v2_mesh.material_override = null
+            for surf in range(v2_mesh.mesh.get_surface_count()):
+                var src := v2_mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+                var src_name := String(src.resource_name).to_lower() if src != null else ""
+                if fabric != null and src_name.contains("fabric"):
+                    v2_mesh.set_surface_override_material(surf, fabric)
+                elif skin != null and src_name.contains("skin"):
+                    v2_mesh.set_surface_override_material(surf, skin)
     return node
 
 static func enemy_v2(kind: String, variant: String = "") -> Node3D:
