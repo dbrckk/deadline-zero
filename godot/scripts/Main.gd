@@ -144,6 +144,10 @@ func _ready() -> void:
     else:
         stage_id = DZStageCatalog.first_id()
     stage = DZStageCatalog.stage(stage_id)
+    var start_threat_index := DZRunSession.threat_level if DZRunSession.active else 0
+    var start_threat := DZThreatTierCatalog.tier(start_threat_index)
+    stage["difficulty_multiplier"] = float(stage.get("difficulty_multiplier", 1.0)) * float(start_threat["difficulty_mult"])
+    stage["threat_level"] = start_threat_index
     run_director.configure_stage(stage)
     director_profile = run_director.profile(elapsed, level)
     max_enemies = int(director_profile["max_enemies"])
@@ -609,7 +613,7 @@ func _spawn_enemy(forced_kind: String = "") -> void:
     var kind := forced_kind if not forced_kind.is_empty() else run_director.choose_enemy(elapsed, level, spawn_rng)
     var difficulty := float(director_profile["difficulty"])
     var enemy := DZEnemy.new()
-    enemy.configure(kind, difficulty, player, stage_id)
+    enemy.configure(kind, difficulty, player, stage_id, DZRunSession.threat_level if DZRunSession.active else 0)
     enemy.died.connect(_on_enemy_died)
     enemy.impact.connect(_on_enemy_impact)
     add_child(enemy)
@@ -1093,12 +1097,15 @@ func _finish_run(won: bool) -> void:
     var new_record := false
     var best_record := {}
     var unlocked_title := ""
+    var extra_unlock_line := ""
+    var threat_title := String(DZThreatTierCatalog.tier(DZRunSession.threat_level if DZRunSession.active else 0).get("title", "STANDARD"))
     if DZRunSession.active:
         var stored := DZSaveProfile.load_profile()
         var payout := DZMetaProgression.grant_run(stored, stage_id, won, {
             "kills": kills,
             "time_sec": elapsed,
-            "level": level
+            "level": level,
+            "threat": DZRunSession.threat_level
         })
         scrap = int(payout["scrap"])
         new_record = bool(payout.get("new_record", false))
@@ -1109,6 +1116,9 @@ func _finish_run(won: bool) -> void:
                 unlocked_title = String(DZStageCatalog.stage(next_stage).get("title", next_stage))
             else:
                 unlocked_title = "CAMPAIGN COMPLETE // ALL SECTORS SECURED"
+        if won and bool(payout.get("threat_unlocked_new", false)):
+            var next_threat := DZThreatTierCatalog.tier(int(payout.get("threat_unlocked", 0)))
+            extra_unlock_line = "THREAT TIER UNLOCKED  //  %s" % String(next_threat.get("title", ""))
         stored["tutorial_seen"] = true
         tutorial_seen = true
         stored["last_seen_unix"] = int(Time.get_unix_time_from_system())
@@ -1119,7 +1129,7 @@ func _finish_run(won: bool) -> void:
         var rank_record: Dictionary = best_record if not best_record.is_empty() else {"time_sec": elapsed}
         clear_rank = DZStageCatalog.clear_rank(stage_id, float(rank_record.get("time_sec", elapsed)))
     if hud != null:
-        hud.show_run_result(won, kills, level, elapsed, scrap, new_record, best_record, unlocked_title, clear_rank)
+        hud.show_run_result(won, kills, level, elapsed, scrap, new_record, best_record, unlocked_title, clear_rank, threat_title, extra_unlock_line)
 
 func _fade_music_for_run_end() -> void:
     if boss_audio != null:

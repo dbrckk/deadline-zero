@@ -83,7 +83,7 @@ const ARENA_HALF_EXTENT := 34.0
 # The broad-phase queries this upper bound; smaller actors retain tight hit areas.
 const MAX_PROJECTILE_HIT_RADIUS := 0.82
 
-func configure(enemy_kind: String, difficulty: float, chase_target: Node3D, variant_id := "") -> void:
+func configure(enemy_kind: String, difficulty: float, chase_target: Node3D, variant_id := "", threat_level := 0) -> void:
     kind = enemy_kind
     variant = variant_id
     target = chase_target
@@ -129,6 +129,7 @@ func configure(enemy_kind: String, difficulty: float, chase_target: Node3D, vari
             contact_damage = 8.0
             xp_value = 2
     _apply_boss_variant_modifiers()
+    contact_damage *= 1.0 + 0.14 * float(maxi(threat_level, 0))
     health = max_health
     health_changed.emit(health, max_health)
 

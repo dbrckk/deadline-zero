@@ -567,7 +567,7 @@ func show_game_over(kills: int, level: int, elapsed: float) -> void:
 
 func show_run_result(won: bool, kills: int, level: int, elapsed: float, scrap: int = 0,
         new_best: bool = false, best_record: Dictionary = {}, unlock_title: String = "",
-        rank: String = "") -> void:
+        rank: String = "", threat_title: String = "", extra_unlock_line: String = "") -> void:
     show_game_over(kills, level, elapsed)
     if game_over_unlock != null:
         game_over_unlock.visible = false
@@ -606,6 +606,15 @@ func show_run_result(won: bool, kills: int, level: int, elapsed: float, scrap: i
         game_over_unlock.visible = true
     if won and not rank.is_empty():
         game_over_summary.text += "   •   RANK %s" % rank
+    if not threat_title.is_empty() and threat_title != "STANDARD":
+        game_over_summary.text += "   •   THREAT %s" % threat_title
+    if not extra_unlock_line.is_empty() and game_over_unlock != null:
+        if game_over_unlock.visible:
+            game_over_unlock.text += "\n" + extra_unlock_line
+        else:
+            game_over_unlock.text = extra_unlock_line
+            game_over_unlock.modulate = Color(1.0, 0.72, 0.28, 1.0)
+            game_over_unlock.visible = true
     if next_sector_button != null:
         next_sector_button.visible = won and not unlock_title.is_empty() and not unlock_title.begins_with("CAMPAIGN COMPLETE")
 

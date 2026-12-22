@@ -9,3 +9,4 @@ Initial Google Play closed-test release.
 - Four survivors, six weapon profiles, 21 upgrades and 3 forgeable evolutions.
 - Camp progression: unlock and level survivors and weapons, field workshop, local JSON saves, per-sector best runs and ranks.
 - Portrait touch controls, dash, auto-aim, boss telegraphs, directional damage feedback and haptics.
+- Threat tiers per sector: unlock Veteran and Nightmare by clearing lower tiers; enemy durability and scrap rewards scale together.

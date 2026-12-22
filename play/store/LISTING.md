@@ -37,3 +37,5 @@ Build for the horde. Adapt under pressure. Survive the deadline.
 - Update numerical feature counts only when runtime tests and production content change together.
 - Keep screenshots representative of the exact shipping gameplay.
 - Do not reuse legacy libGDX feature counts after the Godot migration.
+
+Clear sectors on Standard, Veteran and Nightmare threat tiers for harder enemies and richer scrap rewards.

@@ -9,11 +9,14 @@ static func upgrade_cost(level: int) -> int:
 
 static func grant_run(profile: Dictionary, stage_id: String, won: bool, run_stats: Dictionary = {}) -> Dictionary:
     var stage := DZStageCatalog.stage(stage_id)
+    var threat_index := clampi(int(run_stats.get("threat", 0)), 0, DZThreatTierCatalog.max_index())
+    var threat_data := DZThreatTierCatalog.tier(threat_index)
     var base_reward := int(stage["reward"])
     var scrap := base_reward if won else int(floor(float(base_reward) * 0.25))
     var workshop: Dictionary = profile.get("workshop_levels", {})
     var salvage_rank := clampi(int(workshop.get("salvage", 0)), 0, DZWorkshopCatalog.MAX_RANK)
     scrap = int(floor(float(scrap) * (1.0 + DZWorkshopCatalog.SALVAGE_SCRAP_PER_RANK * float(salvage_rank))))
+    scrap = int(floor(float(scrap) * float(threat_data["reward_mult"])))
     profile["scrap"] = int(profile.get("scrap", 0)) + scrap
 
     var first_clear := false
@@ -64,6 +67,17 @@ static func grant_run(profile: Dictionary, stage_id: String, won: bool, run_stat
     scrap += int(daily.get("scrap", 0))
     profile["scrap"] = int(profile.get("scrap", 0)) + int(daily.get("scrap", 0))
 
+    var previous_threat_unlocked := DZThreatTierCatalog.unlocked_index(profile, stage_id)
+    var threat_unlocked := previous_threat_unlocked
+    if won and threat_index >= previous_threat_unlocked:
+        threat_unlocked = mini(threat_index + 1, DZThreatTierCatalog.max_index())
+        if threat_unlocked > previous_threat_unlocked:
+            var unlocked_map: Dictionary = profile.get("threat_unlocked", {})
+            if not (unlocked_map is Dictionary):
+                unlocked_map = {}
+            unlocked_map[stage_id] = threat_unlocked
+            profile["threat_unlocked"] = unlocked_map
+
     return {
         "scrap": scrap,
         "first_clear": first_clear,
@@ -71,7 +85,10 @@ static func grant_run(profile: Dictionary, stage_id: String, won: bool, run_stat
         "new_record": new_record,
         "best_record": (best_runs.get(stage_id, {}) as Dictionary).duplicate(true),
         "daily_contract": (daily.get("state", {}) as Dictionary).duplicate(true),
-        "daily_reward": int(daily.get("scrap", 0))
+        "daily_reward": int(daily.get("scrap", 0)),
+        "threat_reward_mult": float(threat_data["reward_mult"]),
+        "threat_unlocked": threat_unlocked,
+        "threat_unlocked_new": threat_unlocked > previous_threat_unlocked
     }
 
 static func unlock_or_select(profile: Dictionary, kind: String, id: String) -> bool:

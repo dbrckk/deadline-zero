@@ -8,6 +8,7 @@ static var weapon_id := "vanguard"
 static var hero_level := 0
 static var weapon_level := 0
 static var workshop_levels: Dictionary = {}
+static var threat_level := 0
 
 static func begin(profile: Dictionary) -> void:
     active = true
@@ -20,6 +21,7 @@ static func begin(profile: Dictionary) -> void:
     weapon_level = int(weapon_levels.get(weapon_id, 0))
     var raw_workshop = profile.get("workshop_levels", {})
     workshop_levels = raw_workshop.duplicate(true) if raw_workshop is Dictionary else {}
+    threat_level = DZThreatTierCatalog.selected_index(profile, stage_id)
 
 static func clear() -> void:
     active = false
@@ -29,3 +31,4 @@ static func clear() -> void:
     hero_level = 0
     weapon_level = 0
     workshop_levels = {}
+    threat_level = 0

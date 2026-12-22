@@ -6,6 +6,7 @@ var status_message := ""
 var card_list: VBoxContainer
 var status_label: Label
 var upgrade_button: Button
+var threat_button: Button
 var deploy_button: Button
 var scrap_label: Label
 var tab_buttons: Dictionary = {}
@@ -43,6 +44,7 @@ const TEXT_MUTED := Color(0.52, 0.64, 0.72)
 
 func _ready() -> void:
     profile = DZSaveProfile.load_profile()
+    profile["selected_threat"] = DZThreatTierCatalog.selected_index(profile)
     camp_settings = DZGameSettings.load_settings(camp_settings_path)
     var now := int(Time.get_unix_time_from_system())
     var idle_scrap := DZMetaProgression.grant_idle(profile, now)
@@ -213,13 +215,14 @@ func _build() -> void:
     briefing_body.add_theme_color_override("font_color", Color(0.70, 0.81, 0.88))
     briefing_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     briefing_box.add_child(briefing_body)
-    var briefing_hint := Label.new()
-    briefing_hint.name = "BriefingHint"
-    briefing_hint.text = "DRAG TO MOVE  ·  AUTO-FIRE LOCKS THE NEAREST THREAT\nHOLD THE LINE UNTIL BOSS CONTACT"
-    briefing_hint.add_theme_font_size_override("font_size", 12)
-    briefing_hint.add_theme_color_override("font_color", Color(0.50, 0.74, 0.86))
-    briefing_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    briefing_box.add_child(briefing_hint)
+    threat_button = Button.new()
+    threat_button.name = "ThreatTierButton"
+    threat_button.text = "THREAT TIER  //  STANDARD"
+    threat_button.custom_minimum_size = Vector2(0, 42)
+    threat_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+    _style_button(threat_button, ACCENT_AMBER, 42.0, 12)
+    threat_button.pressed.connect(_cycle_threat)
+    briefing_box.add_child(threat_button)
 
     status_label = Label.new()
     status_label.custom_minimum_size = Vector2(0, 32)
@@ -560,6 +563,7 @@ func _refresh_controls() -> void:
     )
     _refresh_diorama()
     _refresh_camp_ambience()
+    _refresh_threat_controls()
     upgrade_button.visible = active_tab in ["heroes", "weapons"]
     if not upgrade_button.visible:
         return
@@ -573,6 +577,37 @@ func _refresh_controls() -> void:
     else:
         upgrade_button.text = "UPGRADE  ·  %d SCRAP" % DZMetaProgression.upgrade_cost(level)
         upgrade_button.disabled = false
+
+func _refresh_threat_controls() -> void:
+    if threat_button == null:
+        return
+    var stage_id := String(profile.get("selected_stage", DZStageCatalog.first_id()))
+    var threat_index := DZThreatTierCatalog.selected_index(profile, stage_id)
+    var tier := DZThreatTierCatalog.tier(threat_index)
+    var unlocked := DZThreatTierCatalog.unlocked_index(profile, stage_id)
+    var suffix := "" if unlocked > 0 else "  ·  CLEAR TO UNLOCK"
+    threat_button.text = "THREAT TIER  //  %s  ·  +%d%% SCRAP%s" % [
+        String(tier["title"]), int(round((float(tier["reward_mult"]) - 1.0) * 100.0)), suffix
+    ]
+    threat_button.add_theme_color_override("font_color", tier["accent"])
+
+func _cycle_threat() -> void:
+    _play_camp_click()
+    var stage_id := String(profile.get("selected_stage", DZStageCatalog.first_id()))
+    var unlocked := DZThreatTierCatalog.unlocked_index(profile, stage_id)
+    if unlocked <= 0:
+        status_message = "CLEAR SECTOR TO UNLOCK VETERAN THREAT"
+        _refresh()
+        return
+    var current := DZThreatTierCatalog.selected_index(profile, stage_id)
+    var next_index := (current + 1) % (unlocked + 1)
+    profile["selected_threat"] = next_index
+    if _save_or_error():
+        var tier := DZThreatTierCatalog.tier(next_index)
+        status_message = "THREAT TIER SET // %s  ·  +%d%% SCRAP" % [
+            String(tier["title"]), int(round((float(tier["reward_mult"]) - 1.0) * 100.0))
+        ]
+    _refresh()
 
 func _build_diorama_panel(parent: HBoxContainer) -> void:
     var frame := PanelContainer.new()
@@ -970,6 +1005,7 @@ func _select_stage(stage_to_select: String) -> void:
         _refresh()
         return
     profile["selected_stage"] = stage_to_select
+    profile["selected_threat"] = DZThreatTierCatalog.selected_index(profile, stage_to_select)
     if _save_or_error():
         status_message = ""
     _refresh()
