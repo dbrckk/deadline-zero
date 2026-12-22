@@ -55,36 +55,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T22:56:21Z
+Generated: 2026-12-22T23:00:42Z
 
 ### Git
 - Branch: `main`
-- Head: `e703d07b7cff`
-- Commit date: 2026-12-22T22:55:44Z
-- Commit: feat(art): upgrade character PBR to 2K maps, detail shader and AAA gate
-- Tracked files: 1366
+- Head: `8e0ede3508e2`
+- Commit date: 2026-12-22T23:00:09Z
+- Commit: feat(art): add animation tree blending, armor LODs and extra face targets
+- Tracked files: 1374
 
 ### Recently changed files
+- `art_sources/characters_v2/survivor_anvil.blend`
+- `art_sources/characters_v2/survivor_rook.blend`
+- `art_sources/characters_v2/survivor_vesper.blend`
+- `art_sources/characters_v2/survivor_wraith.blend`
 - `docs/AAA_ART_TARGET.md`
 - `docs/QUALITY_VOCABULARY.md`
-- `godot/assets/generated/textures/hero_armor_albedo.png`
-- `godot/assets/generated/textures/hero_armor_normal.png`
-- `godot/assets/generated/textures/hero_armor_orm.png`
-- `godot/assets/generated/textures/hero_fabric_albedo.png`
-- `godot/assets/generated/textures/hero_fabric_normal.png`
-- `godot/assets/generated/textures/hero_fabric_orm.png`
-- `godot/assets/generated/textures/hero_skin_albedo.png`
-- `godot/assets/generated/textures/hero_skin_normal.png`
-- `godot/assets/generated/textures/hero_skin_orm.png`
-- `godot/scripts/AssetLibrary.gd`
+- `godot/README.md`
+- `godot/assets/generated/actors/dz_anvil_v2.glb`
+- `godot/assets/generated/actors/dz_rook_v2.glb`
+- `godot/assets/generated/actors/dz_v2_armor_anvil_lod1.glb`
+- `godot/assets/generated/actors/dz_v2_armor_anvil_lod2.glb`
+- `godot/assets/generated/actors/dz_v2_armor_rook_lod1.glb`
+- `godot/assets/generated/actors/dz_v2_armor_rook_lod2.glb`
+- `godot/assets/generated/actors/dz_v2_armor_vesper_lod1.glb`
+- `godot/assets/generated/actors/dz_v2_armor_vesper_lod2.glb`
+- `godot/assets/generated/actors/dz_v2_armor_wraith_lod1.glb`
+- `godot/assets/generated/actors/dz_v2_armor_wraith_lod2.glb`
+- `godot/assets/generated/actors/dz_vesper_v2.glb`
+- `godot/assets/generated/actors/dz_wraith_v2.glb`
 - `godot/scripts/Player.gd`
-- `godot/shaders/character_finish.gdshader`
-- `tools/art/validate_aaa_art.py`
-- `tools/textures/generate_character_textures.py`
-- `play/store/phone-screenshots/01-first-playable.png`
-- `play/store/phone-screenshots/02-midrun-pressure.png`
-- `play/store/phone-screenshots/03-boss-encounter.png`
-- `play/store/phone-screenshots/04-upgrade-choice.png`
 
 ### Project signals
 - `build.gradle`

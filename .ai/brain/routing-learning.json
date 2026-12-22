@@ -2,29 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "Keep run-end orb fixture local to test root",
-      "terms": [
-        "fixture",
-        "keep",
-        "local",
-        "orb",
-        "root",
-        "run-end",
-        "test"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/scripts/AssetLibrary.gd",
-        "godot/scripts/Main.gd",
-        "godot/tests/environment_identity_test.gd",
-        "godot/tests/first_playable_run_path_test.gd",
-        "godot/tests/run_end_combat_freeze_test.gd",
-        "tools/blender/build_industrial_kit.py",
-        "tools/blender/promote_kenney_space_kit.py"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "fix(ci,godot): stabilize runtime QA and Android smoke",
       "terms": [
         "android",
@@ -1425,6 +1402,29 @@
         "godot/scripts/Player.gd",
         "tools/textures/generate_character_textures.py"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(art): add animation tree blending, armor LODs and extra face targets",
+      "terms": [
+        "add",
+        "animation",
+        "armor",
+        "art",
+        "blending",
+        "extra",
+        "face",
+        "feat",
+        "lods",
+        "targets",
+        "tree"
+      ],
+      "tests": [],
+      "useful": [
+        "godot/scripts/Player.gd",
+        "tools/blender/build_v2_armor.py",
+        "tools/blender/generate_mpfb_character.py"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -2065,7 +2065,7 @@
       "godot/scripts/Main.gd": 40,
       "godot/scripts/MetaProgression.gd": 12,
       "godot/scripts/MilestoneCatalog.gd": 8,
-      "godot/scripts/Player.gd": 24,
+      "godot/scripts/Player.gd": 28,
       "godot/scripts/PostGrade.gd": 24,
       "godot/scripts/Projectile.gd": 16,
       "godot/scripts/SaveProfile.gd": 12,
@@ -2165,10 +2165,12 @@
     },
     "animation": {
       "godot/scripts/Enemy.gd": 4,
-      "godot/scripts/Player.gd": 4,
+      "godot/scripts/Player.gd": 8,
       "godot/tests/native_enemy_behavior_test.gd": 4,
       "godot/tests/player_damage_feedback_test.gd": 4,
-      "godot/tests/pressure_frame_render_test.gd": 4
+      "godot/tests/pressure_frame_render_test.gd": 4,
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/generate_mpfb_character.py": 4
     },
     "announce": {
       "core/src/main/java/com/deadlinezero/game/abilities/AbilitySynergyUnlockDetector.java": 4,
@@ -2213,16 +2215,16 @@
       "godot/scripts/LightingDirector.gd": 4,
       "godot/scripts/Locale.gd": 4,
       "godot/scripts/Main.gd": 12,
-      "godot/scripts/Player.gd": 8,
+      "godot/scripts/Player.gd": 12,
       "godot/scripts/Projectile.gd": 4,
       "godot/tests/weapon_presentation_test.gd": 4,
       "tools/audio/generate_deadline_zero_audio.py": 4,
       "tools/blender/animate_v2_character.py": 4,
       "tools/blender/build_enemy_armor.py": 8,
       "tools/blender/build_survivor_armor.py": 4,
-      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/build_v2_armor.py": 8,
       "tools/blender/build_v2_headgear.py": 4,
-      "tools/blender/generate_mpfb_character.py": 4,
+      "tools/blender/generate_mpfb_character.py": 8,
       "tools/textures/generate_character_textures.py": 4
     },
     "around": {
@@ -2243,7 +2245,7 @@
       "godot/scripts/AssetLibrary.gd": 20,
       "godot/scripts/Enemy.gd": 8,
       "godot/scripts/Main.gd": 4,
-      "godot/scripts/Player.gd": 12,
+      "godot/scripts/Player.gd": 16,
       "godot/scripts/SpatialHash.gd": 4,
       "godot/tests/attack_lane_gradient_test.gd": 4,
       "godot/tests/enemy_silhouette_identity_test.gd": 4,
@@ -2253,9 +2255,9 @@
       "tools/blender/animate_v2_character.py": 4,
       "tools/blender/build_enemy_armor.py": 8,
       "tools/blender/build_survivor_armor.py": 4,
-      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/build_v2_armor.py": 8,
       "tools/blender/build_v2_headgear.py": 8,
-      "tools/blender/generate_mpfb_character.py": 16,
+      "tools/blender/generate_mpfb_character.py": 20,
       "tools/sprites/audit_final_art_status.py": 4,
       "tools/textures/generate_character_textures.py": 8
     },
@@ -2486,7 +2488,10 @@
       "tools/blender/build_industrial_kit.py": 4
     },
     "blending": {
-      "core/src/main/java/com/deadlinezero/game/ui/UiRenderer.java": 4
+      "core/src/main/java/com/deadlinezero/game/ui/UiRenderer.java": 4,
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/generate_mpfb_character.py": 4
     },
     "blockers": {
       "tools/sprites/audit_final_art_status.py": 4
@@ -3706,13 +3711,20 @@
       "godot/tests/hud_readability_hierarchy_test.gd": 4,
       "tools/sprites/audit_final_art_status.py": 4
     },
+    "extra": {
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/generate_mpfb_character.py": 4
+    },
     "fabric": {
       "godot/scripts/AssetLibrary.gd": 4,
       "tools/blender/generate_mpfb_character.py": 4
     },
     "face": {
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/build_v2_armor.py": 4,
       "tools/blender/build_v2_headgear.py": 4,
-      "tools/blender/generate_mpfb_character.py": 4
+      "tools/blender/generate_mpfb_character.py": 8
     },
     "faces": {
       "tools/blender/build_v2_headgear.py": 4,
@@ -4847,6 +4859,11 @@
       "godot/scripts/Main.gd": 4,
       "godot/scripts/Projectile.gd": 4,
       "godot/tests/weapon_presentation_test.gd": 4
+    },
+    "lods": {
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/generate_mpfb_character.py": 4
     },
     "losing": {
       "godot/scripts/Enemy.gd": 4,
@@ -7022,6 +7039,11 @@
       "godot/tests/world_target_lock_test.gd": 4,
       "tools/blender/build_industrial_kit.py": 4
     },
+    "targets": {
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/generate_mpfb_character.py": 4
+    },
     "telegraph": {
       "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/WorldFxRenderer.java": 4
@@ -7179,6 +7201,11 @@
     },
     "treatment": {
       "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java": 4
+    },
+    "tree": {
+      "godot/scripts/Player.gd": 4,
+      "tools/blender/build_v2_armor.py": 4,
+      "tools/blender/generate_mpfb_character.py": 4
     },
     "true-radius": {
       "godot/scripts/ArcLinkFx.gd": 4,

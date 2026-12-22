@@ -35635,6 +35635,8 @@ var revive_charges := 0
 var last_damage_source := Vector3(0.0, -9999.0, 0.0)
 var authored_visual: Node3D
 var authored_anim: AnimationPlayer
+var anim_tree: AnimationTree
+var anim_playback: AnimationNodeStateMachinePlayback
 var current_anim := ""
 var shot_audio: AudioStreamPlayer3D
 var shot_audio_voices: Array[AudioStreamPlayer3D] = []
@@ -36434,6 +36436,7 @@ func _build_visual() -> void:
         authored_visual.scale = Vector3.ONE * 1.02
         add_child(authored_visual)
         authored_anim = DZAssetLibrary.animation_player(authored_visual)
+        _setup_animation_tree(authored_anim)
         _play_authored("Idle_Gun")
 
         for hidden_name in ["Knife", "WoodenBat_Saw"]:
@@ -37232,6 +37235,36 @@ func _update_authored_animation() -> void:
     var desired_rate := lerpf(0.70, 1.12, fraction)
     authored_anim.speed_scale = move_toward(authored_anim.speed_scale, desired_rate, 0.18)
 
+func _setup_animation_tree(anim_player: AnimationPlayer) -> void:
+    if anim_player == null:
+        return
+    var sm := AnimationNodeStateMachine.new()
+    var present := 0
+    for clip in ["Idle_Gun", "Run_Gun", "HitReact", "Death"]:
+        if not anim_player.has_animation(clip):
+            continue
+        var node := AnimationNodeAnimation.new()
+        node.animation = clip
+        sm.add_node(clip, node)
+        present += 1
+    if present < 2:
+        return
+    for pair in [["Idle_Gun", "Run_Gun"], ["Run_Gun", "Idle_Gun"],
+                 ["Idle_Gun", "HitReact"], ["Run_Gun", "HitReact"],
+                 ["HitReact", "Idle_Gun"], ["Idle_Gun", "Death"], ["Run_Gun", "Death"]]:
+        if anim_player.has_animation(pair[0]) and anim_player.has_animation(pair[1]):
+            var tr := AnimationNodeStateMachineTransition.new()
+            tr.xfade_time = 0.14
+            tr.switch_mode = AnimationNodeStateMachineTransition.SWITCH_MODE_IMMEDIATE
+            sm.add_transition(pair[0], pair[1], tr)
+    anim_tree = AnimationTree.new()
+    anim_tree.name = "AnimTree"
+    add_child(anim_tree)
+    anim_tree.anim_player = anim_tree.get_path_to(anim_player)
+    anim_tree.tree_root = sm
+    anim_tree.active = true
+    anim_playback = anim_tree.get("parameters/playback") as AnimationNodeStateMachinePlayback
+
 func _play_authored(name: String) -> void:
     if authored_anim == null or not authored_anim.has_animation(name):
         return
@@ -37240,6 +37273,9 @@ func _play_authored(name: String) -> void:
     if current_anim == name:
         return
     current_anim = name
+    if anim_playback != null and ["Idle_Gun", "Run_Gun", "HitReact", "Death"].has(name):
+        anim_playback.travel(name)
+        return
     authored_anim.play(name, 0.12)
 
 func _build_audio() -> void:
@@ -39689,6 +39725,8 @@ clips = len(meta.get("animations", []))
 materials = {m.get("name") for m in meta.get("materials", [])}
 ⋮----
 ap = GLB_DIR / f"dz_v2_{armor}_{hero}.glb"
+⋮----
+lp = GLB_DIR / f"dz_v2_armor_{hero}_{lod}.glb"
 ````
 
 ## File: tools/assets/acquire_polyhaven.py
@@ -42433,6 +42471,12 @@ objects = []
 m = []
 ⋮----
 tris = hs.tri_budget(objects)
+⋮----
+copies = []
+⋮----
+copy = src.copy()
+⋮----
+mod = copy.modifiers.new(name="LOD_Decimate", type="DECIMATE")
 ````
 
 ## File: tools/blender/build_v2_headgear.py
@@ -42852,6 +42896,8 @@ human = HumanService.create_human()
 targets_root = LocationService.get_mpfb_data("targets")
 ⋮----
 full = os.path.join(targets_root, target_path)
+⋮----
+extra_targets = {
 ⋮----
 rig = HumanService.add_builtin_rig(human, "game_engine")
 ⋮----

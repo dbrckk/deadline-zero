@@ -2971,6 +2971,12 @@ objects = []
 m = []
 ⋮----
 tris = hs.tri_budget(objects)
+⋮----
+copies = []
+⋮----
+copy = src.copy()
+⋮----
+mod = copy.modifiers.new(name="LOD_Decimate", type="DECIMATE")
 ```
 
 ## File: blender/build_v2_headgear.py
@@ -3390,6 +3396,8 @@ human = HumanService.create_human()
 targets_root = LocationService.get_mpfb_data("targets")
 ⋮----
 full = os.path.join(targets_root, target_path)
+⋮----
+extra_targets = {
 ⋮----
 rig = HumanService.add_builtin_rig(human, "game_engine")
 ⋮----
