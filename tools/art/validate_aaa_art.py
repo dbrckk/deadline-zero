@@ -24,6 +24,9 @@ for name in ["hero_skin_albedo", "hero_skin_normal", "hero_skin_orm",
         errors.append(f"{p.name}: size {im.size} != (2048, 2048)")
 
 for hero in ["rook", "vesper", "anvil", "wraith"]:
+    sp = TEXTURES / f"hero_skin_albedo_{hero}.png"
+    if not sp.exists() or Image.open(sp).size != (2048, 2048):
+        errors.append(f"missing/invalid {sp.name}")
     p = GLB_DIR / f"dz_{hero}_v2.glb"
     if not p.exists():
         errors.append(f"missing {p.name}")

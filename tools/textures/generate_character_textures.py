@@ -110,9 +110,38 @@ def build_armor(size: int = 2048) -> None:
     save_map("hero_armor_orm.png", orm)
 
 
+MPFB_SKIN_SOURCES = {
+    "rook": "young_caucasian_male/young_lightskinned_male_diffuse.png",
+    "vesper": "young_asian_female/young_lightskinned_female_diffuse3.png",
+    "anvil": "young_african_male/young_darkskinned_male_diffuse.png",
+    "wraith": "middleage_caucasian_female/middleage_lightskinned_female_diffuse.png",
+}
+MPFB_SKINS_ROOT = Path("/opt/data/.config/blender/4.5/extensions/.user/user_default/mpfb/data/skins")
+
+
+def build_mpfb_skin_maps(size: int = 2048) -> None:
+    """Use installed MakeHuman CC0 skin diffuse maps when available; otherwise
+    keep the procedural skin albedo as fallback."""
+    for hero, rel in MPFB_SKIN_SOURCES.items():
+        src = MPFB_SKINS_ROOT / rel
+        if not src.exists():
+            continue
+        im = Image.open(src).convert("RGB")
+        if im.size != (size, size):
+            im = im.resize((size, size), Image.LANCZOS)
+        # Keep a small warm grade so the pale MakeHuman diffuse sits in the
+        # dark containment palette without losing pore/detail contrast.
+        arr = np.asarray(im, dtype=np.float32) / 255.0
+        arr = np.clip(arr * np.array([0.90, 0.82, 0.78], dtype=np.float32), 0.0, 1.0)
+        save_map(f"hero_skin_albedo_{hero}.png", arr)
+        if hero == "rook":
+            save_map("hero_skin_albedo.png", arr)
+
+
 if __name__ == "__main__":
     build_skin()
     build_fabric()
     build_armor()
+    build_mpfb_skin_maps()
     files = sorted(p.name for p in OUT.glob("hero_*_*.png"))
     print(f"CHARACTER_TEXTURES_OK files={len(files)} names={','.join(files)}")
