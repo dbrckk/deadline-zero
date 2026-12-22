@@ -28,6 +28,8 @@ const SURVIVOR_ARMOR := {
     "anvil": "res://assets/generated/actors/dz_survivor_armor_anvil.glb",
     "wraith": "res://assets/generated/actors/dz_survivor_armor_wraith.glb"
 }
+const ENEMY_ARMOR_BASIC := "res://assets/generated/enemies/dz_enemy_armor_basic.glb"
+const ENEMY_ARMOR_CHUBBY := "res://assets/generated/enemies/dz_enemy_armor_chubby.glb"
 const ENEMY_SIGNATURES := {
     "enemy_runner_blades": "res://assets/generated/enemies/dz_enemy_runner_blades.glb",
     "enemy_brute_shoulders": "res://assets/generated/enemies/dz_enemy_brute_shoulders.glb",
@@ -907,6 +909,46 @@ static func enemy_signature(key: String) -> Node3D:
                 mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     return root
 
+
+static func enemy_armor(kind: String) -> Node3D:
+    var path := ENEMY_ARMOR_CHUBBY if kind in ["brute", "elite", "boss"] else ENEMY_ARMOR_BASIC
+    var root := _production_asset(path)
+    if root != null:
+        for node in root.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            if mesh != null:
+                mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    return root
+
+static func bind_bone_extras(armor_root: Node3D, visual: Node3D) -> void:
+    if armor_root == null or visual == null:
+        return
+    var skel := visual.find_child("Skeleton3D", true, false) as Skeleton3D
+    if skel == null:
+        return
+    var meshes: Array = armor_root.find_children("*", "MeshInstance3D", true, false)
+    for raw in meshes:
+        var mesh := raw as MeshInstance3D
+        if mesh == null:
+            continue
+        var extras = mesh.get_meta("extras", {})
+        if not (extras is Dictionary):
+            continue
+        var bone_name := String((extras as Dictionary).get("dz_bone", ""))
+        if bone_name.is_empty():
+            continue
+        var bone_idx := skel.find_bone(bone_name)
+        if bone_idx < 0:
+            continue
+        var rest_in_skeleton := skel.global_transform.affine_inverse() * mesh.global_transform
+        var attachment := BoneAttachment3D.new()
+        attachment.name = "ArmorBone_%s_%s" % [bone_name.replace(".", "_"), mesh.name]
+        skel.add_child(attachment)
+        attachment.bone_idx = bone_idx
+        attachment.bone_name = bone_name
+        mesh.get_parent().remove_child(mesh)
+        attachment.add_child(mesh)
+        mesh.transform = skel.get_bone_global_rest(bone_idx).affine_inverse() * rest_in_skeleton
 
 static func survivor_armor(hero_id: String) -> Node3D:
     var path := String(SURVIVOR_ARMOR.get(hero_id, SURVIVOR_ARMOR["rook"]))

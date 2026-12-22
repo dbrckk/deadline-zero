@@ -980,6 +980,7 @@ func _mount_survivor_armor() -> void:
         return
     armor.name = "SurvivorArmor"
     authored_visual.add_child(armor)
+    DZAssetLibrary.bind_bone_extras(armor, authored_visual)
     for node in armor.find_children("*", "MeshInstance3D", true, false):
         var mesh := node as MeshInstance3D
         if mesh == null or mesh.mesh == null:

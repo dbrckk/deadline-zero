@@ -1192,6 +1192,7 @@ func _build_visual() -> void:
         authored_anim = DZAssetLibrary.animation_player(authored_visual)
         _play_authored("Run_Arms" if kind == "runner" else "Walk")
         _add_archetype_signature()
+        _mount_enemy_armor()
         return
 
     var root := Node3D.new()
@@ -1260,6 +1261,44 @@ func _play_cue(key: String, volume_db := -4.0) -> void:
     add_child(voice)
     voice.finished.connect(voice.queue_free)
     voice.play()
+
+func _mount_enemy_armor() -> void:
+    if authored_visual == null:
+        return
+    var armor := DZAssetLibrary.enemy_armor(kind)
+    if armor == null:
+        return
+    armor.name = "EnemyArmor"
+    authored_visual.add_child(armor)
+    var accent := Color(0.82, 0.18, 0.10)
+    match kind:
+        "runner":
+            accent = Color(0.58, 1.0, 0.18)
+        "brute":
+            accent = Color(1.0, 0.28, 0.10)
+        "charger":
+            accent = Color(1.0, 0.32, 0.08)
+        "harrier":
+            accent = Color(0.12, 0.82, 1.0)
+        "elite":
+            accent = Color(0.72, 0.30, 1.0)
+        "regenerator":
+            accent = Color(0.18, 1.0, 0.48)
+        "boss":
+            accent = _boss_accent_color()
+    var armor_material := DZAssetLibrary.production_material("signature_metal")
+    for raw in armor.find_children("*", "MeshInstance3D", true, false):
+        var mesh := raw as MeshInstance3D
+        if mesh == null or mesh.mesh == null:
+            continue
+        for surf in range(mesh.mesh.get_surface_count()):
+            var src := mesh.mesh.surface_get_material(surf) as BaseMaterial3D
+            var source_name := String(src.resource_name).to_lower() if src != null else ""
+            if source_name.contains("glow"):
+                mesh.set_surface_override_material(surf, _signature_material(accent, 1.65))
+            elif source_name.contains("enemy_armor"):
+                mesh.set_surface_override_material(surf, armor_material)
+    DZAssetLibrary.bind_bone_extras(armor, authored_visual)
 
 func _add_archetype_signature() -> void:
     if authored_visual == null:
