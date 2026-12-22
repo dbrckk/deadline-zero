@@ -1119,6 +1119,14 @@ func _finish_run(won: bool) -> void:
         if won and bool(payout.get("threat_unlocked_new", false)):
             var next_threat := DZThreatTierCatalog.tier(int(payout.get("threat_unlocked", 0)))
             extra_unlock_line = "THREAT TIER UNLOCKED  //  %s" % String(next_threat.get("title", ""))
+        var unlocked_milestones: Array = payout.get("milestones_unlocked", [])
+        if not unlocked_milestones.is_empty():
+            var milestone_titles: Array = []
+            for milestone_entry in unlocked_milestones:
+                if milestone_entry is Dictionary:
+                    milestone_titles.append(String((milestone_entry as Dictionary).get("title", "")))
+            var milestone_line := "CAREER MILESTONE  //  %s" % " · ".join(milestone_titles)
+            extra_unlock_line = milestone_line if extra_unlock_line.is_empty() else extra_unlock_line + "\n" + milestone_line
         stored["tutorial_seen"] = true
         tutorial_seen = true
         stored["last_seen_unix"] = int(Time.get_unix_time_from_system())

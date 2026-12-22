@@ -57,6 +57,14 @@ func _ready() -> void:
     _build_settings_overlay()
     _apply_camp_audio_settings()
     _start_camp_audio()
+    var ready_milestones: Dictionary = DZMilestoneCatalog.claim_eligible(profile)
+    if not (ready_milestones.get("unlocked", []) as Array).is_empty():
+        var ready_titles: Array = []
+        for entry in (ready_milestones.get("unlocked", []) as Array):
+            if entry is Dictionary:
+                ready_titles.append(String((entry as Dictionary).get("title", "")))
+        status_message = "MILESTONE UNLOCKED // %s  (+%d SCRAP)" % [" · ".join(ready_titles), int(ready_milestones.get("scrap", 0))]
+        DZSaveProfile.save_profile(profile)
     _refresh()
 
 func _ensure_home_audio_buses() -> void:
@@ -155,7 +163,7 @@ func _build() -> void:
     column.add_child(tabs)
 
     var tab_group := ButtonGroup.new()
-    for entry in [["stages", "STAGES"], ["heroes", "SURVIVORS"], ["weapons", "WEAPONS"], ["codex", "CODEX"], ["workshop", "WORKSHOP"]]:
+    for entry in [["stages", "STAGES"], ["heroes", "SURVIVORS"], ["weapons", "WEAPONS"], ["codex", "CODEX"], ["workshop", "WORKSHOP"], ["medals", "MEDALS"]]:
         var tab_id := String(entry[0])
         var tab := Button.new()
         tab.name = "Tab_%s" % tab_id
@@ -268,6 +276,8 @@ func _refresh_cards() -> void:
             _build_codex_cards()
         "workshop":
             _build_workshop_cards()
+        "medals":
+            _build_milestone_cards()
 
 func _build_stage_cards() -> void:
     var ordered: Array = DZStageCatalog.ordered_ids()
@@ -554,7 +564,7 @@ func _make_codex_card(title_text: String, detail_text: String, accent: Color) ->
 func _refresh_controls() -> void:
     scrap_label.text = "SCRAP %d" % int(profile.get("scrap", 0))
     stats_label.text = _camp_stats_text()
-    briefing_panel.visible = not (active_tab in ["codex", "workshop"])
+    briefing_panel.visible = not (active_tab in ["codex", "workshop", "medals"])
     _refresh_briefing()
     status_label.text = status_message
     status_label.add_theme_color_override(
@@ -577,6 +587,69 @@ func _refresh_controls() -> void:
     else:
         upgrade_button.text = "UPGRADE  ·  %d SCRAP" % DZMetaProgression.upgrade_cost(level)
         upgrade_button.disabled = false
+
+func _build_milestone_cards() -> void:
+    var heading := VBoxContainer.new()
+    heading.add_theme_constant_override("separation", 2)
+    var title := Label.new()
+    title.text = "CAREER MILESTONES"
+    title.add_theme_font_size_override("font_size", 22)
+    title.add_theme_color_override("font_color", Color(1.0, 0.80, 0.42))
+    heading.add_child(title)
+    var subtitle := Label.new()
+    subtitle.text = "PERMANENT ACCOMPLISHMENTS // REWARDS GRANTED AUTOMATICALLY"
+    subtitle.add_theme_font_size_override("font_size", 12)
+    subtitle.add_theme_color_override("font_color", Color(0.62, 0.74, 0.82))
+    heading.add_child(subtitle)
+    card_list.add_child(heading)
+    var owned: Array = DZMilestoneCatalog.sanitize(profile.get("milestones", []))
+    for raw in DZMilestoneCatalog.MILESTONES:
+        var item := raw as Dictionary
+        var id := String(item["id"])
+        var unlocked := owned.has(id)
+        var accent := Color(1.0, 0.78, 0.34) if unlocked else Color(0.38, 0.48, 0.56)
+        var panel := PanelContainer.new()
+        panel.name = "MilestoneCard_%s" % id
+        panel.custom_minimum_size = Vector2(0, 72)
+        panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        panel.add_theme_stylebox_override("panel", _style_box(
+            Color(0.045, 0.038, 0.024, 0.96) if unlocked else Color(0.024, 0.034, 0.044, 0.94),
+            Color(accent.r, accent.g, accent.b, 0.68 if unlocked else 0.34), 1, 10
+        ))
+        var row := HBoxContainer.new()
+        row.add_theme_constant_override("separation", 10)
+        var status := Label.new()
+        status.text = "SECURED" if unlocked else "LOCKED"
+        status.custom_minimum_size = Vector2(86, 0)
+        status.add_theme_font_size_override("font_size", 12)
+        status.add_theme_color_override("font_color", accent)
+        row.add_child(status)
+        var text := Label.new()
+        text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        text.text = "%s  //  %s" % [String(item["title"]), String(item["detail"])]
+        text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        text.add_theme_font_size_override("font_size", 14)
+        text.add_theme_color_override("font_color", Color(0.92, 0.95, 0.98) if unlocked else Color(0.68, 0.78, 0.86))
+        row.add_child(text)
+        var reward := Label.new()
+        reward.text = "+%d" % int(item["reward"])
+        reward.custom_minimum_size = Vector2(48, 0)
+        reward.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+        reward.add_theme_font_size_override("font_size", 13)
+        reward.add_theme_color_override("font_color", accent)
+        row.add_child(reward)
+        panel.add_child(row)
+        card_list.add_child(panel)
+
+func _claim_milestones_and_save() -> bool:
+    var result: Dictionary = DZMilestoneCatalog.claim_eligible(profile)
+    if not (result.get("unlocked", []) as Array).is_empty():
+        var titles: Array = []
+        for entry in (result.get("unlocked", []) as Array):
+            if entry is Dictionary:
+                titles.append(String((entry as Dictionary).get("title", "")))
+        status_message = "MILESTONE UNLOCKED // %s  (+%d SCRAP)" % [" · ".join(titles), int(result.get("scrap", 0))]
+    return DZSaveProfile.save_profile(profile)
 
 func _refresh_threat_controls() -> void:
     if threat_button == null:
@@ -985,7 +1058,7 @@ func _play_camp_click() -> void:
     camp_ui_player.play()
 
 func _select_tab(tab_id: String) -> void:
-    if not ["stages", "heroes", "weapons", "codex", "workshop"].has(tab_id):
+    if not ["stages", "heroes", "weapons", "codex", "workshop", "medals"].has(tab_id):
         return
     _play_camp_click()
     active_tab = tab_id
@@ -1026,8 +1099,10 @@ func _choose_loadout(kind: String, item_id: String) -> void:
         status_message = "NOT ENOUGH SCRAP"
         _refresh()
         return
-    if not DZSaveProfile.save_profile(profile):
+    if not _claim_milestones_and_save():
         status_message = "SAVE FAILED"
+    elif status_message.begins_with("MILESTONE"):
+        pass
     else:
         status_message = ""
     _refresh()
@@ -1047,8 +1122,10 @@ func _upgrade_selected() -> void:
         status_message = "NOT ENOUGH SCRAP"
         _refresh()
         return
-    if not DZSaveProfile.save_profile(profile):
+    if not _claim_milestones_and_save():
         status_message = "SAVE FAILED"
+    elif status_message.begins_with("MILESTONE"):
+        pass
     else:
         status_message = ""
     _refresh()
@@ -1065,9 +1142,9 @@ func _buy_workshop(id: String) -> void:
         status_message = "NOT ENOUGH SCRAP"
         _refresh()
         return
-    if not DZSaveProfile.save_profile(profile):
+    if not _claim_milestones_and_save():
         status_message = "SAVE FAILED"
-    else:
+    elif not status_message.begins_with("MILESTONE"):
         status_message = "WORKSHOP UPGRADED // %s" % String(DZWorkshopCatalog.entry(id).get("title", id))
     _refresh()
 

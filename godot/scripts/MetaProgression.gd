@@ -78,6 +78,10 @@ static func grant_run(profile: Dictionary, stage_id: String, won: bool, run_stat
             unlocked_map[stage_id] = threat_unlocked
             profile["threat_unlocked"] = unlocked_map
 
+    var milestone_result: Dictionary = DZMilestoneCatalog.claim_eligible(profile)
+    var milestone_scrap := int(milestone_result.get("scrap", 0))
+    scrap += milestone_scrap
+
     return {
         "scrap": scrap,
         "first_clear": first_clear,
@@ -88,7 +92,9 @@ static func grant_run(profile: Dictionary, stage_id: String, won: bool, run_stat
         "daily_reward": int(daily.get("scrap", 0)),
         "threat_reward_mult": float(threat_data["reward_mult"]),
         "threat_unlocked": threat_unlocked,
-        "threat_unlocked_new": threat_unlocked > previous_threat_unlocked
+        "threat_unlocked_new": threat_unlocked > previous_threat_unlocked,
+        "milestones_unlocked": (milestone_result.get("unlocked", []) as Array).duplicate(true),
+        "milestone_reward": milestone_scrap
     }
 
 static func unlock_or_select(profile: Dictionary, kind: String, id: String) -> bool:

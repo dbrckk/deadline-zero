@@ -38,4 +38,4 @@ Build for the horde. Adapt under pressure. Survive the deadline.
 - Keep screenshots representative of the exact shipping gameplay.
 - Do not reuse legacy libGDX feature counts after the Godot migration.
 
-Clear sectors on Standard, Veteran and Nightmare threat tiers for harder enemies and richer scrap rewards.
+Clear sectors on Standard, Veteran and Nightmare threat tiers for harder enemies and richer scrap rewards. Seven career milestones award one-time scrap bonuses for clearing sectors, mastering heroes and weapons, earning S ranks and upgrading the workshop.

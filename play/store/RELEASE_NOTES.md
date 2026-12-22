@@ -10,3 +10,4 @@ Initial Google Play closed-test release.
 - Camp progression: unlock and level survivors and weapons, field workshop, local JSON saves, per-sector best runs and ranks.
 - Portrait touch controls, dash, auto-aim, boss telegraphs, directional damage feedback and haptics.
 - Threat tiers per sector: unlock Veteran and Nightmare by clearing lower tiers; enemy durability and scrap rewards scale together.
+- Career milestones: a MEDALS camp tab tracks seven permanent accomplishments (sector clears, hero/weapon mastery, S rank, workshop rank) with automatic one-time scrap rewards.

@@ -21,6 +21,7 @@ static func defaults() -> Dictionary:
         "daily_contract": DZDailyContract.defaults(),
         "threat_unlocked": {},
         "selected_threat": 0,
+        "milestones": [],
         "tutorial_seen": false,
         "last_seen_unix": 0
     }
@@ -84,6 +85,7 @@ static func sanitize(raw: Dictionary) -> Dictionary:
     out["daily_contract"] = DZDailyContract.sanitize_state(raw.get("daily_contract", {}))
     out["threat_unlocked"] = DZThreatTierCatalog.sanitize_unlocked(raw.get("threat_unlocked", {}))
     out["selected_threat"] = clampi(int(raw.get("selected_threat", 0)), 0, DZThreatTierCatalog.max_index())
+    out["milestones"] = DZMilestoneCatalog.sanitize(raw.get("milestones", []))
     out["tutorial_seen"] = bool(raw.get("tutorial_seen", false))
 
     out["last_seen_unix"] = maxi(0, int(raw.get("last_seen_unix", 0)))
