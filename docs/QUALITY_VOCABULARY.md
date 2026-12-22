@@ -247,3 +247,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Field Cache : jusqu'à 3 caisses authored (`DZFieldCache`, GLB `industrial_crate`) apparaissent avant le boss (première à 14 s puis toutes les 30 s, durée 24 s) ; collecte à 1,35 m : +16 % PV max, invulnérabilité 0,35 s, overdrive 7,5 s (`kill_chain` ≥ 5), ImpactFx cyan, bannière `SUPPLY DROP // FIELD CACHE`, cues `medkit` + `chain` ; gelées par `_freeze_combat`.
 
 - [x] Interface française (noyau) : `DZLocale` + réglage `language` (`en`/`fr`) dans `DZGameSettings`, bouton `LANGUAGE` dans les réglages du camp avec rechargement immédiat ; traduction des onglets, boutons, briefings, HUD, pause, résultat, panneau d'amélioration et contrôles de confort ; le contenu catalogue (noms de secteurs/armes/améliorations) reste majoritairement anglais dans cette passe.
+
+- [x] Mode daltonien : réglage `colorblind_safe` (camp + pause, persisté dans `DZGameSettings`), bascule les teintes de dégâts/PV critiques/phase de boss/arc directionnel du rouge-vert vers ambre/bleu à fort contraste ; le HUD et `PostGrade`/`post_grade.gdshader` reçoivent l'état au chargement du run.

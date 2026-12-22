@@ -5,6 +5,7 @@ var rect: ColorRect
 var material: ShaderMaterial
 var _clock := 0.0
 var _damage_flash := 0.0
+var _colorblind_safe := false
 var _low_health := 0.0
 var reduced_flashes := false
 
@@ -34,12 +35,18 @@ func configure(theme: Dictionary) -> void:
     material.set_shader_parameter("weather_speed", float(theme.get("weather_speed", 0.5)))
     material.set_shader_parameter("weather_color", theme.get("motes_color", Color(0.62, 0.78, 0.88, 0.22)))
     material.set_shader_parameter("boss_pressure", 0.0)
+    material.set_shader_parameter("colorblind_safe", 1.0 if _colorblind_safe else 0.0)
 
 func set_reduced_flashes(enabled: bool) -> void:
     reduced_flashes = enabled
     if material != null:
         material.set_shader_parameter("aberration", 0.0 if enabled else 0.35)
         material.set_shader_parameter("low_health_pulse", 0.0 if enabled else 1.0)
+
+func set_colorblind_safe(enabled: bool) -> void:
+    _colorblind_safe = enabled
+    if material != null:
+        material.set_shader_parameter("colorblind_safe", 1.0 if _colorblind_safe else 0.0)
 
 func set_boss_pressure(phase: int) -> void:
     if material == null:

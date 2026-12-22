@@ -87,6 +87,7 @@ var evolution_toast_title: Label
 var evolution_toast_detail: Label
 var evolution_toast_tween: Tween
 var tutorial_hint_tween: Tween
+var colorblind_safe := false
 var touch_stick_root: Control
 var touch_stick_knob: Control
 var onboarding_panel: PanelContainer
@@ -322,6 +323,13 @@ func hide_onboarding_hint() -> void:
         tutorial_hint_tween.kill()
     if onboarding_panel != null:
         onboarding_panel.visible = false
+
+func set_colorblind_safe(enabled: bool) -> void:
+    colorblind_safe = enabled
+    if damage_direction_arc != null:
+        damage_direction_arc.set_colorblind_safe(enabled)
+    if low_health_label != null:
+        low_health_label.add_theme_color_override("font_color", Color(0.55, 0.86, 1.0) if enabled else Color(1.0, 0.48, 0.36))
 
 func set_reduced_flashes(enabled: bool) -> void:
     reduced_flashes = enabled

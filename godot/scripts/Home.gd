@@ -1009,7 +1009,8 @@ func _build_settings_overlay() -> void:
 
     for spec in [
         ["haptics_enabled", "HAPTICS"], ["reduced_flashes", "REDUCED FLASHES"],
-        ["camera_shake_enabled", "CAMERA SHAKE"], ["hit_stop_enabled", "HIT STOP"]
+        ["camera_shake_enabled", "CAMERA SHAKE"], ["hit_stop_enabled", "HIT STOP"],
+        ["colorblind_safe", "COLORBLIND MODE"]
     ]:
         var key := String(spec[0])
         var toggle := CheckButton.new()

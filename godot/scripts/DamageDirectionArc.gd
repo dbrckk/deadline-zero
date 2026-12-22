@@ -4,6 +4,7 @@ extends Control
 var _direction := Vector2.DOWN
 var _strength := 0.0
 var _reduced := false
+var colorblind_safe := false
 
 func _ready() -> void:
     mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -17,6 +18,10 @@ func flash(direction: Vector2, reduced: bool = false) -> void:
     _reduced = reduced
     _strength = 1.0
     visible = true
+    queue_redraw()
+
+func set_colorblind_safe(enabled: bool) -> void:
+    colorblind_safe = enabled
     queue_redraw()
 
 func clear() -> void:
@@ -50,5 +55,7 @@ func _draw() -> void:
     var width := 8.0 if _reduced else 16.0
     var span := 0.36 if _reduced else 0.42
     draw_arc(center, radius, angle - span, angle + span, 28, Color(0.02, 0.01, 0.01, 0.62 * alpha), width + 12.0, true)
-    draw_arc(center, radius, angle - span, angle + span, 28, Color(1.0, 0.14, 0.06, alpha), width, true)
-    draw_arc(center, radius, angle - span * 0.72, angle + span * 0.72, 24, Color(1.0, 0.80, 0.58, alpha * 0.92), maxf(3.0, width * 0.30), true)
+    var arc_color := Color(1.0, 0.62, 0.08, alpha) if colorblind_safe else Color(1.0, 0.14, 0.06, alpha)
+    var core_color := Color(0.72, 0.92, 1.0, alpha * 0.92) if colorblind_safe else Color(1.0, 0.80, 0.58, alpha * 0.92)
+    draw_arc(center, radius, angle - span, angle + span, 28, arc_color, width, true)
+    draw_arc(center, radius, angle - span * 0.72, angle + span * 0.72, 24, core_color, maxf(3.0, width * 0.30), true)

@@ -14,6 +14,7 @@ uniform float weather_intensity = 0.30;
 uniform float weather_speed = 0.5;
 uniform vec3 weather_color = vec3(0.62, 0.78, 0.88);
 uniform float boss_pressure = 0.0;
+uniform float colorblind_safe = 0.0;
 
 float hash13(vec3 p) {
     p = fract(p * 0.1031); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z);
@@ -58,10 +59,12 @@ void fragment() {
     col *= vig;
     col = mix(vec3(luma), col, 1.0 - pressure * 0.12);
     col += vec3(0.55, 0.08, 0.04) * smoothstep(0.65, 1.6, edge) * pressure * 0.16;
-    col = mix(col, vec3(0.85, 0.08, 0.04), clamp(damage_flash * smoothstep(0.15, 1.3, edge), 0.0, 0.55));
+    vec3 damage_tint = mix(vec3(0.85, 0.08, 0.04), vec3(1.0, 0.58, 0.08), colorblind_safe);
+    col = mix(col, damage_tint, clamp(damage_flash * smoothstep(0.15, 1.3, edge), 0.0, 0.55));
     float critical_pulse = mix(1.0, 0.72 + 0.28 * sin(TIME * 4.6), low_health_pulse);
     float critical_mask = smoothstep(0.55, 1.55, edge) * low_health * critical_pulse;
-    col = mix(col, vec3(0.78, 0.055, 0.025), clamp(critical_mask * 0.34, 0.0, 0.42));
+    vec3 critical_tint = mix(vec3(0.78, 0.055, 0.025), vec3(0.10, 0.55, 1.0), colorblind_safe);
+    col = mix(col, critical_tint, clamp(critical_mask * 0.34, 0.0, 0.42));
     float weather = 0.0;
     if (weather_mode > 2.5) {
         weather = weather_rain(uv, TIME * weather_speed);
@@ -79,6 +82,8 @@ void fragment() {
     float boss_edge = smoothstep(0.55, 1.55, edge);
     float boss_pulse = mix(1.0, 0.62 + 0.38 * sin(TIME * (3.2 + boss_pressure * 1.3)), low_health_pulse);
     vec3 boss_tint = mix(vec3(1.0, 0.32, 0.10), vec3(1.0, 0.08, 0.16), clamp(boss_pressure - 1.0, 0.0, 1.0));
+    vec3 boss_tint_cb = mix(vec3(1.0, 0.64, 0.10), vec3(0.28, 0.64, 1.0), clamp(boss_pressure - 1.0, 0.0, 1.0));
+    boss_tint = mix(boss_tint, boss_tint_cb, colorblind_safe);
     col = mix(col, boss_tint, clamp(boss_edge * clamp(boss_pressure, 0.0, 2.0) * 0.075 * boss_pulse, 0.0, 0.18));
     float g = hash13(vec3(FRAGCOORD.xy, floor((TIME + time_offset) * 24.0))) - 0.5;
     col += g * grain_strength * (1.0 - luma * 0.55);
