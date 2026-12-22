@@ -50,16 +50,22 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T00:52:59Z
+Generated: 2026-12-22T01:06:31Z
 
 ### Git
 - Branch: `main`
-- Head: `7a514aa13095`
-- Commit date: 2026-12-22T00:52:36Z
-- Commit: docs(store): record career milestones runtime approval
-- Tracked files: 1313
+- Head: `7aab23a892ea`
+- Commit date: 2026-12-22T01:06:10Z
+- Commit: feat(run): add authored field cache supply drops with overdrive boost
+- Tracked files: 1314
 
 ### Recently changed files
+- `docs/QUALITY_VOCABULARY.md`
+- `godot/README.md`
+- `godot/scripts/FieldCache.gd`
+- `godot/scripts/Main.gd`
+- `play/store/LISTING.md`
+- `play/store/RELEASE_NOTES.md`
 - `play/store/RELEASE_READINESS.md`
 - `play/store/VISUAL_APPROVAL.md`
 - `play/store/phone-screenshots/01-first-playable.png`
@@ -67,14 +73,10 @@ Generated: 2026-12-22T00:52:59Z
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `docs/QUALITY_VOCABULARY.md`
 - `godot/scripts/Home.gd`
-- `godot/scripts/Main.gd`
 - `godot/scripts/MetaProgression.gd`
 - `godot/scripts/MilestoneCatalog.gd`
 - `godot/scripts/SaveProfile.gd`
-- `play/store/LISTING.md`
-- `play/store/RELEASE_NOTES.md`
 
 ### Project signals
 - `build.gradle`

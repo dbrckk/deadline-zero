@@ -2,25 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "Test received-damage camera feedback integration",
-      "terms": [
-        "camera",
-        "feedback",
-        "integration",
-        "received-damage",
-        "test"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/scripts/CombatFeel.gd",
-        "godot/scripts/Hud.gd",
-        "godot/scripts/Main.gd",
-        "godot/tests/combat_feel_test.gd",
-        "godot/tests/first_playable_run_path_test.gd"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "Test freed pressure-target cleanup",
       "terms": [
         "cleanup",
@@ -1319,6 +1300,27 @@
         "godot/scripts/MilestoneCatalog.gd",
         "godot/scripts/SaveProfile.gd"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(run): add authored field cache supply drops with overdrive boost",
+      "terms": [
+        "add",
+        "authored",
+        "boost",
+        "cache",
+        "drops",
+        "feat",
+        "field",
+        "overdrive",
+        "run",
+        "supply"
+      ],
+      "tests": [],
+      "useful": [
+        "godot/scripts/FieldCache.gd",
+        "godot/scripts/Main.gd"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -1898,6 +1900,7 @@
       "godot/scripts/CombatFeel.gd": 4,
       "godot/scripts/DailyContract.gd": 4,
       "godot/scripts/Enemy.gd": 12,
+      "godot/scripts/FieldCache.gd": 4,
       "godot/scripts/Home.gd": 12,
       "godot/scripts/Hud.gd": 20,
       "godot/scripts/ImpactFx.gd": 4,
@@ -1918,7 +1921,6 @@
       "godot/tests/authored_audio_asset_test.gd": 4,
       "godot/tests/boss_encounter_render_test.gd": 4,
       "godot/tests/boss_reveal_camera_test.gd": 4,
-      "godot/tests/burn_status_fx_test.gd": 4,
       "godot/tests/combat_audio_feedback_test.gd": 8,
       "godot/tests/elemental_protocols_render_test.gd": 8,
       "godot/tests/environment_identity_test.gd": 16,
@@ -2152,7 +2154,8 @@
       "godot/scripts/AssetLibrary.gd": 28,
       "godot/scripts/CombatGroundMark.gd": 4,
       "godot/scripts/Enemy.gd": 8,
-      "godot/scripts/Main.gd": 20,
+      "godot/scripts/FieldCache.gd": 4,
+      "godot/scripts/Main.gd": 24,
       "godot/scripts/Player.gd": 4,
       "godot/tests/android_play_export_contract_test.gd": 4,
       "godot/tests/authored_gait_sync_test.gd": 4,
@@ -2291,6 +2294,10 @@
       "godot/scripts/Enemy.gd": 4,
       "godot/tests/attack_facing_lock_test.gd": 4,
       "godot/tests/multihit_silhouette_stability_test.gd": 4
+    },
+    "boost": {
+      "godot/scripts/FieldCache.gd": 4,
+      "godot/scripts/Main.gd": 4
     },
     "boss": {
       "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java": 8,
@@ -2461,6 +2468,8 @@
     },
     "cache": {
       "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/FieldCache.gd": 4,
+      "godot/scripts/Main.gd": 4,
       "godot/scripts/RunDirector.gd": 4,
       "godot/scripts/SpatialHash.gd": 4,
       "godot/tests/run_director_escalation_test.gd": 4,
@@ -3105,7 +3114,9 @@
     },
     "drops": {
       "core/src/main/java/com/deadlinezero/game/screen/RunResultScreen.java": 4,
-      "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java": 4
+      "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java": 4,
+      "godot/scripts/FieldCache.gd": 4,
+      "godot/scripts/Main.gd": 4
     },
     "dynamic": {
       "godot/scripts/Enemy.gd": 4,
@@ -3348,10 +3359,11 @@
       "godot/scripts/CombatGroundMark.gd": 4,
       "godot/scripts/DailyContract.gd": 4,
       "godot/scripts/Enemy.gd": 36,
+      "godot/scripts/FieldCache.gd": 4,
       "godot/scripts/Home.gd": 12,
       "godot/scripts/Hud.gd": 16,
       "godot/scripts/InfernoBlastFx.gd": 8,
-      "godot/scripts/Main.gd": 32,
+      "godot/scripts/Main.gd": 36,
       "godot/scripts/MetaProgression.gd": 12,
       "godot/scripts/MilestoneCatalog.gd": 4,
       "godot/scripts/Player.gd": 24,
@@ -3414,6 +3426,10 @@
       "godot/tests/weapon_presentation_test.gd": 4,
       "godot/tests/weapon_protocol_behavior_test.gd": 4,
       "tools/blender/build_industrial_kit.py": 4
+    },
+    "field": {
+      "godot/scripts/FieldCache.gd": 4,
+      "godot/scripts/Main.gd": 4
     },
     "filled": {
       "godot/scripts/Enemy.gd": 4
@@ -4713,6 +4729,10 @@
       "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/ActorMaterialProfileTest.java": 4
     },
+    "overdrive": {
+      "godot/scripts/FieldCache.gd": 4,
+      "godot/scripts/Main.gd": 4
+    },
     "overlay": {
       "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java": 4,
       "godot/scripts/Main.gd": 4,
@@ -5602,7 +5622,9 @@
     "run": {
       "core/src/main/java/com/deadlinezero/game/screen/RunResultScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java": 4,
+      "godot/scripts/FieldCache.gd": 4,
       "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
       "godot/tests/game_over_render_test.gd": 4,
       "godot/tests/mobile_orientation_test.gd": 4,
       "godot/tests/run_end_ux_test.gd": 4
@@ -6100,6 +6122,10 @@
       "godot/scripts/Hud.gd": 4,
       "godot/scripts/Main.gd": 4,
       "godot/tests/run_end_ux_test.gd": 4
+    },
+    "supply": {
+      "godot/scripts/FieldCache.gd": 4,
+      "godot/scripts/Main.gd": 4
     },
     "survivor": {
       "core/src/main/java/com/deadlinezero/game/screen/SurvivorScreen.java": 4,

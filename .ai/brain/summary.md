@@ -1,20 +1,20 @@
 # Repo Brain
 
 - Index mode: incremental
-- Files indexed: 599
-- Files reparsed this run: 0
-- Symbols: 3470
+- Files indexed: 600
+- Files reparsed this run: 2
+- Symbols: 3477
 - Internal import edges: 828
-- Impacted files: 0
+- Impacted files: 2
 - Selected tests: 0
 
 ## Languages
 - java: 422 files
-- gdscript: 113 files
+- gdscript: 114 files
 - python: 64 files
 
 ## Highest-density symbol files
-- godot/scripts/Main.gd: 88 symbols
+- godot/scripts/Main.gd: 91 symbols
 - core/src/main/java/com/deadlinezero/game/progression/Upgrade.java: 75 symbols
 - godot/scripts/Player.gd: 70 symbols
 - godot/scripts/Enemy.gd: 69 symbols

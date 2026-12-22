@@ -1308,6 +1308,7 @@
         "godot/scripts/CombatGroundMark.gd",
         "godot/scripts/Enemy.gd",
         "godot/scripts/EnemyProjectile.gd",
+        "godot/scripts/FieldCache.gd",
         "godot/scripts/GameSettings.gd",
         "godot/scripts/Hud.gd",
         "godot/scripts/LightingDirector.gd",
@@ -1330,7 +1331,7 @@
       ],
       "dependents": [],
       "in_degree": 0,
-      "out_degree": 38,
+      "out_degree": 39,
       "path": "godot/scripts/Main.gd"
     },
     {
@@ -2026,6 +2027,39 @@
     },
     {
       "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/ai/BossIdentity.java",
+        "core/src/main/java/com/deadlinezero/game/ai/EnemyState.java",
+        "core/src/main/java/com/deadlinezero/game/entities/Enemy.java",
+        "core/src/main/java/com/deadlinezero/game/entities/Player.java",
+        "core/src/main/java/com/deadlinezero/game/meta/RunLoadoutContext.java",
+        "core/src/main/java/com/deadlinezero/game/meta/RunStageContext.java",
+        "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
+        "core/src/main/java/com/deadlinezero/game/visual/ActorMaterialProfile.java",
+        "core/src/main/java/com/deadlinezero/game/visual/AnimationProfileCatalog.java",
+        "core/src/main/java/com/deadlinezero/game/visual/ArtProfileCatalog.java",
+        "core/src/main/java/com/deadlinezero/game/visual/CombatVisualEvents.java",
+        "core/src/main/java/com/deadlinezero/game/visual/Direction8.java",
+        "core/src/main/java/com/deadlinezero/game/visual/GameArt.java",
+        "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
+        "core/src/main/java/com/deadlinezero/game/world/BiomeEnemyRoster.java",
+        "godot/scripts/Enemy.gd",
+        "godot/scripts/Player.gd"
+      ],
+      "dependents": [
+        "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
+        "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
+        "core/src/test/java/com/deadlinezero/game/visual/CharacterSpriteFacingTest.java",
+        "godot/scripts/FieldCache.gd",
+        "godot/scripts/Main.gd",
+        "godot/scripts/SectorHazard.gd",
+        "godot/tests/first_playable_run_path_test.gd"
+      ],
+      "in_degree": 7,
+      "out_degree": 17,
+      "path": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java"
+    },
+    {
+      "dependencies": [
         "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGraphicsProfileProbeTest.java",
         "core/src/main/java/com/deadlinezero/game/DeadlineZeroGame.java",
         "core/src/main/java/com/deadlinezero/game/meta/BalanceTelemetrySummary.java",
@@ -2283,38 +2317,6 @@
     },
     {
       "dependencies": [
-        "core/src/main/java/com/deadlinezero/game/ai/BossIdentity.java",
-        "core/src/main/java/com/deadlinezero/game/ai/EnemyState.java",
-        "core/src/main/java/com/deadlinezero/game/entities/Enemy.java",
-        "core/src/main/java/com/deadlinezero/game/entities/Player.java",
-        "core/src/main/java/com/deadlinezero/game/meta/RunLoadoutContext.java",
-        "core/src/main/java/com/deadlinezero/game/meta/RunStageContext.java",
-        "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
-        "core/src/main/java/com/deadlinezero/game/visual/ActorMaterialProfile.java",
-        "core/src/main/java/com/deadlinezero/game/visual/AnimationProfileCatalog.java",
-        "core/src/main/java/com/deadlinezero/game/visual/ArtProfileCatalog.java",
-        "core/src/main/java/com/deadlinezero/game/visual/CombatVisualEvents.java",
-        "core/src/main/java/com/deadlinezero/game/visual/Direction8.java",
-        "core/src/main/java/com/deadlinezero/game/visual/GameArt.java",
-        "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
-        "core/src/main/java/com/deadlinezero/game/world/BiomeEnemyRoster.java",
-        "godot/scripts/Enemy.gd",
-        "godot/scripts/Player.gd"
-      ],
-      "dependents": [
-        "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
-        "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
-        "core/src/test/java/com/deadlinezero/game/visual/CharacterSpriteFacingTest.java",
-        "godot/scripts/Main.gd",
-        "godot/scripts/SectorHazard.gd",
-        "godot/tests/first_playable_run_path_test.gd"
-      ],
-      "in_degree": 6,
-      "out_degree": 17,
-      "path": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java"
-    },
-    {
-      "dependencies": [
         "core/src/main/java/com/deadlinezero/game/DeadlineZeroGame.java",
         "core/src/main/java/com/deadlinezero/game/audio/AudioDirector.java",
         "core/src/main/java/com/deadlinezero/game/meta/BalanceHealthRules.java",
@@ -2500,6 +2502,36 @@
     },
     {
       "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/combat/WeaponSignatureRuntime.java",
+        "core/src/main/java/com/deadlinezero/game/entities/Enemy.java",
+        "core/src/main/java/com/deadlinezero/game/entities/Player.java",
+        "core/src/main/java/com/deadlinezero/game/meta/BalanceHealthRules.java",
+        "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
+        "core/src/main/java/com/deadlinezero/game/visual/UpgradePresentation.java",
+        "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
+        "core/src/main/java/com/deadlinezero/game/world/BiomeEnemyRoster.java"
+      ],
+      "dependents": [
+        "godot/scripts/Enemy.gd",
+        "godot/scripts/FieldCache.gd",
+        "godot/scripts/Home.gd",
+        "godot/scripts/Main.gd",
+        "godot/scripts/MedKitDrop.gd",
+        "godot/scripts/Player.gd",
+        "godot/scripts/SectorHazard.gd",
+        "godot/scripts/XpOrb.gd",
+        "godot/tests/authored_asset_validation.gd",
+        "godot/tests/enemy_silhouette_identity_test.gd",
+        "godot/tests/industrial_kit_pbr_budget_test.gd",
+        "godot/tests/play_feature_graphic_render_test.gd",
+        "godot/tests/weapon_presentation_test.gd"
+      ],
+      "in_degree": 13,
+      "out_degree": 8,
+      "path": "godot/scripts/AssetLibrary.gd"
+    },
+    {
+      "dependencies": [
         "core/src/main/java/com/deadlinezero/game/config/GameConfig.java",
         "core/src/main/java/com/deadlinezero/game/entities/EnemyProjectile.java",
         "core/src/main/java/com/deadlinezero/game/entities/HomingMissile.java",
@@ -2527,35 +2559,6 @@
       "in_degree": 9,
       "out_degree": 12,
       "path": "core/src/main/java/com/deadlinezero/game/util/Pools.java"
-    },
-    {
-      "dependencies": [
-        "core/src/main/java/com/deadlinezero/game/combat/WeaponSignatureRuntime.java",
-        "core/src/main/java/com/deadlinezero/game/entities/Enemy.java",
-        "core/src/main/java/com/deadlinezero/game/entities/Player.java",
-        "core/src/main/java/com/deadlinezero/game/meta/BalanceHealthRules.java",
-        "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
-        "core/src/main/java/com/deadlinezero/game/visual/UpgradePresentation.java",
-        "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
-        "core/src/main/java/com/deadlinezero/game/world/BiomeEnemyRoster.java"
-      ],
-      "dependents": [
-        "godot/scripts/Enemy.gd",
-        "godot/scripts/Home.gd",
-        "godot/scripts/Main.gd",
-        "godot/scripts/MedKitDrop.gd",
-        "godot/scripts/Player.gd",
-        "godot/scripts/SectorHazard.gd",
-        "godot/scripts/XpOrb.gd",
-        "godot/tests/authored_asset_validation.gd",
-        "godot/tests/enemy_silhouette_identity_test.gd",
-        "godot/tests/industrial_kit_pbr_budget_test.gd",
-        "godot/tests/play_feature_graphic_render_test.gd",
-        "godot/tests/weapon_presentation_test.gd"
-      ],
-      "in_degree": 12,
-      "out_degree": 8,
-      "path": "godot/scripts/AssetLibrary.gd"
     },
     {
       "dependencies": [
@@ -2812,8 +2815,8 @@
       "path": "core/src/main/java/com/deadlinezero/game/visual/WorldFxRenderer.java"
     }
   ],
-  "edge_count": 2948,
+  "edge_count": 2951,
   "generated_by": "dbrckk/repo-brain-v7-graph",
-  "node_count": 565,
+  "node_count": 566,
   "schema_version": 1
 }
