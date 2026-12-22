@@ -103,7 +103,7 @@ void fragment() {
     float ripple_radius = ripple_phase * 0.44;
     float ripple_ring = smoothstep(0.055, 0.0, abs(length(ripple_local - ripple_center) - ripple_radius));
     float ripple = ripple_ring * (1.0 - ripple_phase) * puddle * smoothstep(0.52, 0.72, ripple_seed);
-    tone += vec3(0.32, 0.48, 0.62) * ripple * 0.10;
+    tone += vec3(0.32, 0.48, 0.62) * ripple * 0.16;
 
     ALBEDO = clamp(tone, vec3(0.008), vec3(0.60));
     METALLIC = mix(clamp(arm.b * 0.35 + panel_variation * 0.04, 0.0, 0.25), 0.02, puddle);
@@ -117,5 +117,5 @@ void fragment() {
     EMISSION = hazard_color * accent_energy * hazard_band * 0.10
         + hazard_color * accent_energy * seal_mask * 0.24 * seal_breath
         + perimeter_tint * fresnel * wetness * 0.10
-        + vec3(0.30, 0.46, 0.66) * ripple * wetness * 0.12;
+        + vec3(0.30, 0.46, 0.66) * ripple * wetness * 0.18;
 }

@@ -83,6 +83,17 @@ void fragment() {
     }
     float weather_mask = smoothstep(0.02, 0.25, 0.35 + 0.65 * edge);
     col += weather_color.rgb * weather * weather_intensity * weather_mask * 0.16;
+    // Rare distant lightning only in the rain sector; disabled by reduced flashes.
+    float lightning = 0.0;
+    if (weather_mode > 2.5) {
+        float lt = TIME * 0.16 + 1.7;
+        float slot = floor(lt);
+        float phase = fract(lt);
+        float seed = w_hash(vec2(slot, 3.7));
+        float strike = smoothstep(0.0, 0.015, phase) * (1.0 - smoothstep(0.035, 0.10, phase));
+        lightning = step(0.78, seed) * strike * low_health_pulse;
+    }
+    col += vec3(0.52, 0.66, 0.92) * lightning * 0.075;
     float boss_edge = smoothstep(0.55, 1.55, edge);
     float boss_pulse = mix(1.0, 0.62 + 0.38 * sin(TIME * (3.2 + boss_pressure * 1.3)), low_health_pulse);
     vec3 boss_tint = mix(vec3(1.0, 0.32, 0.10), vec3(1.0, 0.08, 0.16), clamp(boss_pressure - 1.0, 0.0, 1.0));

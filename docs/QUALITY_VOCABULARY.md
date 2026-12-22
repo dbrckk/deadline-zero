@@ -273,3 +273,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Teinte des projectiles de puissance : en overdrive, les projectiles mélangent la teinte de l'arme vers l'or (62 %) ; avec une évolution active (hors overdrive), mélange doré à 35 % ; les variantes restent dans le cache de matériaux par teinte et les effets de flash/impact suivent le profil.
 
 - [x] Lisibilité Drowned Relay : key/fill/rim relevés (1.68/1.30/3.1), saturation post-grade de base 1.07, émission du marqueur joueur 2.15 (2.35 en évolution) ; capture comparée avant/après, accents ennemis et position du joueur plus lisibles.
+
+- [x] Orage de Drowned Relay : éclairs lointains rares et brefs dans `post_grade.gdshader` (créneaux déterministes, désactivés par `reduced_flashes` via `low_health_pulse`), ondulations de flaques renforcées (0.16 / émission 0.18) ; zéro lumière ou draw call ajouté.
