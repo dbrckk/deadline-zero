@@ -1,28 +1,13 @@
 # Change impact
 
-Base: 5496c5b87182d8aeee0dc3fcd296964dc81ab9b8
-Head: 0516c8e3bf177a08b4b5f3445640550f7ae0d2be
+Base: 1dd56b18a7ab99a23e0c3a9fc2c4bc0b9e4a5853
+Head: db645b2b8177ed76d556d512a96cb1b867e3b069
 
 ## Changed files
-- M art_sources/characters_v2/survivor_anvil.blend
-- M art_sources/characters_v2/survivor_rook.blend
-- M art_sources/characters_v2/survivor_vesper.blend
-- M art_sources/characters_v2/survivor_wraith.blend
-- M docs/AAA_ART_TARGET.md
-- M docs/FREE_ASSET_MANIFEST.md
-- M docs/QUALITY_VOCABULARY.md
-- M godot/assets/generated/actors/dz_anvil_v2.glb
-- M godot/assets/generated/actors/dz_rook_v2.glb
-- M godot/assets/generated/actors/dz_vesper_v2.glb
-- M godot/assets/generated/actors/dz_wraith_v2.glb
-- M tools/art/validate_aaa_art.py
-- A tools/blender/retarget_ual2_selected.py
+- M .github/workflows/godot-android-emulator-qa.yml
 
 ## Affected areas
-- art_sources
-- docs
-- godot
-- tools
+- .github
 
 ## Related test candidates
 - No direct filename-based test match detected.
