@@ -12422,6 +12422,7 @@ func configure(theme: Dictionary) -> void:
     material.set_shader_parameter("boss_pressure", 0.0)
     material.set_shader_parameter("colorblind_safe", 1.0 if _colorblind_safe else 0.0)
     material.set_shader_parameter("overdrive", _overdrive)
+    material.set_shader_parameter("bloom_strength", 0.0 if DZPerformance.effects_reduced() else 0.16)
 
 func set_overdrive(active: bool) -> void:
     _overdrive_target = 1.0 if active else 0.0
