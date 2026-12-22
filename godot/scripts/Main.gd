@@ -39,6 +39,8 @@ var camera_kick_phase := 0.0
 var kill_chain := 0
 var kill_chain_left := 0.0
 var overdrive_active := false
+var field_cache_clock := 0.0
+var field_cache_spawned := 0
 var camera_look_ahead := Vector3.ZERO
 var camera_focus_position := Vector3(0.0, 0.65, 0.0)
 var impact_fov_pulse := 0.0
@@ -113,6 +115,9 @@ const CAMERA_REVEAL_HEIGHT := 21.0
 const CAMERA_REVEAL_TRAIL := 15.5
 const KILL_CHAIN_WINDOW := 1.8
 const OVERDRIVE_CHAIN_THRESHOLD := 5
+const FIELD_CACHE_FIRST := 14.0
+const FIELD_CACHE_INTERVAL := 30.0
+const FIELD_CACHE_MAX_SPAWNS := 3
 const SECTOR_SURGE_FIRST_DELAY := 28.0
 const SECTOR_SURGE_INTERVAL := 46.0
 const SECTOR_SURGE_BANNER_SECONDS := 2.4
@@ -137,6 +142,8 @@ func _ready() -> void:
     randomize()
     spawn_rng.randomize()
     boss_phase_level = 1
+    field_cache_clock = FIELD_CACHE_FIRST
+    field_cache_spawned = 0
     tutorial_seen = bool(DZSaveProfile.load_profile().get("tutorial_seen", false))
     upgrade_rerolls = 1
     if DZRunSession.active:
@@ -430,6 +437,7 @@ func _physics_process(delta: float) -> void:
         if sector_surge_clock <= 0.0:
             sector_surge_clock += SECTOR_SURGE_INTERVAL
             _trigger_sector_surge()
+        _update_field_cache(delta)
     _update_music_pressure(delta)
     if elapsed >= next_boss_time and _has_active_boss():
         next_boss_time = elapsed + BOSS_RETRY_DELAY
@@ -780,6 +788,61 @@ func _maybe_spawn_medkit(xp_value: int, at: Vector3) -> void:
     kit.collected.connect(_on_medkit_collected)
     add_child(kit)
     kit.global_position = Vector3(at.x, 0.02, at.z)
+
+func _update_field_cache(delta: float) -> void:
+    if game_over or player == null or not is_instance_valid(player) or player.health <= 0.0:
+        return
+    if stage_boss_spawned or field_cache_spawned >= FIELD_CACHE_MAX_SPAWNS:
+        return
+    field_cache_clock -= maxf(delta, 0.0)
+    if field_cache_clock > 0.0:
+        return
+    if not get_tree().get_nodes_in_group("field_caches").is_empty():
+        field_cache_clock = 2.0
+        return
+    _spawn_field_cache()
+    field_cache_clock = FIELD_CACHE_INTERVAL
+
+func _spawn_field_cache() -> DZFieldCache:
+    if player == null or not is_instance_valid(player):
+        return null
+    var cache := DZFieldCache.new()
+    cache.target = player
+    cache.collected.connect(_on_field_cache_collected)
+    var angle := spawn_rng.randf_range(0.0, TAU)
+    var distance := spawn_rng.randf_range(3.4, 6.2)
+    var at := _clamp_spawn_position(player.global_position + Vector3(cos(angle) * distance, 0.0, sin(angle) * distance))
+    add_child(cache)
+    cache.global_position = Vector3(at.x, 0.02, at.z)
+    field_cache_spawned += 1
+    return cache
+
+func _on_field_cache_collected(cache: DZFieldCache) -> void:
+    var healed := 0
+    if player != null and is_instance_valid(player):
+        healed = int(round(player.heal(player.max_health * 0.16)))
+        player.invulnerability = maxf(player.invulnerability, 0.35)
+        kill_chain = maxi(kill_chain, OVERDRIVE_CHAIN_THRESHOLD)
+        kill_chain_left = maxf(kill_chain_left, 7.5)
+        _sync_overdrive()
+    if hud != null:
+        var detail := "OVERDRIVE 7.5 s  //  DASH RESET"
+        if healed > 0:
+            detail = "+%d HP  //  " % healed + detail
+        hud.show_evolution_toast("FIELD CACHE", detail, "SUPPLY DROP")
+        if kill_chain >= 2:
+            hud.show_kill_chain(kill_chain)
+    _play_ui_audio("medkit", 0.88)
+    _play_ui_audio("chain", 0.72)
+    if camera_shake_enabled:
+        camera_kick = maxf(camera_kick, 0.07)
+    if cache != null and is_instance_valid(cache):
+        var fx := ImpactFx.new()
+        fx.name = "FieldCachePulse"
+        fx.color = Color(0.24, 0.86, 0.98)
+        fx.scale_boost = 1.4
+        add_child(fx)
+        fx.global_position = cache.global_position
 
 func _on_medkit_collected(healed: int) -> void:
     if healed <= 0:
@@ -1178,6 +1241,10 @@ func _freeze_combat() -> void:
         var kit := node as DZMedKitDrop
         if kit != null:
             kit.set_combat_enabled(false)
+    for node in get_tree().get_nodes_in_group("field_caches"):
+        var cache := node as DZFieldCache
+        if cache != null:
+            cache.set_combat_enabled(false)
     for node in get_tree().get_nodes_in_group("sector_hazards"):
         var hazard := node as DZSectorHazard
         if hazard != null:

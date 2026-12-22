@@ -11,3 +11,4 @@ Initial Google Play closed-test release.
 - Portrait touch controls, dash, auto-aim, boss telegraphs, directional damage feedback and haptics.
 - Threat tiers per sector: unlock Veteran and Nightmare by clearing lower tiers; enemy durability and scrap rewards scale together.
 - Career milestones: a MEDALS camp tab tracks seven permanent accomplishments (sector clears, hero/weapon mastery, S rank, workshop rank) with automatic one-time scrap rewards.
+- Field Cache supply drops: authored crates spawn during runs, granting 16% HP recovery, a short dash reset and 7.5 seconds of overdrive.
