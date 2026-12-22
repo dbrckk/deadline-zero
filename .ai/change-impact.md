@@ -1,25 +1,13 @@
 # Change impact
 
-Base: 2c51eea35bb9cd4edee4a91bc2fb8cb5c7b3715a
-Head: 0448ac85a2d8a75c8c9091bd42453f600bd3155e
+Base: 7cc50cd7a5ce719166741ec78b2d87caddafc350
+Head: b8a81b9c8d9928df371438e098820215f3419fcc
 
 ## Changed files
-- M docs/QUALITY_VOCABULARY.md
-- M godot/README.md
-- M godot/scripts/Enemy.gd
-- M godot/scripts/Home.gd
-- M godot/scripts/Hud.gd
-- M godot/scripts/Main.gd
-- M godot/scripts/MetaProgression.gd
-- M godot/scripts/RunSession.gd
-- M godot/scripts/SaveProfile.gd
-- A godot/scripts/ThreatTierCatalog.gd
-- M play/store/LISTING.md
-- M play/store/RELEASE_NOTES.md
+- M play/store/RELEASE_READINESS.md
+- M play/store/VISUAL_APPROVAL.md
 
 ## Affected areas
-- docs
-- godot
 - play
 
 ## Related test candidates

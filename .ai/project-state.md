@@ -48,16 +48,23 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T00:39:30Z
+Generated: 2026-12-22T00:44:21Z
 
 ### Git
 - Branch: `main`
-- Head: `0448ac85a2d8`
-- Commit date: 2026-12-22T00:38:56Z
-- Commit: feat(progression): add per-sector threat tiers with scaled rewards
+- Head: `b8a81b9c8d99`
+- Commit date: 2026-12-22T00:44:01Z
+- Commit: docs(store): record threat tier runtime approval
 - Tracked files: 1312
 
 ### Recently changed files
+- `play/store/RELEASE_READINESS.md`
+- `play/store/VISUAL_APPROVAL.md`
+- `play/store/phone-screenshots/01-first-playable.png`
+- `play/store/phone-screenshots/02-midrun-pressure.png`
+- `play/store/phone-screenshots/03-boss-encounter.png`
+- `play/store/phone-screenshots/04-upgrade-choice.png`
+- `play/store/phone-screenshots/05-run-end.png`
 - `docs/QUALITY_VOCABULARY.md`
 - `godot/README.md`
 - `godot/scripts/Enemy.gd`
@@ -70,14 +77,7 @@ Generated: 2026-12-22T00:39:30Z
 - `godot/scripts/ThreatTierCatalog.gd`
 - `play/store/LISTING.md`
 - `play/store/RELEASE_NOTES.md`
-- `play/store/RELEASE_READINESS.md`
-- `play/store/VISUAL_APPROVAL.md`
 - `play/store/feature-graphic.png`
-- `play/store/phone-screenshots/01-first-playable.png`
-- `play/store/phone-screenshots/02-midrun-pressure.png`
-- `play/store/phone-screenshots/03-boss-encounter.png`
-- `play/store/phone-screenshots/04-upgrade-choice.png`
-- `play/store/phone-screenshots/05-run-end.png`
 
 ### Project signals
 - `build.gradle`
