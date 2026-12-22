@@ -292,3 +292,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Signatures de boss data-driven : `StageCatalog` porte titre/détail localisés (`CONTAINMENT BREAK`, `FORGE LINE`, `TOXIC PURGE`, `ABYSSAL PULL`), annonce HUD au spawn ; patterns d'aftershock distincts (croix 4 flammes Chanter, 3 vagues Reactor, frappe dernière position Drowned, anneau croisé Quarantine phase III).
 - [x] Événement Elite Bounty : un élite doré par run à 62 % du timer boss, soin 18 % + ImpactFx or + Field Cache garanti à sa mort ; toast localisé.
 - [x] Audio adaptatif : battement santé basse sous 30 % PV (`ui_hit_player` pitch 0.62–0.66, -13 dB, 1.15 s) et lift de volume musique +1.2 dB par phase de boss.
+
+- [x] QA Android physique : protocole `docs/ANDROID_PERFORMANCE_QA.md` (4 secteurs × Performance ON/OFF, boss phase III, Elite Bounty, critères p95 < 33/40 ms, captures `performance-probe.json`/`graphics-profile-matrix.json`/`performance-stress.json`) ; toujours bloqué par l'absence de téléphone réel et des secrets Play.

@@ -35,3 +35,4 @@ The repository's GitHub Actions workflows run the real Godot integration scripts
 
 The native APK still requires representative **physical Android** runs covering p95 frame pacing and spikes, thermal throttling, touch precision, crash/ANR recovery and on-screen legibility. Play Store release and billing lifecycle criteria remain tracked in repository issues **#14, #16 and #17**. Do not promote a debug APK to a release candidate until those device and store checks have been performed.
 
+Bosses now have per-sector aftershock signatures, an Elite Bounty elite spawns once per run with a guaranteed Field Cache, low health triggers a controlled heartbeat cue, and boss phases lift the pressure mix. Android physical performance QA is documented in `../docs/ANDROID_PERFORMANCE_QA.md`.
