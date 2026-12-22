@@ -42406,6 +42406,8 @@ def build_hero(hero: str) -> None
 ⋮----
 dome = hs.lathe(
 ⋮----
+# Hero-specific dedicated face plate / respirator sculpt.
+⋮----
 obj = hs.join_objects(m + r + g, "V2Helmet")
 ⋮----
 tris = hs.tri_budget([obj])
@@ -42745,6 +42747,9 @@ decimated to <= 22000 triangles.
 ⋮----
 ROOT = Path(__file__).resolve().parents[2]
 PRESETS = {
+# Dedicated face sculpt targets (nose/chin/cheek/head), loaded per hero so
+# the authored head base has a distinct face even under the v2 helmet.
+FACE_TARGETS = {
 BONE_MAP = {
 ⋮----
 def _service(name: str, key: str)
@@ -42759,6 +42764,7 @@ HumanService = _service("mpfb.services.humanservice", "HumanService")
 ⋮----
 HumanObjectProperties = _service("mpfb.entities.objectproperties", "HumanObjectProperties")
 TargetService = _service("mpfb.services.targetservice", "TargetService")
+LocationService = _service("mpfb.services.locationservice", "LocationService")
 ⋮----
 parser = argparse.ArgumentParser()
 ⋮----
@@ -42767,6 +42773,10 @@ preset = PRESETS[args.hero]
 out_blend = ROOT / f"art_sources/characters_v2/survivor_{args.hero}.blend"
 ⋮----
 human = HumanService.create_human()
+⋮----
+targets_root = LocationService.get_mpfb_data("targets")
+⋮----
+full = os.path.join(targets_root, target_path)
 ⋮----
 rig = HumanService.add_builtin_rig(human, "game_engine")
 ⋮----

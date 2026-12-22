@@ -55,13 +55,13 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T19:40:57Z
+Generated: 2026-12-22T19:42:47Z
 
 ### Git
 - Branch: `main`
-- Head: `d13408899346`
-- Commit date: 2026-12-22T19:40:23Z
-- Commit: feat(art): add four varied MPFB2 survivors with PBR maps, native clips and v2 armor kits
+- Head: `f57686f86607`
+- Commit date: 2026-12-22T19:42:15Z
+- Commit: feat(art): sculpt per-hero MPFB faces and dedicated helmet face plates
 - Tracked files: 1361
 
 ### Recently changed files
@@ -69,22 +69,22 @@ Generated: 2026-12-22T19:40:57Z
 - `art_sources/characters_v2/survivor_rook.blend`
 - `art_sources/characters_v2/survivor_vesper.blend`
 - `art_sources/characters_v2/survivor_wraith.blend`
-- `docs/FREE_3D_ASSETS.md`
 - `docs/QUALITY_VOCABULARY.md`
-- `godot/README.md`
 - `godot/assets/generated/actors/dz_anvil_v2.glb`
 - `godot/assets/generated/actors/dz_rook_v2.glb`
-- `godot/assets/generated/actors/dz_v2_armor_anvil.glb`
-- `godot/assets/generated/actors/dz_v2_armor_rook.glb`
-- `godot/assets/generated/actors/dz_v2_armor_vesper.glb`
-- `godot/assets/generated/actors/dz_v2_armor_wraith.glb`
 - `godot/assets/generated/actors/dz_v2_helmet_anvil.glb`
 - `godot/assets/generated/actors/dz_v2_helmet_rook.glb`
 - `godot/assets/generated/actors/dz_v2_helmet_vesper.glb`
 - `godot/assets/generated/actors/dz_v2_helmet_wraith.glb`
 - `godot/assets/generated/actors/dz_vesper_v2.glb`
 - `godot/assets/generated/actors/dz_wraith_v2.glb`
-- `godot/assets/generated/textures/hero_fabric_albedo.png`
+- `tools/blender/build_v2_headgear.py`
+- `tools/blender/generate_mpfb_character.py`
+- `docs/FREE_3D_ASSETS.md`
+- `godot/README.md`
+- `godot/assets/generated/actors/dz_v2_armor_anvil.glb`
+- `godot/assets/generated/actors/dz_v2_armor_rook.glb`
+- `godot/assets/generated/actors/dz_v2_armor_vesper.glb`
 
 ### Project signals
 - `build.gradle`
