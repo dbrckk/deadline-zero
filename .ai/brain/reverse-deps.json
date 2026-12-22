@@ -7234,13 +7234,14 @@
         "godot/scripts/RunSession.gd",
         "godot/scripts/SaveProfile.gd",
         "godot/scripts/StageCatalog.gd",
+        "godot/scripts/ThreatTierCatalog.gd",
         "godot/scripts/UpgradeCatalog.gd",
         "godot/scripts/WeaponProfiles.gd",
         "godot/scripts/WorkshopCatalog.gd"
       ],
       "dependents": [],
       "in_degree": 0,
-      "out_degree": 21
+      "out_degree": 22
     },
     "godot/scripts/Hud.gd": {
       "dependencies": [
@@ -7346,13 +7347,14 @@
         "godot/scripts/SectorHazard.gd",
         "godot/scripts/SpatialHash.gd",
         "godot/scripts/StageCatalog.gd",
+        "godot/scripts/ThreatTierCatalog.gd",
         "godot/scripts/UpgradeCatalog.gd",
         "godot/scripts/VisualTheme.gd",
         "godot/scripts/XpOrb.gd"
       ],
       "dependents": [],
       "in_degree": 0,
-      "out_degree": 37
+      "out_degree": 38
     },
     "godot/scripts/MedKitDrop.gd": {
       "dependencies": [
@@ -7372,6 +7374,7 @@
         "godot/scripts/DailyContract.gd",
         "godot/scripts/LoadoutCatalog.gd",
         "godot/scripts/StageCatalog.gd",
+        "godot/scripts/ThreatTierCatalog.gd",
         "godot/scripts/WorkshopCatalog.gd"
       ],
       "dependents": [
@@ -7379,7 +7382,7 @@
         "godot/scripts/Main.gd"
       ],
       "in_degree": 2,
-      "out_degree": 7
+      "out_degree": 8
     },
     "godot/scripts/Player.gd": {
       "dependencies": [
@@ -7509,14 +7512,15 @@
     },
     "godot/scripts/RunSession.gd": {
       "dependencies": [
-        "godot/scripts/StageCatalog.gd"
+        "godot/scripts/StageCatalog.gd",
+        "godot/scripts/ThreatTierCatalog.gd"
       ],
       "dependents": [
         "godot/scripts/Home.gd",
         "godot/scripts/Main.gd"
       ],
       "in_degree": 2,
-      "out_degree": 1
+      "out_degree": 2
     },
     "godot/scripts/SaveProfile.gd": {
       "dependencies": [
@@ -7525,6 +7529,7 @@
         "godot/scripts/DailyContract.gd",
         "godot/scripts/LoadoutCatalog.gd",
         "godot/scripts/StageCatalog.gd",
+        "godot/scripts/ThreatTierCatalog.gd",
         "godot/scripts/WorkshopCatalog.gd"
       ],
       "dependents": [
@@ -7532,7 +7537,7 @@
         "godot/scripts/Main.gd"
       ],
       "in_degree": 2,
-      "out_degree": 6
+      "out_degree": 7
     },
     "godot/scripts/SectorHazard.gd": {
       "dependencies": [
@@ -7562,6 +7567,21 @@
     "godot/scripts/StageCatalog.gd": {
       "dependencies": [
         "core/src/main/java/com/deadlinezero/game/services/AdsService.java"
+      ],
+      "dependents": [
+        "godot/scripts/Home.gd",
+        "godot/scripts/Main.gd",
+        "godot/scripts/MetaProgression.gd",
+        "godot/scripts/RunSession.gd",
+        "godot/scripts/SaveProfile.gd",
+        "godot/scripts/ThreatTierCatalog.gd"
+      ],
+      "in_degree": 6,
+      "out_degree": 1
+    },
+    "godot/scripts/ThreatTierCatalog.gd": {
+      "dependencies": [
+        "godot/scripts/StageCatalog.gd"
       ],
       "dependents": [
         "godot/scripts/Home.gd",

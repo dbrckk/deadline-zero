@@ -48,16 +48,28 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T00:31:35Z
+Generated: 2026-12-22T00:39:30Z
 
 ### Git
 - Branch: `main`
-- Head: `5ca3c72cfa46`
-- Commit date: 2026-12-22T00:31:16Z
-- Commit: docs(store): record premium pass runtime approval
-- Tracked files: 1311
+- Head: `0448ac85a2d8`
+- Commit date: 2026-12-22T00:38:56Z
+- Commit: feat(progression): add per-sector threat tiers with scaled rewards
+- Tracked files: 1312
 
 ### Recently changed files
+- `docs/QUALITY_VOCABULARY.md`
+- `godot/README.md`
+- `godot/scripts/Enemy.gd`
+- `godot/scripts/Home.gd`
+- `godot/scripts/Hud.gd`
+- `godot/scripts/Main.gd`
+- `godot/scripts/MetaProgression.gd`
+- `godot/scripts/RunSession.gd`
+- `godot/scripts/SaveProfile.gd`
+- `godot/scripts/ThreatTierCatalog.gd`
+- `play/store/LISTING.md`
+- `play/store/RELEASE_NOTES.md`
 - `play/store/RELEASE_READINESS.md`
 - `play/store/VISUAL_APPROVAL.md`
 - `play/store/feature-graphic.png`
@@ -66,18 +78,6 @@ Generated: 2026-12-22T00:31:35Z
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `docs/QUALITY_VOCABULARY.md`
-- `godot/README.md`
-- `godot/scripts/DailyContract.gd`
-- `godot/scripts/Home.gd`
-- `godot/scripts/Hud.gd`
-- `godot/scripts/Main.gd`
-- `godot/scripts/MetaProgression.gd`
-- `godot/scripts/SaveProfile.gd`
-- `godot/scripts/Player.gd`
-- `godot/scripts/PostGrade.gd`
-- `godot/scripts/VisualTheme.gd`
-- `godot/shaders/post_grade.gdshader`
 
 ### Project signals
 - `build.gradle`

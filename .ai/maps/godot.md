@@ -71,6 +71,7 @@ scripts/
   SectorHazard.gd
   SpatialHash.gd
   StageCatalog.gd
+  ThreatTierCatalog.gd
   UpgradeCatalog.gd
   VisualTheme.gd
   WeaponProfiles.gd
@@ -2127,7 +2128,7 @@ const ARENA_HALF_EXTENT := 34.0
 # The broad-phase queries this upper bound; smaller actors retain tight hit areas.
 const MAX_PROJECTILE_HIT_RADIUS := 0.82
 
-func configure(enemy_kind: String, difficulty: float, chase_target: Node3D, variant_id := "") -> void:
+func configure(enemy_kind: String, difficulty: float, chase_target: Node3D, variant_id := "", threat_level := 0) -> void:
     kind = enemy_kind
     variant = variant_id
     target = chase_target
@@ -2173,6 +2174,7 @@ func configure(enemy_kind: String, difficulty: float, chase_target: Node3D, vari
             contact_damage = 8.0
             xp_value = 2
     _apply_boss_variant_modifiers()
+    contact_damage *= 1.0 + 0.14 * float(maxi(threat_level, 0))
     health = max_health
     health_changed.emit(health, max_health)
 
@@ -3973,6 +3975,7 @@ var status_message := ""
 var card_list: VBoxContainer
 var status_label: Label
 var upgrade_button: Button
+var threat_button: Button
 var deploy_button: Button
 var scrap_label: Label
 var tab_buttons: Dictionary = {}
@@ -4010,6 +4013,7 @@ const TEXT_MUTED := Color(0.52, 0.64, 0.72)
 
 func _ready() -> void:
     profile = DZSaveProfile.load_profile()
+    profile["selected_threat"] = DZThreatTierCatalog.selected_index(profile)
     camp_settings = DZGameSettings.load_settings(camp_settings_path)
     var now := int(Time.get_unix_time_from_system())
     var idle_scrap := DZMetaProgression.grant_idle(profile, now)
@@ -4180,13 +4184,14 @@ func _build() -> void:
     briefing_body.add_theme_color_override("font_color", Color(0.70, 0.81, 0.88))
     briefing_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     briefing_box.add_child(briefing_body)
-    var briefing_hint := Label.new()
-    briefing_hint.name = "BriefingHint"
-    briefing_hint.text = "DRAG TO MOVE  ·  AUTO-FIRE LOCKS THE NEAREST THREAT\nHOLD THE LINE UNTIL BOSS CONTACT"
-    briefing_hint.add_theme_font_size_override("font_size", 12)
-    briefing_hint.add_theme_color_override("font_color", Color(0.50, 0.74, 0.86))
-    briefing_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    briefing_box.add_child(briefing_hint)
+    threat_button = Button.new()
+    threat_button.name = "ThreatTierButton"
+    threat_button.text = "THREAT TIER  //  STANDARD"
+    threat_button.custom_minimum_size = Vector2(0, 42)
+    threat_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+    _style_button(threat_button, ACCENT_AMBER, 42.0, 12)
+    threat_button.pressed.connect(_cycle_threat)
+    briefing_box.add_child(threat_button)
 
     status_label = Label.new()
     status_label.custom_minimum_size = Vector2(0, 32)
@@ -4527,6 +4532,7 @@ func _refresh_controls() -> void:
     )
     _refresh_diorama()
     _refresh_camp_ambience()
+    _refresh_threat_controls()
     upgrade_button.visible = active_tab in ["heroes", "weapons"]
     if not upgrade_button.visible:
         return
@@ -4540,6 +4546,37 @@ func _refresh_controls() -> void:
     else:
         upgrade_button.text = "UPGRADE  ·  %d SCRAP" % DZMetaProgression.upgrade_cost(level)
         upgrade_button.disabled = false
+
+func _refresh_threat_controls() -> void:
+    if threat_button == null:
+        return
+    var stage_id := String(profile.get("selected_stage", DZStageCatalog.first_id()))
+    var threat_index := DZThreatTierCatalog.selected_index(profile, stage_id)
+    var tier := DZThreatTierCatalog.tier(threat_index)
+    var unlocked := DZThreatTierCatalog.unlocked_index(profile, stage_id)
+    var suffix := "" if unlocked > 0 else "  ·  CLEAR TO UNLOCK"
+    threat_button.text = "THREAT TIER  //  %s  ·  +%d%% SCRAP%s" % [
+        String(tier["title"]), int(round((float(tier["reward_mult"]) - 1.0) * 100.0)), suffix
+    ]
+    threat_button.add_theme_color_override("font_color", tier["accent"])
+
+func _cycle_threat() -> void:
+    _play_camp_click()
+    var stage_id := String(profile.get("selected_stage", DZStageCatalog.first_id()))
+    var unlocked := DZThreatTierCatalog.unlocked_index(profile, stage_id)
+    if unlocked <= 0:
+        status_message = "CLEAR SECTOR TO UNLOCK VETERAN THREAT"
+        _refresh()
+        return
+    var current := DZThreatTierCatalog.selected_index(profile, stage_id)
+    var next_index := (current + 1) % (unlocked + 1)
+    profile["selected_threat"] = next_index
+    if _save_or_error():
+        var tier := DZThreatTierCatalog.tier(next_index)
+        status_message = "THREAT TIER SET // %s  ·  +%d%% SCRAP" % [
+            String(tier["title"]), int(round((float(tier["reward_mult"]) - 1.0) * 100.0))
+        ]
+    _refresh()
 
 func _build_diorama_panel(parent: HBoxContainer) -> void:
     var frame := PanelContainer.new()
@@ -4937,6 +4974,7 @@ func _select_stage(stage_to_select: String) -> void:
         _refresh()
         return
     profile["selected_stage"] = stage_to_select
+    profile["selected_threat"] = DZThreatTierCatalog.selected_index(profile, stage_to_select)
     if _save_or_error():
         status_message = ""
     _refresh()
@@ -5718,7 +5756,7 @@ func show_game_over(kills: int, level: int, elapsed: float) -> void:
 
 func show_run_result(won: bool, kills: int, level: int, elapsed: float, scrap: int = 0,
         new_best: bool = false, best_record: Dictionary = {}, unlock_title: String = "",
-        rank: String = "") -> void:
+        rank: String = "", threat_title: String = "", extra_unlock_line: String = "") -> void:
     show_game_over(kills, level, elapsed)
     if game_over_unlock != null:
         game_over_unlock.visible = false
@@ -5757,6 +5795,15 @@ func show_run_result(won: bool, kills: int, level: int, elapsed: float, scrap: i
         game_over_unlock.visible = true
     if won and not rank.is_empty():
         game_over_summary.text += "   •   RANK %s" % rank
+    if not threat_title.is_empty() and threat_title != "STANDARD":
+        game_over_summary.text += "   •   THREAT %s" % threat_title
+    if not extra_unlock_line.is_empty() and game_over_unlock != null:
+        if game_over_unlock.visible:
+            game_over_unlock.text += "\n" + extra_unlock_line
+        else:
+            game_over_unlock.text = extra_unlock_line
+            game_over_unlock.modulate = Color(1.0, 0.72, 0.28, 1.0)
+            game_over_unlock.visible = true
     if next_sector_button != null:
         next_sector_button.visible = won and not unlock_title.is_empty() and not unlock_title.begins_with("CAMPAIGN COMPLETE")
 
@@ -7600,6 +7647,10 @@ func _ready() -> void:
     else:
         stage_id = DZStageCatalog.first_id()
     stage = DZStageCatalog.stage(stage_id)
+    var start_threat_index := DZRunSession.threat_level if DZRunSession.active else 0
+    var start_threat := DZThreatTierCatalog.tier(start_threat_index)
+    stage["difficulty_multiplier"] = float(stage.get("difficulty_multiplier", 1.0)) * float(start_threat["difficulty_mult"])
+    stage["threat_level"] = start_threat_index
     run_director.configure_stage(stage)
     director_profile = run_director.profile(elapsed, level)
     max_enemies = int(director_profile["max_enemies"])
@@ -8065,7 +8116,7 @@ func _spawn_enemy(forced_kind: String = "") -> void:
     var kind := forced_kind if not forced_kind.is_empty() else run_director.choose_enemy(elapsed, level, spawn_rng)
     var difficulty := float(director_profile["difficulty"])
     var enemy := DZEnemy.new()
-    enemy.configure(kind, difficulty, player, stage_id)
+    enemy.configure(kind, difficulty, player, stage_id, DZRunSession.threat_level if DZRunSession.active else 0)
     enemy.died.connect(_on_enemy_died)
     enemy.impact.connect(_on_enemy_impact)
     add_child(enemy)
@@ -8549,12 +8600,15 @@ func _finish_run(won: bool) -> void:
     var new_record := false
     var best_record := {}
     var unlocked_title := ""
+    var extra_unlock_line := ""
+    var threat_title := String(DZThreatTierCatalog.tier(DZRunSession.threat_level if DZRunSession.active else 0).get("title", "STANDARD"))
     if DZRunSession.active:
         var stored := DZSaveProfile.load_profile()
         var payout := DZMetaProgression.grant_run(stored, stage_id, won, {
             "kills": kills,
             "time_sec": elapsed,
-            "level": level
+            "level": level,
+            "threat": DZRunSession.threat_level
         })
         scrap = int(payout["scrap"])
         new_record = bool(payout.get("new_record", false))
@@ -8565,6 +8619,9 @@ func _finish_run(won: bool) -> void:
                 unlocked_title = String(DZStageCatalog.stage(next_stage).get("title", next_stage))
             else:
                 unlocked_title = "CAMPAIGN COMPLETE // ALL SECTORS SECURED"
+        if won and bool(payout.get("threat_unlocked_new", false)):
+            var next_threat := DZThreatTierCatalog.tier(int(payout.get("threat_unlocked", 0)))
+            extra_unlock_line = "THREAT TIER UNLOCKED  //  %s" % String(next_threat.get("title", ""))
         stored["tutorial_seen"] = true
         tutorial_seen = true
         stored["last_seen_unix"] = int(Time.get_unix_time_from_system())
@@ -8575,7 +8632,7 @@ func _finish_run(won: bool) -> void:
         var rank_record: Dictionary = best_record if not best_record.is_empty() else {"time_sec": elapsed}
         clear_rank = DZStageCatalog.clear_rank(stage_id, float(rank_record.get("time_sec", elapsed)))
     if hud != null:
-        hud.show_run_result(won, kills, level, elapsed, scrap, new_record, best_record, unlocked_title, clear_rank)
+        hud.show_run_result(won, kills, level, elapsed, scrap, new_record, best_record, unlocked_title, clear_rank, threat_title, extra_unlock_line)
 
 func _fade_music_for_run_end() -> void:
     if boss_audio != null:
@@ -9647,11 +9704,14 @@ static func upgrade_cost(level: int) -> int:
 
 static func grant_run(profile: Dictionary, stage_id: String, won: bool, run_stats: Dictionary = {}) -> Dictionary:
     var stage := DZStageCatalog.stage(stage_id)
+    var threat_index := clampi(int(run_stats.get("threat", 0)), 0, DZThreatTierCatalog.max_index())
+    var threat_data := DZThreatTierCatalog.tier(threat_index)
     var base_reward := int(stage["reward"])
     var scrap := base_reward if won else int(floor(float(base_reward) * 0.25))
     var workshop: Dictionary = profile.get("workshop_levels", {})
     var salvage_rank := clampi(int(workshop.get("salvage", 0)), 0, DZWorkshopCatalog.MAX_RANK)
     scrap = int(floor(float(scrap) * (1.0 + DZWorkshopCatalog.SALVAGE_SCRAP_PER_RANK * float(salvage_rank))))
+    scrap = int(floor(float(scrap) * float(threat_data["reward_mult"])))
     profile["scrap"] = int(profile.get("scrap", 0)) + scrap
 
     var first_clear := false
@@ -9702,6 +9762,17 @@ static func grant_run(profile: Dictionary, stage_id: String, won: bool, run_stat
     scrap += int(daily.get("scrap", 0))
     profile["scrap"] = int(profile.get("scrap", 0)) + int(daily.get("scrap", 0))
 
+    var previous_threat_unlocked := DZThreatTierCatalog.unlocked_index(profile, stage_id)
+    var threat_unlocked := previous_threat_unlocked
+    if won and threat_index >= previous_threat_unlocked:
+        threat_unlocked = mini(threat_index + 1, DZThreatTierCatalog.max_index())
+        if threat_unlocked > previous_threat_unlocked:
+            var unlocked_map: Dictionary = profile.get("threat_unlocked", {})
+            if not (unlocked_map is Dictionary):
+                unlocked_map = {}
+            unlocked_map[stage_id] = threat_unlocked
+            profile["threat_unlocked"] = unlocked_map
+
     return {
         "scrap": scrap,
         "first_clear": first_clear,
@@ -9709,7 +9780,10 @@ static func grant_run(profile: Dictionary, stage_id: String, won: bool, run_stat
         "new_record": new_record,
         "best_record": (best_runs.get(stage_id, {}) as Dictionary).duplicate(true),
         "daily_contract": (daily.get("state", {}) as Dictionary).duplicate(true),
-        "daily_reward": int(daily.get("scrap", 0))
+        "daily_reward": int(daily.get("scrap", 0)),
+        "threat_reward_mult": float(threat_data["reward_mult"]),
+        "threat_unlocked": threat_unlocked,
+        "threat_unlocked_new": threat_unlocked > previous_threat_unlocked
     }
 
 static func unlock_or_select(profile: Dictionary, kind: String, id: String) -> bool:
@@ -12034,6 +12108,7 @@ static var weapon_id := "vanguard"
 static var hero_level := 0
 static var weapon_level := 0
 static var workshop_levels: Dictionary = {}
+static var threat_level := 0
 
 static func begin(profile: Dictionary) -> void:
     active = true
@@ -12046,6 +12121,7 @@ static func begin(profile: Dictionary) -> void:
     weapon_level = int(weapon_levels.get(weapon_id, 0))
     var raw_workshop = profile.get("workshop_levels", {})
     workshop_levels = raw_workshop.duplicate(true) if raw_workshop is Dictionary else {}
+    threat_level = DZThreatTierCatalog.selected_index(profile, stage_id)
 
 static func clear() -> void:
     active = false
@@ -12055,6 +12131,7 @@ static func clear() -> void:
     hero_level = 0
     weapon_level = 0
     workshop_levels = {}
+    threat_level = 0
 ```
 
 ## File: scripts/SaveProfile.gd
@@ -12080,6 +12157,8 @@ static func defaults() -> Dictionary:
         "best_runs": {},
         "workshop_levels": _default_workshop_levels(),
         "daily_contract": DZDailyContract.defaults(),
+        "threat_unlocked": {},
+        "selected_threat": 0,
         "tutorial_seen": false,
         "last_seen_unix": 0
     }
@@ -12141,6 +12220,8 @@ static func sanitize(raw: Dictionary) -> Dictionary:
     out["best_runs"] = _best_runs(raw.get("best_runs", {}))
     out["workshop_levels"] = _workshop_levels(raw.get("workshop_levels", {}))
     out["daily_contract"] = DZDailyContract.sanitize_state(raw.get("daily_contract", {}))
+    out["threat_unlocked"] = DZThreatTierCatalog.sanitize_unlocked(raw.get("threat_unlocked", {}))
+    out["selected_threat"] = clampi(int(raw.get("selected_threat", 0)), 0, DZThreatTierCatalog.max_index())
     out["tutorial_seen"] = bool(raw.get("tutorial_seen", false))
 
     out["last_seen_unix"] = maxi(0, int(raw.get("last_seen_unix", 0)))
@@ -12670,6 +12751,49 @@ static func rank_color(rank: String) -> Color:
         "S": return Color(1.0, 0.82, 0.28)
         "A": return Color(0.36, 0.94, 0.72)
         _: return Color(0.62, 0.78, 0.88)
+```
+
+## File: scripts/ThreatTierCatalog.gd
+```
+class_name DZThreatTierCatalog
+extends RefCounted
+
+const TIERS := [
+    {"id": "standard", "title": "STANDARD", "detail": "Baseline deployment", "difficulty_mult": 1.0, "reward_mult": 1.0, "accent": Color(0.32, 0.86, 0.96)},
+    {"id": "veteran", "title": "VETERAN", "detail": "Enemies +28% durability, scrap +35%", "difficulty_mult": 1.28, "reward_mult": 1.35, "accent": Color(1.0, 0.72, 0.28)},
+    {"id": "nightmare", "title": "NIGHTMARE", "detail": "Enemies +60% durability, scrap +80%", "difficulty_mult": 1.60, "reward_mult": 1.80, "accent": Color(1.0, 0.28, 0.22)}
+]
+
+static func max_index() -> int:
+    return TIERS.size() - 1
+
+static func tier(index: int) -> Dictionary:
+    return (TIERS[clampi(index, 0, max_index())] as Dictionary).duplicate(true)
+
+static func sanitize_unlocked(raw) -> Dictionary:
+    var out: Dictionary = {}
+    if not (raw is Dictionary):
+        return out
+    var known_stages: Array = DZStageCatalog.ordered_ids()
+    for key in raw:
+        var stage_id := String(key)
+        if not known_stages.has(stage_id):
+            continue
+        out[stage_id] = clampi(int(raw[key]), 0, max_index())
+    return out
+
+static func unlocked_index(profile: Dictionary, stage_id: String) -> int:
+    var raw = profile.get("threat_unlocked", {})
+    if not (raw is Dictionary):
+        return 0
+    return clampi(int((raw as Dictionary).get(stage_id, 0)), 0, max_index())
+
+static func selected_index(profile: Dictionary, stage_id: String = "") -> int:
+    var selected_stage := stage_id
+    if selected_stage.is_empty():
+        selected_stage = String(profile.get("selected_stage", DZStageCatalog.first_id()))
+    var chosen := clampi(int(profile.get("selected_threat", 0)), 0, max_index())
+    return mini(chosen, unlocked_index(profile, selected_stage))
 ```
 
 ## File: scripts/UpgradeCatalog.gd

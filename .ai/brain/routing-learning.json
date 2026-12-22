@@ -2,23 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "Test player hit-reaction animation lifecycle",
-      "terms": [
-        "animation",
-        "hit-reaction",
-        "lifecycle",
-        "player",
-        "test"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/scripts/Player.gd",
-        "godot/tests/player_damage_feedback_test.gd",
-        "godot/tests/pressure_frame_render_test.gd"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "Use deterministic death signal assertion",
       "terms": [
         "assertion",
@@ -1303,6 +1286,31 @@
         "godot/scripts/VisualTheme.gd",
         "godot/tests/play_store_claims_test.gd"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(progression): add per-sector threat tiers with scaled rewards",
+      "terms": [
+        "add",
+        "feat",
+        "per-sector",
+        "progression",
+        "rewards",
+        "scaled",
+        "threat",
+        "tiers"
+      ],
+      "tests": [],
+      "useful": [
+        "godot/scripts/Enemy.gd",
+        "godot/scripts/Home.gd",
+        "godot/scripts/Hud.gd",
+        "godot/scripts/Main.gd",
+        "godot/scripts/MetaProgression.gd",
+        "godot/scripts/RunSession.gd",
+        "godot/scripts/SaveProfile.gd",
+        "godot/scripts/ThreatTierCatalog.gd"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -1881,17 +1889,19 @@
       "godot/scripts/CombatAudio.gd": 8,
       "godot/scripts/CombatFeel.gd": 4,
       "godot/scripts/DailyContract.gd": 4,
-      "godot/scripts/Enemy.gd": 8,
-      "godot/scripts/Home.gd": 4,
-      "godot/scripts/Hud.gd": 16,
+      "godot/scripts/Enemy.gd": 12,
+      "godot/scripts/Home.gd": 8,
+      "godot/scripts/Hud.gd": 20,
       "godot/scripts/ImpactFx.gd": 4,
       "godot/scripts/InfernoBlastFx.gd": 4,
       "godot/scripts/Main.gd": 40,
-      "godot/scripts/MetaProgression.gd": 4,
+      "godot/scripts/MetaProgression.gd": 8,
       "godot/scripts/Player.gd": 8,
       "godot/scripts/PostGrade.gd": 4,
       "godot/scripts/Projectile.gd": 12,
-      "godot/scripts/SaveProfile.gd": 4,
+      "godot/scripts/RunSession.gd": 4,
+      "godot/scripts/SaveProfile.gd": 8,
+      "godot/scripts/ThreatTierCatalog.gd": 4,
       "godot/scripts/UpgradeCatalog.gd": 4,
       "godot/scripts/VisualTheme.gd": 4,
       "godot/tests/android_play_export_contract_test.gd": 4,
@@ -1905,8 +1915,6 @@
       "godot/tests/elemental_protocols_render_test.gd": 8,
       "godot/tests/environment_identity_test.gd": 16,
       "godot/tests/first_playable_run_path_test.gd": 16,
-      "godot/tests/inferno_blast_wave_test.gd": 4,
-      "godot/tests/play_feature_graphic_render_test.gd": 4,
       "tools/environment/generate_cinder_foundry_candidate.py": 8,
       "tools/environment/generate_cryo_vault_candidate.py": 8,
       "tools/environment/generate_cryogenic_depths_candidate.py": 8,
@@ -3324,16 +3332,18 @@
       "godot/scripts/BurnStatusFx.gd": 4,
       "godot/scripts/CombatGroundMark.gd": 4,
       "godot/scripts/DailyContract.gd": 4,
-      "godot/scripts/Enemy.gd": 32,
-      "godot/scripts/Home.gd": 4,
-      "godot/scripts/Hud.gd": 12,
+      "godot/scripts/Enemy.gd": 36,
+      "godot/scripts/Home.gd": 8,
+      "godot/scripts/Hud.gd": 16,
       "godot/scripts/InfernoBlastFx.gd": 8,
-      "godot/scripts/Main.gd": 24,
-      "godot/scripts/MetaProgression.gd": 4,
+      "godot/scripts/Main.gd": 28,
+      "godot/scripts/MetaProgression.gd": 8,
       "godot/scripts/Player.gd": 24,
       "godot/scripts/PostGrade.gd": 4,
       "godot/scripts/Projectile.gd": 16,
-      "godot/scripts/SaveProfile.gd": 4,
+      "godot/scripts/RunSession.gd": 4,
+      "godot/scripts/SaveProfile.gd": 8,
+      "godot/scripts/ThreatTierCatalog.gd": 4,
       "godot/scripts/UpgradeCatalog.gd": 4,
       "godot/scripts/VisualTheme.gd": 4,
       "godot/scripts/WeaponProfiles.gd": 4,
@@ -4752,6 +4762,16 @@
       "godot/tests/industrial_prop_material_test.gd": 4,
       "godot/tests/spatial_hash_test.gd": 4
     },
+    "per-sector": {
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/MetaProgression.gd": 4,
+      "godot/scripts/RunSession.gd": 4,
+      "godot/scripts/SaveProfile.gd": 4,
+      "godot/scripts/ThreatTierCatalog.gd": 4
+    },
     "per-surface": {
       "godot/scripts/AssetLibrary.gd": 4,
       "godot/tests/enemy_silhouette_identity_test.gd": 4
@@ -5023,7 +5043,14 @@
     },
     "progression": {
       "godot/scripts/CombatAudio.gd": 4,
-      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 8,
+      "godot/scripts/MetaProgression.gd": 4,
+      "godot/scripts/RunSession.gd": 4,
+      "godot/scripts/SaveProfile.gd": 4,
+      "godot/scripts/ThreatTierCatalog.gd": 4,
       "godot/tests/authored_audio_asset_test.gd": 4,
       "godot/tests/combat_audio_feedback_test.gd": 4,
       "godot/tests/first_playable_run_path_test.gd": 4,
@@ -5469,7 +5496,14 @@
       "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java": 8
     },
     "rewards": {
-      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/Hud.gd": 8,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/MetaProgression.gd": 4,
+      "godot/scripts/RunSession.gd": 4,
+      "godot/scripts/SaveProfile.gd": 4,
+      "godot/scripts/ThreatTierCatalog.gd": 4,
       "godot/tests/hud_readability_hierarchy_test.gd": 4
     },
     "rework": {
@@ -5592,6 +5626,16 @@
     "scale": {
       "godot/scripts/Enemy.gd": 4,
       "godot/tests/damage_number_budget_test.gd": 4
+    },
+    "scaled": {
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/MetaProgression.gd": 4,
+      "godot/scripts/RunSession.gd": 4,
+      "godot/scripts/SaveProfile.gd": 4,
+      "godot/scripts/ThreatTierCatalog.gd": 4
     },
     "scatter": {
       "godot/scripts/Projectile.gd": 4,
@@ -6135,10 +6179,30 @@
       "godot/tests/environment_identity_test.gd": 4,
       "godot/tests/industrial_prop_material_test.gd": 4
     },
+    "threat": {
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/MetaProgression.gd": 4,
+      "godot/scripts/RunSession.gd": 4,
+      "godot/scripts/SaveProfile.gd": 4,
+      "godot/scripts/ThreatTierCatalog.gd": 4
+    },
     "threats": {
       "godot/scripts/Hud.gd": 4,
       "godot/scripts/Main.gd": 4,
       "godot/tests/hud_readability_hierarchy_test.gd": 4
+    },
+    "tiers": {
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/MetaProgression.gd": 4,
+      "godot/scripts/RunSession.gd": 4,
+      "godot/scripts/SaveProfile.gd": 4,
+      "godot/scripts/ThreatTierCatalog.gd": 4
     },
     "tiles": {
       "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java": 4,
