@@ -265,3 +265,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Mode performance : réglage `performance_mode` (camp, libellé `MODE PERFORMANCE`), `DZPerformance.low_effects` ; réduit les motes ambiantes 32→16, coupe les étincelles `ImpactSparks` des impacts, divise par deux l'intensité météo et rapproche le LOD armure ennemie de 20 m à 12 m ; aucun changement de gameplay.
 
 - [x] Montée de niveau : `LevelUpBurst` (ImpactFx cyan, scale 1.65) déclenché au centre du survivant en même temps que le cue `level_up`, avant l'ouverture du panneau d'amélioration ; aucune lumière ni particule persistante supplémentaire.
+
+- [x] Optimisation armure ennemie : les sangles/visières partagent le matériau `M_Enemy_Armor` (fin du matériau séparé `M_Enemy_Strap`) ; chaque pièce rigide n'a plus que 2 surfaces de rendu (armure + glow) au lieu de 3, soit ~33 % de draw calls d'armure en moins par ennemi, à géométrie et LOD inchangés (3296 tris).

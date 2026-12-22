@@ -43,7 +43,9 @@ def read_joints(path: Path) -> dict:
 
 def mats():
     armor = hs.material("M_Enemy_Armor", (0.105, 0.115, 0.125), 0.62, 0.48)
-    strap = hs.material("M_Enemy_Strap", (0.030, 0.032, 0.034), 0.05, 0.88)
+    # Straps share the armor material so each rigid piece keeps only two
+    # draw surfaces (armor + glow) on mobile instead of three.
+    strap = armor
     glow = hs.material("M_Enemy_Glow", (0.45, 0.95, 0.72), 0.0, 0.30,
                        (0.30, 1.0, 0.68), 2.0)
     return armor, strap, glow
