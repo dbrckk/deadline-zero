@@ -9,12 +9,70 @@
     "top_score": 33
   },
   "cache": {
-    "fingerprint": "bd5270d31f79f6126e76f7d9a4409bdf4614f28b8dbeb3db970d5df5274bf134",
+    "fingerprint": "0e64d0c6746db35e55e4b59d4bf20c8048440bb55c8a62eb1876aae175c3e5bf",
     "hit": false
   },
-  "candidate_count": 442,
+  "candidate_count": 446,
   "fallback": "If bounded context is insufficient, expand only to budget.expand_to, then use architecture/segmented maps and targeted source search.",
   "files": [
+    {
+      "learning_score": 0,
+      "matched_terms": [
+        "game"
+      ],
+      "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java",
+      "reasons": [
+        "impact",
+        "search-index"
+      ],
+      "score": 33,
+      "symbols": [
+        "AndroidGameplayVisualProbeTest",
+        "activity",
+        "armBossReveal",
+        "capture",
+        "capturesBossRevealCameraFraming",
+        "capturesChampionVariantCrowd",
+        "capturesCinderGunnerGameplayAndAttackFrames",
+        "capturesCloudSaveScreen",
+        "capturesCryoVaultGameplay",
+        "capturesCryogenicDepthsGameplay",
+        "capturesExpandedUpgradePoolOverlay",
+        "capturesForgeHoundGameplayAndAttackFrames",
+        "capturesFrostColossusGameplay",
+        "capturesGraphicsQualitySettings",
+        "capturesHarvesterGameplayAndAttackFrames",
+        "capturesNullArchonGameplayAndAttackFrames",
+        "capturesNullWardGameplayAndAttackFrames",
+        "capturesPhaseStalkerGameplayAndAttackFrames",
+        "capturesQuarantineYardGameplay",
+        "capturesRevenantGameplayAndAttackFrames"
+      ]
+    },
+    {
+      "learning_score": 0,
+      "matched_terms": [
+        "game"
+      ],
+      "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidPerformanceProbeTest.java",
+      "reasons": [
+        "impact",
+        "search-index"
+      ],
+      "score": 33,
+      "symbols": [
+        "AndroidPerformanceProbeTest",
+        "activity",
+        "game",
+        "injectLoad",
+        "injectStressLoad",
+        "recordsHordeProjectileStressTelemetry",
+        "recordsLoadedGameplayPerformanceTelemetry",
+        "runOnGameThread",
+        "waitForTelemetry",
+        "writeBenchmarkJson"
+      ]
+    },
     {
       "learning_score": 0,
       "matched_terms": [
@@ -53,17 +111,21 @@
       "matched_terms": [
         "game"
       ],
-      "path": "core/src/main/java/com/deadlinezero/game/abilities/AbilityUpgradeGuidance.java",
+      "path": "core/src/main/java/com/deadlinezero/game/ai/EnemyPatternCatalog.java",
       "reasons": [
         "impact",
         "search-index"
       ],
       "score": 33,
       "symbols": [
-        "AbilityUpgradeGuidance",
-        "abilityType",
-        "activatingSynergy",
-        "key"
+        "ChargePattern",
+        "EnemyPatternCatalog",
+        "RangedPattern",
+        "baseRanged",
+        "charge",
+        "cinderGunner",
+        "ranged",
+        "staticSeer"
       ]
     },
     {
@@ -71,17 +133,16 @@
       "matched_terms": [
         "game"
       ],
-      "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidFirstPlayableJourneyTest.java",
+      "path": "core/src/main/java/com/deadlinezero/game/ai/LeaperRegistry.java",
       "reasons": [
+        "impact",
         "search-index"
       ],
-      "score": 27,
+      "score": 33,
       "symbols": [
-        "AndroidFirstPlayableJourneyTest",
-        "activity",
-        "game",
-        "run",
-        "traversesContractCombatDefeatAndVictorySettlement"
+        "LeaperRegistry",
+        "contains",
+        "register"
       ]
     },
     {
@@ -89,69 +150,20 @@
       "matched_terms": [
         "game"
       ],
-      "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java",
+      "path": "core/src/main/java/com/deadlinezero/game/ai/LeaperRuntime.java",
       "reasons": [
+        "impact",
         "search-index"
       ],
-      "score": 27,
+      "score": 33,
       "symbols": [
-        "AndroidGameplayVisualProbeTest",
-        "activity",
-        "armBossReveal",
-        "capture",
-        "capturesBossRevealCameraFraming",
-        "capturesChampionVariantCrowd",
-        "capturesCinderGunnerGameplayAndAttackFrames",
-        "capturesCloudSaveScreen",
-        "capturesCryoVaultGameplay",
-        "capturesCryogenicDepthsGameplay",
-        "capturesExpandedUpgradePoolOverlay",
-        "capturesForgeHoundGameplayAndAttackFrames",
-        "capturesFrostColossusGameplay",
-        "capturesGraphicsQualitySettings",
-        "capturesHarvesterGameplayAndAttackFrames",
-        "capturesNullArchonGameplayAndAttackFrames",
-        "capturesNullWardGameplayAndAttackFrames",
-        "capturesPhaseStalkerGameplayAndAttackFrames",
-        "capturesQuarantineYardGameplay",
-        "capturesRevenantGameplayAndAttackFrames"
-      ]
-    },
-    {
-      "learning_score": 0,
-      "matched_terms": [
-        "game"
-      ],
-      "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGraphicsProfileProbeTest.java",
-      "reasons": [
-        "search-index"
-      ],
-      "score": 27,
-      "symbols": [
-        "AndroidGraphicsProfileProbeTest",
-        "Result",
-        "activity",
-        "everyGraphicsProfileAndFrameRateTargetReachesGameScreen",
-        "game",
-        "runOnGameThread",
-        "writeMatrix"
-      ]
-    },
-    {
-      "learning_score": 0,
-      "matched_terms": [
-        "game"
-      ],
-      "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidLauncherSmokeTest.java",
-      "reasons": [
-        "search-index"
-      ],
-      "score": 27,
-      "symbols": [
-        "AndroidLauncherSmokeTest",
-        "assertAttachedAndAlive",
-        "launcherCreatesRealLibgdxSurfaceAndStaysAlive",
-        "launcherSurvivesBackgroundForegroundAndActivityRecreation"
+        "LeaperRuntime",
+        "State",
+        "consumeImpact",
+        "contains",
+        "register",
+        "telegraphing",
+        "update"
       ]
     }
   ],

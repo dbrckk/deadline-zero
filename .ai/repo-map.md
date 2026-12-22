@@ -434,6 +434,7 @@ godot/
     MedKitDrop.gd
     MetaProgression.gd
     MilestoneCatalog.gd
+    Performance.gd
     Player.gd
     PostGrade.gd
     Projectile.gd
@@ -27867,7 +27868,8 @@ func _mount_enemy_armor() -> void:
 func _update_enemy_armor_lod() -> void:
     if enemy_armor_pieces.is_empty() or target == null or not is_instance_valid(target):
         return
-    var visible_now := kind == "boss" or target.global_position.distance_squared_to(global_position) < 400.0
+    var lod_sq := 144.0 if DZPerformance.low_effects else 400.0
+    var visible_now := kind == "boss" or target.global_position.distance_squared_to(global_position) < lod_sq
     for piece in enemy_armor_pieces:
         if is_instance_valid(piece) and piece.visible != visible_now:
             piece.visible = visible_now
@@ -28514,7 +28516,8 @@ const DEFAULTS := {
     "hit_stop_enabled": true,
     "language": "en",
     "colorblind_safe": false,
-    "large_text": false
+    "large_text": false,
+    "performance_mode": false
 }
 
 static func save(path: String, settings: Dictionary) -> Error:
@@ -28529,6 +28532,7 @@ static func save(path: String, settings: Dictionary) -> Error:
     config.set_value("comfort", "language", "fr" if String(settings.get("language", DEFAULTS["language"])) == "fr" else "en")
     config.set_value("comfort", "colorblind_safe", bool(settings.get("colorblind_safe", DEFAULTS["colorblind_safe"])))
     config.set_value("comfort", "large_text", bool(settings.get("large_text", DEFAULTS["large_text"])))
+    config.set_value("comfort", "performance_mode", bool(settings.get("performance_mode", DEFAULTS["performance_mode"])))
     return config.save(path)
 
 static func load_settings(path: String) -> Dictionary:
@@ -28546,6 +28550,7 @@ static func load_settings(path: String) -> Dictionary:
     result["language"] = "fr" if String(config.get_value("comfort", "language", DEFAULTS["language"])) == "fr" else "en"
     result["colorblind_safe"] = bool(config.get_value("comfort", "colorblind_safe", DEFAULTS["colorblind_safe"]))
     result["large_text"] = bool(config.get_value("comfort", "large_text", DEFAULTS["large_text"]))
+    result["performance_mode"] = bool(config.get_value("comfort", "performance_mode", DEFAULTS["performance_mode"]))
     return result
 ````
 
@@ -29607,7 +29612,8 @@ func _build_settings_overlay() -> void:
         ["haptics_enabled", "HAPTICS"], ["reduced_flashes", "REDUCED FLASHES"],
         ["camera_shake_enabled", "CAMERA SHAKE"], ["hit_stop_enabled", "HIT STOP"],
         ["colorblind_safe", "COLORBLIND MODE"],
-        ["large_text", "LARGE TEXT"]
+        ["large_text", "LARGE TEXT"],
+        ["performance_mode", "PERFORMANCE MODE"]
     ]:
         var key := String(spec[0])
         var toggle := CheckButton.new()
@@ -31750,6 +31756,8 @@ func _ready() -> void:
     flare_instance.material_override = flare_material
     add_child(flare_instance)
 
+    if DZPerformance.low_effects:
+        return
     var sparks := GPUParticles3D.new()
     sparks.name = "ImpactSparks"
     sparks.amount = 10
@@ -32320,6 +32328,7 @@ const FR := {
     "HIT STOP": "ARRÊT SUR IMPACT",
     "COLORBLIND MODE": "MODE DALTONIEN",
     "LARGE TEXT": "TEXTE AGRANDI",
+    "PERFORMANCE MODE": "MODE PERFORMANCE",
     "CLOSE": "FERMER",
     "LANGUAGE": "LANGUE",
     "ENGLISH": "ÉCRAN ANGLAIS",
@@ -32651,7 +32660,9 @@ const DEBUG_FRAME_SAMPLE_CAP := 240
 const DEBUG_FRAME_HITCH_THRESHOLD_US := 33333
 
 func _ready() -> void:
-    DZLocale.set_language(String(DZGameSettings.load_settings(SETTINGS_PATH).get("language", "en")))
+    var boot_settings := DZGameSettings.load_settings(SETTINGS_PATH)
+    DZLocale.set_language(String(boot_settings.get("language", "en")))
+    DZPerformance.low_effects = bool(boot_settings.get("performance_mode", false))
     randomize()
     spawn_rng.randomize()
     boss_phase_level = 1
@@ -33539,6 +33550,7 @@ func _load_audio_settings(path := SETTINGS_PATH) -> void:
     hit_stop_enabled = bool(settings.get("hit_stop_enabled", true))
     colorblind_safe = bool(settings.get("colorblind_safe", false))
     large_text = bool(settings.get("large_text", false))
+    DZPerformance.low_effects = bool(settings.get("performance_mode", false))
     if post_grade != null:
         post_grade.set_colorblind_safe(colorblind_safe)
     if hud != null:
@@ -33909,7 +33921,7 @@ func _build_ambient_motes() -> void:
     var motes_kind := String(visual_theme.get("motes_kind", "dust"))
     var particles := GPUParticles3D.new()
     particles.name = "AmbientMotes"
-    particles.amount = 32
+    particles.amount = 16 if DZPerformance.low_effects else 32
     particles.lifetime = 6.0
     particles.preprocess = 6.0
     particles.randomness = 0.34
@@ -35064,6 +35076,14 @@ static func claim_eligible(profile: Dictionary) -> Dictionary:
     if scrap > 0:
         profile["scrap"] = int(profile.get("scrap", 0)) + scrap
     return {"unlocked": fresh, "scrap": scrap}
+````
+
+## File: godot/scripts/Performance.gd
+````
+class_name DZPerformance
+extends RefCounted
+
+static var low_effects := false
 ````
 
 ## File: godot/scripts/Player.gd
@@ -36734,7 +36754,10 @@ func configure(theme: Dictionary) -> void:
     material.set_shader_parameter("low_health", 0.0)
     material.set_shader_parameter("low_health_pulse", 0.0 if reduced_flashes else 1.0)
     material.set_shader_parameter("weather_mode", float(theme.get("weather_mode", 0.0)))
-    material.set_shader_parameter("weather_intensity", float(theme.get("weather_intensity", 0.30)))
+    var weather_intensity := float(theme.get("weather_intensity", 0.30))
+    if DZPerformance.low_effects:
+        weather_intensity *= 0.5
+    material.set_shader_parameter("weather_intensity", weather_intensity)
     material.set_shader_parameter("weather_speed", float(theme.get("weather_speed", 0.5)))
     material.set_shader_parameter("weather_color", theme.get("motes_color", Color(0.62, 0.78, 0.88, 0.22)))
     material.set_shader_parameter("boss_pressure", 0.0)

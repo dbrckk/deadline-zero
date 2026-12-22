@@ -55,33 +55,35 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T15:22:14Z
+Generated: 2026-12-22T15:25:24Z
 
 ### Git
 - Branch: `main`
-- Head: `6dcd5615fa6c`
-- Commit date: 2026-12-22T15:21:52Z
-- Commit: feat(vfx): add overdrive aura particles and gold edge post-grade
-- Tracked files: 1320
+- Head: `986198b8f910`
+- Commit date: 2026-12-22T15:24:55Z
+- Commit: feat(performance): add mobile performance mode with reduced effects
+- Tracked files: 1321
 
 ### Recently changed files
 - `docs/QUALITY_VOCABULARY.md`
 - `godot/README.md`
+- `godot/scripts/Enemy.gd`
+- `godot/scripts/GameSettings.gd`
+- `godot/scripts/Home.gd`
+- `godot/scripts/ImpactFx.gd`
+- `godot/scripts/Locale.gd`
 - `godot/scripts/Main.gd`
-- `godot/scripts/Player.gd`
+- `godot/scripts/Performance.gd`
 - `godot/scripts/PostGrade.gd`
-- `godot/shaders/post_grade.gdshader`
+- `play/store/RELEASE_NOTES.md`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
+- `godot/scripts/Player.gd`
+- `godot/shaders/post_grade.gdshader`
 - `godot/shaders/floor_arena.gdshader`
-- `godot/scripts/Enemy.gd`
-- `godot/scripts/LightingDirector.gd`
-- `godot/scripts/Projectile.gd`
-- `godot/shaders/projectile_trail.gdshader`
-- `godot/tests/weapon_presentation_test.gd`
 
 ### Project signals
 - `build.gradle`

@@ -2,21 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "Simplify Play icon hero composition",
-      "terms": [
-        "composition",
-        "hero",
-        "icon",
-        "play",
-        "simplify"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/tests/play_icon_render_test.gd"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "Test enemy rim-light readability contract",
       "terms": [
         "contract",
@@ -1363,6 +1348,30 @@
         "godot/scripts/Player.gd",
         "godot/scripts/PostGrade.gd"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(performance): add mobile performance mode with reduced effects",
+      "terms": [
+        "add",
+        "effects",
+        "feat",
+        "mobile",
+        "mode",
+        "performance",
+        "reduced"
+      ],
+      "tests": [],
+      "useful": [
+        "godot/scripts/Enemy.gd",
+        "godot/scripts/GameSettings.gd",
+        "godot/scripts/Home.gd",
+        "godot/scripts/ImpactFx.gd",
+        "godot/scripts/Locale.gd",
+        "godot/scripts/Main.gd",
+        "godot/scripts/Performance.gd",
+        "godot/scripts/PostGrade.gd"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -1957,25 +1966,25 @@
       "godot/scripts/CombatFeel.gd": 4,
       "godot/scripts/DailyContract.gd": 8,
       "godot/scripts/DamageDirectionArc.gd": 4,
-      "godot/scripts/Enemy.gd": 20,
+      "godot/scripts/Enemy.gd": 24,
       "godot/scripts/FieldCache.gd": 4,
-      "godot/scripts/GameSettings.gd": 12,
-      "godot/scripts/Home.gd": 24,
+      "godot/scripts/GameSettings.gd": 16,
+      "godot/scripts/Home.gd": 28,
       "godot/scripts/Hud.gd": 28,
-      "godot/scripts/ImpactFx.gd": 4,
+      "godot/scripts/ImpactFx.gd": 8,
       "godot/scripts/InfernoBlastFx.gd": 4,
       "godot/scripts/LightingDirector.gd": 4,
       "godot/scripts/LoadoutCatalog.gd": 4,
-      "godot/scripts/Locale.gd": 12,
+      "godot/scripts/Locale.gd": 16,
       "godot/scripts/Main.gd": 40,
       "godot/scripts/MetaProgression.gd": 12,
       "godot/scripts/MilestoneCatalog.gd": 8,
+      "godot/scripts/Performance.gd": 4,
       "godot/scripts/Player.gd": 16,
-      "godot/scripts/PostGrade.gd": 12,
+      "godot/scripts/PostGrade.gd": 16,
       "godot/scripts/Projectile.gd": 16,
       "godot/scripts/RunSession.gd": 4,
       "godot/scripts/SaveProfile.gd": 12,
-      "godot/scripts/StageCatalog.gd": 4,
       "godot/scripts/UpgradeCatalog.gd": 8,
       "godot/tests/combat_audio_feedback_test.gd": 8,
       "godot/tests/elemental_protocols_render_test.gd": 8,
@@ -3248,6 +3257,14 @@
     },
     "effects": {
       "godot/scripts/BurnStatusFx.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/GameSettings.gd": 4,
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/ImpactFx.gd": 4,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Performance.gd": 4,
+      "godot/scripts/PostGrade.gd": 4,
       "godot/scripts/Projectile.gd": 4,
       "godot/tests/burn_status_fx_test.gd": 4,
       "godot/tests/elemental_protocols_render_test.gd": 4
@@ -3504,18 +3521,20 @@
       "godot/scripts/DamageDirectionArc.gd": 4,
       "godot/scripts/Enemy.gd": 40,
       "godot/scripts/FieldCache.gd": 4,
-      "godot/scripts/GameSettings.gd": 12,
-      "godot/scripts/Home.gd": 24,
+      "godot/scripts/GameSettings.gd": 16,
+      "godot/scripts/Home.gd": 28,
       "godot/scripts/Hud.gd": 24,
+      "godot/scripts/ImpactFx.gd": 4,
       "godot/scripts/InfernoBlastFx.gd": 8,
       "godot/scripts/LightingDirector.gd": 4,
       "godot/scripts/LoadoutCatalog.gd": 4,
-      "godot/scripts/Locale.gd": 12,
+      "godot/scripts/Locale.gd": 16,
       "godot/scripts/Main.gd": 40,
       "godot/scripts/MetaProgression.gd": 12,
       "godot/scripts/MilestoneCatalog.gd": 8,
+      "godot/scripts/Performance.gd": 4,
       "godot/scripts/Player.gd": 32,
-      "godot/scripts/PostGrade.gd": 12,
+      "godot/scripts/PostGrade.gd": 16,
       "godot/scripts/Projectile.gd": 20,
       "godot/scripts/RunSession.gd": 4,
       "godot/scripts/SaveProfile.gd": 12,
@@ -4736,8 +4755,15 @@
       "core/src/main/java/com/deadlinezero/game/ui/UiRenderer.java": 4
     },
     "mobile": {
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/GameSettings.gd": 4,
+      "godot/scripts/Home.gd": 4,
       "godot/scripts/Hud.gd": 4,
-      "godot/scripts/Main.gd": 4,
+      "godot/scripts/ImpactFx.gd": 4,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 8,
+      "godot/scripts/Performance.gd": 4,
+      "godot/scripts/PostGrade.gd": 4,
       "godot/tests/boss_encounter_render_test.gd": 4,
       "godot/tests/first_playable_run_path_test.gd": 4,
       "godot/tests/mobile_orientation_test.gd": 12,
@@ -4751,6 +4777,16 @@
       "godot/tests/authored_asphalt_pbr_floor_test.gd": 4,
       "godot/tests/enemy_silhouette_identity_test.gd": 4,
       "godot/tests/soft_contact_shadow_budget_test.gd": 4
+    },
+    "mode": {
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/GameSettings.gd": 4,
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/ImpactFx.gd": 4,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Performance.gd": 4,
+      "godot/scripts/PostGrade.gd": 4
     },
     "motion": {
       "godot/scripts/Enemy.gd": 4,
@@ -5068,7 +5104,14 @@
       "tools/android/scan_runtime_log.py": 4
     },
     "performance": {
-      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/GameSettings.gd": 4,
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/ImpactFx.gd": 4,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 8,
+      "godot/scripts/Performance.gd": 4,
+      "godot/scripts/PostGrade.gd": 4,
       "godot/tests/first_playable_run_path_test.gd": 8
     },
     "perimeter": {
@@ -5558,6 +5601,16 @@
       "core/src/test/java/com/deadlinezero/game/visual/EnemyHealthBarPresentationTest.java": 4,
       "godot/scripts/Main.gd": 4,
       "godot/tests/environment_identity_test.gd": 4
+    },
+    "reduced": {
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/GameSettings.gd": 4,
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/ImpactFx.gd": 4,
+      "godot/scripts/Locale.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Performance.gd": 4,
+      "godot/scripts/PostGrade.gd": 4
     },
     "reference": {
       "core/src/main/java/com/deadlinezero/game/audio/AudioCueLimiter.java": 4,
