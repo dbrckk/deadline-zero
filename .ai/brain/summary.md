@@ -1,16 +1,16 @@
 # Repo Brain
 
 - Index mode: incremental
-- Files indexed: 604
-- Files reparsed this run: 0
-- Symbols: 3496
+- Files indexed: 605
+- Files reparsed this run: 5
+- Symbols: 3497
 - Internal import edges: 830
-- Impacted files: 0
-- Selected tests: 0
+- Impacted files: 60
+- Selected tests: 36
 
 ## Languages
 - java: 422 files
-- gdscript: 117 files
+- gdscript: 118 files
 - python: 65 files
 
 ## Highest-density symbol files

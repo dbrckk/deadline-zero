@@ -2,23 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "Cover music volume in run-end settings contract",
-      "terms": [
-        "contract",
-        "cover",
-        "music",
-        "run-end",
-        "settings",
-        "volume"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/scripts/Hud.gd",
-        "godot/tests/run_end_ux_test.gd"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "Add original UI and progression audio cues",
       "terms": [
         "add",
@@ -1380,6 +1363,30 @@
         "godot/scripts/Player.gd",
         "godot/scripts/VisualTheme.gd"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(gamefeel): add boss phase break burst and escalating kill-chain pitch",
+      "terms": [
+        "add",
+        "boss",
+        "break",
+        "burst",
+        "escalating",
+        "feat",
+        "gamefeel",
+        "kill-chain",
+        "phase",
+        "pitch"
+      ],
+      "tests": [],
+      "useful": [
+        "godot/scripts/Accessibility.gd",
+        "godot/scripts/Enemy.gd",
+        "godot/scripts/EnemyProjectile.gd",
+        "godot/scripts/Main.gd",
+        "godot/scripts/SectorHazard.gd"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -1967,6 +1974,7 @@
       "core/src/test/java/com/deadlinezero/game/progression/UpgradePoolTest.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/BossRevealCameraProfileTest.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/EnvironmentArtCatalogTest.java": 4,
+      "godot/scripts/Accessibility.gd": 4,
       "godot/scripts/ArcLinkFx.gd": 4,
       "godot/scripts/AssetLibrary.gd": 4,
       "godot/scripts/BurnStatusFx.gd": 4,
@@ -1974,7 +1982,8 @@
       "godot/scripts/CombatFeel.gd": 4,
       "godot/scripts/DailyContract.gd": 8,
       "godot/scripts/DamageDirectionArc.gd": 4,
-      "godot/scripts/Enemy.gd": 24,
+      "godot/scripts/Enemy.gd": 28,
+      "godot/scripts/EnemyProjectile.gd": 4,
       "godot/scripts/FieldCache.gd": 4,
       "godot/scripts/GameSettings.gd": 16,
       "godot/scripts/Home.gd": 28,
@@ -1987,11 +1996,9 @@
       "godot/scripts/Main.gd": 40,
       "godot/scripts/MetaProgression.gd": 12,
       "godot/scripts/MilestoneCatalog.gd": 8,
-      "godot/scripts/Performance.gd": 4,
       "godot/scripts/Player.gd": 16,
       "godot/scripts/PostGrade.gd": 16,
       "godot/scripts/Projectile.gd": 16,
-      "godot/scripts/RunSession.gd": 4,
       "godot/scripts/SaveProfile.gd": 12,
       "godot/scripts/UpgradeCatalog.gd": 8,
       "godot/tests/combat_audio_feedback_test.gd": 8,
@@ -2418,12 +2425,15 @@
       "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/BossRevealCameraProfileTest.java": 8,
+      "godot/scripts/Accessibility.gd": 4,
       "godot/scripts/AssetLibrary.gd": 4,
-      "godot/scripts/Enemy.gd": 12,
+      "godot/scripts/Enemy.gd": 16,
+      "godot/scripts/EnemyProjectile.gd": 4,
       "godot/scripts/Hud.gd": 4,
       "godot/scripts/LightingDirector.gd": 4,
-      "godot/scripts/Main.gd": 12,
+      "godot/scripts/Main.gd": 16,
       "godot/scripts/Projectile.gd": 4,
+      "godot/scripts/SectorHazard.gd": 4,
       "godot/tests/boss_hud_identity_test.gd": 4,
       "godot/tests/boss_reveal_camera_test.gd": 4,
       "godot/tests/enemy_shadow_budget_test.gd": 4,
@@ -2448,7 +2458,11 @@
     "break": {
       "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/EnvironmentFloorVariationTest.java": 4,
-      "godot/scripts/Main.gd": 4
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/EnemyProjectile.gd": 4,
+      "godot/scripts/Main.gd": 8,
+      "godot/scripts/SectorHazard.gd": 4
     },
     "bright": {
       "godot/scripts/AssetLibrary.gd": 4,
@@ -2577,7 +2591,11 @@
       "godot/tests/elemental_protocols_render_test.gd": 4
     },
     "burst": {
-      "godot/scripts/Main.gd": 4
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/EnemyProjectile.gd": 4,
+      "godot/scripts/Main.gd": 8,
+      "godot/scripts/SectorHazard.gd": 4
     },
     "by": {
       "godot/scripts/Projectile.gd": 4,
@@ -3407,6 +3425,13 @@
       "tools/environment/upsert_environment_atlas.py": 4,
       "tools/environment/validate_environment_art_contract.py": 4
     },
+    "escalating": {
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/EnemyProjectile.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/SectorHazard.gd": 4
+    },
     "establish": {
       "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java": 4,
@@ -3544,6 +3569,7 @@
       "godot/tests/boss_hud_identity_test.gd": 4
     },
     "feat": {
+      "godot/scripts/Accessibility.gd": 4,
       "godot/scripts/ArcLinkFx.gd": 8,
       "godot/scripts/AssetLibrary.gd": 24,
       "godot/scripts/BurnStatusFx.gd": 4,
@@ -3551,7 +3577,7 @@
       "godot/scripts/DailyContract.gd": 8,
       "godot/scripts/DamageDirectionArc.gd": 4,
       "godot/scripts/Enemy.gd": 40,
-      "godot/scripts/EnemyProjectile.gd": 4,
+      "godot/scripts/EnemyProjectile.gd": 8,
       "godot/scripts/FieldCache.gd": 4,
       "godot/scripts/GameSettings.gd": 16,
       "godot/scripts/Home.gd": 28,
@@ -3570,6 +3596,7 @@
       "godot/scripts/Projectile.gd": 20,
       "godot/scripts/RunSession.gd": 4,
       "godot/scripts/SaveProfile.gd": 12,
+      "godot/scripts/SectorHazard.gd": 4,
       "godot/scripts/StageCatalog.gd": 4,
       "godot/scripts/TextScale.gd": 4,
       "godot/scripts/ThreatTierCatalog.gd": 4,
@@ -3866,16 +3893,19 @@
       "godot/tests/run_end_ux_test.gd": 4
     },
     "gamefeel": {
+      "godot/scripts/Accessibility.gd": 4,
       "godot/scripts/ArcLinkFx.gd": 8,
       "godot/scripts/AssetLibrary.gd": 8,
       "godot/scripts/BurnStatusFx.gd": 4,
-      "godot/scripts/Enemy.gd": 12,
+      "godot/scripts/Enemy.gd": 16,
+      "godot/scripts/EnemyProjectile.gd": 4,
       "godot/scripts/Hud.gd": 4,
       "godot/scripts/ImpactFx.gd": 4,
       "godot/scripts/InfernoBlastFx.gd": 4,
-      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Main.gd": 8,
       "godot/scripts/Player.gd": 8,
       "godot/scripts/Projectile.gd": 20,
+      "godot/scripts/SectorHazard.gd": 4,
       "godot/scripts/XpOrb.gd": 4,
       "godot/tests/arc_chain_link_fx_test.gd": 8,
       "godot/tests/burn_status_fx_test.gd": 4,
@@ -4429,6 +4459,13 @@
       "godot/tests/status_effects_test.gd": 4,
       "tools/blender/build_industrial_kit.py": 4,
       "tools/blender/promote_kenney_space_kit.py": 4
+    },
+    "kill-chain": {
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/EnemyProjectile.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/SectorHazard.gd": 4
     },
     "kills": {
       "godot/scripts/CombatGroundMark.gd": 4,
@@ -5170,10 +5207,13 @@
     },
     "phase": {
       "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java": 4,
-      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/Enemy.gd": 8,
+      "godot/scripts/EnemyProjectile.gd": 4,
       "godot/scripts/LightingDirector.gd": 4,
-      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Main.gd": 8,
       "godot/scripts/Projectile.gd": 4,
+      "godot/scripts/SectorHazard.gd": 4,
       "godot/tests/weapon_presentation_test.gd": 4
     },
     "phone-scale": {
@@ -5199,6 +5239,13 @@
       "tools/environment/test_validate_environment_art_contract.py": 4,
       "tools/environment/upsert_environment_atlas.py": 4,
       "tools/environment/validate_environment_art_contract.py": 4
+    },
+    "pitch": {
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/EnemyProjectile.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/SectorHazard.gd": 4
     },
     "plates": {
       "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java": 4,

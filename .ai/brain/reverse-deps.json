@@ -6964,6 +6964,17 @@
       "in_degree": 0,
       "out_degree": 10
     },
+    "godot/scripts/Accessibility.gd": {
+      "dependencies": [],
+      "dependents": [
+        "godot/scripts/Enemy.gd",
+        "godot/scripts/EnemyProjectile.gd",
+        "godot/scripts/Main.gd",
+        "godot/scripts/SectorHazard.gd"
+      ],
+      "in_degree": 4,
+      "out_degree": 0
+    },
     "godot/scripts/ArcLinkFx.gd": {
       "dependencies": [
         "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGraphicsProfileProbeTest.java",
@@ -7112,6 +7123,7 @@
         "core/src/main/java/com/deadlinezero/game/visual/SingularityImpactTracker.java",
         "core/src/main/java/com/deadlinezero/game/visual/UpgradePresentation.java",
         "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
+        "godot/scripts/Accessibility.gd",
         "godot/scripts/AssetLibrary.gd",
         "godot/scripts/CombatAudio.gd",
         "godot/scripts/EnemyProjectile.gd",
@@ -7200,10 +7212,11 @@
         "godot/tests/world_target_lock_test.gd"
       ],
       "in_degree": 79,
-      "out_degree": 15
+      "out_degree": 16
     },
     "godot/scripts/EnemyProjectile.gd": {
       "dependencies": [
+        "godot/scripts/Accessibility.gd",
         "godot/scripts/Player.gd"
       ],
       "dependents": [
@@ -7220,7 +7233,7 @@
         "godot/tests/native_enemy_behavior_test.gd"
       ],
       "in_degree": 11,
-      "out_degree": 1
+      "out_degree": 2
     },
     "godot/scripts/FieldCache.gd": {
       "dependencies": [
@@ -7390,6 +7403,7 @@
         "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
         "core/src/main/java/com/deadlinezero/game/visual/SingularityImpactTracker.java",
         "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
+        "godot/scripts/Accessibility.gd",
         "godot/scripts/AssetLibrary.gd",
         "godot/scripts/AudioMix.gd",
         "godot/scripts/CombatAudio.gd",
@@ -7423,7 +7437,7 @@
       ],
       "dependents": [],
       "in_degree": 0,
-      "out_degree": 42
+      "out_degree": 43
     },
     "godot/scripts/MedKitDrop.gd": {
       "dependencies": [
@@ -7642,6 +7656,7 @@
     "godot/scripts/SectorHazard.gd": {
       "dependencies": [
         "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+        "godot/scripts/Accessibility.gd",
         "godot/scripts/AssetLibrary.gd",
         "godot/scripts/CombatAudio.gd",
         "godot/scripts/Player.gd"
@@ -7650,7 +7665,7 @@
         "godot/scripts/Main.gd"
       ],
       "in_degree": 1,
-      "out_degree": 4
+      "out_degree": 5
     },
     "godot/scripts/SpatialHash.gd": {
       "dependencies": [

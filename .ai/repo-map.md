@@ -408,6 +408,7 @@ godot/
           SOURCE.json
     asset_manifest.json
   scripts/
+    Accessibility.gd
     ArcLinkFx.gd
     AssetLibrary.gd
     AudioMix.gd
@@ -24618,6 +24619,30 @@ tasks.register('smokeRun', JavaExec) {
 }
 ````
 
+## File: godot/scripts/Accessibility.gd
+````
+class_name DZAccessibility
+extends RefCounted
+
+static var colorblind_safe := false
+
+static func danger_primary() -> Color:
+    return Color(1.0, 0.62, 0.08) if colorblind_safe else Color(1.0, 0.22, 0.025)
+
+static func danger_hot() -> Color:
+    return Color(0.78, 0.94, 1.0) if colorblind_safe else Color(1.0, 0.075, 0.006)
+
+static func danger_albedo_alpha(target_alpha: float) -> Color:
+    var base := danger_primary()
+    return Color(base.r, base.g, base.b, target_alpha)
+
+static func hazard_accent(fallback: Color) -> Color:
+    return Color(1.0, 0.66, 0.10) if colorblind_safe else fallback
+
+static func hostile_bolt_color() -> Color:
+    return Color(1.0, 0.86, 0.34) if colorblind_safe else Color(0.18, 0.72, 1.0)
+````
+
 ## File: godot/scripts/ArcLinkFx.gd
 ````
 class_name DZArcLinkFx
@@ -27247,10 +27272,10 @@ func _show_telegraph(radius: float, duration: float) -> void:
     get_tree().current_scene.add_child(telegraph_visual)
     telegraph_visual.global_position = global_position.lerp(attack_target_position, 0.58) + Vector3(0.0, 0.035, 0.0)
     telegraph_material = StandardMaterial3D.new()
-    telegraph_material.albedo_color = Color(1.0, 0.22, 0.025, 0.42)
+    telegraph_material.albedo_color = DZAccessibility.danger_albedo_alpha(0.42)
     telegraph_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
     telegraph_material.emission_enabled = true
-    telegraph_material.emission = Color(1.0, 0.075, 0.006)
+    telegraph_material.emission = DZAccessibility.danger_hot()
     telegraph_material.emission_energy_multiplier = 1.7
     telegraph_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     telegraph_visual.material_override = telegraph_material
@@ -27289,7 +27314,10 @@ func _show_telegraph(radius: float, duration: float) -> void:
     elif kind == "elite":
         tween.tween_property(telegraph_visual, "rotation:y", PI / 6.0, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
     tween.tween_property(telegraph_material, "emission_energy_multiplier", 5.8 if kind == "boss" else 4.6, duration).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
-    tween.tween_property(telegraph_material, "albedo_color", Color(1.0, 0.07, 0.008, 0.92 if kind == "boss" else 0.78), duration).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+    var hot_final := DZAccessibility.danger_hot()
+    tween.tween_property(telegraph_material, "albedo_color",
+        Color(hot_final.r, hot_final.g, hot_final.b, 0.92 if kind == "boss" else 0.78),
+        duration).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
     tween.chain().tween_callback(telegraph_visual.queue_free)
 
 func _add_directional_telegraph_lane() -> void:
@@ -28318,6 +28346,7 @@ static var _trail_mesh: BoxMesh
 static var _core_material: StandardMaterial3D
 static var _halo_material: StandardMaterial3D
 static var _trail_material: ShaderMaterial
+static var _material_mode := -1
 
 func configure(target_position: Vector3, chase_target: Node3D, amount: float, speed := 8.6) -> void:
     target = chase_target
@@ -28390,35 +28419,50 @@ static func _shared_trail_mesh() -> BoxMesh:
     _trail_mesh.size = Vector3(0.07, 0.07, 0.78)
     return _trail_mesh
 
+static func _sync_material_mode() -> void:
+    var mode := 1 if DZAccessibility.colorblind_safe else 0
+    if _material_mode == mode:
+        return
+    _material_mode = mode
+    _core_material = null
+    _halo_material = null
+    _trail_material = null
+
 static func _shared_core_material() -> StandardMaterial3D:
+    _sync_material_mode()
     if _core_material != null:
         return _core_material
+    var bolt := DZAccessibility.hostile_bolt_color()
     _core_material = StandardMaterial3D.new()
-    _core_material.albedo_color = Color(0.08, 0.78, 1.0)
+    _core_material.albedo_color = bolt.lightened(0.08)
     _core_material.emission_enabled = true
-    _core_material.emission = Color(0.04, 0.66, 1.0)
+    _core_material.emission = bolt.darkened(0.12)
     _core_material.emission_energy_multiplier = 5.2
     _core_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     return _core_material
 
 static func _shared_halo_material() -> StandardMaterial3D:
+    _sync_material_mode()
     if _halo_material != null:
         return _halo_material
+    var bolt := DZAccessibility.hostile_bolt_color()
     _halo_material = StandardMaterial3D.new()
-    _halo_material.albedo_color = Color(0.08, 0.72, 1.0, 0.18)
+    _halo_material.albedo_color = Color(bolt.r, bolt.g, bolt.b, 0.18)
     _halo_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
     _halo_material.emission_enabled = true
-    _halo_material.emission = Color(0.04, 0.55, 1.0)
+    _halo_material.emission = bolt.darkened(0.18)
     _halo_material.emission_energy_multiplier = 2.6
     _halo_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     return _halo_material
 
 static func _shared_trail_material() -> ShaderMaterial:
+    _sync_material_mode()
     if _trail_material != null:
         return _trail_material
+    var bolt := DZAccessibility.hostile_bolt_color()
     var material := ShaderMaterial.new()
     material.shader = load("res://shaders/projectile_trail.gdshader")
-    material.set_shader_parameter("trail_color", Color(0.18, 0.72, 1.0, 0.86))
+    material.set_shader_parameter("trail_color", Color(bolt.r, bolt.g, bolt.b, 0.86))
     material.set_shader_parameter("energy", 3.6)
     _trail_material = material
     return _trail_material
@@ -33169,6 +33213,15 @@ func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
         post_grade.set_boss_pressure(phase)
     if lighting != null:
         lighting.set_boss_phase(phase)
+    var phase_fx := ImpactFx.new()
+    phase_fx.name = "BossPhaseBreakBurst"
+    phase_fx.color = Color(1.0, 0.44, 0.12) if phase == 2 else Color(1.0, 0.20, 0.16)
+    phase_fx.scale_boost = 2.05 if phase == 2 else 2.35
+    add_child(phase_fx)
+    phase_fx.global_position = at - Vector3(0.0, 0.45, 0.0)
+    if camera_shake_enabled:
+        camera_kick = maxf(camera_kick, 0.10 + 0.03 * float(phase))
+        impact_fov_pulse = maxf(impact_fov_pulse, 0.55 + 0.15 * float(phase))
     if hud != null:
         hud.pulse_boss_phase(phase)
     var fx := ImpactFx.new()
@@ -33286,7 +33339,7 @@ func _on_enemy_died(xp_value: int, at: Vector3) -> void:
     if hud != null and kill_chain >= 2:
         hud.show_kill_chain(kill_chain)
     if kill_chain >= 5 and kill_chain % 5 == 0:
-        _play_ui_audio("chain")
+        _play_ui_audio("chain", clampf(0.92 + float(kill_chain) * 0.012, 0.92, 1.34))
         if camera_shake_enabled:
             camera_kick = maxf(camera_kick, 0.080 + minf(float(kill_chain), 25.0) * 0.002)
     _sync_overdrive()
@@ -33554,6 +33607,7 @@ func _load_audio_settings(path := SETTINGS_PATH) -> void:
     camera_shake_enabled = bool(settings.get("camera_shake_enabled", true))
     hit_stop_enabled = bool(settings.get("hit_stop_enabled", true))
     colorblind_safe = bool(settings.get("colorblind_safe", false))
+    DZAccessibility.colorblind_safe = colorblind_safe
     large_text = bool(settings.get("large_text", false))
     DZPerformance.low_effects = bool(settings.get("performance_mode", false))
     if post_grade != null:
@@ -37709,10 +37763,11 @@ func _play_cue(key: String) -> void:
     audio.play()
 
 func _build_visual() -> void:
+    var display_accent := DZAccessibility.hazard_accent(accent)
     core_material = StandardMaterial3D.new()
-    core_material.albedo_color = accent
+    core_material.albedo_color = display_accent
     core_material.emission_enabled = true
-    core_material.emission = accent
+    core_material.emission = display_accent
     core_material.emission_energy_multiplier = 1.15
     core_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     var authored_vent := DZAssetLibrary.sector_vent()
@@ -37739,16 +37794,16 @@ func _build_visual() -> void:
     telegraph.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     telegraph_material = ShaderMaterial.new()
     telegraph_material.shader = load("res://shaders/hazard_telegraph.gdshader")
-    telegraph_material.set_shader_parameter("accent", accent)
+    telegraph_material.set_shader_parameter("accent", display_accent)
     telegraph_material.set_shader_parameter("radius_ratio", BLAST_RADIUS / 4.4)
     telegraph.material_override = telegraph_material
     telegraph.visible = false
     add_child(telegraph)
 
     column_material = StandardMaterial3D.new()
-    column_material.albedo_color = Color(accent.r, accent.g, accent.b, 0.42)
+    column_material.albedo_color = Color(display_accent.r, display_accent.g, display_accent.b, 0.42)
     column_material.emission_enabled = true
-    column_material.emission = accent
+    column_material.emission = display_accent
     eruption_column = MeshInstance3D.new()
     eruption_column.name = "EruptionColumn"
     var cross := ArrayMesh.new()
@@ -37770,7 +37825,7 @@ func _build_visual() -> void:
     eruption_column.mesh = st.commit()
     var eruption_mat := ShaderMaterial.new()
     eruption_mat.shader = load("res://shaders/hazard_eruption.gdshader")
-    eruption_mat.set_shader_parameter("accent", Color(accent.r, accent.g, accent.b, 0.82))
+    eruption_mat.set_shader_parameter("accent", Color(display_accent.r, display_accent.g, display_accent.b, 0.82))
     eruption_flash_material = eruption_mat
     eruption_column.material_override = eruption_mat
     eruption_column.position.y = 0.05
