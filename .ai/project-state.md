@@ -51,21 +51,23 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T01:06:31Z
+Generated: 2026-12-22T01:13:03Z
 
 ### Git
 - Branch: `main`
-- Head: `7aab23a892ea`
-- Commit date: 2026-12-22T01:06:10Z
-- Commit: feat(run): add authored field cache supply drops with overdrive boost
-- Tracked files: 1314
+- Head: `aed9e38fcd3b`
+- Commit date: 2026-12-22T01:12:37Z
+- Commit: feat(i18n): add English/French core UI toggle
+- Tracked files: 1315
 
 ### Recently changed files
 - `docs/QUALITY_VOCABULARY.md`
 - `godot/README.md`
-- `godot/scripts/FieldCache.gd`
+- `godot/scripts/GameSettings.gd`
+- `godot/scripts/Home.gd`
+- `godot/scripts/Hud.gd`
+- `godot/scripts/Locale.gd`
 - `godot/scripts/Main.gd`
-- `play/store/LISTING.md`
 - `play/store/RELEASE_NOTES.md`
 - `play/store/RELEASE_READINESS.md`
 - `play/store/VISUAL_APPROVAL.md`
@@ -74,10 +76,8 @@ Generated: 2026-12-22T01:06:31Z
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `godot/scripts/Home.gd`
-- `godot/scripts/MetaProgression.gd`
-- `godot/scripts/MilestoneCatalog.gd`
-- `godot/scripts/SaveProfile.gd`
+- `godot/scripts/FieldCache.gd`
+- `play/store/LISTING.md`
 
 ### Project signals
 - `build.gradle`

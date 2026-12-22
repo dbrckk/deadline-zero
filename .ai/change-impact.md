@@ -1,14 +1,16 @@
 # Change impact
 
-Base: 86e98519c1f5cbe17a3777fa1815e30592b97685
-Head: 7aab23a892eaede69efe50562705aa73e0e0b1d0
+Base: 9ca4339f9860d6d67e62f288f41a2a3407475304
+Head: aed9e38fcd3bce6d47cadf0a2824acc8f94e625c
 
 ## Changed files
 - M docs/QUALITY_VOCABULARY.md
 - M godot/README.md
-- A godot/scripts/FieldCache.gd
+- M godot/scripts/GameSettings.gd
+- M godot/scripts/Home.gd
+- M godot/scripts/Hud.gd
+- A godot/scripts/Locale.gd
 - M godot/scripts/Main.gd
-- M play/store/LISTING.md
 - M play/store/RELEASE_NOTES.md
 
 ## Affected areas
