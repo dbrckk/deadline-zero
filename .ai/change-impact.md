@@ -1,15 +1,19 @@
 # Change impact
 
-Base: c74cc7acecc23c17426b83add1853e5166a0daf1
-Head: 9868a9f0724f1783e66b66eb913ec8ced44ff212
+Base: 4c96e104d8bb9fdf0c3010a9fb5c38960aea2093
+Head: aff199747a41602a31a7c3f6f7c5d8ea98da30d0
 
 ## Changed files
-- A docs/UNREAL_EVALUATION.md
+- M docs/QUALITY_VOCABULARY.md
 - M godot/README.md
+- M godot/scripts/CombatAudio.gd
+- M godot/scripts/Main.gd
+- M tools/audio/generate_deadline_zero_audio.py
 
 ## Affected areas
 - docs
 - godot
+- tools
 
 ## Related test candidates
 - No direct filename-based test match detected.

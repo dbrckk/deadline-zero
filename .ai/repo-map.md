@@ -26025,7 +26025,10 @@ const EXTRA_PATHS := {
     "enemy_growl": AUTHORED_AUDIO_ROOT + "enemy_growl.wav",
     "boss_roar": AUTHORED_AUDIO_ROOT + "boss_roar.wav",
     "ui_sector_clear": AUTHORED_AUDIO_ROOT + "ui_sector_clear.wav",
-    "ui_xp_collect": AUTHORED_AUDIO_ROOT + "ui_xp_collect.wav"
+    "ui_xp_collect": AUTHORED_AUDIO_ROOT + "ui_xp_collect.wav",
+    "impact_armor_heavy": AUTHORED_AUDIO_ROOT + "impact_armor_heavy.wav",
+    "ui_bounty_claimed": AUTHORED_AUDIO_ROOT + "ui_bounty_claimed.wav",
+    "boss_phase_break": AUTHORED_AUDIO_ROOT + "boss_phase_break.wav"
 }
 
 static var _authored_cache := {}
@@ -33404,6 +33407,7 @@ func _on_bounty_enemy_died(_xp_value: int, at: Vector3, enemy: DZEnemy) -> void:
     fx.scale_boost = 1.75
     add_child(fx)
     fx.global_position = at + Vector3(0.0, 0.55, 0.0)
+    _play_extra_cue("ui_bounty_claimed", 1.0, -6.5)
     if hud != null:
         hud.show_evolution_toast(
             DZLocale.t("BOUNTY CLAIMED"),
@@ -33431,6 +33435,7 @@ func _on_boss_phase_changed(phase: int, at: Vector3) -> void:
     phase_fx.scale_boost = 2.05 if phase == 2 else 2.35
     add_child(phase_fx)
     phase_fx.global_position = at - Vector3(0.0, 0.45, 0.0)
+    _play_extra_cue("boss_phase_break", 1.0, -5.0)
     if camera_shake_enabled:
         camera_kick = maxf(camera_kick, 0.10 + 0.03 * float(phase))
         impact_fov_pulse = maxf(impact_fov_pulse, 0.55 + 0.15 * float(phase))
@@ -33523,6 +33528,8 @@ func _on_enemy_impact(at: Vector3, critical: bool, killed: bool, boss: bool) -> 
             boss_defeat_relief_left = BOSS_DEFEAT_RELIEF_DURATION
             boss_banner_timer = 0.0
     _play_impact_audio(critical, killed, boss)
+    if boss and not killed:
+        _play_extra_cue("impact_armor_heavy", randf_range(0.94, 1.04), -10.5)
 
 func _sync_overdrive() -> void:
     var active := kill_chain >= OVERDRIVE_CHAIN_THRESHOLD and kill_chain_left > 0.0 and not game_over
@@ -40184,6 +40191,16 @@ rumble = spectral_gain(rumble, lp=220.0, hp=30.0, lp_order=2.0, hp_order=2.0, pa
 ⋮----
 out = out + reverb_mono(out, 0.5, 0.5, -10.0, SEED + 240)
 ⋮----
+# armor heavy 0.34: metal transient + low body + short tail
+⋮----
+armor = pitch_shift(load_src("impact-sounds", "impactMetal_heavy_000.wav"), -2.0)
+armor = spectral_gain(take(armor, 0.30), hp=70.0, lp=7000.0, pad=True)
+out = add_at(out, fade(armor, 0.0006, 0.05), 0.0, -5.0)
+out = add_at(out, sub_impulse(0.30, 88, 44, 0.08), 0.0, -3.0)
+rng = np.random.default_rng(SEED + 25)
+grit = rng.standard_normal(n).astype(np.float32)
+grit = spectral_gain(grit, hp=1600.0, lp=8500.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
 # extra: boss_slam 0.70
 n = int(0.70 * SR)
 ⋮----
@@ -40191,7 +40208,7 @@ smp = pitch_shift(load_src("impact-sounds", "impactPlate_heavy_000.wav"), -8.0)
 smp = spectral_gain(take(smp, 0.62), hp=45.0, lp=5200.0, pad=True)
 out = add_at(out, fade(smp, 0.0008, 0.09), 0.0, -5.0)
 out = add_at(out, sub_impulse(0.68, 70, 30, 0.18, 0.002), 0.0, -1.0)
-rng = np.random.default_rng(SEED + 25)
+⋮----
 debris = rng.standard_normal(n).astype(np.float32)
 debris = spectral_gain(debris, lp=3500.0, hp=400.0, lp_order=2.0, hp_order=2.0, pad=True)
 ⋮----
@@ -40309,6 +40326,28 @@ rng = np.random.default_rng(SEED + 32)
 rumble = spectral_gain(rumble, lp=320.0, hp=35.0, lp_order=2.0, hp_order=2.0, pad=True) * exp_env(n, 0.55, 0.04) * 0.26
 ⋮----
 out = out + reverb_mono(out, 0.9, 0.9, -14.0, SEED + 320)
+⋮----
+# ui_bounty_claimed 0.70: rising confirmation with metallic ping
+⋮----
+nt = spectral_gain(take(load_note("arp", midi), 0.45), hp=300.0, pad=True)
+out = add_at(out, fade(nt, 0.001, 0.12), i * 0.09, -6.0 - i * 0.5)
+click = pitch_shift(load_src("rpg-audio", "metalClick.wav"), 3.0)
+click = spectral_gain(take(click, 0.20), hp=250.0, lp=9000.0, pad=True)
+out = add_at(out, fade(click, 0.0004, 0.04), 0.0, -9.0)
+⋮----
+# boss_phase_break 0.95: slam + rising warning texture
+n = int(0.95 * SR)
+⋮----
+slam = pitch_shift(load_src("impact-sounds", "impactPlate_heavy_000.wav"), -8.0)
+slam = spectral_gain(take(slam, 0.80), hp=45.0, lp=4500.0, pad=True)
+out = add_at(out, fade(slam, 0.001, 0.12), 0.0, -4.0)
+out = add_at(out, sub_impulse(0.90, 72, 32, 0.20, 0.002), 0.0, -2.0)
+f = sweep_freq(85.0, 210.0, int(0.55 * SR), "exp")
+rise = osc(f, int(0.55 * SR), "saw")
+rise = spectral_gain(rise, hp=80.0, lp=1600.0, lp_order=2.0, hp_order=2.0, pad=True)
+⋮----
+out = add_at(out, rise.astype(np.float32), 0.12, -8.0)
+out = out + reverb_mono(out, 0.6, 0.6, -11.0, SEED + 330)
 ⋮----
 # dash 0.32
 n = int(0.32 * SR)

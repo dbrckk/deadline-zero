@@ -2,10 +2,10 @@
 
 - Index mode: incremental
 - Files indexed: 606
-- Files reparsed this run: 2
+- Files reparsed this run: 3
 - Symbols: 3505
 - Internal import edges: 830
-- Impacted files: 2
+- Impacted files: 3
 - Selected tests: 0
 
 ## Languages

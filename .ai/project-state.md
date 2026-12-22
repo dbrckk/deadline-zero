@@ -55,35 +55,33 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T17:17:55Z
+Generated: 2026-12-22T18:19:47Z
 
 ### Git
 - Branch: `main`
-- Head: `9868a9f0724f`
-- Commit date: 2026-12-22T17:16:55Z
-- Commit: docs(engine): add Unreal 5 evaluation gate and character v2 readme link
+- Head: `aff199747a41`
+- Commit date: 2026-12-22T18:19:02Z
+- Commit: feat(audio): add authored armor, bounty and boss phase-break cues (37 WAV)
 - Tracked files: 1330
 
 ### Recently changed files
-- `docs/UNREAL_EVALUATION.md`
-- `godot/README.md`
-- `art_sources/characters_v2/README.md`
-- `docs/ART_PIPELINE_V2.md`
-- `docs/CHARACTER_V2_CONTRACT.md`
 - `docs/QUALITY_VOCABULARY.md`
-- `godot/scripts/AssetLibrary.gd`
-- `godot/shaders/character_finish.gdshader`
-- `tools/blender/import_character_v2.py`
+- `godot/README.md`
+- `godot/scripts/CombatAudio.gd`
+- `godot/scripts/Main.gd`
+- `tools/audio/generate_deadline_zero_audio.py`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `docs/ANDROID_PERFORMANCE_QA.md`
-- `godot/scripts/Enemy.gd`
-- `godot/scripts/Locale.gd`
-- `godot/scripts/Main.gd`
-- `godot/scripts/StageCatalog.gd`
+- `docs/UNREAL_EVALUATION.md`
+- `art_sources/characters_v2/README.md`
+- `docs/ART_PIPELINE_V2.md`
+- `docs/CHARACTER_V2_CONTRACT.md`
+- `godot/scripts/AssetLibrary.gd`
+- `godot/shaders/character_finish.gdshader`
+- `tools/blender/import_character_v2.py`
 
 ### Project signals
 - `build.gradle`

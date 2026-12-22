@@ -2,14 +2,27 @@
   "area": "godot",
   "files": [
     {
-      "path": "godot/scripts/AssetLibrary.gd",
+      "path": "godot/scripts/Main.gd",
       "reasons": [
         "changed",
         "changed-source",
+        "entrypoint",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 845
+    },
+    {
+      "path": "godot/scripts/CombatAudio.gd",
+      "reasons": [
+        "changed",
+        "changed-source",
+        "dependency-neighbor",
         "impact",
         "symbol-indexed"
       ],
-      "score": 305
+      "score": 330
     },
     {
       "path": "godot/README.md",
@@ -19,33 +32,28 @@
       "score": 100
     },
     {
-      "path": "godot/shaders/character_finish.gdshader",
-      "reasons": [
-        "changed"
-      ],
-      "score": 100
-    },
-    {
-      "path": "godot/scripts/Main.gd",
-      "reasons": [
-        "entrypoint",
-        "reverse-dependency-neighbor"
-      ],
-      "score": 70
-    },
-    {
       "path": "godot/scripts/Enemy.gd",
       "reasons": [
+        "dependency-neighbor",
         "reverse-dependency-neighbor"
       ],
-      "score": 30
+      "score": 55
     },
     {
-      "path": "godot/scripts/FieldCache.gd",
+      "path": "godot/scripts/Player.gd",
       "reasons": [
+        "dependency-neighbor",
         "reverse-dependency-neighbor"
       ],
-      "score": 30
+      "score": 55
+    },
+    {
+      "path": "godot/scripts/SectorHazard.gd",
+      "reasons": [
+        "dependency-neighbor",
+        "reverse-dependency-neighbor"
+      ],
+      "score": 55
     },
     {
       "path": "godot/scripts/Home.gd",
@@ -55,63 +63,14 @@
       "score": 30
     },
     {
-      "path": "godot/scripts/MedKitDrop.gd",
+      "path": "godot/tests/authored_audio_asset_test.gd",
       "reasons": [
         "reverse-dependency-neighbor"
       ],
       "score": 30
     },
     {
-      "path": "godot/scripts/Player.gd",
-      "reasons": [
-        "reverse-dependency-neighbor"
-      ],
-      "score": 30
-    },
-    {
-      "path": "godot/scripts/SectorHazard.gd",
-      "reasons": [
-        "reverse-dependency-neighbor"
-      ],
-      "score": 30
-    },
-    {
-      "path": "godot/scripts/XpOrb.gd",
-      "reasons": [
-        "reverse-dependency-neighbor"
-      ],
-      "score": 30
-    },
-    {
-      "path": "godot/tests/authored_asset_validation.gd",
-      "reasons": [
-        "reverse-dependency-neighbor"
-      ],
-      "score": 30
-    },
-    {
-      "path": "godot/tests/enemy_silhouette_identity_test.gd",
-      "reasons": [
-        "reverse-dependency-neighbor"
-      ],
-      "score": 30
-    },
-    {
-      "path": "godot/tests/industrial_kit_pbr_budget_test.gd",
-      "reasons": [
-        "reverse-dependency-neighbor"
-      ],
-      "score": 30
-    },
-    {
-      "path": "godot/tests/play_feature_graphic_render_test.gd",
-      "reasons": [
-        "reverse-dependency-neighbor"
-      ],
-      "score": 30
-    },
-    {
-      "path": "godot/tests/weapon_presentation_test.gd",
+      "path": "godot/tests/combat_audio_feedback_test.gd",
       "reasons": [
         "reverse-dependency-neighbor"
       ],

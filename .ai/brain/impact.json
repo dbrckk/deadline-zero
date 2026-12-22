@@ -1,41 +1,25 @@
 {
   "schema_version": 1,
   "generated_by": "dbrckk/repo-brain",
-  "base": "565d757ad3121c6031d89484a9ce8582f7ce2daa",
-  "head": "9868a9f0724f1783e66b66eb913ec8ced44ff212",
+  "base": "9868a9f0724f1783e66b66eb913ec8ced44ff212",
+  "head": "aff199747a41602a31a7c3f6f7c5d8ea98da30d0",
   "index_mode": "incremental",
   "changed_files": [
     {
-      "path": "art_sources/characters_v2/README.md",
-      "status": "A"
-    },
-    {
-      "path": "docs/ART_PIPELINE_V2.md",
-      "status": "A"
-    },
-    {
-      "path": "docs/CHARACTER_V2_CONTRACT.md",
-      "status": "A"
-    },
-    {
       "path": "docs/QUALITY_VOCABULARY.md",
       "status": "M"
-    },
-    {
-      "path": "docs/UNREAL_EVALUATION.md",
-      "status": "A"
     },
     {
       "path": "godot/README.md",
       "status": "M"
     },
     {
-      "path": "godot/scripts/AssetLibrary.gd",
+      "path": "godot/scripts/CombatAudio.gd",
       "status": "M"
     },
     {
-      "path": "godot/shaders/character_finish.gdshader",
-      "status": "A"
+      "path": "godot/scripts/Main.gd",
+      "status": "M"
     },
     {
       "path": "play/store/phone-screenshots/01-first-playable.png",
@@ -58,42 +42,950 @@
       "status": "M"
     },
     {
-      "path": "tools/blender/import_character_v2.py",
-      "status": "A"
+      "path": "tools/audio/generate_deadline_zero_audio.py",
+      "status": "M"
     }
   ],
   "changed_source_files": [
-    "godot/scripts/AssetLibrary.gd",
-    "tools/blender/import_character_v2.py"
+    "godot/scripts/CombatAudio.gd",
+    "godot/scripts/Main.gd",
+    "tools/audio/generate_deadline_zero_audio.py"
   ],
   "impacted_files": [
-    "godot/scripts/AssetLibrary.gd",
-    "tools/blender/import_character_v2.py"
+    "godot/scripts/CombatAudio.gd",
+    "godot/scripts/Main.gd",
+    "tools/audio/generate_deadline_zero_audio.py"
   ],
   "impacted_symbols": [
     {
-      "name": "DZAssetLibrary",
+      "name": "DZCombatAudio",
       "kind": "class",
-      "file": "godot/scripts/AssetLibrary.gd",
+      "file": "godot/scripts/CombatAudio.gd",
       "line": 1
     },
     {
-      "name": "parse_args",
+      "name": "_ready",
       "kind": "function",
-      "file": "tools/blender/import_character_v2.py",
-      "line": 23
+      "file": "godot/scripts/Main.gd",
+      "line": 152
     },
     {
-      "name": "count_tris",
+      "name": "_process",
       "kind": "function",
-      "file": "tools/blender/import_character_v2.py",
-      "line": 32
+      "file": "godot/scripts/Main.gd",
+      "line": 247
+    },
+    {
+      "name": "_update_world_alert_lighting",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 338
+    },
+    {
+      "name": "_camera_smooth_vector",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 375
+    },
+    {
+      "name": "_camera_motion_look_ahead",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 378
+    },
+    {
+      "name": "_record_debug_frame_interval_us",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 385
+    },
+    {
+      "name": "_debug_frame_pacing",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 396
+    },
+    {
+      "name": "_performance_snapshot",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 415
+    },
+    {
+      "name": "_emit_debug_perf_probe",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 431
+    },
+    {
+      "name": "_update_low_health_audio",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 450
+    },
+    {
+      "name": "_update_adaptive_quality",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 462
+    },
+    {
+      "name": "_physics_process",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 492
+    },
+    {
+      "name": "_try_player_dash",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 551
+    },
+    {
+      "name": "_dismiss_onboarding_hint",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 559
+    },
+    {
+      "name": "_unhandled_input",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 567
+    },
+    {
+      "name": "_touch_input_vector",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 608
+    },
+    {
+      "name": "_music_pressure_target_db",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 620
+    },
+    {
+      "name": "_update_music_pressure",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 637
+    },
+    {
+      "name": "_has_active_boss",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 654
+    },
+    {
+      "name": "query_enemies_near",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 657
+    },
+    {
+      "name": "query_enemies_near_into",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 660
+    },
+    {
+      "name": "_clamp_spawn_position",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 666
+    },
+    {
+      "name": "_spawn_position_around_player",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 673
+    },
+    {
+      "name": "_spawn_enemy",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 687
+    },
+    {
+      "name": "_spawn_elite_bounty",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 723
+    },
+    {
+      "name": "_on_bounty_enemy_died",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 736
+    },
+    {
+      "name": "_on_boss_health_changed",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 758
+    },
+    {
+      "name": "_on_boss_phase_changed",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 764
+    },
+    {
+      "name": "_begin_victory_beat",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 798
+    },
+    {
+      "name": "_trigger_sector_surge",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 813
+    },
+    {
+      "name": "_spawn_boss_phase_adds",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 839
+    },
+    {
+      "name": "_on_enemy_impact",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 855
+    },
+    {
+      "name": "_sync_overdrive",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 872
+    },
+    {
+      "name": "_spawn_kill_confirmation_fx",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 882
+    },
+    {
+      "name": "_on_enemy_died",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 890
+    },
+    {
+      "name": "_maybe_spawn_medkit",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 914
+    },
+    {
+      "name": "_update_field_cache",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 930
+    },
+    {
+      "name": "_spawn_field_cache",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 944
+    },
+    {
+      "name": "_on_field_cache_collected",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 958
+    },
+    {
+      "name": "_on_medkit_collected",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 985
+    },
+    {
+      "name": "_on_xp_collected",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 992
+    },
+    {
+      "name": "_try_offer_banked_level_up",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1004
+    },
+    {
+      "name": "_offer_upgrade",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1022
+    },
+    {
+      "name": "_populate_upgrade_offer",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1040
+    },
+    {
+      "name": "_on_upgrade_reroll_requested",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1058
+    },
+    {
+      "name": "_on_upgrade_chosen",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1077
+    },
+    {
+      "name": "_on_second_wind_triggered",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1093
+    },
+    {
+      "name": "_on_player_damaged",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1117
+    },
+    {
+      "name": "_on_health_changed",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1125
+    },
+    {
+      "name": "_ensure_audio_buses",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1142
+    },
+    {
+      "name": "_set_bus_linear_volume",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1150
+    },
+    {
+      "name": "_load_audio_settings",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1157
+    },
+    {
+      "name": "_save_audio_settings",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1190
+    },
+    {
+      "name": "_on_master_volume_changed",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1204
+    },
+    {
+      "name": "_on_sfx_volume_changed",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1208
+    },
+    {
+      "name": "_on_music_volume_changed",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1212
+    },
+    {
+      "name": "_on_haptics_changed",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1216
+    },
+    {
+      "name": "_on_reduced_flashes_changed",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1220
+    },
+    {
+      "name": "_on_camera_shake_changed",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1233
+    },
+    {
+      "name": "_on_hit_stop_changed",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1240
+    },
+    {
+      "name": "_clear_hit_freeze",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1246
+    },
+    {
+      "name": "_on_pause_requested",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1250
+    },
+    {
+      "name": "_pause_build_summary",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1265
+    },
+    {
+      "name": "_on_resume_requested",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1281
+    },
+    {
+      "name": "_on_player_died",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1287
+    },
+    {
+      "name": "_finish_run",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1290
+    },
+    {
+      "name": "_fade_music_for_run_end",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1363
+    },
+    {
+      "name": "_freeze_combat",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1379
+    },
+    {
+      "name": "_on_restart_requested",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1411
+    },
+    {
+      "name": "_on_camp_requested",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1416
+    },
+    {
+      "name": "_on_next_sector_requested",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1422
+    },
+    {
+      "name": "_wave_name",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1438
+    },
+    {
+      "name": "_wave_phase_text",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1447
+    },
+    {
+      "name": "_build_world",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1464
+    },
+    {
+      "name": "_build_ambient_motes",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1535
+    },
+    {
+      "name": "_build_quarantine_floor_material",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1592
+    },
+    {
+      "name": "_build_light_pool_decals",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1612
+    },
+    {
+      "name": "_build_floor_service_grates",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1662
+    },
+    {
+      "name": "_build_reinforced_utility_details",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1680
+    },
+    {
+      "name": "_build_sector_hazards",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1736
+    },
+    {
+      "name": "_build_sector_landmarks",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1765
+    },
+    {
+      "name": "_build_production_dressing",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1795
+    },
+    {
+      "name": "_build_decontamination_reactors",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1860
+    },
+    {
+      "name": "_build_authored_floor_decals",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1890
+    },
+    {
+      "name": "_floor_decal_material",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1939
+    },
+    {
+      "name": "_build_authored_barrier_clusters",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1949
+    },
+    {
+      "name": "_build_authored_world_dressing",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 1973
+    },
+    {
+      "name": "_build_combat_audio",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 2067
+    },
+    {
+      "name": "_play_extra_cue",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 2132
+    },
+    {
+      "name": "_play_ui_audio",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 2145
+    },
+    {
+      "name": "_play_impact_audio",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 2159
+    },
+    {
+      "name": "_play_boss_stinger",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 2173
+    },
+    {
+      "name": "_select_offscreen_threat",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 2186
+    },
+    {
+      "name": "_update_offscreen_threat_indicator",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 2217
+    },
+    {
+      "name": "_notification",
+      "kind": "function",
+      "file": "godot/scripts/Main.gd",
+      "line": 2242
+    },
+    {
+      "name": "read_wav",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 41
+    },
+    {
+      "name": "load_src",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 63
+    },
+    {
+      "name": "load_note",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 70
+    },
+    {
+      "name": "save_wav",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 77
+    },
+    {
+      "name": "db_to_gain",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 103
+    },
+    {
+      "name": "gain_to_db",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 107
+    },
+    {
+      "name": "rms",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 111
+    },
+    {
+      "name": "peak",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 115
+    },
+    {
+      "name": "normalize_peak",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 119
+    },
+    {
+      "name": "normalize_rms",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 123
+    },
+    {
+      "name": "fade",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 127
+    },
+    {
+      "name": "exp_env",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 140
+    },
+    {
+      "name": "synth_noise",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 145
+    },
+    {
+      "name": "spectral_gain",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 163
+    },
+    {
+      "name": "biquad_rbj",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 192
+    },
+    {
+      "name": "apply_biquad",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 234
+    },
+    {
+      "name": "saturate",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 246
+    },
+    {
+      "name": "pitch_shift",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 250
+    },
+    {
+      "name": "resample_linear",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 265
+    },
+    {
+      "name": "ensure_stereo",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 274
+    },
+    {
+      "name": "mono",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 281
+    },
+    {
+      "name": "take",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 287
+    },
+    {
+      "name": "delay_copy",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 299
+    },
+    {
+      "name": "add_at",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 311
+    },
+    {
+      "name": "convolve_fft",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 325
+    },
+    {
+      "name": "cyclic_convolve",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 331
+    },
+    {
+      "name": "make_ir",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 339
+    },
+    {
+      "name": "reverb_mono",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 354
+    },
+    {
+      "name": "reverb_stereo",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 364
+    },
+    {
+      "name": "sweep_freq",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 383
+    },
+    {
+      "name": "osc",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 392
+    },
+    {
+      "name": "sub_impulse",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 421
+    },
+    {
+      "name": "kick_hit",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 427
+    },
+    {
+      "name": "hat_hit",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 440
+    },
+    {
+      "name": "oversample4_mono",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 454
+    },
+    {
+      "name": "true_peak_db",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 466
+    },
+    {
+      "name": "k_weight",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 477
+    },
+    {
+      "name": "integrated_lufs",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 493
+    },
+    {
+      "name": "compress_bus",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 519
+    },
+    {
+      "name": "limit_true_peak",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 550
+    },
+    {
+      "name": "master_stereo",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 600
+    },
+    {
+      "name": "finish_cue",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 621
+    },
+    {
+      "name": "finish_ambience",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 640
+    },
+    {
+      "name": "build_weapons",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 657
+    },
+    {
+      "name": "build_impacts",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 772
+    },
+    {
+      "name": "build_ui",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 938
+    },
+    {
+      "name": "_new_music_buf",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 1130
+    },
+    {
+      "name": "_rms_norm_stem",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 1134
+    },
+    {
+      "name": "_make_kick_music",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 1142
+    },
+    {
+      "name": "_make_snare_clank",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 1146
+    },
+    {
+      "name": "_build_run_layer",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 1160
+    },
+    {
+      "name": "_build_pressure_layer",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 1322
+    },
+    {
+      "name": "build_music",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 1430
+    },
+    {
+      "name": "build_boss_stinger",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 1446
+    },
+    {
+      "name": "_ambience_loop",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 1493
+    },
+    {
+      "name": "add_st",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 1500
+    },
+    {
+      "name": "circ_noise",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 1507
+    },
+    {
+      "name": "build_ambience",
+      "kind": "function",
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 1630
     },
     {
       "name": "main",
       "kind": "function",
-      "file": "tools/blender/import_character_v2.py",
-      "line": 43
+      "file": "tools/audio/generate_deadline_zero_audio.py",
+      "line": 1640
     }
   ],
   "selected_tests": []
