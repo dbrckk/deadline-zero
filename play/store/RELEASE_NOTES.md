@@ -15,3 +15,4 @@ Initial Google Play closed-test release.
 - Core UI language option: English / French toggle in camp settings (core camp, HUD, pause, result and upgrade panels).
 - Colorblind-safe mode: swaps red/green danger and critical-health tints for high-contrast amber/blue.
 - Large HUD text option in camp settings.
+- Performance mode option: lighter ambient particles, no impact sparks, reduced weather and closer armor LOD for weaker phones.

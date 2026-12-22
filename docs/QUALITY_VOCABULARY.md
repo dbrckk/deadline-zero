@@ -261,3 +261,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Sol vivant : `floor_arena.gdshader` ajoute des ondulations de pluie procédurales dans les flaques (expansion, fondu, rugosité et émission modulées) et une respiration lente du sceau de confinement ; zéro texture/draw call supplémentaire, tokens PBR existants conservés.
 
 - [x] Overdrive v2 : `OverdriveAura` (14 particules dorées montantes, un seul GPUParticles3D émettant uniquement pendant l'overdrive, sans lumière ni ombre) + post-grade `overdrive` (bord doré pulsé, saturation +8 %, pulsation statique en reduced flashes) synchronisé par `Main._sync_overdrive` et coupé en fin de run.
+
+- [x] Mode performance : réglage `performance_mode` (camp, libellé `MODE PERFORMANCE`), `DZPerformance.low_effects` ; réduit les motes ambiantes 32→16, coupe les étincelles `ImpactSparks` des impacts, divise par deux l'intensité météo et rapproche le LOD armure ennemie de 20 m à 12 m ; aucun changement de gameplay.

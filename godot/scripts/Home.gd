@@ -1014,7 +1014,8 @@ func _build_settings_overlay() -> void:
         ["haptics_enabled", "HAPTICS"], ["reduced_flashes", "REDUCED FLASHES"],
         ["camera_shake_enabled", "CAMERA SHAKE"], ["hit_stop_enabled", "HIT STOP"],
         ["colorblind_safe", "COLORBLIND MODE"],
-        ["large_text", "LARGE TEXT"]
+        ["large_text", "LARGE TEXT"],
+        ["performance_mode", "PERFORMANCE MODE"]
     ]:
         var key := String(spec[0])
         var toggle := CheckButton.new()

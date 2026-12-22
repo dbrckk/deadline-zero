@@ -11,7 +11,8 @@ const DEFAULTS := {
     "hit_stop_enabled": true,
     "language": "en",
     "colorblind_safe": false,
-    "large_text": false
+    "large_text": false,
+    "performance_mode": false
 }
 
 static func save(path: String, settings: Dictionary) -> Error:
@@ -26,6 +27,7 @@ static func save(path: String, settings: Dictionary) -> Error:
     config.set_value("comfort", "language", "fr" if String(settings.get("language", DEFAULTS["language"])) == "fr" else "en")
     config.set_value("comfort", "colorblind_safe", bool(settings.get("colorblind_safe", DEFAULTS["colorblind_safe"])))
     config.set_value("comfort", "large_text", bool(settings.get("large_text", DEFAULTS["large_text"])))
+    config.set_value("comfort", "performance_mode", bool(settings.get("performance_mode", DEFAULTS["performance_mode"])))
     return config.save(path)
 
 static func load_settings(path: String) -> Dictionary:
@@ -43,4 +45,5 @@ static func load_settings(path: String) -> Dictionary:
     result["language"] = "fr" if String(config.get_value("comfort", "language", DEFAULTS["language"])) == "fr" else "en"
     result["colorblind_safe"] = bool(config.get_value("comfort", "colorblind_safe", DEFAULTS["colorblind_safe"]))
     result["large_text"] = bool(config.get_value("comfort", "large_text", DEFAULTS["large_text"]))
+    result["performance_mode"] = bool(config.get_value("comfort", "performance_mode", DEFAULTS["performance_mode"]))
     return result

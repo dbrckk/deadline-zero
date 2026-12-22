@@ -142,7 +142,9 @@ const DEBUG_FRAME_SAMPLE_CAP := 240
 const DEBUG_FRAME_HITCH_THRESHOLD_US := 33333
 
 func _ready() -> void:
-    DZLocale.set_language(String(DZGameSettings.load_settings(SETTINGS_PATH).get("language", "en")))
+    var boot_settings := DZGameSettings.load_settings(SETTINGS_PATH)
+    DZLocale.set_language(String(boot_settings.get("language", "en")))
+    DZPerformance.low_effects = bool(boot_settings.get("performance_mode", false))
     randomize()
     spawn_rng.randomize()
     boss_phase_level = 1
@@ -1030,6 +1032,7 @@ func _load_audio_settings(path := SETTINGS_PATH) -> void:
     hit_stop_enabled = bool(settings.get("hit_stop_enabled", true))
     colorblind_safe = bool(settings.get("colorblind_safe", false))
     large_text = bool(settings.get("large_text", false))
+    DZPerformance.low_effects = bool(settings.get("performance_mode", false))
     if post_grade != null:
         post_grade.set_colorblind_safe(colorblind_safe)
     if hud != null:
@@ -1400,7 +1403,7 @@ func _build_ambient_motes() -> void:
     var motes_kind := String(visual_theme.get("motes_kind", "dust"))
     var particles := GPUParticles3D.new()
     particles.name = "AmbientMotes"
-    particles.amount = 32
+    particles.amount = 16 if DZPerformance.low_effects else 32
     particles.lifetime = 6.0
     particles.preprocess = 6.0
     particles.randomness = 0.34

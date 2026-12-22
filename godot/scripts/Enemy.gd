@@ -1312,7 +1312,8 @@ func _mount_enemy_armor() -> void:
 func _update_enemy_armor_lod() -> void:
     if enemy_armor_pieces.is_empty() or target == null or not is_instance_valid(target):
         return
-    var visible_now := kind == "boss" or target.global_position.distance_squared_to(global_position) < 400.0
+    var lod_sq := 144.0 if DZPerformance.low_effects else 400.0
+    var visible_now := kind == "boss" or target.global_position.distance_squared_to(global_position) < lod_sq
     for piece in enemy_armor_pieces:
         if is_instance_valid(piece) and piece.visible != visible_now:
             piece.visible = visible_now
