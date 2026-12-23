@@ -55,16 +55,23 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-23T17:44:40Z
+Generated: 2026-12-23T17:48:52Z
 
 ### Git
 - Branch: `main`
-- Head: `d2446b90b909`
-- Commit date: 2026-12-23T17:44:16Z
-- Commit: fix(perf,look,audio): mobile compatibility renderer, closer camera, richer contrast and audible mix
+- Head: `ef2fb975df13`
+- Commit date: 2026-12-23T17:48:27Z
+- Commit: ci(android): accept gl_compatibility renderer in smoke log assertion
 - Tracked files: 1382
 
 ### Recently changed files
+- `.github/workflows/godot-android-first-playable.yml`
+- `play/store/feature-graphic.png`
+- `play/store/phone-screenshots/01-first-playable.png`
+- `play/store/phone-screenshots/02-midrun-pressure.png`
+- `play/store/phone-screenshots/03-boss-encounter.png`
+- `play/store/phone-screenshots/04-upgrade-choice.png`
+- `play/store/phone-screenshots/05-run-end.png`
 - `docs/QUALITY_VOCABULARY.md`
 - `godot/project.godot`
 - `godot/scripts/Accessibility.gd`
@@ -78,13 +85,6 @@ Generated: 2026-12-23T17:44:40Z
 - `godot/scripts/PostGrade.gd`
 - `godot/scripts/VisualTheme.gd`
 - `godot/shaders/floor_arena.gdshader`
-- `godot/shaders/post_grade.gdshader`
-- `godot/tests/android_play_export_contract_test.gd`
-- `godot/tests/boss_reveal_camera_test.gd`
-- `godot/tests/mobile_orientation_test.gd`
-- `tools/audio/generate_deadline_zero_audio.py`
-- `play/store/phone-screenshots/01-first-playable.png`
-- `play/store/phone-screenshots/02-midrun-pressure.png`
 
 ### Project signals
 - `build.gradle`

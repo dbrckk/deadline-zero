@@ -2,11 +2,11 @@
 
 - Index mode: incremental
 - Files indexed: 615
-- Files reparsed this run: 14
+- Files reparsed this run: 0
 - Symbols: 3540
 - Internal import edges: 832
-- Impacted files: 81
-- Selected tests: 40
+- Impacted files: 0
+- Selected tests: 0
 
 ## Languages
 - java: 422 files
@@ -44,7 +44,7 @@
 ## ast-grep enrichment
 - ast-grep outline: available
 - AST index mode: incremental
-- AST files reparsed this run: 1
+- AST files reparsed this run: 0
 - outline files retained: 498
 - top-level items retained: 3488
 - direct members retained: 3472
