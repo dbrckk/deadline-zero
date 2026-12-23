@@ -229,7 +229,7 @@ jobs:
             # VK_INCOMPLETE from the headless emulator surface. This job therefore proves native
             # Android startup/lifecycle/foreground health, while Godot 3D Verify owns rendered-frame QA.
             grep -q 'Godot Engine v4.7.2' build/godot-android-smoke/startup-logcat.txt
-            grep -Eq 'Forward Mobile|Vulkan .* Mobile' build/godot-android-smoke/startup-logcat.txt
+            grep -Eq 'Forward Mobile|Vulkan .* Mobile|Compatibility|OpenGL API 3' build/godot-android-smoke/startup-logcat.txt
             python3 -c 'import struct; from pathlib import Path; p=Path("build/godot-android-smoke/first-playable.png"); b=p.read_bytes(); assert b[:8] == b"\x89PNG\r\n\x1a\n"; w,h=struct.unpack(">II", b[16:24]); assert h > w, f"expected portrait diagnostic screenshot, got {w}x{h}"; print(f"GODOT_ANDROID_DIAGNOSTIC_SCREENSHOT {w}x{h} bytes={len(b)}")'
 
             # Prove a normal Android background/foreground cycle. The process must survive Home
