@@ -744,8 +744,8 @@ func _build() -> void:
     onboarding_panel = PanelContainer.new()
     onboarding_panel.name = "OnboardingHint"
     onboarding_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-    onboarding_panel.position = Vector2(-310.0, -190.0)
-    onboarding_panel.size = Vector2(620.0, 54.0)
+    onboarding_panel.position = Vector2(-332.0, -190.0)
+    onboarding_panel.size = Vector2(664.0, 54.0)
     onboarding_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
     onboarding_panel.visible = false
     root.add_child(onboarding_panel)
@@ -765,10 +765,10 @@ func _build() -> void:
 
     onboarding_label = Label.new()
     onboarding_label.name = "OnboardingLabel"
-    onboarding_label.text = "GLISSER À GAUCHE POUR BOUGER   •   TIR AUTOMATIQUE   •   DOUBLE-TAP POUR DASH" if DZLocale.language == "fr" else "DRAG LEFT TO MOVE   •   AUTO-FIRE ONLINE   •   DOUBLE-TAP DASH"
+    onboarding_label.text = "GLISSER POUR BOUGER  •  TIR AUTO  •  DOUBLE-TAP : DASH" if DZLocale.language == "fr" else "DRAG TO MOVE  •  AUTO-FIRE  •  DOUBLE-TAP : DASH"
     onboarding_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     onboarding_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-    onboarding_label.add_theme_font_size_override("font_size", 16)
+    onboarding_label.add_theme_font_size_override("font_size", 13)
     onboarding_label.add_theme_color_override("font_color", Color(0.78, 0.93, 0.98))
     onboarding_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
     onboarding_panel.add_child(onboarding_label)

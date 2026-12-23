@@ -320,3 +320,5 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Passe AAA suite : `AnimationTree` 4 états avec crossfade 0,14 s dans `Player.gd` ; LOD1/LOD2 d'armure générées (1 012 / 338 tris) ; cibles faciales supplémentaires sourcils/yeux/lèvres par héros ; gate AAA étendu aux LOD ; ANIM_BLEND_PROBE_OK.
 
 - [x] Mocap CC0 UAL2 acquis (browser guidé, SHA 4008ea20…, 43 clips) et retargeté sur les 4 rigs MPFB2 : HitReact (Hit_Knockback), Dash (Shield_Dash), Victory (Yes) ; les GLB v2 exportent désormais 9 clips ; peaux MakeHuman CC0 2K par héros intégrées.
+
+- [x] Game feel animation : `Dash` (mocap UAL2) déclenché au dash avec verrou 0,26 s, `Victory` joué au beat de victoire boss (verrou 2,4 s), états/transitions AnimationTree étendus ; onboarding hint élargi (664 px) et raccourci pour supprimer la coupure à droite.

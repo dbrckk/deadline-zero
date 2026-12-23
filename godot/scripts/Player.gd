@@ -33,6 +33,7 @@ var last_damage_source := Vector3(0.0, -9999.0, 0.0)
 var authored_visual: Node3D
 var authored_anim: AnimationPlayer
 var anim_tree: AnimationTree
+var action_anim_lock := 0.0
 var anim_playback: AnimationNodeStateMachinePlayback
 var current_anim := ""
 var shot_audio: AudioStreamPlayer3D
@@ -134,6 +135,7 @@ func _physics_process(delta: float) -> void:
 
     invulnerability = max(0.0, invulnerability - delta)
     _tick_regeneration(delta)
+    action_anim_lock = maxf(0.0, action_anim_lock - delta)
     dash_cooldown = maxf(0.0, dash_cooldown - delta)
     if dash_cooldown <= 0.0 and dash_ready_ring != null and not dash_ready_ring.visible:
         dash_ready_ring.visible = true
@@ -366,6 +368,9 @@ func request_dash(input_dir: Vector2 = Vector2.ZERO) -> bool:
     dash_cooldown = DASH_COOLDOWN_SECONDS * dash_cooldown_multiplier
     invulnerability = maxf(invulnerability, DASH_INVULNERABILITY_SECONDS)
     _trigger_dash_feedback()
+    if authored_anim != null and authored_anim.has_animation("Dash"):
+        action_anim_lock = 0.26
+        _play_authored("Dash")
     return true
 
 func set_reduced_flashes(enabled: bool) -> void:
@@ -1617,7 +1622,7 @@ func _trigger_damage_feedback() -> void:
         recoil_tween.tween_property(visual, "scale", base_scale, 0.085)
 
 func _update_authored_animation() -> void:
-    if authored_anim == null:
+    if authored_anim == null or action_anim_lock > 0.0:
         return
     var planar_speed := Vector2(velocity.x, velocity.z).length()
     if planar_speed <= 0.28:
@@ -1637,7 +1642,7 @@ func _setup_animation_tree(anim_player: AnimationPlayer) -> void:
         return
     var sm := AnimationNodeStateMachine.new()
     var present := 0
-    for clip in ["Idle_Gun", "Run_Gun", "HitReact", "Death"]:
+    for clip in ["Idle_Gun", "Run_Gun", "HitReact", "Death", "Dash", "Victory"]:
         if not anim_player.has_animation(clip):
             continue
         var node := AnimationNodeAnimation.new()
@@ -1648,7 +1653,9 @@ func _setup_animation_tree(anim_player: AnimationPlayer) -> void:
         return
     for pair in [["Idle_Gun", "Run_Gun"], ["Run_Gun", "Idle_Gun"],
                  ["Idle_Gun", "HitReact"], ["Run_Gun", "HitReact"],
-                 ["HitReact", "Idle_Gun"], ["Idle_Gun", "Death"], ["Run_Gun", "Death"]]:
+                 ["HitReact", "Idle_Gun"], ["Idle_Gun", "Death"], ["Run_Gun", "Death"],
+                 ["Idle_Gun", "Dash"], ["Run_Gun", "Dash"], ["Dash", "Run_Gun"], ["Dash", "Idle_Gun"],
+                 ["Idle_Gun", "Victory"], ["Run_Gun", "Victory"], ["Victory", "Idle_Gun"]]:
         if anim_player.has_animation(pair[0]) and anim_player.has_animation(pair[1]):
             var tr := AnimationNodeStateMachineTransition.new()
             tr.xfade_time = 0.14
@@ -1665,15 +1672,20 @@ func _setup_animation_tree(anim_player: AnimationPlayer) -> void:
 func _play_authored(name: String) -> void:
     if authored_anim == null or not authored_anim.has_animation(name):
         return
-    if name != "Run_Gun":
+    if name not in ["Run_Gun", "Dash"]:
         authored_anim.speed_scale = 1.0
     if current_anim == name:
         return
     current_anim = name
-    if anim_playback != null and ["Idle_Gun", "Run_Gun", "HitReact", "Death"].has(name):
+    if anim_playback != null and ["Idle_Gun", "Run_Gun", "HitReact", "Death", "Dash", "Victory"].has(name):
         anim_playback.travel(name)
         return
     authored_anim.play(name, 0.12)
+
+func play_victory_animation() -> void:
+    if authored_anim != null and authored_anim.has_animation("Victory"):
+        action_anim_lock = 2.4
+        _play_authored("Victory")
 
 func _build_audio() -> void:
     DZAudioMix.ensure_buses()

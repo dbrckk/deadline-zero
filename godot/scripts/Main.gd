@@ -850,6 +850,8 @@ func _begin_victory_beat() -> void:
     if post_grade != null:
         post_grade.set_boss_pressure(0)
     _play_extra_cue("ui_sector_clear", 0.96, -4.0)
+    if player != null and is_instance_valid(player):
+        player.play_victory_animation()
     boss_banner_timer = 0.0
     boss_defeat_relief_left = maxf(boss_defeat_relief_left, VICTORY_BEAT_SECONDS + 0.90)
     _freeze_combat()
