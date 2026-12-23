@@ -12,7 +12,7 @@ DST = ROOT / "unity" / "Assets"
 
 def convert_one(src: Path) -> Path:
     rel = src.relative_to(SRC)
-    out = DST / "Art" / "Converted" / rel.with_suffix(".fbx")
+    out = DST / "Resources" / "Art" / "Converted" / rel.with_suffix(".fbx")
     out.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(src))
@@ -35,11 +35,11 @@ def main() -> None:
         convert_one(src)
         print("UNITY_FBX", src.relative_to(SRC))
     for src in tex:
-        dst = DST / "Art" / "Textures" / src.relative_to(SRC)
+        dst = DST / "Resources" / "Art" / "Textures" / src.relative_to(SRC)
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
     for src in audio:
-        dst = DST / "Audio" / "Authored" / src.name
+        dst = DST / "Resources" / "Audio" / "Authored" / src.name
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
     print(f"UNITY_ASSET_CONVERSION_OK fbx={len(models)} textures={len(tex)} audio={len(audio)}")

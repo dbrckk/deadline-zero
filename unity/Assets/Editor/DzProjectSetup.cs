@@ -42,6 +42,8 @@ namespace DeadlineZero.EditorTools
             PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
 
+            DzTmpSetup.EnsureTmpEssentials();
+
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var boot = new GameObject("Boot");
             boot.AddComponent<DzBootMarker>();
@@ -49,6 +51,7 @@ namespace DeadlineZero.EditorTools
                 "Assets/Scenes/Boot.unity");
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene("Assets/Scenes/Boot.unity", true) };
             AssetDatabase.SaveAssets();
+            DzPostGradeFeatureSetup.Install();
             Debug.Log("DZ_SETUP_OK product=Deadline Zero width=720 height=1280 orientation=Portrait urp=Assets/Settings/DZ_URP_Mobile.asset");
         }
     }

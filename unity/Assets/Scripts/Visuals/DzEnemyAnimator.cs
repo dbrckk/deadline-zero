@@ -1,0 +1,496 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace DeadlineZero.Visuals
+{
+    /// <summary>
+    /// Reusable enemy animation driver ported from the authored_anim usage in
+    /// godot/scripts/Enemy.gd (DZEnemy). Plays the imported zombie clips Walk, Run_Arms,
+    /// Idle_Attack and Death with a single speed_scale, and owns the 13-bone lookup used by
+    /// rigid enemy armor attachments. Every operation is a safe no-op when the imported model
+    /// or its clips are missing, so gameplay never depends on presentation assets.
+    /// </summary>
+    public sealed class DzEnemyAnimator : MonoBehaviour
+    {
+        public const string Walk = "Walk";
+        public const string RunArms = "Run_Arms";
+        public const string IdleAttack = "Idle_Attack";
+        public const string Death = "Death";
+
+        public static readonly string[] ClipNames = { Walk, RunArms, IdleAttack, Death };
+
+        /// <summary>The 13 rigid armor bones of the Quaternius zombie rig.</summary>
+        public static readonly string[] BoneNames =
+        {
+            "Hips", "Torso", "Head",
+            "UpperArm.L", "UpperArm.R", "LowerArm.L", "LowerArm.R",
+            "UpperLeg.L", "UpperLeg.R", "LowerLeg.L", "LowerLeg.R",
+            "Foot.L", "Foot.R"
+        };
+
+        public const int BoneCount = 13;
+
+        private enum PlaybackMode
+        {
+            None,
+            Animator,
+            ManualSample
+        }
+
+        private readonly Dictionary<string, AnimationClip> _clips = new Dictionary<string, AnimationClip>(StringComparer.Ordinal);
+        private readonly Dictionary<string, Transform> _boneLookup = new Dictionary<string, Transform>(StringComparer.Ordinal);
+        private readonly Transform[] _bones = new Transform[BoneCount];
+
+        private Transform _root;
+        private Animator _animator;
+        private PlaybackMode _mode = PlaybackMode.None;
+        private string _current = "";
+        private float _speed = 1f;
+        private float _time;
+        private bool _hasDeathClip;
+
+        public bool Available { get; private set; }
+        public Transform VisualRoot { get { return _root; } }
+        public string CurrentClip { get { return _current; } }
+
+        public float Speed
+        {
+            get { return _speed; }
+        }
+
+        public bool HasDeathClip
+        {
+            get { return _hasDeathClip; }
+        }
+
+        /// <summary>Binds to an instantiated visual root and optionally registers clips.</summary>
+        public void Bind(GameObject visualRoot, AnimationClip[] clips = null)
+        {
+            _root = visualRoot != null ? visualRoot.transform : transform;
+            _clips.Clear();
+            _current = "";
+            _speed = 1f;
+            _time = 0f;
+            _hasDeathClip = false;
+
+            if (clips != null)
+            {
+                for (int i = 0; i < clips.Length; i++)
+                {
+                    RegisterClip(clips[i] != null ? clips[i].name : "", clips[i]);
+                }
+            }
+
+            _animator = _root != null ? _root.GetComponentInChildren<Animator>(true) : null;
+            bool animatorReady = _animator != null && _animator.runtimeAnimatorController != null;
+            if (animatorReady)
+            {
+                _mode = PlaybackMode.Animator;
+            }
+            else if (_clips.Count > 0)
+            {
+                _mode = PlaybackMode.ManualSample;
+                if (_animator != null)
+                {
+                    // A controller-less Generic Animator would fight manual clip sampling.
+                    _animator.enabled = false;
+                }
+            }
+            else
+            {
+                _mode = PlaybackMode.None;
+            }
+
+            _hasDeathClip = _clips.ContainsKey(Death);
+            Available = _mode != PlaybackMode.None;
+            CacheBones(_root);
+        }
+
+        /// <summary>Registers a clip by its Godot/import name (Walk, Run_Arms, Idle_Attack, Death).</summary>
+        public bool RegisterClip(string name, AnimationClip clip)
+        {
+            if (clip == null)
+            {
+                return false;
+            }
+            bool registered = false;
+            if (!string.IsNullOrEmpty(name))
+            {
+                _clips[name] = clip;
+                registered = true;
+            }
+            if (!string.IsNullOrEmpty(clip.name) && clip.name != name)
+            {
+                _clips[clip.name] = clip;
+                registered = true;
+            }
+            string canonical = CanonicalClipName(name);
+            if (canonical == null)
+            {
+                canonical = CanonicalClipName(clip.name);
+            }
+            if (canonical != null)
+            {
+                _clips[canonical] = clip;
+                registered = true;
+            }
+            return registered;
+        }
+
+        /// <summary>Maps importer clip names (e.g. "zombie_basic|Walk") to the Godot clip keys.</summary>
+        private static string CanonicalClipName(string raw)
+        {
+            if (string.IsNullOrEmpty(raw))
+            {
+                return null;
+            }
+            int bar = raw.LastIndexOf('|');
+            string tail = bar >= 0 ? raw.Substring(bar + 1) : raw;
+            switch (tail.Trim().ToLowerInvariant().Replace(" ", ""))
+            {
+                case "walk":
+                    return Walk;
+                case "run_arms":
+                case "runarms":
+                    return RunArms;
+                case "idle_attack":
+                case "idleattack":
+                    return IdleAttack;
+                case "death":
+                    return Death;
+                default:
+                    return null;
+            }
+        }
+
+        public bool HasClip(string name)
+        {
+            if (string.IsNullOrEmpty(name))
+            {
+                return false;
+            }
+            AnimationClip clip;
+            if (_clips.TryGetValue(name, out clip) && clip != null)
+            {
+                return true;
+            }
+            if (_mode == PlaybackMode.Animator && _animator != null)
+            {
+                return _animator.HasState(0, Animator.StringToHash(name));
+            }
+            return false;
+        }
+
+        /// <summary>Starts a clip. Returns false (and does nothing) when the clip is missing.</summary>
+        public bool Play(string name, float fade = 0.10f)
+        {
+            if (!Available || string.IsNullOrEmpty(name))
+            {
+                return false;
+            }
+            if (_mode == PlaybackMode.Animator && _animator != null)
+            {
+                int hash = Animator.StringToHash(name);
+                if (_animator.HasState(0, hash))
+                {
+                    if (_current != name)
+                    {
+                        _animator.speed = _speed;
+                        _animator.CrossFade(name, Mathf.Max(0f, fade));
+                        _current = name;
+                    }
+                    return true;
+                }
+                // Controller lacks this state: fall back to manual sampling of an embedded clip.
+                AnimationClip fallback;
+                if (_clips.TryGetValue(name, out fallback) && fallback != null)
+                {
+                    _animator.enabled = false;
+                    _mode = PlaybackMode.ManualSample;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            if (_mode != PlaybackMode.ManualSample)
+            {
+                return false;
+            }
+            AnimationClip clip;
+            if (!_clips.TryGetValue(name, out clip) || clip == null)
+            {
+                return false;
+            }
+            if (_current == name)
+            {
+                return true;
+            }
+            _current = name;
+            _time = 0f;
+            clip.SampleAnimation(_root.gameObject, 0f);
+            return true;
+        }
+
+        /// <summary>Mirrors authored_anim.speed_scale (0 freezes the current pose).</summary>
+        public void SetSpeed(float speed)
+        {
+            _speed = Mathf.Max(0f, speed);
+            if (_mode == PlaybackMode.Animator && _animator != null)
+            {
+                _animator.speed = _speed;
+            }
+        }
+
+        public static float MoveTowards(float current, float target, float maxDelta)
+        {
+            if (Mathf.Abs(target - current) <= maxDelta)
+            {
+                return target;
+            }
+            return current + Mathf.Sign(target - current) * maxDelta;
+        }
+
+        private void Update()
+        {
+            if (_mode != PlaybackMode.ManualSample || string.IsNullOrEmpty(_current))
+            {
+                return;
+            }
+            if (_speed <= 0f)
+            {
+                return;
+            }
+            AnimationClip clip;
+            if (!_clips.TryGetValue(_current, out clip) || clip == null)
+            {
+                return;
+            }
+            float delta = Time.deltaTime;
+            _time += delta * _speed;
+            float length = clip.length;
+            if (length > 0f)
+            {
+                if (_current == Death)
+                {
+                    if (_time > length)
+                    {
+                        _time = length;
+                    }
+                }
+                else
+                {
+                    _time = Mathf.Repeat(_time, length);
+                }
+            }
+            clip.SampleAnimation(_root.gameObject, _time);
+        }
+
+        // --- Bone attachments -------------------------------------------------------------
+
+        /// <summary>Canonical rig bone for a rigid armor piece name, or "" if unmapped.</summary>
+        public static string ArmorBoneFor(string pieceName)
+        {
+            // Piece names emitted by tools/blender/build_enemy_armor.py -> canonical rig bones.
+            if (string.IsNullOrEmpty(pieceName))
+            {
+                return "";
+            }
+            string normalized = Normalize(pieceName);
+            // Tolerate Blender/Unity numeric suffixes (EnemyHelmet.001 etc.).
+            if (normalized.StartsWith("enemyhelmet") || normalized == "helmet") return "Head";
+            if (normalized.StartsWith("enemychest") || normalized == "chest") return "Torso";
+            if (normalized.StartsWith("enemybelt") || normalized == "belt") return "Hips";
+            if (normalized.StartsWith("enemyshoulderl")) return "UpperArm.L";
+            if (normalized.StartsWith("enemyshoulderr")) return "UpperArm.R";
+            if (normalized.StartsWith("enemybracerl")) return "LowerArm.L";
+            if (normalized.StartsWith("enemybracerr")) return "LowerArm.R";
+            if (normalized.StartsWith("enemythighl")) return "UpperLeg.L";
+            if (normalized.StartsWith("enemythighr")) return "UpperLeg.R";
+            if (normalized.StartsWith("enemygreavel")) return "LowerLeg.L";
+            if (normalized.StartsWith("enemygreaver")) return "LowerLeg.R";
+            if (normalized.StartsWith("enemybootl")) return "Foot.L";
+            if (normalized.StartsWith("enemybootr")) return "Foot.R";
+            return "";
+        }
+
+        public void CacheBones(Transform searchRoot)
+        {
+            if (searchRoot == null)
+            {
+                searchRoot = _root != null ? _root : transform;
+            }
+            _boneLookup.Clear();
+            for (int i = 0; i < _bones.Length; i++)
+            {
+                _bones[i] = null;
+            }
+            if (searchRoot == null)
+            {
+                return;
+            }
+            Transform[] all = searchRoot.GetComponentsInChildren<Transform>(true);
+            for (int i = 0; i < all.Length; i++)
+            {
+                Transform candidate = all[i];
+                if (candidate == null)
+                {
+                    continue;
+                }
+                string normalized = Normalize(candidate.name);
+                for (int b = 0; b < BoneNames.Length; b++)
+                {
+                    if (_boneLookup.ContainsKey(BoneNames[b]))
+                    {
+                        continue;
+                    }
+                    if (normalized == Normalize(BoneNames[b]))
+                    {
+                        _boneLookup[BoneNames[b]] = candidate;
+                        _bones[b] = candidate;
+                        break;
+                    }
+                }
+            }
+        }
+
+        public Transform Bone(string boneName)
+        {
+            if (string.IsNullOrEmpty(boneName))
+            {
+                return null;
+            }
+            Transform bone;
+            if (_boneLookup.TryGetValue(boneName, out bone))
+            {
+                return bone;
+            }
+            // Loose lookup for names such as "UpperArm_L".
+            string wanted = Normalize(boneName);
+            for (int i = 0; i < BoneNames.Length; i++)
+            {
+                if (Normalize(BoneNames[i]) == wanted)
+                {
+                    return _bones[i];
+                }
+            }
+            return null;
+        }
+
+        public Transform[] Bones
+        {
+            get { return _bones; }
+        }
+
+        /// <summary>How many of the 13 rig bones were resolved in the current visual.</summary>
+        public int ResolvedBoneCount
+        {
+            get
+            {
+                int count = 0;
+                for (int i = 0; i < _bones.Length; i++)
+                {
+                    if (_bones[i] != null)
+                    {
+                        count++;
+                    }
+                }
+                return count;
+            }
+        }
+
+        /// <summary>Reparents one rigid piece under a rig bone, preserving its rest world pose.</summary>
+        public Transform AttachToBone(Transform piece, string boneName)
+        {
+            if (piece == null)
+            {
+                return null;
+            }
+            Transform bone = Bone(boneName);
+            if (bone == null)
+            {
+                return null;
+            }
+            if (piece.parent == bone)
+            {
+                return bone;
+            }
+            piece.SetParent(bone, true);
+            return bone;
+        }
+
+        /// <summary>
+        /// Reparents every mapped rigid armor piece under its bone. Returns the number of
+        /// attachments bound (13 for the full basic/chubby armor kits).
+        /// </summary>
+        public int BindBoneAttachments(GameObject armorRoot)
+        {
+            if (armorRoot == null)
+            {
+                return 0;
+            }
+            if (_boneLookup.Count == 0)
+            {
+                CacheBones(_root);
+            }
+            if (_boneLookup.Count == 0)
+            {
+                return 0;
+            }
+            Transform armorTransform = armorRoot.transform;
+            Transform[] pieces = armorTransform.GetComponentsInChildren<Transform>(true);
+            int bound = 0;
+            for (int i = 0; i < pieces.Length; i++)
+            {
+                Transform piece = pieces[i];
+                if (piece == null || piece == armorTransform)
+                {
+                    continue;
+                }
+                string boneName = ArmorBoneFor(piece.name);
+                if (string.IsNullOrEmpty(boneName))
+                {
+                    continue;
+                }
+                Transform bone = Bone(boneName);
+                if (bone == null)
+                {
+                    continue;
+                }
+                if (piece.parent == bone)
+                {
+                    bound++;
+                    continue;
+                }
+                // Never reparent an ancestor of the bone.
+                if (piece.IsChildOf(bone) || bone.IsChildOf(piece))
+                {
+                    continue;
+                }
+                piece.SetParent(bone, true);
+                bound++;
+            }
+            return bound;
+        }
+
+        private static string Normalize(string name)
+        {
+            if (string.IsNullOrEmpty(name))
+            {
+                return "";
+            }
+            System.Text.StringBuilder builder = new System.Text.StringBuilder(name.Length);
+            for (int i = 0; i < name.Length; i++)
+            {
+                char c = name[i];
+                if (c == '.' || c == '_' || c == '-' || c == ' ')
+                {
+                    continue;
+                }
+                builder.Append(char.ToLowerInvariant(c));
+            }
+            return builder.ToString();
+        }
+    }
+}

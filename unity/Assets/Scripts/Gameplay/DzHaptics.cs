@@ -119,8 +119,7 @@ namespace DeadlineZero.Gameplay
                     Debug.LogWarning("DzHaptics: Android vibrator unavailable: " + exception.Message);
                 }
             }
-            // Fallback: Unity's handheld vibration (no-op on desktop/editor).
-            Handheld.Vibrate();
+            // Non-Android platforms: no-op (desktop/editor safe).
         }
 
         private static bool VibrateAndroid(int milliseconds, float amplitude)

@@ -10,6 +10,10 @@ namespace DeadlineZero.EditorTools
     {
         public static void BuildDebug()
         {
+            if (!File.Exists("Assets/Scenes/Boot.unity") || !File.Exists("Assets/Settings/DZ_URP_Mobile.asset"))
+            {
+                DzProjectSetup.Run();
+            }
             Directory.CreateDirectory("build/Android");
             var options = new BuildPlayerOptions
             {

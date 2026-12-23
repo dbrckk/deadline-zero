@@ -1,0 +1,233 @@
+// URP port of godot/shaders/character_finish.gdshader.
+// Hero skin / armor / fabric finish: PBR albedo + tangent normal with detail normal blend,
+// ORM AO/roughness/metallic, rim 0.18-0.30 (RIM/RIM_TINT equivalent), simple SSS fresnel,
+// wetness roughness reduction and fabric anisotropy. Shared material driven (no per-instance copies).
+Shader "DeadlineZero/DZCharacterFinish"
+{
+    Properties
+    {
+        _AlbedoTex("Albedo", 2D) = "white" {}
+        _NormalTex("Normal", 2D) = "bump" {}
+        _OrmTex("ORM (AO, Roughness, Metallic)", 2D) = "white" {}
+        _Tint("Tint", Color) = (1, 1, 1, 1)
+        _RimStrength("Rim Strength", Range(0.0, 1.0)) = 0.22
+        _RimTint("Rim Tint", Range(0.0, 1.0)) = 0.35
+        _DetailScale("Detail Scale", Float) = 4.0
+        _DetailStrength("Detail Strength", Float) = 0.18
+        _SssColor("SSS Color", Color) = (0.55, 0.20, 0.12, 1)
+        _SssStrength("SSS Strength", Range(0.0, 1.0)) = 0.0
+        _Wetness("Wetness", Range(0.0, 1.0)) = 0.0
+        _FabricAnisotropy("Fabric Anisotropy", Range(0.0, 1.0)) = 0.0
+    }
+
+    SubShader
+    {
+        Tags
+        {
+            "RenderType" = "Opaque"
+            "Queue" = "Geometry"
+            "RenderPipeline" = "UniversalPipeline"
+            "IgnoreProjector" = "True"
+        }
+
+        Pass
+        {
+            Name "ForwardLit"
+            Tags { "LightMode" = "UniversalForward" }
+            Cull Back
+            ZWrite On
+            ZTest LEqual
+
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS
+            #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT
+            #pragma multi_compile_fog
+            #pragma multi_compile_instancing
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Packing.hlsl"
+
+            TEXTURE2D(_AlbedoTex);  SAMPLER(sampler_AlbedoTex);
+            TEXTURE2D(_NormalTex);  SAMPLER(sampler_NormalTex);
+            TEXTURE2D(_OrmTex);     SAMPLER(sampler_OrmTex);
+
+            CBUFFER_START(UnityPerMaterial)
+                float4 _Tint;
+                float4 _SssColor;
+                float _RimStrength;
+                float _RimTint;
+                float _DetailScale;
+                float _DetailStrength;
+                float _SssStrength;
+                float _Wetness;
+                float _FabricAnisotropy;
+            CBUFFER_END
+
+            struct Attributes
+            {
+                float4 positionOS : POSITION;
+                float3 normalOS : NORMAL;
+                float4 tangentOS : TANGENT;
+                float2 texcoord : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                float2 uv : TEXCOORD0;
+                float3 positionWS : TEXCOORD1;
+                float3 normalWS : TEXCOORD2;
+                float4 tangentWS : TEXCOORD3;
+                float fogFactor : TEXCOORD4;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            Varyings Vert(Attributes input)
+            {
+                Varyings output = (Varyings)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, output);
+                VertexPositionInputs positionInputs = GetVertexPositionInputs(input.positionOS.xyz);
+                VertexNormalInputs normalInputs = GetVertexNormalInputs(input.normalOS, input.tangentOS);
+                output.positionCS = positionInputs.positionCS;
+                output.positionWS = positionInputs.positionWS;
+                output.normalWS = normalInputs.normalWS;
+                output.tangentWS = float4(normalInputs.tangentWS, input.tangentOS.w * GetOddNegativeScale());
+                output.uv = input.texcoord;
+                output.fogFactor = ComputeFogFactor(positionInputs.positionCS.z);
+                return output;
+            }
+
+            half4 Frag(Varyings input) : SV_Target
+            {
+                UNITY_SETUP_INSTANCE_ID(input);
+                float2 uv = input.uv;
+
+                float4 albedo_sample = SAMPLE_TEXTURE2D(_AlbedoTex, sampler_AlbedoTex, uv) * _Tint;
+                float3 n = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalTex, sampler_NormalTex, uv), 1.0);
+                float3 detail = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalTex, sampler_NormalTex, uv * _DetailScale), 1.0);
+                n = normalize(n + (detail - float3(0.0, 0.0, 1.0)) * _DetailStrength);
+
+                float3 orm = SAMPLE_TEXTURE2D(_OrmTex, sampler_OrmTex, uv).rgb;
+                float ao = orm.r;
+                float rough = clamp(orm.g - _Wetness * 0.22, 0.06, 1.0);
+                float final_rough = clamp(rough - _FabricAnisotropy * 0.08, 0.06, 1.0);
+                float metallic = clamp(orm.b, 0.0, 1.0);
+
+                float3 normalWS = normalize(input.normalWS);
+                float3 viewDirWS = GetWorldSpaceNormalizeViewDir(input.positionWS);
+                float fresnel = pow(1.0 - saturate(dot(normalWS, viewDirWS)), 3.0);
+
+                // Godot: EMISSION = sss_color * fresnel * sss_strength + vec3(rim_strength * 0.05) * fresnel
+                // RIM = rim_strength; RIM_TINT = rim_tint are emulated as a view-dependent rim term.
+                float3 rimColor = lerp(albedo_sample.rgb, float3(1.0, 1.0, 1.0), _RimTint);
+                float3 emission = _SssColor.rgb * fresnel * _SssStrength
+                    + float3(_RimStrength * 0.05, _RimStrength * 0.05, _RimStrength * 0.05) * fresnel
+                    + rimColor * _RimStrength * fresnel;
+
+                InputData inputData = (InputData)0;
+                inputData.positionWS = input.positionWS;
+                inputData.normalWS = normalWS;
+                inputData.viewDirectionWS = viewDirWS;
+                inputData.shadowCoord = TransformWorldToShadowCoord(input.positionWS);
+                inputData.fogCoord = input.fogFactor;
+                inputData.bakedGI = SampleSH(normalWS);
+                inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
+                inputData.shadowMask = half4(1.0, 1.0, 1.0, 1.0);
+
+                SurfaceData surfaceData = (SurfaceData)0;
+                surfaceData.albedo = albedo_sample.rgb;
+                surfaceData.metallic = metallic;
+                surfaceData.specular = half3(0.0, 0.0, 0.0);
+                surfaceData.smoothness = 1.0 - final_rough;
+                surfaceData.normalTS = n;
+                surfaceData.emission = emission;
+                surfaceData.occlusion = ao;
+                surfaceData.alpha = 1.0;
+
+                half4 color = UniversalFragmentPBR(inputData, surfaceData);
+                color.rgb = MixFog(color.rgb, input.fogFactor);
+                return half4(color.rgb, 1.0);
+            }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "ShadowCaster"
+            Tags { "LightMode" = "ShadowCaster" }
+            ZWrite On
+            ZTest LEqual
+            ColorMask 0
+            Cull Back
+
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex ShadowVert
+            #pragma fragment ShadowFrag
+            #pragma multi_compile_instancing
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
+
+            float3 _LightDirection;
+
+            CBUFFER_START(UnityPerMaterial)
+                float4 _Tint;
+                float4 _SssColor;
+                float _RimStrength;
+                float _RimTint;
+                float _DetailScale;
+                float _DetailStrength;
+                float _SssStrength;
+                float _Wetness;
+                float _FabricAnisotropy;
+            CBUFFER_END
+
+            struct ShadowAttributes
+            {
+                float4 positionOS : POSITION;
+                float3 normalOS : NORMAL;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct ShadowVaryings
+            {
+                float4 positionCS : SV_POSITION;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            ShadowVaryings ShadowVert(ShadowAttributes input)
+            {
+                ShadowVaryings output = (ShadowVaryings)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, output);
+                float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
+                float3 normalWS = TransformObjectToWorldNormal(input.normalOS);
+                float4 positionCS = TransformWorldToHClip(ApplyShadowBias(positionWS, normalWS, _LightDirection));
+            #if UNITY_REVERSED_Z
+                positionCS.z = min(positionCS.z, UNITY_NEAR_CLIP_VALUE);
+            #else
+                positionCS.z = max(positionCS.z, UNITY_NEAR_CLIP_VALUE);
+            #endif
+                output.positionCS = positionCS;
+                return output;
+            }
+
+            half4 ShadowFrag(ShadowVaryings input) : SV_Target
+            {
+                UNITY_SETUP_INSTANCE_ID(input);
+                return 0;
+            }
+            ENDHLSL
+        }
+    }
+    FallBack "Hidden/Universal Render Pipeline/FallbackError"
+}

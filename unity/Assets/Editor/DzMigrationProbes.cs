@@ -1,4 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.Globalization;
+using DeadlineZero.Data;
+using DeadlineZero.Gameplay;
 using UnityEditor;
 using UnityEngine;
 
@@ -13,14 +17,250 @@ namespace DeadlineZero.EditorTools
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
 
+        static bool Near(float a, float b, float epsilon = 0.001f)
+        {
+            return Mathf.Abs(a - b) <= epsilon;
+        }
+
+        static string F(float value, string format)
+        {
+            return value.ToString(format, CultureInfo.InvariantCulture);
+        }
+
+        sealed class ProbeEnemy : IEnemyTarget
+        {
+            public Vector3 Position { get; set; }
+            public Vector3 Velocity { get; set; }
+            public string Kind { get; set; } = "shambler";
+            public bool Dead { get { return Health <= 0f; } }
+            public bool CombatEnabled { get; set; } = true;
+            public bool ImmobilizedForAim { get; set; }
+            public float HitRadius { get; set; } = 0.6f;
+            public float Health = 100000f;
+            public int Hits;
+            public float DamageTaken;
+            public bool Shocked;
+            public bool Burned;
+            public bool Slowed;
+
+            public void TakeDamage(float amount, bool critical, bool damageOverTime, Vector3 hitPosition)
+            {
+                Health -= amount;
+                DamageTaken += amount;
+                Hits++;
+            }
+
+            public void ApplyShock(float duration) { Shocked = true; }
+            public void ApplyBurn(float dps, float duration) { Burned = true; }
+            public void ApplySlow(float multiplier, float duration) { Slowed = true; }
+        }
+
         public static void ImportProbe()
         {
-            var models = AssetDatabase.FindAssets("t:Model", new[] { "Assets/Art/Converted" }).Length;
-            var textures = AssetDatabase.FindAssets("t:Texture", new[] { "Assets/Art/Textures" }).Length;
-            var clips = AssetDatabase.FindAssets("t:AudioClip", new[] { "Assets/Audio/Authored" }).Length;
+            var models = AssetDatabase.FindAssets("t:Model", new[] { "Assets/Resources/Art/Converted" }).Length;
+            var textures = AssetDatabase.FindAssets("t:Texture", new[] { "Assets/Resources/Art/Textures" }).Length;
+            var clips = AssetDatabase.FindAssets("t:AudioClip", new[] { "Assets/Resources/Audio/Authored" }).Length;
             if (models != 83 || textures < 48 || clips != 37)
                 Fail($"models={models} textures={textures} clips={clips}");
             Pass($"models={models} textures={textures} audio={clips}");
+        }
+
+        public static void PlayerProbe()
+        {
+            GameObject root = new GameObject("DZProbePlayer");
+            try
+            {
+                PlayerController player = root.AddComponent<PlayerController>();
+                player.ConfigureLoadout("rook", "vanguard", 0, 0, null);
+                if (!Near(player.MaxHealth, 110f) || !Near(player.Health, 110f))
+                    Fail("hp=" + player.MaxHealth);
+                if (!Near(player.MoveSpeed, 6.2f))
+                    Fail("speed=" + player.MoveSpeed);
+                if (!Near(PlayerController.DASH_COOLDOWN_SECONDS, 2.2f)
+                    || !Near(PlayerController.DASH_SPEED, 18f)
+                    || !Near(PlayerController.DASH_DURATION_SECONDS, 0.16f)
+                    || !Near(PlayerController.DASH_INVULNERABILITY_SECONDS, 0.24f))
+                    Fail("dash constants");
+                if (!Near(TouchInput.TOUCH_STICK_RADIUS, 90f)
+                    || !Near(TouchInput.TOUCH_STICK_DEADZONE, 10f)
+                    || TouchInput.DASH_DOUBLE_TAP_WINDOW_MS != 270
+                    || !Near(TouchInput.DASH_DOUBLE_TAP_RADIUS, 64f))
+                    Fail("touch constants");
+                bool dashed = player.RequestDash(new Vector2(1f, 0f));
+                if (!dashed || !player.IsDashing || !Near(player.DashCooldown, 2.2f) || player.Invulnerability < 0.239f)
+                    Fail($"dash={dashed} dashing={player.IsDashing} cd={player.DashCooldown} invuln={player.Invulnerability}");
+                if (!Near(player.Weapon.Damage, 26f) || !Near(player.Weapon.FireInterval, 0.34f))
+                    Fail($"weapon damage={player.Weapon.Damage} interval={player.Weapon.FireInterval}");
+                Pass("hp=" + F(player.MaxHealth, "0")
+                    + " speed=" + F(player.MoveSpeed, "0.0")
+                    + " dash_cd=" + F(PlayerController.DASH_COOLDOWN_SECONDS, "0.0")
+                    + " dash_speed=" + F(PlayerController.DASH_SPEED, "0"));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+
+        public static void WeaponProbe()
+        {
+            EnemyRegistry.Clear();
+            ProjectilePool pool = null;
+            try
+            {
+                string[] ids = WeaponController.ProfileIds;
+                if (ids.Length != 6)
+                    Fail("profiles=" + ids.Length);
+                string[] expected = { "vanguard", "scatter", "rail", "inferno", "cryo", "arc" };
+                for (int i = 0; i < expected.Length; i++)
+                {
+                    WeaponController probe = new WeaponController();
+                    probe.ResetBase();
+                    probe.ApplyHeroModifiers(1f, 1f);
+                    probe.ApplyProfileData(expected[i], WeaponProfiles.Profile(expected[i]));
+                    if (probe.ProfileId != expected[i])
+                        Fail("profile " + expected[i]);
+                }
+
+                WeaponController scatter = new WeaponController();
+                scatter.ResetBase();
+                scatter.ApplyProfileData("scatter", WeaponProfiles.Profile("scatter"));
+                if (scatter.Multishot != 3 || !Near(scatter.Damage, 26f * 0.82f) || !Near(scatter.SpreadDegrees, 11f))
+                    Fail($"scatter multishot={scatter.Multishot} damage={scatter.Damage} spread={scatter.SpreadDegrees}");
+
+                WeaponController rail = new WeaponController();
+                rail.ResetBase();
+                rail.ApplyProfileData("rail", WeaponProfiles.Profile("rail"));
+                if (!Near(rail.Damage, 39f) || !Near(rail.FireInterval, 0.34f * 1.22f) || !Near(rail.ProjectileSpeed, 26.6f))
+                    Fail($"rail damage={rail.Damage} interval={rail.FireInterval} speed={rail.ProjectileSpeed}");
+
+                pool = ProjectilePool.Ensure();
+
+                ProbeEnemy first = new ProbeEnemy { Position = new Vector3(0f, 0f, 6f) };
+                ProbeEnemy second = new ProbeEnemy { Position = new Vector3(0f, 0f, 10f) };
+                EnemyRegistry.Register(first);
+                EnemyRegistry.Register(second);
+                WeaponController vanguard = new WeaponController();
+                vanguard.ResetBase();
+                vanguard.ApplyProfileData("vanguard", WeaponProfiles.Profile("vanguard"));
+                int spawned = vanguard.FireVolley(pool, Vector3.zero, new Vector3(0f, 0f, 1f));
+                if (spawned != 1)
+                    Fail("vanguard_spawn=" + spawned);
+                for (int i = 0; i < 150; i++)
+                    pool.Tick(1f / 60f);
+                if (first.Hits == 0 || second.Hits != 0)
+                    Fail($"vanguard_hits first={first.Hits} second={second.Hits}");
+
+                for (int i = 0; i < 240; i++)
+                    pool.Tick(1f / 60f);
+                EnemyRegistry.Clear();
+
+                ProbeEnemy pierceA = new ProbeEnemy { Position = new Vector3(0f, 0f, 6f) };
+                ProbeEnemy pierceB = new ProbeEnemy { Position = new Vector3(0f, 0f, 10f) };
+                EnemyRegistry.Register(pierceA);
+                EnemyRegistry.Register(pierceB);
+                int railSpawned = rail.FireVolley(pool, Vector3.zero, new Vector3(0f, 0f, 1f));
+                for (int i = 0; i < 150; i++)
+                    pool.Tick(1f / 60f);
+                if (railSpawned != 1 || pierceA.Hits == 0 || pierceB.Hits == 0)
+                    Fail($"rail_pierce spawned={railSpawned} first={pierceA.Hits} second={pierceB.Hits}");
+
+                Color hostile = ProjectilePool.HostileBoltColor();
+                if (!Near(hostile.r, 1f, 0.001f) || !Near(hostile.g, 0.30f, 0.001f) || !Near(hostile.b, 0.08f, 0.001f))
+                    Fail($"hostile_color={hostile.r},{hostile.g},{hostile.b}");
+
+                Pass("profiles=6 vanguard_hits=1 pierce_hits=2 hostile=orange");
+            }
+            finally
+            {
+                EnemyRegistry.Clear();
+                if (pool != null)
+                    UnityEngine.Object.DestroyImmediate(pool.gameObject);
+            }
+        }
+
+        public static void UpgradeRuntimeProbe()
+        {
+            GameObject root = new GameObject("DZProbeUpgrade");
+            try
+            {
+                PlayerController player = root.AddComponent<PlayerController>();
+                player.ConfigureLoadout("rook", "vanguard", 0, 0, null);
+                if (UpgradeRuntime.StandardUpgradeCount != 21
+                    || UpgradeRuntime.EvolutionCount != 3
+                    || UpgradeRuntime.TotalUpgradeCount != 24)
+                    Fail($"catalog standard={UpgradeRuntime.StandardUpgradeCount} evolution={UpgradeRuntime.EvolutionCount} total={UpgradeRuntime.TotalUpgradeCount}");
+
+                UpgradeRuntime runtime = new UpgradeRuntime(player, new System.Random(1234));
+                RunSession session = new RunSession(player, runtime, null);
+                session.PauseDrivesTimeScale = true;
+                int gained = session.CollectXp(10);
+                int levelUp = session.Level - 1;
+                int offers = session.PendingUpgrades.Count;
+                if (gained != 10 || levelUp != 1 || session.XpNext != 16 || offers != 3 || !session.Paused)
+                    Fail($"levelup={levelUp} offers={offers} xp={session.Xp}/{session.XpNext} paused={session.Paused}");
+
+                int tokens = session.UpgradeRerolls;
+                bool rerolled = session.RerollUpgrades();
+                int rerolls = tokens == 1 && rerolled && session.UpgradeRerolls == 0 && session.PendingUpgrades.Count == 3 ? 1 : 0;
+                string chosen = session.ChooseUpgrade(0);
+                if (rerolls != 1 || string.IsNullOrEmpty(chosen) || session.Paused)
+                    Fail($"rerolls={rerolls} rerolled={rerolled} chosen={chosen} paused={session.Paused}");
+
+                player.ApplyUpgrade("multishot");
+                player.ApplyUpgrade("multishot");
+                player.ApplyUpgrade("pierce");
+                player.ApplyUpgrade("pierce");
+                player.ApplyUpgrade("pierce");
+                bool ready = runtime.EvolutionReady("storm_cyclone");
+                bool evolution = ready && runtime.ApplyUpgrade("storm_cyclone") && player.EvolutionActive;
+                if (!evolution)
+                    Fail($"evolution=0 ready={ready} applied={player.EvolutionActive}");
+
+                Pass("levelup=" + levelUp + " offers=" + offers + " rerolls=" + rerolls + " evolution=" + (evolution ? 1 : 0));
+            }
+            finally
+            {
+                Time.timeScale = 1f;
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+
+        public static void PulseProbe()
+        {
+            GameObject root = new GameObject("DZProbePulse");
+            try
+            {
+                PlayerController player = root.AddComponent<PlayerController>();
+                player.ConfigureLoadout("rook", "vanguard", 0, 0, null);
+                player.Level = 3;
+                float damage = 0f;
+                float radius = 0f;
+                int affected = -1;
+                player.PulseTriggered += (origin, pulseRadius, pulseDamage, targets) =>
+                {
+                    radius = pulseRadius;
+                    damage = pulseDamage;
+                    affected = targets;
+                };
+                int pulseAffected;
+                bool fired = player.TryTriggerPulse(out pulseAffected);
+                if (!fired)
+                    Fail("pulse did not fire");
+                if (!Near(damage, 36.4f, 0.01f) || !Near(radius, 4.41f, 0.005f))
+                    Fail($"pulse damage={damage} radius={radius}");
+                if (player.TryTriggerPulse(out pulseAffected))
+                    Fail("pulse fired during cooldown");
+                if (!Near(player.PulseCooldownLeft, 12f, 0.01f))
+                    Fail("cooldown=" + player.PulseCooldownLeft);
+                Pass("pulse_damage=" + F(damage, "0.0")
+                    + " pulse_radius=" + F(radius, "0.00")
+                    + " cooldown=12 stagger=0.85 affected=" + affected);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
         }
     }
 }

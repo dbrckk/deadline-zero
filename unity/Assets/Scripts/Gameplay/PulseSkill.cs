@@ -27,7 +27,12 @@ namespace DeadlineZero.Gameplay
         /// cooldown and returns the scaled radius/damage (stagger is the STAGGER constant,
         /// position is stored in LastPosition).
         /// </summary>
-        public bool Trigger(Vector3 playerPosition, float damageScale = 1f, float radiusScale = 1f, out float radius, out float damage)
+        public bool Trigger(Vector3 playerPosition, out float radius, out float damage)
+        {
+            return Trigger(playerPosition, 1f, 1f, out radius, out damage);
+        }
+
+        public bool Trigger(Vector3 playerPosition, float damageScale, float radiusScale, out float radius, out float damage)
         {
             if (!Ready)
             {
