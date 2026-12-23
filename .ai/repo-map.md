@@ -24729,7 +24729,8 @@ static func hazard_accent(fallback: Color) -> Color:
     return Color(1.0, 0.66, 0.10) if colorblind_safe else fallback
 
 static func hostile_bolt_color() -> Color:
-    return Color(1.0, 0.86, 0.34) if colorblind_safe else Color(0.18, 0.72, 1.0)
+    # Hostile bolts use hot orange so they never read as friendly cyan player fire.
+    return Color(1.0, 0.82, 0.24) if colorblind_safe else Color(1.0, 0.30, 0.08)
 ````
 
 ## File: godot/scripts/ArcLinkFx.gd
@@ -25380,23 +25381,23 @@ static func _enemy_surface_material(source_material: BaseMaterial3D, tint: Color
     material.set_shader_parameter("highlight_floor", 0.42)
     material.set_shader_parameter("authored_roughness", source_material.roughness)
     material.set_shader_parameter("authored_metallic", source_material.metallic)
-    var rim_strength := 0.13
+    var rim_strength := 0.20
     var rim_power := 3.25
     match kind:
         "runner", "harrier":
-            rim_strength = 0.16
+            rim_strength = 0.26
             rim_power = 3.10
         "charger", "brute":
-            rim_strength = 0.17
+            rim_strength = 0.28
             rim_power = 3.05
         "regenerator", "elite":
-            rim_strength = 0.21
+            rim_strength = 0.34
             rim_power = 2.95
         "boss":
-            rim_strength = 0.30
+            rim_strength = 0.46
             rim_power = 2.65
     if reactor_palette or drowned_palette:
-        rim_strength = maxf(rim_strength, 0.42 if reactor_palette else 0.40)
+        rim_strength = maxf(rim_strength, 0.50 if reactor_palette else 0.48)
         rim_power = 2.75 if reactor_palette else 2.80
     material.set_shader_parameter("rim_strength", rim_strength)
     material.set_shader_parameter("rim_power", rim_power)
@@ -25985,6 +25986,13 @@ static func ensure_buses() -> void:
         comp.attack_us = 6000.0
         comp.release_ms = 140.0
         AudioServer.add_bus_effect(impacts, comp)
+        var room := AudioEffectReverb.new()
+        room.room_size = 0.30
+        room.damping = 0.62
+        room.spread = 0.55
+        room.wet = 0.09
+        room.dry = 1.0
+        AudioServer.add_bus_effect(impacts, room)
     if sfx >= 0 and AudioServer.get_bus_effect_count(sfx) == 0:
         var lim := AudioEffectLimiter.new()
         lim.ceiling_db = -1.0
@@ -27977,7 +27985,7 @@ void fragment() {
 """
     _shared_contact_shadow_material = ShaderMaterial.new()
     _shared_contact_shadow_material.shader = shader
-    _shared_contact_shadow_material.set_shader_parameter("shadow_opacity", 0.35)
+    _shared_contact_shadow_material.set_shader_parameter("shadow_opacity", 0.38)
     return _shared_contact_shadow_material
 
 static func _hit_flash_mesh(scale_factor: float) -> CylinderMesh:
@@ -28730,7 +28738,7 @@ static func _shared_core_material() -> StandardMaterial3D:
     _core_material.albedo_color = bolt.lightened(0.08)
     _core_material.emission_enabled = true
     _core_material.emission = bolt.darkened(0.12)
-    _core_material.emission_energy_multiplier = 5.2
+    _core_material.emission_energy_multiplier = 4.6
     _core_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     return _core_material
 
@@ -28744,7 +28752,7 @@ static func _shared_halo_material() -> StandardMaterial3D:
     _halo_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
     _halo_material.emission_enabled = true
     _halo_material.emission = bolt.darkened(0.18)
-    _halo_material.emission_energy_multiplier = 2.6
+    _halo_material.emission_energy_multiplier = 2.0
     _halo_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     return _halo_material
 
@@ -28756,7 +28764,7 @@ static func _shared_trail_material() -> ShaderMaterial:
     var material := ShaderMaterial.new()
     material.shader = load("res://shaders/projectile_trail.gdshader")
     material.set_shader_parameter("trail_color", Color(bolt.r, bolt.g, bolt.b, 0.86))
-    material.set_shader_parameter("energy", 3.6)
+    material.set_shader_parameter("energy", 2.9)
     _trail_material = material
     return _trail_material
 
@@ -31114,7 +31122,9 @@ func _build() -> void:
     health_value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     health_value_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
     health_value_label.add_theme_font_size_override("font_size", 10)
-    health_value_label.add_theme_color_override("font_color", Color(0.94, 0.98, 1.0))
+    health_value_label.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0))
+    health_value_label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.92))
+    health_value_label.add_theme_constant_override("outline_size", 3)
     health_value_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.82))
     health_value_label.add_theme_constant_override("shadow_offset_x", 1)
     health_value_label.add_theme_constant_override("shadow_offset_y", 1)
@@ -32435,6 +32445,7 @@ var landmark_glows: Array[StandardMaterial3D] = []
 var stage_theme: Dictionary = {}
 var reduced_flashes := false
 var boss_phase := 1
+var _quality_reduced := false
 
 func build(theme: Dictionary) -> void:
     stage_theme = theme
@@ -32446,7 +32457,8 @@ func build(theme: Dictionary) -> void:
     key_light.shadow_enabled = true
     key_light.shadow_bias = 0.04
     key_light.shadow_normal_bias = 1.1
-    key_light.directional_shadow_max_distance = 34.0
+    key_light.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+    key_light.directional_shadow_max_distance = 24.0
     add_child(key_light)
 
     fill_light = OmniLight3D.new()
@@ -32471,7 +32483,7 @@ func build(theme: Dictionary) -> void:
         add_child(rim)
         rim_lights.append(rim)
 
-    var practical_positions := [Vector3(-11.5, 2.6, -6.5), Vector3(11.5, 2.6, -6.5), Vector3(-11.5, 2.6, 6.5), Vector3(11.5, 2.6, 6.5)]
+    var practical_positions := [Vector3(-11.5, 2.6, -6.5), Vector3(11.5, 2.6, 6.5)]
     for i in range(practical_positions.size()):
         var lamp := OmniLight3D.new()
         lamp.name = "PracticalLight_%02d" % i
@@ -32483,6 +32495,18 @@ func build(theme: Dictionary) -> void:
         lamp.shadow_enabled = false
         add_child(lamp)
         practical_lights.append(lamp)
+    _apply_quality_state(true)
+
+func _apply_quality_state(force: bool = false) -> void:
+    var want_reduced := DZPerformance.effects_reduced()
+    if not force and want_reduced == _quality_reduced:
+        return
+    _quality_reduced = want_reduced
+    if key_light != null:
+        key_light.shadow_enabled = not want_reduced
+    for lamp in practical_lights:
+        if lamp != null:
+            lamp.visible = not want_reduced
 
 func register_landmark_glows(materials: Array[StandardMaterial3D]) -> void:
     landmark_glows = materials
@@ -32494,6 +32518,7 @@ func set_boss_phase(phase: int) -> void:
     boss_phase = clampi(phase, 1, 3)
 
 func update(elapsed: float, pressure: float, boss_active: bool, relief: float) -> void:
+    _apply_quality_state()
     var t := elapsed
     var p := clampf(pressure, 0.0, 1.0)
     if boss_active:
@@ -32503,7 +32528,7 @@ func update(elapsed: float, pressure: float, boss_active: bool, relief: float) -
     var breath := 1.0 if reduced_flashes else 0.92 + 0.08 * (0.5 + 0.5 * sin(t * 2.6))
     for i in range(practical_lights.size()):
         var lamp := practical_lights[i]
-        if lamp == null:
+        if lamp == null or not lamp.visible:
             continue
         var flicker := 1.0 if reduced_flashes else 0.90 + 0.10 * sin(t * 7.0 + i * 1.9) * sin(t * 3.1 + i * 0.7)
         lamp.light_energy = (0.78 + 0.22 * p) * flicker * breath
@@ -33039,14 +33064,14 @@ const BOSS_REVEAL_FOCUS := 0.58
 const BOSS_INTERVAL := 75.0
 const BOSS_RETRY_DELAY := 15.0
 const BOSS_REVEAL_FOV_DELTA := 5.5
-const CAMERA_BASE_HEIGHT := 19.0
-const CAMERA_BASE_TRAIL := 14.0
-const CAMERA_BASE_FOV := 60.0
+const CAMERA_BASE_HEIGHT := 16.0
+const CAMERA_BASE_TRAIL := 11.4
+const CAMERA_BASE_FOV := 56.0
 const CAMERA_LOOK_AHEAD_MAX := 0.9
 const CAMERA_LOOK_AHEAD_RESPONSE := 7.5
 const CAMERA_FOCUS_RESPONSE := 9.0
-const CAMERA_REVEAL_HEIGHT := 21.0
-const CAMERA_REVEAL_TRAIL := 15.5
+const CAMERA_REVEAL_HEIGHT := 18.2
+const CAMERA_REVEAL_TRAIL := 12.8
 const KILL_CHAIN_WINDOW := 1.8
 const OVERDRIVE_CHAIN_THRESHOLD := 5
 const FIELD_CACHE_FIRST := 14.0
@@ -33056,14 +33081,14 @@ const SECTOR_SURGE_FIRST_DELAY := 28.0
 const SECTOR_SURGE_INTERVAL := 46.0
 const SECTOR_SURGE_BANNER_SECONDS := 2.4
 const HUD_REFRESH_INTERVAL := 0.10
-const MUSIC_BASE_DB := -20.0
-const MUSIC_DUCK_DB := -27.0
-const MUSIC_PRESSURE_BREACH_DB := -48.0
-const MUSIC_PRESSURE_BOSS_DB := -11.0
-const MUSIC_PRESSURE_RELIEF_DB := -34.0
+const MUSIC_BASE_DB := -4.0
+const MUSIC_DUCK_DB := -10.0
+const MUSIC_PRESSURE_BREACH_DB := -38.0
+const MUSIC_PRESSURE_BOSS_DB := -1.0
+const MUSIC_PRESSURE_RELIEF_DB := -24.0
 const BOSS_DEFEAT_RELIEF_DURATION := 2.2
 const VICTORY_BEAT_SECONDS := 1.05
-const MUSIC_GAME_OVER_DB := -32.0
+const MUSIC_GAME_OVER_DB := -18.0
 const SPAWN_ARENA_HALF_EXTENT := 34.0
 const THREAT_INDICATOR_REFRESH_INTERVAL := 0.10
 const DIRECTOR_REFRESH_INTERVAL := 0.25
@@ -33082,6 +33107,7 @@ func _ready() -> void:
     var boot_settings := DZGameSettings.load_settings(SETTINGS_PATH)
     DZLocale.set_language(String(boot_settings.get("language", "en")))
     DZPerformance.low_effects = bool(boot_settings.get("performance_mode", false))
+    get_viewport().scaling_3d_scale = 0.82 if DZPerformance.low_effects else 1.0
     randomize()
     spawn_rng.randomize()
     boss_phase_level = 1
@@ -33402,17 +33428,18 @@ func _update_adaptive_quality(delta: float) -> void:
     var average := adaptive_frame_accum / float(maxi(adaptive_frame_count, 1))
     adaptive_frame_accum = 0.0
     adaptive_frame_count = 0
-    if average <= 1.0 / 42.0:
+    if average <= 1.0 / 46.0:
         adaptive_low_timer = 0.0
         return
     adaptive_low_timer += 1.0
-    if adaptive_low_timer < 2.0:
+    if adaptive_low_timer < 1.0:
         return
     DZPerformance.auto_low_effects = true
+    get_viewport().scaling_3d_scale = 0.75
     if motes != null:
-        motes.amount = 16
+        motes.amount = 12
     if post_grade != null:
-        post_grade.set_weather_scale(0.5)
+        post_grade.set_weather_scale(0.45)
     if hud != null:
         hud.show_evolution_toast(
             DZLocale.t("PERFORMANCE MODE"),
@@ -33563,13 +33590,13 @@ func _music_pressure_target_db() -> float:
         return MUSIC_PRESSURE_BOSS_DB
     match String(director_profile.get("phase", "BREACH")):
         "SURGE":
-            return -31.0
+            return -22.0
         "PRESSURE":
-            return -24.0
+            return -15.0
         "OVERRUN":
-            return -18.0
+            return -9.0
         "EXTINCTION":
-            return -13.0
+            return -4.0
         _:
             return MUSIC_PRESSURE_BREACH_DB
 
@@ -34459,17 +34486,17 @@ func _build_world() -> void:
     env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
     env.adjustment_enabled = true
     env.adjustment_brightness = 1.0
-    env.adjustment_contrast = 1.08
-    env.adjustment_saturation = 1.06
+    env.adjustment_contrast = 1.12
+    env.adjustment_saturation = 1.12
     env.fog_enabled = true
     env.fog_light_color = visual_theme["fog_color"]
-    env.fog_light_energy = 0.46
+    env.fog_light_energy = 0.50
     env.fog_density = float(visual_theme["fog_density"])
     env.glow_enabled = true
-    env.glow_intensity = 0.64
+    env.glow_intensity = 0.68
     env.glow_strength = 0.90
-    env.glow_bloom = 0.06
-    env.glow_hdr_threshold = 1.0
+    env.glow_bloom = 0.03
+    env.glow_hdr_threshold = 1.05
     env.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
     environment.environment = env
     add_child(environment)
@@ -35090,7 +35117,7 @@ func _build_combat_audio() -> void:
     ambience_audio = AudioStreamPlayer.new()
     ambience_audio.name = "SectorAmbience"
     ambience_audio.bus = "SFX"
-    ambience_audio.volume_db = -12.0
+    ambience_audio.volume_db = -3.0
     ambience_audio.stream = DZCombatAudio.ambience_stream(stage_id)
     add_child(ambience_audio)
     if ambience_audio.stream != null:
@@ -37432,9 +37459,9 @@ func configure(theme: Dictionary) -> void:
     if material == null:
         return
     material.set_shader_parameter("tint", theme.get("post_tint", Color(1, 1, 1)))
-    material.set_shader_parameter("vignette_strength", clampf(float(theme.get("vignette", 0.26)) + 0.05, 0.0, 0.6))
-    material.set_shader_parameter("grain_strength", float(theme.get("grain", 0.028)))
-    material.set_shader_parameter("aberration", 0.0 if reduced_flashes else 0.35)
+    material.set_shader_parameter("vignette_strength", clampf(float(theme.get("vignette", 0.20)), 0.0, 0.45))
+    material.set_shader_parameter("grain_strength", float(theme.get("grain", 0.014)) * 0.75)
+    material.set_shader_parameter("aberration", 0.0 if reduced_flashes else 0.07)
     material.set_shader_parameter("low_health", 0.0)
     material.set_shader_parameter("low_health_pulse", 0.0 if reduced_flashes else 1.0)
     material.set_shader_parameter("weather_mode", float(theme.get("weather_mode", 0.0)))
@@ -37446,7 +37473,7 @@ func configure(theme: Dictionary) -> void:
     material.set_shader_parameter("boss_pressure", 0.0)
     material.set_shader_parameter("colorblind_safe", 1.0 if _colorblind_safe else 0.0)
     material.set_shader_parameter("overdrive", _overdrive)
-    material.set_shader_parameter("bloom_strength", 0.0 if DZPerformance.effects_reduced() else 0.16)
+    material.set_shader_parameter("bloom_strength", 0.0 if DZPerformance.effects_reduced() else 0.15)
 
 func set_overdrive(active: bool) -> void:
     _overdrive_target = 1.0 if active else 0.0
@@ -39052,59 +39079,59 @@ extends RefCounted
 
 const THEMES := {
     "quarantine_yard": {
-        "key_color": Color(0.760, 0.880, 0.980), "key_energy": 1.55, "key_rot": Vector3(-56.0, -30.0, 0.0),
-        "fill_color": Color(0.200, 0.520, 0.690), "fill_energy": 0.82, "fill_range": 26.0, "fill_y": 8.0,
-        "rim_l": Color(1.0, 0.604, 0.235), "rim_r": Color(0.310, 0.765, 0.910), "rim_energy": 2.4, "rim_range": 16.0,
-        "ambient": Color(0.150, 0.222, 0.270), "ambient_energy": 0.70,
-        "background": Color(0.012, 0.020, 0.028), "fog_color": Color(0.094, 0.188, 0.227), "fog_density": 0.0085,
-        "sun_sky": Color(0.055, 0.090, 0.125), "sun_horizon": Color(0.145, 0.210, 0.250),
-        "floor_center": Color(0.078, 0.110, 0.133), "floor_perimeter": Color(0.039, 0.063, 0.086),
+        "key_color": Color(0.800, 0.910, 1.0), "key_energy": 1.80, "key_rot": Vector3(-56.0, -30.0, 0.0),
+        "fill_color": Color(0.240, 0.580, 0.760), "fill_energy": 1.05, "fill_range": 26.0, "fill_y": 8.0,
+        "rim_l": Color(1.0, 0.640, 0.270), "rim_r": Color(0.360, 0.830, 0.970), "rim_energy": 2.8, "rim_range": 16.0,
+        "ambient": Color(0.170, 0.230, 0.275), "ambient_energy": 0.82,
+        "background": Color(0.016, 0.026, 0.038), "fog_color": Color(0.115, 0.215, 0.265), "fog_density": 0.0072,
+        "sun_sky": Color(0.075, 0.118, 0.158), "sun_horizon": Color(0.185, 0.265, 0.305),
+        "floor_center": Color(0.085, 0.098, 0.112), "floor_perimeter": Color(0.045, 0.055, 0.070),
         "accent": Color(0.184, 0.820, 1.0), "hazard": Color(1.0, 0.56, 0.16),
-        "post_tint": Color(0.94, 1.0, 1.05), "vignette": 0.24, "grain": 0.025,
+        "post_tint": Color(0.975, 1.0, 1.025), "vignette": 0.23, "grain": 0.012,
         "motes_color": Color(0.62, 0.78, 0.88, 0.22), "motes_kind": "dust",
-        "weather_mode": 0.0, "weather_intensity": 0.30, "weather_speed": 0.45,
+        "weather_mode": 0.0, "weather_intensity": 0.34, "weather_speed": 0.45,
         "puddle_amount": 0.20, "wetness": 0.24
     },
     "cinder_foundry": {
-        "key_color": Color(1.0, 0.824, 0.651), "key_energy": 1.55, "key_rot": Vector3(-54.0, -24.0, 0.0),
-        "fill_color": Color(0.541, 0.227, 0.094), "fill_energy": 1.15, "fill_range": 26.0, "fill_y": 8.0,
-        "rim_l": Color(1.0, 0.416, 0.133), "rim_r": Color(1.0, 0.239, 0.110), "rim_energy": 3.0, "rim_range": 16.0,
-        "ambient": Color(0.198, 0.155, 0.126), "ambient_energy": 0.76,
-        "background": Color(0.024, 0.014, 0.010), "fog_color": Color(0.165, 0.086, 0.055), "fog_density": 0.012,
-        "sun_sky": Color(0.070, 0.035, 0.022), "sun_horizon": Color(0.230, 0.095, 0.040),
-        "floor_center": Color(0.118, 0.086, 0.067), "floor_perimeter": Color(0.141, 0.063, 0.039),
+        "key_color": Color(1.0, 0.850, 0.690), "key_energy": 1.85, "key_rot": Vector3(-54.0, -24.0, 0.0),
+        "fill_color": Color(0.610, 0.270, 0.120), "fill_energy": 1.35, "fill_range": 26.0, "fill_y": 8.0,
+        "rim_l": Color(1.0, 0.460, 0.160), "rim_r": Color(1.0, 0.280, 0.130), "rim_energy": 3.15, "rim_range": 16.0,
+        "ambient": Color(0.215, 0.170, 0.138), "ambient_energy": 0.82,
+        "background": Color(0.028, 0.017, 0.012), "fog_color": Color(0.198, 0.115, 0.078), "fog_density": 0.0120,
+        "sun_sky": Color(0.090, 0.048, 0.032), "sun_horizon": Color(0.285, 0.132, 0.062),
+        "floor_center": Color(0.125, 0.092, 0.072), "floor_perimeter": Color(0.135, 0.065, 0.042),
         "accent": Color(1.0, 0.561, 0.161), "hazard": Color(1.0, 0.42, 0.08),
-        "post_tint": Color(1.05, 0.98, 0.90), "vignette": 0.28, "grain": 0.030,
+        "post_tint": Color(1.05, 1.0, 0.94), "vignette": 0.24, "grain": 0.014,
         "motes_color": Color(1.0, 0.45, 0.16, 0.30), "motes_kind": "embers",
         "weather_mode": 1.0, "weather_intensity": 0.48, "weather_speed": 0.62,
         "puddle_amount": 0.06, "wetness": 0.12
     },
     "reactor_core": {
-        "key_color": Color(0.722, 1.0, 0.878), "key_energy": 1.38, "key_rot": Vector3(-58.0, -22.0, 0.0),
-        "fill_color": Color(0.122, 0.478, 0.345), "fill_energy": 1.10, "fill_range": 26.0, "fill_y": 8.0,
-        "rim_l": Color(0.325, 1.0, 0.659), "rim_r": Color(1.0, 0.310, 0.796), "rim_energy": 2.6, "rim_range": 16.0,
-        "ambient": Color(0.130, 0.206, 0.172), "ambient_energy": 0.72,
-        "background": Color(0.008, 0.022, 0.016), "fog_color": Color(0.063, 0.165, 0.125), "fog_density": 0.014,
-        "sun_sky": Color(0.035, 0.070, 0.055), "sun_horizon": Color(0.080, 0.190, 0.140),
-        "floor_center": Color(0.055, 0.118, 0.086), "floor_perimeter": Color(0.047, 0.141, 0.094),
+        "key_color": Color(0.780, 1.0, 0.910), "key_energy": 1.80, "key_rot": Vector3(-58.0, -22.0, 0.0),
+        "fill_color": Color(0.170, 0.550, 0.405), "fill_energy": 1.28, "fill_range": 26.0, "fill_y": 8.0,
+        "rim_l": Color(0.380, 1.0, 0.700), "rim_r": Color(1.0, 0.370, 0.840), "rim_energy": 3.0, "rim_range": 16.0,
+        "ambient": Color(0.155, 0.225, 0.190), "ambient_energy": 0.82,
+        "background": Color(0.012, 0.028, 0.021), "fog_color": Color(0.092, 0.195, 0.152), "fog_density": 0.0110,
+        "sun_sky": Color(0.050, 0.090, 0.072), "sun_horizon": Color(0.118, 0.235, 0.185),
+        "floor_center": Color(0.068, 0.112, 0.088), "floor_perimeter": Color(0.050, 0.124, 0.090),
         "accent": Color(0.302, 1.0, 0.690), "hazard": Color(0.34, 1.0, 0.60),
-        "post_tint": Color(0.93, 1.04, 0.98), "vignette": 0.26, "grain": 0.028,
+        "post_tint": Color(0.975, 1.045, 1.005), "vignette": 0.23, "grain": 0.013,
         "motes_color": Color(0.35, 0.95, 0.68, 0.25), "motes_kind": "spores",
         "weather_mode": 2.0, "weather_intensity": 0.40, "weather_speed": 0.38,
         "puddle_amount": 0.16, "wetness": 0.30
     },
     "drowned_relay": {
-        "key_color": Color(0.760, 0.820, 1.0), "key_energy": 1.68, "key_rot": Vector3(-60.0, -26.0, 0.0),
-        "fill_color": Color(0.220, 0.330, 0.720), "fill_energy": 1.30, "fill_range": 26.0, "fill_y": 8.0,
-        "rim_l": Color(0.600, 0.530, 1.0), "rim_r": Color(0.520, 0.950, 1.0), "rim_energy": 3.1, "rim_range": 16.0,
-        "ambient": Color(0.145, 0.169, 0.271), "ambient_energy": 0.70,
-        "background": Color(0.011, 0.016, 0.035), "fog_color": Color(0.071, 0.102, 0.227), "fog_density": 0.015,
-        "sun_sky": Color(0.045, 0.055, 0.110), "sun_horizon": Color(0.100, 0.125, 0.250),
-        "floor_center": Color(0.078, 0.098, 0.188), "floor_perimeter": Color(0.043, 0.059, 0.141),
+        "key_color": Color(0.800, 0.860, 1.0), "key_energy": 1.85, "key_rot": Vector3(-60.0, -26.0, 0.0),
+        "fill_color": Color(0.270, 0.390, 0.780), "fill_energy": 1.45, "fill_range": 26.0, "fill_y": 8.0,
+        "rim_l": Color(0.650, 0.580, 1.0), "rim_r": Color(0.560, 0.980, 1.0), "rim_energy": 3.25, "rim_range": 16.0,
+        "ambient": Color(0.165, 0.190, 0.295), "ambient_energy": 0.80,
+        "background": Color(0.014, 0.021, 0.042), "fog_color": Color(0.092, 0.130, 0.270), "fog_density": 0.0100,
+        "sun_sky": Color(0.060, 0.075, 0.140), "sun_horizon": Color(0.132, 0.165, 0.305),
+        "floor_center": Color(0.080, 0.100, 0.175), "floor_perimeter": Color(0.046, 0.062, 0.135),
         "accent": Color(0.518, 0.580, 1.0), "hazard": Color(0.52, 0.72, 1.0),
-        "post_tint": Color(0.93, 0.97, 1.06), "vignette": 0.30, "grain": 0.032,
+        "post_tint": Color(0.965, 1.005, 1.06), "vignette": 0.25, "grain": 0.015,
         "motes_color": Color(0.58, 0.66, 1.0, 0.28), "motes_kind": "rain",
-        "weather_mode": 3.0, "weather_intensity": 0.68, "weather_speed": 1.10,
+        "weather_mode": 3.0, "weather_intensity": 0.56, "weather_speed": 1.05,
         "puddle_amount": 0.34, "wetness": 0.55
     }
 }
@@ -40756,10 +40783,10 @@ def build_ui() -> None
 # level_up 0.90
 n = int(0.90 * SR)
 ⋮----
-nt = spectral_gain(take(load_note("arp", midi), 0.55), hp=320.0, pad=True)
-out = add_at(out, fade(nt, 0.001, 0.10), i * 0.11, -5.0 - i * 0.5)
+nt = spectral_gain(take(load_note("arp", midi), 0.48), hp=320.0, lp=9500.0, pad=True)
+out = add_at(out, fade(nt, 0.001, 0.10), i * 0.095, -5.0 - i * 0.5)
 ⋮----
-shimmer = (np.sin(2 * math.pi * 3520.0 * t) + 0.6 * np.sin(2 * math.pi * 5280.0 * t + 0.4)) * np.exp(-t / 0.30) * 0.09
+shimmer = (np.sin(2 * math.pi * 3520.0 * t) * 0.6 + np.sin(2 * math.pi * 5280.0 * t + 0.4) * 0.25) * np.exp(-t / 0.24) * 0.035
 rng = np.random.default_rng(SEED + 31)
 ⋮----
 air = spectral_gain(air, hp=6000.0, lp_order=2.0, pad=True) * exp_env(n, 0.28, 0.03) * 0.14
@@ -40770,14 +40797,17 @@ clunk = pitch_shift(load_src("rpg-audio", "metalClick.wav"), -2.0)
 clunk = spectral_gain(take(clunk, 0.22), hp=120.0, lp=7500.0, pad=True)
 out = add_at(out, fade(clunk, 0.0004, 0.04), 0.0, -7.0)
 ⋮----
-out = add_at(out, sub_impulse(0.4, 180, 90, 0.05), 0.0, -8.0)
+nt = spectral_gain(take(load_note("arp", midi), 0.36), hp=260.0, lp=9000.0, pad=True)
+out = add_at(out, fade(nt, 0.001, 0.10), i * 0.055, -7.0 - i * 0.8)
+out = add_at(out, sub_impulse(0.4, 180, 90, 0.05), 0.0, -9.0)
 ⋮----
 # pause_toggle 0.16
 n = int(0.16 * SR)
 ⋮----
 sw = pitch_shift(load_src("interface-sounds", "toggle_001.wav"), 1.0)
 sw = spectral_gain(take(sw, 0.13), hp=150.0, lp=8500.0, pad=True)
-out = add_at(out, fade(sw, 0.0004, 0.03), 0.0, -10.0)
+out = add_at(out, fade(sw, 0.0004, 0.03), 0.0, -8.0)
+out = add_at(out, sub_impulse(0.14, 240, 110, 0.035), 0.0, -9.0)
 ⋮----
 # game_over 1.90
 n = int(1.90 * SR)
@@ -40804,6 +40834,8 @@ out = add_at(out, fade(nt, 0.001, 0.12), i * 0.09, -6.0 - i * 0.5)
 click = pitch_shift(load_src("rpg-audio", "metalClick.wav"), 3.0)
 click = spectral_gain(take(click, 0.20), hp=250.0, lp=9000.0, pad=True)
 out = add_at(out, fade(click, 0.0004, 0.04), 0.0, -9.0)
+tail = spectral_gain(take(load_note("arp", 86), 0.45), hp=420.0, lp=10000.0, pad=True)
+out = add_at(out, fade(tail, 0.001, 0.14), 0.16, -10.5)
 ⋮----
 # boss_phase_break 0.95: slam + rising warning texture
 n = int(0.95 * SR)
@@ -40837,14 +40869,15 @@ rng = np.random.default_rng(SEED + 34)
 breath = rng.standard_normal(n).astype(np.float32)
 breath = spectral_gain(breath, lp=4200.0, hp=450.0, lp_order=2.0, hp_order=2.0, pad=True)
 ⋮----
-tt = np.arange(int(0.3 * SR), dtype=np.float32) / SR
-bell = (np.sin(2 * math.pi * fq * tt) + 0.35 * np.sin(2 * math.pi * fq * 2.0 * tt) + 0.15 * np.sin(2 * math.pi * fq * 3.02 * tt)) * np.exp(-tt / 0.11)
-out = add_at(out, fade(bell.astype(np.float32), 0.001, 0.04), off, -11.0)
+bell = spectral_gain(take(load_note("arp", midi), 0.32), hp=420.0, lp=9000.0, pad=True)
+out = add_at(out, fade(bell, 0.001, 0.06), off, -11.0)
 click = pitch_shift(load_src("interface-sounds", "confirmation_001.wav"), 2.0)
 out = add_at(out, fade(take(click, 0.2), 0.0005, 0.04), 0.0, -17.0)
 ⋮----
 # chain 0.40
 ⋮----
+nt = spectral_gain(take(load_note("arp", midi), 0.24), hp=360.0, lp=10000.0, pad=True)
+out = add_at(out, fade(nt, 0.0008, 0.07), i * 0.030, -10.0 - i * 0.8)
 met = pitch_shift(load_src("rpg-audio", "metalPot1.wav"), 5.0)
 met = spectral_gain(take(met, 0.28), hp=400.0, lp=9000.0, pad=True)
 out = add_at(out, fade(met, 0.0005, 0.06), 0.0, -9.0)
@@ -40853,9 +40886,9 @@ out = add_at(out, fade(met, 0.0005, 0.06), 0.0, -9.0)
 ⋮----
 ln = int(0.42 * SR)
 tt = np.arange(ln, dtype=np.float32) / SR
-beep = (np.sin(2 * math.pi * fq * tt) + 0.4 * np.sin(2 * math.pi * fq * 2.0 * tt) + 0.2 * np.sin(2 * math.pi * fq * 3.0 * tt))
+beep = osc(fq, ln, "square") * 0.55 + osc(fq * 1.5, ln, "saw") * 0.35 + osc(fq * 2.0, ln, "sine") * 0.20
 env = np.minimum(1.0, tt / 0.008) * np.exp(-tt / 0.18)
-beep = spectral_gain((beep * env).astype(np.float32), lp=4200.0, hp=220.0, lp_order=2.0, hp_order=2.0, pad=True)
+beep = spectral_gain((beep * env).astype(np.float32), lp=3800.0, hp=220.0, lp_order=2.0, hp_order=2.0, pad=True)
 out = add_at(out, beep, start, -11.0)
 echo = delay_copy(beep, 0.12, -9.0, repeats=2)
 out = add_at(out, echo, start, -16.0)

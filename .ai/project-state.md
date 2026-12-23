@@ -55,36 +55,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-23T00:02:33Z
+Generated: 2026-12-23T17:44:40Z
 
 ### Git
 - Branch: `main`
-- Head: `e8acf1bad9f4`
-- Commit date: 2026-12-23T00:02:03Z
-- Commit: feat(gamefeel): play mocap dash and victory clips and fix onboarding hint width
+- Head: `d2446b90b909`
+- Commit date: 2026-12-23T17:44:16Z
+- Commit: fix(perf,look,audio): mobile compatibility renderer, closer camera, richer contrast and audible mix
 - Tracked files: 1382
 
 ### Recently changed files
 - `docs/QUALITY_VOCABULARY.md`
+- `godot/project.godot`
+- `godot/scripts/Accessibility.gd`
+- `godot/scripts/AssetLibrary.gd`
+- `godot/scripts/AudioMix.gd`
+- `godot/scripts/Enemy.gd`
+- `godot/scripts/EnemyProjectile.gd`
 - `godot/scripts/Hud.gd`
+- `godot/scripts/LightingDirector.gd`
 - `godot/scripts/Main.gd`
-- `godot/scripts/Player.gd`
-- `.github/workflows/godot-android-emulator-qa.yml`
+- `godot/scripts/PostGrade.gd`
+- `godot/scripts/VisualTheme.gd`
+- `godot/shaders/floor_arena.gdshader`
+- `godot/shaders/post_grade.gdshader`
+- `godot/tests/android_play_export_contract_test.gd`
+- `godot/tests/boss_reveal_camera_test.gd`
+- `godot/tests/mobile_orientation_test.gd`
+- `tools/audio/generate_deadline_zero_audio.py`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
-- `play/store/phone-screenshots/03-boss-encounter.png`
-- `play/store/phone-screenshots/04-upgrade-choice.png`
-- `play/store/phone-screenshots/05-run-end.png`
-- `art_sources/characters_v2/survivor_anvil.blend`
-- `art_sources/characters_v2/survivor_rook.blend`
-- `art_sources/characters_v2/survivor_vesper.blend`
-- `art_sources/characters_v2/survivor_wraith.blend`
-- `docs/AAA_ART_TARGET.md`
-- `docs/FREE_ASSET_MANIFEST.md`
-- `godot/assets/generated/actors/dz_anvil_v2.glb`
-- `godot/assets/generated/actors/dz_rook_v2.glb`
-- `godot/assets/generated/actors/dz_vesper_v2.glb`
-- `godot/assets/generated/actors/dz_wraith_v2.glb`
 
 ### Project signals
 - `build.gradle`

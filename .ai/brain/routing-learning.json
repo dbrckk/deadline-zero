@@ -2,25 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "feat(godot): budgeted authored ground marks on kills",
-      "terms": [
-        "authored",
-        "budgeted",
-        "feat",
-        "godot",
-        "ground",
-        "kills",
-        "marks"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/scripts/CombatGroundMark.gd",
-        "godot/scripts/Main.gd",
-        "godot/tests/combat_ground_mark_test.gd"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "feat(godot): synchronize authored survivor and enemy gait to motion",
       "terms": [
         "authored",
@@ -1430,6 +1411,41 @@
         "godot/scripts/Main.gd",
         "godot/scripts/Player.gd"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "fix(perf,look,audio): mobile compatibility renderer, closer camera, richer contrast and audible mix",
+      "terms": [
+        "audible",
+        "audio",
+        "camera",
+        "closer",
+        "compatibility",
+        "contrast",
+        "look",
+        "mix",
+        "mobile",
+        "perf",
+        "renderer",
+        "richer"
+      ],
+      "tests": [],
+      "useful": [
+        "godot/scripts/Accessibility.gd",
+        "godot/scripts/AssetLibrary.gd",
+        "godot/scripts/AudioMix.gd",
+        "godot/scripts/Enemy.gd",
+        "godot/scripts/EnemyProjectile.gd",
+        "godot/scripts/Hud.gd",
+        "godot/scripts/LightingDirector.gd",
+        "godot/scripts/Main.gd",
+        "godot/scripts/PostGrade.gd",
+        "godot/scripts/VisualTheme.gd",
+        "godot/tests/android_play_export_contract_test.gd",
+        "godot/tests/boss_reveal_camera_test.gd",
+        "godot/tests/mobile_orientation_test.gd",
+        "tools/audio/generate_deadline_zero_audio.py"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -2341,14 +2357,42 @@
       "godot/tests/attack_facing_lock_test.gd": 4,
       "godot/tests/multihit_silhouette_stability_test.gd": 4
     },
+    "audible": {
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/AudioMix.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/EnemyProjectile.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/PostGrade.gd": 4,
+      "godot/scripts/VisualTheme.gd": 4,
+      "godot/tests/android_play_export_contract_test.gd": 4,
+      "godot/tests/boss_reveal_camera_test.gd": 4,
+      "godot/tests/mobile_orientation_test.gd": 4,
+      "tools/audio/generate_deadline_zero_audio.py": 4
+    },
     "audio": {
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/AudioMix.gd": 4,
       "godot/scripts/CombatAudio.gd": 12,
-      "godot/scripts/Main.gd": 12,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/EnemyProjectile.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 16,
       "godot/scripts/Player.gd": 4,
+      "godot/scripts/PostGrade.gd": 4,
+      "godot/scripts/VisualTheme.gd": 4,
+      "godot/tests/android_play_export_contract_test.gd": 4,
       "godot/tests/authored_audio_asset_test.gd": 4,
+      "godot/tests/boss_reveal_camera_test.gd": 4,
       "godot/tests/combat_audio_feedback_test.gd": 8,
       "godot/tests/first_playable_run_path_test.gd": 4,
-      "tools/audio/generate_deadline_zero_audio.py": 8
+      "godot/tests/mobile_orientation_test.gd": 4,
+      "tools/audio/generate_deadline_zero_audio.py": 12
     },
     "audit": {
       "tools/sprites/audit_final_art_status.py": 4
@@ -2770,15 +2814,25 @@
       "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/BossRevealCameraProfile.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/BossRevealCameraProfileTest.java": 4,
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/AudioMix.gd": 4,
       "godot/scripts/CombatFeel.gd": 8,
-      "godot/scripts/Enemy.gd": 4,
-      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Enemy.gd": 8,
+      "godot/scripts/EnemyProjectile.gd": 4,
+      "godot/scripts/Hud.gd": 8,
       "godot/scripts/ImpactFx.gd": 4,
-      "godot/scripts/Main.gd": 16,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 20,
+      "godot/scripts/PostGrade.gd": 4,
       "godot/scripts/Projectile.gd": 4,
-      "godot/tests/boss_reveal_camera_test.gd": 8,
+      "godot/scripts/VisualTheme.gd": 4,
+      "godot/tests/android_play_export_contract_test.gd": 4,
+      "godot/tests/boss_reveal_camera_test.gd": 12,
       "godot/tests/combat_feel_test.gd": 8,
-      "godot/tests/first_playable_run_path_test.gd": 4
+      "godot/tests/first_playable_run_path_test.gd": 4,
+      "godot/tests/mobile_orientation_test.gd": 4,
+      "tools/audio/generate_deadline_zero_audio.py": 4
     },
     "cancel": {
       "core/src/main/java/com/deadlinezero/game/audio/AudioCueLimiter.java": 4,
@@ -2984,6 +3038,22 @@
       "godot/scripts/Player.gd": 4,
       "godot/tests/weapon_presentation_test.gd": 4
     },
+    "closer": {
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/AudioMix.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/EnemyProjectile.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/PostGrade.gd": 4,
+      "godot/scripts/VisualTheme.gd": 4,
+      "godot/tests/android_play_export_contract_test.gd": 4,
+      "godot/tests/boss_reveal_camera_test.gd": 4,
+      "godot/tests/mobile_orientation_test.gd": 4,
+      "tools/audio/generate_deadline_zero_audio.py": 4
+    },
     "cloud": {
       "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java": 4,
@@ -3083,7 +3153,20 @@
       "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java": 4
     },
     "compatibility": {
-      "godot/tests/mobile_orientation_test.gd": 12
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/AudioMix.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/EnemyProjectile.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/PostGrade.gd": 4,
+      "godot/scripts/VisualTheme.gd": 4,
+      "godot/tests/android_play_export_contract_test.gd": 4,
+      "godot/tests/boss_reveal_camera_test.gd": 4,
+      "godot/tests/mobile_orientation_test.gd": 16,
+      "tools/audio/generate_deadline_zero_audio.py": 4
     },
     "completed": {
       "core/src/main/java/com/deadlinezero/game/screen/MissionsScreen.java": 4,
@@ -3195,9 +3278,22 @@
       "godot/tests/play_store_claims_test.gd": 4
     },
     "contrast": {
-      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/AudioMix.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/EnemyProjectile.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 8,
+      "godot/scripts/PostGrade.gd": 4,
       "godot/scripts/RunDirector.gd": 4,
-      "godot/tests/run_director_escalation_test.gd": 4
+      "godot/scripts/VisualTheme.gd": 4,
+      "godot/tests/android_play_export_contract_test.gd": 4,
+      "godot/tests/boss_reveal_camera_test.gd": 4,
+      "godot/tests/mobile_orientation_test.gd": 4,
+      "godot/tests/run_director_escalation_test.gd": 4,
+      "tools/audio/generate_deadline_zero_audio.py": 4
     },
     "core": {
       "godot/scripts/GameSettings.gd": 4,
@@ -4894,6 +4990,22 @@
       "tools/blender/build_v2_armor.py": 4,
       "tools/blender/generate_mpfb_character.py": 4
     },
+    "look": {
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/AudioMix.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/EnemyProjectile.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/PostGrade.gd": 4,
+      "godot/scripts/VisualTheme.gd": 4,
+      "godot/tests/android_play_export_contract_test.gd": 4,
+      "godot/tests/boss_reveal_camera_test.gd": 4,
+      "godot/tests/mobile_orientation_test.gd": 4,
+      "tools/audio/generate_deadline_zero_audio.py": 4
+    },
     "losing": {
       "godot/scripts/Enemy.gd": 4,
       "godot/tests/status_effects_test.gd": 4
@@ -5155,22 +5267,47 @@
       "core/src/main/java/com/deadlinezero/game/screen/ShopScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/ui/UiRenderer.java": 4
     },
-    "mobile": {
+    "mix": {
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/AudioMix.gd": 4,
       "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/EnemyProjectile.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/PostGrade.gd": 4,
+      "godot/scripts/VisualTheme.gd": 4,
+      "godot/tests/android_play_export_contract_test.gd": 4,
+      "godot/tests/boss_reveal_camera_test.gd": 4,
+      "godot/tests/mobile_orientation_test.gd": 4,
+      "tools/audio/generate_deadline_zero_audio.py": 4
+    },
+    "mobile": {
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/AudioMix.gd": 4,
+      "godot/scripts/Enemy.gd": 8,
+      "godot/scripts/EnemyProjectile.gd": 4,
       "godot/scripts/GameSettings.gd": 4,
       "godot/scripts/Home.gd": 4,
-      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Hud.gd": 8,
       "godot/scripts/ImpactFx.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
       "godot/scripts/Locale.gd": 4,
-      "godot/scripts/Main.gd": 8,
+      "godot/scripts/Main.gd": 12,
       "godot/scripts/Performance.gd": 4,
-      "godot/scripts/PostGrade.gd": 4,
+      "godot/scripts/PostGrade.gd": 8,
+      "godot/scripts/VisualTheme.gd": 4,
+      "godot/tests/android_play_export_contract_test.gd": 4,
       "godot/tests/boss_encounter_render_test.gd": 4,
+      "godot/tests/boss_reveal_camera_test.gd": 4,
       "godot/tests/first_playable_run_path_test.gd": 4,
-      "godot/tests/mobile_orientation_test.gd": 12,
+      "godot/tests/mobile_orientation_test.gd": 16,
       "godot/tests/pressure_frame_render_test.gd": 4,
       "godot/tests/rendered_frame_smoke_test.gd": 4,
-      "godot/tests/upgrade_choice_render_test.gd": 4
+      "godot/tests/upgrade_choice_render_test.gd": 4,
+      "tools/audio/generate_deadline_zero_audio.py": 4
     },
     "mobile-safe": {
       "godot/scripts/Enemy.gd": 4,
@@ -5540,19 +5677,29 @@
       "godot/tests/enemy_silhouette_identity_test.gd": 4
     },
     "perf": {
-      "godot/scripts/AssetLibrary.gd": 8,
-      "godot/scripts/Enemy.gd": 8,
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 12,
+      "godot/scripts/AudioMix.gd": 4,
+      "godot/scripts/Enemy.gd": 12,
+      "godot/scripts/EnemyProjectile.gd": 4,
+      "godot/scripts/Hud.gd": 4,
       "godot/scripts/ImpactFx.gd": 4,
-      "godot/scripts/Main.gd": 16,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 20,
       "godot/scripts/Player.gd": 8,
+      "godot/scripts/PostGrade.gd": 4,
       "godot/scripts/RunDirector.gd": 4,
       "godot/scripts/SpatialHash.gd": 4,
+      "godot/scripts/VisualTheme.gd": 4,
       "godot/scripts/XpOrb.gd": 4,
+      "godot/tests/android_play_export_contract_test.gd": 4,
+      "godot/tests/boss_reveal_camera_test.gd": 4,
       "godot/tests/enemy_shadow_budget_test.gd": 4,
       "godot/tests/enemy_silhouette_identity_test.gd": 4,
       "godot/tests/first_playable_run_path_test.gd": 4,
       "godot/tests/impact_fx_mobile_test.gd": 4,
       "godot/tests/industrial_material_sharing_test.gd": 4,
+      "godot/tests/mobile_orientation_test.gd": 4,
       "godot/tests/offscreen_threat_priority_test.gd": 4,
       "godot/tests/rifle_muzzle_ballistics_test.gd": 8,
       "godot/tests/run_director_escalation_test.gd": 4,
@@ -5560,6 +5707,7 @@
       "godot/tests/spatial_hash_test.gd": 4,
       "godot/tests/xp_orb_runtime_test.gd": 4,
       "tools/android/scan_runtime_log.py": 4,
+      "tools/audio/generate_deadline_zero_audio.py": 4,
       "tools/blender/build_enemy_armor.py": 4
     },
     "performance": {
@@ -6195,7 +6343,20 @@
       "godot/tests/archetype_roster_render_test.gd": 4
     },
     "renderer": {
-      "godot/tests/mobile_orientation_test.gd": 12
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/AudioMix.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/EnemyProjectile.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/PostGrade.gd": 4,
+      "godot/scripts/VisualTheme.gd": 4,
+      "godot/tests/android_play_export_contract_test.gd": 4,
+      "godot/tests/boss_reveal_camera_test.gd": 4,
+      "godot/tests/mobile_orientation_test.gd": 16,
+      "tools/audio/generate_deadline_zero_audio.py": 4
     },
     "rendering": {
       "android/src/androidTest/java/com/deadlinezero/game/android/AndroidResponsiveUiVisualProbeTest.java": 4,
@@ -6391,6 +6552,22 @@
       "godot/tests/pressure_frame_render_test.gd": 4,
       "godot/tests/rendered_frame_smoke_test.gd": 4,
       "godot/tests/upgrade_choice_render_test.gd": 4
+    },
+    "richer": {
+      "godot/scripts/Accessibility.gd": 4,
+      "godot/scripts/AssetLibrary.gd": 4,
+      "godot/scripts/AudioMix.gd": 4,
+      "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/EnemyProjectile.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/LightingDirector.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/PostGrade.gd": 4,
+      "godot/scripts/VisualTheme.gd": 4,
+      "godot/tests/android_play_export_contract_test.gd": 4,
+      "godot/tests/boss_reveal_camera_test.gd": 4,
+      "godot/tests/mobile_orientation_test.gd": 4,
+      "tools/audio/generate_deadline_zero_audio.py": 4
     },
     "rigged": {
       "godot/scripts/AssetLibrary.gd": 4,

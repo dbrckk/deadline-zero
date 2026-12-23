@@ -1378,6 +1378,7 @@
         "core/src/test/java/com/deadlinezero/game/visual/ActiveBuildStatusTest.java",
         "core/src/test/java/com/deadlinezero/game/visual/ActorMaterialProfileTest.java",
         "core/src/test/java/com/deadlinezero/game/visual/WeaponLegendaryPresentationTest.java",
+        "godot/scripts/Accessibility.gd",
         "godot/scripts/AssetLibrary.gd",
         "godot/scripts/Enemy.gd",
         "godot/scripts/Home.gd",
@@ -1393,8 +1394,7 @@
         "godot/tests/elemental_protocols_render_test.gd",
         "godot/tests/enemy_hit_reaction_test.gd",
         "godot/tests/first_playable_run_path_test.gd",
-        "godot/tests/native_enemy_behavior_test.gd",
-        "godot/tests/play_feature_graphic_render_test.gd"
+        "godot/tests/native_enemy_behavior_test.gd"
       ],
       "in_degree": 63,
       "out_degree": 15
@@ -6978,7 +6978,9 @@
       "out_degree": 10
     },
     "godot/scripts/Accessibility.gd": {
-      "dependencies": [],
+      "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/entities/Player.java"
+      ],
       "dependents": [
         "godot/scripts/Enemy.gd",
         "godot/scripts/EnemyProjectile.gd",
@@ -6986,7 +6988,7 @@
         "godot/scripts/SectorHazard.gd"
       ],
       "in_degree": 4,
-      "out_degree": 0
+      "out_degree": 1
     },
     "godot/scripts/ArcLinkFx.gd": {
       "dependencies": [
@@ -7365,13 +7367,14 @@
     },
     "godot/scripts/LightingDirector.gd": {
       "dependencies": [
-        "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java"
+        "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
+        "godot/scripts/Performance.gd"
       ],
       "dependents": [
         "godot/scripts/Main.gd"
       ],
       "in_degree": 1,
-      "out_degree": 1
+      "out_degree": 2
     },
     "godot/scripts/LoadoutCatalog.gd": {
       "dependencies": [
@@ -7525,10 +7528,11 @@
       "dependents": [
         "godot/scripts/Enemy.gd",
         "godot/scripts/ImpactFx.gd",
+        "godot/scripts/LightingDirector.gd",
         "godot/scripts/Main.gd",
         "godot/scripts/PostGrade.gd"
       ],
-      "in_degree": 4,
+      "in_degree": 5,
       "out_degree": 0
     },
     "godot/scripts/Player.gd": {
@@ -8170,14 +8174,13 @@
     },
     "godot/tests/play_feature_graphic_render_test.gd": {
       "dependencies": [
-        "core/src/main/java/com/deadlinezero/game/entities/Player.java",
         "core/src/main/java/com/deadlinezero/game/visual/CombatOverlayViewport.java",
         "godot/scripts/AssetLibrary.gd",
         "godot/scripts/Enemy.gd"
       ],
       "dependents": [],
       "in_degree": 0,
-      "out_degree": 4
+      "out_degree": 3
     },
     "godot/tests/play_icon_render_test.gd": {
       "dependencies": [
