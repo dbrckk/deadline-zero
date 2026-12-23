@@ -62,14 +62,14 @@ void fragment() {
 
     float luma = dot(authored_surface, vec3(0.2126, 0.7152, 0.0722));
     float stain = fbm(uv * 3.2 + 17.0);
-    vec3 tone = authored_surface * 0.38 + vec3(luma) * 0.18;
+    vec3 tone = authored_surface * 0.40 + vec3(luma) * 0.16;
     tone *= 0.93 + panel_variation * 0.07;
     tone *= 0.95 + micro_variation * 0.05;
-    tone *= 1.0 - panel_edge * 0.09;
-    tone *= 1.0 - grime * 0.22;
-    tone *= 0.82 + stain * 0.30;
-    tone = mix(tone, center_tint, 0.42 * center_lift);
-    tone += perimeter_tint * perimeter_heat * 0.38;
+    tone *= 1.0 - panel_edge * 0.20;
+    tone *= 1.0 - grime * 0.34;
+    tone *= 0.86 + stain * 0.30;
+    tone = mix(tone, center_tint, 0.32 * center_lift);
+    tone += perimeter_tint * perimeter_heat * 0.24;
     float hazard_band = smoothstep(0.46, 0.50, abs(fract(radial * 2.0 + fbm(uv * 12.0) * 0.02) - 0.5));
     tone += hazard_color * 0.025 * hazard_band * (1.0 - smoothstep(0.2, 0.55, radial));
     // Sceau de confinement central : anneaux + 6 rayons + arcs de portes.
@@ -105,14 +105,14 @@ void fragment() {
     float ripple = ripple_ring * (1.0 - ripple_phase) * puddle * smoothstep(0.52, 0.72, ripple_seed);
     tone += vec3(0.32, 0.48, 0.62) * ripple * 0.16;
 
-    ALBEDO = clamp(tone, vec3(0.008), vec3(0.60));
+    ALBEDO = clamp(tone, vec3(0.008), vec3(0.48));
     METALLIC = mix(clamp(arm.b * 0.35 + panel_variation * 0.04, 0.0, 0.25), 0.02, puddle);
     ROUGHNESS = clamp(roughness - ripple * 0.18, 0.04, 0.98);
     AO = clamp(mix(1.0, arm.r, 0.35), 0.72, 1.0);
     vec3 n_asphalt = texture(asphalt_normal, auv).rgb;
     vec3 n_concrete = texture(concrete_normal, cuv).rgb;
     NORMAL_MAP = mix(n_asphalt, n_concrete, patch_mask);
-    NORMAL_MAP_DEPTH = mix(0.42, 0.10, puddle);
+    NORMAL_MAP_DEPTH = mix(0.55, 0.12, puddle);
     float fresnel = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 4.0);
     EMISSION = hazard_color * accent_energy * hazard_band * 0.10
         + hazard_color * accent_energy * seal_mask * 0.24 * seal_breath

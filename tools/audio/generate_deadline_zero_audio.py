@@ -892,7 +892,7 @@ def build_impacts() -> None:
     clk = pitch_shift(load_src("ui-audio", "click1.wav"), 3.0)
     out = add_at(out, fade(take(clk, 0.08), 0.0005, 0.02), 0.0, -14.0)
     t = np.arange(n, dtype=np.float32) / SR
-    out += (np.sin(2 * math.pi * 1760.0 * t) * np.exp(-t / 0.06) * 0.12).astype(np.float32)
+    out += (np.sin(2 * math.pi * 1760.0 * t) * np.exp(-t / 0.06) * 0.045).astype(np.float32)
     finish_cue("ui_xp_collect", out)
 
     # enemy_growl 0.55
@@ -939,11 +939,11 @@ def build_ui() -> None:
     # level_up 0.90
     n = int(0.90 * SR)
     out = np.zeros(n, dtype=np.float32)
-    for i, midi in enumerate([62, 65, 69, 74]):
-        nt = spectral_gain(take(load_note("arp", midi), 0.55), hp=320.0, pad=True)
-        out = add_at(out, fade(nt, 0.001, 0.10), i * 0.11, -5.0 - i * 0.5)
+    for i, midi in enumerate([62, 65, 69, 74, 81]):
+        nt = spectral_gain(take(load_note("arp", midi), 0.48), hp=320.0, lp=9500.0, pad=True)
+        out = add_at(out, fade(nt, 0.001, 0.10), i * 0.095, -5.0 - i * 0.5)
     t = np.arange(n, dtype=np.float32) / SR
-    shimmer = (np.sin(2 * math.pi * 3520.0 * t) + 0.6 * np.sin(2 * math.pi * 5280.0 * t + 0.4)) * np.exp(-t / 0.30) * 0.09
+    shimmer = (np.sin(2 * math.pi * 3520.0 * t) * 0.6 + np.sin(2 * math.pi * 5280.0 * t + 0.4) * 0.25) * np.exp(-t / 0.24) * 0.035
     rng = np.random.default_rng(SEED + 31)
     air = rng.standard_normal(n).astype(np.float32)
     air = spectral_gain(air, hp=6000.0, lp_order=2.0, pad=True) * exp_env(n, 0.28, 0.03) * 0.14
@@ -956,10 +956,10 @@ def build_ui() -> None:
     clunk = pitch_shift(load_src("rpg-audio", "metalClick.wav"), -2.0)
     clunk = spectral_gain(take(clunk, 0.22), hp=120.0, lp=7500.0, pad=True)
     out = add_at(out, fade(clunk, 0.0004, 0.04), 0.0, -7.0)
-    t = np.arange(n, dtype=np.float32) / SR
-    for fq, g, tau in [(880.0, 0.28, 0.15), (1320.0, 0.20, 0.12), (1760.0, 0.08, 0.08)]:
-        out += (np.sin(2 * math.pi * fq * t) * np.exp(-t / tau) * g).astype(np.float32)
-    out = add_at(out, sub_impulse(0.4, 180, 90, 0.05), 0.0, -8.0)
+    for i, midi in enumerate([69, 74, 81]):
+        nt = spectral_gain(take(load_note("arp", midi), 0.36), hp=260.0, lp=9000.0, pad=True)
+        out = add_at(out, fade(nt, 0.001, 0.10), i * 0.055, -7.0 - i * 0.8)
+    out = add_at(out, sub_impulse(0.4, 180, 90, 0.05), 0.0, -9.0)
     finish_cue("ui_upgrade_confirm", out)
 
     # pause_toggle 0.16
@@ -967,9 +967,8 @@ def build_ui() -> None:
     out = np.zeros(n, dtype=np.float32)
     sw = pitch_shift(load_src("interface-sounds", "toggle_001.wav"), 1.0)
     sw = spectral_gain(take(sw, 0.13), hp=150.0, lp=8500.0, pad=True)
-    out = add_at(out, fade(sw, 0.0004, 0.03), 0.0, -10.0)
-    t = np.arange(n, dtype=np.float32) / SR
-    out += (np.sin(2 * math.pi * 310.0 * t) * np.exp(-t / 0.035) * 0.28).astype(np.float32)
+    out = add_at(out, fade(sw, 0.0004, 0.03), 0.0, -8.0)
+    out = add_at(out, sub_impulse(0.14, 240, 110, 0.035), 0.0, -9.0)
     finish_cue("ui_pause_toggle", out)
 
     # game_over 1.90
@@ -1000,8 +999,8 @@ def build_ui() -> None:
     click = pitch_shift(load_src("rpg-audio", "metalClick.wav"), 3.0)
     click = spectral_gain(take(click, 0.20), hp=250.0, lp=9000.0, pad=True)
     out = add_at(out, fade(click, 0.0004, 0.04), 0.0, -9.0)
-    t = np.arange(n, dtype=np.float32) / SR
-    out += (np.sin(2 * math.pi * 1760.0 * t) * np.exp(-t / 0.16) * 0.14).astype(np.float32)
+    tail = spectral_gain(take(load_note("arp", 86), 0.45), hp=420.0, lp=10000.0, pad=True)
+    out = add_at(out, fade(tail, 0.001, 0.14), 0.16, -10.5)
     finish_cue("ui_bounty_claimed", out)
 
     # boss_phase_break 0.95: slam + rising warning texture
@@ -1042,10 +1041,9 @@ def build_ui() -> None:
     t = np.arange(n, dtype=np.float32) / SR
     breath *= np.minimum(1.0, t / 0.08) * np.exp(-t / 0.18)
     out += breath * 0.5
-    for i, (fq, off) in enumerate([(880.0, 0.06), (1320.0, 0.20)]):
-        tt = np.arange(int(0.3 * SR), dtype=np.float32) / SR
-        bell = (np.sin(2 * math.pi * fq * tt) + 0.35 * np.sin(2 * math.pi * fq * 2.0 * tt) + 0.15 * np.sin(2 * math.pi * fq * 3.02 * tt)) * np.exp(-tt / 0.11)
-        out = add_at(out, fade(bell.astype(np.float32), 0.001, 0.04), off, -11.0)
+    for i, (midi, off) in enumerate([(69, 0.06), (76, 0.20)]):
+        bell = spectral_gain(take(load_note("arp", midi), 0.32), hp=420.0, lp=9000.0, pad=True)
+        out = add_at(out, fade(bell, 0.001, 0.06), off, -11.0)
     click = pitch_shift(load_src("interface-sounds", "confirmation_001.wav"), 2.0)
     out = add_at(out, fade(take(click, 0.2), 0.0005, 0.04), 0.0, -17.0)
     finish_cue("ui_medkit", out)
@@ -1053,9 +1051,9 @@ def build_ui() -> None:
     # chain 0.40
     n = int(0.40 * SR)
     out = np.zeros(n, dtype=np.float32)
-    t = np.arange(n, dtype=np.float32) / SR
-    for fq, g, tau in [(880.0, 0.20, 0.12), (1320.0, 0.16, 0.10), (1760.0, 0.12, 0.08), (2640.0, 0.06, 0.05)]:
-        out += (np.sin(2 * math.pi * fq * t) * np.exp(-t / tau) * g).astype(np.float32)
+    for i, midi in enumerate([74, 79, 82, 86]):
+        nt = spectral_gain(take(load_note("arp", midi), 0.24), hp=360.0, lp=10000.0, pad=True)
+        out = add_at(out, fade(nt, 0.0008, 0.07), i * 0.030, -10.0 - i * 0.8)
     met = pitch_shift(load_src("rpg-audio", "metalPot1.wav"), 5.0)
     met = spectral_gain(take(met, 0.28), hp=400.0, lp=9000.0, pad=True)
     out = add_at(out, fade(met, 0.0005, 0.06), 0.0, -9.0)
@@ -1068,9 +1066,9 @@ def build_ui() -> None:
     for start, fq in [(0.0, 620.0), (0.36, 740.0)]:
         ln = int(0.42 * SR)
         tt = np.arange(ln, dtype=np.float32) / SR
-        beep = (np.sin(2 * math.pi * fq * tt) + 0.4 * np.sin(2 * math.pi * fq * 2.0 * tt) + 0.2 * np.sin(2 * math.pi * fq * 3.0 * tt))
+        beep = osc(fq, ln, "square") * 0.55 + osc(fq * 1.5, ln, "saw") * 0.35 + osc(fq * 2.0, ln, "sine") * 0.20
         env = np.minimum(1.0, tt / 0.008) * np.exp(-tt / 0.18)
-        beep = spectral_gain((beep * env).astype(np.float32), lp=4200.0, hp=220.0, lp_order=2.0, hp_order=2.0, pad=True)
+        beep = spectral_gain((beep * env).astype(np.float32), lp=3800.0, hp=220.0, lp_order=2.0, hp_order=2.0, pad=True)
         out = add_at(out, beep, start, -11.0)
         echo = delay_copy(beep, 0.12, -9.0, repeats=2)
         out = add_at(out, echo, start, -16.0)

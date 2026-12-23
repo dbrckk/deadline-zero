@@ -113,14 +113,14 @@ const BOSS_REVEAL_FOCUS := 0.58
 const BOSS_INTERVAL := 75.0
 const BOSS_RETRY_DELAY := 15.0
 const BOSS_REVEAL_FOV_DELTA := 5.5
-const CAMERA_BASE_HEIGHT := 19.0
-const CAMERA_BASE_TRAIL := 14.0
-const CAMERA_BASE_FOV := 60.0
+const CAMERA_BASE_HEIGHT := 16.0
+const CAMERA_BASE_TRAIL := 11.4
+const CAMERA_BASE_FOV := 56.0
 const CAMERA_LOOK_AHEAD_MAX := 0.9
 const CAMERA_LOOK_AHEAD_RESPONSE := 7.5
 const CAMERA_FOCUS_RESPONSE := 9.0
-const CAMERA_REVEAL_HEIGHT := 21.0
-const CAMERA_REVEAL_TRAIL := 15.5
+const CAMERA_REVEAL_HEIGHT := 18.2
+const CAMERA_REVEAL_TRAIL := 12.8
 const KILL_CHAIN_WINDOW := 1.8
 const OVERDRIVE_CHAIN_THRESHOLD := 5
 const FIELD_CACHE_FIRST := 14.0
@@ -130,14 +130,14 @@ const SECTOR_SURGE_FIRST_DELAY := 28.0
 const SECTOR_SURGE_INTERVAL := 46.0
 const SECTOR_SURGE_BANNER_SECONDS := 2.4
 const HUD_REFRESH_INTERVAL := 0.10
-const MUSIC_BASE_DB := -20.0
-const MUSIC_DUCK_DB := -27.0
-const MUSIC_PRESSURE_BREACH_DB := -48.0
-const MUSIC_PRESSURE_BOSS_DB := -11.0
-const MUSIC_PRESSURE_RELIEF_DB := -34.0
+const MUSIC_BASE_DB := -4.0
+const MUSIC_DUCK_DB := -10.0
+const MUSIC_PRESSURE_BREACH_DB := -38.0
+const MUSIC_PRESSURE_BOSS_DB := -1.0
+const MUSIC_PRESSURE_RELIEF_DB := -24.0
 const BOSS_DEFEAT_RELIEF_DURATION := 2.2
 const VICTORY_BEAT_SECONDS := 1.05
-const MUSIC_GAME_OVER_DB := -32.0
+const MUSIC_GAME_OVER_DB := -18.0
 const SPAWN_ARENA_HALF_EXTENT := 34.0
 const THREAT_INDICATOR_REFRESH_INTERVAL := 0.10
 const DIRECTOR_REFRESH_INTERVAL := 0.25
@@ -156,6 +156,7 @@ func _ready() -> void:
     var boot_settings := DZGameSettings.load_settings(SETTINGS_PATH)
     DZLocale.set_language(String(boot_settings.get("language", "en")))
     DZPerformance.low_effects = bool(boot_settings.get("performance_mode", false))
+    get_viewport().scaling_3d_scale = 0.82 if DZPerformance.low_effects else 1.0
     randomize()
     spawn_rng.randomize()
     boss_phase_level = 1
@@ -476,17 +477,18 @@ func _update_adaptive_quality(delta: float) -> void:
     var average := adaptive_frame_accum / float(maxi(adaptive_frame_count, 1))
     adaptive_frame_accum = 0.0
     adaptive_frame_count = 0
-    if average <= 1.0 / 42.0:
+    if average <= 1.0 / 46.0:
         adaptive_low_timer = 0.0
         return
     adaptive_low_timer += 1.0
-    if adaptive_low_timer < 2.0:
+    if adaptive_low_timer < 1.0:
         return
     DZPerformance.auto_low_effects = true
+    get_viewport().scaling_3d_scale = 0.75
     if motes != null:
-        motes.amount = 16
+        motes.amount = 12
     if post_grade != null:
-        post_grade.set_weather_scale(0.5)
+        post_grade.set_weather_scale(0.45)
     if hud != null:
         hud.show_evolution_toast(
             DZLocale.t("PERFORMANCE MODE"),
@@ -637,13 +639,13 @@ func _music_pressure_target_db() -> float:
         return MUSIC_PRESSURE_BOSS_DB
     match String(director_profile.get("phase", "BREACH")):
         "SURGE":
-            return -31.0
+            return -22.0
         "PRESSURE":
-            return -24.0
+            return -15.0
         "OVERRUN":
-            return -18.0
+            return -9.0
         "EXTINCTION":
-            return -13.0
+            return -4.0
         _:
             return MUSIC_PRESSURE_BREACH_DB
 
@@ -1533,17 +1535,17 @@ func _build_world() -> void:
     env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
     env.adjustment_enabled = true
     env.adjustment_brightness = 1.0
-    env.adjustment_contrast = 1.08
-    env.adjustment_saturation = 1.06
+    env.adjustment_contrast = 1.12
+    env.adjustment_saturation = 1.12
     env.fog_enabled = true
     env.fog_light_color = visual_theme["fog_color"]
-    env.fog_light_energy = 0.46
+    env.fog_light_energy = 0.50
     env.fog_density = float(visual_theme["fog_density"])
     env.glow_enabled = true
-    env.glow_intensity = 0.64
+    env.glow_intensity = 0.68
     env.glow_strength = 0.90
-    env.glow_bloom = 0.06
-    env.glow_hdr_threshold = 1.0
+    env.glow_bloom = 0.03
+    env.glow_hdr_threshold = 1.05
     env.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
     environment.environment = env
     add_child(environment)
@@ -2164,7 +2166,7 @@ func _build_combat_audio() -> void:
     ambience_audio = AudioStreamPlayer.new()
     ambience_audio.name = "SectorAmbience"
     ambience_audio.bus = "SFX"
-    ambience_audio.volume_db = -12.0
+    ambience_audio.volume_db = -3.0
     ambience_audio.stream = DZCombatAudio.ambience_stream(stage_id)
     add_child(ambience_audio)
     if ambience_audio.stream != null:

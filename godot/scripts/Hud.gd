@@ -860,7 +860,9 @@ func _build() -> void:
     health_value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     health_value_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
     health_value_label.add_theme_font_size_override("font_size", 10)
-    health_value_label.add_theme_color_override("font_color", Color(0.94, 0.98, 1.0))
+    health_value_label.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0))
+    health_value_label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.92))
+    health_value_label.add_theme_constant_override("outline_size", 3)
     health_value_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.82))
     health_value_label.add_theme_constant_override("shadow_offset_x", 1)
     health_value_label.add_theme_constant_override("shadow_offset_y", 1)

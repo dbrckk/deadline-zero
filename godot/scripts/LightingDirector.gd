@@ -9,6 +9,7 @@ var landmark_glows: Array[StandardMaterial3D] = []
 var stage_theme: Dictionary = {}
 var reduced_flashes := false
 var boss_phase := 1
+var _quality_reduced := false
 
 func build(theme: Dictionary) -> void:
     stage_theme = theme
@@ -20,7 +21,8 @@ func build(theme: Dictionary) -> void:
     key_light.shadow_enabled = true
     key_light.shadow_bias = 0.04
     key_light.shadow_normal_bias = 1.1
-    key_light.directional_shadow_max_distance = 34.0
+    key_light.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+    key_light.directional_shadow_max_distance = 24.0
     add_child(key_light)
 
     fill_light = OmniLight3D.new()
@@ -45,7 +47,7 @@ func build(theme: Dictionary) -> void:
         add_child(rim)
         rim_lights.append(rim)
 
-    var practical_positions := [Vector3(-11.5, 2.6, -6.5), Vector3(11.5, 2.6, -6.5), Vector3(-11.5, 2.6, 6.5), Vector3(11.5, 2.6, 6.5)]
+    var practical_positions := [Vector3(-11.5, 2.6, -6.5), Vector3(11.5, 2.6, 6.5)]
     for i in range(practical_positions.size()):
         var lamp := OmniLight3D.new()
         lamp.name = "PracticalLight_%02d" % i
@@ -57,6 +59,18 @@ func build(theme: Dictionary) -> void:
         lamp.shadow_enabled = false
         add_child(lamp)
         practical_lights.append(lamp)
+    _apply_quality_state(true)
+
+func _apply_quality_state(force: bool = false) -> void:
+    var want_reduced := DZPerformance.effects_reduced()
+    if not force and want_reduced == _quality_reduced:
+        return
+    _quality_reduced = want_reduced
+    if key_light != null:
+        key_light.shadow_enabled = not want_reduced
+    for lamp in practical_lights:
+        if lamp != null:
+            lamp.visible = not want_reduced
 
 func register_landmark_glows(materials: Array[StandardMaterial3D]) -> void:
     landmark_glows = materials
@@ -68,6 +82,7 @@ func set_boss_phase(phase: int) -> void:
     boss_phase = clampi(phase, 1, 3)
 
 func update(elapsed: float, pressure: float, boss_active: bool, relief: float) -> void:
+    _apply_quality_state()
     var t := elapsed
     var p := clampf(pressure, 0.0, 1.0)
     if boss_active:
@@ -77,7 +92,7 @@ func update(elapsed: float, pressure: float, boss_active: bool, relief: float) -
     var breath := 1.0 if reduced_flashes else 0.92 + 0.08 * (0.5 + 0.5 * sin(t * 2.6))
     for i in range(practical_lights.size()):
         var lamp := practical_lights[i]
-        if lamp == null:
+        if lamp == null or not lamp.visible:
             continue
         var flicker := 1.0 if reduced_flashes else 0.90 + 0.10 * sin(t * 7.0 + i * 1.9) * sin(t * 3.1 + i * 0.7)
         lamp.light_energy = (0.78 + 0.22 * p) * flicker * breath

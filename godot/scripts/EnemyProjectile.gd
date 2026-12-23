@@ -106,7 +106,7 @@ static func _shared_core_material() -> StandardMaterial3D:
     _core_material.albedo_color = bolt.lightened(0.08)
     _core_material.emission_enabled = true
     _core_material.emission = bolt.darkened(0.12)
-    _core_material.emission_energy_multiplier = 5.2
+    _core_material.emission_energy_multiplier = 4.6
     _core_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     return _core_material
 
@@ -120,7 +120,7 @@ static func _shared_halo_material() -> StandardMaterial3D:
     _halo_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
     _halo_material.emission_enabled = true
     _halo_material.emission = bolt.darkened(0.18)
-    _halo_material.emission_energy_multiplier = 2.6
+    _halo_material.emission_energy_multiplier = 2.0
     _halo_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     return _halo_material
 
@@ -132,7 +132,7 @@ static func _shared_trail_material() -> ShaderMaterial:
     var material := ShaderMaterial.new()
     material.shader = load("res://shaders/projectile_trail.gdshader")
     material.set_shader_parameter("trail_color", Color(bolt.r, bolt.g, bolt.b, 0.86))
-    material.set_shader_parameter("energy", 3.6)
+    material.set_shader_parameter("energy", 2.9)
     _trail_material = material
     return _trail_material
 

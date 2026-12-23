@@ -1157,7 +1157,7 @@ void fragment() {
 """
     _shared_contact_shadow_material = ShaderMaterial.new()
     _shared_contact_shadow_material.shader = shader
-    _shared_contact_shadow_material.set_shader_parameter("shadow_opacity", 0.35)
+    _shared_contact_shadow_material.set_shader_parameter("shadow_opacity", 0.38)
     return _shared_contact_shadow_material
 
 static func _hit_flash_mesh(scale_factor: float) -> CylinderMesh:

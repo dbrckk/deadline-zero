@@ -17,4 +17,5 @@ static func hazard_accent(fallback: Color) -> Color:
     return Color(1.0, 0.66, 0.10) if colorblind_safe else fallback
 
 static func hostile_bolt_color() -> Color:
-    return Color(1.0, 0.86, 0.34) if colorblind_safe else Color(0.18, 0.72, 1.0)
+    # Hostile bolts use hot orange so they never read as friendly cyan player fire.
+    return Color(1.0, 0.82, 0.24) if colorblind_safe else Color(1.0, 0.30, 0.08)

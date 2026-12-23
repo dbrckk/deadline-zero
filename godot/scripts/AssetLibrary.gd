@@ -512,23 +512,23 @@ static func _enemy_surface_material(source_material: BaseMaterial3D, tint: Color
     material.set_shader_parameter("highlight_floor", 0.42)
     material.set_shader_parameter("authored_roughness", source_material.roughness)
     material.set_shader_parameter("authored_metallic", source_material.metallic)
-    var rim_strength := 0.13
+    var rim_strength := 0.20
     var rim_power := 3.25
     match kind:
         "runner", "harrier":
-            rim_strength = 0.16
+            rim_strength = 0.26
             rim_power = 3.10
         "charger", "brute":
-            rim_strength = 0.17
+            rim_strength = 0.28
             rim_power = 3.05
         "regenerator", "elite":
-            rim_strength = 0.21
+            rim_strength = 0.34
             rim_power = 2.95
         "boss":
-            rim_strength = 0.30
+            rim_strength = 0.46
             rim_power = 2.65
     if reactor_palette or drowned_palette:
-        rim_strength = maxf(rim_strength, 0.42 if reactor_palette else 0.40)
+        rim_strength = maxf(rim_strength, 0.50 if reactor_palette else 0.48)
         rim_power = 2.75 if reactor_palette else 2.80
     material.set_shader_parameter("rim_strength", rim_strength)
     material.set_shader_parameter("rim_power", rim_power)

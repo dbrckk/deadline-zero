@@ -26,6 +26,13 @@ static func ensure_buses() -> void:
         comp.attack_us = 6000.0
         comp.release_ms = 140.0
         AudioServer.add_bus_effect(impacts, comp)
+        var room := AudioEffectReverb.new()
+        room.room_size = 0.30
+        room.damping = 0.62
+        room.spread = 0.55
+        room.wet = 0.09
+        room.dry = 1.0
+        AudioServer.add_bus_effect(impacts, room)
     if sfx >= 0 and AudioServer.get_bus_effect_count(sfx) == 0:
         var lim := AudioEffectLimiter.new()
         lim.ceiling_db = -1.0

@@ -322,3 +322,10 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Mocap CC0 UAL2 acquis (browser guidé, SHA 4008ea20…, 43 clips) et retargeté sur les 4 rigs MPFB2 : HitReact (Hit_Knockback), Dash (Shield_Dash), Victory (Yes) ; les GLB v2 exportent désormais 9 clips ; peaux MakeHuman CC0 2K par héros intégrées.
 
 - [x] Game feel animation : `Dash` (mocap UAL2) déclenché au dash avec verrou 0,26 s, `Victory` joué au beat de victoire boss (verrou 2,4 s), états/transitions AnimationTree étendus ; onboarding hint élargi (664 px) et raccourci pour supprimer la coupure à droite.
+
+## Passe mobile-performance / contraste / mix audio (2026-12-23)
+- **Rendu mobile** : bascule du renderer Android vers `gl_compatibility`, MSAA 0, FXAA off, scaling 3D 1.0 par défaut (dégradé automatiquement à 0.75 après 4 s sous 46 FPS), ombre directionnelle orthogonale unique 1024 px, 2 lumières pratiques au lieu de 4 ; en mode performance/auto : ombres directionnelles coupées, pratiques masquées, weather ×0.45, 12 particules.
+- **Cadrage** : caméra gameplay `H 16.0 / trail 11.4 / FOV 56` et révélation boss `18.2 / 12.8` pour lire les personnages 20 % plus grands.
+- **Post / lumière** : aberration réduite 0.35 → 0.07, grain ×0.75, vignette basse, bloom 0.15, courbe contraste + saturation 1.14, brumes et palettes de secteur éclaircies sans laver les noirs ; shader de sol : contraste dalles/graisse renforcé, reflets puddle et normale 0.55, teintes centre/pourtour resserrées.
+- **Lisibilité combat** : rim ennemi renforcé (0.20 → 0.46 boss), ombre de contact 0.38, textes PV blancs outline 3 px, bolts hostiles orange chaud (ambre en mode daltonien) pour ne plus être confondus avec le feu cyan allié.
+- **Audio** : musique de run −20 → −4 dB (le fichier −16 LUFS était à ~−40 LUFS inaudible), ambiances −12 → −3 dB, étages de pression recalibrés (+17 dB), reverb courte sur les impacts, timbres UI en notes échantillonnées GeneralUser GS + clics CC0 au lieu de pings sinus.

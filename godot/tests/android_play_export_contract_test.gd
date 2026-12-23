@@ -7,7 +7,7 @@ func _initialize() -> void:
     var required_project := [
         'config/name="Deadline: Zero"',
         'window/handheld/orientation=5',
-        'renderer/rendering_method="mobile"'
+        'renderer/rendering_method="gl_compatibility"'
     ]
     for token in required_project:
         if not project_source.contains(token):
