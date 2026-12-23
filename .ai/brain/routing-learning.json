@@ -2,26 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "feat(godot): synchronize authored survivor and enemy gait to motion",
-      "terms": [
-        "authored",
-        "enemy",
-        "feat",
-        "gait",
-        "godot",
-        "motion",
-        "survivor",
-        "synchronize"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/scripts/Enemy.gd",
-        "godot/scripts/Player.gd",
-        "godot/tests/authored_gait_sync_test.gd"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "perf(godot): reuse imported industrial PBR materials across 3D props",
       "terms": [
         "3d",
@@ -1446,6 +1426,31 @@
         "godot/tests/mobile_orientation_test.gd",
         "tools/audio/generate_deadline_zero_audio.py"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(ux): scale pulse with level, show cooldown bar and add field intel panel",
+      "terms": [
+        "add",
+        "bar",
+        "cooldown",
+        "feat",
+        "field",
+        "intel",
+        "level",
+        "panel",
+        "pulse",
+        "scale",
+        "show",
+        "ux"
+      ],
+      "tests": [],
+      "useful": [
+        "godot/scripts/Home.gd",
+        "godot/scripts/Hud.gd",
+        "godot/scripts/Main.gd",
+        "godot/scripts/PulseSkill.gd"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -2077,8 +2082,8 @@
       "godot/scripts/EnemyProjectile.gd": 4,
       "godot/scripts/FieldCache.gd": 4,
       "godot/scripts/GameSettings.gd": 16,
-      "godot/scripts/Home.gd": 32,
-      "godot/scripts/Hud.gd": 32,
+      "godot/scripts/Home.gd": 36,
+      "godot/scripts/Hud.gd": 36,
       "godot/scripts/ImpactFx.gd": 12,
       "godot/scripts/InfernoBlastFx.gd": 4,
       "godot/scripts/LightingDirector.gd": 4,
@@ -2475,6 +2480,12 @@
       "godot/scripts/Locale.gd": 4,
       "godot/scripts/Main.gd": 4,
       "godot/scripts/ThreatTierCatalog.gd": 4
+    },
+    "bar": {
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/PulseSkill.gd": 4
     },
     "barrier": {
       "godot/scripts/AssetLibrary.gd": 12,
@@ -3295,6 +3306,12 @@
       "godot/tests/run_director_escalation_test.gd": 4,
       "tools/audio/generate_deadline_zero_audio.py": 4
     },
+    "cooldown": {
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/PulseSkill.gd": 4
+    },
     "core": {
       "godot/scripts/GameSettings.gd": 4,
       "godot/scripts/Home.gd": 4,
@@ -3917,8 +3934,8 @@
       "godot/scripts/EnemyProjectile.gd": 8,
       "godot/scripts/FieldCache.gd": 4,
       "godot/scripts/GameSettings.gd": 16,
-      "godot/scripts/Home.gd": 32,
-      "godot/scripts/Hud.gd": 32,
+      "godot/scripts/Home.gd": 36,
+      "godot/scripts/Hud.gd": 36,
       "godot/scripts/ImpactFx.gd": 8,
       "godot/scripts/InfernoBlastFx.gd": 8,
       "godot/scripts/LightingDirector.gd": 4,
@@ -3931,7 +3948,7 @@
       "godot/scripts/Player.gd": 40,
       "godot/scripts/PostGrade.gd": 24,
       "godot/scripts/Projectile.gd": 20,
-      "godot/scripts/PulseSkill.gd": 4,
+      "godot/scripts/PulseSkill.gd": 8,
       "godot/scripts/RunSession.gd": 4,
       "godot/scripts/SaveProfile.gd": 12,
       "godot/scripts/SectorHazard.gd": 4,
@@ -3998,7 +4015,10 @@
     },
     "field": {
       "godot/scripts/FieldCache.gd": 4,
-      "godot/scripts/Main.gd": 4
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 8,
+      "godot/scripts/PulseSkill.gd": 4
     },
     "filled": {
       "godot/scripts/Enemy.gd": 4
@@ -4796,6 +4816,12 @@
       "godot/scripts/Main.gd": 4,
       "godot/tests/hud_readability_hierarchy_test.gd": 4
     },
+    "intel": {
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/PulseSkill.gd": 4
+    },
     "into": {
       "core/src/main/java/com/deadlinezero/game/meta/PlayerProfile.java": 4,
       "core/src/main/java/com/deadlinezero/game/meta/ProfileStore.java": 4,
@@ -4888,6 +4914,12 @@
     "lethal": {
       "godot/scripts/Enemy.gd": 4,
       "godot/tests/status_effects_test.gd": 4
+    },
+    "level": {
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/PulseSkill.gd": 4
     },
     "level-up": {
       "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java": 4,
@@ -5601,6 +5633,12 @@
       "godot/tests/enemy_silhouette_identity_test.gd": 4,
       "godot/tests/environment_identity_test.gd": 12
     },
+    "panel": {
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/PulseSkill.gd": 4
+    },
     "parse": {
       "godot/scripts/Main.gd": 8,
       "godot/tests/environment_identity_test.gd": 4
@@ -6083,11 +6121,12 @@
     },
     "pulse": {
       "godot/scripts/AssetLibrary.gd": 4,
-      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/Hud.gd": 8,
       "godot/scripts/Locale.gd": 4,
-      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Main.gd": 8,
       "godot/scripts/Player.gd": 4,
-      "godot/scripts/PulseSkill.gd": 4,
+      "godot/scripts/PulseSkill.gd": 8,
       "tools/blender/retarget_v2_animations.py": 4
     },
     "pylon": {
@@ -6686,6 +6725,10 @@
     },
     "scale": {
       "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/PulseSkill.gd": 4,
       "godot/tests/damage_number_budget_test.gd": 4
     },
     "scaled": {
@@ -6902,7 +6945,11 @@
     "show": {
       "core/src/main/java/com/deadlinezero/game/visual/ActiveBuildStatus.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java": 4,
-      "core/src/test/java/com/deadlinezero/game/visual/ActiveBuildStatusTest.java": 4
+      "core/src/test/java/com/deadlinezero/game/visual/ActiveBuildStatusTest.java": 4,
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/PulseSkill.gd": 4
     },
     "showcase": {
       "core/src/main/java/com/deadlinezero/game/screen/ArsenalScreen.java": 4,
@@ -7563,6 +7610,12 @@
       "core/src/main/java/com/deadlinezero/game/visual/PlayerProjectilePresentation.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/WorldFxRenderer.java": 4,
       "core/src/test/java/com/deadlinezero/game/visual/PlayerProjectilePresentationTest.java": 4
+    },
+    "ux": {
+      "godot/scripts/Home.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/PulseSkill.gd": 4
     },
     "v2": {
       "godot/scripts/AssetLibrary.gd": 12,

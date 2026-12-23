@@ -55,16 +55,21 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-23T17:48:52Z
+Generated: 2026-12-23T19:10:23Z
 
 ### Git
 - Branch: `main`
-- Head: `ef2fb975df13`
-- Commit date: 2026-12-23T17:48:27Z
-- Commit: ci(android): accept gl_compatibility renderer in smoke log assertion
+- Head: `ec4b964aa499`
+- Commit date: 2026-12-23T19:09:57Z
+- Commit: feat(ux): scale pulse with level, show cooldown bar and add field intel panel
 - Tracked files: 1382
 
 ### Recently changed files
+- `docs/QUALITY_VOCABULARY.md`
+- `godot/scripts/Home.gd`
+- `godot/scripts/Hud.gd`
+- `godot/scripts/Main.gd`
+- `godot/scripts/PulseSkill.gd`
 - `.github/workflows/godot-android-first-playable.yml`
 - `play/store/feature-graphic.png`
 - `play/store/phone-screenshots/01-first-playable.png`
@@ -72,19 +77,14 @@ Generated: 2026-12-23T17:48:52Z
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `docs/QUALITY_VOCABULARY.md`
 - `godot/project.godot`
 - `godot/scripts/Accessibility.gd`
 - `godot/scripts/AssetLibrary.gd`
 - `godot/scripts/AudioMix.gd`
 - `godot/scripts/Enemy.gd`
 - `godot/scripts/EnemyProjectile.gd`
-- `godot/scripts/Hud.gd`
 - `godot/scripts/LightingDirector.gd`
-- `godot/scripts/Main.gd`
 - `godot/scripts/PostGrade.gd`
-- `godot/scripts/VisualTheme.gd`
-- `godot/shaders/floor_arena.gdshader`
 
 ### Project signals
 - `build.gradle`

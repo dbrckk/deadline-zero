@@ -4410,6 +4410,9 @@ var tab_buttons: Dictionary = {}
 var briefing_panel: PanelContainer
 var briefing_title: Label
 var briefing_body: Label
+var field_intel_panel: PanelContainer
+var field_intel_title: Label
+var field_intel_body: Label
 var diorama_viewport: SubViewport
 var diorama_world: Node3D
 var diorama_actor_root: Node3D
@@ -4630,6 +4633,42 @@ func _build() -> void:
     _style_button(threat_button, ACCENT_AMBER, 42.0, 12)
     threat_button.pressed.connect(_cycle_threat)
     briefing_box.add_child(threat_button)
+
+    field_intel_panel = PanelContainer.new()
+    field_intel_panel.name = "FieldIntelPanel"
+    field_intel_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    field_intel_panel.custom_minimum_size = Vector2(0, 132)
+    var intel_style := StyleBoxFlat.new()
+    intel_style.bg_color = Color(0.014, 0.030, 0.040, 0.86)
+    intel_style.border_color = Color(0.12, 0.42, 0.56, 0.46)
+    intel_style.set_border_width_all(1)
+    intel_style.border_width_left = 4
+    intel_style.corner_radius_top_left = 8
+    intel_style.corner_radius_top_right = 8
+    intel_style.corner_radius_bottom_left = 8
+    intel_style.corner_radius_bottom_right = 8
+    intel_style.content_margin_left = 16.0
+    intel_style.content_margin_right = 16.0
+    intel_style.content_margin_top = 10.0
+    intel_style.content_margin_bottom = 10.0
+    field_intel_panel.add_theme_stylebox_override("panel", intel_style)
+    var intel_box := VBoxContainer.new()
+    intel_box.alignment = BoxContainer.ALIGNMENT_CENTER
+    intel_box.add_theme_constant_override("separation", 5)
+    field_intel_panel.add_child(intel_box)
+    field_intel_title = Label.new()
+    field_intel_title.text = DZLocale.t("FIELD INTEL // SECTOR PROTOCOL")
+    field_intel_title.add_theme_font_size_override("font_size", 13)
+    field_intel_title.add_theme_color_override("font_color", Color(0.52, 0.88, 0.98))
+    intel_box.add_child(field_intel_title)
+    field_intel_body = Label.new()
+    field_intel_body.text = ""
+    field_intel_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    field_intel_body.add_theme_font_size_override("font_size", 15)
+    field_intel_body.add_theme_color_override("font_color", Color(0.82, 0.90, 0.95))
+    field_intel_body.add_theme_constant_override("line_spacing", 4)
+    intel_box.add_child(field_intel_body)
+    content_slot.add_child(field_intel_panel)
 
     status_label = Label.new()
     status_label.custom_minimum_size = Vector2(0, 32)
@@ -4964,6 +5003,8 @@ func _refresh_controls() -> void:
     scrap_label.text = "%s %d" % [DZLocale.t("SCRAP"), int(profile.get("scrap", 0))]
     stats_label.text = _camp_stats_text()
     briefing_panel.visible = not (active_tab in ["codex", "workshop", "medals"])
+    if field_intel_panel != null:
+        field_intel_panel.visible = active_tab == "stages"
     _refresh_briefing()
     status_label.text = status_message
     status_label.add_theme_color_override(
@@ -5295,6 +5336,12 @@ func _refresh_briefing() -> void:
         mastery_line,
         daily_line
     ]
+    if field_intel_body != null:
+        field_intel_body.text = "%s\n%s\n%s" % [
+            DZLocale.t("SIGNATURE  %s") % DZLocale.t(String(stage.get("boss_signature", ""))) + " — " + DZLocale.t(String(stage.get("boss_signature_detail", ""))),
+            DZLocale.t("OVERDRIVE  Chain 5 kills to trigger overdrive: faster fire, gold rounds, faster PULSE recharge."),
+            DZLocale.t("CONTROLS  Drag to move  //  Auto-fire  //  Double-tap dash  //  PULSE staggers nearby packs.")
+        ]
 
 func _camp_stats_text() -> String:
     var cleared: Array = profile.get("cleared_stages", [])
@@ -5786,6 +5833,7 @@ var threat_label: Label
 var pause_panel: PanelContainer
 var pause_button: Button
 var pulse_button: Button
+var pulse_cooldown_bar: ProgressBar
 var pause_build_label: Label
 var pause_abandon_button: Button
 var pause_abandon_confirmed := false
@@ -5822,11 +5870,17 @@ func set_pulse_state(ready_now: bool, cooldown_left: float) -> void:
     if pulse_button == null:
         return
     if ready_now:
-        pulse_button.text = DZLocale.t("PULSE // READY")
-        pulse_button.add_theme_color_override("font_color", Color(0.72, 0.95, 1.0))
+        pulse_button.text = "◈ " + DZLocale.t("PULSE // READY")
+        pulse_button.add_theme_color_override("font_color", Color(0.78, 0.97, 1.0))
+        if pulse_cooldown_bar != null:
+            pulse_cooldown_bar.value = 1.0
+            pulse_cooldown_bar.modulate = Color(0.55, 0.94, 1.0, 0.95)
     else:
-        pulse_button.text = "PULSE // %.1fs" % maxf(cooldown_left, 0.0)
-        pulse_button.add_theme_color_override("font_color", Color(0.48, 0.62, 0.68))
+        pulse_button.text = "◈ PULSE // %.1fs" % maxf(cooldown_left, 0.0)
+        pulse_button.add_theme_color_override("font_color", Color(0.50, 0.64, 0.70))
+        if pulse_cooldown_bar != null:
+            pulse_cooldown_bar.value = clampf(1.0 - cooldown_left / DZPulseSkill.COOLDOWN, 0.0, 1.0)
+            pulse_cooldown_bar.modulate = Color(0.42, 0.62, 0.70, 0.95)
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
@@ -6765,25 +6819,52 @@ func _build() -> void:
 
     pulse_button = Button.new()
     pulse_button.name = "PulseButton"
-    pulse_button.text = "PULSE"
+    pulse_button.text = "◈ PULSE // READY"
+    pulse_button.tooltip_text = DZLocale.t("PULSE")
     pulse_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-    pulse_button.position = Vector2(-104.0, safe_top + 56.0)
-    pulse_button.size = Vector2(88, 42)
-    pulse_button.add_theme_font_size_override("font_size", 12)
+    pulse_button.position = Vector2(-124.0, safe_top + 56.0)
+    pulse_button.size = Vector2(108, 46)
+    pulse_button.add_theme_font_size_override("font_size", 11)
     var pulse_style := StyleBoxFlat.new()
-    pulse_style.bg_color = Color(0.010, 0.030, 0.042, 0.90)
-    pulse_style.border_color = Color(0.20, 0.82, 1.0, 0.62)
+    pulse_style.bg_color = Color(0.012, 0.040, 0.056, 0.94)
+    pulse_style.border_color = Color(0.24, 0.86, 1.0, 0.78)
     pulse_style.set_border_width_all(1)
-    pulse_style.corner_radius_top_left = 6
-    pulse_style.corner_radius_top_right = 6
-    pulse_style.corner_radius_bottom_left = 6
-    pulse_style.corner_radius_bottom_right = 6
+    pulse_style.border_width_bottom = 2
+    pulse_style.corner_radius_top_left = 7
+    pulse_style.corner_radius_top_right = 7
+    pulse_style.corner_radius_bottom_left = 7
+    pulse_style.corner_radius_bottom_right = 7
+    pulse_style.content_margin_bottom = 5.0
+    var pulse_hover := pulse_style.duplicate() as StyleBoxFlat
+    pulse_hover.bg_color = Color(0.030, 0.095, 0.130, 0.98)
+    pulse_hover.border_color = Color(0.42, 0.96, 1.0, 0.96)
     pulse_button.add_theme_stylebox_override("normal", pulse_style)
-    pulse_button.add_theme_stylebox_override("hover", pulse_style)
-    pulse_button.add_theme_stylebox_override("pressed", pulse_style)
-    pulse_button.add_theme_color_override("font_color", Color(0.72, 0.93, 1.0))
+    pulse_button.add_theme_stylebox_override("hover", pulse_hover)
+    pulse_button.add_theme_stylebox_override("pressed", pulse_hover)
+    pulse_button.add_theme_color_override("font_color", Color(0.78, 0.97, 1.0))
+    pulse_button.add_theme_color_override("font_hover_color", Color(0.92, 1.0, 1.0))
+    pulse_button.add_theme_color_override("font_pressed_color", Color(1.0, 1.0, 1.0))
     pulse_button.pressed.connect(func() -> void: pulse_requested.emit())
     add_child(pulse_button)
+
+    pulse_cooldown_bar = ProgressBar.new()
+    pulse_cooldown_bar.name = "PulseCooldownBar"
+    pulse_cooldown_bar.min_value = 0.0
+    pulse_cooldown_bar.max_value = 1.0
+    pulse_cooldown_bar.value = 1.0
+    pulse_cooldown_bar.show_percentage = false
+    pulse_cooldown_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    pulse_cooldown_bar.add_theme_stylebox_override("background", StyleBoxFlat.new())
+    var pulse_fill := StyleBoxFlat.new()
+    pulse_fill.bg_color = Color(0.55, 0.94, 1.0, 0.95)
+    pulse_fill.corner_radius_top_left = 2
+    pulse_fill.corner_radius_top_right = 2
+    pulse_fill.corner_radius_bottom_left = 2
+    pulse_fill.corner_radius_bottom_right = 2
+    pulse_cooldown_bar.add_theme_stylebox_override("fill", pulse_fill)
+    pulse_cooldown_bar.position = Vector2(8.0, 40.0)
+    pulse_cooldown_bar.size = Vector2(92.0, 3.0)
+    pulse_button.add_child(pulse_cooldown_bar)
 
     pause_panel = PanelContainer.new()
     pause_panel.name = "PausePanel"
@@ -8925,7 +9006,7 @@ func _physics_process(delta: float) -> void:
         if not elite_bounty_spawned and elapsed >= float(stage["boss_at"]) * ELITE_BOUNTY_AT_RATIO:
             _spawn_elite_bounty()
     _update_music_pressure(delta)
-    pulse_skill.tick(delta)
+    pulse_skill.tick(delta * (1.30 if overdrive_active else 1.0))
     if hud != null and player != null and is_instance_valid(player):
         hud.set_pulse_state(pulse_skill.ready(), pulse_skill.cooldown_left)
     if elapsed >= next_boss_time and _has_active_boss():
@@ -9187,7 +9268,12 @@ func _on_bounty_enemy_died(_xp_value: int, at: Vector3, enemy: DZEnemy) -> void:
 func _trigger_pulse() -> void:
     if player == null or not is_instance_valid(player) or game_over or player.health <= 0.0:
         return
-    var result := pulse_skill.trigger(player.global_position)
+    var rank_scale := float(maxi(level - 1, 0))
+    var result := pulse_skill.trigger(
+        player.global_position,
+        1.0 + 0.20 * rank_scale,
+        1.0 + 0.025 * rank_scale
+    )
     if not bool(result.get("fired", false)):
         return
     var radius := float(result.get("radius", 4.2))
@@ -13449,14 +13535,14 @@ var cooldown_left := 0.0
 func ready() -> bool:
     return cooldown_left <= 0.0
 
-func trigger(player_position: Vector3) -> Dictionary:
+func trigger(player_position: Vector3, damage_scale: float = 1.0, radius_scale: float = 1.0) -> Dictionary:
     if not ready():
         return {"fired": false, "cooldown": cooldown_left}
     cooldown_left = COOLDOWN
     return {
         "fired": true,
-        "radius": RADIUS,
-        "damage": BASE_DAMAGE,
+        "radius": RADIUS * maxf(radius_scale, 0.5),
+        "damage": BASE_DAMAGE * maxf(damage_scale, 0.5),
         "stagger": STAGGER,
         "position": player_position
     }

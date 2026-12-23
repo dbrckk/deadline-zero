@@ -1,13 +1,18 @@
 # Change impact
 
-Base: 5541552116d01e2acbb1987ca31a3d69b1ce3a0f
-Head: ef2fb975df13969b5d9b11cc700fbd60e7cb4beb
+Base: 868e4e8ec951a273db9fd8992d503760ba167ae6
+Head: ec4b964aa499e91c5e55033e2dadb244e051a477
 
 ## Changed files
-- M .github/workflows/godot-android-first-playable.yml
+- M docs/QUALITY_VOCABULARY.md
+- M godot/scripts/Home.gd
+- M godot/scripts/Hud.gd
+- M godot/scripts/Main.gd
+- M godot/scripts/PulseSkill.gd
 
 ## Affected areas
-- .github
+- docs
+- godot
 
 ## Related test candidates
 - No direct filename-based test match detected.

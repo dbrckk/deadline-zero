@@ -1,16 +1,64 @@
 {
   "files": {
-    ".github/workflows/godot-android-first-playable.yml": {
-      "sha256": "95acf2494961aeaa3570c52264ebc0e7989707bd53c1cd5651a4a3abfb650529",
-      "size": 16253
+    "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGraphicsProfileProbeTest.java": {
+      "sha256": "d04b046f10641b0c6353a7b2724b8ba17bd4af4247951c42011bfffb73ee8d67",
+      "size": 7415
     },
-    "godot/project.godot": {
-      "sha256": "253000fb656ccdd637cca14a46940fdb5bb72e8dfd1b6cc57d3bb82babd8cc35",
-      "size": 998
+    "core/src/main/java/com/deadlinezero/game/ai/BossAffixRules.java": {
+      "sha256": "88d401dc886648b5714b0b0b302fef1c8202e30e661de0ae535f71efa0baddb3",
+      "size": 2141
     },
-    "godot/scripts/Accessibility.gd": {
-      "sha256": "a4c9ed6ec47c6ef910ebb198209f06b3942c994d9feeefca2c3ff9896983cc3c",
-      "size": 806
+    "core/src/main/java/com/deadlinezero/game/combat/WeaponSignatureRuntime.java": {
+      "sha256": "1457f1489e7ee00ddd5f709ff9bd037f27e82bc3a161a131526fce94b3a311d5",
+      "size": 3818
+    },
+    "core/src/main/java/com/deadlinezero/game/entities/Player.java": {
+      "sha256": "afa10154e26ad52e69097574f0d95ec1d24ad8254faa91776260938509c69753",
+      "size": 3704
+    },
+    "core/src/main/java/com/deadlinezero/game/entities/Projectile.java": {
+      "sha256": "efef3526eb5f3b6dfccf4397facfe1eefb2d21266a37f0427c21336d8a3ba15a",
+      "size": 2808
+    },
+    "core/src/main/java/com/deadlinezero/game/meta/RunRecoveryAdvice.java": {
+      "sha256": "654fd66894071d41f0ebae8773bee62e7554b5924687ff48d8b3cc56f54d4d31",
+      "size": 2356
+    },
+    "core/src/main/java/com/deadlinezero/game/meta/RunRewardCalculator.java": {
+      "sha256": "2391abdcca85b62e4636d48650585e0f8300500d1cc41e0558f65cd6a76d2624",
+      "size": 1161
+    },
+    "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java": {
+      "sha256": "94f499515ff68bd337efb7deb62755e1fd490331e6313674270f6a0df7f8eab7",
+      "size": 1751
+    },
+    "core/src/main/java/com/deadlinezero/game/progression/Upgrade.java": {
+      "sha256": "dea1d1a2128e091a8bfe148a06ff9332daf9b470f544928e14c9c0c6aace88bc",
+      "size": 19457
+    },
+    "core/src/main/java/com/deadlinezero/game/services/AdsService.java": {
+      "sha256": "74f152bef9acb656adba86fe6dc042932f915841c68c30f11b1834786489f962",
+      "size": 448
+    },
+    "core/src/main/java/com/deadlinezero/game/services/ThermalService.java": {
+      "sha256": "391e3cd969067e2cf32fa0a6bdebc2fce279da21f85f24211e53dc710f9dd7a9",
+      "size": 675
+    },
+    "core/src/main/java/com/deadlinezero/game/visual/ChampionVariantPresentation.java": {
+      "sha256": "146d051ce849432d3b23219c5b5e58168e8f9a4e2bc13c769c5cabc9e7dedcac",
+      "size": 968
+    },
+    "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java": {
+      "sha256": "29472a6838a7528ab86793e9fe3e5ffa369e7d0a267b77acd852d88b52e76b41",
+      "size": 13042
+    },
+    "core/src/test/java/com/deadlinezero/game/visual/CombatHudLayoutTest.java": {
+      "sha256": "e316da4594c04feaaf69a52268d73152ab4a9aee915ebb978ebbd880c9ecc657",
+      "size": 1854
+    },
+    "docs/QUALITY_VOCABULARY.md": {
+      "sha256": "212515a3e9f17a7378491b664a2d04765c5c0d5c40efebcc476f5508a641b139",
+      "size": 41476
     },
     "godot/scripts/AssetLibrary.gd": {
       "sha256": "2ec4d878d52812e85b5bc8fa3bb4c421237929b5c7c9bedcdd9d41b54278d5db",
@@ -20,81 +68,65 @@
       "sha256": "db42d9172f05c1f7ce5e94780ff15556eef162dd2c6e4c39d69e6d1985bb9267",
       "size": 2469
     },
-    "godot/scripts/Enemy.gd": {
-      "sha256": "96c088707828711ac37f4d2378ae8329cc2819ae7bf9d17bd8f5407760be2f5b",
-      "size": 78031
+    "godot/scripts/CombatAudio.gd": {
+      "sha256": "03dead0c910e60edd07a44e27468adc7cc6199bf921f2f8285b0fb973656fa38",
+      "size": 9885
     },
-    "godot/scripts/EnemyProjectile.gd": {
-      "sha256": "967b058a64b4d941e398772caa4b7e99b482e20d0b3333447b2547b720ffcd05",
-      "size": 5423
+    "godot/scripts/GameSettings.gd": {
+      "sha256": "7755fd726a132e05205e4133f01c9f938897fbef455b6d4bd1ec873a395946d8",
+      "size": 3340
+    },
+    "godot/scripts/Home.gd": {
+      "sha256": "10711fbef1fe95f0b36ef1fd1de1e36b66c74303737666f3dc1b8917ef913fbf",
+      "size": 62081
     },
     "godot/scripts/Hud.gd": {
-      "sha256": "69b29bdfd89c8f3c16ba7006ab7d5dadf1fc4fb15ffc33216684fc74c71965af",
-      "size": 84757
+      "sha256": "e3097f1b5a2d708a75128f0ec5d039f949117f7c9c6cf104266ef15c317fc05c",
+      "size": 86571
     },
-    "godot/scripts/LightingDirector.gd": {
-      "sha256": "4ad1537a284252d70eceb7d91d87d31bba3dfc990cd277886df68867e38cd0e5",
-      "size": 5517
+    "godot/scripts/LoadoutCatalog.gd": {
+      "sha256": "7c1e5198593babc43e90f54aaf191a139bfc18cca2ffe4df18d07f661ea41f49",
+      "size": 4842
+    },
+    "godot/scripts/Locale.gd": {
+      "sha256": "e3beafd176002c437c00cc84e0e31383c499db800a0b78165221db348628bdf1",
+      "size": 13449
     },
     "godot/scripts/Main.gd": {
-      "sha256": "11687fd0e160a4f2f6816ad86bf4a0b58dee2a1e773ca5b2c8117d97fc09b7c7",
-      "size": 100698
+      "sha256": "0a439e83d6761b1306336ca21f43b5f0e861ee003560fe4dbc6202484ae1af63",
+      "size": 100865
     },
-    "godot/scripts/PostGrade.gd": {
-      "sha256": "ccfd9d95552c05e19f46c48408d9983fecac56128c970ddb579ae76954f79ad5",
-      "size": 3856
+    "godot/scripts/MetaProgression.gd": {
+      "sha256": "2a89dde6ccb32772bb662c79217589e698defe336336979b5b1f7871f99c4498",
+      "size": 7199
     },
-    "godot/scripts/VisualTheme.gd": {
-      "sha256": "d76177a7d5b2d2cb4bf3831b5d43d4c51c32e9405b3fb9aee0ac8edf2f351020",
-      "size": 4588
+    "godot/scripts/Player.gd": {
+      "sha256": "73e2d188fbb058ec38645bed54e062498ac7dd50eabfedb1e1b0f3a31309ee75",
+      "size": 77225
     },
-    "godot/shaders/floor_arena.gdshader": {
-      "sha256": "bc511744f55b65c1963cc4a6282b783493a35a86ed753df1ecda3a72a26be7b6",
-      "size": 6628
+    "godot/scripts/PulseSkill.gd": {
+      "sha256": "d21a1b5344509d5674195011000580ce6f5386f5c3e0beea8fd5bdcb8ad2db64",
+      "size": 735
     },
-    "godot/shaders/post_grade.gdshader": {
-      "sha256": "6b3e3b439e4e0b6b47573ed68313e35593c229aa3109a7759a01f0598de60902",
-      "size": 5704
+    "godot/scripts/RunSession.gd": {
+      "sha256": "135b8700dcf47cf43c164fedc1928e635c86e0124734c6283d6434f1be2a6a13",
+      "size": 1224
     },
-    "godot/tests/android_play_export_contract_test.gd": {
-      "sha256": "bd01ea1d7b172b7bce62900f5f57b06450a5cf961d32c88b003dd5b0f55075a6",
-      "size": 2709
+    "godot/scripts/SaveProfile.gd": {
+      "sha256": "20f31e91558d5fbd4bae399fc362543c9211146d363efae5ccbbdb6a0e6309ca",
+      "size": 5652
     },
-    "godot/tests/boss_reveal_camera_test.gd": {
-      "sha256": "409b14d12732aa1953dd04d3b9469816bd7d4db90125e70c0afdba8d02ad3a6f",
-      "size": 2077
+    "godot/scripts/StageCatalog.gd": {
+      "sha256": "7eee6277c2af3ea953c78417d17d1fff864705b9e3a3d58763157d4addea0bd2",
+      "size": 6123
     },
-    "godot/tests/mobile_orientation_test.gd": {
-      "sha256": "c7af7fa7fc216d669c0d872173b7f4e8bd969a730b31e5d7e1300a2ba00f98d8",
-      "size": 1119
+    "godot/scripts/ThreatTierCatalog.gd": {
+      "sha256": "146ddda61b0612fe1f830cfaa582dcd7f68bc8649d6df5d2dddc6bef4dfd5d1e",
+      "size": 1937
     },
-    "play/store/feature-graphic.png": {
-      "sha256": "71d1e606a96b1657c299eda61cb699882a42df04a73cb858940a719a3de80faf",
-      "size": 344783
-    },
-    "play/store/phone-screenshots/01-first-playable.png": {
-      "sha256": "e399dac3a91fcf8d2a9d06483141786564637e6c0ae1204e6464b03ee26f68b3",
-      "size": 3113277
-    },
-    "play/store/phone-screenshots/02-midrun-pressure.png": {
-      "sha256": "7e33309a0b555977743c56f18cfdef3f0f8f8233613fa8d635a01ad9fe193439",
-      "size": 3110110
-    },
-    "play/store/phone-screenshots/03-boss-encounter.png": {
-      "sha256": "4b5944546420addb264b15aa92b580fbb92e4a81d56f6226d92a18cc3cceb60e",
-      "size": 2854026
-    },
-    "play/store/phone-screenshots/04-upgrade-choice.png": {
-      "sha256": "0917ed55f9f9147d662553ba915331cfc7a05fc9a9684c44d0191162b6fac718",
-      "size": 1256063
-    },
-    "play/store/phone-screenshots/05-run-end.png": {
-      "sha256": "2f54052e6230d4578024ee13ce2c638ae3e2f6bd58d14693016b27391357e310",
-      "size": 1633532
-    },
-    "tools/audio/generate_deadline_zero_audio.py": {
-      "sha256": "361563578fd26247bcfa11d77b20fe3b113c5fde604c52db1eaf6bc4727363ad",
-      "size": 71435
+    "godot/scripts/UpgradeCatalog.gd": {
+      "sha256": "18f805ecb42c6b77c30f1cb3940225a4f7bd65efbe15431288fb1adebcec105d",
+      "size": 8606
     }
   },
   "generated_by": "dbrckk/repo-brain-v6",
