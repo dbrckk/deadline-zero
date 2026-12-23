@@ -80,6 +80,27 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
 | `godot/scripts/*.gd` catalogs | `unity/Assets/Scripts/Data/*.cs` |
 | `godot/shaders/*.gdshader` | `unity/Assets/Shaders/DZ*.shader` |
 
+
+## Verification status (current)
+
+- **Asset conversion (verified locally)**: `UNITY_ASSET_CONVERSION_OK fbx=83 textures=48 audio=37`
+  via `tools/unity/convert_assets_to_fbx.py`; FBX live under `unity/Assets/Resources/Art/Converted`,
+  textures under `Assets/Resources/Art/Textures`, WAV under `Assets/Resources/Audio/Authored`.
+- **C# runtime static compile (verified offline, not a Unity Editor run)**: all runtime scripts
+  (`Core`, `Data`, `Gameplay`, `Visuals`, `UI`, `Audio`, including `GameRoot`) compile with
+  0 errors against Unity 2021.3 module reference DLLs extracted from NuGet `UnityEngine.Modules`
+  plus compile-only TMP/URP stubs (`DzPostGradeFeature.cs` RenderGraph pass excluded from that
+  offline check). This catches type/syntax errors but does not replace a Unity Editor import.
+- **Unity Editor / Android build (not yet run locally)**: this environment has no Unity Editor,
+  no Android SDK/NDK for Unity and no Unity license. The GitHub Actions workflow
+  `.github/workflows/unity-android-build.yml` is ready (GameCI `unity-builder@v4`, Unity
+  6000.0.40f1, Android debug APK). A push attempt stopped at the deliberate guard:
+  `UNITY_LICENSE_SECRET_MISSING`. Add `UNITY_LICENSE` (or `UNITY_EMAIL` + `UNITY_PASSWORD`)
+  in repository secrets, then dispatch the workflow or run it locally with Unity installed.
+- **What still needs a real Unity/Android pass**: URP 17 shader/feature compile, TMP Essentials
+  import, FBX animation/orientation, actual rendering/audio on emulator/device, APK size and
+  FPS/thermal validation. Do not treat the offline compile as parity approval.
+
 ## Cutover gate
 
 Keep `godot/` until: 4 sectors completable in Unity Android APK, no crashes on

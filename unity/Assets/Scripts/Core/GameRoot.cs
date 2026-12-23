@@ -393,9 +393,10 @@ namespace DeadlineZero
             if (!string.IsNullOrEmpty(id) && Debug.isDebugBuild)
             {
                 bool evolution = UpgradeCatalog.IsEvolution(id);
-                if (evolution && _hud != null)
+                UpgradeDef evolved = evolution ? UpgradeCatalog.Entry(id) : null;
+                if (evolved != null && _hud != null)
                 {
-                    _hud.ShowEvolutionToast(UpgradeCatalog.Entry(id).Title, UpgradeCatalog.Entry(id).Detail, "EVOLUTION ONLINE");
+                    _hud.ShowEvolutionToast(evolved.Title, evolved.Detail, "EVOLUTION ONLINE");
                 }
             }
             if (_hud != null && (_session.PendingUpgrades.Count == 0 || _session.GameOver))
@@ -618,7 +619,7 @@ namespace DeadlineZero
             }
             if (DzAudioDirector.Instance != null)
             {
-                DzAudioDirector.Instance.PlayUI("bounty_claimed");
+                DzAudioDirector.Instance.PlayExtra("ui_bounty_claimed", 1f, -5f);
             }
         }
 
@@ -649,7 +650,7 @@ namespace DeadlineZero
             }
             if (DzAudioDirector.Instance != null)
             {
-                DzAudioDirector.Instance.PlayUI("hit_player");
+                DzAudioDirector.Instance.PlayExtra("ui_hit_player", 1f, -6f);
             }
         }
 
@@ -661,7 +662,7 @@ namespace DeadlineZero
             }
             if (DzAudioDirector.Instance != null)
             {
-                DzAudioDirector.Instance.PlayUI("player_down");
+                DzAudioDirector.Instance.PlayUI("game_over");
             }
         }
 
@@ -669,7 +670,7 @@ namespace DeadlineZero
         {
             if (DzAudioDirector.Instance != null)
             {
-                DzAudioDirector.Instance.PlayExtra("pulse", 1f, -4f);
+                DzAudioDirector.Instance.PlayUI("surge");
             }
         }
 

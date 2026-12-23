@@ -2002,7 +2002,7 @@ namespace DeadlineZero.Visuals
                     return hook;
                 }
             }
-            AnimationClip[] clips = Resources.LoadAll<AnimationClip>(path);
+            AnimationClip[] clips = Resources.LoadAll<AnimationClip>(ToResourcesPath(path));
             if (clips != null && clips.Length > 0)
             {
                 return clips;

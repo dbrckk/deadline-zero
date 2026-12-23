@@ -125,6 +125,15 @@ namespace DeadlineZero.Visuals
                 _clips[clip.name] = clip;
                 registered = true;
             }
+            // FBX sub-asset clips are commonly named "<model>|<Clip>"; index the tail so
+            // hero clips (Idle_Gun, Run_Gun, Dash, Victory, ...) are found by short name.
+            string clipName = !string.IsNullOrEmpty(name) ? name : (clip.name ?? "");
+            int barIndex = clipName.LastIndexOf('|');
+            if (barIndex >= 0 && barIndex + 1 < clipName.Length)
+            {
+                _clips[clipName.Substring(barIndex + 1)] = clip;
+                registered = true;
+            }
             string canonical = CanonicalClipName(name);
             if (canonical == null)
             {
