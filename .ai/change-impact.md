@@ -1,13 +1,17 @@
 # Change impact
 
-Base: 1dd56b18a7ab99a23e0c3a9fc2c4bc0b9e4a5853
-Head: db645b2b8177ed76d556d512a96cb1b867e3b069
+Base: 700bd5c91bee58a7a9d6989c696f7dfebee94ad2
+Head: e8acf1bad9f44b0747b45ed3b9c4ffb91546ee24
 
 ## Changed files
-- M .github/workflows/godot-android-emulator-qa.yml
+- M docs/QUALITY_VOCABULARY.md
+- M godot/scripts/Hud.gd
+- M godot/scripts/Main.gd
+- M godot/scripts/Player.gd
 
 ## Affected areas
-- .github
+- docs
+- godot
 
 ## Related test candidates
 - No direct filename-based test match detected.

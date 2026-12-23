@@ -2,27 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "feat(godot): preserve authored texture atlases in industrial PBR assets",
-      "terms": [
-        "assets",
-        "atlases",
-        "authored",
-        "feat",
-        "godot",
-        "industrial",
-        "pbr",
-        "preserve",
-        "texture"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/scripts/AssetLibrary.gd",
-        "godot/tests/environment_identity_test.gd",
-        "godot/tests/industrial_prop_material_test.gd"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "feat(godot): budgeted authored ground marks on kills",
       "terms": [
         "authored",
@@ -1428,6 +1407,28 @@
       "tests": [],
       "useful": [
         "tools/blender/retarget_ual2_selected.py"
+      ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(gamefeel): play mocap dash and victory clips and fix onboarding hint width",
+      "terms": [
+        "clips",
+        "dash",
+        "feat",
+        "gamefeel",
+        "hint",
+        "mocap",
+        "onboarding",
+        "play",
+        "victory",
+        "width"
+      ],
+      "tests": [],
+      "useful": [
+        "godot/scripts/Hud.gd",
+        "godot/scripts/Main.gd",
+        "godot/scripts/Player.gd"
       ]
     }
   ],
@@ -2954,7 +2955,9 @@
     },
     "clips": {
       "godot/scripts/AssetLibrary.gd": 4,
-      "godot/scripts/Player.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Player.gd": 8,
       "tools/blender/animate_v2_character.py": 4,
       "tools/blender/build_v2_armor.py": 4,
       "tools/blender/build_v2_headgear.py": 4,
@@ -3296,7 +3299,10 @@
     "dash": {
       "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java": 4,
-      "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java": 4
+      "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Player.gd": 4
     },
     "dbrckk/combat-juice-pass-1": {
       "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java": 4,
@@ -3816,7 +3822,7 @@
       "godot/scripts/FieldCache.gd": 4,
       "godot/scripts/GameSettings.gd": 16,
       "godot/scripts/Home.gd": 32,
-      "godot/scripts/Hud.gd": 28,
+      "godot/scripts/Hud.gd": 32,
       "godot/scripts/ImpactFx.gd": 8,
       "godot/scripts/InfernoBlastFx.gd": 8,
       "godot/scripts/LightingDirector.gd": 4,
@@ -4147,11 +4153,11 @@
       "godot/scripts/BurnStatusFx.gd": 4,
       "godot/scripts/Enemy.gd": 16,
       "godot/scripts/EnemyProjectile.gd": 4,
-      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Hud.gd": 8,
       "godot/scripts/ImpactFx.gd": 4,
       "godot/scripts/InfernoBlastFx.gd": 4,
-      "godot/scripts/Main.gd": 8,
-      "godot/scripts/Player.gd": 8,
+      "godot/scripts/Main.gd": 12,
+      "godot/scripts/Player.gd": 12,
       "godot/scripts/Projectile.gd": 20,
       "godot/scripts/SectorHazard.gd": 4,
       "godot/scripts/XpOrb.gd": 4,
@@ -4429,8 +4435,9 @@
       "godot/tests/enemy_silhouette_identity_test.gd": 4
     },
     "hint": {
-      "godot/scripts/Hud.gd": 4,
-      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Hud.gd": 8,
+      "godot/scripts/Main.gd": 8,
+      "godot/scripts/Player.gd": 4,
       "godot/tests/boss_encounter_render_test.gd": 4,
       "godot/tests/first_playable_run_path_test.gd": 4,
       "godot/tests/pressure_frame_render_test.gd": 4,
@@ -5173,6 +5180,9 @@
       "godot/tests/soft_contact_shadow_budget_test.gd": 4
     },
     "mocap": {
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Player.gd": 4,
       "tools/blender/retarget_ual2_selected.py": 4
     },
     "mode": {
@@ -5326,7 +5336,10 @@
       "core/src/main/java/com/deadlinezero/game/visual/CombatHudLayout.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/OnboardingHintPolicy.java": 4,
-      "core/src/test/java/com/deadlinezero/game/visual/OnboardingHintPolicyTest.java": 4
+      "core/src/test/java/com/deadlinezero/game/visual/OnboardingHintPolicyTest.java": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Player.gd": 4
     },
     "one-per-run": {
       "godot/scripts/Hud.gd": 4,
@@ -5637,6 +5650,9 @@
       "core/src/main/java/com/deadlinezero/game/services/ReviewService.java": 4,
       "core/src/test/java/com/deadlinezero/game/meta/ReviewPromptPolicyTest.java": 4,
       "godot/scripts/Enemy.gd": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Player.gd": 4,
       "godot/tests/boss_encounter_render_test.gd": 8,
       "godot/tests/damage_number_budget_test.gd": 4,
       "godot/tests/game_over_render_test.gd": 4,
@@ -7444,7 +7460,10 @@
       "core/src/test/java/com/deadlinezero/game/meta/ReviewPromptPolicyTest.java": 4
     },
     "victory": {
-      "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java": 4
+      "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java": 4,
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Player.gd": 4
     },
     "visible": {
       "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java": 4,
@@ -7560,6 +7579,11 @@
     "while": {
       "godot/scripts/Main.gd": 4,
       "tools/android/scan_runtime_log.py": 4
+    },
+    "width": {
+      "godot/scripts/Hud.gd": 4,
+      "godot/scripts/Main.gd": 4,
+      "godot/scripts/Player.gd": 4
     },
     "without": {
       "godot/scripts/Enemy.gd": 4,

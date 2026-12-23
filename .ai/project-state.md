@@ -55,16 +55,20 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-22T23:46:09Z
+Generated: 2026-12-23T00:02:33Z
 
 ### Git
 - Branch: `main`
-- Head: `db645b2b8177`
-- Commit date: 2026-12-22T23:45:38Z
-- Commit: ci(android): avoid broken setup-android v3 tools step in emulator QA
+- Head: `e8acf1bad9f4`
+- Commit date: 2026-12-23T00:02:03Z
+- Commit: feat(gamefeel): play mocap dash and victory clips and fix onboarding hint width
 - Tracked files: 1382
 
 ### Recently changed files
+- `docs/QUALITY_VOCABULARY.md`
+- `godot/scripts/Hud.gd`
+- `godot/scripts/Main.gd`
+- `godot/scripts/Player.gd`
 - `.github/workflows/godot-android-emulator-qa.yml`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
@@ -77,14 +81,10 @@ Generated: 2026-12-22T23:46:09Z
 - `art_sources/characters_v2/survivor_wraith.blend`
 - `docs/AAA_ART_TARGET.md`
 - `docs/FREE_ASSET_MANIFEST.md`
-- `docs/QUALITY_VOCABULARY.md`
 - `godot/assets/generated/actors/dz_anvil_v2.glb`
 - `godot/assets/generated/actors/dz_rook_v2.glb`
 - `godot/assets/generated/actors/dz_vesper_v2.glb`
 - `godot/assets/generated/actors/dz_wraith_v2.glb`
-- `tools/art/validate_aaa_art.py`
-- `tools/blender/retarget_ual2_selected.py`
-- `godot/assets/generated/textures/hero_skin_albedo.png`
 
 ### Project signals
 - `build.gradle`
