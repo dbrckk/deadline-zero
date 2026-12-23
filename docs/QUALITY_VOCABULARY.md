@@ -329,3 +329,8 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - **Post / lumière** : aberration réduite 0.35 → 0.07, grain ×0.75, vignette basse, bloom 0.15, courbe contraste + saturation 1.14, brumes et palettes de secteur éclaircies sans laver les noirs ; shader de sol : contraste dalles/graisse renforcé, reflets puddle et normale 0.55, teintes centre/pourtour resserrées.
 - **Lisibilité combat** : rim ennemi renforcé (0.20 → 0.46 boss), ombre de contact 0.38, textes PV blancs outline 3 px, bolts hostiles orange chaud (ambre en mode daltonien) pour ne plus être confondus avec le feu cyan allié.
 - **Audio** : musique de run −20 → −4 dB (le fichier −16 LUFS était à ~−40 LUFS inaudible), ambiances −12 → −3 dB, étages de pression recalibrés (+17 dB), reverb courte sur les impacts, timbres UI en notes échantillonnées GeneralUser GS + clics CC0 au lieu de pings sinus.
+
+## Passe confort de jeu / lisibilité tactique (2026-12-23, suite)
+- **PULSE** : dégâts et rayon évoluent avec le niveau (`+20 %` dégâts et `+2,5 %` rayon par niveau au-dessus de 1) ; le temps de recharge s'écoule `1,30×` plus vite pendant l'OVERDRIVE ; bouton HUD élargi 108×46 avec glyphe `◈`, états hover/pressed et barre de cooldown 3 px intégrée.
+- **Camp** : panneau `FIELD INTEL // SECTOR PROTOCOL` ajouté sous le briefing (signature du boss, règle OVERDRIVE, contrôles) ; il absorbe l'espace vide entre le briefing et DEPLOY et reste masqué hors onglet STAGES.
+- Docs et capture de contrôle : panneau sans débordement, trois lignes lisibles.

@@ -11,14 +11,14 @@ var cooldown_left := 0.0
 func ready() -> bool:
     return cooldown_left <= 0.0
 
-func trigger(player_position: Vector3) -> Dictionary:
+func trigger(player_position: Vector3, damage_scale: float = 1.0, radius_scale: float = 1.0) -> Dictionary:
     if not ready():
         return {"fired": false, "cooldown": cooldown_left}
     cooldown_left = COOLDOWN
     return {
         "fired": true,
-        "radius": RADIUS,
-        "damage": BASE_DAMAGE,
+        "radius": RADIUS * maxf(radius_scale, 0.5),
+        "damage": BASE_DAMAGE * maxf(damage_scale, 0.5),
         "stagger": STAGGER,
         "position": player_position
     }

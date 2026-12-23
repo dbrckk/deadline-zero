@@ -518,7 +518,7 @@ func _physics_process(delta: float) -> void:
         if not elite_bounty_spawned and elapsed >= float(stage["boss_at"]) * ELITE_BOUNTY_AT_RATIO:
             _spawn_elite_bounty()
     _update_music_pressure(delta)
-    pulse_skill.tick(delta)
+    pulse_skill.tick(delta * (1.30 if overdrive_active else 1.0))
     if hud != null and player != null and is_instance_valid(player):
         hud.set_pulse_state(pulse_skill.ready(), pulse_skill.cooldown_left)
     if elapsed >= next_boss_time and _has_active_boss():
@@ -780,7 +780,12 @@ func _on_bounty_enemy_died(_xp_value: int, at: Vector3, enemy: DZEnemy) -> void:
 func _trigger_pulse() -> void:
     if player == null or not is_instance_valid(player) or game_over or player.health <= 0.0:
         return
-    var result := pulse_skill.trigger(player.global_position)
+    var rank_scale := float(maxi(level - 1, 0))
+    var result := pulse_skill.trigger(
+        player.global_position,
+        1.0 + 0.20 * rank_scale,
+        1.0 + 0.025 * rank_scale
+    )
     if not bool(result.get("fired", false)):
         return
     var radius := float(result.get("radius", 4.2))

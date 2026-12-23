@@ -13,6 +13,9 @@ var tab_buttons: Dictionary = {}
 var briefing_panel: PanelContainer
 var briefing_title: Label
 var briefing_body: Label
+var field_intel_panel: PanelContainer
+var field_intel_title: Label
+var field_intel_body: Label
 var diorama_viewport: SubViewport
 var diorama_world: Node3D
 var diorama_actor_root: Node3D
@@ -233,6 +236,42 @@ func _build() -> void:
     _style_button(threat_button, ACCENT_AMBER, 42.0, 12)
     threat_button.pressed.connect(_cycle_threat)
     briefing_box.add_child(threat_button)
+
+    field_intel_panel = PanelContainer.new()
+    field_intel_panel.name = "FieldIntelPanel"
+    field_intel_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    field_intel_panel.custom_minimum_size = Vector2(0, 132)
+    var intel_style := StyleBoxFlat.new()
+    intel_style.bg_color = Color(0.014, 0.030, 0.040, 0.86)
+    intel_style.border_color = Color(0.12, 0.42, 0.56, 0.46)
+    intel_style.set_border_width_all(1)
+    intel_style.border_width_left = 4
+    intel_style.corner_radius_top_left = 8
+    intel_style.corner_radius_top_right = 8
+    intel_style.corner_radius_bottom_left = 8
+    intel_style.corner_radius_bottom_right = 8
+    intel_style.content_margin_left = 16.0
+    intel_style.content_margin_right = 16.0
+    intel_style.content_margin_top = 10.0
+    intel_style.content_margin_bottom = 10.0
+    field_intel_panel.add_theme_stylebox_override("panel", intel_style)
+    var intel_box := VBoxContainer.new()
+    intel_box.alignment = BoxContainer.ALIGNMENT_CENTER
+    intel_box.add_theme_constant_override("separation", 5)
+    field_intel_panel.add_child(intel_box)
+    field_intel_title = Label.new()
+    field_intel_title.text = DZLocale.t("FIELD INTEL // SECTOR PROTOCOL")
+    field_intel_title.add_theme_font_size_override("font_size", 13)
+    field_intel_title.add_theme_color_override("font_color", Color(0.52, 0.88, 0.98))
+    intel_box.add_child(field_intel_title)
+    field_intel_body = Label.new()
+    field_intel_body.text = ""
+    field_intel_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    field_intel_body.add_theme_font_size_override("font_size", 15)
+    field_intel_body.add_theme_color_override("font_color", Color(0.82, 0.90, 0.95))
+    field_intel_body.add_theme_constant_override("line_spacing", 4)
+    intel_box.add_child(field_intel_body)
+    content_slot.add_child(field_intel_panel)
 
     status_label = Label.new()
     status_label.custom_minimum_size = Vector2(0, 32)
@@ -567,6 +606,8 @@ func _refresh_controls() -> void:
     scrap_label.text = "%s %d" % [DZLocale.t("SCRAP"), int(profile.get("scrap", 0))]
     stats_label.text = _camp_stats_text()
     briefing_panel.visible = not (active_tab in ["codex", "workshop", "medals"])
+    if field_intel_panel != null:
+        field_intel_panel.visible = active_tab == "stages"
     _refresh_briefing()
     status_label.text = status_message
     status_label.add_theme_color_override(
@@ -898,6 +939,12 @@ func _refresh_briefing() -> void:
         mastery_line,
         daily_line
     ]
+    if field_intel_body != null:
+        field_intel_body.text = "%s\n%s\n%s" % [
+            DZLocale.t("SIGNATURE  %s") % DZLocale.t(String(stage.get("boss_signature", ""))) + " — " + DZLocale.t(String(stage.get("boss_signature_detail", ""))),
+            DZLocale.t("OVERDRIVE  Chain 5 kills to trigger overdrive: faster fire, gold rounds, faster PULSE recharge."),
+            DZLocale.t("CONTROLS  Drag to move  //  Auto-fire  //  Double-tap dash  //  PULSE staggers nearby packs.")
+        ]
 
 func _camp_stats_text() -> String:
     var cleared: Array = profile.get("cleared_stages", [])
