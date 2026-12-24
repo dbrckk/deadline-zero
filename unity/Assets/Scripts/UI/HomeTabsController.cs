@@ -155,21 +155,49 @@ namespace DeadlineZero.UI
         {
             float total = 0f;
             int count = 0;
-            string[] ordered = StageCatalog.OrderedIds();
+            string[] ordered = StageCatalog.SelectableIds;
             List<string> cleared = profile.ClearedStages ?? new List<string>();
             for (int index = 0; index < ordered.Length; index++)
             {
                 string stageKey = ordered[index];
                 StageDef data = StageCatalog.Stage(stageKey);
-                bool unlocked = StageCatalog.IsUnlocked(stageKey, cleared);
+                bool endless = stageKey == StageCatalog.EndlessId;
+                bool unlocked = endless || StageCatalog.IsUnlocked(stageKey, cleared);
                 bool selected = profile.SelectedStage == stageKey;
-                string title = DzLocale.FormatRaw(
-                    "%02d  ·  %s%s",
-                    index + 1,
-                    data.Title,
-                    selected ? DzLocale.T("  ·  SELECTED") : "");
+                string title = endless
+                    ? DzLocale.FormatRaw(
+                        "∞  ·  %s%s",
+                        data.Title,
+                        selected ? DzLocale.T("  ·  SELECTED") : "")
+                    : DzLocale.FormatRaw(
+                        "%02d  ·  %s%s",
+                        index + 1,
+                        data.Title,
+                        selected ? DzLocale.T("  ·  SELECTED") : "");
                 string detail;
-                if (!unlocked)
+                if (endless)
+                {
+                    BestRunRecord bestEntry = null;
+                    if (profile.BestRuns != null)
+                    {
+                        profile.BestRuns.TryGetValue(stageKey, out bestEntry);
+                    }
+                    if (bestEntry != null)
+                    {
+                        int bestSeconds = Math.Max(0, RoundAway(bestEntry.TimeSec));
+                        detail = DzLocale.FormatRaw(
+                            "ENDLESS // BEST %02d:%02d  ·  %d KILLS\n%s",
+                            bestSeconds / 60,
+                            bestSeconds % 60,
+                            bestEntry.Kills,
+                            DzLocale.T(data.Trait));
+                    }
+                    else
+                    {
+                        detail = DzLocale.T("ENDLESS SIEGE") + "  ·  " + DzLocale.T("BOSS WAVE");
+                    }
+                }
+                else if (!unlocked)
                 {
                     string previousTitle = "";
                     if (index > 0)
@@ -200,7 +228,7 @@ namespace DeadlineZero.UI
                         TimeText(data.BossAt),
                         data.Reward);
                 }
-                if (unlocked && profile.BestRuns != null)
+                if (!endless && unlocked && profile.BestRuns != null)
                 {
                     BestRunRecord best;
                     if (profile.BestRuns.TryGetValue(stageKey, out best) && best != null)

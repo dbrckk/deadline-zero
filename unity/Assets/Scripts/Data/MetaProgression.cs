@@ -34,6 +34,7 @@ namespace DeadlineZero.Data
             }
 
             StageDef stage = StageCatalog.Stage(stageId);
+            bool endless = stage != null && stage.Endless;
             int threatIndex = Clamp(runStats.Threat, 0, ThreatTierCatalog.MaxIndex());
             ThreatTierDef threatData = ThreatTierCatalog.Tier(threatIndex);
             int baseReward = stage.Reward;
@@ -54,7 +55,7 @@ namespace DeadlineZero.Data
                 profile.ClearedStages = new List<string>();
             }
             List<string> cleared = profile.ClearedStages;
-            if (won && !cleared.Contains(stageId))
+            if (!endless && won && !cleared.Contains(stageId))
             {
                 cleared.Add(stageId);
                 firstClear = true;
@@ -62,7 +63,7 @@ namespace DeadlineZero.Data
             profile.ClearedStages = cleared;
 
             string nextStage = "";
-            if (firstClear)
+            if (firstClear && !endless)
             {
                 nextStage = StageCatalog.NextId(stageId);
                 if (nextStage != "")
@@ -123,7 +124,7 @@ namespace DeadlineZero.Data
 
             int previousThreatUnlocked = ThreatTierCatalog.UnlockedIndex(profile, stageId);
             int threatUnlocked = previousThreatUnlocked;
-            if (won && threatIndex >= previousThreatUnlocked)
+            if (!endless && won && threatIndex >= previousThreatUnlocked)
             {
                 threatUnlocked = Math.Min(threatIndex + 1, ThreatTierCatalog.MaxIndex());
                 if (threatUnlocked > previousThreatUnlocked)

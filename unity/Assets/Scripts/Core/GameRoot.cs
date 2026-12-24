@@ -60,6 +60,10 @@ namespace DeadlineZero
             _settings = DzGameSettings.Load();
             ApplySettings(_settings, false);
             DzAudioDirector.EnsureInstance();
+            if (Debug.isDebugBuild)
+            {
+                gameObject.AddComponent<DzPerfProbe>();
+            }
         }
 
         private void Start()
@@ -615,7 +619,8 @@ namespace DeadlineZero
             {
                 _hud.HideBoss();
             }
-            if (_session != null)
+            bool endless = _session != null && _session.Stage != null && _session.Stage.Endless;
+            if (_session != null && !endless)
             {
                 _session.NotifyBossDied(at);
             }

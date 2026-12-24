@@ -32,6 +32,7 @@ namespace DeadlineZero.Data
         public Color FloorCenterTint;
         public Color FloorPerimeterTint;
         public Color PoolCoolTint;
+        public bool Endless;
 
         public StageDef Clone()
         {
@@ -78,6 +79,7 @@ namespace DeadlineZero.Data
             data["floor_center_tint"] = FloorCenterTint;
             data["floor_perimeter_tint"] = FloorPerimeterTint;
             data["pool_cool_tint"] = PoolCoolTint;
+            data["endless"] = Endless;
             return data;
         }
     }

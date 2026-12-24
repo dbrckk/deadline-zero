@@ -288,7 +288,8 @@ namespace DeadlineZero.UI
             string rank = "",
             string threatTitle = "",
             string extraUnlockLine = "",
-            IList<RunEndToast> toasts = null)
+            IList<RunEndToast> toasts = null,
+            bool overtime = false)
         {
             Build();
             ClearToasts();
@@ -386,6 +387,25 @@ namespace DeadlineZero.UI
                 !string.IsNullOrEmpty(unlockTitle) &&
                 !unlockTitle.StartsWith("CAMPAIGN COMPLETE", StringComparison.Ordinal));
 
+            if (overtime)
+            {
+                TitleText.text = DzLocale.T("OVERTIME TERMINATED");
+                TitleText.color = new Color(1.0f, 0.72f, 0.28f, 1f);
+                NoteText.fontSize = 13;
+                NoteText.color = new Color(0.82f, 0.90f, 0.94f, 1f);
+                NoteText.text = DzLocale.T("COMBAT LOG SEALED // REDEPLOY WHEN READY");
+                if (bestRecord != null)
+                {
+                    int bestSeconds = Mathf.Max(0, Mathf.RoundToInt(bestRecord.TimeSec));
+                    NoteText.text = DzLocale.FormatRaw(
+                        "BEST // %02d:%02d  ·  %d KILLS",
+                        bestSeconds / 60,
+                        bestSeconds % 60,
+                        bestRecord.Kills);
+                }
+                NextSectorButton.gameObject.SetActive(false);
+            }
+
             if (toasts != null)
             {
                 for (int i = 0; i < toasts.Count; i++)
@@ -416,6 +436,7 @@ namespace DeadlineZero.UI
             string threatTitle = null,
             bool withToasts = true)
         {
+            bool overtime = stageId == StageCatalog.EndlessId;
             int scrap = grant != null ? grant.Scrap : 0;
             bool newBest = grant != null && grant.NewRecord;
             BestRunRecord bestRecord = grant != null ? grant.BestRecord : null;
@@ -506,7 +527,8 @@ namespace DeadlineZero.UI
                 rank,
                 threatTitle,
                 extraUnlockLine,
-                toasts);
+                toasts,
+                overtime);
         }
 
         public void AddToast(string text, Color color)

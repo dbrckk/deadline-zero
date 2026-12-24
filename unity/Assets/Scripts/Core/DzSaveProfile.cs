@@ -270,7 +270,7 @@ namespace DeadlineZero.Core
             {
                 return result;
             }
-            string[] ordered = StageCatalog.OrderedIds();
+            string[] ordered = StageCatalog.SelectableIds;
             for (int i = 0; i < ordered.Length; i++)
             {
                 string id = ordered[i];

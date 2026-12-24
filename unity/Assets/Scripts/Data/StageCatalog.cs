@@ -16,6 +16,17 @@ namespace DeadlineZero.Data
             "drowned_relay"
         };
 
+        public const string EndlessId = "overtime";
+
+        public static readonly string[] SelectableIds =
+        {
+            "quarantine_yard",
+            "cinder_foundry",
+            "reactor_core",
+            "drowned_relay",
+            "overtime"
+        };
+
         public static readonly Dictionary<string, StageDef> Stages = BuildStages();
 
         private static Dictionary<string, StageDef> BuildStages()
@@ -154,6 +165,17 @@ namespace DeadlineZero.Data
                 PoolCoolTint = new Color(0.22f, 0.30f, 0.88f, 0.22f)
             };
 
+            StageDef overtime = stages["quarantine_yard"].Clone();
+            overtime.Id = EndlessId;
+            overtime.Title = "OVERTIME";
+            overtime.BossAt = 300f;
+            overtime.DifficultyMultiplier = 1.15f;
+            overtime.MaxEnemies = 96;
+            overtime.Reward = 0;
+            overtime.Trait = "ENDLESS SIEGE";
+            overtime.Endless = true;
+            stages[EndlessId] = overtime;
+
             return stages;
         }
 
@@ -196,6 +218,10 @@ namespace DeadlineZero.Data
 
         public static bool IsUnlocked(string stageId, IEnumerable<string> cleared)
         {
+            if (stageId == EndlessId)
+            {
+                return true;
+            }
             int index = Array.IndexOf(Order, stageId);
             if (index < 0)
             {

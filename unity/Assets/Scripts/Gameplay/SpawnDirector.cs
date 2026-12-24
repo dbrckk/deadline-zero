@@ -22,6 +22,7 @@ namespace DeadlineZero.Gameplay
         public const float BossBannerSeconds = 3.2f;
         public const float BossDefeatReliefDuration = 2.2f;
         public const float VictoryBeatSeconds = 1.05f;
+        public const float EndlessBossInterval = 65f;
         public const float VictoryReliefExtra = 0.90f;
         public const float SectorSurgeFirstDelay = 28f;
         public const float SectorSurgeInterval = 46f;
@@ -103,6 +104,11 @@ namespace DeadlineZero.Gameplay
         public Enemy BossRevealTarget { get; private set; }
         public bool RunWon { get; private set; }
         public bool RunEnded { get; private set; }
+        public int EndlessCycle { get; private set; }
+        public bool IsEndless
+        {
+            get { return _stage != null && _stage.Endless; }
+        }
 
         public StageDef Stage { get { return _stage; } }
 
@@ -155,9 +161,10 @@ namespace DeadlineZero.Gameplay
             Elapsed = 0f;
             Level = 1;
             SpawnClock = 0f;
-            NextBossTime = BossInterval;
+            NextBossTime = IsEndless ? BossAt : BossInterval;
             BossBannerTimer = 0f;
             BossDefeatReliefLeft = 0f;
+            EndlessCycle = 0;
             SectorSurgeClock = SectorSurgeFirstDelay;
             SectorSurgeBannerLeft = 0f;
             StageBossSpawned = false;
@@ -231,7 +238,7 @@ namespace DeadlineZero.Gameplay
             {
                 NextBossTime = Elapsed + BossRetryDelay;
             }
-            if (!StageBossSpawned && Elapsed >= BossAt)
+            if (!StageBossSpawned && Elapsed >= (IsEndless ? NextBossTime : BossAt))
             {
                 StageBossSpawned = true;
                 SpawnClock = BossTimeoutSpawnClock;
@@ -250,6 +257,26 @@ namespace DeadlineZero.Gameplay
             }
             if (StageBossSpawned && CurrentBoss != null && CurrentBoss.Dead)
             {
+                if (IsEndless)
+                {
+                    VictoryFocusPosition = CurrentBoss.Position;
+                    VictoryFocusValid = true;
+                    BossDefeated?.Invoke(CurrentBoss, VictoryFocusPosition);
+                    EndlessCycle++;
+                    VictoryPending = false;
+                    VictoryBeatLeft = 0f;
+                    CurrentBoss = null;
+                    StageBossSpawned = false;
+                    BossRevealTarget = null;
+                    BossRevealLeft = 0f;
+                    BossBannerTimer = 0f;
+                    NextBossTime = Elapsed + EndlessBossInterval;
+                    ToastRequested?.Invoke(
+                        DzLocale.Format("OVERTIME CYCLE %d", EndlessCycle),
+                        DzLocale.T("THREAT REMAINS // SURVIVE THE NEXT WAVE"),
+                        DzLocale.T("OVERTIME"));
+                    return;
+                }
                 VictoryPending = true;
                 VictoryBeatLeft = Mathf.Max(0f, VictoryBeatSeconds - delta);
                 VictoryFocusPosition = CurrentBoss.Position;
@@ -314,6 +341,10 @@ namespace DeadlineZero.Gameplay
                 kind = _runDirector.ChooseEnemy(Elapsed, Level, _rng);
             }
             float difficulty = _profile.Difficulty;
+            if (IsEndless && EndlessCycle > 0)
+            {
+                difficulty *= 1f + 0.12f * (float)EndlessCycle;
+            }
             string affixId = "";
             if (kind == "elite" && !bounty)
             {
@@ -398,7 +429,8 @@ namespace DeadlineZero.Gameplay
             BossHealthChanged?.Invoke(current, maximum);
             if (current <= 0f)
             {
-                NextBossTime = Mathf.Max(NextBossTime, Elapsed + BossRetryDelay);
+                float delay = IsEndless ? EndlessBossInterval : BossRetryDelay;
+                NextBossTime = Mathf.Max(NextBossTime, Elapsed + delay);
             }
         }
 
@@ -530,6 +562,14 @@ namespace DeadlineZero.Gameplay
 
         public string WaveName()
         {
+            if (IsEndless)
+            {
+                if (BossBannerTimer > 0f)
+                {
+                    return "BOSS INBOUND // ELIMINATE THE THREAT";
+                }
+                return DzLocale.Format("OVERTIME // CYCLE %d", Mathf.Max(EndlessCycle, 1));
+            }
             if (BossDefeatReliefLeft > 0f)
             {
                 return "THREAT NEUTRALIZED // PRESSURE DROPPING";
@@ -548,6 +588,21 @@ namespace DeadlineZero.Gameplay
 
         public string WavePhaseText()
         {
+            if (IsEndless)
+            {
+                if (StageBossSpawned)
+                {
+                    string endlessBoss = _stage != null && !string.IsNullOrEmpty(_stage.BossName) ? _stage.BossName : "THREAT";
+                    return "BOSS CONTACT // " + endlessBoss;
+                }
+                float endlessIn = NextBossTime - Elapsed;
+                if (endlessIn > 0f && endlessIn <= 30f)
+                {
+                    return "BOSS INBOUND // PREPARE";
+                }
+                int total = Mathf.Max(0, Mathf.CeilToInt(endlessIn));
+                return DzLocale.Format("NEXT BOSS // %02d:%02d", total / 60, total % 60);
+            }
             if (BossDefeatReliefLeft > 0f)
             {
                 return "PRESSURE RELIEF";

@@ -2414,7 +2414,14 @@ namespace DeadlineZero.UI
             PrepareForRunEnd();
             if (_waveText != null)
             {
-                _waveText.text = won ? DzLocale.T("SECTOR CLEARED") : DzLocale.T("RUN TERMINATED");
+                if (stageId == StageCatalog.EndlessId)
+                {
+                    _waveText.text = DzLocale.T("OVERTIME TERMINATED");
+                }
+                else
+                {
+                    _waveText.text = won ? DzLocale.T("SECTOR CLEARED") : DzLocale.T("RUN TERMINATED");
+                }
             }
             if (RunEnd != null)
             {

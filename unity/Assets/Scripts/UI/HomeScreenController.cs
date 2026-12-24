@@ -504,6 +504,15 @@ namespace DeadlineZero.UI
             string stageId = string.IsNullOrEmpty(Profile.SelectedStage)
                 ? StageCatalog.FirstId()
                 : Profile.SelectedStage;
+            bool endless = stageId == StageCatalog.EndlessId;
+            if (View.ThreatButton.Root != null)
+            {
+                View.ThreatButton.Root.gameObject.SetActive(!endless);
+            }
+            if (endless)
+            {
+                return;
+            }
             int threatIndex = ThreatTierCatalog.SelectedIndex(Profile, stageId);
             ThreatTierDef tier = ThreatTierCatalog.Tier(threatIndex);
             int unlocked = ThreatTierCatalog.UnlockedIndex(Profile, stageId);
