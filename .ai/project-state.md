@@ -29,6 +29,8 @@ Status: active
 - **Local branch `feat/zombie-waves-parity` (not yet merged)**: portrait 720×1280 combat, four stages (Quarantine Yard, Cinder Foundry, Reactor Core, Drowned Relay) with distinct titles/palettes/enemy-roster traits and four visually distinct named bosses with distinct combat patterns (body tint, phase aura, accessory/scale signatures, Forge heavier/faster slams, Zero extra aftershocks and faster chase, Abyssal Warden slower cadence with tighter/harder triple phase-III aftershocks and tide fin/orb accessories), four survivors with unique stats/traits and accents, six unlockable weapons with distinct 3D barrel/muzzle silhouettes and level-5 named masteries with behavior bonuses, twenty catalog upgrades (including armor, regeneration, XP gain, pickup magnet, dash cooldown, kill siphon, medkit potency and shockwave dash), JSON profile saves with sanitized per-sector best records (fastest clear, else kill-best run; shown on stage cards and as amber `NEW BEST` on results), first-clear/campaign-complete result lines (`NEXT SECTOR UNLOCKED // <title>`, final `CAMPAIGN COMPLETE // ALL SECTORS SECURED`), camp deployment briefing with a live 160 px 3D survivor/weapon diorama (SubViewport, stage-tinted key/rim lights, thin accent ring, two-tier platform, contact shadow, slow sweep, updates on loadout/stage change, no shadow map), camp scene, run-result `RETURN TO CAMP`, scrap rewards and capped offline salvage form a complete camp → run → result → camp loop. Sector `ui_accent` colors carry from camp cards/briefing into combat HUD borders, the XP bar is thicker with a matching sector border, the floor shader uses per-sector center/perimeter tints, and a low-intensity high-threshold bloom pass strengthens combat emissions without washing out text. The shared art/feel vocabulary lives in `docs/QUALITY_VOCABULARY.md`. Kill chains show a brief `KILL CHAIN xN` HUD pulse at milestones. Brutes/elites killed while the survivor is at or below 78% health drop a shared-mesh 3D MEDKIT (+22 HP) that magnet-glides to the player, with a green HP-bar pulse and `MEDKIT +N HP` toast. The sector banner shows a live phase subtitle (`THREAT PHASE 0N // BREACH…EXTINCTION`, `BOSS CONTACT // <name>`) with a pulse on transitions. Movement includes a directional dash (double-tap drag zone or Space): 3.3 m burst, 0.24 s i-frames, 2.2 s cooldown with outer ready ring, ground burst and three oriented streak trails. Dash and medkit pickups use dedicated generated audio cues (`ui_dash.wav`, `ui_medkit.wav`); hazard telegraphs play positional `ui_hazard_warning.wav`/`ui_hazard_blast.wav`, and every fifth kill chain step plays `ui_chain.wav`, and sector surges play the dedicated rising `ui_surge.wav` horn (pack now 34 WAV assets). Each of the four survivors wears a distinct shared-material 3D hero kit (Rook antenna mast, Vesper single swept fin, Anvil twin low canisters, Wraith V blades) mounted low on the back with the head crown clear. Cinder Foundry has four flanking PBR-textured furnace stacks with pulsing ember bands; Reactor Core has four flanking containment spires with three glowing rings and a globe; Drowned Relay has four factory-wall PBR relay towers with dish antenna, crossbar beacons and glowing needle tip; Quarantine Yard has four factory-wall PBR checkpoint towers with bunker, amber hazard band, twin cyan lamp lenses and roof beacons; all landmark sets stay out of the central lane and cast no shadows. Drowned Relay non-boss enemies use an icy cobalt/violet palette with stronger rim/fill, and the stage's Abyssal Warden phase transitions add one harrier then an elite plus harrier with indigo/ice phase-burst colors. Boss phase transitions call sector-specific adds (Quarantine runners, Cinder chargers, Reactor harriers/regenerator, Drowned elite/harrier: one at phase II, two at phase III) via the existing enemy cap and burst cue. Boss death enters a 1.05 s victory beat (combat frozen, relief banner/music, soft camera focus toward kill point, HUD updated) before the result modal; freed-boss handles are validity-checked. Pre-boss sector surges enter at 28 s then every 46 s with three trait-themed archetypes (balanced trio, heavy rushers, toxic pair+harrier, elite warband) announced by banner, subtitle, low cue and small kick, gated by `max_enemies`. Weapon level 5 unlocks named masteries with behavior bonuses (pierce, extra pellet, velocity, burn/blast, slow/freeze, chain/damage) shown on camp cards/briefing with brighter captured accent energy. Cinder Foundry, Reactor Core and Drowned Relay each stage four synchronized sector hazards (slag/coolant/brine vents, shared PBR grate, 1.25 s warning ring with rotating tick crown, 0.32 s eruption column, 1.7 m radius, 12×difficulty damage, disabled on run end). Stage accent now also drives arena light-pool decals, street-light pools and mast lamps; Reactor Core non-boss enemies use a magenta/violet palette with stronger rim/fill emission so they separate from the green floor, and survivor armor edges have stronger accent emission. Branch is pushed to `origin/feat/zombie-waves-parity` with no PR opened.
 - **Local verification (2026-12-19)**: 64/64 headless Godot tests and 5/5 render tests pass; disposable functional probes cover loadout, profile sanitize, meta rewards, camp flow, boss/run loop and offline salvage. Authentic 720×1280 renders were reviewed for camp, three stage moods, both survivors, upgrade choices and game over.
 
+- **Mobile combat controls & HUD readability pass (2026-12-24)**: `Hud.gd` moves PULSE to a thumb-reachable bottom-right action row beside a new DASH button (both 58 px tall, safe-area-aware offsets, cooldown bars); `Main.gd` wires `dash_requested` through the real `_try_player_dash` path and guards PULSE while paused. Health value gets a dark backing pill, larger status/phase type and a brighter header; evolution/affix toast shrinks to 560x64; `Player.gd` rejects freed auto-aim targets before pressure/FX calls. Verified 64/64 headless, `DASH_UI_PROBE_OK pulse=(546,1176,158,58) dash=(446,1176,92,58)`, `DZ_FR_ACTION_UI_OK`, `GODOT_PRESSURE_FRAME_OK 720x1280` and camp `DZ_HOME_CAPTURE_OK 720x1280` reviewed; no physical Android QA.
+
 ## Remaining blockers
 - PR #425 and #426 individually passed 8/8 checks and are merged. Inspect the combined main snapshot separately; main push itself has no check run attached.
 - `feat/zombie-waves-parity` is pushed to `origin/feat/zombie-waves-parity` and locally verified; no PR has been opened and it is not merged.
@@ -50,41 +52,35 @@ Status: active
 - Screenshots from Linux Godot and Android emulator must not be represented as physical-device fidelity or AAA certification.
 
 ## Last verified
-- 2026-12-19
+- 2026-12-24
 
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-23T19:10:23Z
+Generated: 2026-12-24T01:40:54Z
 
 ### Git
 - Branch: `main`
-- Head: `ec4b964aa499`
-- Commit date: 2026-12-23T19:09:57Z
-- Commit: feat(ux): scale pulse with level, show cooldown bar and add field intel panel
+- Head: `507a99ba05d3`
+- Commit date: 2026-12-24T01:40:29Z
+- Commit: feat(ux): add thumb DASH/PULSE controls and mobile HUD readability
 - Tracked files: 1382
 
 ### Recently changed files
 - `docs/QUALITY_VOCABULARY.md`
 - `godot/scripts/Home.gd`
 - `godot/scripts/Hud.gd`
+- `godot/scripts/Locale.gd`
 - `godot/scripts/Main.gd`
-- `godot/scripts/PulseSkill.gd`
-- `.github/workflows/godot-android-first-playable.yml`
-- `play/store/feature-graphic.png`
+- `godot/scripts/Player.gd`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `godot/project.godot`
-- `godot/scripts/Accessibility.gd`
-- `godot/scripts/AssetLibrary.gd`
-- `godot/scripts/AudioMix.gd`
-- `godot/scripts/Enemy.gd`
-- `godot/scripts/EnemyProjectile.gd`
-- `godot/scripts/LightingDirector.gd`
-- `godot/scripts/PostGrade.gd`
+- `godot/scripts/PulseSkill.gd`
+- `.github/workflows/godot-android-first-playable.yml`
+- `play/store/feature-graphic.png`
 
 ### Project signals
 - `build.gradle`

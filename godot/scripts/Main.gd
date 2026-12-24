@@ -220,6 +220,7 @@ func _ready() -> void:
     hud.camp_requested.connect(_on_camp_requested)
     hud.pause_requested.connect(_on_pause_requested)
     hud.pulse_requested.connect(_trigger_pulse)
+    hud.dash_requested.connect(_on_dash_button_pressed)
     hud.resume_requested.connect(_on_resume_requested)
     hud.master_volume_changed.connect(_on_master_volume_changed)
     hud.sfx_volume_changed.connect(_on_sfx_volume_changed)
@@ -521,6 +522,11 @@ func _physics_process(delta: float) -> void:
     pulse_skill.tick(delta * (1.30 if overdrive_active else 1.0))
     if hud != null and player != null and is_instance_valid(player):
         hud.set_pulse_state(pulse_skill.ready(), pulse_skill.cooldown_left)
+        hud.set_dash_state(
+            player.dash_cooldown <= 0.0,
+            player.dash_cooldown,
+            DZPlayer.DASH_COOLDOWN_SECONDS * player.dash_cooldown_multiplier
+        )
     if elapsed >= next_boss_time and _has_active_boss():
         next_boss_time = elapsed + BOSS_RETRY_DELAY
     if not stage_boss_spawned and elapsed >= float(stage["boss_at"]):
@@ -566,6 +572,11 @@ func _try_player_dash(input_hint: Vector2 = Vector2.ZERO) -> bool:
         camera_kick = maxf(camera_kick, 0.06)
     _play_ui_audio("dash")
     return true
+
+func _on_dash_button_pressed() -> void:
+    if player == null or game_over or not pending_upgrades.is_empty() or get_tree().paused:
+        return
+    _try_player_dash()
 
 func _dismiss_onboarding_hint() -> void:
     if not onboarding_hint_active:
@@ -778,7 +789,7 @@ func _on_bounty_enemy_died(_xp_value: int, at: Vector3, enemy: DZEnemy) -> void:
         _spawn_field_cache()
 
 func _trigger_pulse() -> void:
-    if player == null or not is_instance_valid(player) or game_over or player.health <= 0.0:
+    if player == null or not is_instance_valid(player) or game_over or player.health <= 0.0 or get_tree().paused:
         return
     var rank_scale := float(maxi(level - 1, 0))
     var result := pulse_skill.trigger(

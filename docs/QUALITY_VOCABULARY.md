@@ -334,3 +334,11 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - **PULSE** : dégâts et rayon évoluent avec le niveau (`+20 %` dégâts et `+2,5 %` rayon par niveau au-dessus de 1) ; le temps de recharge s'écoule `1,30×` plus vite pendant l'OVERDRIVE ; bouton HUD élargi 108×46 avec glyphe `◈`, états hover/pressed et barre de cooldown 3 px intégrée.
 - **Camp** : panneau `FIELD INTEL // SECTOR PROTOCOL` ajouté sous le briefing (signature du boss, règle OVERDRIVE, contrôles) ; il absorbe l'espace vide entre le briefing et DEPLOY et reste masqué hors onglet STAGES.
 - Docs et capture de contrôle : panneau sans débordement, trois lignes lisibles.
+
+## Passe contrôles mobiles / lisibilité HUD (2026-12-24)
+- [x] Barre d'actions pouce en bas à droite : bouton `DASH` (92×58) et bouton `PULSE` (158×58), marges safe-area, barres de recharge intégrées, états prêt/recharge lisibles ; plus aucun débordement à 720 px ni en français.
+- [x] `PULSE` déplacé du coin haut droit (qui coupait 21 px hors viewport) vers la zone naturelle du pouce droit ; `DASH` déclenche le vrai `request_dash` (direction de déplacement/facing) et reste bloqué en pause.
+- [x] HUD vital : texte PV blanc sur pastille sombre (contraste stable sur barre pleine ou vide), en-tête et statuts agrandis, phase de manche plus lisible ; panneau vital contient toujours ≤ 94 px.
+- [x] Toast affixe/évolution compacté (560×64) avec titre/détail plus contrastés ; la ligne CONTROLS du camp mentionne le bouton DASH et reste dans le panneau FIELD INTEL.
+- [x] Robustesse ciblage : un ennemi libéré entre deux ticks ne peut plus être passé à `_pressure_target` (erreur de script éliminée sur la capture de pression).
+- Vérifié : 64/64 tests headless, `DASH_UI_PROBE_OK`, `DZ_FR_ACTION_UI_OK`, `GODOT_PRESSURE_FRAME_OK 720x1280`, `DZ_HOME_CAPTURE_OK 720x1280` ; captures revues (HUD haut, boutons bas, camp).

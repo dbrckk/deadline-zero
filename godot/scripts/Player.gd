@@ -175,6 +175,8 @@ func _physics_process(delta: float) -> void:
         _update_authored_animation()
 
     var target := _combat_target()
+    if not is_instance_valid(target):
+        target = null
     _update_player_marker_pressure(_pressure_target(target))
     _update_target_lock_marker(target, delta)
     _update_combat_facing(target, delta)

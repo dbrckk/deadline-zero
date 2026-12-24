@@ -1,14 +1,15 @@
 # Change impact
 
-Base: 868e4e8ec951a273db9fd8992d503760ba167ae6
-Head: ec4b964aa499e91c5e55033e2dadb244e051a477
+Base: 3d8bf0e63c1a26d8058e11efa34babc7fa1c5ffd
+Head: 507a99ba05d3967a0f866f5d91d43ae05d8965ed
 
 ## Changed files
 - M docs/QUALITY_VOCABULARY.md
 - M godot/scripts/Home.gd
 - M godot/scripts/Hud.gd
+- M godot/scripts/Locale.gd
 - M godot/scripts/Main.gd
-- M godot/scripts/PulseSkill.gd
+- M godot/scripts/Player.gd
 
 ## Affected areas
 - docs

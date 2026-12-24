@@ -1,6 +1,35 @@
 {
   "files": [
     {
+      "path": "core/src/main/java/com/deadlinezero/game/entities/Player.java",
+      "reasons": [
+        "dependency-neighbor",
+        "reverse-dependency-neighbor"
+      ],
+      "score": 1755
+    },
+    {
+      "path": "godot/scripts/Player.gd",
+      "reasons": [
+        "changed",
+        "changed-source",
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 1570
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java",
+      "reasons": [
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 995
+    },
+    {
       "path": "godot/scripts/Main.gd",
       "reasons": [
         "changed",
@@ -10,7 +39,17 @@
         "reverse-dependency-neighbor",
         "symbol-indexed"
       ],
-      "score": 880
+      "score": 945
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/progression/Upgrade.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 775
     },
     {
       "path": "godot/scripts/Hud.gd",
@@ -22,7 +61,7 @@
         "reverse-dependency-neighbor",
         "symbol-indexed"
       ],
-      "score": 605
+      "score": 645
     },
     {
       "path": "godot/scripts/Home.gd",
@@ -30,217 +69,228 @@
         "changed",
         "changed-source",
         "impact",
+        "reverse-dependency-neighbor",
         "symbol-indexed"
       ],
-      "score": 525
+      "score": 615
     },
     {
-      "path": "godot/scripts/PulseSkill.gd",
+      "path": "core/src/main/java/com/deadlinezero/game/abilities/AbilityType.java",
       "reasons": [
-        "changed",
-        "changed-source",
-        "dependency-neighbor",
-        "impact",
-        "symbol-indexed"
+        "dependency-neighbor"
       ],
-      "score": 370
+      "score": 575
     },
     {
-      "path": "docs/QUALITY_VOCABULARY.md",
+      "path": "core/src/main/java/com/deadlinezero/game/meta/RunLoadoutContext.java",
       "reasons": [
-        "changed"
+        "dependency-neighbor"
       ],
-      "score": 100
+      "score": 550
     },
     {
       "path": "core/src/main/java/com/deadlinezero/game/services/ThermalService.java",
       "reasons": [
         "dependency-neighbor"
       ],
-      "score": 75
+      "score": 525
     },
     {
-      "path": "core/src/test/java/com/deadlinezero/game/visual/CombatHudLayoutTest.java",
+      "path": "core/src/main/java/com/deadlinezero/game/entities/Enemy.java",
       "reasons": [
-        "selected-test",
-        "symbol-indexed"
+        "dependency-neighbor"
       ],
-      "score": 75
+      "score": 500
     },
     {
       "path": "godot/scripts/Locale.gd",
       "reasons": [
-        "dependency-neighbor"
+        "changed",
+        "changed-source",
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
       ],
-      "score": 75
+      "score": 435
     },
     {
-      "path": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGraphicsProfileProbeTest.java",
+      "path": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 420
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 415
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
+      "reasons": [
+        "dependency-neighbor",
+        "reverse-dependency-neighbor"
+      ],
+      "score": 405
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/progression/LegendaryChoice.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 380
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/combat/DamageElement.java",
       "reasons": [
         "dependency-neighbor"
       ],
-      "score": 50
+      "score": 375
     },
     {
-      "path": "core/src/main/java/com/deadlinezero/game/combat/WeaponSignatureRuntime.java",
+      "path": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 370
+    },
+    {
+      "path": "godot/scripts/Enemy.gd",
+      "reasons": [
+        "dependency-neighbor",
+        "reverse-dependency-neighbor"
+      ],
+      "score": 330
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/util/Pools.java",
       "reasons": [
         "dependency-neighbor"
       ],
-      "score": 50
+      "score": 325
     },
     {
-      "path": "core/src/main/java/com/deadlinezero/game/entities/Player.java",
+      "path": "core/src/main/java/com/deadlinezero/game/world/BiomeEnemyRoster.java",
       "reasons": [
         "dependency-neighbor"
       ],
-      "score": 50
+      "score": 325
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/progression/LegendaryEffects.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 305
     },
     {
       "path": "core/src/main/java/com/deadlinezero/game/entities/Projectile.java",
       "reasons": [
         "dependency-neighbor"
       ],
-      "score": 50
+      "score": 300
     },
     {
-      "path": "core/src/main/java/com/deadlinezero/game/meta/RunRecoveryAdvice.java",
+      "path": "core/src/main/java/com/deadlinezero/game/meta/RunStageContext.java",
       "reasons": [
         "dependency-neighbor"
       ],
-      "score": 50
+      "score": 300
     },
     {
-      "path": "core/src/main/java/com/deadlinezero/game/meta/RunRewardCalculator.java",
+      "path": "core/src/main/java/com/deadlinezero/game/progression/UpgradeSelector.java",
+      "reasons": [
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
+      ],
+      "score": 300
+    },
+    {
+      "path": "core/src/test/java/com/deadlinezero/game/abilities/AbilityUpgradeGuidanceTest.java",
+      "reasons": [
+        "impact",
+        "reverse-dependency-neighbor",
+        "selected-test",
+        "symbol-indexed"
+      ],
+      "score": 280
+    },
+    {
+      "path": "core/src/test/java/com/deadlinezero/game/progression/UpgradeDraftPolicyTest.java",
+      "reasons": [
+        "impact",
+        "reverse-dependency-neighbor",
+        "selected-test",
+        "symbol-indexed"
+      ],
+      "score": 280
+    },
+    {
+      "path": "core/src/test/java/com/deadlinezero/game/progression/WeaponFamilyLegendaryTest.java",
+      "reasons": [
+        "impact",
+        "reverse-dependency-neighbor",
+        "selected-test",
+        "symbol-indexed"
+      ],
+      "score": 280
+    },
+    {
+      "path": "core/src/main/java/com/deadlinezero/game/combat/WeaponSignatureRuntime.java",
       "reasons": [
         "dependency-neighbor"
       ],
-      "score": 50
+      "score": 275
     },
     {
-      "path": "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
+      "path": "core/src/test/java/com/deadlinezero/game/progression/LegendarySelectorTest.java",
       "reasons": [
-        "dependency-neighbor"
+        "impact",
+        "reverse-dependency-neighbor",
+        "selected-test",
+        "symbol-indexed"
       ],
-      "score": 50
+      "score": 275
     },
     {
-      "path": "core/src/main/java/com/deadlinezero/game/progression/Upgrade.java",
+      "path": "core/src/main/java/com/deadlinezero/game/abilities/AbilityUpgradeGuidance.java",
       "reasons": [
-        "dependency-neighbor"
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
       ],
-      "score": 50
+      "score": 265
     },
     {
-      "path": "core/src/main/java/com/deadlinezero/game/services/AdsService.java",
+      "path": "core/src/main/java/com/deadlinezero/game/abilities/AbilitySystem.java",
       "reasons": [
-        "dependency-neighbor"
+        "dependency-neighbor",
+        "impact",
+        "reverse-dependency-neighbor",
+        "symbol-indexed"
       ],
-      "score": 50
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/visual/ChampionVariantPresentation.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 50
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 50
-    },
-    {
-      "path": "godot/scripts/AssetLibrary.gd",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 50
-    },
-    {
-      "path": "godot/scripts/AudioMix.gd",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 50
-    },
-    {
-      "path": "godot/scripts/CombatAudio.gd",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 50
-    },
-    {
-      "path": "godot/scripts/GameSettings.gd",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 50
-    },
-    {
-      "path": "godot/scripts/LoadoutCatalog.gd",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 50
-    },
-    {
-      "path": "godot/scripts/MetaProgression.gd",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 50
-    },
-    {
-      "path": "godot/scripts/Player.gd",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 50
-    },
-    {
-      "path": "godot/scripts/RunSession.gd",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 50
-    },
-    {
-      "path": "godot/scripts/SaveProfile.gd",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 50
-    },
-    {
-      "path": "godot/scripts/StageCatalog.gd",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 50
-    },
-    {
-      "path": "godot/scripts/ThreatTierCatalog.gd",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 50
-    },
-    {
-      "path": "godot/scripts/UpgradeCatalog.gd",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 50
-    },
-    {
-      "path": "core/src/main/java/com/deadlinezero/game/ai/BossAffixRules.java",
-      "reasons": [
-        "dependency-neighbor"
-      ],
-      "score": 25
+      "score": 255
     }
   ],
   "generated_by": "dbrckk/repo-brain-v6",
