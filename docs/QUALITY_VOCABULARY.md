@@ -349,3 +349,9 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Santé : pastille sombre derrière `HP n / max` (136×18), barre 20 px, polices vitales 13/12/17, phase de manche 12, toast évolution compact 560×64.
 - [x] Textes contrôles Unity alignés sur Godot (`DASH button or double-tap`) et traduits dans `DzLocale.FR_CATALOG`.
 - Vérifié : compilation statique C# complète 0 erreur / 2 avertissements ; build Unity réel toujours bloqué par `Invalid Credential` (143.002) faute de compte Unity ID valide ; aucun APK Unity produit.
+
+## Passe VFX d'impact Unity (2026-12-24)
+- [x] `Assets/Scripts/Visuals/DzImpactFx.cs` : port du `ImpactFx.gd` de Godot (noyau émissif, anneau de choc qui s'étend, flare orienté) avec meshes Unity intégrés et matériaux unlit mis en cache ; durée 0,20 s, échelle pilotée par `scale_boost`.
+- [x] Branché dans `GameRoot` sur les moments lisibles au combat : kill (orange, cuivre pour un boss), changement de phase du boss (orange/rouge), PULSE (cyan, + toast `PULSE / THREAT STAGGERED // n / CONTAINMENT TOOL` et cue `ui_bounty_claimed`), prime d'élite (ambre), montée de niveau (cyan).
+- [x] Aucune nouvelle animation lourde ni dépendance externe : les effets restent compatibles avec le budget mobile et `DzPerformance`.
+- Vérifié : compilation statique C# complète 0 erreur / 2 avertissements ; pas de rendu Unity possible tant que l'activation du compte Unity ID échoue (`Invalid Credential` 143.002).

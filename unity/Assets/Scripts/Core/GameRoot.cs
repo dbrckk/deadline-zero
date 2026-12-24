@@ -441,6 +441,14 @@ namespace DeadlineZero
                 }
                 _hud.ShowUpgrade(list, rerolls);
             }
+            if (_player != null)
+            {
+                SpawnImpact(
+                    _player.transform.position + new Vector3(0f, 0.62f, 0f),
+                    new Color(0.52f, 0.92f, 1f, 1f),
+                    1.60f,
+                    0.28f);
+            }
             if (DzAudioDirector.Instance != null)
             {
                 DzAudioDirector.Instance.PlayUI("level_up");
@@ -525,6 +533,13 @@ namespace DeadlineZero
             {
                 _cameraRig.KickFromImpact(critical, killed, boss);
             }
+            if (killed)
+            {
+                SpawnImpact(
+                    at,
+                    boss ? new Color(1f, 0.18f, 0.035f, 1f) : new Color(1f, 0.50f, 0.10f, 1f),
+                    boss ? 2.15f : 1.42f);
+            }
             if (DzAudioDirector.Instance != null)
             {
                 DzAudioDirector.Instance.PlayImpact(critical, killed, boss);
@@ -583,6 +598,10 @@ namespace DeadlineZero
             {
                 _hud.PulseBossPhase(phase);
             }
+            SpawnImpact(
+                at - new Vector3(0f, 0.45f, 0f),
+                phase == 2 ? new Color(1f, 0.44f, 0.12f, 1f) : new Color(1f, 0.20f, 0.16f, 1f),
+                phase == 2 ? 2.05f : 2.35f);
             if (DzAudioDirector.Instance != null)
             {
                 DzAudioDirector.Instance.OnBossPhaseChanged(phase);
@@ -630,6 +649,7 @@ namespace DeadlineZero
                 _hud.ShowHealthPickup(0);
                 _hud.HideHealthPickup();
             }
+            SpawnImpact(at + new Vector3(0f, 0.55f, 0f), new Color(1f, 0.72f, 0.22f, 1f), 1.7f);
             if (DzAudioDirector.Instance != null)
             {
                 DzAudioDirector.Instance.PlayExtra("ui_bounty_claimed", 1f, -5f);
@@ -681,9 +701,18 @@ namespace DeadlineZero
 
         private void OnPlayerPulseTriggered(Vector3 origin, float radius, float damage, int affected)
         {
+            SpawnImpact(origin + new Vector3(0f, 0.55f, 0f), new Color(0.25f, 0.86f, 1f, 1f), 2.2f);
             if (DzAudioDirector.Instance != null)
             {
                 DzAudioDirector.Instance.PlayUI("surge");
+                DzAudioDirector.Instance.PlayExtra("ui_bounty_claimed", 0.78f, -7f);
+            }
+            if (_hud != null)
+            {
+                _hud.ShowEvolutionToast(
+                    DzLocale.T("PULSE"),
+                    DzLocale.Format("THREAT STAGGERED  //  %d", affected),
+                    DzLocale.T("CONTAINMENT TOOL"));
             }
         }
 
@@ -953,6 +982,12 @@ namespace DeadlineZero
         // ------------------------------------------------------------------
         // Sync/helpers
         // ------------------------------------------------------------------
+
+        private void SpawnImpact(Vector3 at, Color color, float scaleBoost, float life = 0.20f)
+        {
+            Transform parent = _runRoot != null ? _runRoot.transform : transform;
+            DzImpactFx.Spawn(parent, at, color, scaleBoost, life);
+        }
 
         private void SyncHud()
         {
