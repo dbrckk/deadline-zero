@@ -5,6 +5,9 @@ The Unity 6 URP project in `unity/` is now the active target and lives on
 Android APK passes device validation; do not treat Godot as the release target.
 The remaining hard blocker for an APK is a valid Unity ID account: GitHub
 Actions reaches Unity activation and returns `Invalid Credential` (`143.002`).
+The alternative path is `tools/unity/build_local.sh` on a workstation / self-hosted
+runner where Unity Hub is signed in (see `.github/workflows/unity-android-selfhosted.yml`);
+no Unity secrets are used by that workflow.
 
 ## Using Unity without a local Unity install (GitHub Actions + GameCI v6)
 
@@ -123,6 +126,20 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
 - **What still needs a real Unity/Android pass**: URP 17 shader/feature compile, TMP Essentials
   import, FBX animation/orientation, actual rendering/audio on emulator/device, APK size and
   FPS/thermal validation. Do not treat the offline compile as parity approval.
+
+## Overtime + self-hosted status
+
+- `overtime` is the fifth Home stage card: endless Quarantine Yard with a boss every 65 s,
+  +12 % enemy difficulty per cycle, best time/kills saved in `BestRuns["overtime"]`, and a
+  dedicated `OVERTIME TERMINATED` result panel. It does not count as a cleared campaign sector
+  or unlock threat tiers.
+- Build path bypassing GameCI: `tools/unity/build_local.sh` and
+  `.github/workflows/unity-android-selfhosted.yml`. Syntax checked locally; no APK was produced
+  in this environment because no licensed Unity Editor or Android device is installed here.
+- Parity scorecard and remaining gates: `docs/ZOMBIE_WAVES_PARITY_SCORECARD.md`; device QA
+  protocol: `docs/ANDROID_QA_UNITY.md`.
+- Development builds now log `DZ_PERF window_s=10 ... p95_ms=...` from
+  `Assets/Scripts/Visuals/DzPerfProbe.cs` (attached in `GameRoot.Awake`).
 
 ## Cutover gate
 

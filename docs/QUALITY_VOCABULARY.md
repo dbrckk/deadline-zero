@@ -355,3 +355,9 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Branché dans `GameRoot` sur les moments lisibles au combat : kill (orange, cuivre pour un boss), changement de phase du boss (orange/rouge), PULSE (cyan, + toast `PULSE / THREAT STAGGERED // n / CONTAINMENT TOOL` et cue `ui_bounty_claimed`), prime d'élite (ambre), montée de niveau (cyan).
 - [x] Aucune nouvelle animation lourde ni dépendance externe : les effets restent compatibles avec le budget mobile et `DzPerformance`.
 - Vérifié : compilation statique C# complète 0 erreur / 2 avertissements ; pas de rendu Unity possible tant que l'activation du compte Unity ID échoue (`Invalid Credential` 143.002).
+
+## Passe parité Zombie Waves — build self-hosted, Overtime et probe perf (2026-12-24)
+- [x] Chaîne de build alternative sans GameCI : `tools/unity/build_local.sh` (Unity Hub local licencié) et `.github/workflows/unity-android-selfhosted.yml` (runner `[self-hosted, linux, x64, unity-6000]`, APK + smoke émulateur) ; syntaxe bash/YAML vérifiée, run réel `À VÉRIFIER` faute d'Unity ici.
+- [x] Mode **Overtime** : 5e carte Home (`∞ · OVERTIME`), arène Quarantine Yard, `Endless=true`, boss toutes les 65 s, difficulté +12 %/cycle, HUD `OVERTIME // CYCLE n` + `NEXT BOSS`, toast de cycle, résultat `OVERTIME TERMINATED` avec meilleur temps/kills et `DEPLOY NEXT` masqué ; sauvegarde `BestRuns["overtime"]` sans toucher aux 4 secteurs de campagne ni aux paliers de menace.
+- [x] Sonde jetable `OVERTIME_CATALOG_SAVE_PROBE_OK` (catalogues, `MetaProgression.GrantRun`, round-trip JSON, FR) ; compilation statique Unity 0 erreur / 2 avertissements ; tests Godot 64/64.
+- [x] `DzPerfProbe` attaché en build debug (`DZ_PERF window_s=10 ... p95_ms=...`) pour la QA Android ; `docs/ANDROID_QA_UNITY.md` et `docs/ZOMBIE_WAVES_PARITY_SCORECARD.md` créés avec les gates restants marqués `À VÉRIFIER`.
