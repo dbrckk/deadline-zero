@@ -1,16 +1,28 @@
 {
   "files": {
-    "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGraphicsProfileProbeTest.java": {
-      "sha256": "d04b046f10641b0c6353a7b2724b8ba17bd4af4247951c42011bfffb73ee8d67",
-      "size": 7415
+    "core/src/main/java/com/deadlinezero/game/abilities/AbilitySystem.java": {
+      "sha256": "7eaea7874dee7e878a2c2eca18d80aca6d9a92bc2921c399067808895a75e8e6",
+      "size": 15517
     },
-    "core/src/main/java/com/deadlinezero/game/ai/BossAffixRules.java": {
-      "sha256": "88d401dc886648b5714b0b0b302fef1c8202e30e661de0ae535f71efa0baddb3",
-      "size": 2141
+    "core/src/main/java/com/deadlinezero/game/abilities/AbilityType.java": {
+      "sha256": "eacea625f285c5d5866fc47a7e8c66be1cb3030cb2be7b599bb05b92fc6bbb21",
+      "size": 148
+    },
+    "core/src/main/java/com/deadlinezero/game/abilities/AbilityUpgradeGuidance.java": {
+      "sha256": "47f1590211f14fd143a15cf40c57d940060e3bbe5825cd7140dba99ad8567323",
+      "size": 3891
+    },
+    "core/src/main/java/com/deadlinezero/game/combat/DamageElement.java": {
+      "sha256": "a6ba1ce52174d5c72130321b45ca33ccbe8ca59091e9d47a9b464d948231ab07",
+      "size": 113
     },
     "core/src/main/java/com/deadlinezero/game/combat/WeaponSignatureRuntime.java": {
       "sha256": "1457f1489e7ee00ddd5f709ff9bd037f27e82bc3a161a131526fce94b3a311d5",
       "size": 3818
+    },
+    "core/src/main/java/com/deadlinezero/game/entities/Enemy.java": {
+      "sha256": "1cb9c6717320f2bbc45a89f67bcd64fd777382797a9805e4a19be683f31d8e87",
+      "size": 21615
     },
     "core/src/main/java/com/deadlinezero/game/entities/Player.java": {
       "sha256": "afa10154e26ad52e69097574f0d95ec1d24ad8254faa91776260938509c69753",
@@ -20,113 +32,101 @@
       "sha256": "efef3526eb5f3b6dfccf4397facfe1eefb2d21266a37f0427c21336d8a3ba15a",
       "size": 2808
     },
-    "core/src/main/java/com/deadlinezero/game/meta/RunRecoveryAdvice.java": {
-      "sha256": "654fd66894071d41f0ebae8773bee62e7554b5924687ff48d8b3cc56f54d4d31",
-      "size": 2356
+    "core/src/main/java/com/deadlinezero/game/meta/RunLoadoutContext.java": {
+      "sha256": "df8b291c53f3aee81f247ee048f22a916151d270a1c17dff927b34bf936b2ebe",
+      "size": 6968
     },
-    "core/src/main/java/com/deadlinezero/game/meta/RunRewardCalculator.java": {
-      "sha256": "2391abdcca85b62e4636d48650585e0f8300500d1cc41e0558f65cd6a76d2624",
-      "size": 1161
+    "core/src/main/java/com/deadlinezero/game/meta/RunStageContext.java": {
+      "sha256": "5f180d8c6a5ed01ad6151720b5be2651dc33e4f79b131579830cf9e35b81dff9",
+      "size": 1371
     },
-    "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java": {
-      "sha256": "94f499515ff68bd337efb7deb62755e1fd490331e6313674270f6a0df7f8eab7",
-      "size": 1751
+    "core/src/main/java/com/deadlinezero/game/progression/LegendaryChoice.java": {
+      "sha256": "dd8f117b587caf7bb787cef70c923eb35d976b1131108228b4ca24e96ae48e16",
+      "size": 5073
+    },
+    "core/src/main/java/com/deadlinezero/game/progression/LegendaryEffects.java": {
+      "sha256": "159bfe424288490f60a28541686f212561c1e5c716e0a6954a279daefebc7015",
+      "size": 4855
     },
     "core/src/main/java/com/deadlinezero/game/progression/Upgrade.java": {
       "sha256": "dea1d1a2128e091a8bfe148a06ff9332daf9b470f544928e14c9c0c6aace88bc",
       "size": 19457
     },
-    "core/src/main/java/com/deadlinezero/game/services/AdsService.java": {
-      "sha256": "74f152bef9acb656adba86fe6dc042932f915841c68c30f11b1834786489f962",
-      "size": 448
+    "core/src/main/java/com/deadlinezero/game/progression/UpgradeSelector.java": {
+      "sha256": "17947fa312ed477bca8c06569c8f06da32e91d58817cb9704e896b6cc19c5926",
+      "size": 11325
+    },
+    "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java": {
+      "sha256": "46ee5995a21374358e141783902e70305a2581d0dfb2dc63d1bc9d7c9f6e5f08",
+      "size": 58527
     },
     "core/src/main/java/com/deadlinezero/game/services/ThermalService.java": {
       "sha256": "391e3cd969067e2cf32fa0a6bdebc2fce279da21f85f24211e53dc710f9dd7a9",
       "size": 675
     },
-    "core/src/main/java/com/deadlinezero/game/visual/ChampionVariantPresentation.java": {
-      "sha256": "146d051ce849432d3b23219c5b5e58168e8f9a4e2bc13c769c5cabc9e7dedcac",
-      "size": 968
+    "core/src/main/java/com/deadlinezero/game/util/Pools.java": {
+      "sha256": "0488ea523f482eb9f5f7f26b4a6467bfa163b7889340c35ec5a940d88f7e5f25",
+      "size": 4560
+    },
+    "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java": {
+      "sha256": "af907b35c6c37b8fecbffce09e4d81c2cb3264cf60e303f84906c905233f05cc",
+      "size": 26435
+    },
+    "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java": {
+      "sha256": "cc1f1555ccc9f598e3432f183adc4a462ce2516990613340b1544cac9126698a",
+      "size": 32512
+    },
+    "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java": {
+      "sha256": "180a55b9b468f4496796e74b052c53526849f724169f11ac5a5d8a2a6eccb092",
+      "size": 5851
     },
     "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java": {
       "sha256": "29472a6838a7528ab86793e9fe3e5ffa369e7d0a267b77acd852d88b52e76b41",
       "size": 13042
     },
-    "core/src/test/java/com/deadlinezero/game/visual/CombatHudLayoutTest.java": {
-      "sha256": "e316da4594c04feaaf69a52268d73152ab4a9aee915ebb978ebbd880c9ecc657",
-      "size": 1854
+    "core/src/main/java/com/deadlinezero/game/world/BiomeEnemyRoster.java": {
+      "sha256": "80514352176fa376ff5706a1bffaea1b285904c59a93fa67612de959047776f5",
+      "size": 5472
     },
-    "docs/QUALITY_VOCABULARY.md": {
-      "sha256": "212515a3e9f17a7378491b664a2d04765c5c0d5c40efebcc476f5508a641b139",
-      "size": 41476
+    "core/src/test/java/com/deadlinezero/game/abilities/AbilityUpgradeGuidanceTest.java": {
+      "sha256": "a04e68f2063aaae2c3fe88cd1b03414ab2f85296e0d07bd61bfda7f319ebce3d",
+      "size": 2274
     },
-    "godot/scripts/AssetLibrary.gd": {
-      "sha256": "2ec4d878d52812e85b5bc8fa3bb4c421237929b5c7c9bedcdd9d41b54278d5db",
-      "size": 52144
+    "core/src/test/java/com/deadlinezero/game/progression/LegendarySelectorTest.java": {
+      "sha256": "600db66fc2d443c33a6806bcdd3a476a5bb311fe476554d445637c04bd47dd98",
+      "size": 1713
     },
-    "godot/scripts/AudioMix.gd": {
-      "sha256": "db42d9172f05c1f7ce5e94780ff15556eef162dd2c6e4c39d69e6d1985bb9267",
-      "size": 2469
+    "core/src/test/java/com/deadlinezero/game/progression/UpgradeDraftPolicyTest.java": {
+      "sha256": "72c63070d8cbd5eb8123839d9e34fc0e916dd350ddb9328271c5c08b6fbeb331",
+      "size": 4349
     },
-    "godot/scripts/CombatAudio.gd": {
-      "sha256": "03dead0c910e60edd07a44e27468adc7cc6199bf921f2f8285b0fb973656fa38",
-      "size": 9885
+    "core/src/test/java/com/deadlinezero/game/progression/WeaponFamilyLegendaryTest.java": {
+      "sha256": "7762fd548fb2ac30f91033450b28572cf75dcdd3f5cec0908f61cd0d6c96d443",
+      "size": 5667
     },
-    "godot/scripts/GameSettings.gd": {
-      "sha256": "7755fd726a132e05205e4133f01c9f938897fbef455b6d4bd1ec873a395946d8",
-      "size": 3340
+    "godot/scripts/Enemy.gd": {
+      "sha256": "96c088707828711ac37f4d2378ae8329cc2819ae7bf9d17bd8f5407760be2f5b",
+      "size": 78031
     },
     "godot/scripts/Home.gd": {
-      "sha256": "10711fbef1fe95f0b36ef1fd1de1e36b66c74303737666f3dc1b8917ef913fbf",
-      "size": 62081
+      "sha256": "7ae42e0a1061bcb75d61bc7521a0bfcc9dbbf8e7c3c0830c41ef96577c07ca30",
+      "size": 62092
     },
     "godot/scripts/Hud.gd": {
-      "sha256": "e3097f1b5a2d708a75128f0ec5d039f949117f7c9c6cf104266ef15c317fc05c",
-      "size": 86571
-    },
-    "godot/scripts/LoadoutCatalog.gd": {
-      "sha256": "7c1e5198593babc43e90f54aaf191a139bfc18cca2ffe4df18d07f661ea41f49",
-      "size": 4842
+      "sha256": "246530d4fecb9bff0c82dde0c98bec0964a11153e1e8e5bd1195386063bd68c8",
+      "size": 92219
     },
     "godot/scripts/Locale.gd": {
-      "sha256": "e3beafd176002c437c00cc84e0e31383c499db800a0b78165221db348628bdf1",
-      "size": 13449
+      "sha256": "e31a0944d29c54ebe09ee6a2ec3fea5798bd5c6edbe02e1d15087c6760b3beac",
+      "size": 13695
     },
     "godot/scripts/Main.gd": {
-      "sha256": "0a439e83d6761b1306336ca21f43b5f0e861ee003560fe4dbc6202484ae1af63",
-      "size": 100865
-    },
-    "godot/scripts/MetaProgression.gd": {
-      "sha256": "2a89dde6ccb32772bb662c79217589e698defe336336979b5b1f7871f99c4498",
-      "size": 7199
+      "sha256": "be24005b6ba35d92a2fb73618b20d7efc1c16e8fdb9a8dd9fb795b00fa49cab7",
+      "size": 101303
     },
     "godot/scripts/Player.gd": {
-      "sha256": "73e2d188fbb058ec38645bed54e062498ac7dd50eabfedb1e1b0f3a31309ee75",
-      "size": 77225
-    },
-    "godot/scripts/PulseSkill.gd": {
-      "sha256": "d21a1b5344509d5674195011000580ce6f5386f5c3e0beea8fd5bdcb8ad2db64",
-      "size": 735
-    },
-    "godot/scripts/RunSession.gd": {
-      "sha256": "135b8700dcf47cf43c164fedc1928e635c86e0124734c6283d6434f1be2a6a13",
-      "size": 1224
-    },
-    "godot/scripts/SaveProfile.gd": {
-      "sha256": "20f31e91558d5fbd4bae399fc362543c9211146d363efae5ccbbdb6a0e6309ca",
-      "size": 5652
-    },
-    "godot/scripts/StageCatalog.gd": {
-      "sha256": "7eee6277c2af3ea953c78417d17d1fff864705b9e3a3d58763157d4addea0bd2",
-      "size": 6123
-    },
-    "godot/scripts/ThreatTierCatalog.gd": {
-      "sha256": "146ddda61b0612fe1f830cfaa582dcd7f68bc8649d6df5d2dddc6bef4dfd5d1e",
-      "size": 1937
-    },
-    "godot/scripts/UpgradeCatalog.gd": {
-      "sha256": "18f805ecb42c6b77c30f1cb3940225a4f7bd65efbe15431288fb1adebcec105d",
-      "size": 8606
+      "sha256": "7763eca83e251ab1672d206e4b807351ea54867547f399cb4e84bbcde4d90ebe",
+      "size": 77285
     }
   },
   "generated_by": "dbrckk/repo-brain-v6",

@@ -29884,7 +29884,7 @@ func _refresh_briefing() -> void:
         field_intel_body.text = "%s\n%s\n%s" % [
             DZLocale.t("SIGNATURE  %s") % DZLocale.t(String(stage.get("boss_signature", ""))) + " — " + DZLocale.t(String(stage.get("boss_signature_detail", ""))),
             DZLocale.t("OVERDRIVE  Chain 5 kills to trigger overdrive: faster fire, gold rounds, faster PULSE recharge."),
-            DZLocale.t("CONTROLS  Drag to move  //  Auto-fire  //  Double-tap dash  //  PULSE staggers nearby packs.")
+            DZLocale.t("CONTROLS  Drag to move  //  Auto-fire  //  DASH button or double-tap  //  PULSE staggers nearby packs."),
         ]
 
 func _camp_stats_text() -> String:
@@ -30317,6 +30317,7 @@ signal camp_requested
 signal next_sector_requested
 signal pause_requested
 signal pulse_requested
+signal dash_requested
 signal resume_requested
 signal master_volume_changed(value: float)
 signal sfx_volume_changed(value: float)
@@ -30378,6 +30379,8 @@ var pause_panel: PanelContainer
 var pause_button: Button
 var pulse_button: Button
 var pulse_cooldown_bar: ProgressBar
+var dash_button: Button
+var dash_cooldown_bar: ProgressBar
 var pause_build_label: Label
 var pause_abandon_button: Button
 var pause_abandon_confirmed := false
@@ -30415,16 +30418,32 @@ func set_pulse_state(ready_now: bool, cooldown_left: float) -> void:
         return
     if ready_now:
         pulse_button.text = "◈ " + DZLocale.t("PULSE // READY")
-        pulse_button.add_theme_color_override("font_color", Color(0.78, 0.97, 1.0))
+        pulse_button.add_theme_color_override("font_color", Color(0.88, 0.99, 1.0))
         if pulse_cooldown_bar != null:
             pulse_cooldown_bar.value = 1.0
-            pulse_cooldown_bar.modulate = Color(0.55, 0.94, 1.0, 0.95)
+            pulse_cooldown_bar.modulate = Color(0.62, 0.97, 1.0, 1.0)
     else:
         pulse_button.text = "◈ PULSE // %.1fs" % maxf(cooldown_left, 0.0)
-        pulse_button.add_theme_color_override("font_color", Color(0.50, 0.64, 0.70))
+        pulse_button.add_theme_color_override("font_color", Color(0.62, 0.74, 0.80))
         if pulse_cooldown_bar != null:
             pulse_cooldown_bar.value = clampf(1.0 - cooldown_left / DZPulseSkill.COOLDOWN, 0.0, 1.0)
             pulse_cooldown_bar.modulate = Color(0.42, 0.62, 0.70, 0.95)
+
+func set_dash_state(ready_now: bool, cooldown_left: float, cooldown_total: float = 2.2) -> void:
+    if dash_button == null:
+        return
+    if ready_now:
+        dash_button.text = "⟫ " + DZLocale.t("DASH")
+        dash_button.add_theme_color_override("font_color", Color(0.86, 0.96, 1.0))
+        if dash_cooldown_bar != null:
+            dash_cooldown_bar.value = 1.0
+            dash_cooldown_bar.modulate = Color(0.58, 0.86, 0.96, 1.0)
+    else:
+        dash_button.text = "⟫ %.1fs" % maxf(cooldown_left, 0.0)
+        dash_button.add_theme_color_override("font_color", Color(0.56, 0.68, 0.74))
+        if dash_cooldown_bar != null:
+            dash_cooldown_bar.value = clampf(1.0 - cooldown_left / maxf(cooldown_total, 0.01), 0.0, 1.0)
+            dash_cooldown_bar.modulate = Color(0.40, 0.58, 0.66, 0.95)
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
@@ -30991,8 +31010,18 @@ func _safe_top_px() -> float:
         return 0.0
     return maxf(0.0, float(safe.position.y) / float(screen.y) * 1280.0)
 
+func _safe_bottom_px() -> float:
+    var screen := DisplayServer.screen_get_size()
+    if screen.y <= 0:
+        return 0.0
+    var safe := DisplayServer.get_display_safe_area()
+    if safe.size.y <= 0:
+        return 0.0
+    return maxf(0.0, float(screen.y - safe.position.y - safe.size.y) / float(screen.y) * 1280.0)
+
 func _build() -> void:
     var safe_top := 16.0 + _safe_top_px()
+    var safe_bottom := 22.0 + _safe_bottom_px()
     var root := Control.new()
     root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     add_child(root)
@@ -31081,7 +31110,7 @@ func _build() -> void:
 
     onboarding_label = Label.new()
     onboarding_label.name = "OnboardingLabel"
-    onboarding_label.text = "GLISSER POUR BOUGER  •  TIR AUTO  •  DOUBLE-TAP : DASH" if DZLocale.language == "fr" else "DRAG TO MOVE  •  AUTO-FIRE  •  DOUBLE-TAP : DASH"
+    onboarding_label.text = "GLISSER POUR BOUGER  •  TIR AUTO  •  BOUTONS DASH / PULSE" if DZLocale.language == "fr" else "DRAG TO MOVE  •  AUTO-FIRE  •  DASH / PULSE BUTTONS"
     onboarding_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     onboarding_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
     onboarding_label.add_theme_font_size_override("font_size", 13)
@@ -31108,14 +31137,14 @@ func _build() -> void:
     vital_style.corner_radius_bottom_right = 6
     vital_style.content_margin_left = 12.0
     vital_style.content_margin_right = 11.0
-    vital_style.content_margin_top = 6.0
-    vital_style.content_margin_bottom = 6.0
+    vital_style.content_margin_top = 4.0
+    vital_style.content_margin_bottom = 4.0
     vital_style_ref = vital_style
     vital_panel.add_theme_stylebox_override("panel", vital_style)
 
     var vital_stack := VBoxContainer.new()
     vital_stack.name = "VitalStack"
-    vital_stack.add_theme_constant_override("separation", 3)
+    vital_stack.add_theme_constant_override("separation", 2)
     vital_panel.add_child(vital_stack)
 
     var header_row := HBoxContainer.new()
@@ -31125,8 +31154,8 @@ func _build() -> void:
     var combat_link := Label.new()
     combat_link.name = "CombatLinkLabel"
     combat_link.text = DZLocale.t("SURVIVOR // COMBAT LINK")
-    combat_link.add_theme_font_size_override("font_size", 11)
-    combat_link.modulate = Color(0.28, 0.78, 0.96)
+    combat_link.add_theme_font_size_override("font_size", 13)
+    combat_link.modulate = Color(0.68, 0.93, 1.0)
     header_row.add_child(combat_link)
 
     var header_spacer := Control.new()
@@ -31136,8 +31165,8 @@ func _build() -> void:
     var signal_label := Label.new()
     signal_label.name = "SignalLabel"
     signal_label.text = DZLocale.t("ONLINE")
-    signal_label.add_theme_font_size_override("font_size", 10)
-    signal_label.modulate = Color(0.48, 0.92, 0.68)
+    signal_label.add_theme_font_size_override("font_size", 12)
+    signal_label.modulate = Color(0.70, 1.0, 0.82)
     header_row.add_child(signal_label)
 
     var vital_accent := ColorRect.new()
@@ -31149,7 +31178,7 @@ func _build() -> void:
 
     hp_bar = ProgressBar.new()
     hp_bar.name = "HealthBar"
-    hp_bar.custom_minimum_size = Vector2(320, 18)
+    hp_bar.custom_minimum_size = Vector2(320, 20)
     hp_bar.show_percentage = false
     var hp_bg := StyleBoxFlat.new()
     hp_bg.bg_color = Color(0.06, 0.075, 0.085, 0.94)
@@ -31169,17 +31198,34 @@ func _build() -> void:
     vital_stack.add_child(hp_bar)
     health_bar = hp_bar
 
+    var hp_pill := Panel.new()
+    hp_pill.name = "HealthValueBacking"
+    hp_pill.set_anchors_preset(Control.PRESET_CENTER)
+    hp_pill.offset_left = -68.0
+    hp_pill.offset_right = 68.0
+    hp_pill.offset_top = -9.0
+    hp_pill.offset_bottom = 9.0
+    hp_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    var hp_pill_style := StyleBoxFlat.new()
+    hp_pill_style.bg_color = Color(0.0, 0.012, 0.020, 0.80)
+    hp_pill_style.corner_radius_top_left = 4
+    hp_pill_style.corner_radius_top_right = 4
+    hp_pill_style.corner_radius_bottom_left = 4
+    hp_pill_style.corner_radius_bottom_right = 4
+    hp_pill.add_theme_stylebox_override("panel", hp_pill_style)
+    hp_bar.add_child(hp_pill)
+
     health_value_label = Label.new()
     health_value_label.name = "HealthValueLabel"
     health_value_label.text = "HP 100 / 100"
     health_value_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     health_value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     health_value_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-    health_value_label.add_theme_font_size_override("font_size", 10)
+    health_value_label.add_theme_font_size_override("font_size", 14)
     health_value_label.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0))
-    health_value_label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.92))
-    health_value_label.add_theme_constant_override("outline_size", 3)
-    health_value_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.82))
+    health_value_label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.96))
+    health_value_label.add_theme_constant_override("outline_size", 2)
+    health_value_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.90))
     health_value_label.add_theme_constant_override("shadow_offset_x", 1)
     health_value_label.add_theme_constant_override("shadow_offset_y", 1)
     health_value_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -31214,8 +31260,8 @@ func _build() -> void:
     status_label = Label.new()
     status_label.name = "CombatStatus"
     status_label.text = "LV 1   KILLS 0"
-    status_label.add_theme_font_size_override("font_size", 15)
-    status_label.modulate = Color(0.82, 0.90, 0.94)
+    status_label.add_theme_font_size_override("font_size", 17)
+    status_label.modulate = Color(0.94, 0.98, 1.0)
     vital_stack.add_child(status_label)
 
     wave_panel = PanelContainer.new()
@@ -31257,8 +31303,8 @@ func _build() -> void:
     wave_phase_label.text = "THREAT PHASE 01 // BREACH"
     wave_phase_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     wave_phase_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-    wave_phase_label.add_theme_font_size_override("font_size", 11)
-    wave_phase_label.add_theme_color_override("font_color", Color(0.58, 0.88, 0.97))
+    wave_phase_label.add_theme_font_size_override("font_size", 12)
+    wave_phase_label.add_theme_color_override("font_color", Color(0.72, 0.94, 1.0))
     wave_phase_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
     wave_stack.add_child(wave_phase_label)
 
@@ -31296,8 +31342,8 @@ func _build() -> void:
     evolution_toast_panel = PanelContainer.new()
     evolution_toast_panel.name = "EvolutionToast"
     evolution_toast_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
-    evolution_toast_panel.position = Vector2(-300.0, 250.0 + safe_top)
-    evolution_toast_panel.size = Vector2(600.0, 74.0)
+    evolution_toast_panel.position = Vector2(-280.0, 236.0 + safe_top)
+    evolution_toast_panel.size = Vector2(560.0, 64.0)
     evolution_toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
     evolution_toast_panel.visible = false
     var evolution_style := StyleBoxFlat.new()
@@ -31322,16 +31368,20 @@ func _build() -> void:
     evolution_toast_title.name = "EvolutionToastTitle"
     evolution_toast_title.text = "EVOLUTION ONLINE"
     evolution_toast_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    evolution_toast_title.add_theme_font_size_override("font_size", 19)
-    evolution_toast_title.add_theme_color_override("font_color", Color(1.0, 0.86, 0.42))
+    evolution_toast_title.add_theme_font_size_override("font_size", 20)
+    evolution_toast_title.add_theme_color_override("font_color", Color(1.0, 0.90, 0.52))
+    evolution_toast_title.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.85))
+    evolution_toast_title.add_theme_constant_override("outline_size", 2)
     evolution_box.add_child(evolution_toast_title)
     evolution_toast_detail = Label.new()
     evolution_toast_detail.name = "EvolutionToastDetail"
     evolution_toast_detail.text = ""
     evolution_toast_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     evolution_toast_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    evolution_toast_detail.add_theme_font_size_override("font_size", 12)
-    evolution_toast_detail.add_theme_color_override("font_color", Color(0.86, 0.82, 0.68))
+    evolution_toast_detail.add_theme_font_size_override("font_size", 13)
+    evolution_toast_detail.add_theme_color_override("font_color", Color(0.95, 0.92, 0.80))
+    evolution_toast_detail.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.80))
+    evolution_toast_detail.add_theme_constant_override("outline_size", 1)
     evolution_box.add_child(evolution_toast_detail)
 
     pause_button = Button.new()
@@ -31361,35 +31411,102 @@ func _build() -> void:
     pause_button.pressed.connect(func() -> void: pause_requested.emit())
     add_child(pause_button)
 
+    var action_row := HBoxContainer.new()
+    action_row.name = "ActionButtons"
+    action_row.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+    action_row.offset_left = -274.0
+    action_row.offset_top = -(82.0 + safe_bottom)
+    action_row.offset_right = -16.0
+    action_row.offset_bottom = -(24.0 + safe_bottom)
+    action_row.add_theme_constant_override("separation", 8)
+    action_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    root.add_child(action_row)
+
+    dash_button = Button.new()
+    dash_button.name = "DashButton"
+    dash_button.text = "⟫ DASH"
+    dash_button.tooltip_text = DZLocale.t("DASH")
+    dash_button.custom_minimum_size = Vector2(92, 58)
+    dash_button.focus_mode = Control.FOCUS_NONE
+    dash_button.add_theme_font_size_override("font_size", 13)
+    var dash_style := StyleBoxFlat.new()
+    dash_style.bg_color = Color(0.012, 0.030, 0.040, 0.94)
+    dash_style.border_color = Color(0.36, 0.62, 0.74, 0.78)
+    dash_style.set_border_width_all(1)
+    dash_style.border_width_bottom = 2
+    dash_style.corner_radius_top_left = 7
+    dash_style.corner_radius_top_right = 7
+    dash_style.corner_radius_bottom_left = 7
+    dash_style.corner_radius_bottom_right = 7
+    dash_style.content_margin_left = 6.0
+    dash_style.content_margin_right = 6.0
+    dash_style.content_margin_top = 3.0
+    dash_style.content_margin_bottom = 8.0
+    var dash_hover := dash_style.duplicate() as StyleBoxFlat
+    dash_hover.bg_color = Color(0.030, 0.080, 0.105, 0.98)
+    dash_hover.border_color = Color(0.46, 0.84, 0.96, 0.96)
+    dash_button.add_theme_stylebox_override("normal", dash_style)
+    dash_button.add_theme_stylebox_override("hover", dash_hover)
+    dash_button.add_theme_stylebox_override("pressed", dash_hover)
+    dash_button.add_theme_color_override("font_color", Color(0.86, 0.96, 1.0))
+    dash_button.add_theme_color_override("font_hover_color", Color(0.96, 1.0, 1.0))
+    dash_button.add_theme_color_override("font_pressed_color", Color(0.72, 0.90, 0.98))
+    dash_button.pressed.connect(func() -> void: dash_requested.emit())
+    action_row.add_child(dash_button)
+
+    dash_cooldown_bar = ProgressBar.new()
+    dash_cooldown_bar.name = "DashCooldownBar"
+    dash_cooldown_bar.min_value = 0.0
+    dash_cooldown_bar.max_value = 1.0
+    dash_cooldown_bar.value = 1.0
+    dash_cooldown_bar.show_percentage = false
+    dash_cooldown_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    dash_cooldown_bar.add_theme_stylebox_override("background", StyleBoxFlat.new())
+    var dash_fill := StyleBoxFlat.new()
+    dash_fill.bg_color = Color(0.58, 0.86, 0.96, 0.95)
+    dash_fill.corner_radius_top_left = 2
+    dash_fill.corner_radius_top_right = 2
+    dash_fill.corner_radius_bottom_left = 2
+    dash_fill.corner_radius_bottom_right = 2
+    dash_cooldown_bar.add_theme_stylebox_override("fill", dash_fill)
+    dash_cooldown_bar.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+    dash_cooldown_bar.offset_left = 8.0
+    dash_cooldown_bar.offset_right = -8.0
+    dash_cooldown_bar.offset_top = -11.0
+    dash_cooldown_bar.offset_bottom = -7.0
+    dash_button.add_child(dash_cooldown_bar)
+
     pulse_button = Button.new()
     pulse_button.name = "PulseButton"
     pulse_button.text = "◈ PULSE // READY"
     pulse_button.tooltip_text = DZLocale.t("PULSE")
-    pulse_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-    pulse_button.position = Vector2(-124.0, safe_top + 56.0)
-    pulse_button.size = Vector2(108, 46)
-    pulse_button.add_theme_font_size_override("font_size", 11)
+    pulse_button.custom_minimum_size = Vector2(158, 58)
+    pulse_button.focus_mode = Control.FOCUS_NONE
+    pulse_button.add_theme_font_size_override("font_size", 13)
     var pulse_style := StyleBoxFlat.new()
-    pulse_style.bg_color = Color(0.012, 0.040, 0.056, 0.94)
-    pulse_style.border_color = Color(0.24, 0.86, 1.0, 0.78)
+    pulse_style.bg_color = Color(0.012, 0.040, 0.056, 0.96)
+    pulse_style.border_color = Color(0.24, 0.86, 1.0, 0.86)
     pulse_style.set_border_width_all(1)
     pulse_style.border_width_bottom = 2
     pulse_style.corner_radius_top_left = 7
     pulse_style.corner_radius_top_right = 7
     pulse_style.corner_radius_bottom_left = 7
     pulse_style.corner_radius_bottom_right = 7
-    pulse_style.content_margin_bottom = 5.0
+    pulse_style.content_margin_left = 8.0
+    pulse_style.content_margin_right = 8.0
+    pulse_style.content_margin_top = 3.0
+    pulse_style.content_margin_bottom = 8.0
     var pulse_hover := pulse_style.duplicate() as StyleBoxFlat
     pulse_hover.bg_color = Color(0.030, 0.095, 0.130, 0.98)
     pulse_hover.border_color = Color(0.42, 0.96, 1.0, 0.96)
     pulse_button.add_theme_stylebox_override("normal", pulse_style)
     pulse_button.add_theme_stylebox_override("hover", pulse_hover)
     pulse_button.add_theme_stylebox_override("pressed", pulse_hover)
-    pulse_button.add_theme_color_override("font_color", Color(0.78, 0.97, 1.0))
-    pulse_button.add_theme_color_override("font_hover_color", Color(0.92, 1.0, 1.0))
-    pulse_button.add_theme_color_override("font_pressed_color", Color(1.0, 1.0, 1.0))
+    pulse_button.add_theme_color_override("font_color", Color(0.88, 0.99, 1.0))
+    pulse_button.add_theme_color_override("font_hover_color", Color(0.96, 1.0, 1.0))
+    pulse_button.add_theme_color_override("font_pressed_color", Color(0.72, 0.92, 0.98))
     pulse_button.pressed.connect(func() -> void: pulse_requested.emit())
-    add_child(pulse_button)
+    action_row.add_child(pulse_button)
 
     pulse_cooldown_bar = ProgressBar.new()
     pulse_cooldown_bar.name = "PulseCooldownBar"
@@ -31400,14 +31517,17 @@ func _build() -> void:
     pulse_cooldown_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
     pulse_cooldown_bar.add_theme_stylebox_override("background", StyleBoxFlat.new())
     var pulse_fill := StyleBoxFlat.new()
-    pulse_fill.bg_color = Color(0.55, 0.94, 1.0, 0.95)
+    pulse_fill.bg_color = Color(0.62, 0.97, 1.0, 0.95)
     pulse_fill.corner_radius_top_left = 2
     pulse_fill.corner_radius_top_right = 2
     pulse_fill.corner_radius_bottom_left = 2
     pulse_fill.corner_radius_bottom_right = 2
     pulse_cooldown_bar.add_theme_stylebox_override("fill", pulse_fill)
-    pulse_cooldown_bar.position = Vector2(8.0, 40.0)
-    pulse_cooldown_bar.size = Vector2(92.0, 3.0)
+    pulse_cooldown_bar.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+    pulse_cooldown_bar.offset_left = 10.0
+    pulse_cooldown_bar.offset_right = -10.0
+    pulse_cooldown_bar.offset_top = -11.0
+    pulse_cooldown_bar.offset_bottom = -7.0
     pulse_button.add_child(pulse_cooldown_bar)
 
     pause_panel = PanelContainer.new()
@@ -33013,6 +33133,8 @@ const FR_CATALOG := {
 	"RESUPPLY SECURED": "RAVITAILLEMENT SÉCURISÉ",
 	"PULSE": "PULSE",
 	"PULSE // READY": "PULSE // PRÊTE",
+	"DASH": "DASH",
+	"CONTROLS  Drag to move  //  Auto-fire  //  DASH button or double-tap  //  PULSE staggers nearby packs.": "CONTRÔLES  Glisser pour bouger  //  Tir auto  //  Bouton DASH ou double-tap  //  PULSE étourdit les groupes proches.",
 	"THREAT STAGGERED  //  %d": "MENACES ÉTOURDIES  //  %d",
 	"CONTAINMENT TOOL": "OUTIL DE CONFINEMENT",
 	"ELITE MODIFIER ACTIVE": "MODIFICATEUR D'ÉLITE ACTIF",
@@ -33252,6 +33374,7 @@ func _ready() -> void:
     hud.camp_requested.connect(_on_camp_requested)
     hud.pause_requested.connect(_on_pause_requested)
     hud.pulse_requested.connect(_trigger_pulse)
+    hud.dash_requested.connect(_on_dash_button_pressed)
     hud.resume_requested.connect(_on_resume_requested)
     hud.master_volume_changed.connect(_on_master_volume_changed)
     hud.sfx_volume_changed.connect(_on_sfx_volume_changed)
@@ -33553,6 +33676,11 @@ func _physics_process(delta: float) -> void:
     pulse_skill.tick(delta * (1.30 if overdrive_active else 1.0))
     if hud != null and player != null and is_instance_valid(player):
         hud.set_pulse_state(pulse_skill.ready(), pulse_skill.cooldown_left)
+        hud.set_dash_state(
+            player.dash_cooldown <= 0.0,
+            player.dash_cooldown,
+            DZPlayer.DASH_COOLDOWN_SECONDS * player.dash_cooldown_multiplier
+        )
     if elapsed >= next_boss_time and _has_active_boss():
         next_boss_time = elapsed + BOSS_RETRY_DELAY
     if not stage_boss_spawned and elapsed >= float(stage["boss_at"]):
@@ -33598,6 +33726,11 @@ func _try_player_dash(input_hint: Vector2 = Vector2.ZERO) -> bool:
         camera_kick = maxf(camera_kick, 0.06)
     _play_ui_audio("dash")
     return true
+
+func _on_dash_button_pressed() -> void:
+    if player == null or game_over or not pending_upgrades.is_empty() or get_tree().paused:
+        return
+    _try_player_dash()
 
 func _dismiss_onboarding_hint() -> void:
     if not onboarding_hint_active:
@@ -33810,7 +33943,7 @@ func _on_bounty_enemy_died(_xp_value: int, at: Vector3, enemy: DZEnemy) -> void:
         _spawn_field_cache()
 
 func _trigger_pulse() -> void:
-    if player == null or not is_instance_valid(player) or game_over or player.health <= 0.0:
+    if player == null or not is_instance_valid(player) or game_over or player.health <= 0.0 or get_tree().paused:
         return
     var rank_scale := float(maxi(level - 1, 0))
     var result := pulse_skill.trigger(
@@ -35975,6 +36108,8 @@ func _physics_process(delta: float) -> void:
         _update_authored_animation()
 
     var target := _combat_target()
+    if not is_instance_valid(target):
+        target = null
     _update_player_marker_pressure(_pressure_target(target))
     _update_target_lock_marker(target, delta)
     _update_combat_facing(target, delta)

@@ -57,36 +57,30 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-23T19:10:23Z
+Generated: 2026-12-24T01:40:54Z
 
 ### Git
 - Branch: `main`
-- Head: `ec4b964aa499`
-- Commit date: 2026-12-23T19:09:57Z
-- Commit: feat(ux): scale pulse with level, show cooldown bar and add field intel panel
+- Head: `507a99ba05d3`
+- Commit date: 2026-12-24T01:40:29Z
+- Commit: feat(ux): add thumb DASH/PULSE controls and mobile HUD readability
 - Tracked files: 1382
 
 ### Recently changed files
 - `docs/QUALITY_VOCABULARY.md`
 - `godot/scripts/Home.gd`
 - `godot/scripts/Hud.gd`
+- `godot/scripts/Locale.gd`
 - `godot/scripts/Main.gd`
-- `godot/scripts/PulseSkill.gd`
-- `.github/workflows/godot-android-first-playable.yml`
-- `play/store/feature-graphic.png`
+- `godot/scripts/Player.gd`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `godot/project.godot`
-- `godot/scripts/Accessibility.gd`
-- `godot/scripts/AssetLibrary.gd`
-- `godot/scripts/AudioMix.gd`
-- `godot/scripts/Enemy.gd`
-- `godot/scripts/EnemyProjectile.gd`
-- `godot/scripts/LightingDirector.gd`
-- `godot/scripts/PostGrade.gd`
+- `godot/scripts/PulseSkill.gd`
+- `.github/workflows/godot-android-first-playable.yml`
+- `play/store/feature-graphic.png`
 
 ### Project signals
 - `build.gradle`

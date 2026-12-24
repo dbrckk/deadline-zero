@@ -2,11 +2,11 @@
 
 - Index mode: incremental
 - Files indexed: 615
-- Files reparsed this run: 4
-- Symbols: 3540
+- Files reparsed this run: 5
+- Symbols: 3543
 - Internal import edges: 832
-- Impacted files: 4
-- Selected tests: 1
+- Impacted files: 39
+- Selected tests: 13
 
 ## Languages
 - java: 422 files
@@ -14,13 +14,13 @@
 - python: 73 files
 
 ## Highest-density symbol files
-- godot/scripts/Main.gd: 96 symbols
+- godot/scripts/Main.gd: 97 symbols
 - core/src/main/java/com/deadlinezero/game/progression/Upgrade.java: 75 symbols
 - godot/scripts/Player.gd: 73 symbols
 - godot/scripts/Enemy.gd: 72 symbols
 - tools/audio/generate_deadline_zero_audio.py: 59 symbols
 - android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java: 55 symbols
-- godot/scripts/Hud.gd: 50 symbols
+- godot/scripts/Hud.gd: 52 symbols
 - core/src/main/java/com/deadlinezero/game/screen/GameScreen.java: 45 symbols
 - godot/scripts/Home.gd: 45 symbols
 - core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java: 36 symbols
