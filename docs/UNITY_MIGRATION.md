@@ -22,7 +22,14 @@ gh secret set UNITY_PASSWORD -R dbrckk/deadline-zero
 gh secret list -R dbrckk/deadline-zero
 ```
 
-If the account has 2FA, use a dedicated Unity service account or a Pro/floating
+If the account was created with Google sign-in, Unity ID may have no password of
+its own: open `https://id.unity.com` (or `https://login.unity.com`), sign in,
+then go to Account Settings → Security and set/reset a Unity ID password. Use
+that Unity ID password for `UNITY_PASSWORD`, not the Google password.
+
+If the account has 2FA or Unity triggers a new-device email challenge, headless
+GameCI activation cannot answer it (run error `Invalid Credential` / `143.002`).
+Use a dedicated CI Unity account with email/password and no 2FA, or a Pro/floating
 licence; do not weaken the main account's security.
 
 Trigger and inspect the real Unity build:
