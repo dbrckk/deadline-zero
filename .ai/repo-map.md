@@ -78,6 +78,7 @@ The content is organized as follows:
     shambler-source-scout.yml
     ultimate-monsters-catalog.yml
     unity-android-build.yml
+    unity-android-selfhosted.yml
     verify.yml
 .serena/
   project.yml
@@ -542,6 +543,7 @@ tools/
   textures/
     generate_character_textures.py
   unity/
+    build_local.sh
     convert_assets_to_fbx.py
     verify_unity_ci.sh
   build_final_sprite_frames.py
@@ -5814,6 +5816,87 @@ jobs:
             adb install -r "$APK"
             adb shell monkey -p com.deadlinezero.game -c android.intent.category.LAUNCHER 1
             sleep 20
+            adb logcat -d > unity-logcat.txt
+            adb exec-out screencap -p > unity-home.png
+            if grep -E "FATAL EXCEPTION|UnityException|NullReferenceException|DllNotFoundException" unity-logcat.txt; then
+              echo "UNITY_EMULATOR_SMOKE_FAIL"
+              exit 1
+            fi
+            echo "UNITY_EMULATOR_SMOKE_OK"
+      - name: Upload emulator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-emulator-qa-${{ github.sha }}
+          path: |
+            unity-logcat.txt
+            unity-home.png
+          if-no-files-found: warn
+````
+
+## File: .github/workflows/unity-android-selfhosted.yml
+````yaml
+name: Unity Android Self-Hosted Build
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unity-android:
+    runs-on: [self-hosted, linux, x64, unity-6000]
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build debug APK with licensed local Unity
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash tools/unity/build_local.sh 2>&1 | tee unity-build.log
+      - name: Upload APK and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-android-debug-${{ github.sha }}
+          path: |
+            unity/build/Android/deadline-zero-unity-debug.apk
+            unity/build/Android/unity-ci-report.txt
+            unity/build/Android/badging.txt
+            unity/build/Android/SHA256SUMS.txt
+            unity-build.log
+          if-no-files-found: warn
+
+  unity-emulator-smoke:
+    needs: unity-android
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: unity-android-debug-${{ github.sha }}
+          path: apk
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Boot emulator and launch Unity APK
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            set -euo pipefail
+            APK="$(find apk -name '*.apk' | head -1)"
+            test -n "$APK"
+            adb install -r "$APK"
+            adb shell monkey -p com.deadlinezero.game -c android.intent.category.LAUNCHER 1
+            sleep 25
             adb logcat -d > unity-logcat.txt
             adb exec-out screencap -p > unity-home.png
             if grep -E "FATAL EXCEPTION|UnityException|NullReferenceException|DllNotFoundException" unity-logcat.txt; then
@@ -46401,6 +46484,41 @@ arr = np.asarray(im, dtype=np.float32) / 255.0
 arr = np.clip(arr * np.array([0.90, 0.82, 0.78], dtype=np.float32), 0.0, 1.0)
 ⋮----
 files = sorted(p.name for p in OUT.glob("hero_*_*.png"))
+````
+
+## File: tools/unity/build_local.sh
+````bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+UNITY_VERSION="${UNITY_VERSION:-6000.0.40f1}"
+SCRATCH="${DZ_SCRATCH:-/opt/data/cache/scratch/unity}"
+mkdir -p "$SCRATCH"
+
+if [ -n "${UNITY_BIN:-}" ]; then
+  BIN="$UNITY_BIN"
+elif [ -x "$HOME/Unity/Hub/Editor/${UNITY_VERSION}/Editor/Unity" ]; then
+  BIN="$HOME/Unity/Hub/Editor/${UNITY_VERSION}/Editor/Unity"
+elif [ -x "/opt/data/tools/unity/Unity-${UNITY_VERSION}/Editor/Unity" ]; then
+  BIN="/opt/data/tools/unity/Unity-${UNITY_VERSION}/Editor/Unity"
+else
+  echo "UNITY_EDITOR_NOT_FOUND: installez Unity ${UNITY_VERSION} ou exportez UNITY_BIN" >&2
+  exit 2
+fi
+
+echo "UNITY_BIN=$BIN"
+"$BIN" -version
+"$BIN" -batchmode -nographics -quit \
+  -projectPath "$ROOT/unity" \
+  -executeMethod DeadlineZero.EditorTools.DzAndroidBuild.BuildCi \
+  -logFile "$SCRATCH/BuildCi.log"
+
+APK="$ROOT/unity/build/Android/deadline-zero-unity-debug.apk"
+REPORT="$ROOT/unity/build/Android/unity-ci-report.txt"
+test -s "$APK"
+test -s "$REPORT"
+bash "$ROOT/tools/unity/verify_unity_ci.sh" "$APK" "$REPORT"
 ````
 
 ## File: tools/unity/convert_assets_to_fbx.py

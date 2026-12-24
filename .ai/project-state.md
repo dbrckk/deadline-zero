@@ -57,35 +57,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-24T17:45:54Z
+Generated: 2026-12-24T18:01:25Z
 
 ### Git
 - Branch: `main`
-- Head: `d234082c34bb`
-- Commit date: 2026-12-24T17:45:29Z
-- Commit: feat(unity): add world-space impact FX for kills, pulse and boss phases
-- Tracked files: 1642
+- Head: `4c051d669d5e`
+- Commit date: 2026-12-24T18:00:59Z
+- Commit: docs(parity): add Zombie Waves scorecard and Android QA protocol
+- Tracked files: 1647
 
 ### Recently changed files
+- `docs/ANDROID_QA_UNITY.md`
 - `docs/QUALITY_VOCABULARY.md`
+- `docs/UNITY_MIGRATION.md`
+- `docs/ZOMBIE_WAVES_PARITY_SCORECARD.md`
+- `unity/Assets/Scripts/Core/DzLocale.cs`
+- `unity/Assets/Scripts/Core/DzSaveProfile.cs`
 - `unity/Assets/Scripts/Core/GameRoot.cs`
+- `unity/Assets/Scripts/Data/DzDataTypes.cs`
+- `unity/Assets/Scripts/Data/MetaProgression.cs`
+- `unity/Assets/Scripts/Data/StageCatalog.cs`
+- `unity/Assets/Scripts/Gameplay/SpawnDirector.cs`
+- `unity/Assets/Scripts/UI/HomeScreenController.cs`
+- `unity/Assets/Scripts/UI/HomeTabsController.cs`
+- `unity/Assets/Scripts/UI/HudController.cs`
+- `unity/Assets/Scripts/UI/RunEndController.cs`
+- `unity/Assets/Scripts/Visuals/DzPerfProbe.cs`
+- `.github/workflows/unity-android-selfhosted.yml`
+- `tools/unity/build_local.sh`
 - `unity/Assets/Scripts/Visuals/DzImpactFx.cs`
 - `README.md`
-- `docs/UNITY_MIGRATION.md`
-- `unity/Assets/Scripts/Core/DzLocale.cs`
-- `unity/Assets/Scripts/UI/HomeScreenController.cs`
-- `unity/Assets/Scripts/UI/HudController.cs`
-- `unity/Assets/Scripts/UI/HudStyle.cs`
-- `play/store/phone-screenshots/01-first-playable.png`
-- `play/store/phone-screenshots/02-midrun-pressure.png`
-- `play/store/phone-screenshots/03-boss-encounter.png`
-- `play/store/phone-screenshots/04-upgrade-choice.png`
-- `play/store/phone-screenshots/05-run-end.png`
-- `godot/scripts/Home.gd`
-- `godot/scripts/Hud.gd`
-- `godot/scripts/Locale.gd`
-- `godot/scripts/Main.gd`
-- `godot/scripts/Player.gd`
 
 ### Project signals
 - `build.gradle`

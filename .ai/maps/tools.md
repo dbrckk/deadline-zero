@@ -114,6 +114,7 @@ sprites/
 textures/
   generate_character_textures.py
 unity/
+  build_local.sh
   convert_assets_to_fbx.py
   verify_unity_ci.sh
 build_final_sprite_frames.py
@@ -6407,6 +6408,41 @@ arr = np.asarray(im, dtype=np.float32) / 255.0
 arr = np.clip(arr * np.array([0.90, 0.82, 0.78], dtype=np.float32), 0.0, 1.0)
 ⋮----
 files = sorted(p.name for p in OUT.glob("hero_*_*.png"))
+```
+
+## File: unity/build_local.sh
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+UNITY_VERSION="${UNITY_VERSION:-6000.0.40f1}"
+SCRATCH="${DZ_SCRATCH:-/opt/data/cache/scratch/unity}"
+mkdir -p "$SCRATCH"
+
+if [ -n "${UNITY_BIN:-}" ]; then
+  BIN="$UNITY_BIN"
+elif [ -x "$HOME/Unity/Hub/Editor/${UNITY_VERSION}/Editor/Unity" ]; then
+  BIN="$HOME/Unity/Hub/Editor/${UNITY_VERSION}/Editor/Unity"
+elif [ -x "/opt/data/tools/unity/Unity-${UNITY_VERSION}/Editor/Unity" ]; then
+  BIN="/opt/data/tools/unity/Unity-${UNITY_VERSION}/Editor/Unity"
+else
+  echo "UNITY_EDITOR_NOT_FOUND: installez Unity ${UNITY_VERSION} ou exportez UNITY_BIN" >&2
+  exit 2
+fi
+
+echo "UNITY_BIN=$BIN"
+"$BIN" -version
+"$BIN" -batchmode -nographics -quit \
+  -projectPath "$ROOT/unity" \
+  -executeMethod DeadlineZero.EditorTools.DzAndroidBuild.BuildCi \
+  -logFile "$SCRATCH/BuildCi.log"
+
+APK="$ROOT/unity/build/Android/deadline-zero-unity-debug.apk"
+REPORT="$ROOT/unity/build/Android/unity-ci-report.txt"
+test -s "$APK"
+test -s "$REPORT"
+bash "$ROOT/tools/unity/verify_unity_ci.sh" "$APK" "$REPORT"
 ```
 
 ## File: unity/convert_assets_to_fbx.py
