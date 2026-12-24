@@ -57,21 +57,22 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-24T17:19:04Z
+Generated: 2026-12-24T17:45:54Z
 
 ### Git
 - Branch: `main`
-- Head: `9617bf54c4e1`
-- Commit date: 2026-12-24T17:18:24Z
-- Commit: feat(unity): port mobile DASH/PULSE controls and make Unity the active target
-- Tracked files: 1638
+- Head: `d234082c34bb`
+- Commit date: 2026-12-24T17:45:29Z
+- Commit: feat(unity): add world-space impact FX for kills, pulse and boss phases
+- Tracked files: 1642
 
 ### Recently changed files
-- `README.md`
 - `docs/QUALITY_VOCABULARY.md`
+- `unity/Assets/Scripts/Core/GameRoot.cs`
+- `unity/Assets/Scripts/Visuals/DzImpactFx.cs`
+- `README.md`
 - `docs/UNITY_MIGRATION.md`
 - `unity/Assets/Scripts/Core/DzLocale.cs`
-- `unity/Assets/Scripts/Core/GameRoot.cs`
 - `unity/Assets/Scripts/UI/HomeScreenController.cs`
 - `unity/Assets/Scripts/UI/HudController.cs`
 - `unity/Assets/Scripts/UI/HudStyle.cs`
