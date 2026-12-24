@@ -943,7 +943,7 @@ func _refresh_briefing() -> void:
         field_intel_body.text = "%s\n%s\n%s" % [
             DZLocale.t("SIGNATURE  %s") % DZLocale.t(String(stage.get("boss_signature", ""))) + " — " + DZLocale.t(String(stage.get("boss_signature_detail", ""))),
             DZLocale.t("OVERDRIVE  Chain 5 kills to trigger overdrive: faster fire, gold rounds, faster PULSE recharge."),
-            DZLocale.t("CONTROLS  Drag to move  //  Auto-fire  //  Double-tap dash  //  PULSE staggers nearby packs.")
+            DZLocale.t("CONTROLS  Drag to move  //  Auto-fire  //  DASH button or double-tap  //  PULSE staggers nearby packs."),
         ]
 
 func _camp_stats_text() -> String:
