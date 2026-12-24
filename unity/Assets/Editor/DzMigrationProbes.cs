@@ -262,5 +262,15 @@ namespace DeadlineZero.EditorTools
                 UnityEngine.Object.DestroyImmediate(root);
             }
         }
+        /// <summary>Runs every migration acceptance probe in CI order.</summary>
+        public static void RunAll()
+        {
+            ImportProbe();
+            PlayerProbe();
+            WeaponProbe();
+            UpgradeRuntimeProbe();
+            PulseProbe();
+            Debug.Log("DZ_PROBES_ALL_OK count=5");
+        }
     }
 }

@@ -4,44 +4,54 @@ Godot (`godot/`) remains the working reference implementation while the Unity 6
 URP project in `unity/` is migrated. Do not delete or modify `godot/` until the
 owner validates the Unity parity checklist.
 
-## Environment requirement
+## Using Unity without a local Unity install (GitHub Actions + GameCI)
 
-Unity Editor 6000.0.40f1 LTS + Android Build Support (SDK/NDK/OpenJDK) must be
-installed and licensed by the owner. This container does not ship Unity, and no
-license secret is stored in the repository. Set:
+GitHub Actions is the build machine. It needs a one-time Unity Personal license
+activation done by the repository owner (Unity Hub on any personal machine):
+
+1. Install Unity Hub, sign in, Preferences → Licenses → Add → Get a free personal license.
+2. Copy `Unity_lic.ulf` (Windows `C:\ProgramData\Unity\Unity_lic.ulf`, macOS
+   `/Library/Application Support/Unity/Unity_lic.ulf`, Linux
+   `~/.local/share/unity3d/Unity/Unity_lic.ulf`) into GitHub secret `UNITY_LICENSE`.
+3. Add `UNITY_EMAIL` and `UNITY_PASSWORD` repository secrets with `gh secret set`.
+4. Sign out of Unity Hub to release the local seat before running CI.
+
+Commands (never paste secrets into chat or commit them):
+
+```bash
+gh secret set UNITY_LICENSE -R dbrckk/deadline-zero < Unity_lic.ulf
+gh secret set UNITY_EMAIL -R dbrckk/deadline-zero
+gh secret set UNITY_PASSWORD -R dbrckk/deadline-zero
+gh secret list -R dbrckk/deadline-zero
+```
+
+Trigger and inspect the real Unity build:
+
+```bash
+gh workflow run unity-android-build.yml --ref feat/unity-migration
+gh run watch <RUN_ID>
+gh run download <RUN_ID> -R dbrckk/deadline-zero -n unity-android-debug-<HEAD_SHA> -D /tmp/dz-unity-ci
+bash tools/unity/verify_unity_ci.sh /tmp/dz-unity-ci/unity/build/Android/deadline-zero-unity-debug.apk /tmp/dz-unity-ci/unity/build/Android/unity-ci-report.txt
+```
+
+The workflow stops with `UNITY_LICENSE_SECRET_MISSING` when the three secrets
+are missing. It never uploads the `.ulf`, email or password to artifacts; never
+store them in the repository. `BuildCi` runs `DzProjectSetup.Run`, all five
+migration probes and the APK build inside the same Unity process. The manual
+emulator job installs the APK and checks logcat + screenshot. CircleCI is not
+used as the primary path because it requires the same licence/secrets and the
+repository already uses GitHub Actions; `game-ci/unity@2` with a CircleCI
+`unity` context is only a fallback.
+
+If you have a local Unity install instead, set:
 
 ```bash
 export UNITY_VERSION=6000.0.40f1
 export UNITY_BIN=/opt/data/tools/unity/Unity-$UNITY_VERSION/Editor/Unity
 export DZ_SCRATCH=/opt/data/cache/scratch/unity
 mkdir -p "$DZ_SCRATCH"
-```
-
-Check installation:
-
-```bash
 test -x "$UNITY_BIN" && "$UNITY_BIN" -version
 ```
-
-## GitHub Actions (no local Unity required)
-
-`.github/workflows/unity-android-build.yml` runs GameCI `unity-builder@v4` on
-GitHub-hosted runners with Unity 6000.0.40f1. Add **one** of these secret sets
-in repository Settings → Secrets and variables → Actions:
-
-- `UNITY_LICENSE` (`.ulf` license file content), or
-- `UNITY_EMAIL` + `UNITY_PASSWORD` for GameCI personal-license activation.
-
-Without those secrets the workflow exits with `UNITY_LICENSE_SECRET_MISSING` and
-does not attempt any license bypass. Once configured, run:
-
-```bash
-gh workflow run unity-android-build.yml -R dbrckk/deadline-zero
-```
-
-The APK is uploaded as artifact `unity-android-debug-<sha>`; the build script is
-`unity/Assets/Editor/DzAndroidBuild.cs` and targets `com.deadlinezero.game`,
-minSdk 26, targetSdk 36, arm64-v8a, portrait 720×1280.
 
 ## Local asset conversion (does not need Unity)
 

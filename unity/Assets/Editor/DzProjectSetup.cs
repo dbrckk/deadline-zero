@@ -20,6 +20,12 @@ namespace DeadlineZero.EditorTools
             var create = typeof(UniversalRenderPipelineAsset).GetMethod(
                 "Create", BindingFlags.Public | BindingFlags.Static, null,
                 new[] { typeof(UniversalRendererData) }, null);
+            if (create == null)
+            {
+                Debug.LogError("DZ_URP_CREATE_METHOD_MISSING: UniversalRenderPipelineAsset.Create(UniversalRendererData) not found");
+                EditorApplication.Exit(1);
+                return;
+            }
             var pipeline = (UniversalRenderPipelineAsset)create.Invoke(null, new object[] { renderer });
             pipeline.name = "DZ_URP_Mobile";
             AssetDatabase.CreateAsset(pipeline, "Assets/Settings/DZ_URP_Mobile.asset");
@@ -43,6 +49,7 @@ namespace DeadlineZero.EditorTools
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
 
             DzTmpSetup.EnsureTmpEssentials();
+            AssetDatabase.Refresh();
 
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var boot = new GameObject("Boot");

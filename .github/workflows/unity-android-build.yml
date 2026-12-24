@@ -16,7 +16,7 @@ concurrency:
 jobs:
   unity-android:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -26,12 +26,17 @@ jobs:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         run: |
-          if [ -z "$UNITY_LICENSE" ] && { [ -z "$UNITY_EMAIL" ] || [ -z "$UNITY_PASSWORD" ]; }; then
-            echo "UNITY_LICENSE_SECRET_MISSING: add UNITY_LICENSE or UNITY_EMAIL+UNITY_PASSWORD in repository secrets"
+          set -euo pipefail
+          missing=0
+          [ -n "$UNITY_LICENSE" ] || { echo "UNITY_LICENSE missing"; missing=1; }
+          [ -n "$UNITY_EMAIL" ] || { echo "UNITY_EMAIL missing"; missing=1; }
+          [ -n "$UNITY_PASSWORD" ] || { echo "UNITY_PASSWORD missing"; missing=1; }
+          if [ "$missing" -ne 0 ]; then
+            echo "UNITY_LICENSE_SECRET_MISSING: add UNITY_LICENSE, UNITY_EMAIL and UNITY_PASSWORD repository secrets"
             exit 1
           fi
 
-      - name: Build Android debug APK (Unity 6 URP)
+      - name: Build Android debug APK (Unity 6 URP + probes)
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -42,33 +47,86 @@ jobs:
           projectPath: unity
           targetPlatform: Android
           androidExportType: androidPackage
-          buildMethod: DeadlineZero.EditorTools.DzAndroidBuild.BuildDebug
+          buildMethod: DeadlineZero.EditorTools.DzAndroidBuild.BuildCi
           allowDirtyBuild: true
 
-      - name: Verify APK exists and package metadata
+      - name: Verify APK, report and package metadata
         run: |
           set -euo pipefail
-          APK=$(find unity/Builds unity/build -name '*.apk' 2>/dev/null | head -1 || true)
-          test -n "$APK"
+          APK="unity/build/Android/deadline-zero-unity-debug.apk"
+          REPORT="unity/build/Android/unity-ci-report.txt"
+          test -s "$APK"
+          test -s "$REPORT"
+          grep -q 'DZ_CI_REPORT_OK' "$REPORT"
+          grep -q 'probes=5' "$REPORT"
+          cat "$REPORT"
           ls -lh "$APK"
-          APK_DIR=$(dirname "$APK")
-          echo "APK_PATH=$APK" >> "$GITHUB_ENV"
-          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt -type f 2>/dev/null | sort | tail -1 || true)
+          SHA="$(sha256sum "$APK" | awk '{print $1}')"
+          echo "APK_SHA256=$SHA"
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          AAPT="$(find "$SDK_ROOT/build-tools" -name aapt -type f 2>/dev/null | sort | tail -1 || true)"
           if [ -n "$AAPT" ]; then
-            "$AAPT" dump badging "$APK" > "$APK_DIR/badging.txt"
-            grep -q "package: name='com.deadlinezero.game'" "$APK_DIR/badging.txt"
+            "$AAPT" dump badging "$APK" | tee unity/build/Android/badging.txt
+            grep -q "package: name='com.deadlinezero.game'" unity/build/Android/badging.txt
+            grep -q "sdkVersion:'26'" unity/build/Android/badging.txt
           fi
-          sha256sum "$APK" > "$APK_DIR/SHA256SUMS.txt"
+          printf '%s  %s\n' "$SHA" "deadline-zero-unity-debug.apk" \
+            > unity/build/Android/SHA256SUMS.txt
 
       - name: Upload Unity APK artifact
         uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: unity-android-debug-${{ github.sha }}
           path: |
-            unity/Builds/**/*.apk
-            unity/Builds/**/SHA256SUMS.txt
-            unity/Builds/**/badging.txt
-            unity/build/**/*.apk
-            unity/build/**/SHA256SUMS.txt
-            unity/build/**/badging.txt
-          if-no-files-found: error
+            unity/build/Android/deadline-zero-unity-debug.apk
+            unity/build/Android/unity-ci-report.txt
+            unity/build/Android/badging.txt
+            unity/build/Android/SHA256SUMS.txt
+          if-no-files-found: warn
+
+  unity-emulator-smoke:
+    needs: unity-android
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: unity-android-debug-${{ github.sha }}
+          path: apk
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Boot emulator and launch Unity APK
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            set -euo pipefail
+            APK="$(find apk -name '*.apk' | head -1)"
+            test -n "$APK"
+            adb install -r "$APK"
+            adb shell monkey -p com.deadlinezero.game -c android.intent.category.LAUNCHER 1
+            sleep 20
+            adb logcat -d > unity-logcat.txt
+            adb exec-out screencap -p > unity-home.png
+            if grep -E "FATAL EXCEPTION|UnityException|NullReferenceException|DllNotFoundException" unity-logcat.txt; then
+              echo "UNITY_EMULATOR_SMOKE_FAIL"
+              exit 1
+            fi
+            echo "UNITY_EMULATOR_SMOKE_OK"
+      - name: Upload emulator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-emulator-qa-${{ github.sha }}
+          path: |
+            unity-logcat.txt
+            unity-home.png
+          if-no-files-found: warn
