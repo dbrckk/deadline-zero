@@ -4,26 +4,26 @@ Godot (`godot/`) remains the working reference implementation while the Unity 6
 URP project in `unity/` is migrated. Do not delete or modify `godot/` until the
 owner validates the Unity parity checklist.
 
-## Using Unity without a local Unity install (GitHub Actions + GameCI)
+## Using Unity without a local Unity install (GitHub Actions + GameCI v6)
 
-GitHub Actions is the build machine. It needs a one-time Unity Personal license
-activation done by the repository owner (Unity Hub on any personal machine):
+GitHub Actions builds with `game-ci/unity-builder@v6.0.1` and Unity 6000.0.40f1.
+Unity Personal seats activate in CI from the Unity account credentials; no
+machine-bound `.ulf` file is needed for this ephemeral runner. Store only these
+two repository secrets (never paste them into chat, files or commits):
 
-1. Install Unity Hub, sign in, Preferences → Licenses → Add → Get a free personal license.
-2. Copy `Unity_lic.ulf` (Windows `C:\ProgramData\Unity\Unity_lic.ulf`, macOS
-   `/Library/Application Support/Unity/Unity_lic.ulf`, Linux
-   `~/.local/share/unity3d/Unity/Unity_lic.ulf`) into GitHub secret `UNITY_LICENSE`.
-3. Add `UNITY_EMAIL` and `UNITY_PASSWORD` repository secrets with `gh secret set`.
-4. Sign out of Unity Hub to release the local seat before running CI.
+- `UNITY_EMAIL` — the email used to sign in at `https://id.unity.com`.
+- `UNITY_PASSWORD` — that Unity account's password.
 
-Commands (never paste secrets into chat or commit them):
+Commands (from a machine where `gh auth status` is logged in):
 
 ```bash
-gh secret set UNITY_LICENSE -R dbrckk/deadline-zero < Unity_lic.ulf
 gh secret set UNITY_EMAIL -R dbrckk/deadline-zero
 gh secret set UNITY_PASSWORD -R dbrckk/deadline-zero
 gh secret list -R dbrckk/deadline-zero
 ```
+
+If the account has 2FA, use a dedicated Unity service account or a Pro/floating
+licence; do not weaken the main account's security.
 
 Trigger and inspect the real Unity build:
 
@@ -34,14 +34,13 @@ gh run download <RUN_ID> -R dbrckk/deadline-zero -n unity-android-debug-<HEAD_SH
 bash tools/unity/verify_unity_ci.sh /tmp/dz-unity-ci/unity/build/Android/deadline-zero-unity-debug.apk /tmp/dz-unity-ci/unity/build/Android/unity-ci-report.txt
 ```
 
-The workflow stops with `UNITY_LICENSE_SECRET_MISSING` when the three secrets
-are missing. It never uploads the `.ulf`, email or password to artifacts; never
-store them in the repository. `BuildCi` runs `DzProjectSetup.Run`, all five
-migration probes and the APK build inside the same Unity process. The manual
-emulator job installs the APK and checks logcat + screenshot. CircleCI is not
-used as the primary path because it requires the same licence/secrets and the
-repository already uses GitHub Actions; `game-ci/unity@2` with a CircleCI
-`unity` context is only a fallback.
+The workflow stops with `UNITY_CREDENTIALS_SECRET_MISSING` when the two secrets
+are missing. It never uploads credentials to artifacts; never store them in the
+repository. `BuildCi` runs `DzProjectSetup.Run`, all five migration probes and
+the APK build inside the same Unity process. The manual emulator job installs
+the APK and checks logcat + screenshot. CircleCI is not used as the primary path
+because it requires the same account credentials and the repository already uses
+GitHub Actions; `game-ci/unity@2` with a CircleCI `unity` context is only a fallback.
 
 If you have a local Unity install instead, set:
 
