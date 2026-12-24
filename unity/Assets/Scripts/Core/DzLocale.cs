@@ -269,6 +269,8 @@ namespace DeadlineZero.Core
             { "RESUPPLY SECURED", "RAVITAILLEMENT SÉCURISÉ" },
             { "PULSE", "PULSE" },
             { "PULSE // READY", "PULSE // PRÊTE" },
+            { "DASH", "DASH" },
+            { "CONTROLS  Drag to move  //  Auto-fire  //  DASH button or double-tap  //  PULSE staggers nearby packs.", "CONTRÔLES  Glisser pour bouger  //  Tir auto  //  Bouton DASH ou double-tap  //  PULSE étourdit les groupes proches." },
             { "THREAT STAGGERED  //  %d", "MENACES ÉTOURDIES  //  %d" },
             { "CONTAINMENT TOOL", "OUTIL DE CONFINEMENT" },
             { "ELITE MODIFIER ACTIVE", "MODIFICATEUR D'ÉLITE ACTIF" },

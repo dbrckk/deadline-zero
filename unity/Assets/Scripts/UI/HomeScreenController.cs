@@ -446,7 +446,7 @@ namespace DeadlineZero.UI
                 string signature = DzLocale.Format("SIGNATURE  %s", DzLocale.T(stage.BossSignature)) +
                                    " — " + DzLocale.T(stage.BossSignatureDetail);
                 string overdrive = DzLocale.T("OVERDRIVE  Chain 5 kills to trigger overdrive: faster fire, gold rounds, faster PULSE recharge.");
-                string controls = DzLocale.T("CONTROLS  Drag to move  //  Auto-fire  //  Double-tap dash  //  PULSE staggers nearby packs.");
+                string controls = DzLocale.T("CONTROLS  Drag to move  //  Auto-fire  //  DASH button or double-tap  //  PULSE staggers nearby packs.");
                 View.FieldIntelBody.text = signature + "\n" + overdrive + "\n" + controls;
             }
 

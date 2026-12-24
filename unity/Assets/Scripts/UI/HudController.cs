@@ -20,6 +20,7 @@ namespace DeadlineZero.UI
     public sealed class HudController : MonoBehaviour
     {
         public event Action PulseRequested;
+        public event Action DashRequested;
         public event Action PauseRequested;
         public event Action ResumeRequested;
         public event Action RestartRequested;
@@ -46,6 +47,7 @@ namespace DeadlineZero.UI
         private bool _built;
         private RectTransform _root;
         private float _safeTop;
+        private float _safeBottom;
         private bool _reducedFlashes;
         private bool _colorblindSafe;
 
@@ -123,6 +125,10 @@ namespace DeadlineZero.UI
         private HudButtonVisual _pulseVisual;
         private TextMeshProUGUI _pulseLabel;
         private Image _pulseCooldownFill;
+        private Button _dashButton;
+        private HudButtonVisual _dashVisual;
+        private TextMeshProUGUI _dashLabel;
+        private Image _dashCooldownFill;
 
         // Low health / threat / boss
         private Image _lowHealthPanel;
@@ -177,6 +183,26 @@ namespace DeadlineZero.UI
         public float PulseCooldownFillAmount
         {
             get { return PulseCooldownValue; }
+        }
+
+        public Button DashButton
+        {
+            get { return _dashButton; }
+        }
+
+        public TextMeshProUGUI DashButtonText
+        {
+            get { return _dashLabel; }
+        }
+
+        public Image DashCooldownFill
+        {
+            get { return _dashCooldownFill; }
+        }
+
+        public float DashCooldownValue
+        {
+            get { return _dashCooldownFill != null ? _dashCooldownFill.fillAmount : 0f; }
         }
 
         public Image HealthBarFill
@@ -325,6 +351,7 @@ namespace DeadlineZero.UI
             }
             _built = true;
             _safeTop = HudStyle.SafeTop();
+            _safeBottom = HudStyle.SafeBottom();
 
             Canvas canvas = HudStyle.EnsureCanvas(gameObject);
             _root = HudBuilder.Stretch("HudRoot", canvas.transform);
@@ -338,6 +365,7 @@ namespace DeadlineZero.UI
             BuildPickupToast();
             BuildEvolutionToast();
             BuildTopRightButtons();
+            BuildActionButtons();
             BuildLowHealthPanel();
             BuildThreatPanel();
             BuildBossPanel();
@@ -429,8 +457,8 @@ namespace DeadlineZero.UI
                 "OnboardingLabel",
                 _onboardingPanel.transform,
                 HudStyle.IsFrench()
-                    ? "GLISSER POUR BOUGER  •  TIR AUTO  •  DOUBLE-TAP : DASH"
-                    : "DRAG TO MOVE  •  AUTO-FIRE  •  DOUBLE-TAP : DASH",
+                    ? "GLISSER POUR BOUGER  •  TIR AUTO  •  BOUTONS DASH / PULSE"
+                    : "DRAG TO MOVE  •  AUTO-FIRE  •  DASH / PULSE BUTTONS",
                 13,
                 new Color(0.78f, 0.93f, 0.98f, 1f),
                 TextAlignmentOptions.Center,
@@ -451,36 +479,36 @@ namespace DeadlineZero.UI
                 6,
                 out _vitalBorder,
                 false);
-            HudBuilder.PlaceTopLeft(_vitalPanel.rectTransform, 16f, _safeTop, 360f, 86f);
+            HudBuilder.PlaceTopLeft(_vitalPanel.rectTransform, 16f, _safeTop, 360f, 92f);
 
             _vitalLeftAccent = HudBuilder.Image("VitalLeftBorder", _vitalPanel.transform, new Color(0.12f, 0.52f, 0.72f, 0.62f), false);
-            HudBuilder.PlaceTopLeft(_vitalLeftAccent.rectTransform, 0f, 0f, 3f, 86f);
+            HudBuilder.PlaceTopLeft(_vitalLeftAccent.rectTransform, 0f, 0f, 3f, 92f);
 
             Transform v = _vitalPanel.transform;
             HudBuilder.LabelAt(
                 "CombatLinkLabel",
                 v,
                 DzLocale.T("SURVIVOR // COMBAT LINK"),
-                11,
-                new Color(0.28f, 0.78f, 0.96f, 1f),
+                13,
+                new Color(0.68f, 0.93f, 1f, 1f),
                 TextAlignmentOptions.Left,
                 new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
-                new Vector2(12f, -6f), new Vector2(250f, 14f));
+                new Vector2(12f, -3f), new Vector2(250f, 18f));
 
             HudBuilder.LabelAt(
                 "SignalLabel",
                 v,
                 DzLocale.T("ONLINE"),
-                10,
-                new Color(0.48f, 0.92f, 0.68f, 1f),
+                12,
+                new Color(0.70f, 1f, 0.82f, 1f),
                 TextAlignmentOptions.Right,
                 new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f),
-                new Vector2(-11f, -6f), new Vector2(90f, 14f));
+                new Vector2(-11f, -3f), new Vector2(90f, 18f));
 
             Image accent = HudBuilder.Image("VitalAccent", v, new Color(0.10f, 0.58f, 0.80f, 0.90f), false);
-            HudBuilder.PlaceTopLeft(accent.rectTransform, 12f, 23f, 74f, 2f);
+            HudBuilder.PlaceTopLeft(accent.rectTransform, 12f, 22f, 74f, 2f);
 
-            // HP bar (18px) with centred HP n / max label
+            // HP bar (20px) with a dark centre pill so white HP text stays readable on any fill.
             Image hpBorder;
             RectTransform hpRoot = HudBuilder.Bar(
                 "HealthBar",
@@ -494,18 +522,29 @@ namespace DeadlineZero.UI
                 0,
                 out _hpFill,
                 out hpBorder);
-            HudBuilder.PlaceTopLeft(hpRoot, 12f, 28f, 337f, 18f);
+            HudBuilder.PlaceTopLeft(hpRoot, 12f, 26f, 337f, 20f);
+
+            Image hpBacking = HudBuilder.Panel(
+                "HealthValueBacking",
+                hpRoot,
+                new Color(0f, 0.012f, 0.020f, 0.80f),
+                Color.clear,
+                0,
+                4,
+                out _,
+                false);
+            HudBuilder.PlaceCenter(hpBacking.rectTransform, 136f, 18f);
 
             _healthValueText = HudBuilder.LabelStretch(
                 "HealthValueLabel",
                 hpRoot,
                 "HP 100 / 100",
-                10,
+                14,
                 Color.white,
                 TextAlignmentOptions.Center,
                 false,
-                0.12f,
-                new Color(0f, 0f, 0f, 0.92f));
+                0.10f,
+                new Color(0f, 0f, 0f, 0.96f));
 
             // XP bar (12px)
             RectTransform xpRoot = HudBuilder.Bar(
@@ -532,11 +571,11 @@ namespace DeadlineZero.UI
                 "CombatStatus",
                 v,
                 "LV 1   KILLS 0",
-                15,
-                new Color(0.82f, 0.90f, 0.94f, 1f),
+                17,
+                new Color(0.94f, 0.98f, 1f, 1f),
                 TextAlignmentOptions.Left,
                 new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
-                new Vector2(12f, -62f), new Vector2(337f, 19f));
+                new Vector2(12f, -62f), new Vector2(337f, 22f));
         }
 
         private void BuildWaveBanner()
@@ -576,7 +615,7 @@ namespace DeadlineZero.UI
                 "WavePhaseLabel",
                 _wavePanel.transform,
                 "THREAT PHASE 01 // BREACH",
-                11,
+                12,
                 _wavePhaseBaseColor,
                 TextAlignmentOptions.Center,
                 new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
@@ -632,29 +671,34 @@ namespace DeadlineZero.UI
                 out border,
                 false);
             _evolutionRect = _evolutionPanel.rectTransform;
-            HudBuilder.PlaceTopCenter(_evolutionRect, 0f, 250f + _safeTop, 600f, 74f, true);
+            HudBuilder.PlaceTopCenter(_evolutionRect, 0f, 236f + _safeTop, 560f, 64f, true);
             _evolutionGroup = _evolutionPanel.gameObject.AddComponent<CanvasGroup>();
 
             _evolutionTitle = HudBuilder.LabelAt(
                 "EvolutionToastTitle",
                 _evolutionPanel.transform,
                 "EVOLUTION ONLINE",
-                19,
-                new Color(1.0f, 0.86f, 0.42f, 1f),
+                20,
+                new Color(1.0f, 0.90f, 0.52f, 1f),
                 TextAlignmentOptions.Center,
                 new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
-                new Vector2(16f, -8f), new Vector2(568f, 26f));
+                new Vector2(16f, -6f), new Vector2(528f, 26f),
+                false,
+                0.10f,
+                new Color(0f, 0f, 0f, 0.85f));
 
             _evolutionDetail = HudBuilder.LabelAt(
                 "EvolutionToastDetail",
                 _evolutionPanel.transform,
                 string.Empty,
-                12,
-                new Color(0.86f, 0.82f, 0.68f, 1f),
+                13,
+                new Color(0.95f, 0.92f, 0.80f, 1f),
                 TextAlignmentOptions.Center,
                 new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
-                new Vector2(16f, -36f), new Vector2(568f, 28f),
-                true);
+                new Vector2(16f, -33f), new Vector2(528f, 26f),
+                true,
+                0.10f,
+                new Color(0f, 0f, 0f, 0.80f));
             _evolutionPanel.gameObject.SetActive(false);
         }
 
@@ -681,48 +725,111 @@ namespace DeadlineZero.UI
                 out _pauseVisual);
             HudBuilder.PlaceTopRight(_pauseButton.GetComponent<RectTransform>(), 16f, _safeTop, 46f, 46f);
             _pauseButton.onClick.AddListener(delegate { PauseRequested?.Invoke(); });
+        }
+
+        private void BuildActionButtons()
+        {
+            // Thumb-reachable bottom-right action row: DASH (92x58) + PULSE (158x58), 8px gap.
+            RectTransform actionRow = HudBuilder.CreateRect(
+                "ActionButtons",
+                _root,
+                new Vector2(1f, 0f),
+                new Vector2(1f, 0f),
+                new Vector2(1f, 0f),
+                new Vector2(-16f, 24f + _safeBottom),
+                new Vector2(258f, 58f));
+
+            _dashButton = HudBuilder.Button(
+                "DashButton",
+                actionRow,
+                "⟫ DASH",
+                13,
+                new Color(0.012f, 0.030f, 0.040f, 0.94f),
+                new Color(0.36f, 0.62f, 0.74f, 0.78f),
+                new Color(0.030f, 0.080f, 0.105f, 0.98f),
+                new Color(0.46f, 0.84f, 0.96f, 0.96f),
+                new Color(0.030f, 0.080f, 0.105f, 0.98f),
+                new Color(0.46f, 0.84f, 0.96f, 0.96f),
+                new Color(0.86f, 0.96f, 1.0f, 1f),
+                new Color(0.96f, 1.0f, 1.0f, 1f),
+                new Color(0.72f, 0.90f, 0.98f, 1f),
+                1,
+                7,
+                out _dashLabel,
+                out _dashVisual);
+            HudBuilder.SetLayout(
+                _dashButton.GetComponent<RectTransform>(),
+                new Vector2(0f, 0f),
+                new Vector2(0f, 0f),
+                new Vector2(0f, 0f),
+                new Vector2(0f, 0f),
+                new Vector2(92f, 58f));
+            RectTransform dashLabelRect = _dashButton.transform.Find("Label") as RectTransform;
+            if (dashLabelRect != null)
+            {
+                HudBuilder.SetOffsets(dashLabelRect, new Vector2(6f, 3f), new Vector2(-6f, -10f));
+            }
+            _dashButton.onClick.AddListener(delegate { DashRequested?.Invoke(); });
+
+            _dashCooldownFill = BuildCooldownBar(_dashButton.transform, "DashCooldownBar", 8f, new Color(0.58f, 0.86f, 0.96f, 0.95f));
 
             _pulseButton = HudBuilder.Button(
                 "PulseButton",
-                _root,
+                actionRow,
                 "◈ PULSE // READY",
-                11,
-                new Color(0.012f, 0.040f, 0.056f, 0.94f),
-                new Color(0.24f, 0.86f, 1.0f, 0.78f),
+                13,
+                new Color(0.012f, 0.040f, 0.056f, 0.96f),
+                new Color(0.24f, 0.86f, 1.0f, 0.86f),
                 new Color(0.030f, 0.095f, 0.130f, 0.98f),
                 new Color(0.42f, 0.96f, 1.0f, 0.96f),
                 new Color(0.030f, 0.095f, 0.130f, 0.98f),
                 new Color(0.42f, 0.96f, 1.0f, 0.96f),
-                new Color(0.78f, 0.97f, 1.0f, 1f),
-                new Color(0.92f, 1.0f, 1.0f, 1f),
-                Color.white,
+                new Color(0.88f, 0.99f, 1.0f, 1f),
+                new Color(0.96f, 1.0f, 1.0f, 1f),
+                new Color(0.72f, 0.92f, 0.98f, 1f),
                 1,
                 7,
                 out _pulseLabel,
                 out _pulseVisual);
-            HudBuilder.PlaceTopRight(_pulseButton.GetComponent<RectTransform>(), 16f, _safeTop + 56f, 108f, 46f);
+            HudBuilder.SetLayout(
+                _pulseButton.GetComponent<RectTransform>(),
+                new Vector2(0f, 0f),
+                new Vector2(0f, 0f),
+                new Vector2(0f, 0f),
+                new Vector2(100f, 0f),
+                new Vector2(158f, 58f));
+            RectTransform pulseLabelRect = _pulseButton.transform.Find("Label") as RectTransform;
+            if (pulseLabelRect != null)
+            {
+                HudBuilder.SetOffsets(pulseLabelRect, new Vector2(8f, 3f), new Vector2(-8f, -10f));
+            }
             _pulseButton.onClick.AddListener(delegate { PulseRequested?.Invoke(); });
 
-            // 3px cooldown bar at (8, 40) inside the pulse button, filled horizontally.
-            RectTransform cooldownBar = HudBuilder.CreateRect(
-                "PulseCooldownBar",
-                _pulseButton.transform,
-                new Vector2(0f, 1f),
-                new Vector2(0f, 1f),
-                new Vector2(0f, 1f),
-                new Vector2(8f, -40f),
-                new Vector2(92f, 3f));
-            Image cooldownBg = HudBuilder.Image("Background", cooldownBar, new Color(0f, 0f, 0f, 0f), false);
-            cooldownBg.rectTransform.offsetMin = Vector2.zero;
-            cooldownBg.rectTransform.offsetMax = Vector2.zero;
-            _pulseCooldownFill = HudBuilder.Image("Fill", cooldownBar, new Color(0.55f, 0.94f, 1.0f, 0.95f), false);
-            _pulseCooldownFill.rectTransform.offsetMin = Vector2.zero;
-            _pulseCooldownFill.rectTransform.offsetMax = Vector2.zero;
-            _pulseCooldownFill.sprite = HudStyle.WhiteSprite();
-            _pulseCooldownFill.type = Image.Type.Filled;
-            _pulseCooldownFill.fillMethod = Image.FillMethod.Horizontal;
-            _pulseCooldownFill.fillOrigin = (int)Image.OriginHorizontal.Left;
-            _pulseCooldownFill.fillAmount = 1f;
+            _pulseCooldownFill = BuildCooldownBar(_pulseButton.transform, "PulseCooldownBar", 10f, new Color(0.62f, 0.97f, 1.0f, 0.95f));
+        }
+
+        private static Image BuildCooldownBar(Transform parent, string name, float sideMargin, Color fillColor)
+        {
+            RectTransform bar = HudBuilder.CreateRect(
+                name,
+                parent,
+                new Vector2(0f, 0f),
+                new Vector2(1f, 0f),
+                new Vector2(0.5f, 0f),
+                new Vector2(0f, 7f),
+                new Vector2(-sideMargin * 2f, 4f));
+            Image bg = HudBuilder.Image("Background", bar, new Color(0f, 0f, 0f, 0f), false);
+            bg.rectTransform.offsetMin = Vector2.zero;
+            bg.rectTransform.offsetMax = Vector2.zero;
+            Image fill = HudBuilder.Image("Fill", bar, fillColor, false);
+            fill.rectTransform.offsetMin = Vector2.zero;
+            fill.rectTransform.offsetMax = Vector2.zero;
+            fill.sprite = HudStyle.WhiteSprite();
+            fill.type = Image.Type.Filled;
+            fill.fillMethod = Image.FillMethod.Horizontal;
+            fill.fillOrigin = (int)Image.OriginHorizontal.Left;
+            fill.fillAmount = 1f;
+            return fill;
         }
 
         private void BuildLowHealthPanel()
@@ -962,14 +1069,14 @@ namespace DeadlineZero.UI
                 if (_pulseVisual != null)
                 {
                     _pulseVisual.SetFontColors(
-                        new Color(0.78f, 0.97f, 1.0f, 1f),
-                        new Color(0.92f, 1.0f, 1.0f, 1f),
-                        Color.white);
+                        new Color(0.88f, 0.99f, 1.0f, 1f),
+                        new Color(0.96f, 1.0f, 1.0f, 1f),
+                        new Color(0.72f, 0.92f, 0.98f, 1f));
                 }
                 if (_pulseCooldownFill != null)
                 {
                     _pulseCooldownFill.fillAmount = 1f;
-                    _pulseCooldownFill.color = new Color(0.55f, 0.94f, 1.0f, 0.95f);
+                    _pulseCooldownFill.color = new Color(0.62f, 0.97f, 1.0f, 1.0f);
                 }
             }
             else
@@ -981,7 +1088,7 @@ namespace DeadlineZero.UI
                 if (_pulseVisual != null)
                 {
                     _pulseVisual.SetFontColors(
-                        new Color(0.50f, 0.64f, 0.70f, 1f),
+                        new Color(0.62f, 0.74f, 0.80f, 1f),
                         new Color(0.92f, 1.0f, 1.0f, 1f),
                         Color.white);
                 }
@@ -989,6 +1096,49 @@ namespace DeadlineZero.UI
                 {
                     _pulseCooldownFill.fillAmount = Mathf.Clamp01(1f - cooldownLeft / PulseSkill.COOLDOWN);
                     _pulseCooldownFill.color = new Color(0.42f, 0.62f, 0.70f, 0.95f);
+                }
+            }
+        }
+
+        public void SetDashState(bool readyNow, float cooldownLeft, float cooldownTotal = PlayerController.DASH_COOLDOWN_SECONDS)
+        {
+            if (_dashLabel == null)
+            {
+                return;
+            }
+            if (readyNow)
+            {
+                _dashLabel.text = "⟫ " + DzLocale.T("DASH");
+                if (_dashVisual != null)
+                {
+                    _dashVisual.SetFontColors(
+                        new Color(0.86f, 0.96f, 1.0f, 1f),
+                        new Color(0.96f, 1.0f, 1.0f, 1f),
+                        new Color(0.72f, 0.90f, 0.98f, 1f));
+                }
+                if (_dashCooldownFill != null)
+                {
+                    _dashCooldownFill.fillAmount = 1f;
+                    _dashCooldownFill.color = new Color(0.58f, 0.86f, 0.96f, 1f);
+                }
+            }
+            else
+            {
+                _dashLabel.text = "⟫ " + string.Format(
+                    CultureInfo.InvariantCulture,
+                    "{0:0.0}s",
+                    Mathf.Max(cooldownLeft, 0f));
+                if (_dashVisual != null)
+                {
+                    _dashVisual.SetFontColors(
+                        new Color(0.56f, 0.68f, 0.74f, 1f),
+                        new Color(0.92f, 1.0f, 1.0f, 1f),
+                        Color.white);
+                }
+                if (_dashCooldownFill != null)
+                {
+                    _dashCooldownFill.fillAmount = Mathf.Clamp01(1f - cooldownLeft / Mathf.Max(cooldownTotal, 0.01f));
+                    _dashCooldownFill.color = new Color(0.40f, 0.58f, 0.66f, 0.95f);
                 }
             }
         }

@@ -1,4 +1,4 @@
-> **Release status:** the active Android runtime is the Godot 4.7.2 project under `godot/` (Google Play package `com.deadlinezero.game`). The libGDX modules and monetization notes below are historical/legacy and do not describe the Play AAB. See `godot/PLAY_RELEASE.md` and `docs/PLAY_RELEASE.md`.
+> **Release status:** the active target is the Unity 6 URP project under `unity/` for Android package `com.deadlinezero.game`. The verified Godot 4.7.2 project under `godot/` is retained as the parity reference until the Unity Android APK passes device validation. Unity CI is `.github/workflows/unity-android-build.yml` and needs a valid Unity ID in the `UNITY_EMAIL` / `UNITY_PASSWORD` repository secrets. The libGDX modules and monetization notes below are historical/legacy.
 
 # DEADLINE: ZERO
 

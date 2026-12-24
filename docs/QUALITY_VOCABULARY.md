@@ -342,3 +342,10 @@ Les bruits de tir varient en pitch (±3 %) et en voix (round-robin ≥ 3).
 - [x] Toast affixe/évolution compacté (560×64) avec titre/détail plus contrastés ; la ligne CONTROLS du camp mentionne le bouton DASH et reste dans le panneau FIELD INTEL.
 - [x] Robustesse ciblage : un ennemi libéré entre deux ticks ne peut plus être passé à `_pressure_target` (erreur de script éliminée sur la capture de pression).
 - Vérifié : 64/64 tests headless, `DASH_UI_PROBE_OK`, `DZ_FR_ACTION_UI_OK`, `GODOT_PRESSURE_FRAME_OK 720x1280`, `DZ_HOME_CAPTURE_OK 720x1280` ; captures revues (HUD haut, boutons bas, camp).
+
+## Passe parité Unity 6 (2026-12-24)
+- [x] `unity/` devient la cible active sur `main` ; `godot/` reste la référence vérifiée jusqu'à validation de l'APK Unity.
+- [x] Port C# du HUD mobile : rangée d'actions pouce en bas à droite (DASH 92×58 + PULSE 158×58, gap 8, marges bas safe-area, barres de recharge 4 px), bouton DASH relié à `PlayerController.RequestDash`, `SetDashState` et `DashRequested`.
+- [x] Santé : pastille sombre derrière `HP n / max` (136×18), barre 20 px, polices vitales 13/12/17, phase de manche 12, toast évolution compact 560×64.
+- [x] Textes contrôles Unity alignés sur Godot (`DASH button or double-tap`) et traduits dans `DzLocale.FR_CATALOG`.
+- Vérifié : compilation statique C# complète 0 erreur / 2 avertissements ; build Unity réel toujours bloqué par `Invalid Credential` (143.002) faute de compte Unity ID valide ; aucun APK Unity produit.

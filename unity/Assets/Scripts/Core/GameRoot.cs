@@ -255,6 +255,10 @@ namespace DeadlineZero
             _hud.SetWave(_spawn.WaveName());
             _hud.SetWavePhase(_spawn.WavePhaseText());
             _hud.SetPulseState(_player.Pulse.Ready, _player.Pulse.CooldownLeft);
+            _hud.SetDashState(
+                _player.DashReady,
+                _player.DashCooldown,
+                PlayerController.DASH_COOLDOWN_SECONDS * _player.DashCooldownMultiplier);
 
             if (!profile.TutorialSeen)
             {
@@ -296,6 +300,7 @@ namespace DeadlineZero
                 return;
             }
             _hud.PulseRequested += OnHudPulse;
+            _hud.DashRequested += OnHudDash;
             _hud.PauseRequested += OnHudPause;
             _hud.ResumeRequested += OnHudResume;
             _hud.RestartRequested += RestartRun;
@@ -364,6 +369,14 @@ namespace DeadlineZero
             if (_player != null && _session != null && !_session.GameOver && !_session.Paused)
             {
                 _player.TryTriggerPulse();
+            }
+        }
+
+        private void OnHudDash()
+        {
+            if (_player != null && _session != null && !_session.GameOver && !_session.Paused)
+            {
+                _player.RequestDash();
             }
         }
 
@@ -959,6 +972,10 @@ namespace DeadlineZero
             {
                 _hud.SetPulseState(_player.Pulse.Ready, _player.Pulse.CooldownLeft);
             }
+            _hud.SetDashState(
+                _player.DashReady,
+                _player.DashCooldown,
+                PlayerController.DASH_COOLDOWN_SECONDS * _player.DashCooldownMultiplier);
             if (_spawn != null)
             {
                 _hud.SetWave(_spawn.WaveName());

@@ -81,6 +81,36 @@ namespace DeadlineZero.UI
             return 16f + SafeTopPixels();
         }
 
+        /// <summary>Bottom safe-area inset expressed in 720x1280 design pixels.</summary>
+        public static float SafeBottomPixels()
+        {
+            try
+            {
+                float height = Screen.height;
+                if (height <= 0f)
+                {
+                    return 0f;
+                }
+                Rect safe = Screen.safeArea;
+                if (safe.height <= 0f)
+                {
+                    return 0f;
+                }
+                float bottomInsetPixels = Mathf.Max(0f, safe.yMin);
+                return bottomInsetPixels / height * DESIGN_HEIGHT;
+            }
+            catch (Exception)
+            {
+                return 0f;
+            }
+        }
+
+        /// <summary>Godot's <c>22.0 + _safe_bottom_px()</c> HUD bottom offset.</summary>
+        public static float SafeBottom()
+        {
+            return 22f + SafeBottomPixels();
+        }
+
         /// <summary>
         /// Finds the canvas in the host hierarchy or creates a 720x1280 Screen Space Overlay
         /// canvas (plus GraphicRaycaster and a legacy InputModule EventSystem) when absent.

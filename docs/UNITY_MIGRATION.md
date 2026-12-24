@@ -1,8 +1,10 @@
 # Deadline: Zero — Unity 6 migration
 
-Godot (`godot/`) remains the working reference implementation while the Unity 6
-URP project in `unity/` is migrated. Do not delete or modify `godot/` until the
-owner validates the Unity parity checklist.
+The Unity 6 URP project in `unity/` is now the active target and lives on
+`main`. Godot (`godot/`) is kept as the verified parity reference until the Unity
+Android APK passes device validation; do not treat Godot as the release target.
+The remaining hard blocker for an APK is a valid Unity ID account: GitHub
+Actions reaches Unity activation and returns `Invalid Credential` (`143.002`).
 
 ## Using Unity without a local Unity install (GitHub Actions + GameCI v6)
 
@@ -12,7 +14,7 @@ machine-bound `.ulf` file is needed for this ephemeral runner. Store only these
 two repository secrets (never paste them into chat, files or commits):
 
 - `UNITY_EMAIL` — the email used to sign in at `https://id.unity.com`.
-- `UNITY_PASSWORD` — that Unity account's password.
+- `UNITY_PASSWORD` — that Unity ID account's password (not the Google/Gmail password).
 
 Commands (from a machine where `gh auth status` is logged in):
 
@@ -35,7 +37,7 @@ licence; do not weaken the main account's security.
 Trigger and inspect the real Unity build:
 
 ```bash
-gh workflow run unity-android-build.yml --ref feat/unity-migration
+gh workflow run unity-android-build.yml --ref main
 gh run watch <RUN_ID>
 gh run download <RUN_ID> -R dbrckk/deadline-zero -n unity-android-debug-<HEAD_SHA> -D /tmp/dz-unity-ci
 bash tools/unity/verify_unity_ci.sh /tmp/dz-unity-ci/unity/build/Android/deadline-zero-unity-debug.apk /tmp/dz-unity-ci/unity/build/Android/unity-ci-report.txt
@@ -104,15 +106,20 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
   textures under `Assets/Resources/Art/Textures`, WAV under `Assets/Resources/Audio/Authored`.
 - **C# runtime static compile (verified offline, not a Unity Editor run)**: all runtime scripts
   (`Core`, `Data`, `Gameplay`, `Visuals`, `UI`, `Audio`, including `GameRoot`) compile with
-  0 errors against Unity 2021.3 module reference DLLs extracted from NuGet `UnityEngine.Modules`
-  plus compile-only TMP/URP stubs (`DzPostGradeFeature.cs` RenderGraph pass excluded from that
-  offline check). This catches type/syntax errors but does not replace a Unity Editor import.
-- **Unity Editor / Android build (not yet run locally)**: this environment has no Unity Editor,
-  no Android SDK/NDK for Unity and no Unity license. The GitHub Actions workflow
-  `.github/workflows/unity-android-build.yml` is ready (GameCI `unity-builder@v4`, Unity
-  6000.0.40f1, Android debug APK). A push attempt stopped at the deliberate guard:
-  `UNITY_LICENSE_SECRET_MISSING`. Add `UNITY_LICENSE` (or `UNITY_EMAIL` + `UNITY_PASSWORD`)
-  in repository secrets, then dispatch the workflow or run it locally with Unity installed.
+  0 errors against Unity module reference DLLs plus compile-only TMP/URP stubs; latest run after
+  the Unity HUD/controls parity pass is 0 errors / 2 warnings. `DzPostGradeFeature.cs` (RenderGraph)
+  is excluded from that offline check. This catches type/syntax errors but does not replace a
+  Unity Editor import.
+- **Unity HUD controls parity (ported, not yet rendered in Unity)**: bottom-right DASH (92×58) and
+  PULSE (158×58) thumb buttons with cooldown bars and safe-area margins, HP value dark pill,
+  larger vital/phase type, compact evolution toast, onboarding/field-intel control copy. Mirrors
+  the verified Godot pass `507a99ba`; runtime appearance still needs a Unity Editor/device run.
+- **GameCI v6 Android build (blocked on account, no APK yet)**: workflow uses
+  `game-ci/unity-builder@v6.0.1` with Unity `6000.0.40f1` and account activation (`UNITY_EMAIL` +
+  `UNITY_PASSWORD`, no `.ulf`). Runs `51475823889`, `51478173016` and `51479307434` reached
+  Unity activation and failed with `Invalid Credential` (`code 143.002`) before any APK was
+  produced. Add a valid Unity ID email/password (or a dedicated CI Unity account without 2FA)
+  to the repository secrets, then dispatch the workflow on `main`.
 - **What still needs a real Unity/Android pass**: URP 17 shader/feature compile, TMP Essentials
   import, FBX animation/orientation, actual rendering/audio on emulator/device, APK size and
   FPS/thermal validation. Do not treat the offline compile as parity approval.
