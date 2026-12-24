@@ -113,6 +113,9 @@ sprites/
   validate_ranged_attack_readability.py
 textures/
   generate_character_textures.py
+unity/
+  convert_assets_to_fbx.py
+  verify_unity_ci.sh
 build_final_sprite_frames.py
 import_pixellab_idle.py
 slice_sprite_sheet.py
@@ -6404,6 +6407,46 @@ arr = np.asarray(im, dtype=np.float32) / 255.0
 arr = np.clip(arr * np.array([0.90, 0.82, 0.78], dtype=np.float32), 0.0, 1.0)
 ⋮----
 files = sorted(p.name for p in OUT.glob("hero_*_*.png"))
+```
+
+## File: unity/convert_assets_to_fbx.py
+```python
+#!/usr/bin/env python3
+"""Convert Godot assets into a Unity-importable tree (FBX + PNG/JPG + WAV)."""
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "godot" / "assets"
+DST = ROOT / "unity" / "Assets"
+⋮----
+def convert_one(src: Path) -> Path
+⋮----
+rel = src.relative_to(SRC)
+out = DST / "Resources" / "Art" / "Converted" / rel.with_suffix(".fbx")
+⋮----
+def main() -> None
+⋮----
+models = sorted([p for p in SRC.rglob("*") if p.suffix.lower() in {".glb", ".gltf"}])
+tex = sorted([p for p in SRC.rglob("*") if p.suffix.lower() in {".png", ".jpg", ".jpeg"}])
+audio = sorted([p for p in SRC.rglob("*.wav")])
+⋮----
+dst = DST / "Resources" / "Art" / "Textures" / src.relative_to(SRC)
+⋮----
+dst = DST / "Resources" / "Audio" / "Authored" / src.name
+```
+
+## File: unity/verify_unity_ci.sh
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+APK="${1:-unity/build/Android/deadline-zero-unity-debug.apk}"
+REPORT="${2:-unity/build/Android/unity-ci-report.txt}"
+test -s "$APK" || { echo "MISSING_APK $APK"; exit 1; }
+test -s "$REPORT" || { echo "MISSING_REPORT $REPORT"; exit 1; }
+grep -q 'DZ_CI_REPORT_OK' "$REPORT"
+grep -q 'probes=5' "$REPORT"
+echo "DZ_APK_BYTES=$(stat -c%s "$APK")"
+echo "DZ_APK_SHA256=$(sha256sum "$APK" | awk '{print $1}')"
+echo "DZ_CI_ARTIFACT_OK"
 ```
 
 ## File: build_final_sprite_frames.py

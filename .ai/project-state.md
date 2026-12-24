@@ -57,30 +57,34 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-24T01:40:54Z
+Generated: 2026-12-24T17:19:04Z
 
 ### Git
 - Branch: `main`
-- Head: `507a99ba05d3`
-- Commit date: 2026-12-24T01:40:29Z
-- Commit: feat(ux): add thumb DASH/PULSE controls and mobile HUD readability
-- Tracked files: 1382
+- Head: `9617bf54c4e1`
+- Commit date: 2026-12-24T17:18:24Z
+- Commit: feat(unity): port mobile DASH/PULSE controls and make Unity the active target
+- Tracked files: 1638
 
 ### Recently changed files
+- `README.md`
 - `docs/QUALITY_VOCABULARY.md`
-- `godot/scripts/Home.gd`
-- `godot/scripts/Hud.gd`
-- `godot/scripts/Locale.gd`
-- `godot/scripts/Main.gd`
-- `godot/scripts/Player.gd`
+- `docs/UNITY_MIGRATION.md`
+- `unity/Assets/Scripts/Core/DzLocale.cs`
+- `unity/Assets/Scripts/Core/GameRoot.cs`
+- `unity/Assets/Scripts/UI/HomeScreenController.cs`
+- `unity/Assets/Scripts/UI/HudController.cs`
+- `unity/Assets/Scripts/UI/HudStyle.cs`
 - `play/store/phone-screenshots/01-first-playable.png`
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
 - `play/store/phone-screenshots/05-run-end.png`
-- `godot/scripts/PulseSkill.gd`
-- `.github/workflows/godot-android-first-playable.yml`
-- `play/store/feature-graphic.png`
+- `godot/scripts/Home.gd`
+- `godot/scripts/Hud.gd`
+- `godot/scripts/Locale.gd`
+- `godot/scripts/Main.gd`
+- `godot/scripts/Player.gd`
 
 ### Project signals
 - `build.gradle`

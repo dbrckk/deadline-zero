@@ -77,6 +77,7 @@ The content is organized as follows:
     shambler-publish-current.yml
     shambler-source-scout.yml
     ultimate-monsters-catalog.yml
+    unity-android-build.yml
     verify.yml
 .serena/
   project.yml
@@ -540,6 +541,9 @@ tools/
     validate_ranged_attack_readability.py
   textures/
     generate_character_textures.py
+  unity/
+    convert_assets_to_fbx.py
+    verify_unity_ci.sh
   build_final_sprite_frames.py
   import_pixellab_idle.py
   slice_sprite_sheet.py
@@ -548,6 +552,9 @@ tools/
   validate_final_sprite_layout.py
   validate_rex_reference.py
   verify_final_atlas.py
+unity/
+  Packages/
+    manifest.json
 .repo-standards.yml
 AGENTS.md
 build.gradle
@@ -5690,6 +5697,139 @@ jobs:
             build/ultimate-monsters-catalog.json
             build/ultimate-monsters-boss-shortlist.json
           retention-days: 14
+````
+
+## File: .github/workflows/unity-android-build.yml
+````yaml
+name: Unity Android Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, feat/unity-migration]
+    paths:
+      - 'unity/**'
+      - 'tools/unity/**'
+      - '.github/workflows/unity-android-build.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unity-android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify Unity account secrets are configured
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          missing=0
+          [ -n "$UNITY_EMAIL" ] || { echo "UNITY_EMAIL missing"; missing=1; }
+          [ -n "$UNITY_PASSWORD" ] || { echo "UNITY_PASSWORD missing"; missing=1; }
+          if [ "$missing" -ne 0 ]; then
+            echo "UNITY_CREDENTIALS_SECRET_MISSING: add UNITY_EMAIL and UNITY_PASSWORD repository secrets"
+            exit 1
+          fi
+
+      - name: Build Android debug APK (Unity 6 URP + probes)
+        uses: game-ci/unity-builder@v6.0.1
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 6000.0.40f1
+          projectPath: unity
+          targetPlatform: Android
+          androidExportType: androidPackage
+          buildMethod: DeadlineZero.EditorTools.DzAndroidBuild.BuildCi
+          allowDirtyBuild: true
+
+      - name: Verify APK, report and package metadata
+        run: |
+          set -euo pipefail
+          APK="unity/build/Android/deadline-zero-unity-debug.apk"
+          REPORT="unity/build/Android/unity-ci-report.txt"
+          test -s "$APK"
+          test -s "$REPORT"
+          grep -q 'DZ_CI_REPORT_OK' "$REPORT"
+          grep -q 'probes=5' "$REPORT"
+          cat "$REPORT"
+          ls -lh "$APK"
+          SHA="$(sha256sum "$APK" | awk '{print $1}')"
+          echo "APK_SHA256=$SHA"
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          AAPT="$(find "$SDK_ROOT/build-tools" -name aapt -type f 2>/dev/null | sort | tail -1 || true)"
+          if [ -n "$AAPT" ]; then
+            "$AAPT" dump badging "$APK" | tee unity/build/Android/badging.txt
+            grep -q "package: name='com.deadlinezero.game'" unity/build/Android/badging.txt
+            grep -q "sdkVersion:'26'" unity/build/Android/badging.txt
+          fi
+          printf '%s  %s\n' "$SHA" "deadline-zero-unity-debug.apk" \
+            > unity/build/Android/SHA256SUMS.txt
+
+      - name: Upload Unity APK artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unity-android-debug-${{ github.sha }}
+          path: |
+            unity/build/Android/deadline-zero-unity-debug.apk
+            unity/build/Android/unity-ci-report.txt
+            unity/build/Android/badging.txt
+            unity/build/Android/SHA256SUMS.txt
+          if-no-files-found: warn
+
+  unity-emulator-smoke:
+    needs: unity-android
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: unity-android-debug-${{ github.sha }}
+          path: apk
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Boot emulator and launch Unity APK
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            set -euo pipefail
+            APK="$(find apk -name '*.apk' | head -1)"
+            test -n "$APK"
+            adb install -r "$APK"
+            adb shell monkey -p com.deadlinezero.game -c android.intent.category.LAUNCHER 1
+            sleep 20
+            adb logcat -d > unity-logcat.txt
+            adb exec-out screencap -p > unity-home.png
+            if grep -E "FATAL EXCEPTION|UnityException|NullReferenceException|DllNotFoundException" unity-logcat.txt; then
+              echo "UNITY_EMULATOR_SMOKE_FAIL"
+              exit 1
+            fi
+            echo "UNITY_EMULATOR_SMOKE_OK"
+      - name: Upload emulator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-emulator-qa-${{ github.sha }}
+          path: |
+            unity-logcat.txt
+            unity-home.png
+          if-no-files-found: warn
 ````
 
 ## File: .github/workflows/verify.yml
@@ -46263,6 +46403,46 @@ arr = np.clip(arr * np.array([0.90, 0.82, 0.78], dtype=np.float32), 0.0, 1.0)
 files = sorted(p.name for p in OUT.glob("hero_*_*.png"))
 ````
 
+## File: tools/unity/convert_assets_to_fbx.py
+````python
+#!/usr/bin/env python3
+"""Convert Godot assets into a Unity-importable tree (FBX + PNG/JPG + WAV)."""
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "godot" / "assets"
+DST = ROOT / "unity" / "Assets"
+⋮----
+def convert_one(src: Path) -> Path
+⋮----
+rel = src.relative_to(SRC)
+out = DST / "Resources" / "Art" / "Converted" / rel.with_suffix(".fbx")
+⋮----
+def main() -> None
+⋮----
+models = sorted([p for p in SRC.rglob("*") if p.suffix.lower() in {".glb", ".gltf"}])
+tex = sorted([p for p in SRC.rglob("*") if p.suffix.lower() in {".png", ".jpg", ".jpeg"}])
+audio = sorted([p for p in SRC.rglob("*.wav")])
+⋮----
+dst = DST / "Resources" / "Art" / "Textures" / src.relative_to(SRC)
+⋮----
+dst = DST / "Resources" / "Audio" / "Authored" / src.name
+````
+
+## File: tools/unity/verify_unity_ci.sh
+````bash
+#!/usr/bin/env bash
+set -euo pipefail
+APK="${1:-unity/build/Android/deadline-zero-unity-debug.apk}"
+REPORT="${2:-unity/build/Android/unity-ci-report.txt}"
+test -s "$APK" || { echo "MISSING_APK $APK"; exit 1; }
+test -s "$REPORT" || { echo "MISSING_REPORT $REPORT"; exit 1; }
+grep -q 'DZ_CI_REPORT_OK' "$REPORT"
+grep -q 'probes=5' "$REPORT"
+echo "DZ_APK_BYTES=$(stat -c%s "$APK")"
+echo "DZ_APK_SHA256=$(sha256sum "$APK" | awk '{print $1}')"
+echo "DZ_CI_ARTIFACT_OK"
+````
+
 ## File: tools/build_final_sprite_frames.py
 ````python
 #!/usr/bin/env python3
@@ -46718,6 +46898,21 @@ extra = sorted(actual_indices - required_indices)
 expected_frames = sum(len(indices) for indices in expected.values())
 ````
 
+## File: unity/Packages/manifest.json
+````json
+{
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "17.0.4",
+    "com.unity.ugui": "2.0.0",
+    "com.unity.modules.androidjni": "1.0.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.ui": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0"
+  }
+}
+````
+
 ## File: .repo-standards.yml
 ````yaml
 source: dbrckk/repo-standards
@@ -47071,7 +47266,7 @@ gradle.projectsEvaluated {
 
 ## File: README.md
 ````markdown
-> **Release status:** the active Android runtime is the Godot 4.7.2 project under `godot/` (Google Play package `com.deadlinezero.game`). The libGDX modules and monetization notes below are historical/legacy and do not describe the Play AAB. See `godot/PLAY_RELEASE.md` and `docs/PLAY_RELEASE.md`.
+> **Release status:** the active target is the Unity 6 URP project under `unity/` for Android package `com.deadlinezero.game`. The verified Godot 4.7.2 project under `godot/` is retained as the parity reference until the Unity Android APK passes device validation. Unity CI is `.github/workflows/unity-android-build.yml` and needs a valid Unity ID in the `UNITY_EMAIL` / `UNITY_PASSWORD` repository secrets. The libGDX modules and monetization notes below are historical/legacy.
 
 # DEADLINE: ZERO
 
