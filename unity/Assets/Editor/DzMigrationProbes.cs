@@ -18,7 +18,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 9;
+        public const int ProbeCount = 10;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -376,6 +376,78 @@ namespace DeadlineZero.EditorTools
             }
         }
 
+        static Transform FindDeep(Transform root, string name)
+        {
+            Transform[] all = root.GetComponentsInChildren<Transform>(true);
+            for (int i = 0; i < all.Length; i++)
+            {
+                if (all[i].name == name)
+                {
+                    return all[i];
+                }
+            }
+            return null;
+        }
+
+        public static void PickupVisualProbe()
+        {
+            GameObject orbGo = null;
+            GameObject kitGo = null;
+            try
+            {
+                orbGo = new GameObject("DZProbeXpOrb");
+                XpOrb orb = orbGo.AddComponent<XpOrb>();
+                orb.Launch(1, null, Vector3.zero);
+                Transform core = FindDeep(orbGo.transform, "XpOrbVisual");
+                Transform halo = FindDeep(orbGo.transform, "XpOrbHalo");
+                if (core == null || halo == null)
+                {
+                    Fail("xp_orb_parts core=" + (core != null) + " halo=" + (halo != null));
+                    return;
+                }
+                float coreScale = core.localScale.x;
+                float haloY = halo.localScale.y;
+                if (coreScale > 0.40f || coreScale < 0.15f || haloY > 0.05f)
+                {
+                    Fail($"xp_orb_scale core={F(coreScale, "0.000")} halo_y={F(haloY, "0.000")}");
+                    return;
+                }
+
+                kitGo = new GameObject("DZProbeMedKit");
+                MedKitDrop kit = kitGo.AddComponent<MedKitDrop>();
+                kit.Setup(null, 15, Vector3.zero);
+                kit.Tick(0.30f);
+                Transform kitHalo = FindDeep(kitGo.transform, "MedKitHalo");
+                if (kitHalo == null)
+                {
+                    Fail("medkit_halo=0");
+                    return;
+                }
+                float kitHaloY = kitHalo.localScale.y;
+                if (kitHaloY > 0.05f)
+                {
+                    Fail($"medkit_halo_y={F(kitHaloY, "0.000")}");
+                    return;
+                }
+                Pass($"xp_orb_core={F(coreScale, "0.000")} xp_orb_halo_y={F(haloY, "0.000")} medkit_halo_y={F(kitHaloY, "0.000")}");
+            }
+            catch (Exception ex)
+            {
+                Fail("pickup_visual_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+            finally
+            {
+                if (orbGo != null)
+                {
+                    UnityEngine.Object.DestroyImmediate(orbGo);
+                }
+                if (kitGo != null)
+                {
+                    UnityEngine.Object.DestroyImmediate(kitGo);
+                }
+            }
+        }
+
         /// <summary>Runs every migration acceptance probe in CI order.</summary>
         public static void RunAll()
         {
@@ -388,6 +460,7 @@ namespace DeadlineZero.EditorTools
             EndlessRewardProbe();
             LocalizationProbe();
             TmpFontProbe();
+            PickupVisualProbe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }
