@@ -58,36 +58,29 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-24T18:01:25Z
+Generated: 2026-12-26T21:25:57Z
 
 ### Git
 - Branch: `main`
-- Head: `4c051d669d5e`
-- Commit date: 2026-12-24T18:00:59Z
-- Commit: docs(parity): add Zombie Waves scorecard and Android QA protocol
+- Head: `cda23535b4a0`
+- Commit date: 2026-12-26T22:25:24+01:00
+- Commit: docs: refresh README and record Unity correctness pass
 - Tracked files: 1647
 
 ### Recently changed files
-- `docs/ANDROID_QA_UNITY.md`
-- `docs/QUALITY_VOCABULARY.md`
-- `docs/UNITY_MIGRATION.md`
-- `docs/ZOMBIE_WAVES_PARITY_SCORECARD.md`
-- `unity/Assets/Scripts/Core/DzLocale.cs`
-- `unity/Assets/Scripts/Core/DzSaveProfile.cs`
-- `unity/Assets/Scripts/Core/GameRoot.cs`
-- `unity/Assets/Scripts/Data/DzDataTypes.cs`
-- `unity/Assets/Scripts/Data/MetaProgression.cs`
-- `unity/Assets/Scripts/Data/StageCatalog.cs`
-- `unity/Assets/Scripts/Gameplay/SpawnDirector.cs`
-- `unity/Assets/Scripts/UI/HomeScreenController.cs`
-- `unity/Assets/Scripts/UI/HomeTabsController.cs`
-- `unity/Assets/Scripts/UI/HudController.cs`
-- `unity/Assets/Scripts/UI/RunEndController.cs`
-- `unity/Assets/Scripts/Visuals/DzPerfProbe.cs`
-- `.github/workflows/unity-android-selfhosted.yml`
-- `tools/unity/build_local.sh`
-- `unity/Assets/Scripts/Visuals/DzImpactFx.cs`
 - `README.md`
+- `docs/UNITY_MIGRATION.md`
+- `.github/workflows/unity-android-build.yml`
+- `docs/ANDROID_QA_UNITY.md`
+- `tools/unity/verify_unity_ci.sh`
+- `unity/Assets/Editor/DzAndroidBuild.cs`
+- `unity/Assets/Editor/DzMigrationProbes.cs`
+- `unity/Assets/Scripts/Data/MetaProgression.cs`
+- `unity/Assets/Scripts/Core/DzLocale.cs`
+- `unity/Assets/Scripts/Core/GameRoot.cs`
+- `unity/Assets/Scripts/Gameplay/SpawnDirector.cs`
+- `unity/Assets/Scripts/Gameplay/UpgradeRuntime.cs`
+- `unity/Assets/Scripts/UI/HudController.cs`
 
 ### Project signals
 - `build.gradle`

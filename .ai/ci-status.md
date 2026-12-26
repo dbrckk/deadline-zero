@@ -1,18 +1,14 @@
 # CI status
 
-Summary: 2 success / 3 failure / 3 active
+Summary: 0 success / 0 failure / 3 active
 
-- Unity Android Build: in_progress / pending (4c051d66)
-- Responsive UI QA: in_progress / pending (4c051d66)
-- Verify: in_progress / pending (4c051d66)
-- Verify: completed / success (d234082c)
-- Responsive UI QA: completed / success (d234082c)
-- Unity Android Build: completed / failure (d234082c)
-- Unity Android Build: completed / failure (0a1c2e38)
-- Unity Android Build: completed / failure (9617bf54)
-
-## Latest failed run structure
-- Job: unity-android
-  - Failed step: Build Android debug APK (Unity 6 URP + probes)
+- Responsive UI QA: in_progress / pending (cda23535)
+- Verify: in_progress / pending (cda23535)
+- Verify: completed / cancelled (cd594871)
+- Responsive UI QA: completed / cancelled (cd594871)
+- Unity Android Build: in_progress / pending (cd594871)
+- Unity Android Build: completed / cancelled (eb9f1d3a)
+- Verify: completed / cancelled (eb9f1d3a)
+- Responsive UI QA: completed / cancelled (eb9f1d3a)
 
 > Generated summary only; inspect GitHub Actions for full logs when needed.

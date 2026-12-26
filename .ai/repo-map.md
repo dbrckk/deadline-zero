@@ -5760,7 +5760,7 @@ jobs:
           test -s "$APK"
           test -s "$REPORT"
           grep -q 'DZ_CI_REPORT_OK' "$REPORT"
-          grep -q 'probes=5' "$REPORT"
+          grep -q 'probes=8' "$REPORT"
           cat "$REPORT"
           ls -lh "$APK"
           SHA="$(sha256sum "$APK" | awk '{print $1}')"
@@ -46555,7 +46555,7 @@ REPORT="${2:-unity/build/Android/unity-ci-report.txt}"
 test -s "$APK" || { echo "MISSING_APK $APK"; exit 1; }
 test -s "$REPORT" || { echo "MISSING_REPORT $REPORT"; exit 1; }
 grep -q 'DZ_CI_REPORT_OK' "$REPORT"
-grep -q 'probes=5' "$REPORT"
+grep -q 'probes=8' "$REPORT"
 echo "DZ_APK_BYTES=$(stat -c%s "$APK")"
 echo "DZ_APK_SHA256=$(sha256sum "$APK" | awk '{print $1}')"
 echo "DZ_CI_ARTIFACT_OK"
@@ -47384,37 +47384,33 @@ gradle.projectsEvaluated {
 
 ## File: README.md
 ````markdown
-> **Release status:** the active target is the Unity 6 URP project under `unity/` for Android package `com.deadlinezero.game`. The verified Godot 4.7.2 project under `godot/` is retained as the parity reference until the Unity Android APK passes device validation. Unity CI is `.github/workflows/unity-android-build.yml` and needs a valid Unity ID in the `UNITY_EMAIL` / `UNITY_PASSWORD` repository secrets. The libGDX modules and monetization notes below are historical/legacy.
-
 # DEADLINE: ZERO
 
-Production-oriented Android action-survival roguelite built with libGDX.
+Portrait Android action-survival roguelite. The active target is the **Unity 6
+URP** project under `unity/` (Unity `6000.0.40f1`, package
+`com.deadlinezero.game`). The Godot 4.7.2 build under `godot/` is kept as the
+verified parity reference until the Unity Android APK passes device validation.
+The libGDX modules (`core/`, `android/`, `desktop/`) are historical/legacy.
 
-## Current milestone
+## Layout
 
-v0.2 combat-engine foundation is underway: data-driven weapons, spatial hashing, modular projectile effects, Android monetization services, and a playable vertical slice.
+- `unity/` — active Unity 6 URP project: scripts, shaders, converted FBX/textures, authored audio
+- `godot/` — parity reference build
+- `core/`, `android/`, `desktop/` — legacy libGDX modules
+- `docs/` — roadmap, parity scorecard, Android QA protocol, migration notes
+- `tools/` — asset conversion, Unity build/verification scripts
 
-## Modules
+## Build
 
-- `core` — gameplay, rendering, progression, combat simulation
-- `android` — Android launcher, rewarded ads, Google Play Billing
-- `desktop` — fast desktop iteration launcher
+- Unity Android CI: `.github/workflows/unity-android-build.yml` (needs a valid
+  Unity ID in the `UNITY_EMAIL` / `UNITY_PASSWORD` repository secrets; see
+  `docs/UNITY_MIGRATION.md`).
+- Local build: `tools/unity/build_local.sh` (see `docs/UNITY_MIGRATION.md`).
+- Editor probes: `DeadlineZero.EditorTools.DzMigrationProbes.RunAll` (`DZ_PROBES_ALL_OK count=8`).
 
-## Build targets
+## Status
 
-Android Studio / Gradle. Desktop launcher is included for rapid gameplay iteration.
-
-## Development principles
-
-- fixed-step gameplay simulation
-- allocation-conscious hot paths
-- pooled projectiles and transient FX
-- data-driven weapon definitions
-- scalable collision broad phase
-- rewarded-first monetization
-- platform services isolated from gameplay
-
-See `docs/ROADMAP.md` for the production roadmap.
+See `PROJECT_STATUS.txt`, `docs/ROADMAP.md` and `docs/ZOMBIE_WAVES_PARITY_SCORECARD.md`.
 ````
 
 ## File: settings.gradle
