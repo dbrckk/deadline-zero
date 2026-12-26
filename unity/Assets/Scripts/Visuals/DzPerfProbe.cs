@@ -4,23 +4,35 @@ using UnityEngine;
 
 namespace DeadlineZero.Visuals
 {
-    /// <summary>Logs p95 frame time every 10 seconds in development builds for Android QA.</summary>
+    /// <summary>Logs per-frame avg/p95 frame time every 10 seconds in development builds for Android QA.</summary>
     public sealed class DzPerfProbe : MonoBehaviour
     {
+        private const float WARMUP_SECONDS = 1f;
+        private const float WINDOW_SECONDS = 10f;
+        private const int MAX_SAMPLES = 4096;
+
         private readonly List<float> _samples = new List<float>(1024);
-        private float _accum;
         private float _window;
+        private bool _warmed;
 
         private void Update()
         {
-            _accum += Time.unscaledDeltaTime;
-            _window += Time.unscaledDeltaTime;
-            if (_accum >= 0.5f)
+            float dt = Time.unscaledDeltaTime;
+            _window += dt;
+            if (!_warmed)
             {
-                _samples.Add(_accum * 1000f);
-                _accum = 0f;
+                if (_window < WARMUP_SECONDS)
+                {
+                    return;
+                }
+                _warmed = true;
+                _window = 0f;
             }
-            if (_window < 10f)
+            if (_samples.Count < MAX_SAMPLES)
+            {
+                _samples.Add(dt * 1000f);
+            }
+            if (_window < WINDOW_SECONDS)
             {
                 return;
             }
@@ -30,7 +42,10 @@ namespace DeadlineZero.Visuals
                 int index = Mathf.Clamp(Mathf.CeilToInt(_samples.Count * 0.95f) - 1, 0, _samples.Count - 1);
                 float p95 = _samples[index];
                 float avg = 0f;
-                for (int i = 0; i < _samples.Count; i++) avg += _samples[i];
+                for (int i = 0; i < _samples.Count; i++)
+                {
+                    avg += _samples[i];
+                }
                 avg /= _samples.Count;
                 Debug.Log(string.Format(
                     CultureInfo.InvariantCulture,
