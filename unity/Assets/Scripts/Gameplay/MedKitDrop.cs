@@ -26,6 +26,8 @@ namespace DeadlineZero.Gameplay
         public const float APPEAR_MIN_SCALE = 0.55f;
         public const float PULL_MIN_DISTANCE = 0.05f;
 
+        private static readonly Vector3 HaloBaseScale = new Vector3(0.82f, 0.014f, 0.82f);
+
         private Transform _visualRoot;
         private Transform _haloVisual;
 
@@ -78,7 +80,7 @@ namespace DeadlineZero.Gameplay
             if (_haloVisual != null)
             {
                 float pulse = HALO_PULSE_BASE + (0.5f + 0.5f * Mathf.Sin(Age * HALO_PULSE_SPEED)) * HALO_PULSE_RANGE;
-                _haloVisual.localScale = Vector3.one * pulse * (APPEAR_MIN_SCALE + (1f - APPEAR_MIN_SCALE) * appear);
+                _haloVisual.localScale = HaloBaseScale * (pulse * (APPEAR_MIN_SCALE + (1f - APPEAR_MIN_SCALE) * appear));
             }
             if (Age >= Lifetime)
             {

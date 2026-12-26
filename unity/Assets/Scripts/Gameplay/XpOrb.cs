@@ -36,6 +36,10 @@ namespace DeadlineZero.Gameplay
         public const float ORB_RADIUS = 0.12f;
         public const float HALO_BASE_SCALE = 0.82f;
 
+        private static readonly Vector3 OrbBaseScale =
+            new Vector3(ORB_RADIUS * 2f, ORB_RADIUS * 2f, ORB_RADIUS * 2f);
+        private static readonly Vector3 HaloBaseScale = new Vector3(0.41f, 0.012f, 0.41f);
+
         private GameObject _visualRoot;
         private Transform _orbVisual;
         private Transform _haloVisual;
@@ -95,11 +99,11 @@ namespace DeadlineZero.Gameplay
             ApplyTierMaterials();
             if (_orbVisual != null)
             {
-                _orbVisual.localScale = Vector3.one * (IDLE_PULSE_BASE + IDLE_PULSE_RANGE * 0.5f) * VisualTierScale;
+                _orbVisual.localScale = OrbBaseScale * ((IDLE_PULSE_BASE + IDLE_PULSE_RANGE * 0.5f) * VisualTierScale);
             }
             if (_haloVisual != null)
             {
-                _haloVisual.localScale = Vector3.one * HALO_BASE_SCALE * VisualTierScale;
+                _haloVisual.localScale = HaloBaseScale * (HALO_BASE_SCALE * VisualTierScale);
             }
         }
 
@@ -138,7 +142,7 @@ namespace DeadlineZero.Gameplay
             float idlePulse = IDLE_PULSE_BASE + (0.5f + 0.5f * Mathf.Sin(Age * IDLE_PULSE_SPEED)) * IDLE_PULSE_RANGE;
             if (_orbVisual != null)
             {
-                _orbVisual.localScale = Vector3.one * idlePulse * VisualTierScale;
+                _orbVisual.localScale = OrbBaseScale * (idlePulse * VisualTierScale);
             }
             if (Target == null)
             {
@@ -154,7 +158,7 @@ namespace DeadlineZero.Gameplay
             {
                 float haloPulse = HALO_PULSE_BASE + (0.5f + 0.5f * Mathf.Sin(Age * HALO_PULSE_SPEED)) * HALO_PULSE_RANGE;
                 float magnetBoost = magnetized ? MAGNET_BOOST : 1f;
-                _haloVisual.localScale = Vector3.one * haloPulse * magnetBoost * VisualTierScale;
+                _haloVisual.localScale = HaloBaseScale * (haloPulse * magnetBoost * VisualTierScale);
             }
             if (magnetized)
             {
