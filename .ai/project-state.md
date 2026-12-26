@@ -58,16 +58,17 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-26T22:24:11Z
+Generated: 2026-12-26T22:25:50Z
 
 ### Git
 - Branch: `main`
-- Head: `64fdf9b54162`
-- Commit date: 2026-12-26T23:23:43+01:00
-- Commit: fix(unity): enable Animation and ParticleSystem built-in modules in manifest
-- Tracked files: 1647
+- Head: `336a62e89b8a`
+- Commit date: 2026-12-26T23:25:27+01:00
+- Commit: fix(unity): import DeadlineZero.Visuals in DzPostGradeFeatureSetup
+- Tracked files: 1648
 
 ### Recently changed files
+- `unity/Assets/Editor/DzPostGradeFeatureSetup.cs`
 - `.gitignore`
 - `unity/Packages/manifest.json`
 - `.github/workflows/unity-android-build.yml`
@@ -77,7 +78,6 @@ Generated: 2026-12-26T22:24:11Z
 - `tools/unity/verify_unity_ci.sh`
 - `unity/Assets/Editor/DzAndroidBuild.cs`
 - `unity/Assets/Editor/DzMigrationProbes.cs`
-- `unity/Assets/Scripts/Data/MetaProgression.cs`
 
 ### Project signals
 - `build.gradle`
