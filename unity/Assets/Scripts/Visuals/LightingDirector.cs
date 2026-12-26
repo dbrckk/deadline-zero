@@ -42,7 +42,7 @@ namespace DeadlineZero.Visuals
         public float ElapsedOverride = -1f;
 
         private readonly List<LandmarkGlowEntry> _landmarkGlows = new List<LandmarkGlowEntry>();
-        private readonly MaterialPropertyBlock _glowBlock = new MaterialPropertyBlock();
+        private MaterialPropertyBlock _glowBlock;
         private static readonly Dictionary<string, Material> SkyCache = new Dictionary<string, Material>();
         private bool _qualityReduced;
         private float _clock;
@@ -50,6 +50,7 @@ namespace DeadlineZero.Visuals
         private void Awake()
         {
             BossPhase = 1;
+            _glowBlock = new MaterialPropertyBlock();
         }
 
         /// <summary>Builds the full light rig for a stage theme (LightingDirector.build).</summary>
@@ -383,6 +384,10 @@ namespace DeadlineZero.Visuals
                         rim.color = i == 0 ? Theme.RimLeft : Theme.RimRight;
                     }
                 }
+            }
+            if (_glowBlock == null)
+            {
+                _glowBlock = new MaterialPropertyBlock();
             }
             for (int i = 0; i < _landmarkGlows.Count; i++)
             {

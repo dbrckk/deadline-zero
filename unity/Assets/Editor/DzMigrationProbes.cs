@@ -18,7 +18,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 11;
+        public const int ProbeCount = 13;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -484,6 +484,116 @@ namespace DeadlineZero.EditorTools
             }
         }
 
+        public static void HomeDioramaProbe()
+        {
+            GameObject go = new GameObject("DZProbeHomeDiorama");
+            try
+            {
+                HomeDiorama diorama = go.AddComponent<HomeDiorama>();
+                diorama.EnsureInitialized();
+                SaveProfileData profile = DzSaveProfile.LoadProfile();
+                StageDef stage = StageCatalog.Stage(StageCatalog.FirstId());
+                diorama.Refresh(profile, stage);
+                if (diorama.Actor == null)
+                {
+                    Fail("diorama_actor=0 signature=" + diorama.ActorSignature);
+                    return;
+                }
+                Renderer[] renderers = diorama.Actor.GetComponentsInChildren<Renderer>(true);
+                if (renderers.Length == 0)
+                {
+                    Fail("diorama_renderers=0 actor=" + diorama.Actor.name);
+                    return;
+                }
+                Bounds bounds = renderers[0].bounds;
+                for (int i = 1; i < renderers.Length; i++)
+                {
+                    bounds.Encapsulate(renderers[i].bounds);
+                }
+                if (bounds.size.y < 0.8f || bounds.size.y > 2.8f)
+                {
+                    Fail($"diorama_bounds h={F(bounds.size.y, "0.00")} w={F(bounds.size.x, "0.00")} actor={diorama.Actor.name}");
+                    return;
+                }
+                Plane[] planes = GeometryUtility.CalculateFrustumPlanes(diorama.DioramaCamera);
+                if (!GeometryUtility.TestPlanesAABB(planes, bounds))
+                {
+                    Fail($"diorama_outside_frustum center={bounds.center} size={bounds.size}");
+                    return;
+                }
+                Pass($"diorama_actor={diorama.Actor.name} renderers={renderers.Length} h={F(bounds.size.y, "0.00")} w={F(bounds.size.x, "0.00")}");
+            }
+            catch (Exception ex)
+            {
+                Fail("diorama_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
+        public static void LightingProbe()
+        {
+            GameObject go = new GameObject("DZProbeLighting");
+            GameObject glowGo = null;
+            try
+            {
+                LightingDirector director = go.AddComponent<LightingDirector>();
+                director.AutoTick = false;
+                director.Build(VisualTheme.Theme(VisualTheme.StageIds[0]));
+                if (director.KeyLight == null || director.FillLight == null || director.RimLights.Count != 2)
+                {
+                    Fail("lighting_rig key=" + (director.KeyLight != null) + " fill=" + (director.FillLight != null)
+                         + " rims=" + director.RimLights.Count);
+                    return;
+                }
+
+                glowGo = new GameObject("DZProbeGlow");
+                glowGo.transform.SetParent(go.transform, false);
+                MeshRenderer glowRenderer = glowGo.AddComponent<MeshRenderer>();
+                Shader litShader = Shader.Find("Universal Render Pipeline/Lit");
+                if (litShader == null)
+                {
+                    Fail("lighting_shader=0");
+                    return;
+                }
+                Material glow = new Material(litShader);
+                glow.name = "DZ_Glow_Probe";
+                if (glow.HasProperty("_BaseColor"))
+                {
+                    glow.SetColor("_BaseColor", new Color(0.2f, 0.8f, 1f, 1f));
+                }
+                glow.EnableKeyword("_EMISSION");
+                glowRenderer.sharedMaterial = glow;
+                director.RegisterLandmarkGlows(new[] { glowRenderer });
+                director.Tick(1.0f, 0.5f, false, 0f);
+
+                MaterialPropertyBlock block = new MaterialPropertyBlock();
+                glowRenderer.GetPropertyBlock(block);
+                Color applied = block.GetColor("_EmissionColor");
+                if (applied.maxColorComponent <= 0f)
+                {
+                    Fail("lighting_glow_block=0");
+                    return;
+                }
+                Pass("lighting key=" + F(director.KeyLight.intensity, "0.00") + " rims=" + director.RimLights.Count
+                     + " glow_emission=" + F(applied.maxColorComponent, "0.00"));
+            }
+            catch (Exception ex)
+            {
+                Fail("lighting_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+            finally
+            {
+                if (glowGo != null)
+                {
+                    UnityEngine.Object.DestroyImmediate(glowGo);
+                }
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
         /// <summary>Runs every migration acceptance probe in CI order.</summary>
         public static void RunAll()
         {
@@ -498,6 +608,8 @@ namespace DeadlineZero.EditorTools
             TmpFontProbe();
             PickupVisualProbe();
             AnimationSamplerProbe();
+            HomeDioramaProbe();
+            LightingProbe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }

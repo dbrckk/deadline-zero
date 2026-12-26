@@ -115,6 +115,7 @@ namespace DeadlineZero.Visuals
             moteObject.transform.localPosition = new Vector3(0f, MoteHeight, 0f);
             moteObject.transform.localRotation = Quaternion.identity;
             Particles = moteObject.AddComponent<ParticleSystem>();
+            Particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             ParticleSystemRenderer psr = moteObject.GetComponent<ParticleSystemRenderer>();
             psr.sharedMaterial = MoteMaterial();
             psr.shadowCastingMode = ShadowCastingMode.Off;
