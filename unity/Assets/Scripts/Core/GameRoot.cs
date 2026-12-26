@@ -222,7 +222,8 @@ namespace DeadlineZero
                 _cameraRig.SetCameraShakeEnabled(_settings.CameraShakeEnabled);
             }
 
-            _upgrades = new UpgradeRuntime(_player, new System.Random(1337 + RunSession.ThreatLevel));
+            int runSeed = NextRunSeed();
+            _upgrades = new UpgradeRuntime(_player, new System.Random(runSeed));
             _session = new RunSession(_player, _upgrades, stage);
             _session.PauseDrivesTimeScale = true;
 
@@ -235,7 +236,7 @@ namespace DeadlineZero
             _spawn.HasFieldCache = delegate { return _pickups != null && _pickups.HasActiveFieldCache; };
 
             _pickups = _runRoot.AddComponent<PickupManager>();
-            _pickups.Initialize(_player, _session, new System.Random(4242 + RunSession.ThreatLevel));
+            _pickups.Initialize(_player, _session, new System.Random(unchecked(runSeed ^ 0x2f6e2b1)));
 
             _hud = HudController.Create(_runRoot.transform);
             WireHud();
@@ -277,6 +278,14 @@ namespace DeadlineZero
                 audio.ApplySettings(_settings);
                 audio.StartRun(stage.Id);
             }
+        }
+
+        /// <summary>Fresh per-run seed so upgrade drafts and pickups vary between runs.</summary>
+        private static int NextRunSeed()
+        {
+            int time = unchecked((int)DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+            int ticks = unchecked((int)DateTime.UtcNow.Ticks);
+            return (1337 + RunSession.ThreatLevel) ^ (time * 397) ^ ticks;
         }
 
         private void CreateCamera(StageDef stage)
