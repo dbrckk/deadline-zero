@@ -47,10 +47,6 @@ namespace DeadlineZero.UI
 
         private Coroutine _entryRoutine;
         private int _rerollsAvailable;
-        private bool _pausedByMe;
-        private float _previousTimeScale = 1f;
-
-        public bool PauseTimeOnShow = true;
 
         public bool IsVisible
         {
@@ -94,11 +90,6 @@ namespace DeadlineZero.UI
 
         private void OnDestroy()
         {
-            if (_pausedByMe)
-            {
-                Time.timeScale = _previousTimeScale;
-                _pausedByMe = false;
-            }
             if (_root != null)
             {
                 if (Application.isPlaying)
@@ -314,15 +305,6 @@ namespace DeadlineZero.UI
                 _group.alpha = 1f;
                 _group.interactable = true;
                 _group.blocksRaycasts = true;
-            }
-            if (PauseTimeOnShow)
-            {
-                if (!_pausedByMe)
-                {
-                    _previousTimeScale = Time.timeScale;
-                    _pausedByMe = true;
-                }
-                Time.timeScale = 0f;
             }
             PlayEntryAnimation();
         }
@@ -668,16 +650,6 @@ namespace DeadlineZero.UI
                 {
                     _cardGroups[i].alpha = 1f;
                 }
-            }
-            RestoreTimeScale();
-        }
-
-        private void RestoreTimeScale()
-        {
-            if (_pausedByMe)
-            {
-                Time.timeScale = _previousTimeScale;
-                _pausedByMe = false;
             }
         }
 
