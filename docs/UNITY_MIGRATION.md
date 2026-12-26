@@ -37,6 +37,16 @@ GameCI activation cannot answer it (run error `Invalid Credential` / `143.002`).
 Use a dedicated CI Unity account with email/password and no 2FA, or a Pro/floating
 licence; do not weaken the main account's security.
 
+Diagnostics for `Invalid Credential` (`143.002`): the workflow's secret-check step logs
+`UNITY_EMAIL_FORMAT_OK` and `UNITY_CREDENTIALS_PRESENT email_len=.. password_len=..` without
+ever printing the values — a trailing newline/space in a pasted secret is the most common
+cause. Reset a secret with `gh secret set UNITY_EMAIL -R dbrckk/deadline-zero` (and
+`UNITY_PASSWORD`), pasting the value at the prompt. GameCI CLI notes that Unity removed
+offline `.alf` → `.ulf` manual activation for Personal seats (`license.unity3d.com/manual`
+only serves Enterprise/Industry now), so a free Personal seat must authenticate with a
+Unity ID email + password (not a Google/Facebook/Apple social login, no 2FA); a `.ulf`
+produced by a signed-in Unity Hub (`UNITY_LICENSE` secret) is the alternative path.
+
 Trigger and inspect the real Unity build:
 
 ```bash
