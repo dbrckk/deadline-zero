@@ -43,6 +43,7 @@ namespace DeadlineZero
         private SaveProfileData _pendingProfile;
         private bool _bossShown;
         private int _lastKills = -1;
+        private float _waveSyncClock;
         private float _settingsSaveClock;
         private bool _dirtySettings;
 
@@ -277,6 +278,7 @@ namespace DeadlineZero
             _bossShown = false;
             _resultShown = false;
             _lastKills = -1;
+            _waveSyncClock = 0f;
             _runActive = true;
 
             _hud.ApplyStageAccent(stage.UiAccent);
@@ -1054,8 +1056,10 @@ namespace DeadlineZero
                 _player.DashReady,
                 _player.DashCooldown,
                 PlayerController.DASH_COOLDOWN_SECONDS * _player.DashCooldownMultiplier);
-            if (_spawn != null)
+            _waveSyncClock -= Time.unscaledDeltaTime;
+            if (_spawn != null && _waveSyncClock <= 0f)
             {
+                _waveSyncClock = 0.2f;
                 _hud.SetWave(_spawn.WaveName());
                 _hud.SetWavePhase(_spawn.WavePhaseText());
             }

@@ -99,6 +99,19 @@ namespace DeadlineZero.UI
         private Color _wavePhaseBaseColor = new Color(0.58f, 0.88f, 0.97f, 1f);
         private string _currentWaveText = string.Empty;
         private string _currentWavePhaseText = string.Empty;
+        private float _lastHealthShown = float.NaN;
+        private float _lastHealthMaxShown = float.NaN;
+        private int _lastProgressXp = -1;
+        private int _lastProgressNext = -1;
+        private int _lastProgressLevel = -1;
+        private int _lastProgressKills = -1;
+        private int _lastProgressThreats = -1;
+        private int _lastProgressSeconds = -1;
+        private int _lastPulseReadyState = -1;
+        private int _lastPulseTenths = -1;
+        private int _lastDashReadyState = -1;
+        private int _lastDashTenths = -1;
+        private int _lastDashTotalTenths = -1;
         private Coroutine _waveTransitionRoutine;
         private Coroutine _wavePhaseRoutine;
 
@@ -1059,10 +1072,14 @@ namespace DeadlineZero.UI
 
         public void SetPulseState(bool readyNow, float cooldownLeft)
         {
-            if (_pulseLabel == null)
+            int readyState = readyNow ? 1 : 0;
+            int tenths = readyNow ? 0 : Mathf.RoundToInt(Mathf.Max(cooldownLeft, 0f) * 10f);
+            if (_pulseLabel == null || (readyState == _lastPulseReadyState && tenths == _lastPulseTenths))
             {
                 return;
             }
+            _lastPulseReadyState = readyState;
+            _lastPulseTenths = tenths;
             if (readyNow)
             {
                 _pulseLabel.text = "◈ " + DzLocale.T("PULSE // READY");
@@ -1102,10 +1119,17 @@ namespace DeadlineZero.UI
 
         public void SetDashState(bool readyNow, float cooldownLeft, float cooldownTotal = PlayerController.DASH_COOLDOWN_SECONDS)
         {
-            if (_dashLabel == null)
+            int readyState = readyNow ? 1 : 0;
+            int tenths = readyNow ? 0 : Mathf.RoundToInt(Mathf.Max(cooldownLeft, 0f) * 10f);
+            int totalTenths = Mathf.RoundToInt(Mathf.Max(cooldownTotal, 0.01f) * 10f);
+            if (_dashLabel == null || (readyState == _lastDashReadyState && tenths == _lastDashTenths
+                && totalTenths == _lastDashTotalTenths))
             {
                 return;
             }
+            _lastDashReadyState = readyState;
+            _lastDashTenths = tenths;
+            _lastDashTotalTenths = totalTenths;
             if (readyNow)
             {
                 _dashLabel.text = "⟫ " + DzLocale.T("DASH");
@@ -1145,6 +1169,12 @@ namespace DeadlineZero.UI
 
         public void SetHealth(float value, float maximum)
         {
+            if (value == _lastHealthShown && maximum == _lastHealthMaxShown)
+            {
+                return;
+            }
+            _lastHealthShown = value;
+            _lastHealthMaxShown = maximum;
             float maxHealth = Mathf.Max(1f, maximum);
             if (_hpFill != null)
             {
@@ -1174,13 +1204,25 @@ namespace DeadlineZero.UI
 
         public void SetProgress(int xp, int nextXp, int level, int kills, float elapsed, int threats = 0)
         {
+            int total = (int)elapsed;
+            if (xp == _lastProgressXp && nextXp == _lastProgressNext && level == _lastProgressLevel
+                && kills == _lastProgressKills && threats == _lastProgressThreats
+                && total == _lastProgressSeconds)
+            {
+                return;
+            }
+            _lastProgressXp = xp;
+            _lastProgressNext = nextXp;
+            _lastProgressLevel = level;
+            _lastProgressKills = kills;
+            _lastProgressThreats = threats;
+            _lastProgressSeconds = total;
             if (_xpFill != null)
             {
                 HudBuilder.SetBarFill(_xpFill, (float)xp / Mathf.Max(1, nextXp));
             }
             if (_statusText != null)
             {
-                int total = (int)elapsed;
                 _statusText.text = DzLocale.Format(
                     "LV %d   KILLS %d   THREATS %d   %02d:%02d",
                     level,
