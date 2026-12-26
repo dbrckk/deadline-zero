@@ -45,7 +45,7 @@ namespace DeadlineZero.EditorTools
                 "DZ_CI_REPORT_OK apk=" + ApkPath +
                 " size=" + report.summary.totalSize +
                 " unity=" + Application.unityVersion +
-                " probes=8\n");
+                " probes=" + DzMigrationProbes.ProbeCount + "\n");
             Debug.Log("UNITY_ANDROID_BUILD_OK apk=" + ApkPath +
                       " size=" + report.summary.totalSize);
         }

@@ -4,6 +4,9 @@ using System.Globalization;
 using DeadlineZero.Core;
 using DeadlineZero.Data;
 using DeadlineZero.Gameplay;
+using DeadlineZero.UI;
+using DeadlineZero.Visuals;
+using TMPro;
 using UnityEditor;
 using UnityEngine;
 
@@ -15,6 +18,8 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
+        public const int ProbeCount = 9;
+
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
 
@@ -326,6 +331,51 @@ namespace DeadlineZero.EditorTools
             }
         }
 
+        public static void TmpFontProbe()
+        {
+            try
+            {
+                TMP_Settings settings = TMP_Settings.instance;
+                if (settings == null)
+                {
+                    Fail("tmp_settings=0 (Assets/TextMesh Pro/Resources/TMP Settings.asset missing)");
+                    return;
+                }
+                TMP_FontAsset font = HudStyle.DefaultFont();
+                if (font == null)
+                {
+                    Fail("tmp_default_font=0");
+                    return;
+                }
+                string shaderName = font.material != null && font.material.shader != null
+                    ? font.material.shader.name
+                    : "none";
+                GameObject go = new GameObject("DZProbeTmpLabel");
+                try
+                {
+                    TextMeshProUGUI label = go.AddComponent<TextMeshProUGUI>();
+                    label.font = font;
+                    label.text = "HP 100/100";
+                    if (label.font == null || label.font.material == null || string.IsNullOrEmpty(label.text))
+                    {
+                        Fail("tmp_label font=" + (label.font != null)
+                             + " material=" + (label.font != null && label.font.material != null)
+                             + " text=" + label.text);
+                        return;
+                    }
+                    Pass("tmp_settings=1 font=" + font.name + " font_shader=" + shaderName + " label_text=" + label.text);
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(go);
+                }
+            }
+            catch (Exception ex)
+            {
+                Fail("tmp_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+        }
+
         /// <summary>Runs every migration acceptance probe in CI order.</summary>
         public static void RunAll()
         {
@@ -337,7 +387,8 @@ namespace DeadlineZero.EditorTools
             PauseFlowProbe();
             EndlessRewardProbe();
             LocalizationProbe();
-            Debug.Log("DZ_PROBES_ALL_OK count=8");
+            TmpFontProbe();
+            Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }
 }
