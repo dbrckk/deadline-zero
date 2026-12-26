@@ -81,6 +81,35 @@ namespace DeadlineZero
             Time.timeScale = 1f;
         }
 
+        private void OnApplicationPause(bool pauseStatus)
+        {
+            if (!pauseStatus)
+            {
+                return;
+            }
+            if (_runActive && _session != null && !_session.GameOver && !_session.Paused
+                && _session.PendingUpgrades.Count == 0)
+            {
+                _session.Pause();
+            }
+            FlushSettings();
+        }
+
+        private void OnApplicationQuit()
+        {
+            FlushSettings();
+        }
+
+        private void FlushSettings()
+        {
+            if (_settings == null || !_dirtySettings)
+            {
+                return;
+            }
+            _dirtySettings = false;
+            DzGameSettings.Save(DzGameSettings.DefaultPath, _settings);
+        }
+
         private void Update()
         {
             if (_pendingRun)
