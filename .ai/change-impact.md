@@ -1,18 +1,13 @@
 # Change impact
 
-Base: c793695f602fb983312c3046168a5d382bc248ee
-Head: 6425b9856765aca20b5d21463bae56a096a84b7a
+Base: 1a4601ae72fe4ffd74e9f786f3ac025ca38a46f3
+Head: ab6f6c4b26d8320d98a00c963b02fceeeb6a73e0
 
 ## Changed files
-- M .gitignore
-- M unity/Assets/Shaders/DZCharacterFinish.shader
-- M unity/Assets/Shaders/DZEnemyGrade.shader
-- M unity/Assets/Shaders/DZFloorArena.shader
-- M unity/ProjectSettings/ProjectVersion.txt
+- M docs/UNITY_MIGRATION.md
 
 ## Affected areas
-- (root)
-- unity
+- docs
 
 ## Related test candidates
 - No direct filename-based test match detected.

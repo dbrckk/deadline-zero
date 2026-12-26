@@ -59,16 +59,17 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-26T22:38:43Z
+Generated: 2026-12-26T22:43:38Z
 
 ### Git
 - Branch: `main`
-- Head: `6425b9856765`
-- Commit date: 2026-12-26T23:38:21+01:00
-- Commit: chore(unity): record editor revision and ignore URP generated assets
+- Head: `ab6f6c4b26d8`
+- Commit date: 2026-12-26T23:43:15+01:00
+- Commit: docs(unity): record real Editor run, APK build evidence and compile fixes
 - Tracked files: 1648
 
 ### Recently changed files
+- `docs/UNITY_MIGRATION.md`
 - `.gitignore`
 - `unity/ProjectSettings/ProjectVersion.txt`
 - `unity/Assets/Shaders/DZCharacterFinish.shader`
@@ -76,8 +77,6 @@ Generated: 2026-12-26T22:38:43Z
 - `unity/Assets/Shaders/DZFloorArena.shader`
 - `unity/Assets/Editor/DzPostGradeFeatureSetup.cs`
 - `unity/Packages/manifest.json`
-- `.github/workflows/unity-android-build.yml`
-- `docs/UNITY_MIGRATION.md`
 
 ### Project signals
 - `build.gradle`
