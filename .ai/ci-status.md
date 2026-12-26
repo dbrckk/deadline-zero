@@ -1,14 +1,14 @@
 # CI status
 
-Summary: 0 success / 0 failure / 3 active
+Summary: 3 success / 0 failure / 4 active
 
-- Unity Android Build: in_progress / pending (15504b96)
-- Responsive UI QA: in_progress / pending (15504b96)
-- Verify: in_progress / pending (15504b96)
-- Unity Android Build: completed / cancelled (18757395)
-- Verify: completed / cancelled (18757395)
-- Responsive UI QA: completed / cancelled (18757395)
-- Unity Android Build: completed / cancelled (f8a1d7b2)
-- Responsive UI QA: completed / cancelled (f8a1d7b2)
+- Verify: in_progress / pending (d692db75)
+- Responsive UI QA: in_progress / pending (d692db75)
+- Shambler Android Acceptance: completed / skipped (bc3694c2)
+- Rex Animation Smoke: in_progress / pending (15504b96)
+- Cryo Vault Candidate Pack: completed / success (15504b96)
+- Cinder Foundry Candidate Pack: completed / success (15504b96)
+- Quarantine Yard Candidate Pack: completed / success (15504b96)
+- Cryogenic Depths Candidate Pack: in_progress / pending (15504b96)
 
 > Generated summary only; inspect GitHub Actions for full logs when needed.

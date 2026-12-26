@@ -61,16 +61,19 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-26T23:28:23Z
+Generated: 2026-12-26T23:37:48Z
 
 ### Git
 - Branch: `main`
-- Head: `15504b96c944`
-- Commit date: 2026-12-27T00:27:53+01:00
-- Commit: feat(unity): add non-development Android test build entry point
+- Head: `d692db750484`
+- Commit date: 2026-12-27T00:37:20+01:00
+- Commit: docs(unity): record android-test-39 runtime fixes and verification
 - Tracked files: 1731
 
 ### Recently changed files
+- `README.md`
+- `docs/ANDROID_QA_UNITY.md`
+- `docs/UNITY_MIGRATION.md`
 - `tools/unity/build_local.sh`
 - `unity/Assets/Editor/DzAndroidBuild.cs`
 - `unity/Assets/Editor/DzPlaySmoke.cs`
@@ -88,9 +91,6 @@ Generated: 2026-12-26T23:28:23Z
 - `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset.meta`
 - `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat`
 - `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat.meta`
-- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset`
-- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset.meta`
-- `unity/Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt`
 
 ### Project signals
 - `build.gradle`

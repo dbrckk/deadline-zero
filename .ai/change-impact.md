@@ -1,15 +1,16 @@
 # Change impact
 
-Base: 1875739593e66eac2377ebb26181739860d2ddb6
-Head: 15504b96c944a0031e2699163c44126c52c726c1
+Base: bc3694c2260c094d414f2e847abb37cebaffcbc1
+Head: d692db750484965620cd693a7bcc817be31284f8
 
 ## Changed files
-- M tools/unity/build_local.sh
-- M unity/Assets/Editor/DzAndroidBuild.cs
+- M README.md
+- M docs/ANDROID_QA_UNITY.md
+- M docs/UNITY_MIGRATION.md
 
 ## Affected areas
-- tools
-- unity
+- (root)
+- docs
 
 ## Related test candidates
 - No direct filename-based test match detected.
