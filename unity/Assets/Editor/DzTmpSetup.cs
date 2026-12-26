@@ -6,28 +6,34 @@ namespace DeadlineZero.EditorTools
 {
     public static class DzTmpSetup
     {
+        private const string SettingsAssetPath = "Assets/TextMesh Pro/Resources/TMP Settings.asset";
+
         public static void EnsureTmpEssentials()
         {
-            if (AssetDatabase.FindAssets("t:TMP_Settings").Length > 0)
+            if (File.Exists(SettingsAssetPath) || AssetDatabase.FindAssets("t:TMP_Settings").Length > 0)
             {
                 return;
             }
-            string[] candidates =
+            string packageRoot = ResolveUguiPackageRoot();
+            if (!string.IsNullOrEmpty(packageRoot))
             {
-                "Packages/com.unity.ugui/Package Resources/TMP Essential Resources.unitypackage",
-                "Packages/com.unity.textmeshpro/Package Resources/TMP Essential Resources.unitypackage"
-            };
-            for (int i = 0; i < candidates.Length; i++)
-            {
-                if (File.Exists(candidates[i]))
+                string candidate = Path.Combine(packageRoot, "Package Resources", "TMP Essential Resources.unitypackage");
+                if (File.Exists(candidate))
                 {
-                    AssetDatabase.ImportPackage(candidates[i], false);
+                    AssetDatabase.ImportPackage(candidate, false);
                     AssetDatabase.Refresh();
-                    Debug.Log("DZ_TMP_IMPORTED " + candidates[i]);
+                    Debug.Log("DZ_TMP_IMPORTED " + candidate);
                     return;
                 }
             }
-            Debug.LogWarning("DZ_TMP_ESSENTIALS_NOT_FOUND: install TMP Essential Resources from Window > TextMeshPro");
+            Debug.LogError("DZ_TMP_ESSENTIALS_NOT_FOUND: vendor Assets/TextMesh Pro (TMP Essential Resources) before building");
+        }
+
+        private static string ResolveUguiPackageRoot()
+        {
+            UnityEditor.PackageManager.PackageInfo info =
+                UnityEditor.PackageManager.PackageInfo.FindForAssetPath("Packages/com.unity.ugui");
+            return info != null ? info.resolvedPath : "";
         }
     }
 }

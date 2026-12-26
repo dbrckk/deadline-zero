@@ -27,8 +27,6 @@ namespace DeadlineZero.UI
         public static readonly Color Success = new Color(0.32f, 0.95f, 0.72f, 1f);
 
         private static readonly Dictionary<string, Sprite> SpriteCache = new Dictionary<string, Sprite>(StringComparer.Ordinal);
-        private static TMP_FontAsset _defaultFont;
-        private static bool _fontResolved;
 
         public static Color WithAlpha(Color color, float alpha)
         {
@@ -161,31 +159,7 @@ namespace DeadlineZero.UI
 
         public static TMP_FontAsset DefaultFont()
         {
-            if (_fontResolved)
-            {
-                return _defaultFont;
-            }
-            _fontResolved = true;
-            try
-            {
-                _defaultFont = TMP_Settings.defaultFontAsset;
-            }
-            catch (Exception)
-            {
-                _defaultFont = null;
-            }
-            if (_defaultFont == null)
-            {
-                try
-                {
-                    _defaultFont = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
-                }
-                catch (Exception)
-                {
-                    _defaultFont = null;
-                }
-            }
-            return _defaultFont;
+            return UiFactory.FontAsset;
         }
 
         public static void ApplyLabelStyle(
