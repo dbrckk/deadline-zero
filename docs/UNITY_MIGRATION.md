@@ -126,6 +126,12 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
 - **What still needs a real Unity/Android pass**: URP 17 shader/feature compile, TMP Essentials
   import, FBX animation/orientation, actual rendering/audio on emulator/device, APK size and
   FPS/thermal validation. Do not treat the offline compile as parity approval.
+- **Gameplay correctness pass (2026-12-26, not yet run in Unity)**: `RunSession` owns
+  `Time.timeScale` (frozen-after-first-upgrade fix), per-run RNG seeds, release evolution
+  banner, arena Z clamp, app-pause auto-pause + settings flush, per-frame `DZ_PERF` probe,
+  HUD text caches, FR combat strings, capped Overtime scrap. Logic verified with a scratch
+  .NET harness; `DzMigrationProbes.RunAll` now runs 8 probes (`probes=8`). Still needs a
+  licensed Unity Editor / Android device run.
 
 ## Overtime + self-hosted status
 
