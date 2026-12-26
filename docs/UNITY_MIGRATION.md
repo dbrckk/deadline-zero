@@ -140,13 +140,13 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
   `Time.timeScale` (frozen-after-first-upgrade fix), per-run RNG seeds, release evolution
   banner, arena Z clamp, app-pause auto-pause + settings flush, per-frame `DZ_PERF` probe,
   HUD text caches, FR combat strings, capped Overtime scrap. Logic verified with a scratch
-  .NET harness; `DzMigrationProbes.RunAll` now runs 8 probes (`probes=8`). Still needs a
+  .NET harness; `DzMigrationProbes.RunAll` now runs 13 probes (`probes=13`). Still needs a
   licensed Unity Editor / Android device run.
 - **Real Unity 6000.0.40f1 Editor run (2026-12-26)**: local Editor installed (`Unity CLI`
   1.4.0, `6000.0.40f1` rev `157d81624ddf`, Android Build Support + SDK/NDK + OpenJDK),
   Unity Personal licence activated through browser OAuth (`unity auth login` → `unity
   license activate --personal --accept-eula`). `bash tools/unity/build_local.sh` passed
-  end-to-end: `DZ_SETUP_OK`, `DZ_PROBES_ALL_OK count=8` (ImportProbe 83/48/37, PlayerProbe,
+  end-to-end: `DZ_SETUP_OK`, `DZ_PROBES_ALL_OK count=13` (ImportProbe 83/48/37, PlayerProbe,
   WeaponProbe, UpgradeRuntimeProbe, PulseProbe, PauseFlowProbe, EndlessRewardProbe
   `overtime_scrap=32`, LocalizationProbe `fr_keys=9`), `UNITY_ANDROID_BUILD_OK`, APK
   78,912,688 bytes, sha256 `7817f0efa6e83758f86ed17422a09d120ea2df2e0d8f0b3d2a18763a0684517c`
@@ -162,6 +162,41 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
   Not yet done: emulator/physical-device smoke (`UNITY_EMULATOR_SMOKE_OK`), in-game visual /
   audio / frame-pacing review, and GitHub-hosted CI activation (still `Invalid Credential`
   401 on the Unity account password path; browser OAuth works locally).
+- **Runtime fixes from phone captures (`android-test-38` → `android-test-39`, 2026-12-27)**:
+  - TMP: vendored `TMP Essential Resources` into `unity/Assets/TextMesh Pro/` (82 files incl.
+    metas; `.gitignore` re-includes them) so `TMP Settings`, LiberationSans SDF and the TMP
+    shaders ship in builds — fixes the text-less UI and the `TMP_Settings.defaultFontAsset`
+    `NullReferenceException` cascade. `DzTmpSetup` resolves the ugui package through
+    `PackageInfo` and fails loudly when TMP assets are absent; `HudStyle.DefaultFont()` now
+    returns `UiFactory.FontAsset`.
+  - Animations: `DzEnemyAnimator` samples non-legacy clips with `AnimationClipPlayable` +
+    `AnimationPlayableOutput` on a controller-less `Animator` (manual `PlayableGraph`,
+    `DirectorUpdateMode.Manual`, destroyed in `OnDestroy`) instead of the player-illegal
+    `AnimationClip.SampleAnimation`.
+  - Pickups: `XpOrb` and `MedKitDrop` keep their authored base part scales
+    (`OrbBaseScale` 0.24 m sphere, `HaloBaseScale` (0.41, 0.012, 0.41) / (0.82, 0.014, 0.82))
+    instead of overwriting them with `Vector3.one * pulse` — fixes the giant neon tier blobs.
+  - Lighting/weather: `LightingDirector._glowBlock` (`MaterialPropertyBlock`) was created in a
+    field initializer, which Unity rejects in `AddComponent`, leaving it null and throwing an
+    NRE from `Tick` every frame (5300/run in smoke) — now created in `Awake`/lazily.
+    `WeatherController` stops its freshly added `ParticleSystem` before setting
+    `main.duration` (removes the duration-while-playing assert).
+  - Probes now 13 (`TmpFontProbe`, `PickupVisualProbe`, `AnimationSamplerProbe`,
+    `HomeDioramaProbe`, `LightingProbe` added; count sourced from
+    `DzMigrationProbes.ProbeCount`): `DZ_PROBES_ALL_OK count=13`. New play-mode batchmode
+    smoke `DzPlaySmoke` (`-executeMethod DeadlineZero.EditorTools.DzPlaySmoke.Run`, without
+    `-quit`): `DZ_PLAY_SMOKE frames=9800 labels=56 labels_with_text=49 labels_with_font=56
+    enemies=8 animators=9 exceptions=0`.
+  - Phone test build: `DzAndroidBuild.BuildTest()` (`BuildOptions.None`, no Development
+    console overlay) via `DZ_BUILD_METHOD=DeadlineZero.EditorTools.DzAndroidBuild.BuildTest
+    bash tools/unity/build_local.sh` → `DZ_TEST_REPORT_OK apk=build/Android/
+    deadline-zero-unity-test.apk size=751215093 unity=6000.0.40f1 probes=13`; APK
+    68,258,679 bytes, sha256 `a7161da458f8f081769b9f05fbba96419fd6df2271b2b2743814bd2f1a8468dd`;
+    aapt: `com.deadlinezero.game`, minSdk 26, targetSdk 36, `arm64-v8a`, no
+    `application-debuggable`. Published pre-release `android-test-39`
+    (`deadline-zero-test-39.apk` + `.sha256`).
+  - Remaining: on-device review (texts, animations per archetype/boss, orb sizes, HUD portrait
+    readability, arena brightness), emulator smoke, GitHub-hosted CI activation.
 
 ## Overtime + self-hosted status
 
