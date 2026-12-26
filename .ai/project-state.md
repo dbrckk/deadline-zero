@@ -59,24 +59,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-26T22:43:38Z
+Generated: 2026-12-26T23:18:22Z
 
 ### Git
 - Branch: `main`
-- Head: `ab6f6c4b26d8`
-- Commit date: 2026-12-26T23:43:15+01:00
-- Commit: docs(unity): record real Editor run, APK build evidence and compile fixes
-- Tracked files: 1648
+- Head: `561bdc5d2cc1`
+- Commit date: 2026-12-27T00:17:57+01:00
+- Commit: fix(unity): sample non-legacy clips with AnimationClipPlayable in players
+- Tracked files: 1730
 
 ### Recently changed files
-- `docs/UNITY_MIGRATION.md`
+- `unity/Assets/Editor/DzMigrationProbes.cs`
+- `unity/Assets/Scripts/Visuals/DzEnemyAnimator.cs`
+- `unity/Assets/Scripts/Gameplay/MedKitDrop.cs`
+- `unity/Assets/Scripts/Gameplay/XpOrb.cs`
+- `unity/Assets/Editor/DzTmpSetup.cs`
+- `unity/Assets/Scripts/UI/HudStyle.cs`
 - `.gitignore`
-- `unity/ProjectSettings/ProjectVersion.txt`
-- `unity/Assets/Shaders/DZCharacterFinish.shader`
-- `unity/Assets/Shaders/DZEnemyGrade.shader`
-- `unity/Assets/Shaders/DZFloorArena.shader`
-- `unity/Assets/Editor/DzPostGradeFeatureSetup.cs`
-- `unity/Packages/manifest.json`
+- `unity/Assets/TextMesh Pro.meta`
+- `unity/Assets/TextMesh Pro/Fonts.meta`
+- `unity/Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt`
+- `unity/Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt.meta`
+- `unity/Assets/TextMesh Pro/Fonts/LiberationSans.ttf`
+- `unity/Assets/TextMesh Pro/Fonts/LiberationSans.ttf.meta`
+- `unity/Assets/TextMesh Pro/Resources.meta`
+- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials.meta`
+- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat`
+- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat.meta`
+- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset`
+- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset.meta`
+- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat`
 
 ### Project signals
 - `build.gradle`

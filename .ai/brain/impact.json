@@ -1,13 +1,377 @@
 {
   "schema_version": 1,
   "generated_by": "dbrckk/repo-brain",
-  "base": "6425b9856765aca20b5d21463bae56a096a84b7a",
-  "head": "ab6f6c4b26d8320d98a00c963b02fceeeb6a73e0",
+  "base": "ab6f6c4b26d8320d98a00c963b02fceeeb6a73e0",
+  "head": "561bdc5d2cc1d7905d825879a0460bbba3f4390d",
   "index_mode": "incremental",
   "changed_files": [
     {
-      "path": "docs/UNITY_MIGRATION.md",
+      "path": ".github/workflows/unity-android-build.yml",
       "status": "M"
+    },
+    {
+      "path": ".gitignore",
+      "status": "M"
+    },
+    {
+      "path": "tools/unity/verify_unity_ci.sh",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Editor/DzAndroidBuild.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Editor/DzMigrationProbes.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Editor/DzTmpSetup.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Scripts/Gameplay/MedKitDrop.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Scripts/Gameplay/XpOrb.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Scripts/UI/HudStyle.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Scripts/Visuals/DzEnemyAnimator.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Fonts.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Fonts/LiberationSans.ttf",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Fonts/LiberationSans.ttf.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/Fonts & Materials.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/Sprite Assets.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/Sprite Assets/EmojiOne.asset",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/Sprite Assets/EmojiOne.asset.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/Style Sheets.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/TMP Settings.asset",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Resources/TMP Settings.asset.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-URP Unlit.shadergraph",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF-URP Unlit.shadergraph.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF.shader",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_SDF.shader.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_Sprite.shader",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMP_Sprite.shader.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMPro.cginc",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMPro.cginc.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Sprites.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Sprites/EmojiOne.json",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Sprites/EmojiOne.json.meta",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Sprites/EmojiOne.png",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/TextMesh Pro/Sprites/EmojiOne.png.meta",
+      "status": "A"
     }
   ],
   "changed_source_files": [],
