@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
 
 namespace DeadlineZero.Visuals
 {
@@ -49,6 +51,10 @@ namespace DeadlineZero.Visuals
         private float _speed = 1f;
         private float _time;
         private bool _hasDeathClip;
+        private PlayableGraph _graph;
+        private AnimationClipPlayable _clipPlayable;
+        private AnimationPlayableOutput _playableOutput;
+        private AnimationClip _playableClip;
 
         public bool Available { get; private set; }
         public Transform VisualRoot { get { return _root; } }
@@ -73,6 +79,7 @@ namespace DeadlineZero.Visuals
             _speed = 1f;
             _time = 0f;
             _hasDeathClip = false;
+            DestroyGraph();
 
             if (clips != null)
             {
@@ -91,11 +98,7 @@ namespace DeadlineZero.Visuals
             else if (_clips.Count > 0)
             {
                 _mode = PlaybackMode.ManualSample;
-                if (_animator != null)
-                {
-                    // A controller-less Generic Animator would fight manual clip sampling.
-                    _animator.enabled = false;
-                }
+                EnsurePlayableAnimator();
             }
             else
             {
@@ -215,7 +218,7 @@ namespace DeadlineZero.Visuals
                 AnimationClip fallback;
                 if (_clips.TryGetValue(name, out fallback) && fallback != null)
                 {
-                    _animator.enabled = false;
+                    EnsurePlayableAnimator();
                     _mode = PlaybackMode.ManualSample;
                 }
                 else
@@ -238,7 +241,7 @@ namespace DeadlineZero.Visuals
             }
             _current = name;
             _time = 0f;
-            clip.SampleAnimation(_root.gameObject, 0f);
+            SampleManual(clip, 0f);
             return true;
         }
 
@@ -293,7 +296,96 @@ namespace DeadlineZero.Visuals
                     _time = Mathf.Repeat(_time, length);
                 }
             }
-            clip.SampleAnimation(_root.gameObject, _time);
+            SampleManual(clip, _time);
+        }
+
+        private void EnsurePlayableAnimator()
+        {
+            if (_root == null)
+            {
+                return;
+            }
+            if (_animator == null || _animator.gameObject != _root.gameObject)
+            {
+                _animator = _root.GetComponent<Animator>();
+                if (_animator == null)
+                {
+                    _animator = _root.gameObject.AddComponent<Animator>();
+                }
+            }
+            _animator.runtimeAnimatorController = null;
+            _animator.applyRootMotion = false;
+            _animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            _animator.enabled = true;
+        }
+
+        private void SampleManual(AnimationClip clip, float time)
+        {
+            if (clip == null || _root == null)
+            {
+                return;
+            }
+            if (_animator == null)
+            {
+                EnsurePlayableAnimator();
+            }
+            if (!_graph.IsValid() || _playableClip != clip)
+            {
+                RebuildGraph(clip);
+            }
+            if (!_graph.IsValid())
+            {
+                return;
+            }
+            _clipPlayable.SetTime(Mathf.Max(0f, time));
+            _graph.Evaluate(0f);
+        }
+
+        private void RebuildGraph(AnimationClip clip)
+        {
+            DestroyGraph();
+            if (_animator == null || clip == null)
+            {
+                return;
+            }
+            _graph = PlayableGraph.Create("DzEnemyAnimator");
+            _graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+            _clipPlayable = AnimationClipPlayable.Create(_graph, clip);
+            _clipPlayable.SetApplyFootIK(false);
+            _clipPlayable.SetApplyPlayableIK(false);
+            _playableOutput = AnimationPlayableOutput.Create(_graph, "DzClip", _animator);
+            _playableOutput.SetSourcePlayable(_clipPlayable);
+            _playableClip = clip;
+            _graph.Play();
+        }
+
+        private void DestroyGraph()
+        {
+            if (_graph.IsValid())
+            {
+                _graph.Destroy();
+            }
+            _graph = default(PlayableGraph);
+            _clipPlayable = default(AnimationClipPlayable);
+            _playableOutput = default(AnimationPlayableOutput);
+            _playableClip = null;
+        }
+
+        private void OnDestroy()
+        {
+            DestroyGraph();
+        }
+
+        /// <summary>Probe hook: samples the current manual clip at an absolute clip time.</summary>
+        public void SampleAt(float seconds)
+        {
+            AnimationClip clip;
+            if (_mode != PlaybackMode.ManualSample || string.IsNullOrEmpty(_current)
+                || !_clips.TryGetValue(_current, out clip) || clip == null)
+            {
+                return;
+            }
+            SampleManual(clip, seconds);
         }
 
         // --- Bone attachments -------------------------------------------------------------

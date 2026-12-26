@@ -18,7 +18,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 10;
+        public const int ProbeCount = 11;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -448,6 +448,42 @@ namespace DeadlineZero.EditorTools
             }
         }
 
+        public static void AnimationSamplerProbe()
+        {
+            GameObject root = new GameObject("DZProbeAnimRoot");
+            try
+            {
+                AnimationClip clip = new AnimationClip();
+                clip.name = "Walk";
+                clip.legacy = false;
+                clip.frameRate = 60f;
+                clip.SetCurve("", typeof(Transform), "localPosition.x", AnimationCurve.Linear(0f, 0f, 1f, 1f));
+                DzEnemyAnimator animator = root.AddComponent<DzEnemyAnimator>();
+                animator.Bind(root, new[] { clip });
+                if (!animator.Available || !animator.Play("Walk", 0f))
+                {
+                    Fail("anim_bind available=" + animator.Available + " clip=" + animator.CurrentClip);
+                    return;
+                }
+                animator.SampleAt(0.5f);
+                float sampled = root.transform.localPosition.x;
+                if (!Near(sampled, 0.5f, 0.05f))
+                {
+                    Fail("anim_sample=" + F(sampled, "0.000"));
+                    return;
+                }
+                Pass("anim_sampler=playable mode=manual sample_x=" + F(sampled, "0.000"));
+            }
+            catch (Exception ex)
+            {
+                Fail("anim_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+
         /// <summary>Runs every migration acceptance probe in CI order.</summary>
         public static void RunAll()
         {
@@ -461,6 +497,7 @@ namespace DeadlineZero.EditorTools
             LocalizationProbe();
             TmpFontProbe();
             PickupVisualProbe();
+            AnimationSamplerProbe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }
