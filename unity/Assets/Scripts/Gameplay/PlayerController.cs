@@ -1001,7 +1001,7 @@ namespace DeadlineZero.Gameplay
             }
             if (!Mathf.Approximately(clampedZ, position.z))
             {
-                Velocity = new Vector3(Velocity.x, 0f, Velocity.z);
+                Velocity = new Vector3(Velocity.x, Velocity.y, 0f);
             }
             transform.position = new Vector3(clampedX, position.y, clampedZ);
         }
