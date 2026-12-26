@@ -5729,6 +5729,8 @@ jobs:
         env:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
         run: |
           set -euo pipefail
           missing=0
@@ -5738,12 +5740,27 @@ jobs:
             echo "UNITY_CREDENTIALS_SECRET_MISSING: add UNITY_EMAIL and UNITY_PASSWORD repository secrets"
             exit 1
           fi
+          # Format diagnostics only (never echo secret values): a pasted trailing
+          # newline/space makes Unity answer "Invalid Credential (143.002)".
+          case "$UNITY_EMAIL" in
+            *[[:space:]]*) echo "UNITY_EMAIL_FORMAT_FAIL: contains whitespace"; exit 1;;
+            ?*@?*.?*) echo "UNITY_EMAIL_FORMAT_OK";;
+            *) echo "UNITY_EMAIL_FORMAT_FAIL: not an email address"; exit 1;;
+          esac
+          case "$UNITY_PASSWORD" in
+            *$'\n'*|*$'\r'*|*$'\t'*) echo "UNITY_PASSWORD_FORMAT_FAIL: contains control whitespace"; exit 1;;
+          esac
+          echo "UNITY_CREDENTIALS_PRESENT email_len=${#UNITY_EMAIL} password_len=${#UNITY_PASSWORD}"
+          [ -z "${UNITY_LICENSE:-}" ] || echo "UNITY_LICENSE_PRESENT (.ulf contents supplied)"
+          [ -z "${UNITY_SERIAL:-}" ] || echo "UNITY_SERIAL_PRESENT"
 
       - name: Build Android debug APK (Unity 6 URP + probes)
         uses: game-ci/unity-builder@v6.0.1
         env:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
         with:
           unityVersion: 6000.0.40f1
           projectPath: unity
@@ -47023,7 +47040,9 @@ expected_frames = sum(len(indices) for indices in expected.values())
     "com.unity.render-pipelines.universal": "17.0.4",
     "com.unity.ugui": "2.0.0",
     "com.unity.modules.androidjni": "1.0.0",
+    "com.unity.modules.animation": "1.0.0",
     "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.particlesystem": "1.0.0",
     "com.unity.modules.physics": "1.0.0",
     "com.unity.modules.ui": "1.0.0",
     "com.unity.modules.uielements": "1.0.0"

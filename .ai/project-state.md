@@ -58,29 +58,26 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-26T21:25:57Z
+Generated: 2026-12-26T22:24:11Z
 
 ### Git
 - Branch: `main`
-- Head: `cda23535b4a0`
-- Commit date: 2026-12-26T22:25:24+01:00
-- Commit: docs: refresh README and record Unity correctness pass
+- Head: `64fdf9b54162`
+- Commit date: 2026-12-26T23:23:43+01:00
+- Commit: fix(unity): enable Animation and ParticleSystem built-in modules in manifest
 - Tracked files: 1647
 
 ### Recently changed files
-- `README.md`
-- `docs/UNITY_MIGRATION.md`
+- `.gitignore`
+- `unity/Packages/manifest.json`
 - `.github/workflows/unity-android-build.yml`
+- `docs/UNITY_MIGRATION.md`
+- `README.md`
 - `docs/ANDROID_QA_UNITY.md`
 - `tools/unity/verify_unity_ci.sh`
 - `unity/Assets/Editor/DzAndroidBuild.cs`
 - `unity/Assets/Editor/DzMigrationProbes.cs`
 - `unity/Assets/Scripts/Data/MetaProgression.cs`
-- `unity/Assets/Scripts/Core/DzLocale.cs`
-- `unity/Assets/Scripts/Core/GameRoot.cs`
-- `unity/Assets/Scripts/Gameplay/SpawnDirector.cs`
-- `unity/Assets/Scripts/Gameplay/UpgradeRuntime.cs`
-- `unity/Assets/Scripts/UI/HudController.cs`
 
 ### Project signals
 - `build.gradle`
