@@ -2,13 +2,13 @@
 
 Summary: 0 success / 0 failure / 3 active
 
-- Unity Android Build: in_progress / pending (561bdc5d)
-- Verify: queued / pending (561bdc5d)
-- Responsive UI QA: queued / pending (561bdc5d)
-- Verify: completed / cancelled (3066f60e)
-- Unity Android Build: completed / cancelled (3066f60e)
-- Responsive UI QA: completed / cancelled (3066f60e)
-- Responsive UI QA: completed / cancelled (b45d7bc3)
-- Verify: completed / cancelled (b45d7bc3)
+- Unity Android Build: in_progress / pending (15504b96)
+- Responsive UI QA: in_progress / pending (15504b96)
+- Verify: in_progress / pending (15504b96)
+- Unity Android Build: completed / cancelled (18757395)
+- Verify: completed / cancelled (18757395)
+- Responsive UI QA: completed / cancelled (18757395)
+- Unity Android Build: completed / cancelled (f8a1d7b2)
+- Responsive UI QA: completed / cancelled (f8a1d7b2)
 
 > Generated summary only; inspect GitHub Actions for full logs when needed.

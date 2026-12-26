@@ -1,13 +1,14 @@
 # Change impact
 
-Base: 3066f60e8dde77879d31685d8b397eb10e0df73b
-Head: 561bdc5d2cc1d7905d825879a0460bbba3f4390d
+Base: 1875739593e66eac2377ebb26181739860d2ddb6
+Head: 15504b96c944a0031e2699163c44126c52c726c1
 
 ## Changed files
-- M unity/Assets/Editor/DzMigrationProbes.cs
-- M unity/Assets/Scripts/Visuals/DzEnemyAnimator.cs
+- M tools/unity/build_local.sh
+- M unity/Assets/Editor/DzAndroidBuild.cs
 
 ## Affected areas
+- tools
 - unity
 
 ## Related test candidates

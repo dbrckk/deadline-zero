@@ -59,23 +59,19 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-26T23:18:22Z
+Generated: 2026-12-26T23:28:23Z
 
 ### Git
 - Branch: `main`
-- Head: `561bdc5d2cc1`
-- Commit date: 2026-12-27T00:17:57+01:00
-- Commit: fix(unity): sample non-legacy clips with AnimationClipPlayable in players
-- Tracked files: 1730
+- Head: `15504b96c944`
+- Commit date: 2026-12-27T00:27:53+01:00
+- Commit: feat(unity): add non-development Android test build entry point
+- Tracked files: 1731
 
 ### Recently changed files
-- `unity/Assets/Editor/DzMigrationProbes.cs`
-- `unity/Assets/Scripts/Visuals/DzEnemyAnimator.cs`
-- `unity/Assets/Scripts/Gameplay/MedKitDrop.cs`
-- `unity/Assets/Scripts/Gameplay/XpOrb.cs`
-- `unity/Assets/Editor/DzTmpSetup.cs`
-- `unity/Assets/Scripts/UI/HudStyle.cs`
-- `.gitignore`
+- `tools/unity/build_local.sh`
+- `unity/Assets/Editor/DzAndroidBuild.cs`
+- `unity/Assets/Editor/DzPlaySmoke.cs`
 - `unity/Assets/TextMesh Pro.meta`
 - `unity/Assets/TextMesh Pro/Fonts.meta`
 - `unity/Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt`
@@ -89,6 +85,10 @@ Generated: 2026-12-26T23:18:22Z
 - `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset`
 - `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset.meta`
 - `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat`
+- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat.meta`
+- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset`
+- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset.meta`
+- `unity/Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt`
 
 ### Project signals
 - `build.gradle`
