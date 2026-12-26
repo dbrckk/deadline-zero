@@ -566,24 +566,24 @@ namespace DeadlineZero.Gameplay
             {
                 if (BossBannerTimer > 0f)
                 {
-                    return "BOSS INBOUND // ELIMINATE THE THREAT";
+                    return DzLocale.T("BOSS INBOUND // ELIMINATE THE THREAT");
                 }
                 return DzLocale.Format("OVERTIME // CYCLE %d", Mathf.Max(EndlessCycle, 1));
             }
             if (BossDefeatReliefLeft > 0f)
             {
-                return "THREAT NEUTRALIZED // PRESSURE DROPPING";
+                return DzLocale.T("THREAT NEUTRALIZED // PRESSURE DROPPING");
             }
             if (BossBannerTimer > 0f)
             {
-                return "BOSS INBOUND // ELIMINATE THE THREAT";
+                return DzLocale.T("BOSS INBOUND // ELIMINATE THE THREAT");
             }
             if (SectorSurgeBannerLeft > 0f && !StageBossSpawned)
             {
-                string trait = _stage != null && !string.IsNullOrEmpty(_stage.Trait) ? _stage.Trait : "HOSTILE PACK";
-                return "SECTOR SURGE // " + trait;
+                string trait = _stage != null && !string.IsNullOrEmpty(_stage.Trait) ? _stage.Trait : DzLocale.T("HOSTILE PACK");
+                return DzLocale.Format("SECTOR SURGE // %s", trait);
             }
-            return _stage != null && !string.IsNullOrEmpty(_stage.Title) ? _stage.Title : "QUARANTINE YARD";
+            return _stage != null && !string.IsNullOrEmpty(_stage.Title) ? _stage.Title : DzLocale.T("QUARANTINE YARD");
         }
 
         public string WavePhaseText()
@@ -592,29 +592,29 @@ namespace DeadlineZero.Gameplay
             {
                 if (StageBossSpawned)
                 {
-                    string endlessBoss = _stage != null && !string.IsNullOrEmpty(_stage.BossName) ? _stage.BossName : "THREAT";
-                    return "BOSS CONTACT // " + endlessBoss;
+                    string endlessBoss = _stage != null && !string.IsNullOrEmpty(_stage.BossName) ? _stage.BossName : DzLocale.T("THREAT");
+                    return DzLocale.Format("BOSS CONTACT // %s", endlessBoss);
                 }
                 float endlessIn = NextBossTime - Elapsed;
                 if (endlessIn > 0f && endlessIn <= 30f)
                 {
-                    return "BOSS INBOUND // PREPARE";
+                    return DzLocale.T("BOSS INBOUND // PREPARE");
                 }
                 int total = Mathf.Max(0, Mathf.CeilToInt(endlessIn));
                 return DzLocale.Format("NEXT BOSS // %02d:%02d", total / 60, total % 60);
             }
             if (BossDefeatReliefLeft > 0f)
             {
-                return "PRESSURE RELIEF";
+                return DzLocale.T("PRESSURE RELIEF");
             }
             if (StageBossSpawned)
             {
-                string bossName = _stage != null && !string.IsNullOrEmpty(_stage.BossName) ? _stage.BossName : "THREAT";
-                return "BOSS CONTACT // " + bossName;
+                string bossName = _stage != null && !string.IsNullOrEmpty(_stage.BossName) ? _stage.BossName : DzLocale.T("THREAT");
+                return DzLocale.Format("BOSS CONTACT // %s", bossName);
             }
             if (SectorSurgeBannerLeft > 0f)
             {
-                return "SURGE INBOUND // PRIORITY PACK";
+                return DzLocale.T("SURGE INBOUND // PRIORITY PACK");
             }
             if (!StageBossSpawned)
             {
@@ -622,15 +622,15 @@ namespace DeadlineZero.Gameplay
                 float bossIn = bossAt - Elapsed;
                 if (bossIn > 0f && bossIn <= 30f)
                 {
-                    return "BOSS INBOUND // PREPARE";
+                    return DzLocale.T("BOSS INBOUND // PREPARE");
                 }
                 if (SectorSurgeClock > 0f && SectorSurgeClock <= 8f)
                 {
-                    return "SURGE INBOUND // PREPARE";
+                    return DzLocale.T("SURGE INBOUND // PREPARE");
                 }
             }
             string phase = string.IsNullOrEmpty(_profile.Phase) ? "BREACH" : _profile.Phase;
-            return string.Format("THREAT PHASE {0:00} // {1}", RunDirector.PhaseIndex(phase), phase);
+            return DzLocale.Format("THREAT PHASE %02d // %s", RunDirector.PhaseIndex(phase), phase);
         }
 
         // --- RNG helpers ---

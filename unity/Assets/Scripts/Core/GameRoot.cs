@@ -683,7 +683,10 @@ namespace DeadlineZero
         {
             if (_hud != null)
             {
-                _hud.ShowEvolutionToast("ELITE BOUNTY MARKED", "Destroy the marked elite to claim the field cache.", "BOUNTY");
+                _hud.ShowEvolutionToast(
+                    DzLocale.T("ELITE BOUNTY MARKED"),
+                    DzLocale.T("Destroy the marked elite to claim the field cache."),
+                    DzLocale.T("BOUNTY"));
             }
         }
 
@@ -821,7 +824,10 @@ namespace DeadlineZero
             }
             if (_hud != null)
             {
-                _hud.ShowEvolutionToast("FIELD CACHE", "+" + amount + " SCRAP · OVERDRIVE ONLINE", "CACHE");
+                _hud.ShowEvolutionToast(
+                    DzLocale.T("FIELD CACHE"),
+                    DzLocale.Format("+%d SCRAP · OVERDRIVE ONLINE", amount),
+                    DzLocale.T("CACHE"));
             }
             if (DzAudioDirector.Instance != null)
             {

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DeadlineZero.Core;
 using DeadlineZero.Data;
 
 namespace DeadlineZero.Gameplay
@@ -14,7 +15,6 @@ namespace DeadlineZero.Gameplay
     {
         public const int OFFER_COUNT = 3;
         public const int ROLL_ATTEMPTS = 4;
-        public const string BOOSTED_SUFFIX = " • BOOSTED";
 
         public static readonly int StandardUpgradeCount;
         public static readonly int EvolutionCount;
@@ -100,7 +100,7 @@ namespace DeadlineZero.Gameplay
             UpgradePresentation item = UpgradeCatalog.Presentation(id, affinity ?? AffinityOf(Player));
             if (item != null && item.Boosted)
             {
-                item.Family = item.Family + BOOSTED_SUFFIX;
+                item.Family = item.Family + " • " + DzLocale.T("BOOSTED");
             }
             return item;
         }
