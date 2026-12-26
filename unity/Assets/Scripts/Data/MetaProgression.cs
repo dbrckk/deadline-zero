@@ -8,6 +8,9 @@ namespace DeadlineZero.Data
     {
         public const int IDLE_CAP_SECONDS = 8 * 3600;
         public const int IDLE_SCRAP_PER_HOUR = 12;
+        public const int ENDLESS_SCRAP_CAP = 240;
+        public const float ENDLESS_SECONDS_PER_SCRAP = 15f;
+        public const int ENDLESS_KILLS_PER_SCRAP = 12;
 
         public static int UpgradeCost(int level)
         {
@@ -38,7 +41,19 @@ namespace DeadlineZero.Data
             int threatIndex = Clamp(runStats.Threat, 0, ThreatTierCatalog.MaxIndex());
             ThreatTierDef threatData = ThreatTierCatalog.Tier(threatIndex);
             int baseReward = stage.Reward;
-            int scrap = won ? baseReward : (int)Math.Floor((float)baseReward * 0.25f);
+            int scrap;
+            if (endless)
+            {
+                // Overtime has no clear reward: pay survival + kills, capped, so endless
+                // runs still feed the workshop without matching a sector clear.
+                int timeScrap = (int)Math.Floor(Math.Max(0f, runStats.TimeSec) / ENDLESS_SECONDS_PER_SCRAP);
+                int killScrap = Math.Max(0, runStats.Kills) / ENDLESS_KILLS_PER_SCRAP;
+                scrap = Math.Min(ENDLESS_SCRAP_CAP, timeScrap + killScrap);
+            }
+            else
+            {
+                scrap = won ? baseReward : (int)Math.Floor((float)baseReward * 0.25f);
+            }
             Dictionary<string, int> workshop = profile.WorkshopLevels;
             int salvageRank = 0;
             if (workshop != null && workshop.ContainsKey("salvage"))
