@@ -1,12 +1,17 @@
 # Change impact
 
-Base: 4e974a8257c2408e6ae296520b804bb562c4a836
-Head: 336a62e89b8acfd2b3a1c27927ca6927ec990c87
+Base: c793695f602fb983312c3046168a5d382bc248ee
+Head: 6425b9856765aca20b5d21463bae56a096a84b7a
 
 ## Changed files
-- M unity/Assets/Editor/DzPostGradeFeatureSetup.cs
+- M .gitignore
+- M unity/Assets/Shaders/DZCharacterFinish.shader
+- M unity/Assets/Shaders/DZEnemyGrade.shader
+- M unity/Assets/Shaders/DZFloorArena.shader
+- M unity/ProjectSettings/ProjectVersion.txt
 
 ## Affected areas
+- (root)
 - unity
 
 ## Related test candidates

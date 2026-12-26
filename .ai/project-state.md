@@ -58,26 +58,25 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-26T22:25:50Z
+Generated: 2026-12-26T22:38:43Z
 
 ### Git
 - Branch: `main`
-- Head: `336a62e89b8a`
-- Commit date: 2026-12-26T23:25:27+01:00
-- Commit: fix(unity): import DeadlineZero.Visuals in DzPostGradeFeatureSetup
+- Head: `6425b9856765`
+- Commit date: 2026-12-26T23:38:21+01:00
+- Commit: chore(unity): record editor revision and ignore URP generated assets
 - Tracked files: 1648
 
 ### Recently changed files
-- `unity/Assets/Editor/DzPostGradeFeatureSetup.cs`
 - `.gitignore`
+- `unity/ProjectSettings/ProjectVersion.txt`
+- `unity/Assets/Shaders/DZCharacterFinish.shader`
+- `unity/Assets/Shaders/DZEnemyGrade.shader`
+- `unity/Assets/Shaders/DZFloorArena.shader`
+- `unity/Assets/Editor/DzPostGradeFeatureSetup.cs`
 - `unity/Packages/manifest.json`
 - `.github/workflows/unity-android-build.yml`
 - `docs/UNITY_MIGRATION.md`
-- `README.md`
-- `docs/ANDROID_QA_UNITY.md`
-- `tools/unity/verify_unity_ci.sh`
-- `unity/Assets/Editor/DzAndroidBuild.cs`
-- `unity/Assets/Editor/DzMigrationProbes.cs`
 
 ### Project signals
 - `build.gradle`
