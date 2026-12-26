@@ -142,6 +142,26 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
   HUD text caches, FR combat strings, capped Overtime scrap. Logic verified with a scratch
   .NET harness; `DzMigrationProbes.RunAll` now runs 8 probes (`probes=8`). Still needs a
   licensed Unity Editor / Android device run.
+- **Real Unity 6000.0.40f1 Editor run (2026-12-26)**: local Editor installed (`Unity CLI`
+  1.4.0, `6000.0.40f1` rev `157d81624ddf`, Android Build Support + SDK/NDK + OpenJDK),
+  Unity Personal licence activated through browser OAuth (`unity auth login` → `unity
+  license activate --personal --accept-eula`). `bash tools/unity/build_local.sh` passed
+  end-to-end: `DZ_SETUP_OK`, `DZ_PROBES_ALL_OK count=8` (ImportProbe 83/48/37, PlayerProbe,
+  WeaponProbe, UpgradeRuntimeProbe, PulseProbe, PauseFlowProbe, EndlessRewardProbe
+  `overtime_scrap=32`, LocalizationProbe `fr_keys=9`), `UNITY_ANDROID_BUILD_OK`, APK
+  78,912,688 bytes, sha256 `7817f0efa6e83758f86ed17422a09d120ea2df2e0d8f0b3d2a18763a0684517c`
+  (`unity/build/Android/deadline-zero-unity-debug.apk`), `DZ_CI_ARTIFACT_OK`; aapt badging:
+  `com.deadlinezero.game`, minSdk 26, targetSdk 36, versionCode 1, `arm64-v8a` only,
+  launchable `com.unity3d.player.UnityPlayerGameActivity`; 0 shader errors.
+  Compile/shader blockers found by the first real import and fixed in this pass:
+  `unity/Packages/manifest.json` was missing `com.unity.modules.animation` and
+  `com.unity.modules.particlesystem` (CS1069 on `AnimationClip`/`Animator`/`ParticleSystem`),
+  `Assets/Editor/DzPostGradeFeatureSetup.cs` lacked `using DeadlineZero.Visuals;` (CS0246),
+  and the ShadowCaster passes of `DZCharacterFinish`/`DZEnemyGrade`/`DZFloorArena` included
+  `Shadows.hlsl` without `CommonMaterial.hlsl` (`LerpWhiteTo` undeclared, 18 shader errors).
+  Not yet done: emulator/physical-device smoke (`UNITY_EMULATOR_SMOKE_OK`), in-game visual /
+  audio / frame-pacing review, and GitHub-hosted CI activation (still `Invalid Credential`
+  401 on the Unity account password path; browser OAuth works locally).
 
 ## Overtime + self-hosted status
 

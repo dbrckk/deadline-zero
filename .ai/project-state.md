@@ -31,6 +31,7 @@ Status: active
 
 - **Mobile combat controls & HUD readability pass (2026-12-24)**: `Hud.gd` moves PULSE to a thumb-reachable bottom-right action row beside a new DASH button (both 58 px tall, safe-area-aware offsets, cooldown bars); `Main.gd` wires `dash_requested` through the real `_try_player_dash` path and guards PULSE while paused. Health value gets a dark backing pill, larger status/phase type and a brighter header; evolution/affix toast shrinks to 560x64; `Player.gd` rejects freed auto-aim targets before pressure/FX calls. Verified 64/64 headless, `DASH_UI_PROBE_OK pulse=(546,1176,158,58) dash=(446,1176,92,58)`, `DZ_FR_ACTION_UI_OK`, `GODOT_PRESSURE_FRAME_OK 720x1280` and camp `DZ_HOME_CAPTURE_OK 720x1280` reviewed; no physical Android QA.
 - **Unity quality pass (2026-12-26)**: F1 fix — `RunSession` is now the single owner of `Time.timeScale` (`UpgradeChoiceController` no longer saves/restores it; upgrade picks no longer leave the run frozen); per-run RNG seeds in `GameRoot`; evolution banner shown in release builds; Z-velocity zeroed correctly at the arena Z clamp; `GameRoot.OnApplicationPause/OnApplicationQuit` auto-pause the run and flush debounced settings; `DzPerfProbe` samples per-frame timings; HUD health/progress/pulse/dash cached and wave text refreshed at 5 Hz; FR keys for combat toasts/wave labels/`BOOSTED`; Overtime grants capped scrap (`ENDLESS_SCRAP_CAP=240`). Verified by scratch .NET harness (logic) + grep assertions; Unity Editor/APK execution still pending (UNITY credentials).
+- **Real Unity 6000.0.40f1 run (2026-12-26)**: Unity CLI 1.4.0 + Editor 6000.0.40f1 (rev 157d81624ddf, Android Build Support) installed locally; Unity Personal license activated by browser OAuth sign-in. First real Editor import exposed and fixed three compile blockers: `unity/Packages/manifest.json` missing `com.unity.modules.animation` + `com.unity.modules.particlesystem` (CS1069 AnimationClip/Animator/ParticleSystem), missing `using DeadlineZero.Visuals;` in `Assets/Editor/DzPostGradeFeatureSetup.cs` (CS0246), and ShadowCaster passes of `DZCharacterFinish`/`DZEnemyGrade`/`DZFloorArena` missing `CommonMaterial.hlsl` (18 × `LerpWhiteTo` shader errors). `tools/unity/build_local.sh` → `DZ_SETUP_OK`, all 8 `DzMigrationProbes` OK in real Unity (`DZ_PROBES_ALL_OK count=8` including `pause_flow`, `overtime_scrap=32`, `fr_keys=9`), `UNITY_ANDROID_BUILD_OK`, APK 78,912,688 bytes (sha256 `7817f0ef…4517c`), aapt: `com.deadlinezero.game`, minSdk 26, targetSdk 36, arm64-v8a, 0 shader errors, `DZ_CI_ARTIFACT_OK`. No emulator/physical-device smoke yet; GitHub-hosted CI activation still returns 401 `Invalid Credential` for the account password path.
 
 ## Remaining blockers
 - PR #425 and #426 individually passed 8/8 checks and are merged. Inspect the combined main snapshot separately; main push itself has no check run attached.
@@ -53,7 +54,7 @@ Status: active
 - Screenshots from Linux Godot and Android emulator must not be represented as physical-device fidelity or AAA certification.
 
 ## Last verified
-- 2026-12-24
+- 2026-12-26
 
 <!-- AUTO:START -->
 ## Automatic repository state
