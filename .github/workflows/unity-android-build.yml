@@ -55,7 +55,7 @@ jobs:
           test -s "$APK"
           test -s "$REPORT"
           grep -q 'DZ_CI_REPORT_OK' "$REPORT"
-          grep -q 'probes=5' "$REPORT"
+          grep -q 'probes=8' "$REPORT"
           cat "$REPORT"
           ls -lh "$APK"
           SHA="$(sha256sum "$APK" | awk '{print $1}')"

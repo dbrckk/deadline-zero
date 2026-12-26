@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using DeadlineZero.Core;
 using DeadlineZero.Data;
 using DeadlineZero.Gameplay;
 using UnityEditor;
@@ -262,6 +263,69 @@ namespace DeadlineZero.EditorTools
                 UnityEngine.Object.DestroyImmediate(root);
             }
         }
+
+        public static void PauseFlowProbe()
+        {
+            GameObject root = new GameObject("DZProbePauseFlow");
+            try
+            {
+                PlayerController player = root.AddComponent<PlayerController>();
+                player.ConfigureLoadout("rook", "vanguard", 0, 0, null);
+                UpgradeRuntime runtime = new UpgradeRuntime(player, new System.Random(1234));
+                RunSession session = new RunSession(player, runtime, null);
+                session.PauseDrivesTimeScale = true;
+                Time.timeScale = 1f;
+                session.CollectXp(10);
+                if (!session.Paused || !Near(Time.timeScale, 0f))
+                    Fail($"offer paused={session.Paused} ts={Time.timeScale}");
+                string chosen = session.ChooseUpgrade(0);
+                if (string.IsNullOrEmpty(chosen) || session.Paused || !Near(Time.timeScale, 1f))
+                    Fail($"choose chosen={chosen} paused={session.Paused} ts={Time.timeScale}");
+                Pass("pause_flow timeScale=1 after choose");
+            }
+            finally
+            {
+                Time.timeScale = 1f;
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+
+        public static void EndlessRewardProbe()
+        {
+            SaveProfileData profile = DzSaveProfile.Defaults();
+            RunGrantResult grant = MetaProgression.GrantRun(
+                profile, StageCatalog.EndlessId, false, new RunStats(150, 300f, 9, 0));
+            if (grant.Scrap < 32 || grant.FirstClear || profile.ClearedStages.Count != 0
+                || grant.ThreatUnlockedNew || profile.Scrap != grant.Scrap)
+                Fail($"overtime scrap={grant.Scrap} first={grant.FirstClear} cleared={profile.ClearedStages.Count} threat={grant.ThreatUnlockedNew}");
+            Pass("overtime_scrap=" + grant.Scrap + " cleared=0");
+        }
+
+        public static void LocalizationProbe()
+        {
+            string previous = DzLocale.Language;
+            try
+            {
+                DzLocale.SetLanguage("fr");
+                string[] keys =
+                {
+                    "EVOLUTION ONLINE", "ELITE BOUNTY MARKED", "FIELD CACHE", "BOOSTED",
+                    "BOSS INBOUND // ELIMINATE THE THREAT", "BOSS INBOUND // PREPARE",
+                    "BOSS CONTACT // %s", "PRESSURE RELIEF", "SURGE INBOUND // PREPARE"
+                };
+                for (int i = 0; i < keys.Length; i++)
+                {
+                    if (DzLocale.T(keys[i]) == keys[i])
+                        Fail("missing fr key: " + keys[i]);
+                }
+                Pass("fr_keys=" + keys.Length);
+            }
+            finally
+            {
+                DzLocale.SetLanguage(previous);
+            }
+        }
+
         /// <summary>Runs every migration acceptance probe in CI order.</summary>
         public static void RunAll()
         {
@@ -270,7 +334,10 @@ namespace DeadlineZero.EditorTools
             WeaponProbe();
             UpgradeRuntimeProbe();
             PulseProbe();
-            Debug.Log("DZ_PROBES_ALL_OK count=5");
+            PauseFlowProbe();
+            EndlessRewardProbe();
+            LocalizationProbe();
+            Debug.Log("DZ_PROBES_ALL_OK count=8");
         }
     }
 }

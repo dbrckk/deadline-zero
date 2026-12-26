@@ -20,7 +20,7 @@ bash tools/unity/build_local.sh
 # Expected markers:
 #   UNITY_BIN=...
 #   UNITY_ANDROID_BUILD_OK apk=...
-#   DZ_CI_REPORT_OK ... probes=5
+#   DZ_CI_REPORT_OK ... probes=8
 #   DZ_CI_ARTIFACT_OK
 
 # 2) Install on a USB device or a booted emulator
