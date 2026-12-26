@@ -416,13 +416,13 @@ namespace DeadlineZero
                 return;
             }
             string id = _session.ChooseUpgrade(index);
-            if (!string.IsNullOrEmpty(id) && Debug.isDebugBuild)
+            if (!string.IsNullOrEmpty(id))
             {
                 bool evolution = UpgradeCatalog.IsEvolution(id);
                 UpgradeDef evolved = evolution ? UpgradeCatalog.Entry(id) : null;
                 if (evolved != null && _hud != null)
                 {
-                    _hud.ShowEvolutionToast(evolved.Title, evolved.Detail, "EVOLUTION ONLINE");
+                    _hud.ShowEvolutionToast(evolved.Title, evolved.Detail, DzLocale.T("EVOLUTION ONLINE"));
                 }
             }
             if (_hud != null && (_session.PendingUpgrades.Count == 0 || _session.GameOver))

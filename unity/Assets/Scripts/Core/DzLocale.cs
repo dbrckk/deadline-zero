@@ -112,6 +112,7 @@ namespace DeadlineZero.Core
             { "MAX LEVEL", "NIVEAU MAX" },
             { "NOT ENOUGH SCRAP", "FERRAILLE INSUFFISANTE" },
             { "SAVE FAILED", "ÉCHEC SAUVEGARDE" },
+            { "EVOLUTION ONLINE", "ÉVOLUTION EN LIGNE" },
         };
 
         public static readonly IReadOnlyDictionary<string, string> FR_CATALOG = new Dictionary<string, string>
