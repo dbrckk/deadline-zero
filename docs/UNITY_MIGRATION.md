@@ -236,7 +236,8 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
   `DZ_PROBES_ALL_OK count=14` ; smoke play-mode
   `DZ_PLAY_SMOKE frames=5269 labels=56 labels_with_text=49 labels_with_font=56 enemies=7
   animators=8 exceptions=0` ; build test `DzAndroidBuild.BuildTest()` → `probes=14`
-  (pré-release `android-test-40`).
+  (pré-release `android-test-40`, APK 68 741 327 octets, sha256
+  `646f9d41f0fb62d483513212d92a63c8ca7d1a499f3fb6aa0524f79558270dad`).
 - **Reste à valider** : rendu réel sur téléphone (revue utilisateur des captures accueil +
   combat), smoke émulateur/appareil, exécution du workflow GitHub `blender-art-v3.yml`.
 
