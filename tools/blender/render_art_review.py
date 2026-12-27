@@ -36,6 +36,10 @@ def setup_scene(engine_override: str):
     scene.render.resolution_x = 512
     scene.render.resolution_y = 512
     scene.render.resolution_percentage = 100
+    try:
+        scene.eevee.taa_render_samples = 16
+    except AttributeError:
+        pass
     scene.render.film_transparent = False
     scene.render.image_settings.file_format = "PNG"
     scene.world = bpy.data.worlds.new("ReviewWorld")
