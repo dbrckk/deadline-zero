@@ -1365,6 +1365,73 @@ namespace DeadlineZero.Visuals
                 tint, rim, sss, wetness, anisotropy, true, triScale);
         }
 
+        private static readonly Dictionary<string, Material> FxMaterialCache = new Dictionary<string, Material>();
+
+        /// <summary>Additive energy aura material (DeadlineZero/DZEnergyAura), cached per color/settings.</summary>
+        public static Material AuraMaterial(Color color, float intensity = 1.8f, float noiseScale = 3.0f,
+            float scrollSpeed = 0.7f, float fresnelPower = 2.4f, float pulseSpeed = 2.0f)
+        {
+            string key = string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                "aura|{0:0.000}:{1:0.000}:{2:0.000}:{3:0.000}|{4:0.00}|{5:0.00}|{6:0.00}|{7:0.00}|{8:0.00}",
+                color.r, color.g, color.b, color.a, intensity, noiseScale, scrollSpeed, fresnelPower, pulseSpeed);
+            Material cached;
+            if (FxMaterialCache.TryGetValue(key, out cached) && cached != null)
+            {
+                return cached;
+            }
+            Shader shader = GetShader("DeadlineZero/DZEnergyAura");
+            Material mat;
+            if (shader != null)
+            {
+                mat = new Material(shader);
+                mat.SetColor("_Color", color);
+                mat.SetColor("_CoreColor", Color.Lerp(color, Color.white, 0.65f));
+                mat.SetFloat("_Intensity", intensity);
+                mat.SetFloat("_NoiseScale", noiseScale);
+                mat.SetFloat("_ScrollSpeed", scrollSpeed);
+                mat.SetFloat("_FresnelPower", fresnelPower);
+                mat.SetFloat("_PulseSpeed", pulseSpeed);
+            }
+            else
+            {
+                mat = UnlitTransparent();
+            }
+            mat.name = "DZ_Aura";
+            FxMaterialCache[key] = mat;
+            return mat;
+        }
+
+        /// <summary>Additive billboard material for a generated FX sprite (fx_spark, fx_ring, fx_flare, fx_streak).</summary>
+        public static Material FxMaterial(string textureName)
+        {
+            if (string.IsNullOrEmpty(textureName))
+            {
+                return UnlitTransparent();
+            }
+            string key = "fx|" + textureName;
+            Material cached;
+            if (FxMaterialCache.TryGetValue(key, out cached) && cached != null)
+            {
+                return cached;
+            }
+            Shader shader = GetShader("DeadlineZero/DZFxBillboard");
+            Material mat;
+            if (shader != null)
+            {
+                mat = new Material(shader);
+                mat.SetTexture("_MainTex", LoadTexture(GeneratedTextureRoot + textureName + ".png"));
+                mat.SetColor("_Color", Color.white);
+                mat.SetFloat("_Intensity", 2.2f);
+            }
+            else
+            {
+                mat = UnlitTransparent();
+            }
+            mat.name = "DZ_Fx_" + textureName;
+            FxMaterialCache[key] = mat;
+            return mat;
+        }
+
         // ------------------------------------------------------------------
         // Production kit materials
         // ------------------------------------------------------------------

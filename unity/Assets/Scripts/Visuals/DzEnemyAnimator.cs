@@ -16,11 +16,17 @@ namespace DeadlineZero.Visuals
     public sealed class DzEnemyAnimator : MonoBehaviour
     {
         public const string Walk = "Walk";
+        public const string Run = "Run";
         public const string RunArms = "Run_Arms";
+        public const string RunAttack = "Run_Attack";
+        public const string Idle = "Idle";
         public const string IdleAttack = "Idle_Attack";
+        public const string Punch = "Punch";
+        public const string HitReact = "HitReact";
+        public const string Jump = "Jump";
         public const string Death = "Death";
 
-        public static readonly string[] ClipNames = { Walk, RunArms, IdleAttack, Death };
+        public static readonly string[] ClipNames = { Walk, Run, RunArms, RunAttack, Idle, IdleAttack, Punch, HitReact, Jump, Death };
 
         /// <summary>The 13 rigid armor bones of the Quaternius zombie rig.</summary>
         public static readonly string[] BoneNames =
@@ -174,12 +180,26 @@ namespace DeadlineZero.Visuals
             {
                 case "walk":
                     return Walk;
+                case "run":
+                    return Run;
                 case "run_arms":
                 case "runarms":
                     return RunArms;
+                case "run_attack":
+                case "runattack":
+                    return RunAttack;
+                case "idle":
+                    return Idle;
                 case "idle_attack":
                 case "idleattack":
                     return IdleAttack;
+                case "punch":
+                    return Punch;
+                case "hitreact":
+                case "hit_react":
+                    return HitReact;
+                case "jump":
+                    return Jump;
                 case "death":
                     return Death;
                 default:

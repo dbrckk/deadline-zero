@@ -19,7 +19,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 15;
+        public const int ProbeCount = 16;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -827,6 +827,118 @@ namespace DeadlineZero.EditorTools
             }
         }
 
+        public static void VisualV5Probe()
+        {
+            try
+            {
+                Shader auraShader = Shader.Find("DeadlineZero/DZEnergyAura");
+                Shader fxShader = Shader.Find("DeadlineZero/DZFxBillboard");
+                if (auraShader == null || fxShader == null)
+                {
+                    Fail("visual_v5 shaders aura=" + (auraShader != null) + " fx=" + (fxShader != null));
+                    return;
+                }
+                Material aura = DzAssetLibrary.AuraMaterial(new Color(1f, 0.78f, 0.26f, 0.55f));
+                if (aura == null || !aura.HasProperty("_FresnelPower") || aura.GetFloat("_FresnelPower") < 0.5f)
+                {
+                    Fail("visual_v5 aura_material");
+                    return;
+                }
+                Material spark = DzAssetLibrary.FxMaterial("fx_spark");
+                Material ring = DzAssetLibrary.FxMaterial("fx_ring");
+                if (spark == null || ring == null || spark.GetTexture("_MainTex") == null || ring.GetTexture("_MainTex") == null)
+                {
+                    Fail("visual_v5 fx_material");
+                    return;
+                }
+                DzFx.ResetForProbe();
+                DzFx.Impact(new Vector3(0f, 1f, 0f), new Color(1f, 0.7f, 0.4f), 1f, true);
+                int impactActive = DzFx.ActiveCount;
+                DzFx.Muzzle(new Vector3(0f, 1f, 2f), Vector3.forward, new Color(1f, 0.8f, 0.42f), 1f);
+                int muzzleActive = DzFx.ActiveCount;
+                DzFx.DashBurst(Vector3.zero, new Color(0.5f, 0.9f, 1f), 1f);
+                int burstActive = DzFx.ActiveCount;
+                DzFx.ResetForProbe();
+                if (impactActive <= 0 || muzzleActive <= impactActive || burstActive <= muzzleActive)
+                {
+                    Fail("visual_v5 fx_spawn impact=" + impactActive + " muzzle=" + muzzleActive + " burst=" + burstActive);
+                    return;
+                }
+                GameObject enemy = null;
+                GameObject lightGo = null;
+                try
+                {
+                    enemy = DzAssetLibrary.Enemy(EnemyCatalog.Runner, 991234, "");
+                    if (enemy == null)
+                    {
+                        Fail("visual_v5 enemy_missing");
+                        return;
+                    }
+                    DzEnemyAnimator animator = DzAssetLibrary.AnimationPlayer(enemy, EnemyCatalog.Runner);
+                    if (animator == null || !animator.HasClip(DzEnemyAnimator.HitReact) || !animator.HasClip(DzEnemyAnimator.RunAttack))
+                    {
+                        Fail("visual_v5 enemy_clips hit=" + (animator != null && animator.HasClip(DzEnemyAnimator.HitReact))
+                            + " run_attack=" + (animator != null && animator.HasClip(DzEnemyAnimator.RunAttack)));
+                        return;
+                    }
+                    if (!animator.Play(DzEnemyAnimator.Walk) || !animator.Play(DzEnemyAnimator.RunAttack, 0.2f) || !animator.IsBlending)
+                    {
+                        Fail("visual_v5 enemy_crossfade");
+                        return;
+                    }
+                    animator.SampleAt(0.25f);
+
+                    lightGo = new GameObject("DZProbeLightingV5");
+                    LightingDirector director = lightGo.AddComponent<LightingDirector>();
+                    director.AutoTick = false;
+                    director.Build(VisualTheme.Theme(VisualTheme.StageIds[0]));
+                    if (RenderSettings.ambientMode != UnityEngine.Rendering.AmbientMode.Trilight)
+                    {
+                        Fail("visual_v5 ambient_mode=" + RenderSettings.ambientMode);
+                        return;
+                    }
+                    if (director.RimLights.Count == 0 || director.KeyLight == null)
+                    {
+                        Fail("visual_v5 lights_missing");
+                        return;
+                    }
+                    director.Tick(0f, 0f, false, 0f);
+                    Vector3 rim0 = director.RimLights[0].transform.localPosition;
+                    float key0 = director.KeyLight.intensity;
+                    director.Tick(1.75f, 0f, false, 0f);
+                    Vector3 rim1 = director.RimLights[0].transform.localPosition;
+                    float key1 = director.KeyLight.intensity;
+                    if (Vector3.Distance(rim0, rim1) < 0.05f || Mathf.Abs(key0 - key1) < 0.001f)
+                    {
+                        Fail("visual_v5 light_motion rim=" + F(Vector3.Distance(rim0, rim1), "0.00")
+                            + " key=" + F(Mathf.Abs(key0 - key1), "0.000"));
+                        return;
+                    }
+                    director.Tick(2.0f, 0.5f, false, 0f);
+                    float keyPeace = director.KeyLight.intensity;
+                    director.SetBossPhase(2);
+                    director.Tick(2.0f, 0.5f, true, 0f);
+                    float keyBoss = director.KeyLight.intensity;
+                    if (keyBoss <= keyPeace * 1.02f)
+                    {
+                        Fail("visual_v5 boss_key peace=" + F(keyPeace, "0.00") + " boss=" + F(keyBoss, "0.00"));
+                        return;
+                    }
+                    Pass("visual_v5 aura=fx=1 fx_spawn=" + impactActive + "+" + muzzleActive + "+" + burstActive
+                        + " enemy_clips=hit+run_attack lighting=trilight+rim+key");
+                }
+                finally
+                {
+                    if (lightGo != null) UnityEngine.Object.DestroyImmediate(lightGo);
+                    if (enemy != null) UnityEngine.Object.DestroyImmediate(enemy);
+                }
+            }
+            catch (Exception ex)
+            {
+                Fail("visual_v5_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+        }
+
         private static int CountArmorBones(GameObject root)
         {
             int count = 0;
@@ -859,6 +971,7 @@ namespace DeadlineZero.EditorTools
             LightingProbe();
             ArtV3Probe();
             VisualV4Probe();
+            VisualV5Probe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }

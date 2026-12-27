@@ -170,8 +170,11 @@ namespace DeadlineZero.Visuals
         /// <summary>Port of the WorldEnvironment block in Main._build_world.</summary>
         private void ApplyEnvironment(SectorTheme theme)
         {
-            RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = theme.Ambient * theme.AmbientEnergy;
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            Color ambient = theme.Ambient * theme.AmbientEnergy;
+            RenderSettings.ambientSkyColor = Color.Lerp(ambient, theme.SunSky, 0.45f) * 1.75f;
+            RenderSettings.ambientEquatorColor = ambient;
+            RenderSettings.ambientGroundColor = Color.Lerp(ambient, theme.Background, 0.60f) * 0.55f;
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Exponential;
             RenderSettings.fogColor = theme.FogColor * 0.50f;
@@ -327,6 +330,21 @@ namespace DeadlineZero.Visuals
                 p = 0.08f;
             }
             float breath = ReducedFlashes ? 1f : 0.92f + 0.08f * (0.5f + 0.5f * Mathf.Sin(t * 2.6f));
+            if (KeyLight != null)
+            {
+                float keyBreath = ReducedFlashes ? 1f : 0.95f + 0.05f * Mathf.Sin(t * 0.85f);
+                float keyBoost = bossActive ? 1f + 0.10f * (BossPhase - 1) : 1f;
+                KeyLight.intensity = Theme.KeyEnergy * keyBreath * keyBoost * (1f - 0.12f * p);
+                if (bossActive && BossPhase >= 2)
+                {
+                    Color keyHot = BossPhase == 2 ? new Color(1.0f, 0.34f, 0.14f) : new Color(1.0f, 0.18f, 0.20f);
+                    KeyLight.color = Color.Lerp(Theme.KeyColor, keyHot, 0.35f + 0.10f * (BossPhase - 2));
+                }
+                else
+                {
+                    KeyLight.color = Theme.KeyColor;
+                }
+            }
             for (int i = 0; i < PracticalLights.Count; i++)
             {
                 Light lamp = PracticalLights[i];
@@ -344,6 +362,12 @@ namespace DeadlineZero.Visuals
                 Light rim = RimLights[i];
                 if (rim != null)
                 {
+                    float side = i == 0 ? -1f : 1f;
+                    float sway = ReducedFlashes ? 0f : 1f;
+                    rim.transform.localPosition = new Vector3(
+                        side * (17.0f + Mathf.Sin(t * 0.42f + i * 2.1f) * 2.4f * sway),
+                        3.4f + Mathf.Sin(t * 0.67f + i * 1.3f) * 0.6f * sway,
+                        -9.0f + Mathf.Cos(t * 0.35f + i * 1.7f) * 1.8f * sway);
                     rim.intensity = Theme.RimEnergy * (0.94f + 0.06f * breath);
                 }
             }

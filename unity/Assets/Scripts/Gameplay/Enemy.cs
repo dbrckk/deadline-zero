@@ -179,6 +179,8 @@ namespace DeadlineZero.Gameplay
         private Vector3 _skinContactPosition;
         private float _flinch;
         private Quaternion _flinchBaseRotation = Quaternion.identity;
+        private float _animHoldLeft;
+        private float _hitAnimCooldown;
 
         private Transform _enemyArmorRoot;
         private readonly List<Renderer> _enemyArmorPieces = new List<Renderer>();
@@ -541,6 +543,14 @@ namespace DeadlineZero.Gameplay
 
         public void Tick(float delta)
         {
+            if (_hitAnimCooldown > 0f)
+            {
+                _hitAnimCooldown = Mathf.Max(0f, _hitAnimCooldown - Mathf.Max(delta, 0f));
+            }
+            if (_animHoldLeft > 0f)
+            {
+                _animHoldLeft = Mathf.Max(0f, _animHoldLeft - Mathf.Max(delta, 0f));
+            }
             if (_flinch > 0f)
             {
                 _flinch = Mathf.Max(0f, _flinch - Mathf.Max(delta, 0f) * 7f);
@@ -1575,9 +1585,17 @@ namespace DeadlineZero.Gameplay
                 if (!killed)
                 {
                     _flinch = 1f;
+                    if (!damageOverTime && _hitAnimCooldown <= 0f
+                        && (Kind == EnemyCatalog.Brute || Kind == EnemyCatalog.Elite || Kind == EnemyCatalog.Boss))
+                    {
+                        _hitAnimCooldown = 1.6f;
+                        _animHoldLeft = 0.16f;
+                    }
                 }
                 Vector3 flashAt = hitPosition.y > -1000f ? hitPosition : transform.position + new Vector3(0f, 0.72f, 0f);
                 DzFlashLight.Flash(flashAt, new Color(1f, 0.62f, 0.25f), killed ? 2.2f : 1.4f, killed ? 6f : 4.5f, killed ? 0.12f : 0.06f);
+                DzFx.Impact(flashAt, killed ? new Color(1f, 0.62f, 0.30f) : new Color(1f, 0.74f, 0.42f),
+                    Kind == EnemyCatalog.Boss ? 1.6f : 1f, killed);
             }
             if (killed)
             {
@@ -2307,6 +2325,16 @@ namespace DeadlineZero.Gameplay
             {
                 return;
             }
+            if (ChargeActive && _animator.HasClip(DzEnemyAnimator.RunAttack))
+            {
+                PlayAuthored(DzEnemyAnimator.RunAttack);
+                return;
+            }
+            if (_animHoldLeft > 0f && _animator.HasClip(DzEnemyAnimator.HitReact))
+            {
+                PlayAuthored(DzEnemyAnimator.HitReact);
+                return;
+            }
             if (Kind != EnemyCatalog.Harrier && distance <= MeleeAttackAnimationRange() && _animator.HasClip(DzEnemyAnimator.IdleAttack))
             {
                 PlayAuthored(DzEnemyAnimator.IdleAttack);
@@ -2344,7 +2372,8 @@ namespace DeadlineZero.Gameplay
                 return;
             }
             CurrentAnim = name;
-            _animator.Play(name, name == DzEnemyAnimator.IdleAttack ? 0.08f : 0.12f);
+            float fade = (name == DzEnemyAnimator.IdleAttack || name == DzEnemyAnimator.HitReact) ? 0.08f : 0.12f;
+            _animator.Play(name, fade);
         }
 
         // ---------------------------------------------------------------------------------

@@ -626,6 +626,7 @@ namespace DeadlineZero.Gameplay
             DashTimeLeft = DASH_DURATION_SECONDS;
             DashCooldown = DASH_COOLDOWN_SECONDS * DashCooldownMultiplier;
             Invulnerability = Mathf.Max(Invulnerability, DASH_INVULNERABILITY_SECONDS);
+            DzFx.DashBurst(transform.position, HeroAccent, 1.1f);
             Action<Vector3> started = DashStarted;
             if (started != null)
             {
@@ -1143,6 +1144,7 @@ namespace DeadlineZero.Gameplay
             }
             _recoil = 1f;
             DzFlashLight.Flash(muzzleBase, new Color(1f, 0.78f, 0.36f), 2.0f, 6f, 0.07f);
+            DzFx.Muzzle(muzzleBase, baseDirection, new Color(1f, 0.80f, 0.42f), 1f);
             ProjectilePool pool = Pool != null ? Pool : ProjectilePool.Ensure();
             Weapon.FireVolley(pool, muzzleBase, baseDirection);
         }
@@ -1278,7 +1280,7 @@ namespace DeadlineZero.Gameplay
                     Quaternion.Euler(-8f, 0f, 0f));
             }
 
-            Material auraMaterial = DzGameplayVisuals.Unlit(OverdriveAuraColor, 2.4f, true);
+            Material auraMaterial = DzAssetLibrary.AuraMaterial(OverdriveAuraColor, 1.9f, 2.6f, 0.8f, 2.4f, 2.0f);
             _overdriveAura = DzGameplayVisuals.Part(
                 "OverdriveAura", transform, DzGameplayVisuals.Sphere,
                 new Vector3(0f, 0.45f, 0f), new Vector3(1.7f, 0.28f, 1.7f), auraMaterial);

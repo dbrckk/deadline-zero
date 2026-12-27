@@ -9,6 +9,7 @@ if [ ! -x "$BIN" ]; then
 fi
 cd "$ROOT"
 python3 tools/textures/generate_gear_textures.py
+python3 tools/textures/generate_fx_textures.py
 for script in build_v2_armor.py build_v2_headgear.py build_weapons.py build_enemy_armor.py build_enemy_signatures.py build_pickups.py; do
   "$BIN" -b --factory-startup --python-exit-code 1 -P "tools/blender/$script"
 done

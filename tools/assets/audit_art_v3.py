@@ -24,10 +24,11 @@ SIGNATURES = ["dz_enemy_runner_blades", "dz_enemy_brute_shoulders", "dz_enemy_ch
 SIGILS = ["dz_boss_sigil_quarantine", "dz_boss_sigil_cinder", "dz_boss_sigil_reactor",
           "dz_boss_sigil_drowned"]
 PICKUPS = ["dz_xp_orb", "dz_medkit", "dz_field_cache"]
+FX_TEXTURES = ["fx_spark.png", "fx_ring.png", "fx_flare.png", "fx_streak.png"]
 TEXTURE_SETS = ["gear_metal", "gear_polymer", "gear_rubber", "enemy_armor", "boss_metal"]
 TEXTURE_FILES = [f"{texture_set}_{suffix}.png"
                  for texture_set in TEXTURE_SETS
-                 for suffix in ("albedo", "normal", "orm")]
+                 for suffix in ("albedo", "normal", "orm")] + FX_TEXTURES
 GAME_BONES = ["Hips", "Torso", "Head", "UpperArm.L", "UpperArm.R", "LowerArm.L", "LowerArm.R",
               "UpperLeg.L", "UpperLeg.R", "LowerLeg.L", "LowerLeg.R", "Foot.L", "Foot.R"]
 

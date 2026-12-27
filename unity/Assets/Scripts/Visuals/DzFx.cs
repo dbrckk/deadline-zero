@@ -1,0 +1,341 @@
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace DeadlineZero.Visuals
+{
+    /// <summary>
+    /// Pooled additive billboard VFX (muzzle flare, impact sparks, shock rings, dash streaks).
+    /// A hidden runner owns a fixed pool of camera-facing quads sharing cached
+    /// DeadlineZero/DZFxBillboard materials (one per generated FX sprite). Motion and fading
+    /// run in Update; spawns while EffectsReduced() emit fewer particles.
+    /// </summary>
+    public static class DzFx
+    {
+        public const int PoolSize = 40;
+
+        public static int ActiveCount
+        {
+            get { return _runner != null ? _runner.ActiveCount : 0; }
+        }
+
+        private static Runner _runner;
+        private static Mesh _quad;
+
+        public static void Muzzle(Vector3 position, Vector3 direction, Color color, float scale = 1f)
+        {
+            Vector3 forward = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.forward;
+            EnsureRunner();
+            if (_runner == null)
+            {
+                return;
+            }
+            float s = Mathf.Max(0.2f, scale);
+            _runner.Spawn("fx_flare", position + forward * 0.06f, Vector3.zero, color,
+                0.40f * s, 0.62f * s, 0.07f, false, 1f, 0f, 0f, 0f, 0f);
+            if (DzPerformance.EffectsReduced())
+            {
+                return;
+            }
+            for (int i = 0; i < 2; i++)
+            {
+                Vector3 jitter = Random.insideUnitSphere * 1.4f;
+                Vector3 velocity = forward * 5.5f + jitter;
+                _runner.Spawn("fx_spark", position, velocity, color,
+                    0.16f * s, 0.03f * s, 0.16f, false, 1f, 1.4f, 2.5f, 0f, 0f);
+            }
+        }
+
+        public static void Impact(Vector3 position, Color color, float scale = 1f, bool kill = false)
+        {
+            EnsureRunner();
+            if (_runner == null)
+            {
+                return;
+            }
+            bool reduced = DzPerformance.EffectsReduced();
+            float s = Mathf.Max(0.2f, scale * (kill ? 1.25f : 1f));
+            _runner.Spawn("fx_flare", position, Vector3.zero, color,
+                0.34f * s, 0.72f * s, 0.09f, false, 1f, 0f, 0f, 0f, 0f);
+            _runner.Spawn("fx_ring", position + new Vector3(0f, 0.025f, 0f), Vector3.zero, color,
+                (kill ? 0.55f : 0.34f) * s, (kill ? 2.1f : 1.15f) * s, kill ? 0.36f : 0.24f,
+                true, 1f, 0f, 0f, 0f, 0f);
+            int sparks = (kill ? 8 : 4) / (reduced ? 2 : 1);
+            for (int i = 0; i < sparks; i++)
+            {
+                Vector3 dir = Random.onUnitSphere;
+                dir.y = Mathf.Abs(dir.y) * 0.85f + 0.15f;
+                Vector3 velocity = dir.normalized * Random.Range(2.4f, 5.2f) * s;
+                float life = Random.Range(0.20f, 0.38f);
+                _runner.Spawn("fx_spark", position, velocity, color,
+                    Random.Range(0.09f, 0.15f) * s, 0.02f * s, life, false, 1f, 4.0f, 1.6f, 0f, 0f);
+            }
+        }
+
+        public static void DashBurst(Vector3 position, Color color, float scale = 1f)
+        {
+            EnsureRunner();
+            if (_runner == null)
+            {
+                return;
+            }
+            bool reduced = DzPerformance.EffectsReduced();
+            float s = Mathf.Max(0.2f, scale);
+            _runner.Spawn("fx_ring", position + new Vector3(0f, 0.06f, 0f), Vector3.zero, color,
+                0.45f * s, 1.75f * s, 0.30f, true, 1f, 0f, 0f, 0f, 0f);
+            if (reduced)
+            {
+                return;
+            }
+            for (int i = 0; i < 6; i++)
+            {
+                float angle = (i / 6f) * Mathf.PI * 2f + Random.Range(-0.3f, 0.3f);
+                Vector3 dir = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
+                Vector3 velocity = dir * Random.Range(1.8f, 3.2f) + new Vector3(0f, 0.35f, 0f);
+                _runner.Spawn("fx_streak", position + new Vector3(0f, 0.18f, 0f), velocity, color,
+                    0.55f * s, 0.20f * s, 0.20f, false, 4.2f, 0f, 2.0f, 0f, 2.4f);
+            }
+        }
+
+        public static void ResetForProbe()
+        {
+            if (_runner != null)
+            {
+                GameObject go = _runner.gameObject;
+                _runner = null;
+                if (Application.isPlaying)
+                {
+                    Object.Destroy(go);
+                }
+                else
+                {
+                    Object.DestroyImmediate(go);
+                }
+            }
+        }
+
+        private static void EnsureRunner()
+        {
+            if (_runner != null)
+            {
+                return;
+            }
+            if (_quad == null)
+            {
+                _quad = BuildQuadMesh();
+            }
+            if (_quad == null)
+            {
+                return;
+            }
+            GameObject host = new GameObject("DzFxPool");
+            if (Application.isPlaying)
+            {
+                Object.DontDestroyOnLoad(host);
+            }
+            _runner = host.AddComponent<Runner>();
+            _runner.Configure(_quad);
+        }
+
+        private static Mesh BuildQuadMesh()
+        {
+            GameObject temp = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            MeshFilter filter = temp.GetComponent<MeshFilter>();
+            Mesh mesh = filter != null ? filter.sharedMesh : null;
+            Collider collider = temp.GetComponent<Collider>();
+            if (collider != null)
+            {
+                if (Application.isPlaying)
+                {
+                    Object.Destroy(collider);
+                }
+                else
+                {
+                    Object.DestroyImmediate(collider);
+                }
+            }
+            if (Application.isPlaying)
+            {
+                Object.Destroy(temp);
+            }
+            else
+            {
+                Object.DestroyImmediate(temp);
+            }
+            return mesh;
+        }
+
+        private sealed class Particle
+        {
+            public GameObject Go;
+            public Transform T;
+            public MeshRenderer Renderer;
+            public MaterialPropertyBlock Block;
+            public bool Active;
+            public bool Flat;
+            public float Aspect;
+            public float Age;
+            public float Life;
+            public float StartScale;
+            public float EndScale;
+            public float Gravity;
+            public float Drag;
+            public float Spin;
+            public float Angle;
+            public Vector3 Velocity;
+            public Color Color;
+        }
+
+        private sealed class Runner : MonoBehaviour
+        {
+            private readonly Particle[] _particles = new Particle[PoolSize];
+            private Mesh _quad;
+            private int _nextIndex;
+            private int _activeCount;
+
+            public int ActiveCount
+            {
+                get { return _activeCount; }
+            }
+
+            public void Configure(Mesh quad)
+            {
+                _quad = quad;
+            }
+
+            public void Spawn(string kind, Vector3 position, Vector3 velocity, Color color,
+                float startScale, float endScale, float life, bool flat, float aspect,
+                float gravity, float drag, float spin, float angle)
+            {
+                Particle particle = null;
+                for (int attempt = 0; attempt < PoolSize; attempt++)
+                {
+                    int index = (_nextIndex + attempt) % PoolSize;
+                    if (_particles[index] == null || !_particles[index].Active)
+                    {
+                        particle = _particles[index];
+                        _nextIndex = (index + 1) % PoolSize;
+                        if (particle == null)
+                        {
+                            particle = CreateParticle();
+                            _particles[index] = particle;
+                        }
+                        break;
+                    }
+                }
+                if (particle == null)
+                {
+                    int index = _nextIndex % PoolSize;
+                    _nextIndex = (index + 1) % PoolSize;
+                    particle = _particles[index];
+                    if (particle == null)
+                    {
+                        particle = CreateParticle();
+                        _particles[index] = particle;
+                    }
+                    if (particle.Active)
+                    {
+                        particle.Active = false;
+                        _activeCount = Mathf.Max(0, _activeCount - 1);
+                    }
+                }
+                particle.Active = true;
+                _activeCount++;
+                particle.Flat = flat;
+                particle.Aspect = Mathf.Max(0.1f, aspect);
+                particle.Age = 0f;
+                particle.Life = Mathf.Max(0.02f, life);
+                particle.StartScale = Mathf.Max(0.01f, startScale);
+                particle.EndScale = Mathf.Max(0.01f, endScale);
+                particle.Gravity = gravity;
+                particle.Drag = drag;
+                particle.Spin = spin;
+                particle.Angle = angle;
+                particle.Velocity = velocity;
+                particle.Color = color;
+                particle.Renderer.sharedMaterial = DzAssetLibrary.FxMaterial(kind);
+                particle.T.position = position;
+                particle.Go.SetActive(true);
+                particle.Block.SetColor("_Color", color);
+                particle.Renderer.SetPropertyBlock(particle.Block);
+                ApplyTransform(particle, 0f);
+            }
+
+            private Particle CreateParticle()
+            {
+                GameObject go = new GameObject("DzFxQuad");
+                go.transform.SetParent(transform, false);
+                MeshFilter filter = go.AddComponent<MeshFilter>();
+                filter.sharedMesh = _quad;
+                MeshRenderer renderer = go.AddComponent<MeshRenderer>();
+                renderer.shadowCastingMode = ShadowCastingMode.Off;
+                renderer.receiveShadows = false;
+                MaterialPropertyBlock block = new MaterialPropertyBlock();
+                return new Particle
+                {
+                    Go = go,
+                    T = go.transform,
+                    Renderer = renderer,
+                    Block = block
+                };
+            }
+
+            private void Update()
+            {
+                float delta = Time.deltaTime;
+                Camera cam = Camera.main;
+                Quaternion camRotation = cam != null ? cam.transform.rotation : Quaternion.identity;
+                bool any = false;
+                for (int i = 0; i < _particles.Length; i++)
+                {
+                    Particle particle = _particles[i];
+                    if (particle == null || !particle.Active)
+                    {
+                        continue;
+                    }
+                    particle.Age += delta;
+                    if (particle.Age >= particle.Life)
+                    {
+                        particle.Active = false;
+                        _activeCount = Mathf.Max(0, _activeCount - 1);
+                        particle.Go.SetActive(false);
+                        continue;
+                    }
+                    any = true;
+                    if (particle.Gravity != 0f)
+                    {
+                        particle.Velocity += new Vector3(0f, -particle.Gravity, 0f) * delta;
+                    }
+                    if (particle.Drag > 0f)
+                    {
+                        particle.Velocity *= Mathf.Exp(-particle.Drag * delta);
+                    }
+                    if (particle.Velocity.sqrMagnitude > 0.000001f)
+                    {
+                        particle.T.position += particle.Velocity * delta;
+                    }
+                    particle.Angle += particle.Spin * delta;
+                    float t = Mathf.Clamp01(particle.Age / particle.Life);
+                    ApplyTransform(particle, t);
+                    Quaternion facing = particle.Flat
+                        ? Quaternion.Euler(90f, 0f, 0f)
+                        : camRotation * Quaternion.Euler(0f, 0f, particle.Angle);
+                    particle.T.rotation = facing;
+                    Color color = particle.Color;
+                    color.a *= Mathf.Pow(1f - t, 1.35f);
+                    particle.Block.SetColor("_Color", color);
+                    particle.Renderer.SetPropertyBlock(particle.Block);
+                }
+                if (!any && _activeCount < 0)
+                {
+                    _activeCount = 0;
+                }
+            }
+
+            private static void ApplyTransform(Particle particle, float t)
+            {
+                float size = Mathf.Lerp(particle.StartScale, particle.EndScale, t);
+                particle.T.localScale = new Vector3(size * particle.Aspect, size, 1f);
+            }
+        }
+    }
+}

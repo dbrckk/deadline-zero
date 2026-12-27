@@ -276,6 +276,35 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
     https://github.com/dbrckk/deadline-zero/releases/tag/android-test-41).
   - Reste : revue visuelle réelle sur téléphone (alignement arme/mains, triplanaire, coût
     MSAA/ombres douces), workflow `blender-art-v3.yml` (jamais exécuté), CI Unity (401).
+- **Passe FX & lumière v5 (2026-12-27, `android-test-42`)** :
+  - Shaders : nouveau `DZEnergyAura.shader` (additif, bruit procédural objet 2 octaves, fresnel,
+    pulsation — sans texture) utilisé pour l'aura d'overdrive du héros via
+    `DzAssetLibrary.AuraMaterial` ; nouveau `DZFxBillboard.shader` (additif, `_MainTex` +
+    `_Color` par MPB + `_Intensity`) pour les sprites de combat, matérialisés par
+    `DzAssetLibrary.FxMaterial`.
+  - VFX : `tools/textures/generate_fx_textures.py` génère 4 PNG 128 px (`fx_spark`, `fx_ring`,
+    `fx_flare`, `fx_streak`) ; nouveau pool `DzFx` (40 quads partagés, billboard caméra ou
+    anneaux au sol, vélocité/gravité/drag/fondu, `EffectsReduced` divise les particules) :
+    flash de bouche + étincelles au tir (`PlayerController.FireAt`), anneau + étincelles + flare
+    à l'impact et à la mort (`Enemy.TakeDamageInternal`, échelle boss 1,6×), anneau + traînées
+    au dash (`DzFx.DashBurst`).
+  - Animation ennemie : `DzEnemyAnimator` mappe 6 clips Quaternius supplémentaires (`Run`,
+    `Run_Attack`, `Idle`, `Punch`, `HitReact`, `Jump`) ; chargeur → `Run_Attack`, réaction
+    `HitReact` (0,16 s, 0,08 s de fondu, cooldown 1,6 s) sur Brute/Elite/Boss touchés.
+  - Lumière : `LightingDirector` passe l'ambiance en Trilight (ciel/équateur/sol dérivés du
+    thème), respiration de la lumière clé (0,95–1,00, boost +10 %/phase de boss, teinte chaude
+    en phase 2/3) et balayage orbital des 2 lumières de contour (±2,4 m / ±1,8 m, coupé si
+    `ReducedFlashes`).
+  - Validation : `FX_TEXTURES_OK files=4`, `ART_V3_GATE_OK assets=38 heroes=4 textures=19`,
+    `UNITY_ASSET_CONVERSION_OK fbx=84 textures=56 audio=0`, `DZ_PROBES_ALL_OK count=16`
+    (`visual_v5 aura=fx=1 fx_spawn=10+13+20 enemy_clips=hit+run_attack
+    lighting=trilight+rim+key`), smoke `DZ_PLAY_SMOKE frames=8632 labels=56 labels_with_text=49
+    labels_with_font=56 enemies=8 animators=9 exceptions=0`, build test `probes=16` →
+    pré-release `android-test-42` (APK 71 192 775 o, sha256
+    `dd521068f5d79a135f9a6a4513a192bf46b0fe4034318b14ec91058e7280bc5a`,
+    https://github.com/dbrckk/deadline-zero/releases/tag/android-test-42).
+  - Reste : revue visuelle sur téléphone (lisibilité des sprites additifs, coût du pool, teinte
+    Trilight par secteur), workflow `blender-art-v3.yml`, CI Unity (401).
 
 ## Overtime + self-hosted status
 
