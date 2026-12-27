@@ -61,25 +61,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T00:17:15Z
+Generated: 2026-12-27T00:19:09Z
 
 ### Git
 - Branch: `main`
-- Head: `6c9a25343d7c`
-- Commit date: 2026-12-27T01:16:53+01:00
-- Commit: feat(art): add headless Eevee review renderer for v3 assets
+- Head: `c8f814741664`
+- Commit date: 2026-12-27T01:18:39+01:00
+- Commit: feat(art): enrich survivor v3 helmets with rails, hoses and hero crests
 - Tracked files: 1735
 
 ### Recently changed files
+- `godot/assets/generated/actors/dz_v2_helmet_anvil.glb`
+- `godot/assets/generated/actors/dz_v2_helmet_rook.glb`
+- `godot/assets/generated/actors/dz_v2_helmet_vesper.glb`
+- `godot/assets/generated/actors/dz_v2_helmet_wraith.glb`
+- `tools/blender/build_v2_headgear.py`
+- `godot/assets/generated/actors/dz_v2_armor_anvil.glb`
+- `godot/assets/generated/actors/dz_v2_armor_anvil_lod1.glb`
+- `godot/assets/generated/actors/dz_v2_armor_anvil_lod2.glb`
+- `godot/assets/generated/actors/dz_v2_armor_rook.glb`
+- `godot/assets/generated/actors/dz_v2_armor_rook_lod1.glb`
+- `godot/assets/generated/actors/dz_v2_armor_rook_lod2.glb`
+- `godot/assets/generated/actors/dz_v2_armor_vesper.glb`
+- `godot/assets/generated/actors/dz_v2_armor_vesper_lod1.glb`
+- `godot/assets/generated/actors/dz_v2_armor_vesper_lod2.glb`
+- `godot/assets/generated/actors/dz_v2_armor_wraith.glb`
+- `godot/assets/generated/actors/dz_v2_armor_wraith_lod1.glb`
+- `godot/assets/generated/actors/dz_v2_armor_wraith_lod2.glb`
+- `tools/blender/build_v2_armor.py`
 - `tools/blender/render_art_review.py`
 - `.github/workflows/blender-art-v3.yml`
-- `tools/blender/build_art_v3.sh`
-- `tools/assets/audit_art_v3.py`
-- `README.md`
-- `docs/ANDROID_QA_UNITY.md`
-- `docs/UNITY_MIGRATION.md`
-- `tools/unity/build_local.sh`
-- `unity/Assets/Editor/DzAndroidBuild.cs`
 
 ### Project signals
 - `build.gradle`

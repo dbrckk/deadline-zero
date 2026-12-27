@@ -1,59 +1,157 @@
 {
   "schema_version": 1,
   "generated_by": "dbrckk/repo-brain",
-  "base": "be46027792554d8171996b5ffbc6340155c63aa9",
-  "head": "6c9a25343d7c1d50437f32b9c7810efc85a18016",
+  "base": "6c9a25343d7c1d50437f32b9c7810efc85a18016",
+  "head": "c8f8147416640b18ea0cd89259a21d6bff725e33",
   "index_mode": "incremental",
   "changed_files": [
     {
-      "path": ".github/workflows/blender-art-v3.yml",
-      "status": "A"
+      "path": "godot/assets/generated/actors/dz_v2_armor_anvil.glb",
+      "status": "M"
     },
     {
-      "path": "tools/blender/build_art_v3.sh",
-      "status": "A"
+      "path": "godot/assets/generated/actors/dz_v2_armor_anvil_lod1.glb",
+      "status": "M"
     },
     {
-      "path": "tools/blender/render_art_review.py",
-      "status": "A"
+      "path": "godot/assets/generated/actors/dz_v2_armor_anvil_lod2.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_rook.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_rook_lod1.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_rook_lod2.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_vesper.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_vesper_lod1.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_vesper_lod2.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_wraith.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_wraith_lod1.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_wraith_lod2.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_helmet_anvil.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_helmet_rook.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_helmet_vesper.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_helmet_wraith.glb",
+      "status": "M"
+    },
+    {
+      "path": "tools/blender/build_v2_armor.py",
+      "status": "M"
+    },
+    {
+      "path": "tools/blender/build_v2_headgear.py",
+      "status": "M"
     }
   ],
   "changed_source_files": [
-    "tools/blender/render_art_review.py"
+    "tools/blender/build_v2_armor.py",
+    "tools/blender/build_v2_headgear.py"
   ],
   "impacted_files": [
-    "tools/blender/render_art_review.py"
+    "tools/blender/build_v2_armor.py",
+    "tools/blender/build_v2_headgear.py"
   ],
   "impacted_symbols": [
     {
-      "name": "parse_args",
+      "name": "mats",
       "kind": "function",
-      "file": "tools/blender/render_art_review.py",
+      "file": "tools/blender/build_v2_armor.py",
       "line": 17
     },
     {
-      "name": "setup_scene",
+      "name": "finish",
       "kind": "function",
-      "file": "tools/blender/render_art_review.py",
+      "file": "tools/blender/build_v2_armor.py",
+      "line": 30
+    },
+    {
+      "name": "add_to_bone",
+      "kind": "function",
+      "file": "tools/blender/build_v2_armor.py",
+      "line": 37
+    },
+    {
+      "name": "decorate_hero",
+      "kind": "function",
+      "file": "tools/blender/build_v2_armor.py",
+      "line": 48
+    },
+    {
+      "name": "bolt",
+      "kind": "function",
+      "file": "tools/blender/build_v2_armor.py",
+      "line": 49
+    },
+    {
+      "name": "build_hero",
+      "kind": "function",
+      "file": "tools/blender/build_v2_armor.py",
+      "line": 128
+    },
+    {
+      "name": "mat_main",
+      "kind": "function",
+      "file": "tools/blender/build_v2_headgear.py",
+      "line": 22
+    },
+    {
+      "name": "mat_rubber",
+      "kind": "function",
+      "file": "tools/blender/build_v2_headgear.py",
       "line": 26
     },
     {
-      "name": "setup_camera",
+      "name": "mat_glow",
       "kind": "function",
-      "file": "tools/blender/render_art_review.py",
-      "line": 55
+      "file": "tools/blender/build_v2_headgear.py",
+      "line": 30
     },
     {
-      "name": "render_one",
+      "name": "decorate_helmet",
       "kind": "function",
-      "file": "tools/blender/render_art_review.py",
-      "line": 73
+      "file": "tools/blender/build_v2_headgear.py",
+      "line": 40
     },
     {
-      "name": "main",
+      "name": "build_hero",
       "kind": "function",
-      "file": "tools/blender/render_art_review.py",
-      "line": 92
+      "file": "tools/blender/build_v2_headgear.py",
+      "line": 71
     }
   ],
   "selected_tests": []

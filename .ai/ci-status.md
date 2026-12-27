@@ -1,18 +1,14 @@
 # CI status
 
-Summary: 4 success / 1 failure / 2 active
+Summary: 0 success / 0 failure / 6 active
 
-- Verify: queued / pending (6c9a2534)
-- Responsive UI QA: in_progress / pending (6c9a2534)
-- Responsive UI QA: completed / success (be460277)
-- Verify: completed / cancelled (be460277)
-- Rex Android Acceptance: completed / success (256af1ab)
-- Rex Android Acceptance: completed / success (256af1ab)
-- Rex Animation Smoke: completed / success (d692db75)
-- Verify: completed / failure (d692db75)
-
-## Latest failed run structure
-- Job: android-runtime
-  - Failed step: Smoke-test Android runtime and capture gameplay
+- Godot Play Screenshots: in_progress / pending (c8f81474)
+- Verify: in_progress / pending (c8f81474)
+- Responsive UI QA: in_progress / pending (c8f81474)
+- Godot Android First Playable: in_progress / pending (c8f81474)
+- Godot Play AAB Verify: in_progress / pending (c8f81474)
+- Godot 3D Verify: in_progress / pending (c8f81474)
+- Verify: completed / cancelled (3b80aa71)
+- Godot Play AAB Verify: completed / cancelled (3b80aa71)
 
 > Generated summary only; inspect GitHub Actions for full logs when needed.

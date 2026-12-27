@@ -43272,6 +43272,35 @@ def finish(parts, name, bone)
 ⋮----
 obj = hs.join_objects(parts, name)
 ⋮----
+def add_to_bone(objects, bone, parts)
+⋮----
+joined = hs.join_objects([obj] + parts, obj.name)
+⋮----
+def decorate_hero(hero, objects, main, rubber, glow)
+⋮----
+def bolt(prefix, loc, mat=main, r=0.011, d=0.016, rot=(0.0, 0.0, 0.0))
+⋮----
+# --- Torso: layered keel plate, vents, harness, pack, conduits -------------------
+t = [hs.box("TorsoKeel", (0.150, 0.052, 0.250), (0.0, -0.172, 1.240), mat=main, bevel=0.012),
+⋮----
+# --- Hips: dump pouches, canisters, thigh rig, buckle bolts ----------------------
+h = [hs.box("HipPlateFront", (0.120, 0.036, 0.086), (0.0, -0.146, 0.910), mat=main, bevel=0.008),
+⋮----
+bone_arm = "UpperArm.L" if sx > 0 else "UpperArm.R"
+arm = [hs.box(f"PauldronLayer_{tag}", (0.150, 0.200, 0.062), (sx * 0.252, 0.0, 1.512), mat=main, bevel=0.010,
+⋮----
+bone_fore = "LowerArm.L" if sx > 0 else "LowerArm.R"
+fore = [hs.box(f"BracerRail_{tag}", (0.030, 0.116, 0.200), (sx * 0.408, -0.070, 1.145), mat=rubber, bevel=0.006),
+⋮----
+bone_thigh = "UpperLeg.L" if sx > 0 else "UpperLeg.R"
+thigh = [hs.box(f"ThighStrap_{tag}", (0.130, 0.128, 0.044), (sx * 0.122, -0.052, 0.700), mat=rubber, bevel=0.008)]
+⋮----
+bone_shin = "LowerLeg.L" if sx > 0 else "LowerLeg.R"
+shin = [hs.box(f"GreaveFin_{tag}", (0.026, 0.090, 0.210), (sx * 0.180, -0.052, 0.345), mat=main, bevel=0.008,
+⋮----
+bone_foot = "Foot.L" if sx > 0 else "Foot.R"
+foot = [hs.box(f"BootTread_{tag}", (0.130, 0.230, 0.026), (sx * 0.135, -0.075, 0.014), mat=rubber, bevel=0.005),
+⋮----
 def build_hero(hero: str) -> None
 ⋮----
 objects = []
@@ -43311,6 +43340,14 @@ def mat_rubber()
 def mat_glow(hero: str)
 ⋮----
 color = {
+⋮----
+def decorate_helmet(hero, m, r, g, main, rubber, glow)
+⋮----
+# Bolts de jupe + rails latéraux + module arrière communs aux 4 héros.
+⋮----
+# Crête spécifique par héros (silhouette lisible à l'échelle téléphone).
+⋮----
+else:  # wraith
 ⋮----
 def build_hero(hero: str) -> None
 ⋮----

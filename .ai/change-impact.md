@@ -1,15 +1,17 @@
 # Change impact
 
-Base: b2468caab44afad9e78b087ad4b464b581786ff9
-Head: 6c9a25343d7c1d50437f32b9c7810efc85a18016
+Base: 3b80aa71d0595959f9e4e33bd8cb7646477dbc0c
+Head: c8f8147416640b18ea0cd89259a21d6bff725e33
 
 ## Changed files
-- A .github/workflows/blender-art-v3.yml
-- A tools/blender/build_art_v3.sh
-- A tools/blender/render_art_review.py
+- M godot/assets/generated/actors/dz_v2_helmet_anvil.glb
+- M godot/assets/generated/actors/dz_v2_helmet_rook.glb
+- M godot/assets/generated/actors/dz_v2_helmet_vesper.glb
+- M godot/assets/generated/actors/dz_v2_helmet_wraith.glb
+- M tools/blender/build_v2_headgear.py
 
 ## Affected areas
-- .github
+- godot
 - tools
 
 ## Related test candidates
