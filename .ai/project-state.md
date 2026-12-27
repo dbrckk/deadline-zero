@@ -61,36 +61,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T00:24:12Z
+Generated: 2026-12-27T00:27:25Z
 
 ### Git
 - Branch: `main`
-- Head: `2c9c7a3d1cdd`
-- Commit date: 2026-12-27T01:23:34+01:00
-- Commit: feat(art): v3 enemy armor kits (rib plates, harness, back tank, straps)
+- Head: `4a07c50ce75d`
+- Commit date: 2026-12-27T01:27:03+01:00
+- Commit: feat(art): v3 enemy signatures and boss frame/sigils detail pass
 - Tracked files: 1735
 
 ### Recently changed files
+- `godot/assets/generated/enemies/dz_boss_frame.glb`
+- `godot/assets/generated/enemies/dz_boss_sigil_cinder.glb`
+- `godot/assets/generated/enemies/dz_boss_sigil_drowned.glb`
+- `godot/assets/generated/enemies/dz_boss_sigil_quarantine.glb`
+- `godot/assets/generated/enemies/dz_boss_sigil_reactor.glb`
+- `godot/assets/generated/enemies/dz_enemy_brute_shoulders.glb`
+- `godot/assets/generated/enemies/dz_enemy_charger_ram.glb`
+- `godot/assets/generated/enemies/dz_enemy_elite_crown.glb`
+- `godot/assets/generated/enemies/dz_enemy_harrier_wings.glb`
+- `godot/assets/generated/enemies/dz_enemy_regenerator_sacs.glb`
+- `godot/assets/generated/enemies/dz_enemy_runner_blades.glb`
+- `tools/blender/build_enemy_signatures.py`
+- `play/store/feature-graphic.png`
+- `play/store/phone-screenshots/01-first-playable.png`
+- `play/store/phone-screenshots/02-midrun-pressure.png`
+- `play/store/phone-screenshots/03-boss-encounter.png`
+- `play/store/phone-screenshots/04-upgrade-choice.png`
+- `play/store/phone-screenshots/05-run-end.png`
 - `godot/assets/generated/enemies/dz_enemy_armor_basic.glb`
 - `godot/assets/generated/enemies/dz_enemy_armor_chubby.glb`
-- `tools/blender/build_enemy_armor.py`
-- `godot/assets/generated/actors/dz_anvil_v2.glb`
-- `godot/assets/generated/actors/dz_rook_v2.glb`
-- `godot/assets/generated/actors/dz_vesper_v2.glb`
-- `godot/assets/generated/actors/dz_wraith_v2.glb`
-- `tools/blender/animate_v2_character.py`
-- `godot/assets/generated/weapons/dz_weapon_arc.glb`
-- `godot/assets/generated/weapons/dz_weapon_cryo.glb`
-- `godot/assets/generated/weapons/dz_weapon_inferno.glb`
-- `godot/assets/generated/weapons/dz_weapon_rail.glb`
-- `godot/assets/generated/weapons/dz_weapon_scatter.glb`
-- `godot/assets/generated/weapons/dz_weapon_vanguard.glb`
-- `tools/blender/build_weapons.py`
-- `godot/assets/generated/actors/dz_v2_helmet_anvil.glb`
-- `godot/assets/generated/actors/dz_v2_helmet_rook.glb`
-- `godot/assets/generated/actors/dz_v2_helmet_vesper.glb`
-- `godot/assets/generated/actors/dz_v2_helmet_wraith.glb`
-- `tools/blender/build_v2_headgear.py`
 
 ### Project signals
 - `build.gradle`

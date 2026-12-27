@@ -1,12 +1,21 @@
 # Change impact
 
-Base: a24965bd0bca7bfcc57a317db62c487eb0cd9d4f
-Head: 2c9c7a3d1cdda7cde7aefb389c36eb16a479780f
+Base: 42a13f139a6689a24786253e4c59222d03e871a1
+Head: 4a07c50ce75df4ac20fa77beb6d14d3a811c100d
 
 ## Changed files
-- M godot/assets/generated/enemies/dz_enemy_armor_basic.glb
-- M godot/assets/generated/enemies/dz_enemy_armor_chubby.glb
-- M tools/blender/build_enemy_armor.py
+- M godot/assets/generated/enemies/dz_boss_frame.glb
+- M godot/assets/generated/enemies/dz_boss_sigil_cinder.glb
+- M godot/assets/generated/enemies/dz_boss_sigil_drowned.glb
+- M godot/assets/generated/enemies/dz_boss_sigil_quarantine.glb
+- M godot/assets/generated/enemies/dz_boss_sigil_reactor.glb
+- M godot/assets/generated/enemies/dz_enemy_brute_shoulders.glb
+- M godot/assets/generated/enemies/dz_enemy_charger_ram.glb
+- M godot/assets/generated/enemies/dz_enemy_elite_crown.glb
+- M godot/assets/generated/enemies/dz_enemy_harrier_wings.glb
+- M godot/assets/generated/enemies/dz_enemy_regenerator_sacs.glb
+- M godot/assets/generated/enemies/dz_enemy_runner_blades.glb
+- M tools/blender/build_enemy_signatures.py
 
 ## Affected areas
 - godot

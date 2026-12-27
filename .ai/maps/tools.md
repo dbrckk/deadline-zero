@@ -2190,6 +2190,8 @@ blade_pts = [
 # glowing inlaid edge channel and emitter tip on the blade face
 edge = [(0.078, 0.140), (0.112, 0.140), (0.204, 0.350), (0.170, 0.350)]
 ⋮----
+# v3 detail: layered finger blades, emitter strips, guard plates, rivets
+⋮----
 anchor = (sx * 0.43, 0.82, 0.02)
 orient = (0, sx * 16, 0)
 ⋮----
@@ -2203,6 +2205,8 @@ m = []
 ⋮----
 # twin short exhaust stacks with heat shields
 ⋮----
+# v3 detail: crown plate, spikes, lower lip, hinge drum, fins
+⋮----
 joined = finalize_at(m, f"BrutePlate{side}",
 ⋮----
 # separate narrow emissive edge
@@ -2214,6 +2218,8 @@ def build_charger_ram()
 ⋮----
 anchor = (0.0, 0.95, -0.40)
 # main armored front plate
+⋮----
+# v3 detail: twin side pistons, ram blade, claws, boss and extra bolts
 ⋮----
 # wedge horn with collar
 h = []
@@ -2236,6 +2242,9 @@ outer = [(0.51, 0.09), (0.44, 0.35), (0.79, 0.25), (0.58, -0.04)]
 # wingtip spike (cone points outward)
 ⋮----
 # sensor pod with ringed lens
+⋮----
+# v3 detail: trailing membrane, veins, root fairing, lower membrane, bolts
+tail_pts = [(0.30, -0.005), (0.44, 0.35), (0.86, 0.16), (0.60, -0.060)]
 ⋮----
 anchor = (sx * 0.52, 1.30, 0.12)
 orient = (0, -sx * 16, sx * 10)
@@ -2327,12 +2336,24 @@ core_glow = [gring("CoreHaloGlow", 0.205, 0.016, (0, 1.400, -0.52), glow, plane=
 # pipes from yoke back to bosses and wings
 p = []
 ⋮----
+# --- v3 detail layer: dorsal stacks, rib studs, cabling, collar spikes --------
+d = []
+⋮----
+dg = []
+⋮----
 # 8-11. Boss sector sigils
 ⋮----
 def sigil_materials(trim_color=(0.32, 0.105, 0.050))
 ⋮----
 trim = hs.material("M_Boss_Trim", trim_color, 0.48, 0.56)
 glow = hs.material("M_Boss_Glow", (1.0, 0.40, 0.14), 0.0, 0.30, (1.0, 0.38, 0.12), 2.3)
+⋮----
+def crown_details(metal, trim, glow, cy, radius, count, height)
+⋮----
+"""Outer crown ring of segments + spikes + rivets around the sigil Y axis."""
+⋮----
+a = math.tau * i / count
+deg = math.degrees(a) + 90.0
 ⋮----
 def build_sigil_quarantine()
 ⋮----

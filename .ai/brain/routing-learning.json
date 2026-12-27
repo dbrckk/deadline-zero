@@ -2,29 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "feat(gamefeel): world-space target lock reticle aligned to actual autoaim",
-      "terms": [
-        "actual",
-        "aligned",
-        "autoaim",
-        "feat",
-        "gamefeel",
-        "lock",
-        "reticle",
-        "target",
-        "world-space"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/scripts/AssetLibrary.gd",
-        "godot/scripts/Player.gd",
-        "godot/tests/industrial_kit_pbr_budget_test.gd",
-        "godot/tests/world_target_lock_test.gd",
-        "tools/blender/build_industrial_kit.py"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "feat(visual): soft mobile-safe contact shadows for 3D enemies",
       "terms": [
         "3d",
@@ -1457,6 +1434,25 @@
         "tools/blender/animate_v2_character.py",
         "tools/blender/build_enemy_armor.py"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(art): v3 enemy signatures and boss frame/sigils detail pass",
+      "terms": [
+        "art",
+        "boss",
+        "detail",
+        "enemy",
+        "feat",
+        "frame/sigils",
+        "pass",
+        "signatures",
+        "v3"
+      ],
+      "tests": [],
+      "useful": [
+        "tools/blender/build_enemy_signatures.py"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -2289,6 +2285,7 @@
       "godot/tests/spatial_hash_test.gd": 4,
       "tools/blender/animate_v2_character.py": 8,
       "tools/blender/build_enemy_armor.py": 12,
+      "tools/blender/build_enemy_signatures.py": 4,
       "tools/blender/build_survivor_armor.py": 4,
       "tools/blender/build_v2_armor.py": 12,
       "tools/blender/build_v2_headgear.py": 12,
@@ -2637,7 +2634,8 @@
       "godot/tests/enemy_silhouette_identity_test.gd": 4,
       "godot/tests/offscreen_threat_priority_test.gd": 4,
       "godot/tests/weapon_presentation_test.gd": 4,
-      "tools/audio/generate_deadline_zero_audio.py": 4
+      "tools/audio/generate_deadline_zero_audio.py": 4,
+      "tools/blender/build_enemy_signatures.py": 4
     },
     "bosses": {
       "godot/scripts/Enemy.gd": 8,
@@ -3501,6 +3499,7 @@
       "godot/scripts/Main.gd": 4,
       "godot/scripts/Player.gd": 4,
       "godot/tests/environment_identity_test.gd": 4,
+      "tools/blender/build_enemy_signatures.py": 4,
       "tools/blender/build_survivor_armor.py": 4,
       "tools/blender/build_weapons.py": 4,
       "tools/textures/generate_character_textures.py": 4
@@ -3723,7 +3722,8 @@
       "godot/tests/native_enemy_behavior_test.gd": 8,
       "godot/tests/weapon_protocol_behavior_test.gd": 4,
       "tools/blender/animate_v2_character.py": 4,
-      "tools/blender/build_enemy_armor.py": 12
+      "tools/blender/build_enemy_armor.py": 12,
+      "tools/blender/build_enemy_signatures.py": 4
     },
     "enforcing": {
       "godot/scripts/Main.gd": 4,
@@ -4211,6 +4211,9 @@
     "frame-pacing": {
       "godot/scripts/Main.gd": 4,
       "godot/tests/first_playable_run_path_test.gd": 4
+    },
+    "frame/sigils": {
+      "tools/blender/build_enemy_signatures.py": 4
     },
     "framing": {
       "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGameplayVisualProbeTest.java": 8,
@@ -5723,6 +5726,7 @@
       "godot/scripts/Main.gd": 4,
       "godot/scripts/StageCatalog.gd": 4,
       "godot/tests/weapon_presentation_test.gd": 4,
+      "tools/blender/build_enemy_signatures.py": 4,
       "tools/blender/build_weapons.py": 4
     },
     "paths": {
@@ -7048,6 +7052,9 @@
     "signal": {
       "godot/tests/player_damage_feedback_test.gd": 4
     },
+    "signatures": {
+      "tools/blender/build_enemy_signatures.py": 4
+    },
     "silhouette": {
       "godot/scripts/Enemy.gd": 12,
       "godot/scripts/Projectile.gd": 4,
@@ -7733,6 +7740,7 @@
     "v3": {
       "tools/blender/animate_v2_character.py": 4,
       "tools/blender/build_enemy_armor.py": 4,
+      "tools/blender/build_enemy_signatures.py": 4,
       "tools/blender/build_v2_armor.py": 4,
       "tools/blender/build_v2_headgear.py": 4,
       "tools/blender/build_weapons.py": 4,

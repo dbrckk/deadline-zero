@@ -5,360 +5,101 @@
   "semantic": false,
   "note": "Dependencies are known symbol names lexically present inside the symbol's AST/source range.",
   "symbols": {
-    "sin01": {
+    "B": {
       "source": {
-        "file": "tools/blender/animate_v2_character.py",
+        "file": "tools/blender/build_enemy_signatures.py",
         "start": 25,
         "end": 26
       },
       "symbol_dependencies": [],
       "dependency_count": 0
     },
-    "ease": {
+    "brot": {
       "source": {
-        "file": "tools/blender/animate_v2_character.py",
+        "file": "tools/blender/build_enemy_signatures.py",
         "start": 29,
         "end": 31
       },
       "symbol_dependencies": [],
       "dependency_count": 0
     },
-    "pulse": {
+    "gbox": {
       "source": {
-        "file": "tools/blender/animate_v2_character.py",
+        "file": "tools/blender/build_enemy_signatures.py",
         "start": 34,
         "end": 36
       },
-      "symbol_dependencies": [],
-      "dependency_count": 0
-    },
-    "deg3": {
-      "source": {
-        "file": "tools/blender/animate_v2_character.py",
-        "start": 39,
-        "end": 40
-      },
-      "symbol_dependencies": [],
-      "dependency_count": 0
-    },
-    "gait": {
-      "source": {
-        "file": "tools/blender/animate_v2_character.py",
-        "start": 43,
-        "end": 63
-      },
       "symbol_dependencies": [
         {
-          "symbol": "deg3",
+          "symbol": "B",
           "definitions": [
             {
-              "file": "tools/blender/animate_v2_character.py",
-              "line": 39,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "sin01",
-          "definitions": [
-            {
-              "file": "tools/blender/animate_v2_character.py",
+              "file": "tools/blender/build_enemy_signatures.py",
               "line": 25,
               "kind": "function",
               "language": "python"
             }
           ],
           "relation": "same_file"
-        }
-      ],
-      "dependency_count": 2
-    },
-    "idle": {
-      "source": {
-        "file": "tools/blender/animate_v2_character.py",
-        "start": 66,
-        "end": 84
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "deg3",
-          "definitions": [
-            {
-              "file": "tools/blender/animate_v2_character.py",
-              "line": 39,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
         },
         {
-          "symbol": "sin01",
-          "definitions": [
-            {
-              "file": "tools/blender/animate_v2_character.py",
-              "line": 25,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        }
-      ],
-      "dependency_count": 2
-    },
-    "idle_gun": {
-      "source": {
-        "file": "tools/blender/animate_v2_character.py",
-        "start": 87,
-        "end": 105
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "deg3",
-          "definitions": [
-            {
-              "file": "tools/blender/animate_v2_character.py",
-              "line": 39,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "sin01",
-          "definitions": [
-            {
-              "file": "tools/blender/animate_v2_character.py",
-              "line": 25,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        }
-      ],
-      "dependency_count": 2
-    },
-    "dash": {
-      "source": {
-        "file": "tools/blender/animate_v2_character.py",
-        "start": 108,
-        "end": 124
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "deg3",
-          "definitions": [
-            {
-              "file": "tools/blender/animate_v2_character.py",
-              "line": 39,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "sin01",
-          "definitions": [
-            {
-              "file": "tools/blender/animate_v2_character.py",
-              "line": 25,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        }
-      ],
-      "dependency_count": 2
-    },
-    "hit_react": {
-      "source": {
-        "file": "tools/blender/animate_v2_character.py",
-        "start": 127,
-        "end": 143
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "deg3",
-          "definitions": [
-            {
-              "file": "tools/blender/animate_v2_character.py",
-              "line": 39,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "pulse",
-          "definitions": [
-            {
-              "file": "tools/blender/animate_v2_character.py",
-              "line": 34,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        }
-      ],
-      "dependency_count": 2
-    },
-    "death": {
-      "source": {
-        "file": "tools/blender/animate_v2_character.py",
-        "start": 146,
-        "end": 166
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "deg3",
-          "definitions": [
-            {
-              "file": "tools/blender/animate_v2_character.py",
-              "line": 39,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "ease",
-          "definitions": [
-            {
-              "file": "tools/blender/animate_v2_character.py",
-              "line": 29,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        }
-      ],
-      "dependency_count": 2
-    },
-    "victory": {
-      "source": {
-        "file": "tools/blender/animate_v2_character.py",
-        "start": 169,
-        "end": 189
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "deg3",
-          "definitions": [
-            {
-              "file": "tools/blender/animate_v2_character.py",
-              "line": 39,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "ease",
-          "definitions": [
-            {
-              "file": "tools/blender/animate_v2_character.py",
-              "line": 29,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "pulse",
-          "definitions": [
-            {
-              "file": "tools/blender/animate_v2_character.py",
-              "line": 34,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "sin01",
-          "definitions": [
-            {
-              "file": "tools/blender/animate_v2_character.py",
-              "line": 25,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        }
-      ],
-      "dependency_count": 4
-    },
-    "main": {
-      "source": {
-        "file": "tools/blender/animate_v2_character.py",
-        "start": 209,
-        "end": 263
-      },
-      "symbol_dependencies": [],
-      "dependency_count": 0
-    },
-    "read_joints": {
-      "source": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "start": 28,
-        "end": 41
-      },
-      "symbol_dependencies": [],
-      "dependency_count": 0
-    },
-    "mats": {
-      "source": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "start": 44,
-        "end": 51
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "material",
+          "symbol": "box",
           "definitions": [
             {
               "file": "tools/blender/dz_hard_surface.py",
-              "line": 15,
+              "line": 53,
               "kind": "function",
               "language": "python"
             }
           ],
           "relation": "imported_module"
+        },
+        {
+          "symbol": "brot",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 29,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
         }
       ],
-      "dependency_count": 1
+      "dependency_count": 3
     },
-    "box": {
+    "gcyl": {
       "source": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "start": 54,
-        "end": 55
-      },
-      "symbol_dependencies": [],
-      "dependency_count": 0
-    },
-    "cyl": {
-      "source": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "start": 58,
-        "end": 62
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 39,
+        "end": 47
       },
       "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "brot",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 29,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
         {
           "symbol": "cylinder",
           "definitions": [
@@ -372,20 +113,122 @@
           "relation": "imported_module"
         }
       ],
-      "dependency_count": 1
+      "dependency_count": 3
     },
-    "bolt": {
+    "gbolt": {
       "source": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "start": 65,
-        "end": 66
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 50,
+        "end": 51
       },
       "symbol_dependencies": [
         {
-          "symbol": "cyl",
+          "symbol": "gcyl",
           "definitions": [
             {
-              "file": "tools/blender/build_enemy_armor.py",
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 39,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "gpipe": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 54,
+        "end": 55
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "pipe",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 112,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 2
+    },
+    "_finish_mesh": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 58,
+        "end": 74
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_finish",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 30,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "brot",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 29,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 3
+    },
+    "gplate": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 77,
+        "end": 86
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "_finish_mesh",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
               "line": 58,
               "kind": "function",
               "language": "python"
@@ -396,11 +239,147 @@
       ],
       "dependency_count": 1
     },
-    "finish": {
+    "gblade": {
       "source": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "start": 69,
-        "end": 73
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 89,
+        "end": 98
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "_finish_mesh",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 58,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "gring": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 101,
+        "end": 121
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_finish_mesh",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 58,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 2
+    },
+    "globe": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 124,
+        "end": 128
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "lathe",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 80,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 2
+    },
+    "finalize_at": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 131,
+        "end": 135
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "brot",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 29,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "join_objects",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 148,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 3
+    },
+    "finalize": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 138,
+        "end": 139
       },
       "symbol_dependencies": [
         {
@@ -418,19 +397,19 @@
       ],
       "dependency_count": 1
     },
-    "build_kit": {
+    "beacon_node": {
       "source": {
-        "file": "tools/blender/build_enemy_armor.py",
-        "start": 76,
-        "end": 229
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 142,
+        "end": 146
       },
       "symbol_dependencies": [
         {
-          "symbol": "bolt",
+          "symbol": "finalize_at",
           "definitions": [
             {
-              "file": "tools/blender/build_enemy_armor.py",
-              "line": 65,
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 131,
               "kind": "function",
               "language": "python"
             }
@@ -438,11 +417,11 @@
           "relation": "same_file"
         },
         {
-          "symbol": "box",
+          "symbol": "globe",
           "definitions": [
             {
-              "file": "tools/blender/build_enemy_armor.py",
-              "line": 54,
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 124,
               "kind": "function",
               "language": "python"
             }
@@ -450,17 +429,36 @@
           "relation": "same_file"
         },
         {
-          "symbol": "cyl",
+          "symbol": "gring",
           "definitions": [
             {
-              "file": "tools/blender/build_enemy_armor.py",
-              "line": 58,
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 101,
               "kind": "function",
               "language": "python"
             }
           ],
           "relation": "same_file"
-        },
+        }
+      ],
+      "dependency_count": 3
+    },
+    "strip_uvs": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 150,
+        "end": 155
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "export_asset": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 158,
+        "end": 164
+      },
+      "symbol_dependencies": [
         {
           "symbol": "export_glb",
           "definitions": [
@@ -474,11 +472,11 @@
           "relation": "imported_module"
         },
         {
-          "symbol": "finish",
+          "symbol": "strip_uvs",
           "definitions": [
             {
-              "file": "tools/blender/build_enemy_armor.py",
-              "line": 69,
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 150,
               "kind": "function",
               "language": "python"
             }
@@ -486,11 +484,55 @@
           "relation": "same_file"
         },
         {
-          "symbol": "mats",
+          "symbol": "tri_budget",
           "definitions": [
             {
-              "file": "tools/blender/build_enemy_armor.py",
-              "line": 44,
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 160,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 3
+    },
+    "enemy_materials": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 167,
+        "end": 172
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "material",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 15,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "build_runner_blades": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 178,
+        "end": 233
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "beacon_node",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 142,
               "kind": "function",
               "language": "python"
             }
@@ -498,11 +540,1751 @@
           "relation": "same_file"
         },
         {
-          "symbol": "read_joints",
+          "symbol": "enemy_materials",
           "definitions": [
             {
-              "file": "tools/blender/build_enemy_armor.py",
-              "line": 28,
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 167,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_asset",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 158,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize_at",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 131,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gblade",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 89,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 50,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 34,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 39,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 11,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 9
+    },
+    "build_brute_shoulders": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 239,
+        "end": 283
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "beacon_node",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 142,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "enemy_materials",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 167,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_asset",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 158,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize_at",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 131,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 50,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 34,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 39,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 11,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 8
+    },
+    "build_charger_ram": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 289,
+        "end": 351
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "beacon_node",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 142,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "enemy_materials",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 167,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_asset",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 158,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize_at",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 131,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gblade",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 89,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 50,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 34,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 39,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 11,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 9
+    },
+    "build_harrier_wings": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 357,
+        "end": 423
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "beacon_node",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 142,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "enemy_materials",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 167,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_asset",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 158,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize_at",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 131,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 50,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 34,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 39,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gplate",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 77,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 11,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 9
+    },
+    "build_regenerator_sacs": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 429,
+        "end": 481
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "beacon_node",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 142,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_asset",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 158,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 138,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize_at",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 131,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 50,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 34,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 39,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gpipe",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 54,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "lathe",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 80,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "material",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 15,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 11,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "sac",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 436,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 13
+    },
+    "sac": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 436,
+        "end": 556
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "beacon_node",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 142,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "build_boss_frame",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 548,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "build_elite_crown",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 487,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "enemy_materials",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 167,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_asset",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 158,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "fin",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 514,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 138,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize_at",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 131,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 50,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 34,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 39,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gpipe",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 54,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gplate",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 77,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gring",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 101,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "lathe",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 80,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "material",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 15,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 11,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 18
+    },
+    "build_elite_crown": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 487,
+        "end": 542
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "beacon_node",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 142,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "enemy_materials",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 167,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_asset",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 158,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "fin",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 514,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 138,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize_at",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 131,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 50,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 34,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 39,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gplate",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 77,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gring",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 101,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "lathe",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 80,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 11,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 14
+    },
+    "fin": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 514,
+        "end": 634
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "beacon_node",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 142,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "build_boss_frame",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 548,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_asset",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 158,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 138,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize_at",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 131,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 50,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 34,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 39,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gplate",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 77,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "hx",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 617,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "material",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 15,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 11,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 12
+    },
+    "build_boss_frame": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 548,
+        "end": 709
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "beacon_node",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 142,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_asset",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 158,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 138,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize_at",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 131,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gblade",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 89,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 50,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 34,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 39,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gpipe",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 54,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gplate",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 77,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gring",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 101,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "hx",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 617,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "join_objects",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 148,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "lathe",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 80,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "material",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 15,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 11,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 17
+    },
+    "hx": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 617,
+        "end": 737
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "beacon_node",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 142,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "crown_details",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 722,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_asset",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 158,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 138,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize_at",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 131,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gblade",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 89,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 50,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 34,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 39,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gpipe",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 54,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gplate",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 77,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gring",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 101,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "join_objects",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 148,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "lathe",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 80,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "material",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 15,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "sigil_materials",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 715,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 17
+    },
+    "sigil_materials": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 715,
+        "end": 719
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "material",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 15,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "crown_details": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 722,
+        "end": 735
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "gblade",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 89,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 50,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 34,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 3
+    },
+    "build_sigil_quarantine": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 738,
+        "end": 771
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "beacon_node",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 142,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "crown_details",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 722,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_asset",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 158,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 138,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 50,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 34,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gring",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 101,
               "kind": "function",
               "language": "python"
             }
@@ -522,19 +2304,445 @@
           "relation": "imported_module"
         },
         {
-          "symbol": "tri_budget",
+          "symbol": "sigil_materials",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 715,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 9
+    },
+    "build_sigil_cinder": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 774,
+        "end": 813
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "beacon_node",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 142,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "crown_details",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 722,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_asset",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 158,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 138,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 50,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 34,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 39,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "lathe",
           "definitions": [
             {
               "file": "tools/blender/dz_hard_surface.py",
-              "line": 160,
+              "line": 80,
               "kind": "function",
               "language": "python"
             }
           ],
           "relation": "imported_module"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 11,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "sigil_materials",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 715,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
         }
       ],
-      "dependency_count": 9
+      "dependency_count": 11
+    },
+    "build_sigil_reactor": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 816,
+        "end": 846
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "beacon_node",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 142,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "crown_details",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 722,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_asset",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 158,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 138,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 50,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 34,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 39,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gring",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 101,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 11,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "sigil_materials",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 715,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 10
+    },
+    "build_sigil_drowned": {
+      "source": {
+        "file": "tools/blender/build_enemy_signatures.py",
+        "start": 849,
+        "end": 889
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "beacon_node",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 142,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "crown_details",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 722,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_asset",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 158,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "fin",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 514,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "finalize",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 138,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 50,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 34,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "globe",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 124,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gplate",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 77,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gring",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 101,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 11,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "sigil_materials",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 715,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 12
     }
   }
 }

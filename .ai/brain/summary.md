@@ -2,10 +2,10 @@
 
 - Index mode: incremental
 - Files indexed: 617
-- Files reparsed this run: 2
-- Symbols: 3564
+- Files reparsed this run: 1
+- Symbols: 3565
 - Internal import edges: 832
-- Impacted files: 2
+- Impacted files: 1
 - Selected tests: 0
 
 ## Languages
@@ -26,7 +26,7 @@
 - core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java: 36 symbols
 - core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java: 36 symbols
 - core/src/main/java/com/deadlinezero/game/visual/GameArt.java: 34 symbols
-- tools/blender/build_enemy_signatures.py: 32 symbols
+- tools/blender/build_enemy_signatures.py: 33 symbols
 - core/src/main/java/com/deadlinezero/game/entities/Enemy.java: 31 symbols
 - core/src/main/java/com/deadlinezero/game/visual/DirectionalBootstrapArt.java: 31 symbols
 - core/src/main/java/com/deadlinezero/game/meta/RunModifierContext.java: 29 symbols
@@ -44,9 +44,9 @@
 ## ast-grep enrichment
 - ast-grep outline: available
 - AST index mode: incremental
-- AST files reparsed this run: 2
+- AST files reparsed this run: 1
 - outline files retained: 501
-- top-level items retained: 3544
+- top-level items retained: 3545
 - direct members retained: 3472
 - symbol shards: 27
 - route named symbols via ast-routing.json, then fetch one ast-symbols/<initial>.json shard
