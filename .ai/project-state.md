@@ -81,20 +81,24 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T03:18:17Z
+Generated: 2026-12-27T03:24:10Z
 
 ### Git
 - Branch: `main`
-- Head: `a2ad010b6e05`
-- Commit date: 2026-12-27T04:17:32+01:00
-- Commit: feat(fx,anim): visual pass v11 — full-screen shockwave distortion, footstep dust, regeneration idle
+- Head: `7d140f447797`
+- Commit date: 2026-12-27T04:23:23+01:00
+- Commit: feat(mat,fx): visual pass v12 — triplanar micro-normal detail, anisotropic filtering, ground scorch decals
 - Tracked files: 1790
 
 ### Recently changed files
 - `README.md`
+- `docs/AAA_ART_TARGET.md`
 - `docs/ANDROID_QA_UNITY.md`
 - `docs/UNITY_MIGRATION.md`
 - `unity/Assets/Editor/DzMigrationProbes.cs`
+- `unity/Assets/Scripts/Core/GameRoot.cs`
+- `unity/Assets/Scripts/Visuals/DzFx.cs`
+- `unity/Assets/Shaders/DZCharacterFinish.shader`
 - `unity/Assets/Scripts/Gameplay/Enemy.cs`
 - `unity/Assets/Scripts/Gameplay/PlayerController.cs`
 - `unity/Assets/Scripts/Visuals/PostGradeController.cs`
@@ -107,10 +111,6 @@ Generated: 2026-12-27T03:18:17Z
 - `godot/assets/generated/actors/dz_v2_armor_anvil.glb`
 - `godot/assets/generated/actors/dz_v2_armor_anvil_lod1.glb`
 - `godot/assets/generated/actors/dz_v2_armor_anvil_lod2.glb`
-- `godot/assets/generated/actors/dz_v2_armor_rook.glb`
-- `godot/assets/generated/actors/dz_v2_armor_rook_lod1.glb`
-- `godot/assets/generated/actors/dz_v2_armor_rook_lod2.glb`
-- `godot/assets/generated/actors/dz_v2_armor_vesper.glb`
 
 ### Project signals
 - `build.gradle`
