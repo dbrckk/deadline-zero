@@ -198,6 +198,48 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
   - Remaining: on-device review (texts, animations per archetype/boss, orb sizes, HUD portrait
     readability, arena brightness), emulator smoke, GitHub-hosted CI activation.
 
+## Blender art v3 pass (android-test-40, 2026-12-27)
+
+- **Outillage** : Blender 4.5.18 LTS headless (tarball `download.blender.org` + sha256 épinglé)
+  installé en local dans `/opt/blender-4.5.18-linux-x64/` et téléchargé de la même manière par
+  `.github/workflows/blender-art-v3.yml` (workflow_dispatch + PR paths, artifacts `v3.json` et
+  rendus). Wrapper unique : `bash tools/blender/build_art_v3.sh` (génère armures/casques/armes/
+  armures ennemies/signatures, anime les 4 héros, ré-exporte les GLB, restaure les `.blend`
+  sources via `git checkout -- art_sources/characters_v2`, lance l'audit).
+- **Gate bloquante** : `python3 tools/assets/audit_art_v3.py [--json build/art-audit/v3.json]`
+  (stdlib, sans Blender) — budgets triangles + matériaux requis + richesse d'animation des 35
+  GLB (`ARMOR`/`HELMET`/`LOD1/2`, 6 armes, 2 armures ennemies, 6 signatures, `boss_frame`,
+  4 sigils) et des 9 clips × 4 héros (os actifs > 8°, rotation cumulée en degrés, seam de
+  boucle, durée). Sortie : `ART_V3 OK … tris=N` / `ART_V3 HERO <hero> tris=N clips=9` /
+  `ART_V3_GATE_OK assets=35 heroes=4`.
+- **Modèles v3** : armures survivantes 2 560 → **5 520 tris** (LOD1 2 200, LOD2 707) — plaques
+  superposées, harnais, pack dorsal + antenne, câbles, boulons, holster, semelles ; casques
+  1 610 → **2 458–2 690** (rails, durites, module arrière, crêtes spécifiques rook/vesper/
+  anvil/wraith) ; armes 2 624–4 096 → **4 316–5 584** (rails latéraux, évents, poignée avant,
+  clamp de canon, ligne lumineuse, plaques) ; armures ennemies 3 296 → **5 148** (plaques
+  costales, harnais, réservoir dorsal, sangles, semelles) ; signatures 1 260–2 056 →
+  **2 240–4 100** ; `dz_boss_frame` 4 996 → **8 084** (piles dorsales, nervures, câbles,
+  pointes de collier, plaques vertébrales) ; 4 sigils 1 280–1 676 → **2 240–2 984** (couronne
+  externe `crown_details`). Hooks, os `dz_bone`, matériaux `M_*` et noms de nœuds conservés.
+- **Animations v3** : `tools/blender/animate_v2_character.py` réécrit — 9 clips procéduraux
+  denses échantillonnés à **chaque frame** (24 fps) sur les 13 os de jeu ; baseline mesurée
+  avant refonte : `Dash`/`HitReact`/`Victory` 0° (clips morts), `Idle_Gun` 24°, `Run_Gun`
+  5 os actifs ; après : 13 os actifs par clip, boucles à seam 0, `Death` et `Victory` non
+  bouclés (1,46 s / 1,96 s). Les retargets UAL2 ne sont plus enchaînés dans le pipeline v3.
+- **Revue** : `tools/blender/render_art_review.py` (Eevee 512 px, 16 échantillons) rend 43
+  modèles (actors/weapons/enemies) + 36 poses de clips héros = **79 PNG** dans
+  `build/art-review/`.
+- **Intégration Unity** : `tools/unity/convert_assets_to_fbx.py` → `UNITY_ASSET_CONVERSION_OK
+  fbx=83 textures=37 audio=0` (83 `.fbx` régénérés) ; nouvelle probe `ArtV3Probe`
+  (`DzMigrationProbes.ProbeCount = 14`) vérifiant 9 clips × 4 héros (noms + longueur ≥ 0,25 s)
+  et 6 modèles v3 instanciables avec tris > 0 → `DZ_PROBE_OK art_v3 heroes=4 clips=36 models=6`,
+  `DZ_PROBES_ALL_OK count=14` ; smoke play-mode
+  `DZ_PLAY_SMOKE frames=5269 labels=56 labels_with_text=49 labels_with_font=56 enemies=7
+  animators=8 exceptions=0` ; build test `DzAndroidBuild.BuildTest()` → `probes=14`
+  (pré-release `android-test-40`).
+- **Reste à valider** : rendu réel sur téléphone (revue utilisateur des captures accueil +
+  combat), smoke émulateur/appareil, exécution du workflow GitHub `blender-art-v3.yml`.
+
 ## Overtime + self-hosted status
 
 - `overtime` is the fifth Home stage card: endless Quarantine Yard with a boss every 65 s,
