@@ -55,6 +55,17 @@ namespace DeadlineZero.Visuals
         private AnimationClipPlayable _clipPlayable;
         private AnimationPlayableOutput _playableOutput;
         private AnimationClip _playableClip;
+        private AnimationMixerPlayable _mixer;
+        private AnimationClipPlayable _fromPlayable;
+        private AnimationClipPlayable _toPlayable;
+        private AnimationClip _fromClip;
+        private float _fromTime;
+        private float _blendLeft;
+        private float _blendDuration;
+        private bool _useMixer;
+
+        public bool IsBlending { get; private set; }
+        public float BlendWeight { get; private set; }
 
         public bool Available { get; private set; }
         public Transform VisualRoot { get { return _root; } }
@@ -239,9 +250,24 @@ namespace DeadlineZero.Visuals
             {
                 return true;
             }
+            AnimationClip previousClip = null;
+            float previousTime = _time;
+            AnimationClip previous;
+            if (!string.IsNullOrEmpty(_current) && _clips.TryGetValue(_current, out previous) && previous != null)
+            {
+                previousClip = previous;
+            }
             _current = name;
             _time = 0f;
-            SampleManual(clip, 0f);
+            if (previousClip != null && fade > 0f && _root != null)
+            {
+                StartCrossfade(previousClip, previousTime, clip, Mathf.Max(fade, 0.01f));
+            }
+            else
+            {
+                EndBlendState();
+                SampleManual(clip, 0f);
+            }
             return true;
         }
 
@@ -280,23 +306,92 @@ namespace DeadlineZero.Visuals
                 return;
             }
             float delta = Time.deltaTime;
-            _time += delta * _speed;
-            float length = clip.length;
-            if (length > 0f)
+            _time = AdvanceTime(clip, _current, _time, delta * _speed);
+            if (_useMixer && _graph.IsValid())
             {
-                if (_current == Death)
-                {
-                    if (_time > length)
-                    {
-                        _time = length;
-                    }
-                }
-                else
-                {
-                    _time = Mathf.Repeat(_time, length);
-                }
+                UpdateCrossfade(clip, delta);
+                return;
             }
             SampleManual(clip, _time);
+        }
+
+        private float AdvanceTime(AnimationClip clip, string clipName, float time, float step)
+        {
+            float length = clip != null ? clip.length : 0f;
+            if (length <= 0f)
+            {
+                return time + step;
+            }
+            if (clipName == Death)
+            {
+                return Mathf.Min(time + step, length);
+            }
+            return Mathf.Repeat(time + step, length);
+        }
+
+        private void StartCrossfade(AnimationClip fromClip, float fromTime, AnimationClip toClip, float duration)
+        {
+            if (_animator == null)
+            {
+                EnsurePlayableAnimator();
+            }
+            if (_root == null || _animator == null || fromClip == null || toClip == null)
+            {
+                DestroyGraph();
+                SampleManual(toClip, 0f);
+                return;
+            }
+            DestroyGraph();
+            _fromClip = fromClip;
+            _fromTime = Mathf.Max(0f, fromTime);
+            _blendLeft = duration;
+            _blendDuration = duration;
+            _useMixer = true;
+            IsBlending = true;
+            BlendWeight = 0f;
+            _graph = PlayableGraph.Create("DzEnemyAnimatorBlend");
+            _graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+            _fromPlayable = AnimationClipPlayable.Create(_graph, fromClip);
+            _fromPlayable.SetApplyFootIK(false);
+            _fromPlayable.SetApplyPlayableIK(false);
+            _toPlayable = AnimationClipPlayable.Create(_graph, toClip);
+            _toPlayable.SetApplyFootIK(false);
+            _toPlayable.SetApplyPlayableIK(false);
+            _mixer = AnimationMixerPlayable.Create(_graph, 2);
+            _graph.Connect(_fromPlayable, 0, _mixer, 0);
+            _graph.Connect(_toPlayable, 0, _mixer, 1);
+            _playableOutput = AnimationPlayableOutput.Create(_graph, "DzClip", _animator);
+            _playableOutput.SetSourcePlayable(_mixer);
+            _fromPlayable.SetTime(_fromTime);
+            _toPlayable.SetTime(0f);
+            _mixer.SetInputWeight(0, 1f);
+            _mixer.SetInputWeight(1, 0f);
+            _graph.Play();
+            _graph.Evaluate(0f);
+        }
+
+        private void UpdateCrossfade(AnimationClip currentClip, float delta)
+        {
+            float step = delta * _speed;
+            _toPlayable.SetTime(_time);
+            _fromTime = AdvanceTime(_fromClip, "", _fromTime, step);
+            _fromPlayable.SetTime(_fromTime);
+            _blendLeft -= delta;
+            float progress = _blendDuration > 0f ? Mathf.Clamp01(1f - _blendLeft / _blendDuration) : 1f;
+            BlendWeight = progress;
+            _mixer.SetInputWeight(0, 1f - progress);
+            _mixer.SetInputWeight(1, progress);
+            _graph.Evaluate(0f);
+            if (_blendLeft <= 0f)
+            {
+                EndBlendState();
+                SampleManual(currentClip, _time);
+            }
+        }
+
+        private void EndBlendState()
+        {
+            DestroyGraph();
         }
 
         private void EnsurePlayableAnimator()
@@ -369,6 +464,16 @@ namespace DeadlineZero.Visuals
             _clipPlayable = default(AnimationClipPlayable);
             _playableOutput = default(AnimationPlayableOutput);
             _playableClip = null;
+            _mixer = default(AnimationMixerPlayable);
+            _fromPlayable = default(AnimationClipPlayable);
+            _toPlayable = default(AnimationClipPlayable);
+            _fromClip = null;
+            _fromTime = 0f;
+            _blendLeft = 0f;
+            _blendDuration = 0f;
+            _useMixer = false;
+            IsBlending = false;
+            BlendWeight = 0f;
         }
 
         private void OnDestroy()
@@ -384,6 +489,10 @@ namespace DeadlineZero.Visuals
                 || !_clips.TryGetValue(_current, out clip) || clip == null)
             {
                 return;
+            }
+            if (_useMixer || IsBlending)
+            {
+                EndBlendState();
             }
             SampleManual(clip, seconds);
         }

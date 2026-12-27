@@ -96,7 +96,7 @@ def render_one(glb: Path, out_png: Path, clip: str | None, engine: str):
 def main():
     args = parse_args()
     out_dir = ROOT / args.out
-    targets = sorted(p for sub in ("actors", "weapons", "enemies") for p in (GEN / sub).glob("*.glb"))
+    targets = sorted(p for sub in ("actors", "weapons", "enemies", "pickups") for p in (GEN / sub).glob("*.glb"))
     if args.only:
         targets = [p for p in targets if args.only in p.name]
     for glb in targets:

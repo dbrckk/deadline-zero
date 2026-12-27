@@ -23,6 +23,11 @@ SIGNATURES = ["dz_enemy_runner_blades", "dz_enemy_brute_shoulders", "dz_enemy_ch
               "dz_enemy_harrier_wings", "dz_enemy_regenerator_sacs", "dz_enemy_elite_crown"]
 SIGILS = ["dz_boss_sigil_quarantine", "dz_boss_sigil_cinder", "dz_boss_sigil_reactor",
           "dz_boss_sigil_drowned"]
+PICKUPS = ["dz_xp_orb", "dz_medkit", "dz_field_cache"]
+TEXTURE_SETS = ["gear_metal", "gear_polymer", "gear_rubber", "enemy_armor", "boss_metal"]
+TEXTURE_FILES = [f"{texture_set}_{suffix}.png"
+                 for texture_set in TEXTURE_SETS
+                 for suffix in ("albedo", "normal", "orm")]
 GAME_BONES = ["Hips", "Torso", "Head", "UpperArm.L", "UpperArm.R", "LowerArm.L", "LowerArm.R",
               "UpperLeg.L", "UpperLeg.R", "LowerLeg.L", "LowerLeg.R", "Foot.L", "Foot.R"]
 
@@ -61,6 +66,9 @@ def asset_gates():
     gates["enemies/dz_boss_frame.glb"] = (8000, 14500, {"M_Boss_Metal", "M_Boss_Trim", "M_Boss_Glow"})
     for sigil in SIGILS:
         gates[f"enemies/{sigil}.glb"] = (2000, 5000, {"M_Boss_Metal", "M_Boss_Trim", "M_Boss_Glow"})
+    gates["pickups/dz_xp_orb.glb"] = (420, 700, None)
+    gates["pickups/dz_medkit.glb"] = (700, 1200, None)
+    gates["pickups/dz_field_cache.glb"] = (900, 1400, None)
     return gates
 
 
@@ -148,7 +156,15 @@ def main():
     parser.add_argument("--json", default="")
     args = parser.parse_args()
     failures = []
-    report = {"assets": {}, "heroes": {}}
+    report = {"assets": {}, "heroes": {}, "textures": []}
+
+    for texture_file in TEXTURE_FILES:
+        path = GEN / "textures" / texture_file
+        if not path.exists():
+            failures.append(f"textures/{texture_file}: missing")
+            print(f"ART_V3 FAIL textures/{texture_file} missing")
+            continue
+        report["textures"].append(texture_file)
 
     for rel, (lo, hi, mats) in sorted(asset_gates().items()):
         path = GEN / rel
@@ -204,7 +220,7 @@ def main():
     if failures:
         print(f"ART_V3_GATE_FAIL failures={len(failures)}")
         return 1
-    print(f"ART_V3_GATE_OK assets={len(report['assets'])} heroes={len(report['heroes'])}")
+    print(f"ART_V3_GATE_OK assets={len(report['assets'])} heroes={len(report['heroes'])} textures={len(report['textures'])}")
     return 0
 
 

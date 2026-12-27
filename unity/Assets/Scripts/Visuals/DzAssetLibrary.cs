@@ -142,6 +142,7 @@ namespace DeadlineZero.Visuals
         public const string HazardSectorVentModel = GeneratedRoot + "hazards/dz_sector_vent.fbx";
         public const string PickupMedkitModel = GeneratedRoot + "pickups/dz_medkit.fbx";
         public const string PickupXpOrbModel = GeneratedRoot + "pickups/dz_xp_orb.fbx";
+        public const string PickupFieldCacheModel = GeneratedRoot + "pickups/dz_field_cache.fbx";
 
         public const string IndustrialFloorGrateModel = GeneratedRoot + "industrial/dz_floor_grate.fbx";
         public const string IndustrialBulkheadModel = GeneratedRoot + "industrial/dz_bulkhead_panel.fbx";
@@ -440,22 +441,28 @@ namespace DeadlineZero.Visuals
                     mat = MakePbrSet("DZ_Prod_kit_metal", "asphalt_04", "2k", new Color(0.46f, 0.56f, 0.70f), 0.40f, 0.38f, 0.78f);
                     break;
                 case "gunmetal":
-                    mat = MakePbrSet("DZ_Prod_gunmetal", "asphalt_04", "2k", new Color(0.42f, 0.48f, 0.56f), 0.40f, 0.34f, 0.82f);
+                    mat = GearFinishMaterial("DZ_Prod_gunmetal", "gear_metal", new Color(0.42f, 0.48f, 0.56f), 0.30f, 0f, 0.10f, 0f, 4.0f);
                     break;
                 case "armor_main":
-                    mat = MakePbrSet("DZ_Prod_armor_main", "asphalt_04", "2k", new Color(0.48f, 0.58f, 0.72f), 0.40f, 0.40f, 0.76f);
+                    mat = GearFinishMaterial("DZ_Prod_armor_main", "gear_metal", new Color(0.48f, 0.58f, 0.72f), 0.30f, 0f, 0.08f, 0f, 3.2f);
                     break;
                 case "rubber":
-                    mat = CreateLit("DZ_Prod_rubber", new Color(0.040f, 0.047f, 0.055f), 1f - 0.90f, 0.10f);
+                    mat = GearFinishMaterial("DZ_Prod_rubber", "gear_rubber", new Color(0.040f, 0.047f, 0.055f), 0.18f, 0f, 0.04f, 0f, 5.0f);
                     break;
                 case "polymer":
-                    mat = CreateLit("DZ_Prod_polymer", new Color(0.075f, 0.085f, 0.095f), 1f - 0.86f, 0.18f);
+                    mat = GearFinishMaterial("DZ_Prod_polymer", "gear_polymer", new Color(0.075f, 0.085f, 0.095f), 0.22f, 0f, 0.06f, 0f, 4.5f);
                     break;
                 case "boss_metal":
-                    mat = MakePbrSet("DZ_Prod_boss_metal", "rusty_metal_04", "1k", new Color(0.44f, 0.32f, 0.40f), 0.55f, 0.50f, 0.72f);
+                    mat = GearFinishMaterial("DZ_Prod_boss_metal", "boss_metal", new Color(0.44f, 0.32f, 0.40f), 0.34f, 0f, 0.10f, 0f, 2.4f);
+                    break;
+                case "enemy_armor":
+                    mat = GearFinishMaterial("DZ_Prod_enemy_armor", "enemy_armor", new Color(0.42f, 0.55f, 0.44f), 0.22f, 0f, 0.12f, 0f, 3.4f);
+                    break;
+                case "boss_trim":
+                    mat = GearFinishMaterial("DZ_Prod_boss_trim", "boss_metal", new Color(0.62f, 0.40f, 0.22f), 0.36f, 0f, 0.08f, 0f, 2.8f);
                     break;
                 case "signature_metal":
-                    mat = MakePbrSet("DZ_Prod_signature_metal", "asphalt_04", "2k", new Color(0.38f, 0.42f, 0.46f), 0.40f, 0.48f, 0.72f);
+                    mat = GearFinishMaterial("DZ_Prod_signature_metal", "gear_metal", new Color(0.38f, 0.42f, 0.46f), 0.28f, 0f, 0.10f, 0f, 3.6f);
                     break;
                 case "signature_sac":
                     mat = CreateLit("DZ_Prod_signature_sac", new Color(0.10f, 0.20f, 0.13f), 1f - 0.42f, 0.05f);
@@ -1250,7 +1257,8 @@ namespace DeadlineZero.Visuals
         // Character finish materials (DZCharacterFinish shared materials)
         // ------------------------------------------------------------------
         private static Material CharacterFinishMaterial(string name, string albedoPath, string normalPath, string ormPath,
-            Color tint, float rim, float sss, float wetness, float anisotropy)
+            Color tint, float rim, float sss, float wetness, float anisotropy,
+            bool triplanar = false, float triScale = 3.0f)
         {
             Shader shader = GetShader(CharacterFinishShaderName);
             Material mat;
@@ -1269,6 +1277,8 @@ namespace DeadlineZero.Visuals
                 mat.SetFloat("_SssStrength", sss);
                 mat.SetFloat("_Wetness", wetness);
                 mat.SetFloat("_FabricAnisotropy", anisotropy);
+                mat.SetFloat("_Triplanar", triplanar ? 1f : 0f);
+                mat.SetFloat("_TriScale", triScale);
             }
             else
             {
@@ -1340,6 +1350,19 @@ namespace DeadlineZero.Visuals
                 0.26f, 0.0f, 0.12f, 1.0f);
             CharacterMaterialCache[key] = mat;
             return mat;
+        }
+
+        /// <summary>Triplanar DZCharacterFinish set for UV-less v3 gear GLBs (gear_metal, enemy_armor, ...).</summary>
+        private static Material GearFinishMaterial(string name, string textureSet, Color tint,
+            float rim, float sss, float wetness, float anisotropy, float triScale = 3.0f)
+        {
+            string basePath = GeneratedTextureRoot + textureSet;
+            return CharacterFinishMaterial(
+                name,
+                basePath + "_albedo.png",
+                basePath + "_normal.png",
+                basePath + "_orm.png",
+                tint, rim, sss, wetness, anisotropy, true, triScale);
         }
 
         // ------------------------------------------------------------------
@@ -1876,6 +1899,97 @@ namespace DeadlineZero.Visuals
             return ProductionAsset(PickupXpOrbModel);
         }
 
+        public static GameObject FieldCachePickup()
+        {
+            return ProductionAsset(PickupFieldCacheModel);
+        }
+
+        /// <summary>
+        /// Mounts the authored v3 hero gear (armor, helmet, back kit) onto an instantiated
+        /// survivor body. Pieces are rebound to the body rig bones through BindBoneExtras and
+        /// end up parented under the bones; the returned "DzHeroGear" container marks the mount.
+        /// </summary>
+        public static GameObject MountHeroGear(GameObject body, string heroId)
+        {
+            if (body == null || string.IsNullOrEmpty(heroId))
+            {
+                return null;
+            }
+            GameObject container = new GameObject("DzHeroGear");
+            container.transform.SetParent(body.transform, false);
+            GameObject armor = SurvivorV2Armor(heroId);
+            if (armor != null)
+            {
+                armor.transform.SetParent(container.transform, false);
+                armor.transform.localPosition = Vector3.zero;
+                armor.transform.localRotation = Quaternion.identity;
+                BindBoneExtras(armor, body);
+            }
+            GameObject helmet = SurvivorHelmetV2(heroId);
+            if (helmet != null)
+            {
+                helmet.transform.SetParent(container.transform, false);
+                helmet.transform.localPosition = Vector3.zero;
+                helmet.transform.localRotation = Quaternion.identity;
+                BindBoneExtras(helmet, body);
+            }
+            GameObject kit = HeroKit(heroId);
+            if (kit != null)
+            {
+                kit.transform.SetParent(container.transform, false);
+                kit.transform.localPosition = Vector3.zero;
+                kit.transform.localRotation = Quaternion.identity;
+                BindBoneExtras(kit, body);
+            }
+            return container;
+        }
+
+        /// <summary>
+        /// Mounts the current weapon model under a "WeaponHolder" child of visualRoot so the
+        /// weapon's MuzzleSocket lands on muzzleLocal (visual-root local space), keeping the
+        /// visual barrel aligned with PlayerController.MuzzleWorldPosition().
+        /// </summary>
+        public static GameObject MountWeapon(GameObject visualRoot, Vector3 muzzleLocal, string profile)
+        {
+            if (visualRoot == null)
+            {
+                return null;
+            }
+            GameObject weapon = Weapon(profile);
+            if (weapon == null)
+            {
+                return null;
+            }
+            GameObject holder = new GameObject("WeaponHolder");
+            holder.transform.SetParent(visualRoot.transform, false);
+            holder.transform.localRotation = Quaternion.identity;
+            holder.transform.localScale = Vector3.one;
+            weapon.transform.SetParent(holder.transform, false);
+            weapon.transform.localPosition = Vector3.zero;
+            weapon.transform.localRotation = Quaternion.identity;
+            Vector3 socketLocal = Vector3.zero;
+            bool hasSocket = false;
+            Transform[] children = weapon.GetComponentsInChildren<Transform>(true);
+            for (int i = 0; i < children.Length; i++)
+            {
+                if (children[i] != null && children[i].name == "MuzzleSocket")
+                {
+                    socketLocal = holder.transform.InverseTransformPoint(children[i].position);
+                    hasSocket = true;
+                    break;
+                }
+            }
+            if (hasSocket)
+            {
+                holder.transform.localPosition = muzzleLocal - socketLocal;
+            }
+            else
+            {
+                holder.transform.localPosition = muzzleLocal + new Vector3(0f, 0f, 0.742f);
+            }
+            return holder;
+        }
+
         public static GameObject HeroKit(string heroId)
         {
             string path;
@@ -2141,6 +2255,7 @@ namespace DeadlineZero.Visuals
                 if (n.Contains("greaver")) return "LowerLeg.R";
                 if (n.Contains("bootl")) return "Foot.L";
                 if (n.Contains("bootr")) return "Foot.R";
+                if (n.Contains("kit")) return "Torso";
                 return "";
             }
             if (n.Contains("enemy"))
@@ -2173,6 +2288,7 @@ namespace DeadlineZero.Visuals
             if (n.Contains("greaver")) return "LowerLeg.R";
             if (n.Contains("bootl")) return "Foot.L";
             if (n.Contains("bootr")) return "Foot.R";
+            if (n.Contains("kit")) return "Torso";
             return "";
         }
 

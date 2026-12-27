@@ -37,6 +37,8 @@ namespace DeadlineZero.Visuals
         public const float MaxAberration = 0.07f;
         public const float ShaderBloomStrength = 0.15f;
         public const float WeatherReducedScale = 0.5f;
+        public const float FilmCurve = 0.65f;
+        public const float ShaderBloomThreshold = 0.58f;
 
         public SectorTheme Theme { get; private set; }
         public Volume Volume { get; private set; }
@@ -83,6 +85,8 @@ namespace DeadlineZero.Visuals
         private static readonly int ColorblindSafeId = Shader.PropertyToID("_ColorblindSafe");
         private static readonly int OverdriveId = Shader.PropertyToID("_Overdrive");
         private static readonly int BloomStrengthId = Shader.PropertyToID("_BloomStrength");
+        private static readonly int FilmCurveId = Shader.PropertyToID("_FilmCurve");
+        private static readonly int ShaderBloomThresholdId = Shader.PropertyToID("_BloomThreshold");
 
         private void Awake()
         {
@@ -216,6 +220,8 @@ namespace DeadlineZero.Visuals
                 _gradeMaterial.SetFloat(PressureId, 0f);
                 _gradeMaterial.SetFloat(DamageFlashId, 0f);
                 _gradeMaterial.SetFloat(TimeOffsetId, 0f);
+                _gradeMaterial.SetFloat(FilmCurveId, FilmCurve);
+                _gradeMaterial.SetFloat(ShaderBloomThresholdId, ShaderBloomThreshold);
             }
         }
 

@@ -74,12 +74,15 @@ namespace DeadlineZero.Gameplay
 
         private TouchInput _touchInput;
         private Transform _visualRoot;
+        private Transform _weaponHolder;
+        private string _weaponHolderProfile = "";
         private GameObject _overdriveAura;
         private Material _bodyMaterial;
         private DzEnemyAnimator _animator;
         private string _builtHeroId = "";
         private float _leanPitch;
         private float _leanRoll;
+        private float _recoil;
         private float _regenAccumulator;
         private float _hitFlashLeft;
         private IEnemyTarget _currentTarget;
@@ -375,6 +378,9 @@ namespace DeadlineZero.Gameplay
                 }
                 if (Application.isPlaying) Destroy(_visualRoot.gameObject); else DestroyImmediate(_visualRoot.gameObject);
                 _visualRoot = null;
+                _weaponHolder = null;
+                _weaponHolderProfile = "";
+                _recoil = 0f;
                 _animator = null;
                 _bodyMaterial = null;
                 BuildVisual();
@@ -504,6 +510,7 @@ namespace DeadlineZero.Gameplay
                     Weapon.ApplyProfileData("arc", WeaponProfiles.Profile("arc"));
                     break;
             }
+            RefreshWeaponVisual();
             return true;
         }
 
@@ -625,7 +632,7 @@ namespace DeadlineZero.Gameplay
                 started(DashDirection);
             }
             ActionAnimLock = DASH_ACTION_LOCK;
-            PlayAnimation("Dash");
+            PlayAnimation("Dash", 0.06f);
             return true;
         }
 
@@ -729,7 +736,7 @@ namespace DeadlineZero.Gameplay
             if (Health <= 0f)
             {
                 HitReactionLeft = 0f;
-                PlayAnimation("Death");
+                PlayAnimation("Death", 0.12f);
                 Action died = Died;
                 if (died != null)
                 {
@@ -739,7 +746,7 @@ namespace DeadlineZero.Gameplay
             else
             {
                 HitReactionLeft = HIT_REACTION_SECONDS;
-                PlayAnimation("HitReact");
+                PlayAnimation("HitReact", 0.05f);
             }
         }
 
@@ -985,9 +992,11 @@ namespace DeadlineZero.Gameplay
             }
             Vector2 lean = MovementLeanTarget();
             float blend = 1f - Mathf.Exp(-Mathf.Max(delta, 0f) * LEAN_RESPONSE);
+            _recoil = Mathf.Max(0f, _recoil - Mathf.Max(delta, 0f) * 8f);
             _leanPitch = Mathf.LerpAngle(_leanPitch, lean.x, blend);
             _leanRoll = Mathf.LerpAngle(_leanRoll, lean.y, blend);
-            _visualRoot.localRotation = Quaternion.Euler(_leanPitch, 0f, _leanRoll);
+            _visualRoot.localRotation = Quaternion.Euler(_leanPitch - 2.2f * _recoil, 0f, _leanRoll);
+            _visualRoot.localPosition = new Vector3(0f, 0f, -0.035f * _recoil);
         }
 
         private void ConstrainToArena()
@@ -1132,6 +1141,8 @@ namespace DeadlineZero.Gameplay
             {
                 shot();
             }
+            _recoil = 1f;
+            DzFlashLight.Flash(muzzleBase, new Color(1f, 0.78f, 0.36f), 2.0f, 6f, 0.07f);
             ProjectilePool pool = Pool != null ? Pool : ProjectilePool.Ensure();
             Weapon.FireVolley(pool, muzzleBase, baseDirection);
         }
@@ -1172,7 +1183,7 @@ namespace DeadlineZero.Gameplay
             }
         }
 
-        private void PlayAnimation(string clipName)
+        private void PlayAnimation(string clipName, float fade = 0.10f)
         {
             if (clipName != "Run_Gun" && clipName != "Dash")
             {
@@ -1185,7 +1196,7 @@ namespace DeadlineZero.Gameplay
             CurrentAnimation = clipName;
             if (_animator != null)
             {
-                _animator.Play(clipName);
+                _animator.Play(clipName, fade);
                 _animator.SetSpeed(AnimationSpeedScale);
             }
             Action<string> handler = AnimationRequested;
@@ -1199,7 +1210,7 @@ namespace DeadlineZero.Gameplay
         public void PlayVictoryAnimation()
         {
             ActionAnimLock = VICTORY_ACTION_LOCK;
-            PlayAnimation("Victory");
+            PlayAnimation("Victory", 0.15f);
         }
 
         private void UpdateAuthoredAnimation()
@@ -1211,11 +1222,11 @@ namespace DeadlineZero.Gameplay
             float planarSpeed = new Vector2(Velocity.x, Velocity.z).magnitude;
             if (planarSpeed <= RUN_ANIM_SPEED_THRESHOLD)
             {
-                PlayAnimation("Idle_Gun");
+                PlayAnimation("Idle_Gun", 0.14f);
                 AnimationSpeedScale = 1f;
                 return;
             }
-            PlayAnimation("Run_Gun");
+            PlayAnimation("Run_Gun", 0.14f);
             float fraction = Mathf.Clamp(planarSpeed / Mathf.Max(MoveSpeed, 0.01f), 0f, 1f);
             float desiredRate = Mathf.Lerp(0.70f, 1.12f, fraction);
             AnimationSpeedScale = Mathf.MoveTowards(AnimationSpeedScale, desiredRate, 0.18f);
@@ -1245,6 +1256,8 @@ namespace DeadlineZero.Gameplay
                 }
                 _animator.Bind(survivor, DzAssetLibrary.SurvivorV2Clips(HeroId));
                 _animator.Play("Idle_Gun");
+                DzAssetLibrary.MountHeroGear(survivor, HeroId);
+                RefreshWeaponVisual();
             }
             else
             {
@@ -1270,6 +1283,35 @@ namespace DeadlineZero.Gameplay
                 "OverdriveAura", transform, DzGameplayVisuals.Sphere,
                 new Vector3(0f, 0.45f, 0f), new Vector3(1.7f, 0.28f, 1.7f), auraMaterial);
             _overdriveAura.SetActive(false);
+        }
+
+        private void RefreshWeaponVisual()
+        {
+            if (_visualRoot == null || Weapon == null)
+            {
+                return;
+            }
+            string profile = Weapon.ProfileId;
+            if (_weaponHolder != null && _weaponHolderProfile == profile)
+            {
+                return;
+            }
+            if (_weaponHolder != null)
+            {
+                _weaponHolder.gameObject.SetActive(false);
+                if (Application.isPlaying)
+                {
+                    Destroy(_weaponHolder.gameObject);
+                }
+                else
+                {
+                    DestroyImmediate(_weaponHolder.gameObject);
+                }
+                _weaponHolder = null;
+            }
+            GameObject holder = DzAssetLibrary.MountWeapon(_visualRoot.gameObject, MuzzleLocal, profile);
+            _weaponHolder = holder != null ? holder.transform : null;
+            _weaponHolderProfile = profile;
         }
 
         /// <summary>Main._on_enemy_impact style hook used by the player's shot VFX.</summary>

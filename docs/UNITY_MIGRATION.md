@@ -240,6 +240,42 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
   `646f9d41f0fb62d483513212d92a63c8ca7d1a499f3fb6aa0524f79558270dad`).
 - **Reste à valider** : rendu réel sur téléphone (revue utilisateur des captures accueil +
   combat), smoke émulateur/appareil, exécution du workflow GitHub `blender-art-v3.yml`.
+- **Passe visuelle v4 (2026-12-27, `android-test-41`)** :
+  - Héros équipés en jeu : `DzAssetLibrary.MountHeroGear` monte armure v3 + casque + kit dorsal
+    (14 pièces liées via `BindBoneExtras`, `ResolveBoneName("kit")→Torso`), `MountWeapon` cale
+    `MuzzleSocket` sur `PlayerController.MuzzleLocal` (holder reconstruit par `RefreshWeaponVisual`
+    à chaque changement de profil) ; `HomeDiorama` monte l'équipement, une ombre de contact et
+    anime `Idle_Gun` à 0,75×.
+  - Matières : `tools/textures/generate_gear_textures.py` (numpy/PIL, seed fixe) génère 15 PNG
+    512 px (`gear_metal`, `gear_polymer`, `gear_rubber`, `enemy_armor`, `boss_metal` ×
+    albedo/normal/orm) ; `DZCharacterFinish.shader` gagne `_Triplanar`/`_TriScale` (espace objet,
+    pour les GLB v3 sans UV) ; `ProductionMaterial` mappe `armor_main`, `gunmetal`, `rubber`,
+    `polymer`, `boss_metal`, `signature_metal` + nouveaux `enemy_armor`/`boss_trim` sur ces sets.
+  - Rendu : `DZ_URP_Mobile.asset` MSAA 2×, ombres douces, shadowmap 2048, distance 28 (aligné
+    dans `DzProjectSetup.cs`) ; `DZPostGrade` : `_FilmCurve` 0,65 (ACES approx), `_BloomThreshold`
+    0,58 poussés par `PostGradeController` ; nouveaux `DzContactShadow` (quad blob) et
+    `DzFlashLight` (pool de 4 PointLights sans ombre, no-op si `EffectsReduced`) branchés sur
+    tir/hit/mort.
+  - Meshes : `tools/blender/build_pickups.py` → `pickups/dz_xp_orb.glb` (608 tris, nœuds
+    `XpCore`/`XpHalo`), `dz_medkit.glb` (892, `MedkitBody`/`MedkitGlow`), `dz_field_cache.glb`
+    (1 176, `CacheBody`/`CacheGlow`) ; `XpOrb`, `MedKitDrop`, `FieldCache` instancient les modèles
+    FBX (fallback primitives conservé, `PickupVisualProbe` toujours vert).
+  - Animations : `DzEnemyAnimator.Play(name, fade)` fait un vrai crossfade en `ManualSample`
+    (`AnimationMixerPlayable` 2 entrées, `IsBlending`/`BlendWeight`, `SampleAt` coupe le fondu) ;
+    fades héros `Idle_Gun↔Run_Gun` 0,14, `Run_Gun` 0,10, `Dash` 0,06, `HitReact` 0,05, `Victory`
+    0,15, `Death` 0,12 + recul de tir `_recoil` (pitch −2,2°, recul 0,035 m) ; ennemis :
+    `PlayAuthored` 0,08/0,12 et flinch −5° dans `Tick`.
+  - Validation : `ART_V3_GATE_OK assets=38 heroes=4 textures=15` ; `UNITY_ASSET_CONVERSION_OK
+    fbx=84 textures=52 audio=0` ; `DzMigrationProbes.RunAll` (`ProbeCount = 15`,
+    `VisualV4Probe`) → `DZ_PROBE_OK visual_v4 urp=ok post=FilmCurve gear=14 crossfade=1
+    pickups=3`, `DZ_PROBES_ALL_OK count=15` ; `HomeDioramaProbe` borne haute 2,8 → 3,1 m (le
+    casque v3 fait monter l'acteur à ~2,0 m, un mesh helper du corps à −1,0 m) ;
+    `DZ_PLAY_SMOKE frames=9632 labels=56 labels_with_text=49 labels_with_font=56 enemies=8
+    animators=9 exceptions=0` ; build test `probes=15` → pré-release `android-test-41`
+    (APK 71 168 835 o, sha256 `04c376e2c8b083d38c911f3057977974e2cd1838644154e2a9353ef382d7cf18`,
+    https://github.com/dbrckk/deadline-zero/releases/tag/android-test-41).
+  - Reste : revue visuelle réelle sur téléphone (alignement arme/mains, triplanaire, coût
+    MSAA/ombres douces), workflow `blender-art-v3.yml` (jamais exécuté), CI Unity (401).
 
 ## Overtime + self-hosted status
 

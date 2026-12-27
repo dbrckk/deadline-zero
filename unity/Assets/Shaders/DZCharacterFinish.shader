@@ -18,6 +18,8 @@ Shader "DeadlineZero/DZCharacterFinish"
         _SssStrength("SSS Strength", Range(0.0, 1.0)) = 0.0
         _Wetness("Wetness", Range(0.0, 1.0)) = 0.0
         _FabricAnisotropy("Fabric Anisotropy", Range(0.0, 1.0)) = 0.0
+        _Triplanar("Triplanar", Range(0.0, 1.0)) = 0.0
+        _TriScale("Triplanar Scale", Float) = 3.0
     }
 
     SubShader
@@ -67,6 +69,8 @@ Shader "DeadlineZero/DZCharacterFinish"
                 float _SssStrength;
                 float _Wetness;
                 float _FabricAnisotropy;
+                float _Triplanar;
+                float _TriScale;
             CBUFFER_END
 
             struct Attributes
@@ -86,6 +90,8 @@ Shader "DeadlineZero/DZCharacterFinish"
                 float3 normalWS : TEXCOORD2;
                 float4 tangentWS : TEXCOORD3;
                 float fogFactor : TEXCOORD4;
+                float3 positionOS : TEXCOORD5;
+                float3 normalOS : TEXCOORD6;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -101,6 +107,8 @@ Shader "DeadlineZero/DZCharacterFinish"
                 output.normalWS = normalInputs.normalWS;
                 output.tangentWS = float4(normalInputs.tangentWS, input.tangentOS.w * GetOddNegativeScale());
                 output.uv = input.texcoord;
+                output.positionOS = input.positionOS.xyz;
+                output.normalOS = input.normalOS;
                 output.fogFactor = ComputeFogFactor(positionInputs.positionCS.z);
                 return output;
             }
@@ -109,13 +117,33 @@ Shader "DeadlineZero/DZCharacterFinish"
             {
                 UNITY_SETUP_INSTANCE_ID(input);
                 float2 uv = input.uv;
+                float4 albedoUV = SAMPLE_TEXTURE2D(_AlbedoTex, sampler_AlbedoTex, uv) * _Tint;
+                float3 nUV = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalTex, sampler_NormalTex, uv), 1.0);
+                float3 detailUV = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalTex, sampler_NormalTex, uv * _DetailScale), 1.0);
+                nUV = normalize(nUV + (detailUV - float3(0.0, 0.0, 1.0)) * _DetailStrength);
+                float3 ormUV = SAMPLE_TEXTURE2D(_OrmTex, sampler_OrmTex, uv).rgb;
 
-                float4 albedo_sample = SAMPLE_TEXTURE2D(_AlbedoTex, sampler_AlbedoTex, uv) * _Tint;
-                float3 n = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalTex, sampler_NormalTex, uv), 1.0);
-                float3 detail = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalTex, sampler_NormalTex, uv * _DetailScale), 1.0);
-                n = normalize(n + (detail - float3(0.0, 0.0, 1.0)) * _DetailStrength);
+                // Object-space triplanar sampling for v3 GLBs exported without UVs.
+                float3 triP = input.positionOS * max(_TriScale, 0.01);
+                float3 triW = pow(abs(input.normalOS), 4.0);
+                triW /= max(triW.x + triW.y + triW.z, 1e-4);
+                float4 albX = SAMPLE_TEXTURE2D(_AlbedoTex, sampler_AlbedoTex, triP.zy);
+                float4 albY = SAMPLE_TEXTURE2D(_AlbedoTex, sampler_AlbedoTex, triP.xz);
+                float4 albZ = SAMPLE_TEXTURE2D(_AlbedoTex, sampler_AlbedoTex, triP.xy);
+                float4 albedoTri = (albX * triW.x + albY * triW.y + albZ * triW.z) * _Tint;
+                float3 ormX = SAMPLE_TEXTURE2D(_OrmTex, sampler_OrmTex, triP.zy).rgb;
+                float3 ormY = SAMPLE_TEXTURE2D(_OrmTex, sampler_OrmTex, triP.xz).rgb;
+                float3 ormZ = SAMPLE_TEXTURE2D(_OrmTex, sampler_OrmTex, triP.xy).rgb;
+                float3 ormTri = ormX * triW.x + ormY * triW.y + ormZ * triW.z;
+                float3 nTriX = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalTex, sampler_NormalTex, triP.zy), 1.0);
+                float3 nTriY = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalTex, sampler_NormalTex, triP.xz), 1.0);
+                float3 nTriZ = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalTex, sampler_NormalTex, triP.xy), 1.0);
+                float3 nTri = normalize(nTriX * triW.x + nTriY * triW.y + nTriZ * triW.z);
+                float triSelect = step(0.5, _Triplanar);
 
-                float3 orm = SAMPLE_TEXTURE2D(_OrmTex, sampler_OrmTex, uv).rgb;
+                float4 albedo_sample = lerp(albedoUV, albedoTri, triSelect);
+                float3 n = normalize(lerp(nUV, nTri, triSelect));
+                float3 orm = lerp(ormUV, ormTri, triSelect);
                 float ao = orm.r;
                 float rough = clamp(orm.g - _Wetness * 0.22, 0.06, 1.0);
                 float final_rough = clamp(rough - _FabricAnisotropy * 0.08, 0.06, 1.0);
@@ -190,6 +218,8 @@ Shader "DeadlineZero/DZCharacterFinish"
                 float _SssStrength;
                 float _Wetness;
                 float _FabricAnisotropy;
+                float _Triplanar;
+                float _TriScale;
             CBUFFER_END
 
             struct ShadowAttributes

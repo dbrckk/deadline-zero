@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using DeadlineZero.Visuals;
 
 namespace DeadlineZero.Gameplay
 {
@@ -127,15 +128,40 @@ namespace DeadlineZero.Gameplay
 
             Material crateMaterial = DzGameplayVisuals.Unlit(new Color(0.34f, 0.30f, 0.24f), 0f);
             Material bandMaterial = DzGameplayVisuals.Unlit(new Color(0.24f, 0.86f, 0.98f), 2.2f);
-            DzGameplayVisuals.Part(
-                "CrateBody", root.transform, DzGameplayVisuals.Cube,
-                new Vector3(0f, 0.30f, 0f), new Vector3(0.90f, 0.60f, 0.90f), crateMaterial);
-            DzGameplayVisuals.Part(
-                "CrateBand", root.transform, DzGameplayVisuals.Cube,
-                new Vector3(0f, 0.30f, 0f), new Vector3(0.94f, 0.12f, 0.94f), bandMaterial);
-            DzGameplayVisuals.Part(
-                "CrateLid", root.transform, DzGameplayVisuals.Cube,
-                new Vector3(0f, 0.64f, 0f), new Vector3(0.96f, 0.08f, 0.96f), crateMaterial);
+            GameObject model = DzAssetLibrary.FieldCachePickup();
+            if (model != null)
+            {
+                model.transform.SetParent(root.transform, false);
+                model.transform.localPosition = Vector3.zero;
+                model.transform.localRotation = Quaternion.identity;
+                Transform[] nodes = model.GetComponentsInChildren<Transform>(true);
+                for (int i = 0; i < nodes.Length; i++)
+                {
+                    Transform node = nodes[i];
+                    if (node == null)
+                    {
+                        continue;
+                    }
+                    Renderer renderer = node.GetComponent<Renderer>();
+                    if (renderer == null)
+                    {
+                        continue;
+                    }
+                    renderer.sharedMaterial = node.name.Contains("Glow") ? bandMaterial : crateMaterial;
+                }
+            }
+            else
+            {
+                DzGameplayVisuals.Part(
+                    "CrateBody", root.transform, DzGameplayVisuals.Cube,
+                    new Vector3(0f, 0.30f, 0f), new Vector3(0.90f, 0.60f, 0.90f), crateMaterial);
+                DzGameplayVisuals.Part(
+                    "CrateBand", root.transform, DzGameplayVisuals.Cube,
+                    new Vector3(0f, 0.30f, 0f), new Vector3(0.94f, 0.12f, 0.94f), bandMaterial);
+                DzGameplayVisuals.Part(
+                    "CrateLid", root.transform, DzGameplayVisuals.Cube,
+                    new Vector3(0f, 0.64f, 0f), new Vector3(0.96f, 0.08f, 0.96f), crateMaterial);
+            }
         }
     }
 }

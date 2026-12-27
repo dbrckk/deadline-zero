@@ -177,6 +177,8 @@ namespace DeadlineZero.Gameplay
         private MaterialPropertyBlock _skinMpb;
         private float _skinFlash;
         private Vector3 _skinContactPosition;
+        private float _flinch;
+        private Quaternion _flinchBaseRotation = Quaternion.identity;
 
         private Transform _enemyArmorRoot;
         private readonly List<Renderer> _enemyArmorPieces = new List<Renderer>();
@@ -539,6 +541,14 @@ namespace DeadlineZero.Gameplay
 
         public void Tick(float delta)
         {
+            if (_flinch > 0f)
+            {
+                _flinch = Mathf.Max(0f, _flinch - Mathf.Max(delta, 0f) * 7f);
+                if (_authoredVisual != null)
+                {
+                    _authoredVisual.localRotation = _flinchBaseRotation * Quaternion.Euler(-5f * _flinch, 0f, 0f);
+                }
+            }
             if (Dead)
             {
                 return;
@@ -1562,6 +1572,12 @@ namespace DeadlineZero.Gameplay
                 Impact?.Invoke(at, critical, killed, Kind == EnemyCatalog.Boss);
                 SpawnDamageNumber(amount, critical, killed);
                 PlayHitReaction(critical, killed, hitPosition);
+                if (!killed)
+                {
+                    _flinch = 1f;
+                }
+                Vector3 flashAt = hitPosition.y > -1000f ? hitPosition : transform.position + new Vector3(0f, 0.72f, 0f);
+                DzFlashLight.Flash(flashAt, new Color(1f, 0.62f, 0.25f), killed ? 2.2f : 1.4f, killed ? 6f : 4.5f, killed ? 0.12f : 0.06f);
             }
             if (killed)
             {
@@ -1573,7 +1589,7 @@ namespace DeadlineZero.Gameplay
                 if (_animator != null && _animator.HasClip(DzEnemyAnimator.Death))
                 {
                     _animator.SetSpeed(1f);
-                    _animator.Play(DzEnemyAnimator.Death, 0.06f);
+                    _animator.Play(DzEnemyAnimator.Death, 0.12f);
                     BeginDeathDissolve();
                     StartCoroutine(DestroyAfter(DeathDuration));
                 }
@@ -1947,6 +1963,8 @@ namespace DeadlineZero.Gameplay
                 visualObject.transform.SetParent(transform, false);
                 _visualRoot = visualObject.transform;
                 _authoredVisual = visualObject.transform;
+                _flinch = 0f;
+                _flinchBaseRotation = _authoredVisual.localRotation;
                 _animator = DzAssetLibrary.AnimationPlayer(visualObject, Kind);
                 PlayAuthored(Kind == EnemyCatalog.Runner ? DzEnemyAnimator.RunArms : DzEnemyAnimator.Walk);
                 AddArchetypeSignature();
@@ -2326,7 +2344,7 @@ namespace DeadlineZero.Gameplay
                 return;
             }
             CurrentAnim = name;
-            _animator.Play(name, 0.10f);
+            _animator.Play(name, name == DzEnemyAnimator.IdleAttack ? 0.08f : 0.12f);
         }
 
         // ---------------------------------------------------------------------------------

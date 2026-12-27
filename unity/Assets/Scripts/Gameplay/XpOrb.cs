@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using DeadlineZero.Visuals;
 
 namespace DeadlineZero.Gameplay
 {
@@ -211,6 +212,44 @@ namespace DeadlineZero.Gameplay
             GetTierColors(ValueTier, out coreColor, out coreEmission, out haloColor, out haloEmission);
 
             _orbMaterial = DzGameplayVisuals.Unlit(coreColor, 3.0f);
+            _haloMaterial = DzGameplayVisuals.Unlit(haloColor, 1.75f, true);
+            GameObject model = DzAssetLibrary.XpOrb();
+            if (model != null)
+            {
+                model.transform.SetParent(_visualRoot.transform, false);
+                model.transform.localPosition = Vector3.zero;
+                model.transform.localRotation = Quaternion.identity;
+                Transform coreNode = FindNode(model.transform, "XpCore");
+                Transform haloNode = FindNode(model.transform, "XpHalo");
+                if (coreNode != null && haloNode != null)
+                {
+                    // Wrap the authored nodes: the pulse scales are applied to the wrappers.
+                    GameObject coreRoot = new GameObject("XpOrbVisual");
+                    coreRoot.transform.SetParent(_visualRoot.transform, false);
+                    coreRoot.transform.localPosition = Vector3.zero;
+                    coreNode.SetParent(coreRoot.transform, false);
+                    coreNode.localPosition = Vector3.zero;
+                    coreNode.localRotation = Quaternion.identity;
+                    coreNode.localScale = Vector3.one / Mathf.Max(ORB_RADIUS * 2f, 0.0001f);
+                    AssignMaterial(coreNode, _orbMaterial);
+                    _orbVisual = coreRoot.transform;
+
+                    GameObject haloRoot = new GameObject("XpOrbHalo");
+                    haloRoot.transform.SetParent(_visualRoot.transform, false);
+                    haloRoot.transform.localPosition = new Vector3(0f, -0.11f, 0f);
+                    haloNode.SetParent(haloRoot.transform, false);
+                    haloNode.localPosition = Vector3.zero;
+                    haloNode.localRotation = Quaternion.identity;
+                    haloNode.localScale = new Vector3(
+                        1f / HaloBaseScale.x, 1f / HaloBaseScale.y, 1f / HaloBaseScale.z);
+                    AssignMaterial(haloNode, _haloMaterial);
+                    _haloVisual = haloRoot.transform;
+                    return;
+                }
+                if (Application.isPlaying) Destroy(model); else DestroyImmediate(model);
+                _orbVisual = null;
+                _haloVisual = null;
+            }
             GameObject core = DzGameplayVisuals.Part(
                 "XpOrbVisual",
                 _visualRoot.transform,
@@ -220,7 +259,6 @@ namespace DeadlineZero.Gameplay
                 _orbMaterial);
             _orbVisual = core.transform;
 
-            _haloMaterial = DzGameplayVisuals.Unlit(haloColor, 1.75f, true);
             GameObject halo = DzGameplayVisuals.Part(
                 "XpOrbHalo",
                 _visualRoot.transform,
@@ -229,6 +267,31 @@ namespace DeadlineZero.Gameplay
                 new Vector3(0.41f, 0.012f, 0.41f),
                 _haloMaterial);
             _haloVisual = halo.transform;
+        }
+
+        private static Transform FindNode(Transform root, string name)
+        {
+            Transform[] all = root.GetComponentsInChildren<Transform>(true);
+            for (int i = 0; i < all.Length; i++)
+            {
+                if (all[i] != null && all[i].name == name)
+                {
+                    return all[i];
+                }
+            }
+            return null;
+        }
+
+        private static void AssignMaterial(Transform root, Material material)
+        {
+            Renderer[] renderers = root.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                if (renderers[i] != null)
+                {
+                    renderers[i].sharedMaterial = material;
+                }
+            }
         }
 
         private void ApplyTierMaterials()

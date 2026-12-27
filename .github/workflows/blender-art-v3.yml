@@ -9,6 +9,7 @@ on:
     paths:
       - 'tools/blender/**'
       - 'tools/assets/audit_art_v3.py'
+      - 'tools/textures/**'
       - 'art_sources/characters_v2/**'
       - 'godot/assets/third_party/quaternius/zombie_apocalypse/**'
       - '.github/workflows/blender-art-v3.yml'
@@ -26,6 +27,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install texture generator deps
+        run: python3 -m pip install --quiet pillow numpy
       - name: Install GL/EGL libs for headless Eevee
         run: |
           sudo apt-get update -qq

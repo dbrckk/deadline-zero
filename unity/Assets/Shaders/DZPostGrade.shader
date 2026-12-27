@@ -24,6 +24,8 @@ Shader "DeadlineZero/DZPostGrade"
         _ColorblindSafe("Colorblind Safe", Range(0.0, 1.0)) = 0.0
         _Overdrive("Overdrive", Range(0.0, 1.0)) = 0.0
         _BloomStrength("Bloom Strength", Float) = 0.16
+        _FilmCurve("Film Curve", Range(0.0, 1.0)) = 0.65
+        _BloomThreshold("Bloom Threshold", Range(0.0, 1.5)) = 0.58
     }
 
     SubShader
@@ -71,6 +73,8 @@ Shader "DeadlineZero/DZPostGrade"
                 float _ColorblindSafe;
                 float _Overdrive;
                 float _BloomStrength;
+                float _FilmCurve;
+                float _BloomThreshold;
             CBUFFER_END
 
             struct Attributes
@@ -159,7 +163,9 @@ Shader "DeadlineZero/DZPostGrade"
                 bloomSample += SampleScene(uv + float2(br, -br));
                 bloomSample += SampleScene(uv + float2(-br, -br));
                 bloomSample *= (1.0 / 9.0);
-                float3 bloom = max(bloomSample - float3(0.52, 0.52, 0.52), float3(0.0, 0.0, 0.0)) * 1.35;
+                float bloomLuma = dot(bloomSample, float3(0.2126, 0.7152, 0.0722));
+                float bloomMask = saturate((bloomLuma - _BloomThreshold) * 2.6);
+                float3 bloom = max(bloomSample - float3(_BloomThreshold, _BloomThreshold, _BloomThreshold), float3(0.0, 0.0, 0.0)) * bloomMask * 1.35;
                 col += bloom * _BloomStrength * (1.0 - _Pressure * 0.15);
 
                 col *= _Tint.rgb;
@@ -230,7 +236,10 @@ Shader "DeadlineZero/DZPostGrade"
                 float g = hash13(float3(input.positionCS.xy, floor((t + _TimeOffset) * 24.0))) - 0.5;
                 col += g * _GrainStrength * (1.0 - luma * 0.55);
 
-                return half4(clamp(col, float3(0.0, 0.0, 0.0), float3(1.0, 1.0, 1.0)), 1.0);
+                // Filmic soft shoulder (ACES approximation, Narkowicz) blended by _FilmCurve.
+                float3 aces = saturate((col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14));
+                float3 mapped = lerp(col, aces, saturate(_FilmCurve));
+                return half4(clamp(mapped, float3(0.0, 0.0, 0.0), float3(1.0, 1.0, 1.0)), 1.0);
             }
             ENDHLSL
         }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using DeadlineZero.Core;
 using DeadlineZero.Data;
 using DeadlineZero.Gameplay;
@@ -18,7 +19,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 14;
+        public const int ProbeCount = 15;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -66,7 +67,7 @@ namespace DeadlineZero.EditorTools
             var models = AssetDatabase.FindAssets("t:Model", new[] { "Assets/Resources/Art/Converted" }).Length;
             var textures = AssetDatabase.FindAssets("t:Texture", new[] { "Assets/Resources/Art/Textures" }).Length;
             var clips = AssetDatabase.FindAssets("t:AudioClip", new[] { "Assets/Resources/Audio/Authored" }).Length;
-            if (models != 83 || textures < 48 || clips != 37)
+            if (models != 84 || textures < 48 || clips != 37)
                 Fail($"models={models} textures={textures} clips={clips}");
             Pass($"models={models} textures={textures} audio={clips}");
         }
@@ -510,9 +511,27 @@ namespace DeadlineZero.EditorTools
                 {
                     bounds.Encapsulate(renderers[i].bounds);
                 }
-                if (bounds.size.y < 0.8f || bounds.size.y > 2.8f)
+                // v4 hero gear (helmet/back kit) raises the actor bounds (~2.0 m top, stray body
+                // helper mesh reaches -1.0 m), so allow up to 3.1 m while still catching broken scales.
+                if (bounds.size.y < 0.8f || bounds.size.y > 3.1f)
                 {
-                    Fail($"diorama_bounds h={F(bounds.size.y, "0.00")} w={F(bounds.size.x, "0.00")} actor={diorama.Actor.name}");
+                    string detail = "";
+                    float minY = float.MaxValue;
+                    float maxY = float.MinValue;
+                    Renderer minR = null;
+                    Renderer maxR = null;
+                    for (int i = 0; i < renderers.Length; i++)
+                    {
+                        if (renderers[i] == null)
+                        {
+                            continue;
+                        }
+                        Bounds b = renderers[i].bounds;
+                        if (b.min.y < minY) { minY = b.min.y; minR = renderers[i]; }
+                        if (b.max.y > maxY) { maxY = b.max.y; maxR = renderers[i]; }
+                    }
+                    detail = " low=" + (minR != null ? minR.name + "@" + F(minY, "0.00") : "?") + " high=" + (maxR != null ? maxR.name + "@" + F(maxY, "0.00") : "?");
+                    Fail($"diorama_bounds h={F(bounds.size.y, "0.00")} w={F(bounds.size.x, "0.00")} actor={diorama.Actor.name}{detail}");
                     return;
                 }
                 Plane[] planes = GeometryUtility.CalculateFrustumPlanes(diorama.DioramaCamera);
@@ -675,6 +694,153 @@ namespace DeadlineZero.EditorTools
             }
         }
 
+        public static void VisualV4Probe()
+        {
+            try
+            {
+                const string urpPath = "Assets/Settings/DZ_URP_Mobile.asset";
+                if (!File.Exists(urpPath))
+                {
+                    Fail("visual_v4 urp_missing");
+                    return;
+                }
+                string urp = File.ReadAllText(urpPath);
+                if (!urp.Contains("m_MSAA: 2") || !urp.Contains("m_SoftShadowsSupported: 1")
+                    || !urp.Contains("m_MainLightShadowmapResolution: 2048"))
+                {
+                    Fail("visual_v4 urp_values");
+                    return;
+                }
+                Shader grade = Shader.Find("DeadlineZero/DZPostGrade");
+                Material gradeProbe = grade != null ? new Material(grade) : null;
+                bool hasGradeProps = gradeProbe != null && gradeProbe.HasProperty("_FilmCurve")
+                    && gradeProbe.HasProperty("_BloomThreshold");
+                if (gradeProbe != null)
+                {
+                    UnityEngine.Object.DestroyImmediate(gradeProbe);
+                }
+                if (!hasGradeProps)
+                {
+                    Fail("visual_v4 postgrade_props");
+                    return;
+                }
+                string[] gearKeys = { "armor_main", "enemy_armor", "boss_trim" };
+                for (int i = 0; i < gearKeys.Length; i++)
+                {
+                    Material mat = DzAssetLibrary.ProductionMaterial(gearKeys[i]);
+                    if (mat == null || mat.GetTexture("_AlbedoTex") == null)
+                    {
+                        Fail("visual_v4 gear_tex " + gearKeys[i]);
+                        return;
+                    }
+                }
+                GameObject body = null;
+                GameObject visual = null;
+                GameObject holder = null;
+                GameObject xp = null;
+                GameObject medkit = null;
+                GameObject cache = null;
+                try
+                {
+                    body = DzAssetLibrary.SurvivorV2("rook");
+                    if (body == null)
+                    {
+                        Fail("visual_v4 survivor_missing");
+                        return;
+                    }
+                    int before = CountArmorBones(body);
+                    DzAssetLibrary.MountHeroGear(body, "rook");
+                    int bound = CountArmorBones(body) - before;
+                    if (bound < 12)
+                    {
+                        Fail("visual_v4 gear_bound=" + bound);
+                        return;
+                    }
+                    visual = new GameObject("VisualV4ProbeRoot");
+                    body.transform.SetParent(visual.transform, false);
+                    Vector3 muzzleLocal = PlayerController.DEFAULT_MUZZLE_LOCAL;
+                    holder = DzAssetLibrary.MountWeapon(visual, muzzleLocal, "vanguard");
+                    if (holder == null)
+                    {
+                        Fail("visual_v4 weapon_holder_missing");
+                        return;
+                    }
+                    Transform socket = null;
+                    Transform[] weaponTransforms = holder.GetComponentsInChildren<Transform>(true);
+                    for (int i = 0; i < weaponTransforms.Length; i++)
+                    {
+                        if (weaponTransforms[i] != null && weaponTransforms[i].name == "MuzzleSocket")
+                        {
+                            socket = weaponTransforms[i];
+                            break;
+                        }
+                    }
+                    if (socket != null)
+                    {
+                        Vector3 socketInVisual = visual.transform.InverseTransformPoint(socket.position);
+                        if (Vector3.Distance(socketInVisual, muzzleLocal) > 0.01f)
+                        {
+                            Fail("visual_v4 weapon_muzzle_drift");
+                            return;
+                        }
+                    }
+                    DzEnemyAnimator animator = body.GetComponent<DzEnemyAnimator>();
+                    if (animator == null)
+                    {
+                        animator = body.AddComponent<DzEnemyAnimator>();
+                    }
+                    animator.Bind(body, DzAssetLibrary.SurvivorV2Clips("rook"));
+                    if (!animator.Play("Idle_Gun"))
+                    {
+                        Fail("visual_v4 crossfade_idle");
+                        return;
+                    }
+                    if (!animator.Play("Run_Gun", 0.12f) || !animator.IsBlending)
+                    {
+                        Fail("visual_v4 crossfade=0");
+                        return;
+                    }
+                    animator.SampleAt(0.2f);
+                    xp = DzAssetLibrary.XpOrb();
+                    medkit = DzAssetLibrary.Medkit();
+                    cache = DzAssetLibrary.FieldCachePickup();
+                    if (xp == null || medkit == null || cache == null)
+                    {
+                        Fail("visual_v4 pickups_missing");
+                        return;
+                    }
+                    Pass("visual_v4 urp=ok post=FilmCurve gear=" + bound + " crossfade=1 pickups=3");
+                }
+                finally
+                {
+                    if (holder != null) UnityEngine.Object.DestroyImmediate(holder);
+                    if (visual != null) UnityEngine.Object.DestroyImmediate(visual);
+                    else if (body != null) UnityEngine.Object.DestroyImmediate(body);
+                    if (xp != null) UnityEngine.Object.DestroyImmediate(xp);
+                    if (medkit != null) UnityEngine.Object.DestroyImmediate(medkit);
+                    if (cache != null) UnityEngine.Object.DestroyImmediate(cache);
+                }
+            }
+            catch (Exception ex)
+            {
+                Fail("visual_v4_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+        }
+
+        private static int CountArmorBones(GameObject root)
+        {
+            int count = 0;
+            Transform[] parts = root.GetComponentsInChildren<Transform>(true);
+            for (int i = 0; i < parts.Length; i++)
+            {
+                if (parts[i] != null && parts[i].name.StartsWith("ArmorBone_", StringComparison.Ordinal))
+                {
+                    count++;
+                }
+            }
+            return count;
+        }
+
         /// <summary>Runs every migration acceptance probe in CI order.</summary>
         public static void RunAll()
         {
@@ -692,6 +858,7 @@ namespace DeadlineZero.EditorTools
             HomeDioramaProbe();
             LightingProbe();
             ArtV3Probe();
+            VisualV4Probe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }

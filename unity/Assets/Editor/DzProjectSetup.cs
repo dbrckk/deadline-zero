@@ -29,6 +29,14 @@ namespace DeadlineZero.EditorTools
             var pipeline = (UniversalRenderPipelineAsset)create.Invoke(null, new object[] { renderer });
             pipeline.name = "DZ_URP_Mobile";
             AssetDatabase.CreateAsset(pipeline, "Assets/Settings/DZ_URP_Mobile.asset");
+            // Keep the regenerated mobile pipeline aligned with the committed quality pass (v4).
+            var serialized = new SerializedObject(pipeline);
+            SetInt(serialized, "m_MSAA", 2);
+            SetBool(serialized, "m_SoftShadowsSupported", true);
+            SetInt(serialized, "m_MainLightShadowmapResolution", 2048);
+            SetFloat(serialized, "m_ShadowDistance", 28f);
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(pipeline);
             GraphicsSettings.defaultRenderPipeline = pipeline;
             QualitySettings.renderPipeline = pipeline;
             QualitySettings.vSyncCount = 0;
@@ -60,6 +68,33 @@ namespace DeadlineZero.EditorTools
             AssetDatabase.SaveAssets();
             DzPostGradeFeatureSetup.Install();
             Debug.Log("DZ_SETUP_OK product=Deadline Zero width=720 height=1280 orientation=Portrait urp=Assets/Settings/DZ_URP_Mobile.asset");
+        }
+
+        private static void SetInt(SerializedObject so, string property, int value)
+        {
+            SerializedProperty prop = so.FindProperty(property);
+            if (prop != null)
+            {
+                prop.intValue = value;
+            }
+        }
+
+        private static void SetBool(SerializedObject so, string property, bool value)
+        {
+            SerializedProperty prop = so.FindProperty(property);
+            if (prop != null)
+            {
+                prop.boolValue = value;
+            }
+        }
+
+        private static void SetFloat(SerializedObject so, string property, float value)
+        {
+            SerializedProperty prop = so.FindProperty(property);
+            if (prop != null)
+            {
+                prop.floatValue = value;
+            }
         }
     }
 }

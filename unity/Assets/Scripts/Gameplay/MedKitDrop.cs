@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using DeadlineZero.Visuals;
 
 namespace DeadlineZero.Gameplay
 {
@@ -158,18 +159,54 @@ namespace DeadlineZero.Gameplay
             Material trimMaterial = DzGameplayVisuals.Unlit(new Color(0.66f, 0.92f, 0.79f), 0.48f);
             Material crossMaterial = DzGameplayVisuals.Unlit(new Color(0.46f, 1f, 0.70f), 2.35f);
 
-            DzGameplayVisuals.Part(
-                "MedKitBody", root.transform, DzGameplayVisuals.Cube,
-                new Vector3(0f, 0.16f, 0f), new Vector3(0.36f, 0.24f, 0.26f), bodyMaterial);
-            DzGameplayVisuals.Part(
-                "MedKitBand", root.transform, DzGameplayVisuals.Cube,
-                new Vector3(0f, 0.16f, 0f), new Vector3(0.375f, 0.05f, 0.275f), trimMaterial);
-            DzGameplayVisuals.Part(
-                "MedKitCrossLong", root.transform, DzGameplayVisuals.Cube,
-                new Vector3(0f, 0.30f, 0f), new Vector3(0.20f, 0.03f, 0.06f), crossMaterial);
-            DzGameplayVisuals.Part(
-                "MedKitCrossShort", root.transform, DzGameplayVisuals.Cube,
-                new Vector3(0f, 0.30f, 0f), new Vector3(0.06f, 0.03f, 0.20f), crossMaterial);
+            GameObject model = DzAssetLibrary.Medkit();
+            if (model != null)
+            {
+                model.transform.SetParent(root.transform, false);
+                model.transform.localPosition = Vector3.zero;
+                model.transform.localRotation = Quaternion.identity;
+                Transform[] nodes = model.GetComponentsInChildren<Transform>(true);
+                for (int i = 0; i < nodes.Length; i++)
+                {
+                    Transform node = nodes[i];
+                    if (node == null)
+                    {
+                        continue;
+                    }
+                    Renderer renderer = node.GetComponent<Renderer>();
+                    if (renderer == null)
+                    {
+                        continue;
+                    }
+                    if (node.name.Contains("Glow"))
+                    {
+                        renderer.sharedMaterial = crossMaterial;
+                    }
+                    else if (node.name.Contains("Trim") || node.name.Contains("Band"))
+                    {
+                        renderer.sharedMaterial = trimMaterial;
+                    }
+                    else
+                    {
+                        renderer.sharedMaterial = bodyMaterial;
+                    }
+                }
+            }
+            else
+            {
+                DzGameplayVisuals.Part(
+                    "MedKitBody", root.transform, DzGameplayVisuals.Cube,
+                    new Vector3(0f, 0.16f, 0f), new Vector3(0.36f, 0.24f, 0.26f), bodyMaterial);
+                DzGameplayVisuals.Part(
+                    "MedKitBand", root.transform, DzGameplayVisuals.Cube,
+                    new Vector3(0f, 0.16f, 0f), new Vector3(0.375f, 0.05f, 0.275f), trimMaterial);
+                DzGameplayVisuals.Part(
+                    "MedKitCrossLong", root.transform, DzGameplayVisuals.Cube,
+                    new Vector3(0f, 0.30f, 0f), new Vector3(0.20f, 0.03f, 0.06f), crossMaterial);
+                DzGameplayVisuals.Part(
+                    "MedKitCrossShort", root.transform, DzGameplayVisuals.Cube,
+                    new Vector3(0f, 0.30f, 0f), new Vector3(0.06f, 0.03f, 0.20f), crossMaterial);
+            }
 
             Material haloMaterial = DzGameplayVisuals.Unlit(new Color(0.18f, 0.92f, 0.58f, 0.72f), 1.65f, true);
             GameObject halo = DzGameplayVisuals.Part(

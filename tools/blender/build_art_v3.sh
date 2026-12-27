@@ -8,7 +8,8 @@ if [ ! -x "$BIN" ]; then
   exit 2
 fi
 cd "$ROOT"
-for script in build_v2_armor.py build_v2_headgear.py build_weapons.py build_enemy_armor.py build_enemy_signatures.py; do
+python3 tools/textures/generate_gear_textures.py
+for script in build_v2_armor.py build_v2_headgear.py build_weapons.py build_enemy_armor.py build_enemy_signatures.py build_pickups.py; do
   "$BIN" -b --factory-startup --python-exit-code 1 -P "tools/blender/$script"
 done
 for hero in rook vesper anvil wraith; do

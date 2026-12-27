@@ -393,8 +393,24 @@ namespace DeadlineZero.UI
                 Actor.transform.SetParent(ActorRoot, false);
                 Actor.transform.localPosition = new Vector3(0f, 0.012f, 0f);
                 Actor.transform.localRotation = Quaternion.Euler(0f, ACTOR_BASE_YAW, 0f);
+                if (Actor.transform.Find("DzHeroGear") == null)
+                {
+                    DzAssetLibrary.MountHeroGear(Actor, heroId);
+                }
+                if (Actor.transform.Find("DzContactShadow") == null)
+                {
+                    DzContactShadow.Attach(Actor.transform, 0.42f, 0.5f);
+                }
                 PrepareVisual(Actor, false);
                 TintIfUnassigned(Actor, heroMaterial);
+                DzEnemyAnimator dioramaAnimator = Actor.GetComponent<DzEnemyAnimator>();
+                if (dioramaAnimator == null)
+                {
+                    dioramaAnimator = Actor.AddComponent<DzEnemyAnimator>();
+                }
+                dioramaAnimator.Bind(Actor, DzAssetLibrary.SurvivorV2Clips(heroId));
+                dioramaAnimator.Play("Idle_Gun");
+                dioramaAnimator.SetSpeed(0.75f);
             }
             else
             {
