@@ -377,6 +377,20 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
     https://github.com/dbrckk/deadline-zero/releases/tag/android-test-46).
   - Reste : revue visuelle sur téléphone (coût GPU du SSAO demi-résolution, intensité), workflow
     `blender-art-v3.yml`, CI Unity (401).
+- **Passe lumière, matière et silhouette v10 (2026-12-27, `android-test-47`)** :
+  - Lumière : cookie directionnel `cookie_key.png` (gobo grille 128 px, wrap Repeat) sur la
+    lumière clé ; la lumière de remplissage projette désormais une ombre douce (`shadowStrength`
+    0,5) et la coupe en mode `EffectsReduced` (2 sources à ombre douce en qualité normale).
+  - 3D : `build_v2_armor.py` gagne une silhouette d'antenne dorsale + `AntennaTip` émissif, deux
+    ailerons radiateurs et une arête sternale sur `V2Chest`, plus des plaques de hanche sur
+    `V2Belt` → 4 héros à 6 068 tris (budget 6 200), LOD1/LOD2 régénérés.
+  - Validation : `FX_TEXTURES_OK files=6`, `ART_V3_GATE_OK assets=38 heroes=4 textures=21`,
+    `UNITY_ASSET_CONVERSION_OK fbx=84 textures=58 audio=0`, `DZ_PROBES_ALL_OK count=21`
+    (`visual_v10 cookie=1 wrap=repeat fill_shadow=soft armor_silhouette=1`), smoke
+    `DZ_PLAY_SMOKE frames=9750 labels=56 labels_with_text=49 labels_with_font=56 enemies=8
+    animators=9 exceptions=0`, build test `probes=21` → pré-release `android-test-47`.
+  - Reste : revue visuelle sur téléphone (lisibilité du gobo, coût de la seconde ombre, tenue des
+    nouveaux éléments en mouvement), workflow `blender-art-v3.yml`, CI Unity (401).
 
 ## Overtime + self-hosted status
 

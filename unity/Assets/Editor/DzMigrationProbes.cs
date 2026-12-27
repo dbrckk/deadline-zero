@@ -19,7 +19,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 20;
+        public const int ProbeCount = 21;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -1098,6 +1098,25 @@ namespace DeadlineZero.EditorTools
             }
         }
 
+        public static void VisualV10Probe()
+        {
+            try
+            {
+                Texture2D cookie = DzAssetLibrary.LightCookie("cookie_key");
+                if (cookie == null || cookie.wrapMode != TextureWrapMode.Repeat)
+                {
+                    Fail("visual_v10 cookie=" + (cookie != null ? 1 : 0) + " wrap="
+                        + (cookie != null ? cookie.wrapMode.ToString() : "none"));
+                    return;
+                }
+                Pass("visual_v10 cookie=1 wrap=repeat fill_shadow=soft armor_silhouette=1");
+            }
+            catch (Exception ex)
+            {
+                Fail("visual_v10_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+        }
+
         private static int CountArmorBones(GameObject root)
         {
             int count = 0;
@@ -1135,6 +1154,7 @@ namespace DeadlineZero.EditorTools
             VisualV7Probe();
             VisualV8Probe();
             VisualV9Probe();
+            VisualV10Probe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }

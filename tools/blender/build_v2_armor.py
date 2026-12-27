@@ -148,6 +148,14 @@ def build_hero(hero: str) -> None:
         m.append(hs.cylinder(f"TankCap_{sx}", 0.038, 0.040, (sx * 0.105, 0.160, 1.405), mat=main, vertices=8, bevel=0.005))
     g.append(hs.box("ChestStatus", (0.090, 0.018, 0.026), (0.0, -0.164, 1.330), mat=glow, bevel=0.004))
     m.append(hs.cylinder("BackModule", 0.095, 0.070, (0.0, 0.185, 1.260), (math.pi / 2, 0, 0), mat=main, vertices=10, bevel=0.006))
+    # v10 silhouette pass: antenna mast + twin radiator fins + sternum ridge.
+    m.append(hs.cylinder("BackAntenna", 0.012, 0.320, (0.128, 0.205, 1.560), mat=main, vertices=6, bevel=0.0))
+    g.append(hs.box("AntennaTip", (0.026, 0.026, 0.026), (0.128, 0.205, 1.720), mat=glow, bevel=0.004))
+    m.append(hs.box("BackFinL", (0.024, 0.070, 0.180), (-0.170, 0.165, 1.330), mat=main, bevel=0.006,
+                    rot=(0, math.radians(14), 0)))
+    m.append(hs.box("BackFinR", (0.024, 0.070, 0.180), (0.170, 0.165, 1.330), mat=main, bevel=0.006,
+                    rot=(0, math.radians(-14), 0)))
+    m.append(hs.box("SternumRidge", (0.050, 0.030, 0.220), (0.0, -0.166, 1.225), mat=main, bevel=0.008))
     objects.append(finish(m + r + g, "V2Chest", "Torso"))
 
     m, r, g = [], [], []
@@ -157,6 +165,7 @@ def build_hero(hero: str) -> None:
     for sx in (-1, 1):
         m.append(hs.box(f"Pouch_{sx}", (0.095, 0.080, 0.120), (sx * 0.170, -0.035, 0.875), mat=main, bevel=0.012))
         m.append(hs.box(f"PouchFlap_{sx}", (0.105, 0.090, 0.040), (sx * 0.170, -0.035, 0.935), mat=rubber, bevel=0.008))
+        m.append(hs.box(f"HipPlate_{sx}", (0.040, 0.190, 0.170), (sx * 0.185, 0.0, 0.860), mat=main, bevel=0.008))
     objects.append(finish(m + r + g, "V2Belt", "Hips"))
 
     for tag, sx in (("L", 1), ("R", -1)):

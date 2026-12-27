@@ -83,6 +83,8 @@ namespace DeadlineZero.Visuals
             KeyLight.shadowBias = ShadowBias;
             KeyLight.shadowNormalBias = ShadowNormalBias;
             KeyLight.renderMode = LightRenderMode.ForcePixel;
+            // v10: subtle grate gobo breaks the flat directional wash into industrial shafts.
+            KeyLight.cookie = DzAssetLibrary.LightCookie("cookie_key");
 
             // --- Fill omni -------------------------------------------------------
             GameObject fillObject = new GameObject("ContainmentFill");
@@ -94,7 +96,11 @@ namespace DeadlineZero.Visuals
             FillLight.color = theme.FillColor;
             FillLight.intensity = theme.FillEnergy;
             FillLight.range = theme.FillRange;
-            FillLight.shadows = LightShadows.None;
+            // v10: fill light now casts a soft secondary shadow (second shadowed source in scene).
+            FillLight.shadows = LightShadows.Soft;
+            FillLight.shadowStrength = 0.5f;
+            FillLight.shadowBias = ShadowBias;
+            FillLight.shadowNormalBias = ShadowNormalBias;
             FillLight.renderMode = LightRenderMode.ForcePixel;
 
             // --- Emergency rim lights -------------------------------------------
@@ -226,6 +232,10 @@ namespace DeadlineZero.Visuals
             if (KeyLight != null)
             {
                 KeyLight.shadows = wantReduced ? LightShadows.None : LightShadows.Soft;
+            }
+            if (FillLight != null)
+            {
+                FillLight.shadows = wantReduced ? LightShadows.None : LightShadows.Soft;
             }
             for (int i = 0; i < PracticalLights.Count; i++)
             {

@@ -1462,6 +1462,22 @@ namespace DeadlineZero.Visuals
             return mat;
         }
 
+        /// <summary>Light cookie texture (repeat-wrapped for directional projection).</summary>
+        public static Texture2D LightCookie(string textureName)
+        {
+            if (string.IsNullOrEmpty(textureName))
+            {
+                return null;
+            }
+            Texture2D tex = LoadTexture(GeneratedTextureRoot + textureName + ".png");
+            if (tex != null)
+            {
+                tex.wrapMode = TextureWrapMode.Repeat;
+                tex.filterMode = FilterMode.Bilinear;
+            }
+            return tex;
+        }
+
         // ------------------------------------------------------------------
         // Production kit materials
         // ------------------------------------------------------------------

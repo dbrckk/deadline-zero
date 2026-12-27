@@ -125,6 +125,17 @@ def make_puff():
     return rgb, alpha
 
 
+def make_cookie():
+    u, v = grid()
+    bars = (0.5 + 0.5 * np.cos(u * np.pi * 4.0)) ** 0.8
+    cross = 0.5 + 0.5 * np.cos(v * np.pi * 3.0)
+    grate = 0.55 + 0.30 * bars + 0.15 * cross
+    edge = np.clip(1.0 - 0.35 * np.maximum(np.abs(u), np.abs(v)), 0.55, 1.0)
+    gray = np.clip(0.72 + 0.28 * grate * edge, 0.0, 1.0)
+    rgb = np.stack([gray, gray, gray], axis=-1)
+    return rgb, np.ones_like(gray)
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     builders = {
@@ -133,6 +144,7 @@ def main() -> int:
         "fx_flare": make_flare,
         "fx_streak": make_streak,
         "fx_puff": make_puff,
+        "cookie_key": make_cookie,
     }
     count = 0
     for name, builder in builders.items():
