@@ -18,7 +18,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 13;
+        public const int ProbeCount = 14;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -594,6 +594,87 @@ namespace DeadlineZero.EditorTools
             }
         }
 
+        public static void ArtV3Probe()
+        {
+            string[] requiredClips = { "Idle_Gun", "Run_Gun", "Walk_Gun", "Idle", "Run", "Dash", "HitReact", "Death", "Victory" };
+            string[] heroes = { "rook", "vesper", "anvil", "wraith" };
+            string[] modelPaths =
+            {
+                "Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_rook.fbx",
+                "Assets/Resources/Art/Converted/generated/actors/dz_v2_helmet_rook.fbx",
+                "Assets/Resources/Art/Converted/generated/weapons/dz_weapon_vanguard.fbx",
+                "Assets/Resources/Art/Converted/generated/enemies/dz_enemy_armor_basic.fbx",
+                "Assets/Resources/Art/Converted/generated/enemies/dz_boss_frame.fbx",
+                "Assets/Resources/Art/Converted/generated/enemies/dz_boss_sigil_cinder.fbx"
+            };
+            try
+            {
+                int totalClips = 0;
+                for (int h = 0; h < heroes.Length; h++)
+                {
+                    AnimationClip[] clips = DzAssetLibrary.SurvivorV2Clips(heroes[h]);
+                    if (clips == null || clips.Length < requiredClips.Length)
+                    {
+                        Fail("art_v3 clips hero=" + heroes[h] + " count=" + (clips != null ? clips.Length : 0));
+                        return;
+                    }
+                    for (int c = 0; c < requiredClips.Length; c++)
+                    {
+                        bool found = false;
+                        for (int i = 0; i < clips.Length; i++)
+                        {
+                            if (clips[i] != null && !string.IsNullOrEmpty(clips[i].name)
+                                && clips[i].name.EndsWith(requiredClips[c], StringComparison.Ordinal))
+                            {
+                                if (clips[i].length < 0.25f)
+                                {
+                                    Fail("art_v3 clip_short " + heroes[h] + " " + requiredClips[c] + " len=" + F(clips[i].length, "0.00"));
+                                    return;
+                                }
+                                found = true;
+                                break;
+                            }
+                        }
+                        if (!found)
+                        {
+                            Fail("art_v3 clip_missing " + heroes[h] + " " + requiredClips[c]);
+                            return;
+                        }
+                    }
+                    totalClips += clips.Length;
+                }
+                for (int i = 0; i < modelPaths.Length; i++)
+                {
+                    GameObject model = DzAssetLibrary.InstantiateModel(modelPaths[i]);
+                    if (model == null)
+                    {
+                        Fail("art_v3 model_missing " + modelPaths[i]);
+                        return;
+                    }
+                    int tris = 0;
+                    MeshFilter[] filters = model.GetComponentsInChildren<MeshFilter>(true);
+                    for (int f = 0; f < filters.Length; f++)
+                    {
+                        if (filters[f].sharedMesh != null)
+                        {
+                            tris += filters[f].sharedMesh.triangles.Length / 3;
+                        }
+                    }
+                    UnityEngine.Object.DestroyImmediate(model);
+                    if (tris <= 0)
+                    {
+                        Fail("art_v3 model_tris=0 " + modelPaths[i]);
+                        return;
+                    }
+                }
+                Pass("art_v3 heroes=4 clips=" + totalClips + " models=" + modelPaths.Length);
+            }
+            catch (Exception ex)
+            {
+                Fail("art_v3_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+        }
+
         /// <summary>Runs every migration acceptance probe in CI order.</summary>
         public static void RunAll()
         {
@@ -610,6 +691,7 @@ namespace DeadlineZero.EditorTools
             AnimationSamplerProbe();
             HomeDioramaProbe();
             LightingProbe();
+            ArtV3Probe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }
