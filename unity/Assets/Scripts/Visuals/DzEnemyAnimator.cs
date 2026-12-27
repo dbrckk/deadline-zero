@@ -74,6 +74,28 @@ namespace DeadlineZero.Visuals
         public float BlendWeight { get; private set; }
         public bool SecondaryMotion { get; set; }
         public float SecondaryMotionAmount = 1f;
+        public float Recoil { get { return _recoil; } }
+        public bool HasAimTarget { get { return _aimEnabled; } }
+        private bool _aimEnabled;
+        private Vector3 _aimPoint;
+        private float _aimYaw;
+        private float _recoil;
+
+        /// <summary>v14: feeds the hero aim offset (world point); disabled while no target.</summary>
+        public void SetAimTarget(bool active, Vector3 worldPoint)
+        {
+            _aimEnabled = active;
+            if (active)
+            {
+                _aimPoint = worldPoint;
+            }
+        }
+
+        /// <summary>v14: additive recoil pulse (torso/head/arms kick back then relax).</summary>
+        public void PulseRecoil(float amount = 1f)
+        {
+            _recoil = Mathf.Min(1.4f, _recoil + Mathf.Max(0f, amount));
+        }
 
         public bool Available { get; private set; }
         public Transform VisualRoot { get { return _root; } }
@@ -521,7 +543,35 @@ namespace DeadlineZero.Visuals
 
         private void LateUpdate()
         {
-            if (!SecondaryMotion || _mode != PlaybackMode.ManualSample || SecondaryMotionAmount <= 0f)
+            if (_mode != PlaybackMode.ManualSample)
+            {
+                return;
+            }
+            float delta = Mathf.Min(Time.deltaTime, 0.05f);
+            if (_recoil > 0f)
+            {
+                float r = _recoil;
+                ApplySecondary(1, new Vector3(-2.6f * r, 0f, 0f));
+                ApplySecondary(2, new Vector3(1.4f * r, 0f, 0f));
+                ApplySecondary(3, new Vector3(-2.2f * r, 0f, -1.0f * r));
+                ApplySecondary(4, new Vector3(-3.8f * r, 0f, 1.4f * r));
+                _recoil = Mathf.Max(0f, _recoil - delta * 7.5f);
+            }
+            Vector3 to = _aimPoint - transform.position;
+            to.y = 0f;
+            float targetYaw = 0f;
+            if (_aimEnabled && to.sqrMagnitude > 0.01f)
+            {
+                Vector3 local = transform.InverseTransformDirection(to.normalized);
+                targetYaw = Mathf.Clamp(Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg, -28f, 28f);
+            }
+            _aimYaw = Mathf.Lerp(_aimYaw, targetYaw, 1f - Mathf.Exp(-delta * 9f));
+            if (Mathf.Abs(_aimYaw) > 0.05f)
+            {
+                ApplySecondary(1, new Vector3(0f, _aimYaw * 0.35f, 0f));
+                ApplySecondary(2, new Vector3(0f, _aimYaw * 0.55f, 0f));
+            }
+            if (!SecondaryMotion || SecondaryMotionAmount <= 0f)
             {
                 return;
             }

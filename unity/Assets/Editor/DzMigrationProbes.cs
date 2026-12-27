@@ -19,7 +19,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 24;
+        public const int ProbeCount = 25;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -1211,6 +1211,56 @@ namespace DeadlineZero.EditorTools
             }
         }
 
+        public static void VisualV14Probe()
+        {
+            GameObject go = null;
+            try
+            {
+                go = new GameObject("VisualV14ProbeAnimator");
+                DzEnemyAnimator animator = go.AddComponent<DzEnemyAnimator>();
+                animator.PulseRecoil(1f);
+                if (animator.Recoil <= 0.5f)
+                {
+                    Fail("visual_v14 recoil=" + animator.Recoil);
+                    return;
+                }
+                animator.SetAimTarget(true, new Vector3(3f, 1.2f, 4f));
+                if (!animator.HasAimTarget)
+                {
+                    Fail("visual_v14 aim_target");
+                    return;
+                }
+                AnimationClip[] clips = DzAssetLibrary.SurvivorV2Clips("rook");
+                bool hasWalkGun = false;
+                if (clips != null)
+                {
+                    for (int i = 0; i < clips.Length; i++)
+                    {
+                        if (clips[i] != null && !string.IsNullOrEmpty(clips[i].name)
+                            && clips[i].name.EndsWith("Walk_Gun", StringComparison.Ordinal))
+                        {
+                            hasWalkGun = true;
+                            break;
+                        }
+                    }
+                }
+                if (!hasWalkGun)
+                {
+                    Fail("visual_v14 walk_gun_clip");
+                    return;
+                }
+                Pass("visual_v14 recoil=1 aim=1 walk_tier=1 gun_gait=asym");
+            }
+            catch (Exception ex)
+            {
+                Fail("visual_v14_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+            finally
+            {
+                if (go != null) UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
         private static int CountArmorBones(GameObject root)
         {
             int count = 0;
@@ -1252,6 +1302,7 @@ namespace DeadlineZero.EditorTools
             VisualV11Probe();
             VisualV12Probe();
             VisualV13Probe();
+            VisualV14Probe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }

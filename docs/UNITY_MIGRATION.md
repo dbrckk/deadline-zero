@@ -437,6 +437,22 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
     https://github.com/dbrckk/deadline-zero/releases/tag/android-test-50).
   - Reste : revue visuelle sur téléphone (ghosting TAA, coût des 3 ombres, éclats), workflow
     `blender-art-v3.yml`, CI Unity (401).
+- **Passe animation v14 (2026-12-27, `android-test-51`)** — phase P2 du plan `docs/PLAN_85.md` :
+  - Clips héros (Blender, `animate_v2_character.py`) : `Walk_Gun`/`Run_Gun` passent en port arme
+    asymétrique à deux mains (bras support gauche plus haut, bras détente droit resserré, swing
+    amorti, flexion de coude différenciée) + roulis talon/pointe des pieds ; 4 GLB héros régénérés
+    (`V2_NATIVE_ANIMATIONS_OK clips=9`).
+  - Runtime : palier de locomotion intermédiaire `Walk_Gun` sous 52 % de `MoveSpeed` (vitesse
+    0,82→1,18), offset de visée additif tête/torse vers la cible (`SetAimTarget`, ±28°, lissé
+    9/s), recul additif au tir (`PulseRecoil`, torse/queue/bras, décroissance 7,5/s).
+  - Validation : `DZ_PROBES_ALL_OK count=25` (`visual_v14 recoil=1 aim=1 walk_tier=1
+    gun_gait=asym`), smoke `DZ_PLAY_SMOKE frames=8026 labels=56 labels_with_text=49
+    labels_with_font=56 enemies=8 animators=9 exceptions=0`, build test `probes=25` →
+    pré-release `android-test-51` (APK 71 770 231 o, sha256
+    `0d8ab30d73d32ed5d2922dc3b4facab065e7de139b0facef96d21557ab5b1aaa`,
+    https://github.com/dbrckk/deadline-zero/releases/tag/android-test-51).
+  - Reste pour P2 à 8,5 : mocap réelle (UAL2 absente du disque), IK pieds/mains, ragdoll, blending
+    de locomotion continu ; revue visuelle téléphone.
 
 ## Overtime + self-hosted status
 

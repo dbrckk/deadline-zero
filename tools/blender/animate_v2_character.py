@@ -40,27 +40,45 @@ def deg3(x=0.0, y=0.0, z=0.0):
     return (math.radians(x), math.radians(y), math.radians(z))
 
 
-def gait(t, stride, lift, lean, twist, bob, arm_base, arm_swing, arm_bend):
+def gait(t, stride, lift, lean, twist, bob, arm_base, arm_swing, arm_bend, gun=False):
     """Shared biped cycle, t in [0,1]. Sign conventions match the legacy clips."""
     s = sin01(t)
     c = math.cos(math.tau * t)
     l_knee = lift * max(0.0, -sin01(t, -0.08))
     r_knee = lift * max(0.0, sin01(t, -0.08))
-    return {
+    if gun:
+        # v14: asymmetric two-hand weapon carry — support arm (L) leads higher, trigger arm
+        # (R) tucks closer, both damped vs the free arm swing, plus heel/toe roll on feet.
+        arms = {
+            "UpperArm.L": deg3(arm_base + 4.0 - arm_swing * 0.45 * s, 0.0, -9.5 - 2.0 * s),
+            "UpperArm.R": deg3(arm_base - 3.0 + arm_swing * 0.40 * s, 0.0, 7.5 + 2.5 * s),
+            "LowerArm.L": deg3(arm_bend + 12.0 + 5.0 * s, 0.0, -3.0),
+            "LowerArm.R": deg3(arm_bend + 4.0 - 4.0 * s, 0.0, 2.5),
+        }
+        foot_l = deg3(16.0 * sin01(t, 0.05) + 5.0 * max(0.0, sin01(t, 0.28)), 0.0, 0.0)
+        foot_r = deg3(-16.0 * sin01(t, 0.05) - 5.0 * max(0.0, -sin01(t, 0.28)), 0.0, 0.0)
+    else:
+        arms = {
+            "UpperArm.L": deg3(arm_base - arm_swing * s, 0.0, -7.0 - 2.0 * s),
+            "UpperArm.R": deg3(arm_base + arm_swing * s, 0.0, 7.0 + 2.0 * s),
+            "LowerArm.L": deg3(arm_bend + 8.0 * s, 0.0, 0.0),
+            "LowerArm.R": deg3(arm_bend - 8.0 * s, 0.0, 0.0),
+        }
+        foot_l = deg3(14.0 * sin01(t, 0.08), 0.0, 0.0)
+        foot_r = deg3(-14.0 * sin01(t, 0.08), 0.0, 0.0)
+    result = {
         "Hips": deg3(lean * 0.45 + bob * sin01(t, 0.0, 2.0), twist * 0.35 * s, 4.0 * c),
         "Torso": deg3(lean + 1.5 * sin01(t, 0.0, 2.0), twist * s, -3.0 * c),
         "Head": deg3(-lean * 0.7, -twist * 0.8 * s, 2.0 * c),
-        "UpperArm.L": deg3(arm_base - arm_swing * s, 0.0, -7.0 - 2.0 * s),
-        "UpperArm.R": deg3(arm_base + arm_swing * s, 0.0, 7.0 + 2.0 * s),
-        "LowerArm.L": deg3(arm_bend + 8.0 * s, 0.0, 0.0),
-        "LowerArm.R": deg3(arm_bend - 8.0 * s, 0.0, 0.0),
         "UpperLeg.L": deg3(stride * s, 0.0, 0.0),
         "UpperLeg.R": deg3(-stride * s, 0.0, 0.0),
         "LowerLeg.L": deg3(l_knee, 0.0, 0.0),
         "LowerLeg.R": deg3(r_knee, 0.0, 0.0),
-        "Foot.L": deg3(14.0 * sin01(t, 0.08), 0.0, 0.0),
-        "Foot.R": deg3(-14.0 * sin01(t, 0.08), 0.0, 0.0),
+        "Foot.L": foot_l,
+        "Foot.R": foot_r,
     }
+    result.update(arms)
+    return result
 
 
 def idle(t):
@@ -193,9 +211,9 @@ def victory(t):
 CLIP_SPECS = {
     "Idle_Gun": (True, 72, idle_gun),
     "Walk_Gun": (True, 32, lambda t: gait(t, stride=26, lift=36, lean=5, twist=7, bob=0.9,
-                                          arm_base=14, arm_swing=7, arm_bend=20)),
+                                          arm_base=14, arm_swing=7, arm_bend=20, gun=True)),
     "Run_Gun": (True, 20, lambda t: gait(t, stride=40, lift=54, lean=8, twist=7, bob=1.3,
-                                         arm_base=12, arm_swing=11, arm_bend=24)),
+                                         arm_base=12, arm_swing=11, arm_bend=24, gun=True)),
     "Idle": (True, 60, idle),
     "Run": (True, 20, lambda t: gait(t, stride=40, lift=54, lean=9, twist=7, bob=1.5,
                                      arm_base=0, arm_swing=26, arm_bend=10)),

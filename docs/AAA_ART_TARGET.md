@@ -90,3 +90,8 @@ sessions ; la cible 8,5 vs AAA reste hors d'atteinte sur le pipeline URP mobile 
 - Rendu : TAA haute qualité + post-traitement URP + HDR caméra, 3e ombre douce (rim), éclats 3D
   additifs à la mort. Scores estimés pro mobile : shaders/rendu **8,3**, VFX **7,5**, lumière **7,6**.
 - Prochaine phase : P2 animation (mocap UAL2 ou IK/ragdoll, clips authorés).
+
+### Mise à jour v14 (`android-test-51`, plan P2 partiel)
+- Animation : port d'arme asymétrique + roulis de pied sur `Walk_Gun`/`Run_Gun` (clips Blender
+  régénérés), palier de locomotion `Walk_Gun`, offset de visée tête/torse et recul additif au tir.
+  Score estimé pro mobile animation : **6,9** (reste mocap, IK, ragdoll).

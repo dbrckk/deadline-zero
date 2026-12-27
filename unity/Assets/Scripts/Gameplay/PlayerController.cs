@@ -916,6 +916,11 @@ namespace DeadlineZero.Gameplay
 
             IEnemyTarget target = CombatTarget();
             UpdateCombatFacing(target, delta);
+            if (_animator != null)
+            {
+                _animator.SetAimTarget(target != null && !target.Dead,
+                    target != null ? target.Position + Vector3.up * 1.15f : transform.position + transform.forward * 4f);
+            }
             if (target != null && Weapon != null && Weapon.FireClock <= 0f)
             {
                 FireAt(target);
@@ -1169,6 +1174,10 @@ namespace DeadlineZero.Gameplay
             _recoil = 1f;
             DzFlashLight.Flash(muzzleBase, new Color(1f, 0.78f, 0.36f), 2.0f, 6f, 0.07f);
             DzFx.Muzzle(muzzleBase, baseDirection, new Color(1f, 0.80f, 0.42f), 1f);
+            if (_animator != null)
+            {
+                _animator.PulseRecoil(1f);
+            }
             ProjectilePool pool = Pool != null ? Pool : ProjectilePool.Ensure();
             Weapon.FireVolley(pool, muzzleBase, baseDirection);
         }
@@ -1211,7 +1220,7 @@ namespace DeadlineZero.Gameplay
 
         private void PlayAnimation(string clipName, float fade = 0.10f)
         {
-            if (clipName != "Run_Gun" && clipName != "Dash")
+            if (clipName != "Run_Gun" && clipName != "Walk_Gun" && clipName != "Dash")
             {
                 AnimationSpeedScale = 1f;
             }
@@ -1252,8 +1261,17 @@ namespace DeadlineZero.Gameplay
                 AnimationSpeedScale = 1f;
                 return;
             }
+            if (planarSpeed < MoveSpeed * 0.52f)
+            {
+                // v14: mid-speed tier uses the authored Walk_Gun cycle (less foot sliding).
+                PlayAnimation("Walk_Gun", 0.14f);
+                float walkFraction = Mathf.Clamp01(planarSpeed / Mathf.Max(MoveSpeed * 0.52f, 0.01f));
+                float desiredWalk = Mathf.Lerp(0.82f, 1.18f, walkFraction);
+                AnimationSpeedScale = Mathf.MoveTowards(AnimationSpeedScale, desiredWalk, 0.18f);
+                return;
+            }
             PlayAnimation("Run_Gun", 0.14f);
-            float fraction = Mathf.Clamp(planarSpeed / Mathf.Max(MoveSpeed, 0.01f), 0f, 1f);
+            float fraction = Mathf.Clamp01(planarSpeed / Mathf.Max(MoveSpeed, 0.01f));
             float desiredRate = Mathf.Lerp(0.70f, 1.12f, fraction);
             AnimationSpeedScale = Mathf.MoveTowards(AnimationSpeedScale, desiredRate, 0.18f);
         }

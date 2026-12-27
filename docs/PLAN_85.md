@@ -10,7 +10,7 @@ dans `docs/AAA_ART_TARGET.md` (aspects présentation) et dans ce fichier (tous a
 |---|---|---|---:|---|---|
 | P0 | Prompt + plan | — | — | fait | `docs/PROMPT_85_ALL.md`, `docs/PLAN_85.md` |
 | P1 | Shaders/rendu + VFX (v13) | 8,5 | 8,0 / 7,0 | fait | TAA + post URP, rim shadow, éclats 3D — release `android-test-50` (APK 71 767 475 o, sha256 `e0dafb6a…9fbb`, probes 24/24, smoke 9490 frames 0 exception) |
-| P2 | Animation (v14) | 8,5 | 6,2 | à faire | mocap/IK/ragdoll, clips authorés, blending |
+| P2 | Animation (v14) | 8,5 | 6,2 | partiel | v14 : port d'arme asymétrique + foot roll, palier Walk_Gun, aim offset, recul additif — reste mocap/IK/ragdoll |
 | P3 | 3D (v15) | 8,5 | 7,0 | à faire | LODs armes/ennemis, détail armes, set-dressing |
 | P4 | Textures/matériaux (v16) | 8,5 | 6,8 | à faire | bakes/cavity, sets 1024, émissifs |
 | P5 | Lumière (v17) | 8,5 | 7,4 | à faire | 3e ombre, shafts volumétriques, sondes |
