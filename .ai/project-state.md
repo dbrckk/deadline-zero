@@ -83,23 +83,27 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T03:24:10Z
+Generated: 2026-12-27T03:36:17Z
 
 ### Git
 - Branch: `main`
-- Head: `7d140f447797`
-- Commit date: 2026-12-27T04:23:23+01:00
-- Commit: feat(mat,fx): visual pass v12 — triplanar micro-normal detail, anisotropic filtering, ground scorch decals
-- Tracked files: 1790
+- Head: `dd313d48e966`
+- Commit date: 2026-12-27T04:35:50+01:00
+- Commit: feat(render,fx): visual pass v13 — TAA + URP post processing, rim soft shadow, 3D shard debris (plan 8.5 P1)
+- Tracked files: 1792
 
 ### Recently changed files
 - `README.md`
 - `docs/AAA_ART_TARGET.md`
 - `docs/ANDROID_QA_UNITY.md`
+- `docs/PLAN_85.md`
 - `docs/UNITY_MIGRATION.md`
 - `unity/Assets/Editor/DzMigrationProbes.cs`
 - `unity/Assets/Scripts/Core/GameRoot.cs`
+- `unity/Assets/Scripts/Visuals/CameraRig.cs`
 - `unity/Assets/Scripts/Visuals/DzFx.cs`
+- `unity/Assets/Scripts/Visuals/LightingDirector.cs`
+- `docs/PROMPT_85_ALL.md`
 - `unity/Assets/Shaders/DZCharacterFinish.shader`
 - `unity/Assets/Scripts/Gameplay/Enemy.cs`
 - `unity/Assets/Scripts/Gameplay/PlayerController.cs`
@@ -109,10 +113,6 @@ Generated: 2026-12-27T03:24:10Z
 - `play/store/phone-screenshots/02-midrun-pressure.png`
 - `play/store/phone-screenshots/03-boss-encounter.png`
 - `play/store/phone-screenshots/04-upgrade-choice.png`
-- `play/store/phone-screenshots/05-run-end.png`
-- `godot/assets/generated/actors/dz_v2_armor_anvil.glb`
-- `godot/assets/generated/actors/dz_v2_armor_anvil_lod1.glb`
-- `godot/assets/generated/actors/dz_v2_armor_anvil_lod2.glb`
 
 ### Project signals
 - `build.gradle`
