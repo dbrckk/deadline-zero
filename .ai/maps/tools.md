@@ -1809,13 +1809,23 @@ def pulse(u)
 ⋮----
 def deg3(x=0.0, y=0.0, z=0.0)
 ⋮----
-def gait(t, stride, lift, lean, twist, bob, arm_base, arm_swing, arm_bend)
+def gait(t, stride, lift, lean, twist, bob, arm_base, arm_swing, arm_bend, gun=False)
 ⋮----
 """Shared biped cycle, t in [0,1]. Sign conventions match the legacy clips."""
 s = sin01(t)
 c = math.cos(math.tau * t)
 l_knee = lift * max(0.0, -sin01(t, -0.08))
 r_knee = lift * max(0.0, sin01(t, -0.08))
+⋮----
+# v14: asymmetric two-hand weapon carry — support arm (L) leads higher, trigger arm
+# (R) tucks closer, both damped vs the free arm swing, plus heel/toe roll on feet.
+arms = {
+foot_l = deg3(16.0 * sin01(t, 0.05) + 5.0 * max(0.0, sin01(t, 0.28)), 0.0, 0.0)
+foot_r = deg3(-16.0 * sin01(t, 0.05) - 5.0 * max(0.0, -sin01(t, 0.28)), 0.0, 0.0)
+⋮----
+foot_l = deg3(14.0 * sin01(t, 0.08), 0.0, 0.0)
+foot_r = deg3(-14.0 * sin01(t, 0.08), 0.0, 0.0)
+result = {
 ⋮----
 def idle(t)
 ⋮----

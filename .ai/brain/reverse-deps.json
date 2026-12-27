@@ -92,6 +92,7 @@
         "tools/android/scan_runtime_log.py",
         "tools/android/test_build_runtime_release_evidence.py",
         "tools/android/test_scan_runtime_log.py",
+        "tools/blender/animate_v2_character.py",
         "tools/blender/build_industrial_kit.py",
         "tools/environment/test_upsert_environment_atlas.py",
         "tools/perf/compare_android_benchmark.py",
@@ -99,7 +100,7 @@
         "tools/sprites/test_resolve_actor_actions.py",
         "tools/verify_final_atlas.py"
       ],
-      "in_degree": 43,
+      "in_degree": 44,
       "out_degree": 6
     },
     "android/src/androidTest/java/com/deadlinezero/game/android/AndroidLauncherSmokeTest.java": {
@@ -8406,12 +8407,13 @@
     },
     "tools/blender/animate_v2_character.py": {
       "dependencies": [
+        "android/src/androidTest/java/com/deadlinezero/game/android/AndroidGraphicsProfileProbeTest.java",
         "core/src/main/java/com/deadlinezero/game/meta/SurvivorCatalog.java",
         "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java"
       ],
       "dependents": [],
       "in_degree": 0,
-      "out_degree": 2
+      "out_degree": 3
     },
     "tools/blender/build_arena_kit.py": {
       "dependencies": [

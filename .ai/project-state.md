@@ -85,13 +85,13 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T03:36:17Z
+Generated: 2026-12-27T04:29:01Z
 
 ### Git
 - Branch: `main`
-- Head: `dd313d48e966`
-- Commit date: 2026-12-27T04:35:50+01:00
-- Commit: feat(render,fx): visual pass v13 — TAA + URP post processing, rim soft shadow, 3D shard debris (plan 8.5 P1)
+- Head: `c5d03bfe2527`
+- Commit date: 2026-12-27T05:28:26+01:00
+- Commit: feat(anim): visual pass v14 — asymmetric weapon gait, Walk_Gun tier, aim offset and firing recoil
 - Tracked files: 1792
 
 ### Recently changed files
@@ -100,21 +100,21 @@ Generated: 2026-12-27T03:36:17Z
 - `docs/ANDROID_QA_UNITY.md`
 - `docs/PLAN_85.md`
 - `docs/UNITY_MIGRATION.md`
+- `godot/assets/generated/actors/dz_anvil_v2.glb`
+- `godot/assets/generated/actors/dz_rook_v2.glb`
+- `godot/assets/generated/actors/dz_vesper_v2.glb`
+- `godot/assets/generated/actors/dz_wraith_v2.glb`
+- `tools/blender/animate_v2_character.py`
 - `unity/Assets/Editor/DzMigrationProbes.cs`
-- `unity/Assets/Scripts/Core/GameRoot.cs`
-- `unity/Assets/Scripts/Visuals/CameraRig.cs`
-- `unity/Assets/Scripts/Visuals/DzFx.cs`
-- `unity/Assets/Scripts/Visuals/LightingDirector.cs`
-- `docs/PROMPT_85_ALL.md`
-- `unity/Assets/Shaders/DZCharacterFinish.shader`
-- `unity/Assets/Scripts/Gameplay/Enemy.cs`
-- `unity/Assets/Scripts/Gameplay/PlayerController.cs`
-- `unity/Assets/Scripts/Visuals/PostGradeController.cs`
-- `unity/Assets/Shaders/DZPostGrade.shader`
-- `play/store/phone-screenshots/01-first-playable.png`
-- `play/store/phone-screenshots/02-midrun-pressure.png`
-- `play/store/phone-screenshots/03-boss-encounter.png`
-- `play/store/phone-screenshots/04-upgrade-choice.png`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_anvil_v2.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_rook_v2.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_anvil.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_rook.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_vesper.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_wraith.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil_lod1.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil_lod2.fbx`
 
 ### Project signals
 - `build.gradle`

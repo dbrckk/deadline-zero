@@ -4,5 +4,4146 @@
   "scope": "symbols defined in changed source files",
   "semantic": false,
   "note": "Occurrences are lexical word matches; verify source/LSP/compiler data before relying on them.",
-  "symbols": {}
+  "symbols": {
+    "sin01": {
+      "definition": {
+        "file": "tools/blender/animate_v2_character.py",
+        "line": 25,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 25,
+          "preview": "def sin01(t, phase=0.0, k=1.0):",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 45,
+          "preview": "s = sin01(t)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 47,
+          "preview": "l_knee = lift * max(0.0, -sin01(t, -0.08))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 48,
+          "preview": "r_knee = lift * max(0.0, sin01(t, -0.08))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 58,
+          "preview": "foot_l = deg3(16.0 * sin01(t, 0.05) + 5.0 * max(0.0, sin01(t, 0.28)), 0.0, 0.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 59,
+          "preview": "foot_r = deg3(-16.0 * sin01(t, 0.05) - 5.0 * max(0.0, -sin01(t, 0.28)), 0.0, 0.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 67,
+          "preview": "foot_l = deg3(14.0 * sin01(t, 0.08), 0.0, 0.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 68,
+          "preview": "foot_r = deg3(-14.0 * sin01(t, 0.08), 0.0, 0.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 70,
+          "preview": "\"Hips\": deg3(lean * 0.45 + bob * sin01(t, 0.0, 2.0), twist * 0.35 * s, 4.0 * c),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 71,
+          "preview": "\"Torso\": deg3(lean + 1.5 * sin01(t, 0.0, 2.0), twist * s, -3.0 * c),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 85,
+          "preview": "br = sin01(t)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 86,
+          "preview": "br2 = sin01(t, 0.0, 2.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 87,
+          "preview": "sway = sin01(t, 0.18)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 89,
+          "preview": "\"Hips\": deg3(1.2 * br, 1.0 * sway, 4.0 * sin01(t, 0.40)),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 90,
+          "preview": "\"Torso\": deg3(2.0 + 3.0 * br, 3.2 * sway, 1.8 * sin01(t, 0.30, 2.0)),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 91,
+          "preview": "\"Head\": deg3(-1.5 - 1.8 * br, 7.0 * sway, 2.0 * sin01(t, 0.55)),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 96,
+          "preview": "\"UpperLeg.L\": deg3(2.4 + 7.0 * sin01(t, 0.10), 0.0, -1.6),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 97,
+          "preview": "\"UpperLeg.R\": deg3(2.4 - 7.0 * sin01(t, 0.10), 0.0, 1.6),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 98,
+          "preview": "\"LowerLeg.L\": deg3(6.0 + 7.0 * max(0.0, sin01(t, 0.10)), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 99,
+          "preview": "\"LowerLeg.R\": deg3(6.0 + 7.0 * max(0.0, -sin01(t, 0.10)), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 100,
+          "preview": "\"Foot.L\": deg3(6.0 * sin01(t, 0.20), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 101,
+          "preview": "\"Foot.R\": deg3(-6.0 * sin01(t, 0.20), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 106,
+          "preview": "br = sin01(t)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 107,
+          "preview": "br2 = sin01(t, 0.0, 2.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 108,
+          "preview": "scan = sin01(t, 0.18)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 110,
+          "preview": "\"Hips\": deg3(1.2 * br, 1.2 * scan, 4.0 * sin01(t, 0.40)),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 111,
+          "preview": "\"Torso\": deg3(2.2 + 3.0 * br, 3.5 * scan, 1.8 * sin01(t, 0.30, 2.0)),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 112,
+          "preview": "\"Head\": deg3(-1.5 - 1.8 * br, 8.0 * scan, 2.0 * sin01(t, 0.55)),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 117,
+          "preview": "\"UpperLeg.L\": deg3(2.4 + 7.0 * sin01(t, 0.10), 0.0, -1.6),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 118,
+          "preview": "\"UpperLeg.R\": deg3(2.4 - 7.0 * sin01(t, 0.10), 0.0, 1.6),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 119,
+          "preview": "\"LowerLeg.L\": deg3(6.0 + 7.0 * max(0.0, sin01(t, 0.10)), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 120,
+          "preview": "\"LowerLeg.R\": deg3(6.0 + 7.0 * max(0.0, -sin01(t, 0.10)), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 121,
+          "preview": "\"Foot.L\": deg3(6.0 * sin01(t, 0.20), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 122,
+          "preview": "\"Foot.R\": deg3(-6.0 * sin01(t, 0.20), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 127,
+          "preview": "s = sin01(t)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 129,
+          "preview": "\"Hips\": deg3(16.0 + 2.0 * sin01(t, 0.0, 2.0), 0.0, 4.0 * s),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 130,
+          "preview": "\"Torso\": deg3(18.0 + 2.4 * sin01(t, 0.0, 2.0), 0.0, -3.2 * s),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 191,
+          "preview": "hop = 4.0 * pulse(min(1.0, t / 0.25)) + 1.6 * sin01(t, 0.0, 2.0) * (1.0 - drop)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 192,
+          "preview": "pump = sin01(t, 0.25)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 194,
+          "preview": "\"Hips\": deg3(-2.0 * a + hop, 0.0, 2.6 * sin01(t, 0.20)),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 196,
+          "preview": "\"Head\": deg3(-14.0 * a, 6.0 * sin01(t, 0.10) * (1.0 - drop), 2.0 * a),",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 41
+    },
+    "ease": {
+      "definition": {
+        "file": "tools/blender/animate_v2_character.py",
+        "line": 29,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 74,
+          "preview": "push_error(\"Camera rotation must ease instead of snapping or freezing\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 29,
+          "preview": "def ease(u):",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 165,
+          "preview": "stagger = ease(min(1.0, t / 0.28))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 166,
+          "preview": "fall = ease(min(1.0, max(0.0, (t - 0.18) / 0.58)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 167,
+          "preview": "settle = ease(min(1.0, max(0.0, (t - 0.74) / 0.22)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 188,
+          "preview": "raise_ = ease(min(1.0, t / 0.25))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 189,
+          "preview": "drop = ease(min(1.0, max(0.0, (t - 0.80) / 0.20)))",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 7
+    },
+    "pulse": {
+      "definition": {
+        "file": "tools/blender/animate_v2_character.py",
+        "line": 34,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "android/src/main/java/com/deadlinezero/game/android/AndroidHapticsService.java",
+          "line": 20,
+          "preview": "pulse(18L, 72);",
+          "definition_candidate": false
+        },
+        {
+          "file": "android/src/main/java/com/deadlinezero/game/android/AndroidHapticsService.java",
+          "line": 24,
+          "preview": "pulse(32L, 150);",
+          "definition_candidate": false
+        },
+        {
+          "file": "android/src/main/java/com/deadlinezero/game/android/AndroidHapticsService.java",
+          "line": 28,
+          "preview": "pulse(55L, 210);",
+          "definition_candidate": false
+        },
+        {
+          "file": "android/src/main/java/com/deadlinezero/game/android/AndroidHapticsService.java",
+          "line": 31,
+          "preview": "private void pulse(long durationMs, int amplitude) {",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/progression/Upgrade.java",
+          "line": 288,
+          "preview": "CRYO_NOVA(\"Cryo Nova\", \"Freeze pulse \u2022 larger Tier II nova at Lv3 \u2022 evolved damage at Lv5 \u2022 enables frost synergies\", UpgradeRarity.EPIC) {",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java",
+          "line": 795,
+          "preview": "float pulse = .82f + MathUtils.sin(visualTime * 14f) * .18f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java",
+          "line": 796,
+          "preview": "float radius = (e.type == Enemy.Type.BOSS ? e.radius * 2.45f : e.radius * 1.72f) * pulse;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java",
+          "line": 968,
+          "preview": "float pulse = .68f + .22f * (MathUtils.sin(visualTime * 3.2f) * .5f + .5f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java",
+          "line": 969,
+          "preview": "shapes.setColor(accent.r, accent.g, accent.b, revived ? .72f : pulse);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/RunContractScreen.java",
+          "line": 69,
+          "preview": "float pulse = .80f + .20f * (float) Math.sin(time * (offer.legendary() ? 4.2f : 2.4f) + i * .7f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/RunContractScreen.java",
+          "line": 70,
+          "preview": "shapes.setColor(accent.r, accent.g, accent.b, .70f + pulse * .18f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/RunContractScreen.java",
+          "line": 72,
+          "preview": "shapes.setColor(accent.r, accent.g, accent.b, .26f + pulse * .06f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java",
+          "line": 115,
+          "preview": "float pulse = .5f + .5f * (float)Math.sin(visualTime * 1.8f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java",
+          "line": 121,
+          "preview": "shapes.setColor(VisualTheme.GOLD.r, VisualTheme.GOLD.g, VisualTheme.GOLD.b, .035f + pulse * .018f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java",
+          "line": 159,
+          "preview": "float pulse = .72f + .18f * (float)Math.sin(visualTime * 2.2f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java",
+          "line": 162,
+          "preview": "shapes.setColor(VisualTheme.positive().r, VisualTheme.positive().g, VisualTheme.positive().b, pulse);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/ui/UiRenderer.java",
+          "line": 54,
+          "preview": "float pulse = reduceMotion ? .022f : .022f + .010f * (float) Math.sin(time * .75f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/ui/UiRenderer.java",
+          "line": 55,
+          "preview": "set(shapes, VisualTheme.accent(), pulse);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/ui/UiRenderer.java",
+          "line": 150,
+          "preview": "public static void premiumCta(ShapeRenderer shapes, float x, float y, float w, float h, Color accent, float pulse) {",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/ui/UiRenderer.java",
+          "line": 152,
+          "preview": "float p = Math.max(0f, Math.min(1f, pulse));",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
+          "line": 85,
+          "preview": "float pulse = 1f + MathUtils.sin(stateTime * 4.6f) * .045f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
+          "line": 86,
+          "preview": "float drawSize = size * pulse;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
+          "line": 100,
+          "preview": "float pulse = 1f + MathUtils.sin(stateTime * 5.2f) * .055f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
+          "line": 101,
+          "preview": "float size = (phase >= 3 ? 5.8f : phase == 2 ? 5.15f : 4.65f) * pulse;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 66,
+          "preview": "float pulse = .5f + .5f * MathUtils.sin(clock.time * (pieces >= 4 ? 7.5f : 4.5f));",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 69,
+          "preview": "g = .82f + pulse * .10f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 70,
+          "preview": "scale = 1.025f + pulse * .018f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 72,
+          "preview": "g = .92f + pulse * .05f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 73,
+          "preview": "b = .76f + pulse * .08f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 76,
+          "preview": "r = .78f + pulse * .06f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 170,
+          "preview": "float pulse = .5f + .5f * MathUtils.sin(enemy.variantTime * 4.6f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 172,
+          "preview": "g *= .90f + pulse * .08f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 174,
+          "preview": "scale *= 1f + pulse * .025f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 177,
+          "preview": "float pulse = .5f + .5f * MathUtils.sin(enemy.variantTime * 10f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 179,
+          "preview": "g *= .72f + pulse * .10f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 181,
+          "preview": "alpha = enemy.phased() ? .48f : .86f + pulse * .12f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 220,
+          "preview": "float pulse = .5f + .5f * MathUtils.sin(enemy.variantTime * 11f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 221,
+          "preview": "r = MathUtils.lerp(r, .58f, .18f + pulse * .08f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 222,
+          "preview": "g = MathUtils.lerp(g, .88f, .22f + pulse * .08f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 223,
+          "preview": "b = MathUtils.lerp(b, 1f, .30f + pulse * .10f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 224,
+          "preview": "scale *= 1.01f + pulse * .018f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 228,
+          "preview": "float pulse = MathUtils.clamp(enemy.supportPulseFlash() / .48f, 0f, 1f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 229,
+          "preview": "float wave = MathUtils.sin(pulse * MathUtils.PI);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 244,
+          "preview": "float pulse = .5f + .5f * MathUtils.sin(enemy.variantTime * 32f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 246,
+          "preview": "r = MathUtils.lerp(r, .50f, .34f + pulse * .18f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 247,
+          "preview": "g = MathUtils.lerp(g, .92f, .34f + pulse * .18f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 248,
+          "preview": "b = MathUtils.lerp(b, 1f, .42f + pulse * .22f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 249,
+          "preview": "scale *= 1f + pulse * .025f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 252,
+          "preview": "r = MathUtils.lerp(r, 1f, .40f + pulse * .22f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 253,
+          "preview": "g = MathUtils.lerp(g, .48f, .28f + pulse * .16f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 254,
+          "preview": "b = MathUtils.lerp(b, .22f, .24f + pulse * .14f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 255,
+          "preview": "scale *= (1.035f + pulse * .045f) * forgeBoost;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 287,
+          "preview": "float pulse = MathUtils.clamp(clock.phasePulse / .42f, 0f, 1f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CharacterSpriteRenderer.java",
+          "line": 288,
+          "preview": "float wave = MathUtils.sin(pulse * MathUtils.PI);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
+          "line": 179,
+          "preview": "float pulse = AccessibilitySettings.active().minimizesFlashes()",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
+          "line": 187,
+          "preview": "shapes.setColor(danger.r, danger.g, danger.b, pulse);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
+          "line": 211,
+          "preview": "float pulse = AccessibilitySettings.active().minimizesFlashes()",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
+          "line": 214,
+          "preview": "shapes.setColor(identity.r, identity.g, identity.b, pulse);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 323,
+          "preview": "float pulse = .5f + .5f * MathUtils.sin(time * (hazard.type() == ArenaHazardRuntime.Type.DEATH_BURST ? 18f : 12f));",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 326,
+          "preview": "float alpha = (.08f + urgency * .12f + pulse * .04f) * flashScale;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 332,
+          "preview": "shapes.circle(hazard.x(), hazard.y(), hazard.radius() * (1f + pulse * .035f), 36);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 352,
+          "preview": "float pulse = .5f + .5f * MathUtils.sin(time * profile.pulseSpeed);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 358,
+          "preview": "float alpha = (warning ? .10f + urgency * .16f + pulse * .04f : .34f + pulse * .12f) * flashScale;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 359,
+          "preview": "float radius = hazard.radius() * (warning ? 1f + pulse * .035f : 1f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 367,
+          "preview": "shapes.circle(hazard.x(), hazard.y(), hazard.radius() * (.24f + pulse * .06f), segments / 2);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 370,
+          "preview": "float angle = i * (360f / spokes) + pulse * 18f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 384,
+          "preview": "shapes.circle(hazard.x(), hazard.y(), hazard.radius() * (.18f + pulse * .05f), segments / 2);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 388,
+          "preview": "float length = hazard.radius() * (warning ? .58f + urgency * .20f : .95f + pulse * .16f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 410,
+          "preview": "float pulse = .5f + .5f * MathUtils.sin(time * profile.pulseSpeed);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 416,
+          "preview": "float alpha = (warning ? .09f + urgency * .17f + pulse * .035f : .30f + pulse * .13f) * flashScale;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 417,
+          "preview": "float radius = hazard.radius() * (warning ? 1f + pulse * .045f : 1f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 424,
+          "preview": "float core = hazard.radius() * (warning ? .20f + urgency * .08f : .34f - pulse * .08f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 430,
+          "preview": "float outer = hazard.radius() * (.86f + pulse * .08f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 444,
+          "preview": "shapes.circle(hazard.x(), hazard.y(), hazard.radius() * (.16f + pulse * .07f), segments / 2);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 448,
+          "preview": "float outer = hazard.radius() * (.72f + pulse * .18f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 468,
+          "preview": "shapes.circle(hazard.x(), hazard.y(), hazard.radius() * (.28f + pulse * .05f), segments / 2);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 544,
+          "preview": "float pulse = .84f + MathUtils.sin(time * 22f) * .16f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 545,
+          "preview": "float radius = enemy.radius * (2.15f + .32f * pulse);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 546,
+          "preview": "shapes.setColor(1f, .28f, .08f, .18f + .10f * pulse);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 560,
+          "preview": "float pulse = .86f + MathUtils.sin(time * (enemy.bossCombat.charging() ? 18f : 8f)) * .14f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 561,
+          "preview": "float radius = enemy.radius * (1.72f + pulse * .24f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 562,
+          "preview": "shapes.setColor(.68f, .10f, .95f, .32f + .08f * pulse);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 566,
+          "preview": "shapes.setColor(1f, .10f, .22f, .36f + .08f * pulse);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 568,
+          "preview": "enemy.radius * (1.28f + pulse * .12f), 6,",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 577,
+          "preview": "float pulse = .90f + MathUtils.sin(time * (enemy.bossCombat.charging() ? 9f : 4.5f)) * .10f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 578,
+          "preview": "float outer = enemy.radius * (2.02f + pulse * .18f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 579,
+          "preview": "shapes.setColor(.10f, .55f, .82f, .30f + .07f * pulse);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 582,
+          "preview": "shapes.setColor(.96f, .62f, .12f, .38f + .07f * pulse);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 584,
+          "preview": "enemy.radius * (1.46f + pulse * .08f), 8,",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CompanionRenderer.java",
+          "line": 27,
+          "preview": "float pulse = .5f + .5f * MathUtils.sin(stateTime * pulseSpeed(doctrine));",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CompanionRenderer.java",
+          "line": 28,
+          "preview": "float size = baseSize(doctrine) * (1f + pulse * .08f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CompanionRenderer.java",
+          "line": 33,
+          "preview": "case HUNTER -> batch.setColor(1f, .58f + pulse * .10f, .20f, 1f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CompanionRenderer.java",
+          "line": 34,
+          "preview": "case SENTINEL -> batch.setColor(.36f, .88f + pulse * .08f, 1f, 1f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 84,
+          "preview": "float pulse = .035f + .018f * (MathUtils.sin(time * 1.4f) * .5f + .5f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 85,
+          "preview": "shapes.setColor(VisualTheme.RED.r, VisualTheme.RED.g, VisualTheme.RED.b, pulse);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 115,
+          "preview": "float pulse = .5f + .5f * MathUtils.sin(time * 1.65f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 117,
+          "preview": "for (int x = -40; x <= 40; x += 4) shapes.rect(x, -24f, .030f + pulse * .012f, 48f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 118,
+          "preview": "for (int y = -24; y <= 24; y += 4) shapes.rect(-40f, y, 80f, .030f + pulse * .012f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 119,
+          "preview": "shapes.setColor(.35f, .18f, .82f, .12f + pulse * .07f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 124,
+          "preview": "shapes.setColor(.12f, .72f, 1f, .055f + pulse * .045f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 125,
+          "preview": "shapes.circle(-18f, 10f, 4.4f + pulse * .55f, 36);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 126,
+          "preview": "shapes.circle(20f, -8f, 5.6f + pulse * .70f, 40);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 127,
+          "preview": "shapes.setColor(.72f, .28f, 1f, .04f + pulse * .035f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 134,
+          "preview": "float pulse = .5f + .5f * MathUtils.sin(time * .82f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 138,
+          "preview": "shapes.setColor(.16f, .58f, .72f, .08f + pulse * .05f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 144,
+          "preview": "shapes.setColor(.48f, .88f, 1f, .045f + pulse * .035f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 145,
+          "preview": "shapes.circle(-20f, 11f, 6.2f + pulse * .7f, 40);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 146,
+          "preview": "shapes.circle(21f, -10f, 6.8f + pulse * .8f, 40);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 152,
+          "preview": "float pulse = .5f + .5f * MathUtils.sin(time * 1.15f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 156,
+          "preview": "shapes.setColor(.44f, .86f, 1f, .08f + pulse * .05f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 161,
+          "preview": "shapes.setColor(.64f, .94f, 1f, .055f + pulse * .045f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 162,
+          "preview": "shapes.circle(-21f, -10f, 5.4f + pulse * .5f, 40);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 163,
+          "preview": "shapes.circle(18f, 9f, 4.7f + pulse * .4f, 36);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 164,
+          "preview": "shapes.setColor(.22f, .70f, 1f, .035f + pulse * .03f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 552,
+          "preview": "float pulse = beaconPulse(visualTime);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 553,
+          "preview": "float glowSize = 2.7f + pulse * .65f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 555,
+          "preview": "batch.setColor(.08f, .52f, .70f, .14f + pulse * .12f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 557,
+          "preview": "batch.setColor(.48f, .88f, 1f, .88f + pulse * .10f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 559,
+          "preview": "batch.setColor(.20f, .72f, 1f, .12f + pulse * .12f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java",
+          "line": 561,
+          "preview": "batch.setColor(.70f, .96f, 1f, .90f + pulse * .10f);",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 120
+    },
+    "deg3": {
+      "definition": {
+        "file": "tools/blender/animate_v2_character.py",
+        "line": 39,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 39,
+          "preview": "def deg3(x=0.0, y=0.0, z=0.0):",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 53,
+          "preview": "\"UpperArm.L\": deg3(arm_base + 4.0 - arm_swing * 0.45 * s, 0.0, -9.5 - 2.0 * s),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 54,
+          "preview": "\"UpperArm.R\": deg3(arm_base - 3.0 + arm_swing * 0.40 * s, 0.0, 7.5 + 2.5 * s),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 55,
+          "preview": "\"LowerArm.L\": deg3(arm_bend + 12.0 + 5.0 * s, 0.0, -3.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 56,
+          "preview": "\"LowerArm.R\": deg3(arm_bend + 4.0 - 4.0 * s, 0.0, 2.5),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 58,
+          "preview": "foot_l = deg3(16.0 * sin01(t, 0.05) + 5.0 * max(0.0, sin01(t, 0.28)), 0.0, 0.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 59,
+          "preview": "foot_r = deg3(-16.0 * sin01(t, 0.05) - 5.0 * max(0.0, -sin01(t, 0.28)), 0.0, 0.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 62,
+          "preview": "\"UpperArm.L\": deg3(arm_base - arm_swing * s, 0.0, -7.0 - 2.0 * s),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 63,
+          "preview": "\"UpperArm.R\": deg3(arm_base + arm_swing * s, 0.0, 7.0 + 2.0 * s),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 64,
+          "preview": "\"LowerArm.L\": deg3(arm_bend + 8.0 * s, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 65,
+          "preview": "\"LowerArm.R\": deg3(arm_bend - 8.0 * s, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 67,
+          "preview": "foot_l = deg3(14.0 * sin01(t, 0.08), 0.0, 0.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 68,
+          "preview": "foot_r = deg3(-14.0 * sin01(t, 0.08), 0.0, 0.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 70,
+          "preview": "\"Hips\": deg3(lean * 0.45 + bob * sin01(t, 0.0, 2.0), twist * 0.35 * s, 4.0 * c),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 71,
+          "preview": "\"Torso\": deg3(lean + 1.5 * sin01(t, 0.0, 2.0), twist * s, -3.0 * c),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 72,
+          "preview": "\"Head\": deg3(-lean * 0.7, -twist * 0.8 * s, 2.0 * c),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 73,
+          "preview": "\"UpperLeg.L\": deg3(stride * s, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 74,
+          "preview": "\"UpperLeg.R\": deg3(-stride * s, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 75,
+          "preview": "\"LowerLeg.L\": deg3(l_knee, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 76,
+          "preview": "\"LowerLeg.R\": deg3(r_knee, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 89,
+          "preview": "\"Hips\": deg3(1.2 * br, 1.0 * sway, 4.0 * sin01(t, 0.40)),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 90,
+          "preview": "\"Torso\": deg3(2.0 + 3.0 * br, 3.2 * sway, 1.8 * sin01(t, 0.30, 2.0)),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 91,
+          "preview": "\"Head\": deg3(-1.5 - 1.8 * br, 7.0 * sway, 2.0 * sin01(t, 0.55)),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 92,
+          "preview": "\"UpperArm.L\": deg3(8.0 + 4.5 * br, 0.0, -6.0 - 3.0 * br2),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 93,
+          "preview": "\"UpperArm.R\": deg3(8.0 + 4.5 * br, 0.0, 6.0 + 3.0 * br2),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 94,
+          "preview": "\"LowerArm.L\": deg3(14.0 + 8.0 * br, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 95,
+          "preview": "\"LowerArm.R\": deg3(14.0 + 8.0 * br, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 96,
+          "preview": "\"UpperLeg.L\": deg3(2.4 + 7.0 * sin01(t, 0.10), 0.0, -1.6),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 97,
+          "preview": "\"UpperLeg.R\": deg3(2.4 - 7.0 * sin01(t, 0.10), 0.0, 1.6),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 98,
+          "preview": "\"LowerLeg.L\": deg3(6.0 + 7.0 * max(0.0, sin01(t, 0.10)), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 99,
+          "preview": "\"LowerLeg.R\": deg3(6.0 + 7.0 * max(0.0, -sin01(t, 0.10)), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 100,
+          "preview": "\"Foot.L\": deg3(6.0 * sin01(t, 0.20), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 101,
+          "preview": "\"Foot.R\": deg3(-6.0 * sin01(t, 0.20), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 110,
+          "preview": "\"Hips\": deg3(1.2 * br, 1.2 * scan, 4.0 * sin01(t, 0.40)),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 111,
+          "preview": "\"Torso\": deg3(2.2 + 3.0 * br, 3.5 * scan, 1.8 * sin01(t, 0.30, 2.0)),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 112,
+          "preview": "\"Head\": deg3(-1.5 - 1.8 * br, 8.0 * scan, 2.0 * sin01(t, 0.55)),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 113,
+          "preview": "\"UpperArm.L\": deg3(20.0 + 5.0 * br, 0.0, -7.0 - 3.0 * br2),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 114,
+          "preview": "\"UpperArm.R\": deg3(20.0 + 5.0 * br, 0.0, 7.0 + 3.0 * br2),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 115,
+          "preview": "\"LowerArm.L\": deg3(18.0 + 9.0 * br, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 116,
+          "preview": "\"LowerArm.R\": deg3(18.0 + 9.0 * br, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 117,
+          "preview": "\"UpperLeg.L\": deg3(2.4 + 7.0 * sin01(t, 0.10), 0.0, -1.6),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 118,
+          "preview": "\"UpperLeg.R\": deg3(2.4 - 7.0 * sin01(t, 0.10), 0.0, 1.6),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 119,
+          "preview": "\"LowerLeg.L\": deg3(6.0 + 7.0 * max(0.0, sin01(t, 0.10)), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 120,
+          "preview": "\"LowerLeg.R\": deg3(6.0 + 7.0 * max(0.0, -sin01(t, 0.10)), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 121,
+          "preview": "\"Foot.L\": deg3(6.0 * sin01(t, 0.20), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 122,
+          "preview": "\"Foot.R\": deg3(-6.0 * sin01(t, 0.20), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 129,
+          "preview": "\"Hips\": deg3(16.0 + 2.0 * sin01(t, 0.0, 2.0), 0.0, 4.0 * s),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 130,
+          "preview": "\"Torso\": deg3(18.0 + 2.4 * sin01(t, 0.0, 2.0), 0.0, -3.2 * s),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 131,
+          "preview": "\"Head\": deg3(-22.0, 5.0 * s, 2.4 * s),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 132,
+          "preview": "\"UpperArm.L\": deg3(-30.0 + 5.0 * s, 0.0, -14.0 - 4.0 * s),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 133,
+          "preview": "\"UpperArm.R\": deg3(-30.0 - 5.0 * s, 0.0, 14.0 + 4.0 * s),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 134,
+          "preview": "\"LowerArm.L\": deg3(38.0 + 7.0 * s, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 135,
+          "preview": "\"LowerArm.R\": deg3(38.0 - 7.0 * s, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 136,
+          "preview": "\"UpperLeg.L\": deg3(18.0 + 26.0 * s, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 137,
+          "preview": "\"UpperLeg.R\": deg3(18.0 - 26.0 * s, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 138,
+          "preview": "\"LowerLeg.L\": deg3(34.0 + 24.0 * max(0.0, -s), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 139,
+          "preview": "\"LowerLeg.R\": deg3(34.0 + 24.0 * max(0.0, s), 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 140,
+          "preview": "\"Foot.L\": deg3(12.0 * s, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 141,
+          "preview": "\"Foot.R\": deg3(-12.0 * s, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 148,
+          "preview": "\"Hips\": deg3(-8.0 * p, 0.0, 4.0 * p),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 149,
+          "preview": "\"Torso\": deg3(-18.0 * p, 6.0 * p, -5.0 * p),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 150,
+          "preview": "\"Head\": deg3(-14.0 * p, 5.0 * p, 4.0 * p),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 151,
+          "preview": "\"UpperArm.L\": deg3(16.0 + 22.0 * p, 0.0, -6.0 - 10.0 * p),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 152,
+          "preview": "\"UpperArm.R\": deg3(16.0 + 14.0 * p, 0.0, 6.0 + 8.0 * p),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 153,
+          "preview": "\"LowerArm.L\": deg3(18.0 + 16.0 * p, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 154,
+          "preview": "\"LowerArm.R\": deg3(18.0 + 12.0 * p, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 155,
+          "preview": "\"UpperLeg.L\": deg3(-10.0 * p, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 156,
+          "preview": "\"UpperLeg.R\": deg3(8.0 * p, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 157,
+          "preview": "\"LowerLeg.L\": deg3(8.0 * p, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 158,
+          "preview": "\"LowerLeg.R\": deg3(12.0 * p, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 159,
+          "preview": "\"Foot.L\": deg3(-6.0 * p, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 160,
+          "preview": "\"Foot.R\": deg3(6.0 * p, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 171,
+          "preview": "\"Hips\": deg3(hips_x, 0.0, 6.0 * fall),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 172,
+          "preview": "\"Torso\": deg3(torso_x, 5.0 * stagger * (1.0 - fall), 6.0 * fall),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 173,
+          "preview": "\"Head\": deg3(-16.0 * stagger * (1.0 - fall) + 10.0 * fall, 4.0 * fall, 5.0 * fall),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 174,
+          "preview": "\"UpperArm.L\": deg3(16.0 + 34.0 * stagger * (1.0 - fall) + 40.0 * fall, 0.0, -6.0 - 22.0 * fall),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 175,
+          "preview": "\"UpperArm.R\": deg3(16.0 + 24.0 * stagger * (1.0 - fall) + 34.0 * fall, 0.0, 6.0 + 20.0 * fall),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 176,
+          "preview": "\"LowerArm.L\": deg3(18.0 + 20.0 * fall, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 177,
+          "preview": "\"LowerArm.R\": deg3(18.0 + 16.0 * fall, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 178,
+          "preview": "\"UpperLeg.L\": deg3(24.0 * fall - 8.0 * stagger, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 179,
+          "preview": "\"UpperLeg.R\": deg3(-18.0 * fall + 6.0 * stagger, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 180,
+          "preview": "\"LowerLeg.L\": deg3(30.0 * fall, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 181,
+          "preview": "\"LowerLeg.R\": deg3(24.0 * fall, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 182,
+          "preview": "\"Foot.L\": deg3(16.0 * fall, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 183,
+          "preview": "\"Foot.R\": deg3(14.0 * fall, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 194,
+          "preview": "\"Hips\": deg3(-2.0 * a + hop, 0.0, 2.6 * sin01(t, 0.20)),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 195,
+          "preview": "\"Torso\": deg3(-6.0 * a, 3.0 * a, -2.0 * a),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 196,
+          "preview": "\"Head\": deg3(-14.0 * a, 6.0 * sin01(t, 0.10) * (1.0 - drop), 2.0 * a),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 197,
+          "preview": "\"UpperArm.R\": deg3(16.0 - 100.0 * a, 0.0, 6.0 + 10.0 * a),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 198,
+          "preview": "\"LowerArm.R\": deg3(18.0 + 32.0 * a, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 199,
+          "preview": "\"UpperArm.L\": deg3(16.0 + 12.0 * a, 0.0, -6.0 - 5.0 * a),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 200,
+          "preview": "\"LowerArm.L\": deg3(18.0 + 26.0 * a, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 201,
+          "preview": "\"UpperLeg.L\": deg3(6.0 * a + 5.0 * pump, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 202,
+          "preview": "\"UpperLeg.R\": deg3(6.0 * a - 5.0 * pump, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 203,
+          "preview": "\"LowerLeg.L\": deg3(10.0 * a + 3.0 * pump, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 204,
+          "preview": "\"LowerLeg.R\": deg3(12.0 * a - 3.0 * pump, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 205,
+          "preview": "\"Foot.L\": deg3(-6.0 * a + 4.0 * pump, 0.0, 0.0),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 206,
+          "preview": "\"Foot.R\": deg3(6.0 * a - 4.0 * pump, 0.0, 0.0),",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 98
+    },
+    "gait": {
+      "definition": {
+        "file": "tools/blender/animate_v2_character.py",
+        "line": 43,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java",
+          "line": 793,
+          "preview": "float gait = MathUtils.sin(visualTime * (5f + speedRatio * 3f) + e.position.x * .7f) * .06f * speedRatio;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java",
+          "line": 825,
+          "preview": "float sx = e.radius * (1f - gait);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java",
+          "line": 826,
+          "preview": "float sy = e.radius * (1f + gait);",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 1780,
+          "preview": "# heavyweight gait deliberately slower without changing its navigation.",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_gait_sync_test.gd",
+          "line": 32,
+          "preview": "push_error(\"Survivor full-speed gait is not faster than acceleration gait\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_gait_sync_test.gd",
+          "line": 72,
+          "preview": "push_error(\"Slow/standoff enemy gait did not retime: %s (%.3f)\" % [kind, reduced_rate])",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_gait_sync_test.gd",
+          "line": 80,
+          "preview": "push_error(\"Full enemy pursuit kept a slower gait than standoff: %s\" % kind)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_gait_sync_test.gd",
+          "line": 84,
+          "preview": "push_error(\"Boss must retain a weightier imported 3D gait\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_gait_sync_test.gd",
+          "line": 98,
+          "preview": "push_error(\"Enemy gait remained frozen after shock: %s\" % kind)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_gait_sync_test.gd",
+          "line": 110,
+          "preview": "print(\"Deadline Zero authored 3D gait retiming and shock recovery: OK\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 43,
+          "preview": "def gait(t, stride, lift, lean, twist, bob, arm_base, arm_swing, arm_bend, gun=False):",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 213,
+          "preview": "\"Walk_Gun\": (True, 32, lambda t: gait(t, stride=26, lift=36, lean=5, twist=7, bob=0.9,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 215,
+          "preview": "\"Run_Gun\": (True, 20, lambda t: gait(t, stride=40, lift=54, lean=8, twist=7, bob=1.3,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 218,
+          "preview": "\"Run\": (True, 20, lambda t: gait(t, stride=40, lift=54, lean=9, twist=7, bob=1.5,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_rex_actions.py",
+          "line": 151,
+          "preview": "# Run: keep the rifle-ready upper body stable while the legs drive the gait.",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 15
+    },
+    "idle": {
+      "definition": {
+        "file": "tools/blender/animate_v2_character.py",
+        "line": 84,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/AnimationProfileCatalog.java",
+          "line": 8,
+          "preview": "public record Profile(float idle, float run, float attack, float hit, float death) {",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/AnimationProfileCatalog.java",
+          "line": 11,
+          "preview": "case IDLE -> idle;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/ArtManifest.java",
+          "line": 46,
+          "preview": "missing += requireMotion(art, root, \"idle\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/ArtManifest.java",
+          "line": 54,
+          "preview": "missing += requireMotion(art, root, \"idle\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/ArtManifest.java",
+          "line": 66,
+          "preview": "missing += requireMotion(art, directionalRoot, \"idle\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/ArtManifest.java",
+          "line": 75,
+          "preview": "missing += requireMotion(art, root, \"idle\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredCoreDirectionalArt.java",
+          "line": 114,
+          "preview": "case \"idle\", \"attack\", \"hit\" -> 2;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredCoreDirectionalArt.java",
+          "line": 136,
+          "preview": "case \"idle\" -> 0; case \"run\" -> 2; case \"attack\" -> 5; case \"hit\" -> 7; case \"death\" -> 9;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/BiomeDirectionalBootstrapArt.java",
+          "line": 139,
+          "preview": "case \"idle\", \"hit\" -> 1;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/BiomeDirectionalBootstrapArt.java",
+          "line": 167,
+          "preview": "case \"idle\" -> 0; case \"run\" -> 1; case \"attack\" -> 4; case \"hit\" -> 6; case \"death\" -> 7;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatSpritePass.java",
+          "line": 94,
+          "preview": "return art.hasAnimation(\"survivor/rex/e/idle\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/Direction8.java",
+          "line": 14,
+          "preview": "/** Keeps the previous facing while nearly stationary to avoid idle-direction flicker. */",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/DirectionalBootstrapArt.java",
+          "line": 115,
+          "preview": "case \"idle\", \"attack\", \"hit\" -> 2;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/DirectionalBootstrapArt.java",
+          "line": 137,
+          "preview": "case \"idle\" -> 0; case \"run\" -> 2; case \"attack\" -> 5; case \"hit\" -> 7; case \"death\" -> 9;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/DirectionalBootstrapArt.java",
+          "line": 162,
+          "preview": "/** motion: 0 idle, 1 run, 2 attack, 3 hit, 4 death. */",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/HighResBossDirectionalArt.java",
+          "line": 93,
+          "preview": "case \"idle\", \"attack\", \"hit\" -> 2;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/HighResBossDirectionalArt.java",
+          "line": 114,
+          "preview": "case \"idle\" -> 0; case \"run\" -> 2; case \"attack\" -> 5; case \"hit\" -> 7; case \"death\" -> 9;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/HighResBossDirectionalArt.java",
+          "line": 138,
+          "preview": "/** motion: 0 idle, 1 run, 2 attack, 3 hit, 4 death. */",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/HighResDirectionalBootstrapArt.java",
+          "line": 100,
+          "preview": "case \"idle\", \"attack\", \"hit\" -> 2;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/HighResDirectionalBootstrapArt.java",
+          "line": 122,
+          "preview": "case \"idle\" -> 0; case \"run\" -> 2; case \"attack\" -> 5; case \"hit\" -> 7; case \"death\" -> 9;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/HighResDirectionalBootstrapArt.java",
+          "line": 147,
+          "preview": "/** motion: 0 idle, 1 run, 2 attack, 3 hit, 4 death. */",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/AnimationProfileCatalogTest.java",
+          "line": 44,
+          "preview": "assertRange(profile.idle());",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/AuthoredCoreDirectionalArtTest.java",
+          "line": 52,
+          "preview": "assertMotion(root, direction, \"idle\", 2);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/BiomeDirectionalBootstrapArtTest.java",
+          "line": 11,
+          "preview": "private static final String[] MOTIONS = { \"idle\", \"run\", \"attack\", \"hit\", \"death\" };",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/BiomeDirectionalBootstrapArtTest.java",
+          "line": 34,
+          "preview": "BiomeDirectionalBootstrapArt.firstTile(\"enemy/biome/phase_stalker/e/idle\"),",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/BiomeDirectionalBootstrapArtTest.java",
+          "line": 35,
+          "preview": "BiomeDirectionalBootstrapArt.firstTile(\"boss/null_archon/e/idle\"));",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/BiomeDirectionalBootstrapArtTest.java",
+          "line": 40,
+          "preview": "assertTrue(BiomeDirectionalBootstrapArt.frameCount(root + \"idle\") == 1);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/BootstrapArtCatalogTest.java",
+          "line": 15,
+          "preview": "private static final String[] MOTIONS = { \"idle\", \"run\", \"attack\", \"hit\", \"death\" };",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/BossIdentityArtRoutingTest.java",
+          "line": 22,
+          "preview": "String[] motions = { \"idle\", \"run\", \"attack\", \"hit\", \"death\" };",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/DirectionalBootstrapArtTest.java",
+          "line": 23,
+          "preview": "assertMotion(root, direction, \"idle\", 2);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/DirectionalBootstrapArtTest.java",
+          "line": 36,
+          "preview": "assertMotion(root, direction, \"idle\", 2);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/DirectionalBootstrapArtTest.java",
+          "line": 48,
+          "preview": "int idle = DirectionalBootstrapArt.firstTile(root + \"/\" + direction + \"/idle\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/DirectionalBootstrapArtTest.java",
+          "line": 53,
+          "preview": "assertEquals(idle + 2, run, root + \"/\" + direction);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/DirectionalBootstrapArtTest.java",
+          "line": 54,
+          "preview": "assertEquals(idle + 5, attack, root + \"/\" + direction);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/DirectionalBootstrapArtTest.java",
+          "line": 55,
+          "preview": "assertEquals(idle + 7, hit, root + \"/\" + direction);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/DirectionalBootstrapArtTest.java",
+          "line": 56,
+          "preview": "assertEquals(idle + 9, death, root + \"/\" + direction);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/DirectionalBootstrapArtTest.java",
+          "line": 65,
+          "preview": "int first = DirectionalBootstrapArt.firstTile(root + \"/n/idle\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/HighResBossDirectionalArtTest.java",
+          "line": 27,
+          "preview": "assertMotion(root, direction, \"idle\", 2);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/HighResBossDirectionalArtTest.java",
+          "line": 42,
+          "preview": "assertEquals(base, HighResBossDirectionalArt.firstTile(root + \"idle\"));",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/HighResDirectionalBootstrapArtTest.java",
+          "line": 18,
+          "preview": "assertMotion(root, direction, \"idle\", 2);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/HighResDirectionalBootstrapArtTest.java",
+          "line": 30,
+          "preview": "int idle = HighResDirectionalBootstrapArt.firstTile(root + \"/\" + direction + \"/idle\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/HighResDirectionalBootstrapArtTest.java",
+          "line": 35,
+          "preview": "assertEquals(idle + 2, run);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/HighResDirectionalBootstrapArtTest.java",
+          "line": 36,
+          "preview": "assertEquals(idle + 5, attack);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/HighResDirectionalBootstrapArtTest.java",
+          "line": 37,
+          "preview": "assertEquals(idle + 7, hit);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/HighResDirectionalBootstrapArtTest.java",
+          "line": 38,
+          "preview": "assertEquals(idle + 9, death);",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_gait_sync_test.gd",
+          "line": 39,
+          "preview": "push_error(\"Survivor idle animation did not restore normal playback\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/player_targeting_stability_test.gd",
+          "line": 215,
+          "preview": "push_error(\"Survivor idle facing should retain the last authored heading\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 84,
+          "preview": "def idle(t):",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 217,
+          "preview": "\"Idle\": (True, 60, idle),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_rex_actions.py",
+          "line": 149,
+          "preview": "make_action(arm, \"idle\", 24, [(1, idle_a, {}), (12, idle_b, {\"Pelvis\": (0, 0, 0.012)}), (24, idle_a, {})])",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_rex_actions.py",
+          "line": 243,
+          "preview": "expected = {\"idle\", \"run\", \"attack\", \"hit\", \"death\"}",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/refine_rex_rifle_attack.py",
+          "line": 5,
+          "preview": "the armature's `attack` action, leaving idle/run/hit/death untouched.",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/render_actor_8dir.py",
+          "line": 21,
+          "preview": "DEFAULT_COUNTS = {\"idle\": 4, \"run\": 8, \"attack\": 6, \"hit\": 3, \"death\": 8}",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/render_actor_8dir.py",
+          "line": 35,
+          "preview": "p.add_argument(\"--idle-action\", default=\"idle\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/render_actor_8dir.py",
+          "line": 358,
+          "preview": "action_map = {\"idle\": args.idle_action, \"run\": args.run_action, \"attack\": args.attack_action, \"hit\": args.hit_action, \"death\": args.death_action}",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/validate_rex_weapon_visibility.py",
+          "line": 32,
+          "preview": "ANIMATIONS = (\"idle\", \"run\", \"attack\", \"hit\", \"death\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/environment/test_upsert_environment_atlas.py",
+          "line": 16,
+          "preview": "survivor/rex/n/idle",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/environment/test_upsert_environment_atlas.py",
+          "line": 35,
+          "preview": "self.assertIn(\"survivor/rex/n/idle\", result)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/environment/test_upsert_environment_atlas.py",
+          "line": 44,
+          "preview": "survivor/rex/n/idle",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/import_pixellab_idle.py",
+          "line": 2,
+          "preview": "\"\"\"Import a manually generated PixelLab idle animation into Deadline Zero.",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/import_pixellab_idle.py",
+          "line": 6,
+          "preview": "idle frame count, preserves pixel scale by default, anchors frames to a stable",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/import_pixellab_idle.py",
+          "line": 14,
+          "preview": "build/pixellab_idle/survivor/rex/idle/s/idle_00.png ... idle_03.png",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/import_pixellab_idle.py",
+          "line": 113,
+          "preview": "wanted = (layout[\"bossFrames\"] if actor[\"profile\"] == \"boss\" else layout[\"standardFrames\"])[\"idle\"]",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/import_pixellab_idle.py",
+          "line": 135,
+          "preview": "frame_dir = out / actor[\"root\"] / \"idle\" / args.direction",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/import_pixellab_idle.py",
+          "line": 160,
+          "preview": "print(f\"Imported {args.actor} idle {args.direction}: {len(frames)} -> {wanted} frames\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/slice_sprite_sheet.py",
+          "line": 6,
+          "preview": "- columns: motion groups in idle, run, attack, hit, death order",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/slice_sprite_sheet.py",
+          "line": 24,
+          "preview": "STANDARD = {\"idle\": 4, \"run\": 8, \"attack\": 6, \"hit\": 3, \"death\": 8}",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/slice_sprite_sheet.py",
+          "line": 25,
+          "preview": "BOSS = {\"idle\": 6, \"run\": 8, \"attack\": 8, \"hit\": 4, \"death\": 10}",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/slice_sprite_sheet.py",
+          "line": 26,
+          "preview": "PIVOT_CHECKED_MOTIONS = frozenset((\"idle\", \"run\", \"attack\", \"hit\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/slice_sprite_sheet.py",
+          "line": 185,
+          "preview": "help=\"Allowed alpha-bottom drift in px for idle/run/hit; attack gets 2x\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/slice_sprite_sheet.py",
+          "line": 187,
+          "preview": "help=\"Allowed alpha-bounds center drift in px for idle/run/hit; attack gets 2x\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/assemble_actor_sheet.py",
+          "line": 9,
+          "preview": "columns: idle, run, attack, hit, death",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/assemble_actor_sheet.py",
+          "line": 24,
+          "preview": "MOTIONS = (\"idle\", \"run\", \"attack\", \"hit\", \"death\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/assemble_actor_sheet.py",
+          "line": 25,
+          "preview": "STANDARD_COUNTS = {\"idle\": 4, \"run\": 8, \"attack\": 6, \"hit\": 3, \"death\": 8}",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/normalize_actor_frames.py",
+          "line": 17,
+          "preview": "EXPECTED = {\"idle\": 4, \"run\": 8, \"attack\": 6, \"hit\": 3, \"death\": 8}",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/normalize_rex_frames.py",
+          "line": 19,
+          "preview": "EXPECTED = {\"idle\": 4, \"run\": 8, \"attack\": 6, \"hit\": 3, \"death\": 8}",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/resolve_actor_actions.py",
+          "line": 16,
+          "preview": "REQUIRED = (\"idle\", \"run\", \"attack\", \"hit\", \"death\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/test_resolve_actor_actions.py",
+          "line": 10,
+          "preview": "\"idle\": [\"Idle\"],",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/test_resolve_actor_actions.py",
+          "line": 24,
+          "preview": "\"idle\": [\"Idle\"],",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/test_resolve_actor_actions.py",
+          "line": 43,
+          "preview": "{\"idle\": [], \"run\": [\"Run\"], \"attack\": [], \"hit\": [], \"death\": []},",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/upsert_directional_actor_atlas.py",
+          "line": 18,
+          "preview": "ANIMATIONS = ((\"idle\", 4), (\"run\", 8), (\"attack\", 6), (\"hit\", 3), (\"death\", 8))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/validate_actor_production_contracts.py",
+          "line": 44,
+          "preview": "if animations != {\"idle\": 4, \"run\": 8, \"attack\": 6, \"hit\": 3, \"death\": 8}:",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/validate_ranged_attack_readability.py",
+          "line": 17,
+          "preview": "idle = sorted((root / \"idle\" / direction).glob(\"*.png\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/validate_ranged_attack_readability.py",
+          "line": 19,
+          "preview": "if not idle or not attack:",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/validate_ranged_attack_readability.py",
+          "line": 20,
+          "preview": "raise SystemExit(f\"missing idle/attack frames for {direction}\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/validate_ranged_attack_readability.py",
+          "line": 21,
+          "preview": "ib = [bbox(p) for p in idle]",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/test_verify_final_atlas.py",
+          "line": 18,
+          "preview": "survivor/rex/n/idle",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/test_verify_final_atlas.py",
+          "line": 23,
+          "preview": "survivor/rex/n/idle",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/test_verify_final_atlas.py",
+          "line": 46,
+          "preview": "self.assertEqual({0, 1}, parsed[\"survivor/rex/n/idle\"])",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/test_verify_final_atlas.py",
+          "line": 55,
+          "preview": "\"motionOrder\": [\"idle\", \"run\"],",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/test_verify_final_atlas.py",
+          "line": 56,
+          "preview": "\"standardFrames\": {\"idle\": 4, \"run\": 8},",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/test_verify_final_atlas.py",
+          "line": 57,
+          "preview": "\"bossFrames\": {\"idle\": 6, \"run\": 8},",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/test_verify_final_atlas.py",
+          "line": 65,
+          "preview": "self.assertEqual(set(range(4)), expected[\"survivor/wraith/n/idle\"])",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/test_verify_final_atlas.py",
+          "line": 67,
+          "preview": "self.assertEqual(set(range(6)), expected[\"boss/alpha/n/idle\"])",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/validate_final_sprite_layout.py",
+          "line": 21,
+          "preview": "EXPECTED_MOTIONS = [\"idle\", \"run\", \"attack\", \"hit\", \"death\"]",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/validate_rex_reference.py",
+          "line": 14,
+          "preview": "EXPECTED_MOTIONS = [\"idle\", \"run\", \"attack\", \"hit\", \"death\"]",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 96
+    },
+    "idle_gun": {
+      "definition": {
+        "file": "tools/blender/animate_v2_character.py",
+        "line": 105,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 105,
+          "preview": "def idle_gun(t):",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 212,
+          "preview": "\"Idle_Gun\": (True, 72, idle_gun),",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "dash": {
+      "definition": {
+        "file": "tools/blender/animate_v2_character.py",
+        "line": 126,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "android/src/main/java/com/deadlinezero/game/android/AndroidHapticsService.java",
+          "line": 19,
+          "preview": "@Override public void dash() {",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/audio/AudioDirector.java",
+          "line": 40,
+          "preview": "load(Cue.DASH, \"audio/sfx/dash.ogg\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/meta/RunLoadoutContext.java",
+          "line": 28,
+          "preview": "float hp = 0f, speed = 0f, dash = 0f, weapon = 0f, crit = 0f, ability = 0f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/meta/RunLoadoutContext.java",
+          "line": 53,
+          "preview": "if (core != null) dash += core.powerBonus * .28f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/meta/RunLoadoutContext.java",
+          "line": 54,
+          "preview": "if (boots != null) dash += boots.powerBonus * .18f;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/meta/RunLoadoutContext.java",
+          "line": 62,
+          "preview": "dashCooldownMultiplier = Math.max(.60f, (1f - dash) * (survivor == SurvivorCatalog.Survivor.WRAITH ? .76f : 1f));",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/meta/RunRecoveryAdvice.java",
+          "line": 20,
+          "preview": ": \"Early pressure broke the run. Prioritize max HP, movement speed and a reliable dash window.\";",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/meta/RunRecoveryAdvice.java",
+          "line": 32,
+          "preview": "\"Your clear speed is viable. Preserve dash charges and add mitigation/HP for the last pressure band and boss signal.\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/progression/Upgrade.java",
+          "line": 149,
+          "preview": "SCOUT_FRAME(\"Scout Frame\", \"Move +10%, dash cooldown -8%\", UpgradeRarity.COMMON) {",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java",
+          "line": 195,
+          "preview": "if (game.accessibility != null && game.accessibility.haptics) game.services.haptics.dash();",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/services/HapticsService.java",
+          "line": 5,
+          "preview": "void dash();",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/services/HapticsService.java",
+          "line": 11,
+          "preview": "@Override public void dash() {}",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/ArtManifest.java",
+          "line": 24,
+          "preview": "\"fx/dash\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/AudioManifest.java",
+          "line": 11,
+          "preview": "\"audio/combat/dash.ogg\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredVfxRenderer.java",
+          "line": 56,
+          "preview": "TextureRegion region = art.effectOrNull(\"dash\", age, .04f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/BootstrapArtCatalog.java",
+          "line": 66,
+          "preview": "if (key.equals(\"fx/impact_frost\") || key.equals(\"fx/dash\") || key.equals(\"fx/impact_energy\")) return 13;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/BootstrapVfxArt.java",
+          "line": 19,
+          "preview": "\"fx/dash\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatAudioLayer.java",
+          "line": 20,
+          "preview": "private final Sound dash = load(\"audio/combat/dash.ogg\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatAudioLayer.java",
+          "line": 58,
+          "preview": "play(dash, .50f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatAudioLayer.java",
+          "line": 147,
+          "preview": "dispose(dash);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java",
+          "line": 358,
+          "preview": "font.draw(batch, player.canDash() ? t(\"hud.dash\") : String.format(java.util.Locale.ROOT, \"%.1f\", player.dashTimer),",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/BootstrapVfxArtTest.java",
+          "line": 11,
+          "preview": "\"fx/dash\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/CombatAudio.gd",
+          "line": 18,
+          "preview": "\"dash\": AUTHORED_AUDIO_ROOT + \"ui_dash.wav\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/CombatAudio.gd",
+          "line": 106,
+          "preview": "\"dash\":",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 485,
+          "preview": "# can dash out of; the existing aftershock warning/damage helpers are reused.",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Locale.gd",
+          "line": 110,
+          "preview": "\"Dash cooldown -25%, move speed +8%\": \"Recharge dash -25 %, vitesse +8 %\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Locale.gd",
+          "line": 176,
+          "preview": "\"Dash cooldown -15%\": \"Recharge dash -15 %\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Locale.gd",
+          "line": 179,
+          "preview": "\"Dash ends in a stunning blast\": \"Le dash finit par une explosion \u00e9tourdissante\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Locale.gd",
+          "line": 183,
+          "preview": "\"EVOLUTION // Shockwave Drive + Servo Sprint maxed: dash blast hits harder and recharges faster\": \"\u00c9VOLUTION // Moteur \u00e0 onde de choc + Sprint servo max\u00e9s : explosion de dash plus ",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Main.gd",
+          "line": 573,
+          "preview": "_play_ui_audio(\"dash\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/UpgradeCatalog.gd",
+          "line": 105,
+          "preview": "\"title\": \"ARC BREAKER\", \"detail\": \"EVOLUTION // Shockwave Drive + Servo Sprint maxed: dash blast hits harder and recharges faster\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_audio_asset_test.gd",
+          "line": 79,
+          "preview": "for key in [\"level_up\", \"upgrade_confirm\", \"pause_toggle\", \"game_over\", \"dash\", \"medkit\", \"chain\", \"hazard_warning\", \"hazard_blast\", \"surge\", \"xp_collect\"]:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/combat_audio_feedback_test.gd",
+          "line": 54,
+          "preview": "for key in [\"level_up\", \"upgrade_confirm\", \"pause_toggle\", \"game_over\", \"dash\", \"medkit\", \"chain\", \"hazard_warning\", \"hazard_blast\", \"surge\", \"xp_collect\"]:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 85,
+          "preview": "push_error(\"Charger special should start a real dash before dealing damage\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 91,
+          "preview": "push_error(\"Charger dash did not advance through and damage its target\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/native_enemy_behavior_test.gd",
+          "line": 113,
+          "preview": "push_error(\"Charger dash incorrectly tracked a laterally dodging target\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/audio/generate_deadline_zero_audio.py",
+          "line": 1021,
+          "preview": "# dash 0.32",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 126,
+          "preview": "def dash(t):",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 220,
+          "preview": "\"Dash\": (True, 14, dash),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/textures/generate_fx_textures.py",
+          "line": 6,
+          "preview": "fx_ring.png    thin expanding shock ring (ground bursts / dash)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/textures/generate_fx_textures.py",
+          "line": 8,
+          "preview": "fx_streak.png  elongated speed streak (dash burst)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 41
+    },
+    "hit_react": {
+      "definition": {
+        "file": "tools/blender/animate_v2_character.py",
+        "line": 145,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 145,
+          "preview": "def hit_react(t):",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 221,
+          "preview": "\"HitReact\": (False, 12, hit_react),",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "death": {
+      "definition": {
+        "file": "tools/blender/animate_v2_character.py",
+        "line": 164,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidProcessPersistenceTest.java",
+          "line": 50,
+          "preview": "assertEquals(\"totalRuns did not survive process death\", EXPECTED_RUNS, game.profile.totalRuns);",
+          "definition_candidate": false
+        },
+        {
+          "file": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidProcessPersistenceTest.java",
+          "line": 51,
+          "preview": "assertEquals(\"totalKills did not survive process death\", EXPECTED_KILLS, game.profile.totalKills);",
+          "definition_candidate": false
+        },
+        {
+          "file": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidProcessPersistenceTest.java",
+          "line": 52,
+          "preview": "assertEquals(\"highestStage did not survive process death\", EXPECTED_HIGHEST_STAGE, game.profile.highestStage);",
+          "definition_candidate": false
+        },
+        {
+          "file": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidProcessPersistenceTest.java",
+          "line": 53,
+          "preview": "assertEquals(\"selectedStage did not survive process death\", EXPECTED_SELECTED_STAGE, game.profile.selectedStage);",
+          "definition_candidate": false
+        },
+        {
+          "file": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidProcessPersistenceTest.java",
+          "line": 54,
+          "preview": "assertTrue(\"purchase receipt did not survive process death\", game.profile.hasDeliveredPurchaseReceipt(EXPECTED_RECEIPT));",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/fx/DeathFx.java",
+          "line": 5,
+          "preview": "/** Long-lived pooled death presentation generated when enemies die. */",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/AnimationProfileCatalog.java",
+          "line": 8,
+          "preview": "public record Profile(float idle, float run, float attack, float hit, float death) {",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/AnimationProfileCatalog.java",
+          "line": 15,
+          "preview": "case DEATH -> death;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/ArtManifest.java",
+          "line": 50,
+          "preview": "missing += requireMotion(art, root, \"death\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/ArtManifest.java",
+          "line": 58,
+          "preview": "missing += requireMotion(art, root, \"death\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/ArtManifest.java",
+          "line": 70,
+          "preview": "missing += requireMotion(art, directionalRoot, \"death\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/ArtManifest.java",
+          "line": 79,
+          "preview": "missing += requireMotion(art, root, \"death\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredCoreDirectionalArt.java",
+          "line": 115,
+          "preview": "case \"run\", \"death\" -> 3;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/AuthoredCoreDirectionalArt.java",
+          "line": 136,
+          "preview": "case \"idle\" -> 0; case \"run\" -> 2; case \"attack\" -> 5; case \"hit\" -> 7; case \"death\" -> 9;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/BiomeDirectionalBootstrapArt.java",
+          "line": 141,
+          "preview": "case \"run\", \"death\" -> 3;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/BiomeDirectionalBootstrapArt.java",
+          "line": 167,
+          "preview": "case \"idle\" -> 0; case \"run\" -> 1; case \"attack\" -> 4; case \"hit\" -> 6; case \"death\" -> 7;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/CombatPolishController.java",
+          "line": 28,
+          "preview": "* persistent death marks, corpses, resilient event-driven audio and accessible haptics.",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/DeathFxRenderer.java",
+          "line": 11,
+          "preview": "/** Renders death animation first, then long-lived corpses/blood stains. */",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/DeathFxRenderer.java",
+          "line": 73,
+          "preview": "float deathWindow = MathUtils.clamp(anim.death() * (fx.type == Enemy.Type.BOSS ? 7f : 6f), .55f, 1.15f);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/DirectionalBootstrapArt.java",
+          "line": 116,
+          "preview": "case \"run\", \"death\" -> 3;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/DirectionalBootstrapArt.java",
+          "line": 137,
+          "preview": "case \"idle\" -> 0; case \"run\" -> 2; case \"attack\" -> 5; case \"hit\" -> 7; case \"death\" -> 9;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/DirectionalBootstrapArt.java",
+          "line": 162,
+          "preview": "/** motion: 0 idle, 1 run, 2 attack, 3 hit, 4 death. */",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/HighResBossDirectionalArt.java",
+          "line": 94,
+          "preview": "case \"run\", \"death\" -> 3;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/HighResBossDirectionalArt.java",
+          "line": 114,
+          "preview": "case \"idle\" -> 0; case \"run\" -> 2; case \"attack\" -> 5; case \"hit\" -> 7; case \"death\" -> 9;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/HighResBossDirectionalArt.java",
+          "line": 138,
+          "preview": "/** motion: 0 idle, 1 run, 2 attack, 3 hit, 4 death. */",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/HighResDirectionalBootstrapArt.java",
+          "line": 101,
+          "preview": "case \"run\", \"death\" -> 3;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/HighResDirectionalBootstrapArt.java",
+          "line": 122,
+          "preview": "case \"idle\" -> 0; case \"run\" -> 2; case \"attack\" -> 5; case \"hit\" -> 7; case \"death\" -> 9;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/HighResDirectionalBootstrapArt.java",
+          "line": 147,
+          "preview": "/** motion: 0 idle, 1 run, 2 attack, 3 hit, 4 death. */",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/world/ArenaHazardRuntime.java",
+          "line": 12,
+          "preview": "* Deterministic telegraphed arena hazards used by endgame pressure, biome pressure and delayed enemy death bursts.",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/world/DeathBurstRules.java",
+          "line": 6,
+          "preview": "/** Deterministic endgame rule for enemies that leave a delayed hostile death burst. */",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/AnimationProfileCatalogTest.java",
+          "line": 48,
+          "preview": "assertRange(profile.death());",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/AuthoredCoreDirectionalArtTest.java",
+          "line": 56,
+          "preview": "assertMotion(root, direction, \"death\", 3);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/BiomeDirectionalBootstrapArtTest.java",
+          "line": 11,
+          "preview": "private static final String[] MOTIONS = { \"idle\", \"run\", \"attack\", \"hit\", \"death\" };",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/BiomeDirectionalBootstrapArtTest.java",
+          "line": 43,
+          "preview": "assertTrue(BiomeDirectionalBootstrapArt.frameCount(root + \"death\") == 3);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/BootstrapArtCatalogTest.java",
+          "line": 15,
+          "preview": "private static final String[] MOTIONS = { \"idle\", \"run\", \"attack\", \"hit\", \"death\" };",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/BossIdentityArtRoutingTest.java",
+          "line": 22,
+          "preview": "String[] motions = { \"idle\", \"run\", \"attack\", \"hit\", \"death\" };",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/DirectionalBootstrapArtTest.java",
+          "line": 27,
+          "preview": "assertMotion(root, direction, \"death\", 3);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/DirectionalBootstrapArtTest.java",
+          "line": 40,
+          "preview": "assertMotion(root, direction, \"death\", 3);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/DirectionalBootstrapArtTest.java",
+          "line": 52,
+          "preview": "int death = DirectionalBootstrapArt.firstTile(root + \"/\" + direction + \"/death\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/DirectionalBootstrapArtTest.java",
+          "line": 56,
+          "preview": "assertEquals(idle + 9, death, root + \"/\" + direction);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/DirectionalBootstrapArtTest.java",
+          "line": 57,
+          "preview": "assertTrue(death + 2 < DirectionalBootstrapArt.TOTAL_TILES, root + \"/\" + direction);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/DirectionalBootstrapArtTest.java",
+          "line": 66,
+          "preview": "int last = DirectionalBootstrapArt.firstTile(root + \"/nw/death\") + 2;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/DirectionalBootstrapLazyLoadTest.java",
+          "line": 13,
+          "preview": "assertTrue(art.supports(\"enemy/brute/nw/death\"));",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/HighResBossDirectionalArtTest.java",
+          "line": 31,
+          "preview": "assertMotion(root, direction, \"death\", 3);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/HighResBossDirectionalArtTest.java",
+          "line": 46,
+          "preview": "assertEquals(base + 9, HighResBossDirectionalArt.firstTile(root + \"death\"));",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/HighResDirectionalBootstrapArtTest.java",
+          "line": 22,
+          "preview": "assertMotion(root, direction, \"death\", 3);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/HighResDirectionalBootstrapArtTest.java",
+          "line": 34,
+          "preview": "int death = HighResDirectionalBootstrapArt.firstTile(root + \"/\" + direction + \"/death\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/HighResDirectionalBootstrapArtTest.java",
+          "line": 38,
+          "preview": "assertEquals(idle + 9, death);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/visual/HighResDirectionalBootstrapArtTest.java",
+          "line": 39,
+          "preview": "assertTrue(death + 2 < HighResDirectionalBootstrapArt.TOTAL_TILES);",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/CombatGroundMark.gd",
+          "line": 26,
+          "preview": "# Avoid immediate free() while an enemy death callback is running",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 23,
+          "preview": "# tween frame during rapid gun hits or the opaque death dissolve.",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 980,
+          "preview": "# Preserve the visible rigged 0.62 s death/dissolve, but detach the",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 998,
+          "preview": "# Preserve the real rigged death animation for its first 0.16 s, then",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 1000,
+          "preview": "# One tween per death only; shared atlas and shader materials stay intact.",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Enemy.gd",
+          "line": 1015,
+          "preview": "# A death tween runs on ~26 frames, so never traverse an entire GLTF",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/Player.gd",
+          "line": 1636,
+          "preview": "# upgraded movement speed. Retiming is isolated from recoil/hit/death clips.",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/burn_status_fx_test.gd",
+          "line": 153,
+          "preview": "_fail(\"Inferno fire visual survived the enemy's death\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/combat_ground_mark_test.gd",
+          "line": 81,
+          "preview": "push_error(\"Enemy death callback lost world-space kill mark integration\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/enemy_silhouette_identity_test.gd",
+          "line": 337,
+          "preview": "# instance after death, without whitening/fading the live runner's shared",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/enemy_silhouette_identity_test.gd",
+          "line": 342,
+          "preview": "push_error(\"Missing real imported GLTF runner for death dissolve integration\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/enemy_silhouette_identity_test.gd",
+          "line": 395,
+          "preview": "push_error(\"Rigged death dissolve must preserve independent contact shadows\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/enemy_silhouette_identity_test.gd",
+          "line": 409,
+          "preview": "push_error(\"Zombie death transition must use opaque dither, never transparent alpha\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/enemy_silhouette_identity_test.gd",
+          "line": 415,
+          "preview": "# The body remains in the scene for the authored death clip/dissolve, but",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/enemy_silhouette_identity_test.gd",
+          "line": 430,
+          "preview": "push_error(\"Imported GLTF death clip must begin before opaque fade\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/enemy_silhouette_identity_test.gd",
+          "line": 439,
+          "preview": "push_error(\"Dying rigged zombie did not fade its ground contact on the death timeline\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 651,
+          "preview": "push_error(\"Boss death did not guarantee a full post-kill recovery window\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 692,
+          "preview": "push_error(\"Player death did not enter visible game-over state\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 734,
+          "preview": "push_error(\"Player continued auto-firing after death\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/player_damage_feedback_test.gd",
+          "line": 83,
+          "preview": "push_error(\"Lethal player damage did not enter death state\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/world_target_lock_test.gd",
+          "line": 4,
+          "preview": "# the actual selected enemy and disappears on death/combat shutdown.",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/world_target_lock_test.gd",
+          "line": 93,
+          "preview": "print(\"Deadline Zero world-space aim lock: OK (4 arcs, target motion, boss switch and death)\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 164,
+          "preview": "def death(t):",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 222,
+          "preview": "\"Death\": (False, 36, death),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_rex_actions.py",
+          "line": 228,
+          "preview": "make_action(arm, \"death\", 30, [",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_rex_actions.py",
+          "line": 243,
+          "preview": "expected = {\"idle\", \"run\", \"attack\", \"hit\", \"death\"}",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/refine_rex_rifle_attack.py",
+          "line": 5,
+          "preview": "the armature's `attack` action, leaving idle/run/hit/death untouched.",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/render_actor_8dir.py",
+          "line": 21,
+          "preview": "DEFAULT_COUNTS = {\"idle\": 4, \"run\": 8, \"attack\": 6, \"hit\": 3, \"death\": 8}",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/render_actor_8dir.py",
+          "line": 39,
+          "preview": "p.add_argument(\"--death-action\", default=\"death\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/render_actor_8dir.py",
+          "line": 358,
+          "preview": "action_map = {\"idle\": args.idle_action, \"run\": args.run_action, \"attack\": args.attack_action, \"hit\": args.hit_action, \"death\": args.death_action}",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/validate_rex_weapon_visibility.py",
+          "line": 32,
+          "preview": "ANIMATIONS = (\"idle\", \"run\", \"attack\", \"hit\", \"death\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/slice_sprite_sheet.py",
+          "line": 6,
+          "preview": "- columns: motion groups in idle, run, attack, hit, death order",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/slice_sprite_sheet.py",
+          "line": 24,
+          "preview": "STANDARD = {\"idle\": 4, \"run\": 8, \"attack\": 6, \"hit\": 3, \"death\": 8}",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/slice_sprite_sheet.py",
+          "line": 25,
+          "preview": "BOSS = {\"idle\": 6, \"run\": 8, \"attack\": 8, \"hit\": 4, \"death\": 10}",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/assemble_actor_sheet.py",
+          "line": 9,
+          "preview": "columns: idle, run, attack, hit, death",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/assemble_actor_sheet.py",
+          "line": 24,
+          "preview": "MOTIONS = (\"idle\", \"run\", \"attack\", \"hit\", \"death\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/assemble_actor_sheet.py",
+          "line": 25,
+          "preview": "STANDARD_COUNTS = {\"idle\": 4, \"run\": 8, \"attack\": 6, \"hit\": 3, \"death\": 8}",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/normalize_actor_frames.py",
+          "line": 17,
+          "preview": "EXPECTED = {\"idle\": 4, \"run\": 8, \"attack\": 6, \"hit\": 3, \"death\": 8}",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/normalize_actor_frames.py",
+          "line": 94,
+          "preview": "# Some native actions (notably death animations) contain asymmetric",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/normalize_rex_frames.py",
+          "line": 19,
+          "preview": "EXPECTED = {\"idle\": 4, \"run\": 8, \"attack\": 6, \"hit\": 3, \"death\": 8}",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/resolve_actor_actions.py",
+          "line": 16,
+          "preview": "REQUIRED = (\"idle\", \"run\", \"attack\", \"hit\", \"death\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/test_resolve_actor_actions.py",
+          "line": 14,
+          "preview": "\"death\": [\"Death\"],",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/test_resolve_actor_actions.py",
+          "line": 28,
+          "preview": "\"death\": [\"Death\"],",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/test_resolve_actor_actions.py",
+          "line": 43,
+          "preview": "{\"idle\": [], \"run\": [\"Run\"], \"attack\": [], \"hit\": [], \"death\": []},",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/test_resolve_actor_actions.py",
+          "line": 51,
+          "preview": "self.assertEqual(normalize(\"Death_CharacterArmature.001\"), \"death\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/upsert_directional_actor_atlas.py",
+          "line": 18,
+          "preview": "ANIMATIONS = ((\"idle\", 4), (\"run\", 8), (\"attack\", 6), (\"hit\", 3), (\"death\", 8))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/sprites/validate_actor_production_contracts.py",
+          "line": 44,
+          "preview": "if animations != {\"idle\": 4, \"run\": 8, \"attack\": 6, \"hit\": 3, \"death\": 8}:",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/validate_final_sprite_layout.py",
+          "line": 21,
+          "preview": "EXPECTED_MOTIONS = [\"idle\", \"run\", \"attack\", \"hit\", \"death\"]",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/validate_rex_reference.py",
+          "line": 14,
+          "preview": "EXPECTED_MOTIONS = [\"idle\", \"run\", \"attack\", \"hit\", \"death\"]",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 98
+    },
+    "victory": {
+      "definition": {
+        "file": "tools/blender/animate_v2_character.py",
+        "line": 187,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidFirstPlayableJourneyTest.java",
+          "line": 46,
+          "preview": "// The public finishRun boundary derives victory from RunMissionRuntime boss progress.",
+          "definition_candidate": false
+        },
+        {
+          "file": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidFirstPlayableJourneyTest.java",
+          "line": 48,
+          "preview": "// private mission-runtime state; boss-victory semantics remain covered by runtime tests.",
+          "definition_candidate": false
+        },
+        {
+          "file": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidResponsiveUiVisualProbeTest.java",
+          "line": 150,
+          "preview": "assertTrue(\"expected GameScreen before victory visual probe\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "android/src/androidTest/java/com/deadlinezero/game/android/AndroidResponsiveUiVisualProbeTest.java",
+          "line": 160,
+          "preview": "settleAndCapture(\"responsive-1536x691-victory.png\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/meta/BalanceRunSample.java",
+          "line": 9,
+          "preview": "boolean victory,",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/meta/BalanceTelemetryRuntime.java",
+          "line": 51,
+          "preview": "public static BalanceRunSample settle(boolean victory, float seconds, int kills) {",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/meta/BalanceTelemetryRuntime.java",
+          "line": 58,
+          "preview": "victory,",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/meta/BalanceTelemetryStore.java",
+          "line": 24,
+          "preview": "p.putBoolean(key + \"victory\", sample.victory());",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/meta/BalanceTelemetryStore.java",
+          "line": 60,
+          "preview": "p.getBoolean(key + \"victory\", false),",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/meta/BalanceTelemetrySummary.java",
+          "line": 23,
+          "preview": "if (sample.victory()) wins++;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/meta/RunMissionRuntime.java",
+          "line": 3,
+          "preview": "/** Lightweight active-run telemetry and deferred victory signal. */",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java",
+          "line": 191,
+          "preview": "font.draw(batch, t(\"victory.title\"), hero.x + 20f, hero.y + hero.height * .84f,",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java",
+          "line": 231,
+          "preview": "String milestone = result.threatMilestoneGems() > 0 ? f(\"victory.milestone\", result.threatMilestoneGems()) : \"\";",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java",
+          "line": 232,
+          "preview": "font.draw(batch, f(\"victory.threatUnlocked\", result.unlockedThreatTier(), milestone), left, top, width, Align.center, true);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java",
+          "line": 237,
+          "preview": "font.draw(batch, f(\"victory.mythic\", localizedName(exclusive).toUpperCase(java.util.Locale.ROOT)),",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java",
+          "line": 243,
+          "preview": "font.draw(batch, f(\"victory.firstClear\", bonusCredits, bonusGems), left, top, width, Align.center, false);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java",
+          "line": 264,
+          "preview": "String[] labels = {t(\"victory.base\"), canShare ? t(\"victory.share\") : t(\"victory.shareDisabled\"), t(\"victory.nextStage\")};",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java",
+          "line": 293,
+          "preview": "if (notice.weaponRankedUp()) detail.append(f(\"victory.masteryWeapon\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java",
+          "line": 297,
+          "preview": "detail.append(f(\"victory.masteryBiome\", localizedNoticeName(notice.biomeNameKey(), notice.biomeName()), notice.biomeRank()));",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java",
+          "line": 299,
+          "preview": "String text = f(\"victory.mastery\", detail.toString(), notice.creditsReward(), notice.gemsReward());",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/meta/BalanceTelemetryReportTest.java",
+          "line": 42,
+          "preview": "private static BalanceRunSample sample(int stage, int threat, boolean victory, String contract,",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/meta/BalanceTelemetryReportTest.java",
+          "line": 44,
+          "preview": "return new BalanceRunSample(1, stage, threat, 1, victory, 100f, 20, 5000f, 800f, 300f, 80f,",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/meta/BalanceTelemetryRuntimeTest.java",
+          "line": 28,
+          "preview": "assertTrue(first.victory());",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/meta/BalanceTelemetryRuntimeTest.java",
+          "line": 37,
+          "preview": "assertFalse(second.victory());",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/meta/BalanceTelemetrySegmentsTest.java",
+          "line": 44,
+          "preview": "private static BalanceRunSample sample(int stage, int threat, boolean victory, String contract,",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/meta/BalanceTelemetrySegmentsTest.java",
+          "line": 46,
+          "preview": "return new BalanceRunSample(1, stage, threat, 1, victory, 100f, 20, 5000f, 800f, 300f, 80f,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 187,
+          "preview": "def victory(t):",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/animate_v2_character.py",
+          "line": 223,
+          "preview": "\"Victory\": (False, 48, victory),",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 28
+    },
+    "main": {
+      "definition": {
+        "file": "tools/blender/animate_v2_character.py",
+        "line": 227,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "android/src/main/java/com/deadlinezero/game/android/AndroidPlayGamesCloudSaveAdapter.java",
+          "line": 20,
+          "preview": "/** Google Play Games v2 Saved Games backend. Calls must run off the Android main thread. */",
+          "definition_candidate": false
+        },
+        {
+          "file": "android/src/main/java/com/deadlinezero/game/android/AndroidPlayGamesCloudSaveAdapter.java",
+          "line": 205,
+          "preview": "throw new IllegalStateException(\"Cloud save must not block the Android main thread\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/PostFxShader.java",
+          "line": 18,
+          "preview": "\"void main(){ v_color=a_color; v_texCoords=a_texCoord0; gl_Position=u_projTrans*a_position; }\\n\";",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/main/java/com/deadlinezero/game/visual/PostFxShader.java",
+          "line": 25,
+          "preview": "\"void main(){\\n\" +",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/config/AccessibilityReleaseContractTest.java",
+          "line": 18,
+          "preview": "\"core/src/main/java/com/deadlinezero/game/config/AccessibilitySettings.java\"), StandardCharsets.UTF_8);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/config/AccessibilityReleaseContractTest.java",
+          "line": 20,
+          "preview": "\"core/src/main/java/com/deadlinezero/game/screen/SettingsScreen.java\"), StandardCharsets.UTF_8);",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/config/AccessibilityReleaseContractTest.java",
+          "line": 66,
+          "preview": "&& Files.isDirectory(candidate.resolve(\"core/src/main/java\"))) {",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/config/LocalizationCatalogGuardTest.java",
+          "line": 122,
+          "preview": "Path screens = root.resolve(\"core/src/main/java/com/deadlinezero/game/screen\");",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/config/LocalizationCatalogGuardTest.java",
+          "line": 126,
+          "preview": "result.add(root.resolve(\"core/src/main/java/com/deadlinezero/game/visual/CombatHudRenderer.java\"));",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/config/LocalizationCatalogGuardTest.java",
+          "line": 127,
+          "preview": "result.add(root.resolve(\"core/src/main/java/com/deadlinezero/game/meta/RunShareText.java\"));",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/config/LocalizationCatalogGuardTest.java",
+          "line": 162,
+          "preview": "&& Files.isDirectory(candidate.resolve(\"core/src/main/java\"))) return candidate;",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/config/LocalizationReleaseContractTest.java",
+          "line": 18,
+          "preview": "\"core/src/main/java/com/deadlinezero/game/config/Localization.java\")));",
+          "definition_candidate": false
+        },
+        {
+          "file": "core/src/test/java/com/deadlinezero/game/meta/BalanceCurveRegressionTest.java",
+          "line": 74,
+          "preview": "public static void main(String[] args) {",
+          "definition_candidate": false
+        },
+        {
+          "file": "desktop/src/main/java/com/deadlinezero/game/desktop/DesktopLauncher.java",
+          "line": 9,
+          "preview": "public static void main(String[] args) {",
+          "definition_candidate": false
+        },
+        {
+          "file": "desktop/src/main/java/com/deadlinezero/game/desktop/DesktopSmokeLauncher.java",
+          "line": 26,
+          "preview": "public static void main(String[] args) {",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/archetype_roster_render_test.gd",
+          "line": 20,
+          "preview": "var main := MAIN_SCENE.instantiate()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/archetype_roster_render_test.gd",
+          "line": 21,
+          "preview": "if main == null:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/archetype_roster_render_test.gd",
+          "line": 26,
+          "preview": "get_root().add_child(main)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/archetype_roster_render_test.gd",
+          "line": 27,
+          "preview": "current_scene = main",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/archetype_roster_render_test.gd",
+          "line": 35,
+          "preview": "if main.player == null or main.camera == null:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/archetype_roster_render_test.gd",
+          "line": 40,
+          "preview": "main.player.set_combat_enabled(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/archetype_roster_render_test.gd",
+          "line": 41,
+          "preview": "main.player.visible = false",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/archetype_roster_render_test.gd",
+          "line": 42,
+          "preview": "if main.hud != null:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/archetype_roster_render_test.gd",
+          "line": 43,
+          "preview": "main.hud.visible = false",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/archetype_roster_render_test.gd",
+          "line": 47,
+          "preview": "enemy.configure(KINDS[index], 1.0, main.player)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/archetype_roster_render_test.gd",
+          "line": 49,
+          "preview": "main.add_child(enemy)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/archetype_roster_render_test.gd",
+          "line": 54,
+          "preview": "main.camera.global_position = Vector3(0.0, 11.8, 11.8)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/archetype_roster_render_test.gd",
+          "line": 55,
+          "preview": "main.camera.fov = 43.0",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/archetype_roster_render_test.gd",
+          "line": 56,
+          "preview": "main.camera.look_at(Vector3(0.0, 0.85, 0.0), Vector3.UP)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_asphalt_pbr_floor_test.gd",
+          "line": 20,
+          "preview": "var main := packed.instantiate()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_asphalt_pbr_floor_test.gd",
+          "line": 21,
+          "preview": "get_root().add_child(main)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_asphalt_pbr_floor_test.gd",
+          "line": 22,
+          "preview": "current_scene = main",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_asphalt_pbr_floor_test.gd",
+          "line": 25,
+          "preview": "var floor := main.get_node_or_null(\"QuarantineFloor\") as MeshInstance3D",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_world_dressing_test.gd",
+          "line": 13,
+          "preview": "var main := scene.instantiate()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_world_dressing_test.gd",
+          "line": 14,
+          "preview": "get_root().add_child(main)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/authored_world_dressing_test.gd",
+          "line": 15,
+          "preview": "current_scene = main",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 7,
+          "preview": "var main := MAIN_SCENE.instantiate()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 8,
+          "preview": "get_root().add_child(main)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 9,
+          "preview": "current_scene = main",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 13,
+          "preview": "if main.player == null or main.hud == null or main.camera == null:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 27,
+          "preview": "main.enemy_spatial_index.rebuild(living_zombies)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 28,
+          "preview": "var reusable_nearby: Array = [main.player]",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 29,
+          "preview": "main.query_enemies_near_into(main.player.global_position, 30.0, reusable_nearby)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 30,
+          "preview": "var allocated_nearby: Array = main.query_enemies_near(main.player.global_position, 30.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 31,
+          "preview": "if reusable_nearby.is_empty() or reusable_nearby.size() != allocated_nearby.size() or reusable_nearby.has(main.player):",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 50,
+          "preview": "main.query_enemies_near_into(Vector3(999.0, 0.0, 999.0), 1.0, reusable_nearby)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 56,
+          "preview": "var camera_look: Vector3 = main._camera_motion_look_ahead(Vector3(8.0, 0.0, 0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 57,
+          "preview": "if camera_look.length() <= 0.2 or camera_look.length() > main.CAMERA_LOOK_AHEAD_MAX + 0.001:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 70,
+          "preview": "var frame_smooth: Vector3 = main._camera_smooth_vector(focus_start, focus_target, 1.0 / 60.0, main.CAMERA_FOCUS_RESPONSE)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 71,
+          "preview": "var half_smooth: Vector3 = main._camera_smooth_vector(focus_start, focus_target, 1.0 / 120.0, main.CAMERA_FOCUS_RESPONSE)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 72,
+          "preview": "var double_half: Vector3 = main._camera_smooth_vector(half_smooth, focus_target, 1.0 / 120.0, main.CAMERA_FOCUS_RESPONSE)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 81,
+          "preview": "if main._camera_smooth_vector(focus_start, focus_target, 0.0, main.CAMERA_FOCUS_RESPONSE) != focus_start:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 85,
+          "preview": "var travel_focus: Vector3 = main._camera_smooth_vector(Vector3.ZERO, camera_look, 1.0 / 60.0, main.CAMERA_LOOK_AHEAD_RESPONSE)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 91,
+          "preview": "var perf_snapshot: Dictionary = main._performance_snapshot()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 110,
+          "preview": "main.debug_frame_samples_us.clear()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 111,
+          "preview": "main.debug_frame_write_index = 0",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 113,
+          "preview": "main._record_debug_frame_interval_us(16667)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 115,
+          "preview": "main._record_debug_frame_interval_us(46000)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 116,
+          "preview": "main._record_debug_frame_interval_us(750000)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 117,
+          "preview": "var hitched_snapshot: Dictionary = main._performance_snapshot()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 118,
+          "preview": "if int(hitched_snapshot[\"frame_samples\"]) != main.DEBUG_FRAME_SAMPLE_CAP:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 131,
+          "preview": "for _frame in range(main.DEBUG_FRAME_SAMPLE_CAP):",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 132,
+          "preview": "main._record_debug_frame_interval_us(16667)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 133,
+          "preview": "var settled_snapshot: Dictionary = main._performance_snapshot()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 134,
+          "preview": "if int(settled_snapshot[\"frame_samples\"]) != main.DEBUG_FRAME_SAMPLE_CAP:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 144,
+          "preview": "main.player.velocity = main.player.global_transform.basis * Vector3(main.player.move_speed, 0.0, 0.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 145,
+          "preview": "var strafe_lean: Vector2 = main.player._movement_lean_target()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 146,
+          "preview": "if strafe_lean.y >= -0.01 or absf(strafe_lean.y) > deg_to_rad(main.player.MOVE_LEAN_ROLL_DEGREES + 0.1):",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 150,
+          "preview": "main.player.velocity = main.player.global_transform.basis * Vector3(0.0, 0.0, -main.player.move_speed)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 151,
+          "preview": "var forward_lean: Vector2 = main.player._movement_lean_target()",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 152,
+          "preview": "if forward_lean.x <= 0.005 or absf(forward_lean.x) > deg_to_rad(main.player.MOVE_LEAN_PITCH_DEGREES + 0.1):",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 157,
+          "preview": "main.player.velocity = Vector3.ZERO",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 158,
+          "preview": "var acceleration_step: Vector3 = main.player._smoothed_movement_velocity(Vector2.RIGHT, 1.0 / 60.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 159,
+          "preview": "if acceleration_step.x <= 0.0 or acceleration_step.x >= main.player.move_speed:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 163,
+          "preview": "main.player.velocity = Vector3(main.player.move_speed, 0.0, 0.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 164,
+          "preview": "var braking_step: Vector3 = main.player._smoothed_movement_velocity(Vector2.ZERO, 1.0 / 60.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 165,
+          "preview": "if braking_step.x <= 0.0 or braking_step.x >= main.player.move_speed:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 169,
+          "preview": "main.player.velocity = Vector3(main.player.move_speed, 0.0, 0.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 170,
+          "preview": "var turn_step: Vector3 = main.player._smoothed_movement_velocity(Vector2.LEFT, 1.0 / 60.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 175,
+          "preview": "main.player.velocity = Vector3.ZERO",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 176,
+          "preview": "if main.hud.onboarding_panel == null or not main.hud.onboarding_panel.visible:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 180,
+          "preview": "if main.hud.onboarding_label == null or not main.hud.onboarding_label.text.contains(\"AUTO-FIRE\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 184,
+          "preview": "if main.player.shot_audio_voices.size() != 3:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 188,
+          "preview": "for voice in main.player.shot_audio_voices:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 193,
+          "preview": "if main.impact_audio_voices.size() != 4:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 197,
+          "preview": "for voice in main.impact_audio_voices:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 202,
+          "preview": "if main.ui_audio_voices.size() != 2:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 206,
+          "preview": "for voice in main.ui_audio_voices:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 211,
+          "preview": "if main.music_audio == null or main.music_audio.stream == null:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 215,
+          "preview": "if main.music_audio.stream.get_length() < 11.5 or not main.music_audio.playing:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 219,
+          "preview": "if main.music_pressure_audio == null or main.music_pressure_audio.stream == null:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 223,
+          "preview": "if main.music_pressure_audio.stream.get_length() < 11.5 or not main.music_pressure_audio.playing:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 227,
+          "preview": "main.director_profile[\"phase\"] = \"EXTINCTION\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 228,
+          "preview": "main._update_music_pressure(1.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 229,
+          "preview": "if main.music_pressure_audio.volume_db <= main.MUSIC_PRESSURE_BREACH_DB:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 233,
+          "preview": "if main.boss_audio == null or main.boss_audio.stream == null or main.boss_audio.stream.get_length() < 2.0:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 242,
+          "preview": "main.camera_kick = 0.0",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 243,
+          "preview": "main.player.invulnerability = 0.0",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 244,
+          "preview": "var health_before_camera_feedback: float = main.player.health",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 245,
+          "preview": "main.player.take_damage(5.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 246,
+          "preview": "if not is_equal_approx(main.player.health, health_before_camera_feedback - 5.0):",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 250,
+          "preview": "if main.camera_kick <= 0.0 or main.camera_kick > 0.115:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 255,
+          "preview": "main._on_camera_shake_changed(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 256,
+          "preview": "main.camera_kick = 0.0",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 257,
+          "preview": "main.player.invulnerability = 0.0",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 258,
+          "preview": "var no_shake_health: float = main.player.health",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 259,
+          "preview": "main.player.take_damage(5.0)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 260,
+          "preview": "if not is_equal_approx(main.player.health, no_shake_health - 5.0):",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 264,
+          "preview": "if main.camera_kick > 0.0001:",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 268,
+          "preview": "main._on_camera_shake_changed(true)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 271,
+          "preview": "main.hit_freeze_left = 0.020",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 272,
+          "preview": "main._process(0.020 * 0.12)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 273,
+          "preview": "if main.hit_freeze_left > 0.0001 or not is_equal_approx(Engine.time_scale, 1.0):",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 278,
+          "preview": "main._on_hit_stop_changed(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 279,
+          "preview": "main._on_camera_shake_changed(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 280,
+          "preview": "main._on_haptics_changed(false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 281,
+          "preview": "main.hit_freeze_left = 0.0",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 282,
+          "preview": "main.camera_kick = 0.0",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 283,
+          "preview": "main._on_enemy_impact(Vector3.ZERO, true, true, false)",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/tests/first_playable_run_path_test.gd",
+          "line": 284,
+          "preview": "if main.hit_freeze_left > 0.0001:",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 120
+    }
+  }
 }
