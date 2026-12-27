@@ -112,6 +112,7 @@ namespace DeadlineZero.Gameplay
                 if (healed > 0)
                 {
                     Active = false;
+                    DzFx.Collect(transform.position + new Vector3(0f, 0.35f, 0f), new Color(0.35f, 1f, 0.55f), 0.9f);
                     Action<MedKitDrop, int> handler = Collected;
                     if (handler != null)
                     {

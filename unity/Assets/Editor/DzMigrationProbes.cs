@@ -19,7 +19,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 16;
+        public const int ProbeCount = 17;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -939,6 +939,54 @@ namespace DeadlineZero.EditorTools
             }
         }
 
+        public static void VisualV6Probe()
+        {
+            try
+            {
+                Material aura = DzAssetLibrary.AuraMaterial(new Color(1f, 0.78f, 0.26f, 0.55f));
+                if (aura == null || !aura.HasProperty("_Wobble"))
+                {
+                    Fail("visual_v6 aura_wobble");
+                    return;
+                }
+                DzFx.ResetForProbe();
+                DzFx.Collect(new Vector3(0f, 0.5f, 0f), new Color(0.55f, 0.92f, 1f), 1f);
+                int collected = DzFx.ActiveCount;
+                DzFx.ResetForProbe();
+                if (collected <= 0)
+                {
+                    Fail("visual_v6 collect_fx=" + collected);
+                    return;
+                }
+                GameObject enemy = null;
+                try
+                {
+                    enemy = DzAssetLibrary.Enemy(EnemyCatalog.Runner, 442211, "");
+                    if (enemy == null)
+                    {
+                        Fail("visual_v6 enemy_missing");
+                        return;
+                    }
+                    DzEnemyAnimator animator = DzAssetLibrary.AnimationPlayer(enemy, EnemyCatalog.Runner);
+                    if (animator == null || !animator.HasClip(DzEnemyAnimator.Punch) || !animator.Play(DzEnemyAnimator.Punch, 0.08f))
+                    {
+                        Fail("visual_v6 punch_clip");
+                        return;
+                    }
+                    animator.SampleAt(0.15f);
+                    Pass("visual_v6 aura_wobble=1 collect_fx=" + collected + " punch=1");
+                }
+                finally
+                {
+                    if (enemy != null) UnityEngine.Object.DestroyImmediate(enemy);
+                }
+            }
+            catch (Exception ex)
+            {
+                Fail("visual_v6_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+        }
+
         private static int CountArmorBones(GameObject root)
         {
             int count = 0;
@@ -972,6 +1020,7 @@ namespace DeadlineZero.EditorTools
             ArtV3Probe();
             VisualV4Probe();
             VisualV5Probe();
+            VisualV6Probe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }

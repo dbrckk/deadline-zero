@@ -181,6 +181,7 @@ namespace DeadlineZero.Gameplay
                 return;
             }
             Active = false;
+            DzFx.Collect(transform.position, new Color(0.55f, 0.92f, 1f), 0.55f);
             Action<XpOrb, int> handler = Collected;
             if (handler != null)
             {

@@ -83,6 +83,7 @@ namespace DeadlineZero.Gameplay
             if (Vector3.Distance(Target.transform.position, transform.position) <= COLLECT_RADIUS)
             {
                 Active = false;
+                DzFx.Collect(transform.position + new Vector3(0f, 0.45f, 0f), new Color(1f, 0.72f, 0.30f), 1.1f);
                 Action<FieldCache> handler = Collected;
                 if (handler != null)
                 {

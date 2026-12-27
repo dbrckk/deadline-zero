@@ -96,6 +96,31 @@ namespace DeadlineZero.Visuals
             }
         }
 
+        public static void Collect(Vector3 position, Color color, float scale = 1f)
+        {
+            EnsureRunner();
+            if (_runner == null)
+            {
+                return;
+            }
+            bool reduced = DzPerformance.EffectsReduced();
+            float s = Mathf.Max(0.2f, scale);
+            _runner.Spawn("fx_ring", position + new Vector3(0f, 0.04f, 0f), Vector3.zero, color,
+                0.25f * s, 0.95f * s, 0.28f, true, 1f, 0f, 0f, 0f, 0f);
+            _runner.Spawn("fx_flare", position, Vector3.zero, color,
+                0.25f * s, 0.58f * s, 0.12f, false, 1f, 0f, 0f, 0f, 0f);
+            int sparks = reduced ? 2 : 5;
+            for (int i = 0; i < sparks; i++)
+            {
+                Vector3 dir = Random.onUnitSphere;
+                dir.y = Mathf.Abs(dir.y) * 0.9f + 0.25f;
+                Vector3 velocity = dir.normalized * Random.Range(1.2f, 2.6f) * s;
+                _runner.Spawn("fx_spark", position, velocity, color,
+                    Random.Range(0.07f, 0.11f) * s, 0.02f * s, Random.Range(0.22f, 0.34f),
+                    false, 1f, 1.2f, 2.0f, 0f, 0f);
+            }
+        }
+
         public static void ResetForProbe()
         {
             if (_runner != null)

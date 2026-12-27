@@ -11,6 +11,7 @@ Shader "DeadlineZero/DZEnergyAura"
         _ScrollSpeed("Scroll Speed", Float) = 0.8
         _FresnelPower("Fresnel Power", Range(0.5, 6.0)) = 2.4
         _PulseSpeed("Pulse Speed", Float) = 2.0
+        _Wobble("Wobble", Float) = 0.012
     }
 
     SubShader
@@ -48,6 +49,7 @@ Shader "DeadlineZero/DZEnergyAura"
                 float _ScrollSpeed;
                 float _FresnelPower;
                 float _PulseSpeed;
+                float _Wobble;
             CBUFFER_END
 
             struct Attributes
@@ -71,7 +73,9 @@ Shader "DeadlineZero/DZEnergyAura"
                 Varyings output = (Varyings)0;
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_TRANSFER_INSTANCE_ID(input, output);
-                VertexPositionInputs positionInputs = GetVertexPositionInputs(input.positionOS.xyz);
+                float3 wobbled = input.positionOS.xyz + input.normalOS *
+                    (sin(_Time.y * 3.1 + input.positionOS.x * 5.0 + input.positionOS.z * 4.0) * _Wobble);
+                VertexPositionInputs positionInputs = GetVertexPositionInputs(wobbled);
                 output.positionCS = positionInputs.positionCS;
                 output.positionWS = positionInputs.positionWS;
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);

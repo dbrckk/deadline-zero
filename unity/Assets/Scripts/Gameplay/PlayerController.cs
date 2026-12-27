@@ -77,6 +77,7 @@ namespace DeadlineZero.Gameplay
         private Transform _weaponHolder;
         private string _weaponHolderProfile = "";
         private GameObject _overdriveAura;
+        private Light _heroFillLight;
         private Material _bodyMaterial;
         private DzEnemyAnimator _animator;
         private string _builtHeroId = "";
@@ -1285,6 +1286,20 @@ namespace DeadlineZero.Gameplay
                 "OverdriveAura", transform, DzGameplayVisuals.Sphere,
                 new Vector3(0f, 0.45f, 0f), new Vector3(1.7f, 0.28f, 1.7f), auraMaterial);
             _overdriveAura.SetActive(false);
+
+            if (!DzPerformance.EffectsReduced() && _heroFillLight == null)
+            {
+                GameObject fillGo = new GameObject("HeroFillLight");
+                fillGo.transform.SetParent(transform, false);
+                fillGo.transform.localPosition = new Vector3(0f, 1.45f, -0.35f);
+                Light fill = fillGo.AddComponent<Light>();
+                fill.type = LightType.Point;
+                fill.range = 4.4f;
+                fill.intensity = 1.15f;
+                fill.color = new Color(0.78f, 0.88f, 1.0f);
+                fill.shadows = LightShadows.None;
+                _heroFillLight = fill;
+            }
         }
 
         private void RefreshWeaponVisual()

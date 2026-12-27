@@ -631,6 +631,10 @@ namespace DeadlineZero.Gameplay
             if (AttackWindup > 0f)
             {
                 _velocity = Vector3.zero;
+                if (Kind != EnemyCatalog.Charger && _animator != null && _animator.HasClip(DzEnemyAnimator.Punch))
+                {
+                    PlayAuthored(DzEnemyAnimator.Punch);
+                }
                 AttackWindup = Mathf.Max(0f, AttackWindup - delta);
                 if (AttackWindup <= 0f)
                 {

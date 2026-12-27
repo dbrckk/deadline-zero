@@ -101,6 +101,12 @@ def decorate_hero(hero, objects, main, rubber, glow):
         for zz in (1.070, 1.220):
             fore.append(bolt(f"BracerBolt_{tag}_{zz}", (sx * 0.440, -0.070, zz),
                              rot=(0.0, math.radians(sx * 90), 0.0)))
+        fore.append(hs.box(f"GauntletShell_{tag}", (0.130, 0.180, 0.110), (sx * 0.545, -0.312, 1.010),
+                           mat=main, bevel=0.014, rot=(-0.55, 0.0, math.radians(sx * 6))))
+        fore.append(hs.box(f"GauntletKnuckle_{tag}", (0.112, 0.052, 0.046), (sx * 0.552, -0.398, 0.975),
+                           mat=rubber, bevel=0.005, rot=(-0.55, 0.0, math.radians(sx * 6))))
+        fore.append(hs.box(f"GauntletGlow_{tag}", (0.016, 0.082, 0.026), (sx * 0.610, -0.332, 1.012),
+                           mat=glow, bevel=0.003, rot=(-0.55, 0.0, math.radians(sx * 6))))
         add_to_bone(objects, bone_fore, fore)
 
         bone_thigh = "UpperLeg.L" if sx > 0 else "UpperLeg.R"

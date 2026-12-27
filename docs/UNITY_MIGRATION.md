@@ -305,6 +305,29 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
     https://github.com/dbrckk/deadline-zero/releases/tag/android-test-42).
   - Reste : revue visuelle sur téléphone (lisibilité des sprites additifs, coût du pool, teinte
     Trilight par secteur), workflow `blender-art-v3.yml`, CI Unity (401).
+- **Passe finition v6 (2026-12-27, `android-test-43`)** :
+  - 3D : `tools/blender/build_v2_armor.py` ajoute des gantelets blindés aux deux avant-bras
+    (`GauntletShell`/`GauntletKnuckle`/`GauntletGlow`, joints au nœud `V2BracerL/R`, orientés
+    sur l'axe main mesuré du corps `dz_*_v2.glb`) → armure 5 520 → 5 784 tris (budget 6 200).
+  - Shader : `DZEnergyAura` gagne `_Wobble` (ondulation sinusoïdale le long des normales en
+    espace objet) pour l'aura d'overdrive.
+  - VFX : `DzFx.Collect` (anneau + flare + 5 étincelles ascendantes, 2 si `EffectsReduced`)
+    branché sur la collecte des orbes XP (cyan, 0,55×), medkits (vert, 0,9×) et caches (ambre,
+    1,1×).
+  - Animation : pendant `AttackWindup`, Brute/Boss/Harrier/Elite/Regenerator jouent le clip
+    `Punch` (crossfade 0,12 s), le chargeur restant sur `Run_Attack` ; retour à `IdleAttack`/`Walk`
+    à la résolution.
+  - Lumière : `PlayerController.BuildVisual` ajoute `HeroFillLight` (PointLight 4,4 m, 1,15,
+    blanc-bleu, sans ombre, omis si `EffectsReduced`) pour détacher le héros du sol.
+  - Validation : `ART_V3_GATE_OK assets=38 heroes=4 textures=19` (armures 5 784 tris) ;
+    `UNITY_ASSET_CONVERSION_OK fbx=84 textures=56 audio=0` ; `DZ_PROBES_ALL_OK count=17`
+    (`visual_v6 aura_wobble=1 collect_fx=7 punch=1`), smoke `DZ_PLAY_SMOKE frames=9575
+    labels=56 labels_with_text=49 labels_with_font=56 enemies=8 animators=9 exceptions=0`,
+    build test `probes=17` → pré-release `android-test-43` (APK 71 211 287 o, sha256
+    `566dee4a35df25c4d7e512a21a26fda7aa47025af318d3d1babcb32a1948bbb9`,
+    https://github.com/dbrckk/deadline-zero/releases/tag/android-test-43).
+  - Reste : revue visuelle sur téléphone (gantelets, fill light, timings Punch), workflow
+    `blender-art-v3.yml`, CI Unity (401).
 
 ## Overtime + self-hosted status
 
