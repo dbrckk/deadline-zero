@@ -1,13 +1,17 @@
 # Change impact
 
-Base: 50cb7d231a9be9e4f294b1df268be2709a353ea4
-Head: b410ee31a16dc2869a9f055c4aa9b8f15e002333
+Base: f513dbb25b5fb4af1a5ad25ad13c72a5006a2613
+Head: 2b6a071f5d95632c10ddd1dbd51e71c005199d03
 
 ## Changed files
-- M unity/Assets/Editor/DzMigrationProbes.cs
+- M README.md
+- M docs/AAA_ART_TARGET.md
+- M docs/ANDROID_QA_UNITY.md
+- M docs/UNITY_MIGRATION.md
 
 ## Affected areas
-- unity
+- (root)
+- docs
 
 ## Related test candidates
 - No direct filename-based test match detected.

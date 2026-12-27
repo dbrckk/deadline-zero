@@ -63,16 +63,20 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T00:36:59Z
+Generated: 2026-12-27T00:38:33Z
 
 ### Git
 - Branch: `main`
-- Head: `b410ee31a16d`
-- Commit date: 2026-12-27T01:36:28+01:00
-- Commit: test(unity): add ArtV3Probe for hero clips and v3 models
+- Head: `2b6a071f5d95`
+- Commit date: 2026-12-27T01:38:10+01:00
+- Commit: docs(art): record Blender v3 art pass, audit gate and android-test-40
 - Tracked files: 1735
 
 ### Recently changed files
+- `README.md`
+- `docs/AAA_ART_TARGET.md`
+- `docs/ANDROID_QA_UNITY.md`
+- `docs/UNITY_MIGRATION.md`
 - `unity/Assets/Editor/DzMigrationProbes.cs`
 - `tools/blender/render_art_review.py`
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_anvil_v2.fbx`
@@ -89,10 +93,6 @@ Generated: 2026-12-27T00:36:59Z
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_rook_lod2.fbx`
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_vesper.fbx`
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_vesper_lod1.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_vesper_lod2.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_wraith.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_wraith_lod1.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_wraith_lod2.fbx`
 
 ### Project signals
 - `build.gradle`
