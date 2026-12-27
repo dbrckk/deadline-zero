@@ -1,0 +1,54 @@
+name: Blender Art v3
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tools/blender/**'
+      - 'tools/assets/audit_art_v3.py'
+      - 'art_sources/characters_v2/**'
+      - 'godot/assets/third_party/quaternius/zombie_apocalypse/**'
+      - '.github/workflows/blender-art-v3.yml'
+
+concurrency:
+  group: blender-art-v3-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  art-v3:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install GL/EGL libs for headless Eevee
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgl1 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0
+      - name: Download pinned Blender 4.5.18 LTS
+        run: |
+          set -euo pipefail
+          cd /tmp
+          curl -fsSL --retry 4 https://download.blender.org/release/Blender4.5/blender-4.5.18-linux-x64.tar.xz -o blender.tar.xz
+          curl -fsSL --retry 4 https://download.blender.org/release/Blender4.5/blender-4.5.18.sha256 -o blender.sha256
+          grep 'blender-4.5.18-linux-x64.tar.xz' blender.sha256 | sed 's#blender-4.5.18-linux-x64.tar.xz#blender.tar.xz#' | sha256sum -c -
+          tar -xf blender.tar.xz
+          test -x /tmp/blender-4.5.18-linux-x64/blender
+      - name: Build v3 art + animations + audit
+        run: BLENDER_BIN=/tmp/blender-4.5.18-linux-x64/blender bash tools/blender/build_art_v3.sh
+      - name: Render review sheets (Eevee)
+        run: /tmp/blender-4.5.18-linux-x64/blender -b --factory-startup --python-exit-code 1 -P tools/blender/render_art_review.py -- --out build/art-review --only dz_
+      - name: Upload v3 review artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: deadline-zero-art-v3-${{ github.sha }}
+          path: |
+            build/art-audit/v3.json
+            build/art-review
+          if-no-files-found: warn
+          retention-days: 14
