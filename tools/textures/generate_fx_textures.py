@@ -97,6 +97,34 @@ def make_streak():
     return rgb, alpha
 
 
+def make_puff():
+    u, v = grid()
+    r = np.sqrt(u * u + v * v)
+    # Deterministic fbm-like clumpiness from a fixed seed so smoke reads as wispy, not a disc.
+    rng = np.random.default_rng(20261227)
+    coarse = rng.standard_normal((8, 8)).astype(np.float32)
+    clump = np.zeros((SIZE, SIZE), dtype=np.float32)
+    fy = np.linspace(0.0, 7.999, SIZE)
+    fx = np.linspace(0.0, 7.999, SIZE)
+    y0 = fy.astype(int)
+    x0 = fx.astype(int)
+    ty = (fy - y0)[:, None]
+    tx = (fx - x0)[None, :]
+    ty = ty * ty * (3.0 - 2.0 * ty)
+    tx = tx * tx * (3.0 - 2.0 * tx)
+    c00 = coarse[np.ix_(y0, x0)]
+    c10 = coarse[np.ix_((y0 + 1) % 8, x0)]
+    c01 = coarse[np.ix_(y0, (x0 + 1) % 8)]
+    c11 = coarse[np.ix_((y0 + 1) % 8, (x0 + 1) % 8)]
+    clump = (c00 * (1 - tx) + c01 * tx) * (1 - ty) + (c10 * (1 - tx) + c11 * tx) * ty
+    clump = np.clip(0.5 + clump * 0.35, 0.0, 1.0)
+    body = np.clip(1.0 - r * 1.08, 0.0, 1.0) ** 1.6
+    alpha = np.clip(body * (0.35 + 0.75 * clump), 0.0, 1.0) * np.clip((1.0 - r) * 6.0, 0.0, 1.0)
+    shade = 0.55 + 0.32 * clump
+    rgb = np.stack([shade, shade * 0.98, shade * 0.95], axis=-1)
+    return rgb, alpha
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     builders = {
@@ -104,6 +132,7 @@ def main() -> int:
         "fx_ring": make_ring,
         "fx_flare": make_flare,
         "fx_streak": make_streak,
+        "fx_puff": make_puff,
     }
     count = 0
     for name, builder in builders.items():

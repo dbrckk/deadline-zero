@@ -1432,6 +1432,36 @@ namespace DeadlineZero.Visuals
             return mat;
         }
 
+        /// <summary>Alpha-blended smoke/dust billboard material (DeadlineZero/DZFxSmoke).</summary>
+        public static Material SmokeMaterial(string textureName)
+        {
+            if (string.IsNullOrEmpty(textureName))
+            {
+                return UnlitTransparent();
+            }
+            string key = "smoke|" + textureName;
+            Material cached;
+            if (FxMaterialCache.TryGetValue(key, out cached) && cached != null)
+            {
+                return cached;
+            }
+            Shader shader = GetShader("DeadlineZero/DZFxSmoke");
+            Material mat;
+            if (shader != null)
+            {
+                mat = new Material(shader);
+                mat.SetTexture("_MainTex", LoadTexture(GeneratedTextureRoot + textureName + ".png"));
+                mat.SetColor("_Color", Color.white);
+            }
+            else
+            {
+                mat = UnlitTransparent();
+            }
+            mat.name = "DZ_Smoke_" + textureName;
+            FxMaterialCache[key] = mat;
+            return mat;
+        }
+
         // ------------------------------------------------------------------
         // Production kit materials
         // ------------------------------------------------------------------

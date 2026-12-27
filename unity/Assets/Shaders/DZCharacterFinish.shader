@@ -20,6 +20,8 @@ Shader "DeadlineZero/DZCharacterFinish"
         _FabricAnisotropy("Fabric Anisotropy", Range(0.0, 1.0)) = 0.0
         _Triplanar("Triplanar", Range(0.0, 1.0)) = 0.0
         _TriScale("Triplanar Scale", Float) = 3.0
+        _Grunge("Grunge", Range(0.0, 1.0)) = 0.35
+        _GrungeScale("Grunge Scale", Float) = 18.0
     }
 
     SubShader
@@ -71,6 +73,8 @@ Shader "DeadlineZero/DZCharacterFinish"
                 float _FabricAnisotropy;
                 float _Triplanar;
                 float _TriScale;
+                float _Grunge;
+                float _GrungeScale;
             CBUFFER_END
 
             struct Attributes
@@ -113,6 +117,35 @@ Shader "DeadlineZero/DZCharacterFinish"
                 return output;
             }
 
+            float DzHash31(float3 p)
+            {
+                p = frac(p * 0.1031);
+                p += dot(p, p.yzx + 33.33);
+                return frac((p.x + p.y) * p.z);
+            }
+
+            float DzNoise3(float3 x)
+            {
+                float3 i = floor(x);
+                float3 f = frac(x);
+                f = f * f * (3.0 - 2.0 * f);
+                float n000 = DzHash31(i + float3(0.0, 0.0, 0.0));
+                float n100 = DzHash31(i + float3(1.0, 0.0, 0.0));
+                float n010 = DzHash31(i + float3(0.0, 1.0, 0.0));
+                float n110 = DzHash31(i + float3(1.0, 1.0, 0.0));
+                float n001 = DzHash31(i + float3(0.0, 0.0, 1.0));
+                float n101 = DzHash31(i + float3(1.0, 0.0, 1.0));
+                float n011 = DzHash31(i + float3(0.0, 1.0, 1.0));
+                float n111 = DzHash31(i + float3(1.0, 1.0, 1.0));
+                float nx00 = lerp(n000, n100, f.x);
+                float nx10 = lerp(n010, n110, f.x);
+                float nx01 = lerp(n001, n101, f.x);
+                float nx11 = lerp(n011, n111, f.x);
+                float nxy0 = lerp(nx00, nx10, f.y);
+                float nxy1 = lerp(nx01, nx11, f.y);
+                return lerp(nxy0, nxy1, f.z);
+            }
+
             half4 Frag(Varyings input) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(input);
@@ -148,6 +181,13 @@ Shader "DeadlineZero/DZCharacterFinish"
                 float rough = clamp(orm.g - _Wetness * 0.22, 0.06, 1.0);
                 float final_rough = clamp(rough - _FabricAnisotropy * 0.08, 0.06, 1.0);
                 float metallic = clamp(orm.b, 0.0, 1.0);
+
+                // Procedural macro grunge / wear breakup (object space, no extra textures).
+                float gA = DzNoise3(input.positionOS * _GrungeScale);
+                float gB = DzNoise3(input.positionOS * _GrungeScale * 2.7 + float3(11.3, 4.7, 2.1));
+                float grunge = saturate(gA * 0.65 + gB * 0.35);
+                albedo_sample.rgb *= lerp(1.0, 0.80 + 0.36 * grunge, _Grunge);
+                final_rough = clamp(final_rough + (grunge - 0.5) * 0.24 * _Grunge, 0.06, 1.0);
 
                 float3 normalWS = normalize(input.normalWS);
                 float3 viewDirWS = GetWorldSpaceNormalizeViewDir(input.positionWS);
@@ -220,6 +260,8 @@ Shader "DeadlineZero/DZCharacterFinish"
                 float _FabricAnisotropy;
                 float _Triplanar;
                 float _TriScale;
+                float _Grunge;
+                float _GrungeScale;
             CBUFFER_END
 
             struct ShadowAttributes

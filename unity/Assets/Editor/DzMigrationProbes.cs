@@ -19,7 +19,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 18;
+        public const int ProbeCount = 19;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -1010,6 +1010,65 @@ namespace DeadlineZero.EditorTools
             }
         }
 
+        public static void VisualV8Probe()
+        {
+            try
+            {
+                Material armor = DzAssetLibrary.ProductionMaterial("armor_main");
+                if (armor == null || !armor.HasProperty("_Grunge"))
+                {
+                    Fail("visual_v8 grunge_missing");
+                    return;
+                }
+                Material smoke = DzAssetLibrary.SmokeMaterial("fx_puff");
+                if (smoke == null || smoke.GetTexture("_MainTex") == null || !smoke.shader.name.Contains("DZFxSmoke"))
+                {
+                    Fail("visual_v8 smoke_material");
+                    return;
+                }
+                DzFx.ResetForProbe();
+                DzFx.Puff(new Vector3(0f, 0.5f, 0f), new Color(0.6f, 0.6f, 0.6f, 0.5f), 1f);
+                int puff = DzFx.ActiveCount;
+                DzFx.ResetForProbe();
+                if (puff <= 0)
+                {
+                    Fail("visual_v8 puff=" + puff);
+                    return;
+                }
+                GameObject enemy = null;
+                try
+                {
+                    enemy = DzAssetLibrary.Enemy(EnemyCatalog.Runner, 119977, "");
+                    if (enemy == null)
+                    {
+                        Fail("visual_v8 enemy_missing");
+                        return;
+                    }
+                    DzEnemyAnimator animator = DzAssetLibrary.AnimationPlayer(enemy, EnemyCatalog.Runner);
+                    if (animator == null)
+                    {
+                        Fail("visual_v8 animator_missing");
+                        return;
+                    }
+                    animator.SecondaryMotion = true;
+                    if (!animator.SecondaryMotion)
+                    {
+                        Fail("visual_v8 secondary_motion");
+                        return;
+                    }
+                    Pass("visual_v8 grunge=1 smoke=1 puff=" + puff + " secondary=1");
+                }
+                finally
+                {
+                    if (enemy != null) UnityEngine.Object.DestroyImmediate(enemy);
+                }
+            }
+            catch (Exception ex)
+            {
+                Fail("visual_v8_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+        }
+
         private static int CountArmorBones(GameObject root)
         {
             int count = 0;
@@ -1045,6 +1104,7 @@ namespace DeadlineZero.EditorTools
             VisualV5Probe();
             VisualV6Probe();
             VisualV7Probe();
+            VisualV8Probe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }

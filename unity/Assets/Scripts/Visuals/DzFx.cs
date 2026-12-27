@@ -32,6 +32,9 @@ namespace DeadlineZero.Visuals
             float s = Mathf.Max(0.2f, scale);
             _runner.Spawn("fx_flare", position + forward * 0.06f, Vector3.zero, color,
                 0.40f * s, 0.62f * s, 0.07f, false, 1f, 0f, 0f, 0f, 0f);
+            _runner.Spawn("fx_puff", position + forward * 0.12f, forward * 0.7f + new Vector3(0f, 0.35f, 0f),
+                new Color(0.62f, 0.62f, 0.64f, 0.42f), 0.10f * s, 0.34f * s, 0.26f, false, 1f, -0.4f, 1.8f, 0f,
+                Random.Range(0f, 360f));
             if (DzPerformance.EffectsReduced())
             {
                 return;
@@ -60,6 +63,17 @@ namespace DeadlineZero.Visuals
                 (kill ? 0.55f : 0.34f) * s, (kill ? 2.1f : 1.15f) * s, kill ? 0.36f : 0.24f,
                 true, 1f, 0f, 0f, 0f, 0f);
             int sparks = (kill ? 8 : 4) / (reduced ? 2 : 1);
+            if (kill)
+            {
+                int puffs = reduced ? 1 : 3;
+                for (int i = 0; i < puffs; i++)
+                {
+                    Vector3 offset = new Vector3(Random.Range(-0.25f, 0.25f), Random.Range(0.15f, 0.55f), Random.Range(-0.25f, 0.25f)) * s;
+                    _runner.Spawn("fx_puff", position + offset, new Vector3(0f, Random.Range(0.25f, 0.55f), 0f),
+                        new Color(0.55f, 0.50f, 0.45f, 0.55f), 0.30f * s, 0.95f * s, Random.Range(0.36f, 0.52f),
+                        false, 1f, -0.4f, 1.5f, 0f, Random.Range(0f, 360f));
+                }
+            }
             for (int i = 0; i < sparks; i++)
             {
                 Vector3 dir = Random.onUnitSphere;
@@ -93,6 +107,15 @@ namespace DeadlineZero.Visuals
                 Vector3 velocity = dir * Random.Range(1.8f, 3.2f) + new Vector3(0f, 0.35f, 0f);
                 _runner.Spawn("fx_streak", position + new Vector3(0f, 0.18f, 0f), velocity, color,
                     0.55f * s, 0.20f * s, 0.20f, false, 4.2f, 0f, 2.0f, 0f, 2.4f);
+            }
+            for (int i = 0; i < 3; i++)
+            {
+                float angle = (i / 3f) * Mathf.PI * 2f + 0.4f;
+                Vector3 dir = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
+                _runner.Spawn("fx_puff", position + dir * 0.18f + new Vector3(0f, 0.12f, 0f),
+                    dir * 0.9f + new Vector3(0f, 0.22f, 0f), new Color(0.58f, 0.60f, 0.62f, 0.42f),
+                    0.26f * s, 0.78f * s, Random.Range(0.30f, 0.42f), false, 1f, -0.35f, 1.8f, 0f,
+                    Random.Range(0f, 360f));
             }
         }
 
@@ -157,6 +180,19 @@ namespace DeadlineZero.Visuals
                     Random.Range(0.26f, 0.38f) * s, 0.08f * s, 0.12f, false, 3.2f, 0f, 3.0f, 0f,
                     Random.Range(-40f, 40f));
             }
+        }
+
+        public static void Puff(Vector3 position, Color color, float scale = 1f)
+        {
+            EnsureRunner();
+            if (_runner == null)
+            {
+                return;
+            }
+            float s = Mathf.Max(0.2f, scale);
+            Vector3 drift = new Vector3(Random.Range(-0.15f, 0.15f), Random.Range(0.25f, 0.5f), Random.Range(-0.15f, 0.15f)) * s;
+            _runner.Spawn("fx_puff", position, drift, color, 0.32f * s, 0.95f * s,
+                Random.Range(0.32f, 0.5f), false, 1f, -0.45f, 1.6f, 0f, Random.Range(0f, 360f));
         }
 
         public static void ResetForProbe()
@@ -315,7 +351,9 @@ namespace DeadlineZero.Visuals
                 particle.Angle = angle;
                 particle.Velocity = velocity;
                 particle.Color = color;
-                particle.Renderer.sharedMaterial = DzAssetLibrary.FxMaterial(kind);
+                particle.Renderer.sharedMaterial = kind == "fx_puff"
+                    ? DzAssetLibrary.SmokeMaterial(kind)
+                    : DzAssetLibrary.FxMaterial(kind);
                 particle.T.position = position;
                 particle.Go.SetActive(true);
                 particle.Block.SetColor("_Color", color);

@@ -342,6 +342,26 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
     https://github.com/dbrckk/deadline-zero/releases/tag/android-test-44).
   - Reste : revue visuelle sur téléphone (densité des braises/éclairs, lisibilité du burst de
     phase), workflow `blender-art-v3.yml`, CI Unity (401).
+- **Passe animation & matière v8 (2026-12-27, `android-test-45`)** :
+  - Animation : `DzEnemyAnimator` ajoute `SecondaryMotion` (respiration/bascule additive
+    appliquée en `LateUpdate` sur Torso, Head et avant-bras, ~0,5–1,7°), activée sur le héros ;
+    les ennemis reçoivent une impulsion visuelle de recul `_hitImpulse` au point d'impact
+    (amplitude 0,09–0,20 m, clamp 0,26 m, amortissement 16/s) cumulée au flinch.
+  - Matière : `DZCharacterFinish` gagne `_Grunge`/`_GrungeScale` (bruit valeur 3D espace objet
+    2 octaves : variation d'albedo ±18 % et de rugosité ±0,12) pour casser l'aspect neuf des
+    surfaces.
+  - VFX : nouveau sprite `fx_puff.png` (128 px, bruit déterministe) + shader alpha
+    `DZFxSmoke.shader` + `DzAssetLibrary.SmokeMaterial` ; `DzFx.Puff` (panaches montants) émis
+    à la bouche du canon, au dash (3) et aux morts (3, 1 si `EffectsReduced`).
+  - Validation : `FX_TEXTURES_OK files=5`, `ART_V3_GATE_OK assets=38 heroes=4 textures=20`,
+    `UNITY_ASSET_CONVERSION_OK fbx=84 textures=57 audio=0`, `DZ_PROBES_ALL_OK count=19`
+    (`visual_v8 grunge=1 smoke=1 puff=1 secondary=1`), smoke `DZ_PLAY_SMOKE frames=9292
+    labels=56 labels_with_text=49 labels_with_font=56 enemies=8 animators=9 exceptions=0`,
+    build test `probes=19` → pré-release `android-test-45` (APK 71 253 901 o, sha256
+    `b1079b2da86735c7c414285831b535e52b93e0dfb2c5860933b799782580e019`,
+    https://github.com/dbrckk/deadline-zero/releases/tag/android-test-45).
+  - Reste : revue visuelle sur téléphone (subtilité de la grunge, densité des panaches, amplitude
+    du secondaire), workflow `blender-art-v3.yml`, CI Unity (401).
 
 ## Overtime + self-hosted status
 

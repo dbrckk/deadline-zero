@@ -182,6 +182,7 @@ namespace DeadlineZero.Gameplay
         private float _animHoldLeft;
         private float _hitAnimCooldown;
         private float _statusFxClock;
+        private Vector3 _hitImpulse;
 
         private Transform _enemyArmorRoot;
         private readonly List<Renderer> _enemyArmorPieces = new List<Renderer>();
@@ -260,6 +261,7 @@ namespace DeadlineZero.Gameplay
 
             BuildVisual();
             CacheAuthoredSkinMeshes();
+            _hitImpulse = Vector3.zero;
             if (_authoredVisual != null)
             {
                 _visualRestScale = _authoredVisual.localScale;
@@ -552,12 +554,18 @@ namespace DeadlineZero.Gameplay
             {
                 _animHoldLeft = Mathf.Max(0f, _animHoldLeft - Mathf.Max(delta, 0f));
             }
-            if (_flinch > 0f)
+            if (_flinch > 0f || _hitImpulse.sqrMagnitude > 0.000001f)
             {
                 _flinch = Mathf.Max(0f, _flinch - Mathf.Max(delta, 0f) * 7f);
+                _hitImpulse = Vector3.Lerp(_hitImpulse, Vector3.zero, 1f - Mathf.Exp(-Mathf.Max(delta, 0f) * 16f));
+                if (_hitImpulse.sqrMagnitude < 0.000002f)
+                {
+                    _hitImpulse = Vector3.zero;
+                }
                 if (_authoredVisual != null)
                 {
                     _authoredVisual.localRotation = _flinchBaseRotation * Quaternion.Euler(-5f * _flinch, 0f, 0f);
+                    _authoredVisual.localPosition = _visualRestPosition + _hitImpulse;
                 }
             }
             if (Dead)
@@ -1625,6 +1633,16 @@ namespace DeadlineZero.Gameplay
                 DzFlashLight.Flash(flashAt, new Color(1f, 0.62f, 0.25f), killed ? 2.2f : 1.4f, killed ? 6f : 4.5f, killed ? 0.12f : 0.06f);
                 DzFx.Impact(flashAt, killed ? new Color(1f, 0.62f, 0.30f) : new Color(1f, 0.74f, 0.42f),
                     Kind == EnemyCatalog.Boss ? 1.6f : 1f, killed);
+                if (_authoredVisual != null)
+                {
+                    Vector3 away = hitPosition.y > -1000f ? transform.position - hitPosition : transform.forward;
+                    away.y = 0f;
+                    if (away.sqrMagnitude > 0.0001f)
+                    {
+                        Vector3 localAway = transform.InverseTransformDirection(away.normalized);
+                        _hitImpulse = Vector3.ClampMagnitude(_hitImpulse + localAway * (killed ? 0.20f : 0.09f), 0.26f);
+                    }
+                }
             }
             if (killed)
             {

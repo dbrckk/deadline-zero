@@ -1258,6 +1258,7 @@ namespace DeadlineZero.Gameplay
                     _animator = survivor.AddComponent<DzEnemyAnimator>();
                 }
                 _animator.Bind(survivor, DzAssetLibrary.SurvivorV2Clips(HeroId));
+                _animator.SecondaryMotion = true;
                 _animator.Play("Idle_Gun");
                 DzAssetLibrary.MountHeroGear(survivor, HeroId);
                 RefreshWeaponVisual();

@@ -72,6 +72,8 @@ namespace DeadlineZero.Visuals
 
         public bool IsBlending { get; private set; }
         public float BlendWeight { get; private set; }
+        public bool SecondaryMotion { get; set; }
+        public float SecondaryMotionAmount = 1f;
 
         public bool Available { get; private set; }
         public Transform VisualRoot { get { return _root; } }
@@ -515,6 +517,33 @@ namespace DeadlineZero.Visuals
                 EndBlendState();
             }
             SampleManual(clip, seconds);
+        }
+
+        private void LateUpdate()
+        {
+            if (!SecondaryMotion || _mode != PlaybackMode.ManualSample || SecondaryMotionAmount <= 0f)
+            {
+                return;
+            }
+            float t = Time.time;
+            float a = SecondaryMotionAmount;
+            ApplySecondary(1, new Vector3(0.9f * Mathf.Sin(t * 1.7f), 0.6f * Mathf.Sin(t * 0.9f), 0.5f * Mathf.Sin(t * 1.13f)) * a);
+            ApplySecondary(2, new Vector3(-0.5f * Mathf.Sin(t * 1.7f), 1.7f * Mathf.Sin(t * 0.62f + 0.7f), 0.4f * Mathf.Sin(t * 1.31f)) * a);
+            ApplySecondary(3, new Vector3(0.5f * Mathf.Sin(t * 1.7f + 0.4f), 0f, 0f) * a);
+            ApplySecondary(4, new Vector3(0.5f * Mathf.Sin(t * 1.7f + 0.9f), 0f, 0f) * a);
+        }
+
+        private void ApplySecondary(int boneIndex, Vector3 euler)
+        {
+            if (boneIndex < 0 || boneIndex >= _bones.Length)
+            {
+                return;
+            }
+            Transform bone = _bones[boneIndex];
+            if (bone != null)
+            {
+                bone.localRotation *= Quaternion.Euler(euler);
+            }
         }
 
         // --- Bone attachments -------------------------------------------------------------
