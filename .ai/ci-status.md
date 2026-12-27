@@ -1,14 +1,18 @@
 # CI status
 
-Summary: 0 success / 0 failure / 3 active
+Summary: 1 success / 2 failure / 4 active
 
-- Responsive UI QA: queued / pending (2b6a071f)
-- Verify: queued / pending (2b6a071f)
-- Responsive UI QA: completed / cancelled (b410ee31)
-- Unity Android Build: in_progress / pending (b410ee31)
-- Verify: completed / cancelled (b410ee31)
-- Responsive UI QA: completed / cancelled (8e73c3ab)
-- Verify: completed / cancelled (8e73c3ab)
-- Unity Android Build: completed / cancelled (8e73c3ab)
+- Verify: in_progress / pending (0ea596f0)
+- Responsive UI QA: in_progress / pending (0ea596f0)
+- Shambler Android Acceptance: completed / skipped (7769fe36)
+- Rex Animation Smoke: in_progress / pending (2b6a071f)
+- Shambler Animation Smoke: completed / failure (2b6a071f)
+- Shambler Source Scout: completed / failure (2b6a071f)
+- Quarantine Yard Candidate Pack: completed / success (2b6a071f)
+- Cryo Vault Candidate Pack: in_progress / pending (2b6a071f)
+
+## Latest failed run structure
+- Job: render
+  - Failed step: Download locked CC0 Shambler source
 
 > Generated summary only; inspect GitHub Actions for full logs when needed.

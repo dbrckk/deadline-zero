@@ -63,20 +63,20 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T00:38:33Z
+Generated: 2026-12-27T00:42:12Z
 
 ### Git
 - Branch: `main`
-- Head: `2b6a071f5d95`
-- Commit date: 2026-12-27T01:38:10+01:00
-- Commit: docs(art): record Blender v3 art pass, audit gate and android-test-40
+- Head: `0ea596f03d96`
+- Commit date: 2026-12-27T01:41:48+01:00
+- Commit: docs(art): record android-test-40 APK size and sha256
 - Tracked files: 1735
 
 ### Recently changed files
+- `docs/UNITY_MIGRATION.md`
 - `README.md`
 - `docs/AAA_ART_TARGET.md`
 - `docs/ANDROID_QA_UNITY.md`
-- `docs/UNITY_MIGRATION.md`
 - `unity/Assets/Editor/DzMigrationProbes.cs`
 - `tools/blender/render_art_review.py`
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_anvil_v2.fbx`

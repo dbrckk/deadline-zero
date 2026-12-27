@@ -1,16 +1,12 @@
 # Change impact
 
-Base: f513dbb25b5fb4af1a5ad25ad13c72a5006a2613
-Head: 2b6a071f5d95632c10ddd1dbd51e71c005199d03
+Base: 7769fe36caeb1a54b55b007354236ef96c1ada2e
+Head: 0ea596f03d96b3aedb70cede1fd917fb4eec2039
 
 ## Changed files
-- M README.md
-- M docs/AAA_ART_TARGET.md
-- M docs/ANDROID_QA_UNITY.md
 - M docs/UNITY_MIGRATION.md
 
 ## Affected areas
-- (root)
 - docs
 
 ## Related test candidates
