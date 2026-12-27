@@ -1,13 +1,13 @@
 # Change impact
 
-Base: 7769fe36caeb1a54b55b007354236ef96c1ada2e
-Head: 0ea596f03d96b3aedb70cede1fd917fb4eec2039
+Base: 1b678f1f1937d6e157b4415efa9e2e5c0c614a9a
+Head: 3bebda74885129c8f2c8cfa6053402791c5d6ac4
 
 ## Changed files
-- M docs/UNITY_MIGRATION.md
+- M .gitignore
 
 ## Affected areas
-- docs
+- (root)
 
 ## Related test candidates
 - No direct filename-based test match detected.

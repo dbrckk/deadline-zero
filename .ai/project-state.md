@@ -63,16 +63,17 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T00:42:12Z
+Generated: 2026-12-27T00:49:29Z
 
 ### Git
 - Branch: `main`
-- Head: `0ea596f03d96`
-- Commit date: 2026-12-27T01:41:48+01:00
-- Commit: docs(art): record android-test-40 APK size and sha256
+- Head: `3bebda748851`
+- Commit date: 2026-12-27T01:48:50+01:00
+- Commit: chore(art): ignore Blender .blend1 autosave backups
 - Tracked files: 1735
 
 ### Recently changed files
+- `.gitignore`
 - `docs/UNITY_MIGRATION.md`
 - `README.md`
 - `docs/AAA_ART_TARGET.md`
@@ -92,7 +93,6 @@ Generated: 2026-12-27T00:42:12Z
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_rook_lod1.fbx`
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_rook_lod2.fbx`
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_vesper.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_vesper_lod1.fbx`
 
 ### Project signals
 - `build.gradle`
