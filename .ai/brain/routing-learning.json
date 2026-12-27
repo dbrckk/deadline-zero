@@ -2,27 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "feat(gamefeel): connect Arc chained hits with real 3D lightning",
-      "terms": [
-        "3d",
-        "arc",
-        "chained",
-        "connect",
-        "feat",
-        "gamefeel",
-        "hits",
-        "lightning",
-        "real"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/scripts/ArcLinkFx.gd",
-        "godot/scripts/Projectile.gd",
-        "godot/tests/arc_chain_link_fx_test.gd"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "feat(gamefeel): add true-radius Inferno blast shockwaves and validate splash radius",
       "terms": [
         "add",
@@ -1450,6 +1429,34 @@
       "useful": [
         "tools/blender/render_art_review.py"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(art): visual pass v4 \u2014 equipped heroes, triplanar gear PBR, filmic post-grade, authored pickups, animation crossfades",
+      "terms": [
+        "animation",
+        "art",
+        "authored",
+        "crossfades",
+        "equipped",
+        "feat",
+        "filmic",
+        "gear",
+        "heroes",
+        "pass",
+        "pbr",
+        "pickups",
+        "post-grade",
+        "triplanar",
+        "v4",
+        "visual"
+      ],
+      "tests": [],
+      "useful": [
+        "tools/blender/build_pickups.py",
+        "tools/blender/render_art_review.py",
+        "tools/textures/generate_gear_textures.py"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -2197,8 +2204,11 @@
       "godot/tests/native_enemy_behavior_test.gd": 4,
       "godot/tests/player_damage_feedback_test.gd": 4,
       "godot/tests/pressure_frame_render_test.gd": 4,
+      "tools/blender/build_pickups.py": 4,
       "tools/blender/build_v2_armor.py": 4,
-      "tools/blender/generate_mpfb_character.py": 4
+      "tools/blender/generate_mpfb_character.py": 4,
+      "tools/blender/render_art_review.py": 4,
+      "tools/textures/generate_gear_textures.py": 4
     },
     "announce": {
       "core/src/main/java/com/deadlinezero/game/abilities/AbilitySynergyUnlockDetector.java": 4,
@@ -2283,14 +2293,16 @@
       "tools/blender/animate_v2_character.py": 8,
       "tools/blender/build_enemy_armor.py": 12,
       "tools/blender/build_enemy_signatures.py": 4,
+      "tools/blender/build_pickups.py": 4,
       "tools/blender/build_survivor_armor.py": 4,
       "tools/blender/build_v2_armor.py": 12,
       "tools/blender/build_v2_headgear.py": 12,
       "tools/blender/build_weapons.py": 4,
       "tools/blender/generate_mpfb_character.py": 20,
-      "tools/blender/render_art_review.py": 8,
+      "tools/blender/render_art_review.py": 12,
       "tools/sprites/audit_final_art_status.py": 4,
-      "tools/textures/generate_character_textures.py": 12
+      "tools/textures/generate_character_textures.py": 12,
+      "tools/textures/generate_gear_textures.py": 4
     },
     "assertion": {
       "godot/scripts/AssetLibrary.gd": 4,
@@ -2433,7 +2445,10 @@
       "godot/tests/play_feature_graphic_render_test.gd": 4,
       "tools/audio/generate_deadline_zero_audio.py": 4,
       "tools/blender/build_enemy_armor.py": 4,
-      "tools/blender/build_survivor_armor.py": 4
+      "tools/blender/build_pickups.py": 4,
+      "tools/blender/build_survivor_armor.py": 4,
+      "tools/blender/render_art_review.py": 4,
+      "tools/textures/generate_gear_textures.py": 4
     },
     "autoaim": {
       "godot/scripts/AssetLibrary.gd": 4,
@@ -3369,6 +3384,11 @@
       "godot/tests/combat_feel_test.gd": 4,
       "godot/tests/damage_number_budget_test.gd": 4
     },
+    "crossfades": {
+      "tools/blender/build_pickups.py": 4,
+      "tools/blender/render_art_review.py": 4,
+      "tools/textures/generate_gear_textures.py": 4
+    },
     "cryo": {
       "tools/environment/generate_cryo_vault_candidate.py": 4,
       "tools/environment/generate_cryogenic_depths_candidate.py": 4
@@ -3780,6 +3800,11 @@
       "tools/environment/upsert_environment_atlas.py": 4,
       "tools/environment/validate_environment_art_contract.py": 4
     },
+    "equipped": {
+      "tools/blender/build_pickups.py": 4,
+      "tools/blender/render_art_review.py": 4,
+      "tools/textures/generate_gear_textures.py": 4
+    },
     "escalating": {
       "godot/scripts/Accessibility.gd": 4,
       "godot/scripts/Enemy.gd": 4,
@@ -4062,6 +4087,11 @@
     },
     "filled": {
       "godot/scripts/Enemy.gd": 4
+    },
+    "filmic": {
+      "tools/blender/build_pickups.py": 4,
+      "tools/blender/render_art_review.py": 4,
+      "tools/textures/generate_gear_textures.py": 4
     },
     "filtration": {
       "godot/scripts/AssetLibrary.gd": 4,
@@ -4386,7 +4416,10 @@
       "core/src/main/java/com/deadlinezero/game/screen/CloudSaveScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/screen/GearScreen.java": 12,
       "core/src/main/java/com/deadlinezero/game/screen/ShopScreen.java": 8,
-      "core/src/main/java/com/deadlinezero/game/ui/UiIconRenderer.java": 4
+      "core/src/main/java/com/deadlinezero/game/ui/UiIconRenderer.java": 4,
+      "tools/blender/build_pickups.py": 4,
+      "tools/blender/render_art_review.py": 4,
+      "tools/textures/generate_gear_textures.py": 4
     },
     "generate": {
       "tools/blender/build_industrial_kit.py": 4,
@@ -4587,7 +4620,10 @@
     },
     "heroes": {
       "godot/scripts/AssetLibrary.gd": 4,
-      "tools/textures/generate_character_textures.py": 4
+      "tools/blender/build_pickups.py": 4,
+      "tools/blender/render_art_review.py": 4,
+      "tools/textures/generate_character_textures.py": 4,
+      "tools/textures/generate_gear_textures.py": 4
     },
     "hidpi": {
       "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java": 4,
@@ -5731,7 +5767,10 @@
       "godot/scripts/StageCatalog.gd": 4,
       "godot/tests/weapon_presentation_test.gd": 4,
       "tools/blender/build_enemy_signatures.py": 4,
-      "tools/blender/build_weapons.py": 4
+      "tools/blender/build_pickups.py": 4,
+      "tools/blender/build_weapons.py": 4,
+      "tools/blender/render_art_review.py": 4,
+      "tools/textures/generate_gear_textures.py": 4
     },
     "paths": {
       "core/src/main/java/com/deadlinezero/game/meta/PlayerProfile.java": 4,
@@ -5767,10 +5806,13 @@
       "godot/tests/industrial_prop_material_test.gd": 4,
       "godot/tests/spatial_hash_test.gd": 4,
       "tools/blender/animate_v2_character.py": 4,
+      "tools/blender/build_pickups.py": 4,
       "tools/blender/build_v2_armor.py": 4,
       "tools/blender/build_v2_headgear.py": 4,
       "tools/blender/generate_mpfb_character.py": 4,
-      "tools/textures/generate_character_textures.py": 8
+      "tools/blender/render_art_review.py": 4,
+      "tools/textures/generate_character_textures.py": 8,
+      "tools/textures/generate_gear_textures.py": 4
     },
     "per-hero": {
       "tools/blender/build_v2_headgear.py": 4,
@@ -5879,6 +5921,11 @@
       "godot/tests/rifle_muzzle_ballistics_test.gd": 4,
       "godot/tests/shock_expiry_recovery_test.gd": 4
     },
+    "pickups": {
+      "tools/blender/build_pickups.py": 4,
+      "tools/blender/render_art_review.py": 4,
+      "tools/textures/generate_gear_textures.py": 4
+    },
     "pipeline": {
       "core/src/main/java/com/deadlinezero/game/visual/EnvironmentArtCatalog.java": 4,
       "core/src/main/java/com/deadlinezero/game/visual/EnvironmentRenderer.java": 4,
@@ -5953,7 +6000,10 @@
     "post-grade": {
       "godot/scripts/Main.gd": 4,
       "godot/scripts/Player.gd": 4,
-      "godot/scripts/PostGrade.gd": 8
+      "godot/scripts/PostGrade.gd": 8,
+      "tools/blender/build_pickups.py": 4,
+      "tools/blender/render_art_review.py": 4,
+      "tools/textures/generate_gear_textures.py": 4
     },
     "power": {
       "godot/scripts/Player.gd": 4
@@ -7605,6 +7655,11 @@
       "tools/blender/build_v2_armor.py": 4,
       "tools/blender/generate_mpfb_character.py": 4
     },
+    "triplanar": {
+      "tools/blender/build_pickups.py": 4,
+      "tools/blender/render_art_review.py": 4,
+      "tools/textures/generate_gear_textures.py": 4
+    },
     "true-radius": {
       "godot/scripts/ArcLinkFx.gd": 4,
       "godot/scripts/InfernoBlastFx.gd": 4,
@@ -7759,6 +7814,11 @@
       "tools/blender/build_weapons.py": 4,
       "tools/blender/render_art_review.py": 8
     },
+    "v4": {
+      "tools/blender/build_pickups.py": 4,
+      "tools/blender/render_art_review.py": 4,
+      "tools/textures/generate_gear_textures.py": 4
+    },
     "validate": {
       "godot/scripts/ArcLinkFx.gd": 4,
       "godot/scripts/InfernoBlastFx.gd": 4,
@@ -7862,7 +7922,10 @@
       "godot/tests/rendered_frame_smoke_test.gd": 4,
       "godot/tests/soft_contact_shadow_budget_test.gd": 4,
       "godot/tests/upgrade_choice_render_test.gd": 4,
-      "godot/tests/upgrade_presentation_test.gd": 4
+      "godot/tests/upgrade_presentation_test.gd": 4,
+      "tools/blender/build_pickups.py": 4,
+      "tools/blender/render_art_review.py": 4,
+      "tools/textures/generate_gear_textures.py": 4
     },
     "visually": {
       "godot/scripts/Enemy.gd": 4,

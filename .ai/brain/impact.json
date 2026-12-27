@@ -1,21 +1,724 @@
 {
   "schema_version": 1,
   "generated_by": "dbrckk/repo-brain",
-  "base": "3bebda74885129c8f2c8cfa6053402791c5d6ac4",
-  "head": "8268fc752bd71e360b049a24ddfa21a7190aaf67",
-  "index_mode": "incremental",
+  "base": "HEAD~1",
+  "head": "03752416d785628b1ebad3c08e47e936e1e3bff9",
+  "index_mode": "full",
   "changed_files": [
     {
-      "path": ".gitignore",
+      "path": ".github/workflows/blender-art-v3.yml",
       "status": "M"
     },
     {
-      "path": "AGENTS.md",
+      "path": "README.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ANDROID_QA_UNITY.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/UNITY_MIGRATION.md",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/pickups/dz_field_cache.glb",
+      "status": "A"
+    },
+    {
+      "path": "godot/assets/generated/pickups/dz_medkit.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/pickups/dz_xp_orb.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/textures/boss_metal_albedo.png",
+      "status": "A"
+    },
+    {
+      "path": "godot/assets/generated/textures/boss_metal_normal.png",
+      "status": "A"
+    },
+    {
+      "path": "godot/assets/generated/textures/boss_metal_orm.png",
+      "status": "A"
+    },
+    {
+      "path": "godot/assets/generated/textures/enemy_armor_albedo.png",
+      "status": "A"
+    },
+    {
+      "path": "godot/assets/generated/textures/enemy_armor_normal.png",
+      "status": "A"
+    },
+    {
+      "path": "godot/assets/generated/textures/enemy_armor_orm.png",
+      "status": "A"
+    },
+    {
+      "path": "godot/assets/generated/textures/gear_metal_albedo.png",
+      "status": "A"
+    },
+    {
+      "path": "godot/assets/generated/textures/gear_metal_normal.png",
+      "status": "A"
+    },
+    {
+      "path": "godot/assets/generated/textures/gear_metal_orm.png",
+      "status": "A"
+    },
+    {
+      "path": "godot/assets/generated/textures/gear_polymer_albedo.png",
+      "status": "A"
+    },
+    {
+      "path": "godot/assets/generated/textures/gear_polymer_normal.png",
+      "status": "A"
+    },
+    {
+      "path": "godot/assets/generated/textures/gear_polymer_orm.png",
+      "status": "A"
+    },
+    {
+      "path": "godot/assets/generated/textures/gear_rubber_albedo.png",
+      "status": "A"
+    },
+    {
+      "path": "godot/assets/generated/textures/gear_rubber_normal.png",
+      "status": "A"
+    },
+    {
+      "path": "godot/assets/generated/textures/gear_rubber_orm.png",
+      "status": "A"
+    },
+    {
+      "path": "tools/assets/audit_art_v3.py",
+      "status": "M"
+    },
+    {
+      "path": "tools/blender/build_art_v3.sh",
+      "status": "M"
+    },
+    {
+      "path": "tools/blender/build_pickups.py",
+      "status": "A"
+    },
+    {
+      "path": "tools/blender/render_art_review.py",
+      "status": "M"
+    },
+    {
+      "path": "tools/textures/generate_gear_textures.py",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Editor/DzMigrationProbes.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Editor/DzProjectSetup.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_anvil_v2.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_rook_v2.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_anvil.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_rook.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_vesper.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_wraith.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil_lod1.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil_lod2.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_rook.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_rook_lod1.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_rook_lod2.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_vesper.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_vesper_lod1.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_vesper_lod2.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_wraith.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_wraith_lod1.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_wraith_lod2.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_helmet_anvil.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_helmet_rook.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_helmet_vesper.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_helmet_wraith.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_vesper_v2.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/actors/dz_wraith_v2.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/arena/dz_bulkhead_wall.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/arena/dz_cable_trench.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/arena/dz_floor_plate_cluster.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/arena/dz_overhead_gantry.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/arena/dz_service_pylon.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/enemies/dz_boss_frame.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/enemies/dz_boss_sigil_cinder.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/enemies/dz_boss_sigil_drowned.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/enemies/dz_boss_sigil_quarantine.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/enemies/dz_boss_sigil_reactor.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_armor_basic.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_armor_chubby.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_brute_shoulders.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_charger_ram.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_elite_crown.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_harrier_wings.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_regenerator_sacs.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_runner_blades.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/hazards/dz_sector_vent.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/heroes/dz_hero_kit_anvil.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/heroes/dz_hero_kit_rook.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/heroes/dz_hero_kit_vesper.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/heroes/dz_hero_kit_wraith.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/home/dz_diorama_plinth.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/industrial/dz_bulkhead_panel.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/industrial/dz_cargo_crate.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/industrial/dz_emergency_light_bar.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/industrial/dz_filtration_reactor.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/industrial/dz_floor_grate.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/industrial/dz_floor_hatch.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/industrial/dz_hazard_bollard.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/industrial/dz_junction_box.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/industrial/dz_pipe_rack.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/industrial/dz_service_pillar.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/industrial/dz_utility_cabinet.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/industrial/dz_wall_vent.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/landmarks/dz_cinder_furnace.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/landmarks/dz_quarantine_checkpoint.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/landmarks/dz_reactor_spire.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/landmarks/dz_tide_relay_tower.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/pickups/dz_field_cache.fbx",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/pickups/dz_medkit.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/pickups/dz_xp_orb.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/weapons/dz_weapon_arc.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/weapons/dz_weapon_cryo.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/weapons/dz_weapon_inferno.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/weapons/dz_weapon_rail.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/weapons/dz_weapon_scatter.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/generated/weapons/dz_weapon_vanguard.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/third_party/quaternius/zombie_apocalypse/barrel.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/third_party/quaternius/zombie_apocalypse/pallet.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/third_party/quaternius/zombie_apocalypse/plastic_barrier.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/third_party/quaternius/zombie_apocalypse/player_matt.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/third_party/quaternius/zombie_apocalypse/rifle.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/third_party/quaternius/zombie_apocalypse/street-straight-crack1.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/third_party/quaternius/zombie_apocalypse/streetlights.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/third_party/quaternius/zombie_apocalypse/trafficcone-1.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/third_party/quaternius/zombie_apocalypse/trashbag-1.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/third_party/quaternius/zombie_apocalypse/zombie_basic.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Converted/third_party/quaternius/zombie_apocalypse/zombie_chubby.fbx",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Textures/generated/textures/boss_metal_albedo.png",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Textures/generated/textures/boss_metal_normal.png",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Textures/generated/textures/boss_metal_orm.png",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Textures/generated/textures/enemy_armor_albedo.png",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Textures/generated/textures/enemy_armor_normal.png",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Textures/generated/textures/enemy_armor_orm.png",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_metal_albedo.png",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_metal_normal.png",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_metal_orm.png",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_polymer_albedo.png",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_polymer_normal.png",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_polymer_orm.png",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_rubber_albedo.png",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_rubber_normal.png",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_rubber_orm.png",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Scripts/Gameplay/Enemy.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Scripts/Gameplay/FieldCache.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Scripts/Gameplay/MedKitDrop.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Scripts/Gameplay/PlayerController.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Scripts/Gameplay/XpOrb.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Scripts/UI/HomeDiorama.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Scripts/Visuals/DzAssetLibrary.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Scripts/Visuals/DzContactShadow.cs",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Scripts/Visuals/DzEnemyAnimator.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Scripts/Visuals/DzFlashLight.cs",
+      "status": "A"
+    },
+    {
+      "path": "unity/Assets/Scripts/Visuals/PostGradeController.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Shaders/DZCharacterFinish.shader",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Shaders/DZPostGrade.shader",
       "status": "M"
     }
   ],
-  "changed_source_files": [],
-  "impacted_files": [],
-  "impacted_symbols": [],
+  "changed_source_files": [
+    "tools/blender/build_pickups.py",
+    "tools/blender/render_art_review.py",
+    "tools/textures/generate_gear_textures.py"
+  ],
+  "impacted_files": [
+    "tools/blender/build_pickups.py",
+    "tools/blender/render_art_review.py",
+    "tools/textures/generate_gear_textures.py"
+  ],
+  "impacted_symbols": [
+    {
+      "name": "reset_scene",
+      "kind": "function",
+      "file": "tools/blender/build_pickups.py",
+      "line": 20
+    },
+    {
+      "name": "make_material",
+      "kind": "function",
+      "file": "tools/blender/build_pickups.py",
+      "line": 24
+    },
+    {
+      "name": "_finish",
+      "kind": "function",
+      "file": "tools/blender/build_pickups.py",
+      "line": 42
+    },
+    {
+      "name": "cube",
+      "kind": "function",
+      "file": "tools/blender/build_pickups.py",
+      "line": 48
+    },
+    {
+      "name": "cyl",
+      "kind": "function",
+      "file": "tools/blender/build_pickups.py",
+      "line": 62
+    },
+    {
+      "name": "ico",
+      "kind": "function",
+      "file": "tools/blender/build_pickups.py",
+      "line": 69
+    },
+    {
+      "name": "torus",
+      "kind": "function",
+      "file": "tools/blender/build_pickups.py",
+      "line": 76
+    },
+    {
+      "name": "join",
+      "kind": "function",
+      "file": "tools/blender/build_pickups.py",
+      "line": 88
+    },
+    {
+      "name": "export",
+      "kind": "function",
+      "file": "tools/blender/build_pickups.py",
+      "line": 100
+    },
+    {
+      "name": "build_xp_orb",
+      "kind": "function",
+      "file": "tools/blender/build_pickups.py",
+      "line": 121
+    },
+    {
+      "name": "build_medkit",
+      "kind": "function",
+      "file": "tools/blender/build_pickups.py",
+      "line": 147
+    },
+    {
+      "name": "build_field_cache",
+      "kind": "function",
+      "file": "tools/blender/build_pickups.py",
+      "line": 179
+    },
+    {
+      "name": "main",
+      "kind": "function",
+      "file": "tools/blender/build_pickups.py",
+      "line": 222
+    },
+    {
+      "name": "parse_args",
+      "kind": "function",
+      "file": "tools/blender/render_art_review.py",
+      "line": 17
+    },
+    {
+      "name": "setup_scene",
+      "kind": "function",
+      "file": "tools/blender/render_art_review.py",
+      "line": 26
+    },
+    {
+      "name": "setup_camera",
+      "kind": "function",
+      "file": "tools/blender/render_art_review.py",
+      "line": 59
+    },
+    {
+      "name": "render_one",
+      "kind": "function",
+      "file": "tools/blender/render_art_review.py",
+      "line": 77
+    },
+    {
+      "name": "main",
+      "kind": "function",
+      "file": "tools/blender/render_art_review.py",
+      "line": 96
+    },
+    {
+      "name": "periodic_noise",
+      "kind": "function",
+      "file": "tools/textures/generate_gear_textures.py",
+      "line": 30
+    },
+    {
+      "name": "seam_lines",
+      "kind": "function",
+      "file": "tools/textures/generate_gear_textures.py",
+      "line": 41
+    },
+    {
+      "name": "rivets",
+      "kind": "function",
+      "file": "tools/textures/generate_gear_textures.py",
+      "line": 48
+    },
+    {
+      "name": "make_set",
+      "kind": "function",
+      "file": "tools/textures/generate_gear_textures.py",
+      "line": 56
+    },
+    {
+      "name": "main",
+      "kind": "function",
+      "file": "tools/textures/generate_gear_textures.py",
+      "line": 148
+    }
+  ],
   "selected_tests": []
 }

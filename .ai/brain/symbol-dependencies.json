@@ -4,5 +4,626 @@
   "scope": "symbols defined in changed source files",
   "semantic": false,
   "note": "Dependencies are known symbol names lexically present inside the symbol's AST/source range.",
-  "symbols": {}
+  "symbols": {
+    "reset_scene": {
+      "source": {
+        "file": "tools/blender/build_pickups.py",
+        "start": 20,
+        "end": 21
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "make_material": {
+      "source": {
+        "file": "tools/blender/build_pickups.py",
+        "start": 24,
+        "end": 39
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "_finish": {
+      "source": {
+        "file": "tools/blender/build_pickups.py",
+        "start": 42,
+        "end": 45
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "cube": {
+      "source": {
+        "file": "tools/blender/build_pickups.py",
+        "start": 48,
+        "end": 59
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "_finish",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 42,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "cyl": {
+      "source": {
+        "file": "tools/blender/build_pickups.py",
+        "start": 62,
+        "end": 66
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "_finish",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 42,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "ico": {
+      "source": {
+        "file": "tools/blender/build_pickups.py",
+        "start": 69,
+        "end": 73
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "_finish",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 42,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "torus": {
+      "source": {
+        "file": "tools/blender/build_pickups.py",
+        "start": 76,
+        "end": 85
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "_finish",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 42,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "join": {
+      "source": {
+        "file": "tools/blender/build_pickups.py",
+        "start": 88,
+        "end": 97
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "export": {
+      "source": {
+        "file": "tools/blender/build_pickups.py",
+        "start": 100,
+        "end": 118
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "join",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 88,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "build_xp_orb": {
+      "source": {
+        "file": "tools/blender/build_pickups.py",
+        "start": 121,
+        "end": 144
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "cube",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 48,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "cyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 62,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 100,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "ico",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 69,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "join",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 88,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "make_material",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 24,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 20,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "torus",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 76,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 8
+    },
+    "build_medkit": {
+      "source": {
+        "file": "tools/blender/build_pickups.py",
+        "start": 147,
+        "end": 176
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "cube",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 48,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "cyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 62,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 100,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "join",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 88,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "make_material",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 24,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 20,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "torus",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 76,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 7
+    },
+    "build_field_cache": {
+      "source": {
+        "file": "tools/blender/build_pickups.py",
+        "start": 179,
+        "end": 219
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "cube",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 48,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "cyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 62,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 100,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "ico",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 69,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "join",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 88,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "make_material",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 24,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 20,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 7
+    },
+    "main": {
+      "source": {
+        "file": "tools/blender/build_pickups.py",
+        "start": 222,
+        "end": 342
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "build_field_cache",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 179,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "build_medkit",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 147,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "build_xp_orb",
+          "definitions": [
+            {
+              "file": "tools/blender/build_pickups.py",
+              "line": 121,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 3
+    },
+    "parse_args": {
+      "source": {
+        "file": "tools/blender/render_art_review.py",
+        "start": 17,
+        "end": 23
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "setup_scene": {
+      "source": {
+        "file": "tools/blender/render_art_review.py",
+        "start": 26,
+        "end": 56
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "setup_camera": {
+      "source": {
+        "file": "tools/blender/render_art_review.py",
+        "start": 59,
+        "end": 74
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "render_one": {
+      "source": {
+        "file": "tools/blender/render_art_review.py",
+        "start": 77,
+        "end": 93
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "setup_camera",
+          "definitions": [
+            {
+              "file": "tools/blender/render_art_review.py",
+              "line": 59,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "setup_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/render_art_review.py",
+              "line": 26,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 2
+    },
+    "periodic_noise": {
+      "source": {
+        "file": "tools/textures/generate_gear_textures.py",
+        "start": 30,
+        "end": 38
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "seam_lines": {
+      "source": {
+        "file": "tools/textures/generate_gear_textures.py",
+        "start": 41,
+        "end": 45
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "rivets": {
+      "source": {
+        "file": "tools/textures/generate_gear_textures.py",
+        "start": 48,
+        "end": 53
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "make_set": {
+      "source": {
+        "file": "tools/textures/generate_gear_textures.py",
+        "start": 56,
+        "end": 145
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "periodic_noise",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_gear_textures.py",
+              "line": 30,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "rivets",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_gear_textures.py",
+              "line": 48,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "seam_lines",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_gear_textures.py",
+              "line": 41,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 3
+    }
+  }
 }

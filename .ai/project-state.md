@@ -65,23 +65,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T01:49:10Z
+Generated: 2026-12-27T02:05:39Z
 
 ### Git
 - Branch: `main`
-- Head: `8268fc752bd7`
-- Commit date: 2026-12-27T02:48:47+01:00
-- Commit: chore(dev): ignore local .hermes plans and document local Android toolchain
-- Tracked files: 1735
+- Head: `03752416d785`
+- Commit date: 2026-12-27T03:05:10+01:00
+- Commit: feat(art): visual pass v4 — equipped heroes, triplanar gear PBR, filmic post-grade, authored pickups, animation crossfades
+- Tracked files: 1771
 
 ### Recently changed files
-- `.gitignore`
-- `AGENTS.md`
-- `docs/UNITY_MIGRATION.md`
+- `.github/workflows/blender-art-v3.yml`
 - `README.md`
-- `docs/AAA_ART_TARGET.md`
 - `docs/ANDROID_QA_UNITY.md`
-- `unity/Assets/Editor/DzMigrationProbes.cs`
+- `docs/UNITY_MIGRATION.md`
+- `godot/assets/generated/pickups/dz_field_cache.glb`
+- `godot/assets/generated/pickups/dz_medkit.glb`
+- `godot/assets/generated/pickups/dz_xp_orb.glb`
+- `godot/assets/generated/textures/boss_metal_albedo.png`
+- `godot/assets/generated/textures/boss_metal_normal.png`
+- `godot/assets/generated/textures/boss_metal_orm.png`
+- `godot/assets/generated/textures/enemy_armor_albedo.png`
+- `godot/assets/generated/textures/enemy_armor_normal.png`
+- `godot/assets/generated/textures/enemy_armor_orm.png`
+- `godot/assets/generated/textures/gear_metal_albedo.png`
+- `godot/assets/generated/textures/gear_metal_normal.png`
+- `godot/assets/generated/textures/gear_metal_orm.png`
+- `godot/assets/generated/textures/gear_polymer_albedo.png`
+- `godot/assets/generated/textures/gear_polymer_normal.png`
+- `godot/assets/generated/textures/gear_polymer_orm.png`
+- `godot/assets/generated/textures/gear_rubber_albedo.png`
 
 ### Project signals
 - `build.gradle`

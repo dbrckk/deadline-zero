@@ -58,6 +58,7 @@ blender/
   build_hero_kits.py
   build_industrial_kit.py
   build_landmarks.py
+  build_pickups.py
   build_props.py
   build_rex_actions.py
   build_survivor_armor.py
@@ -115,6 +116,7 @@ sprites/
   validate_ranged_attack_readability.py
 textures/
   generate_character_textures.py
+  generate_gear_textures.py
 unity/
   build_local.sh
   convert_assets_to_fbx.py
@@ -1959,7 +1961,8 @@ if [ ! -x "$BIN" ]; then
   exit 2
 fi
 cd "$ROOT"
-for script in build_v2_armor.py build_v2_headgear.py build_weapons.py build_enemy_armor.py build_enemy_signatures.py; do
+python3 tools/textures/generate_gear_textures.py
+for script in build_v2_armor.py build_v2_headgear.py build_weapons.py build_enemy_armor.py build_enemy_signatures.py build_pickups.py; do
   "$BIN" -b --factory-startup --python-exit-code 1 -P "tools/blender/$script"
 done
 for hero in rook vesper anvil wraith; do
@@ -2745,6 +2748,89 @@ beacon = hs.cylinder("BeaconGlow_Top", 0.11, 0.22, (0, 0, 4.36), mat=glow, verti
 needle = hs.cylinder("NeedleGlow", 0.035, 0.66, (0, 0, 4.78), mat=glow, vertices=8, bevel=0.0)
 ⋮----
 a = i * math.pi / 2 + 0.35
+⋮----
+def main()
+```
+
+## File: blender/build_pickups.py
+```python
+#!/usr/bin/env python3
+"""Deterministic authored pickup models for Deadline: Zero (v4 visual pass).
+
+Exports three GLBs into godot/assets/generated/pickups/:
+  dz_xp_orb.glb      nodes: XpCore, XpHalo
+  dz_medkit.glb      nodes: MedkitBody, MedkitGlow
+  dz_field_cache.glb nodes: CacheBody, CacheGlow
+Runtime (Unity) overrides materials per node and drives scale/pulse itself.
+"""
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "godot/assets/generated/pickups"
+⋮----
+def reset_scene() -> None
+⋮----
+def make_material(name: str, color, emission: float = 0.0)
+⋮----
+mat = bpy.data.materials.new(name)
+⋮----
+bsdf = mat.node_tree.nodes.get("Principled BSDF")
+⋮----
+def _finish(obj, name: str, material)
+⋮----
+def cube(name, loc, scale, material, bevel=0.0, rot=(0.0, 0.0, 0.0))
+⋮----
+obj = bpy.context.active_object
+⋮----
+mod = obj.modifiers.new("Bevel", "BEVEL")
+⋮----
+def cyl(name, loc, radius, depth, material, vertices=10, rot=(0.0, 0.0, 0.0))
+⋮----
+def ico(name, loc, radius, material, subdivisions=2, scale=(1.0, 1.0, 1.0))
+⋮----
+def torus(name, loc, major, minor, material, major_seg=24, minor_seg=4, rot=(0.0, 0.0, 0.0))
+⋮----
+def join(name: str, objects: list)
+⋮----
+def export(name: str, objects: list)
+⋮----
+path = OUT / f"{name}.glb"
+⋮----
+tris = 0
+⋮----
+def build_xp_orb()
+⋮----
+shell = make_material("M_Pickup_Shell", (0.16, 0.38, 0.34), 0.0)
+core_mat = make_material("M_Pickup_Core", (0.20, 0.95, 0.75), 2.2)
+glow = make_material("M_Pickup_Glow", (0.45, 1.0, 0.85), 3.0)
+⋮----
+core_parts = [
+core = join("XpCore", core_parts)
+⋮----
+halo_parts = [
+halo = join("XpHalo", halo_parts)
+⋮----
+def build_medkit()
+⋮----
+body_mat = make_material("M_Medkit_Body", (0.10, 0.22, 0.19), 0.0)
+trim_mat = make_material("M_Medkit_Trim", (0.62, 0.90, 0.78), 0.0)
+glow = make_material("M_Medkit_Glow", (0.35, 1.0, 0.68), 3.0)
+⋮----
+parts = [
+⋮----
+body = join("MedkitBody", parts)
+⋮----
+glow_parts = [
+glow_obj = join("MedkitGlow", glow_parts)
+⋮----
+def build_field_cache()
+⋮----
+body_mat = make_material("M_Cache_Body", (0.34, 0.30, 0.24), 0.0)
+trim_mat = make_material("M_Cache_Trim", (0.22, 0.26, 0.28), 0.0)
+glow = make_material("M_Cache_Glow", (0.24, 0.86, 0.98), 2.8)
+⋮----
+body = join("CacheBody", parts)
+⋮----
+glow_obj = join("CacheGlow", glow_parts)
 ⋮----
 def main()
 ```
@@ -4113,7 +4199,7 @@ def main()
 ⋮----
 args = parse_args()
 out_dir = ROOT / args.out
-targets = sorted(p for sub in ("actors", "weapons", "enemies") for p in (GEN / sub).glob("*.glb"))
+targets = sorted(p for sub in ("actors", "weapons", "enemies", "pickups") for p in (GEN / sub).glob("*.glb"))
 ⋮----
 targets = [p for p in targets if args.only in p.name]
 ⋮----
@@ -6605,6 +6691,114 @@ arr = np.asarray(im, dtype=np.float32) / 255.0
 arr = np.clip(arr * np.array([0.90, 0.82, 0.78], dtype=np.float32), 0.0, 1.0)
 ⋮----
 files = sorted(p.name for p in OUT.glob("hero_*_*.png"))
+```
+
+## File: textures/generate_gear_textures.py
+```python
+#!/usr/bin/env python3
+"""Deterministic procedural PBR gear texture sets for Deadline: Zero (v4 visual pass).
+
+Generates 5 sets x {albedo, normal, orm} at 512 px into godot/assets/generated/textures/.
+Albedo maps are near-white grayscale detail so DZCharacterFinish _Tint colours stay meaningful
+(metal panel lines, polymer ribs, rubber grain, enemy corrosion, boss grooves).
+Sampling in Unity is triplanar (object space) because v3 GLBs are exported without UVs.
+"""
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "godot/assets/generated/textures"
+SIZE = 512
+⋮----
+SETS = {
+⋮----
+def periodic_noise(rng: np.random.RandomState, cutoff: float) -> np.ndarray
+⋮----
+noise = rng.rand(SIZE, SIZE).astype(np.float32)
+spec = np.fft.fft2(noise)
+fy = np.fft.fftfreq(SIZE)[:, None]
+fx = np.fft.fftfreq(SIZE)[None, :]
+mask = np.exp(-(fx * fx + fy * fy) / (2.0 * cutoff * cutoff))
+out = np.real(np.fft.ifft2(spec * mask)).astype(np.float32)
+⋮----
+def seam_lines(size: int, spacing: int, width: float) -> np.ndarray
+⋮----
+coords = np.arange(size, dtype=np.float32)
+d = np.abs(((coords + spacing * 0.5) % spacing) - spacing * 0.5)
+line = np.clip(1.0 - d / max(width, 0.1), 0.0, 1.0)
+⋮----
+def rivets(size: int, spacing: int, radius: float) -> np.ndarray
+⋮----
+gx = ((xx + spacing * 0.5) % spacing) - spacing * 0.5
+gy = ((yy + spacing * 0.5) % spacing) - spacing * 0.5
+dist = np.sqrt(gx * gx + gy * gy)
+⋮----
+def make_set(name: str, cfg: dict) -> list[Path]
+⋮----
+rng = np.random.RandomState(int(cfg["seed"]))
+⋮----
+u = xx / SIZE
+v = yy / SIZE
+⋮----
+low = periodic_noise(rng, 6.0)
+mid = periodic_noise(rng, 22.0)
+high = periodic_noise(rng, 90.0)
+style = cfg["style"]
+base = np.array(cfg["base"], dtype=np.float32)
+⋮----
+albedo = np.ones((SIZE, SIZE), dtype=np.float32)
+height = np.zeros((SIZE, SIZE), dtype=np.float32)
+ao = np.ones((SIZE, SIZE), dtype=np.float32)
+rough = np.full((SIZE, SIZE), (cfg["rough"][0] + cfg["rough"][1]) * 0.5, dtype=np.float32)
+metal = np.full((SIZE, SIZE), cfg["metal"], dtype=np.float32)
+⋮----
+spacing = 128 if style != "boss" else 170
+seams = seam_lines(SIZE, spacing, 3.2 if style != "boss" else 6.0)
+rivet = rivets(SIZE, spacing, 5.0 if style != "boss" else 7.0)
+brush = 0.5 + 0.5 * np.sin(yy * (0.55 if style != "boss" else 0.22) + mid * 5.0)
+⋮----
+grooves = 0.5 + 0.5 * np.sin(v * np.pi * 26.0)
+groove_mask = np.clip((grooves - 0.72) * 4.0, 0.0, 1.0)
+⋮----
+blotch = np.clip((low - 0.54) * 3.2, 0.0, 1.0)
+pitting = np.clip((high - 0.62) * 3.0, 0.0, 1.0)
+⋮----
+albedo = albedo * (1.0 - 0.25 * blotch) + (0.46 * 0.25 * blotch)
+⋮----
+ribs = 0.5 + 0.5 * np.sin(u * np.pi * 48.0)
+cross = 0.5 + 0.5 * np.sin(v * np.pi * 12.0)
+⋮----
+grain = periodic_noise(rng, 180.0)
+ridges = 0.5 + 0.5 * np.sin((u + v) * np.pi * 90.0)
+⋮----
+metal = np.zeros((SIZE, SIZE), dtype=np.float32)
+⋮----
+albedo = np.clip(albedo, 0.0, 1.0)
+rough = np.clip(rough, 0.06, 0.98)
+metal = np.clip(metal, 0.0, 1.0)
+ao = np.clip(ao, 0.0, 1.0)
+⋮----
+albedo_rgb = np.clip(albedo[..., None] * base[None, None, :], 0.0, 1.0)
+⋮----
+strength = 2.2
+dx = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) * strength
+dy = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) * strength
+nx = -dx
+ny = -dy
+nz = np.ones_like(nx)
+inv = 1.0 / np.sqrt(nx * nx + ny * ny + nz * nz)
+normal_rgb = np.stack(((nx * inv) * 0.5 + 0.5, (ny * inv) * 0.5 + 0.5, (nz * inv) * 0.5 + 0.5), axis=-1)
+⋮----
+orm_rgb = np.stack((ao, rough, metal), axis=-1)
+⋮----
+paths = []
+⋮----
+path = OUT / f"{name}_{suffix}.png"
+arr = np.clip(rgb * 255.0 + 0.5, 0.0, 255.0).astype(np.uint8)
+⋮----
+def main() -> int
+⋮----
+count = 0
+⋮----
+paths = make_set(name, cfg)
 ```
 
 ## File: unity/build_local.sh
