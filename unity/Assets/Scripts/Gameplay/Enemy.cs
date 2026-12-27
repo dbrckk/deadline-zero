@@ -1444,6 +1444,7 @@ namespace DeadlineZero.Gameplay
                 return;
             }
             RegenerationWindup = 0.42f;
+            PlayAuthored(DzEnemyAnimator.Idle);
             DestroyRegenerationVisual();
             _regenerationVisual = CreateOverlayObject("RegenerationPulse", BuiltinMesh("Cylinder.fbx"), transform, out _regenerationRenderer);
             _regenerationVisual.transform.localPosition = new Vector3(0f, 0.035f, 0f);

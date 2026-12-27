@@ -66,6 +66,9 @@ namespace DeadlineZero.Visuals
         private float _weatherBase = 0.30f;
         private float _weatherScale = 1f;
         private float _bossPressure;
+        private float _waveStrength;
+        private float _waveRadius;
+        private int _lastBossPhase;
         private bool _configured;
 
         private static readonly int TintId = Shader.PropertyToID("_Tint");
@@ -87,6 +90,8 @@ namespace DeadlineZero.Visuals
         private static readonly int BloomStrengthId = Shader.PropertyToID("_BloomStrength");
         private static readonly int FilmCurveId = Shader.PropertyToID("_FilmCurve");
         private static readonly int ShaderBloomThresholdId = Shader.PropertyToID("_BloomThreshold");
+        private static readonly int WaveStrengthId = Shader.PropertyToID("_WaveStrength");
+        private static readonly int WaveRadiusId = Shader.PropertyToID("_WaveRadius");
 
         private void Awake()
         {
@@ -200,6 +205,9 @@ namespace DeadlineZero.Visuals
             _overdriveTarget = 0f;
             _weatherBase = theme.WeatherIntensity;
             _weatherScale = 1f;
+            _waveStrength = 0f;
+            _waveRadius = 0f;
+            _lastBossPhase = 0;
 
             if (_gradeMaterial != null)
             {
@@ -222,6 +230,8 @@ namespace DeadlineZero.Visuals
                 _gradeMaterial.SetFloat(TimeOffsetId, 0f);
                 _gradeMaterial.SetFloat(FilmCurveId, FilmCurve);
                 _gradeMaterial.SetFloat(ShaderBloomThresholdId, ShaderBloomThreshold);
+                _gradeMaterial.SetFloat(WaveStrengthId, 0f);
+                _gradeMaterial.SetFloat(WaveRadiusId, 0f);
             }
         }
 
@@ -264,11 +274,28 @@ namespace DeadlineZero.Visuals
 
         public void SetBossPressure(int phase)
         {
-            _bossPressure = Mathf.Clamp(Mathf.Max(phase, 0), 0f, 3f);
+            float clamped = Mathf.Clamp(Mathf.Max(phase, 0), 0f, 3f);
+            if (clamped > _lastBossPhase && clamped >= 2f)
+            {
+                PulseWave(0.65f);
+            }
+            _lastBossPhase = Mathf.RoundToInt(clamped);
+            _bossPressure = clamped;
             if (_gradeMaterial != null)
             {
                 _gradeMaterial.SetFloat(BossPressureId, _bossPressure);
             }
+        }
+
+        /// <summary>Triggers an expanding full-screen shockwave distortion ring centered on screen.</summary>
+        public void PulseWave(float strength = 0.8f)
+        {
+            if (ReducedFlashes)
+            {
+                return;
+            }
+            _waveStrength = Mathf.Max(_waveStrength, Mathf.Clamp01(strength));
+            _waveRadius = 0f;
         }
 
         public void SetLowHealth(float value)
@@ -282,7 +309,12 @@ namespace DeadlineZero.Visuals
 
         public void PulseDamage(float amount)
         {
-            _damageFlash = Mathf.Max(_damageFlash, Mathf.Clamp(amount, 0f, 1f));
+            float clamped = Mathf.Clamp(amount, 0f, 1f);
+            _damageFlash = Mathf.Max(_damageFlash, clamped);
+            if (clamped >= 0.2f)
+            {
+                PulseWave(0.75f);
+            }
         }
 
         public void SetPressure(float value)
@@ -313,6 +345,21 @@ namespace DeadlineZero.Visuals
             _clock += delta;
             _damageFlash = Mathf.Max(0f, _damageFlash - delta * 2.8f);
             _overdrive = Mathf.MoveTowards(_overdrive, _overdriveTarget, delta * 4.2f);
+            if (_waveStrength > 0f || _waveRadius > 0f)
+            {
+                _waveRadius += delta * 3.2f;
+                _waveStrength = Mathf.Max(0f, _waveStrength - delta * 1.85f);
+                if (_waveStrength <= 0.001f || _waveRadius >= 2.4f)
+                {
+                    _waveStrength = 0f;
+                    _waveRadius = 0f;
+                }
+                if (_gradeMaterial != null)
+                {
+                    _gradeMaterial.SetFloat(WaveStrengthId, _waveStrength);
+                    _gradeMaterial.SetFloat(WaveRadiusId, _waveRadius);
+                }
+            }
             if (_gradeMaterial != null)
             {
                 _gradeMaterial.SetFloat(DamageFlashId, _damageFlash);

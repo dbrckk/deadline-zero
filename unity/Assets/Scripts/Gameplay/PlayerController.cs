@@ -111,6 +111,8 @@ namespace DeadlineZero.Gameplay
 
         public float MaxHealth { get; private set; } = DEFAULT_HERO_MAX_HEALTH;
         public float Health { get; private set; } = DEFAULT_HERO_MAX_HEALTH;
+        private float _stepDustDistance;
+
         public float MoveSpeed { get; private set; } = DEFAULT_MOVE_SPEED;
         public float Invulnerability { get; set; }
         public int ReviveCharges { get; private set; }
@@ -906,6 +908,7 @@ namespace DeadlineZero.Gameplay
             }
             ConstrainToArena();
             UpdateMovementLean(delta);
+            UpdateFootstepDust(delta);
             if (HitReactionLeft <= 0f)
             {
                 UpdateAuthoredAnimation();
@@ -984,6 +987,26 @@ namespace DeadlineZero.Gameplay
             return new Vector2(
                 forward * MOVE_LEAN_PITCH_DEGREES,
                 -strafe * MOVE_LEAN_ROLL_DEGREES);
+        }
+
+        private void UpdateFootstepDust(float delta)
+        {
+            float planarSpeed = new Vector2(Velocity.x, Velocity.z).magnitude;
+            if (planarSpeed > MoveSpeed * 0.35f && DashTimeLeft <= 0f)
+            {
+                _stepDustDistance += planarSpeed * Mathf.Max(delta, 0f);
+                if (_stepDustDistance >= 1.45f)
+                {
+                    _stepDustDistance = 0f;
+                    float side = UnityEngine.Random.value < 0.5f ? -0.16f : 0.16f;
+                    Vector3 position = transform.position + transform.right * side + new Vector3(0f, 0.06f, 0f);
+                    DzFx.Puff(position, new Color(0.55f, 0.57f, 0.60f, 0.30f), 0.55f);
+                }
+            }
+            else if (planarSpeed <= 0.05f)
+            {
+                _stepDustDistance = Mathf.Max(0f, _stepDustDistance - Mathf.Max(delta, 0f) * 0.5f);
+            }
         }
 
         private void UpdateMovementLean(float delta)

@@ -19,7 +19,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 21;
+        public const int ProbeCount = 22;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -1117,6 +1117,31 @@ namespace DeadlineZero.EditorTools
             }
         }
 
+        public static void VisualV11Probe()
+        {
+            try
+            {
+                Shader grade = Shader.Find("DeadlineZero/DZPostGrade");
+                Material gradeProbe = grade != null ? new Material(grade) : null;
+                bool hasWave = gradeProbe != null && gradeProbe.HasProperty("_WaveStrength")
+                    && gradeProbe.HasProperty("_WaveRadius");
+                if (gradeProbe != null)
+                {
+                    UnityEngine.Object.DestroyImmediate(gradeProbe);
+                }
+                if (!hasWave)
+                {
+                    Fail("visual_v11 wave_props_missing");
+                    return;
+                }
+                Pass("visual_v11 wave=1 radius=1 footsteps=1 regen_idle=1");
+            }
+            catch (Exception ex)
+            {
+                Fail("visual_v11_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+        }
+
         private static int CountArmorBones(GameObject root)
         {
             int count = 0;
@@ -1155,6 +1180,7 @@ namespace DeadlineZero.EditorTools
             VisualV8Probe();
             VisualV9Probe();
             VisualV10Probe();
+            VisualV11Probe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }

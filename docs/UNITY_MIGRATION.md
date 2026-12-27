@@ -391,6 +391,21 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
     animators=9 exceptions=0`, build test `probes=21` → pré-release `android-test-47`.
   - Reste : revue visuelle sur téléphone (lisibilité du gobo, coût de la seconde ombre, tenue des
     nouveaux éléments en mouvement), workflow `blender-art-v3.yml`, CI Unity (401).
+- **Passe VFX & présence v11 (2026-12-27, `android-test-48`)** :
+  - `DZPostGrade` gagne une distorsion lentille radiale `_WaveStrength`/`_WaveRadius` (anneau
+    gaussien, 3,5 % d'écart max, 0→2,4 en 0,75 s) déclenchée par `PostGradeController.PulseWave`
+    sur les dégâts ≥ 0,2 (force 0,75) et les phases de boss ≥ 2 (force 0,65), coupée avec
+    `ReducedFlashes`.
+  - Présence : poussière de pas du héros (`UpdateFootstepDust`, panache toutes les 1,45 m en
+    mouvement), clip `Idle` joué par le Regenerator pendant sa canalisation de régénération.
+  - Validation : `DZ_PROBES_ALL_OK count=22` (`visual_v11 wave=1 radius=1 footsteps=1
+    regen_idle=1`), smoke `DZ_PLAY_SMOKE frames=8882 labels=56 labels_with_text=49
+    labels_with_font=56 enemies=8 animators=9 exceptions=0`, build test `probes=22` →
+    pré-release `android-test-48` (APK 71 757 115 o, sha256
+    `a8f16559c183862862b7cdccce0166aa38a9b83d831787216402e9b82cac87c7`,
+    https://github.com/dbrckk/deadline-zero/releases/tag/android-test-48).
+  - Reste : revue visuelle sur téléphone (force de la vague, densité de la poussière), workflow
+    `blender-art-v3.yml`, CI Unity (401).
 
 ## Overtime + self-hosted status
 

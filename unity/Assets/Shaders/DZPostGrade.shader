@@ -26,6 +26,8 @@ Shader "DeadlineZero/DZPostGrade"
         _BloomStrength("Bloom Strength", Float) = 0.16
         _FilmCurve("Film Curve", Range(0.0, 1.0)) = 0.65
         _BloomThreshold("Bloom Threshold", Range(0.0, 1.5)) = 0.58
+        _WaveStrength("Wave Strength", Range(0.0, 1.0)) = 0.0
+        _WaveRadius("Wave Radius", Range(0.0, 2.5)) = 0.0
     }
 
     SubShader
@@ -75,6 +77,8 @@ Shader "DeadlineZero/DZPostGrade"
                 float _BloomStrength;
                 float _FilmCurve;
                 float _BloomThreshold;
+                float _WaveStrength;
+                float _WaveRadius;
             CBUFFER_END
 
             struct Attributes
@@ -141,6 +145,18 @@ Shader "DeadlineZero/DZPostGrade"
                 float2 uv = input.uv;
                 float2 centered = uv * 2.0 - 1.0;
                 float edge = dot(centered, centered);
+
+                // v11: expanding radial shockwave lens distortion (damage, boss phase, wave clear).
+                if (_WaveStrength > 0.0001)
+                {
+                    float radius = sqrt(edge);
+                    float ring = exp(-pow((radius - _WaveRadius) * 7.5, 2.0));
+                    float2 waveDir = centered / max(radius, 0.0001);
+                    uv += waveDir * ring * _WaveStrength * 0.035;
+                    uv = clamp(uv, float2(0.001, 0.001), float2(0.999, 0.999));
+                    centered = uv * 2.0 - 1.0;
+                    edge = dot(centered, centered);
+                }
 
                 // Chromatic aberration (Godot: dir = centered * aberration * edge * 0.012).
                 float2 dir = centered * _Aberration * edge * 0.012;
