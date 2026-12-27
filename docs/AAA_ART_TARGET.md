@@ -33,3 +33,38 @@ finale est humaine (captures 720×1280 et 1080×1920, comparaison avant/après).
 - `python3 /opt/data/tools/dz_ci_run.py --jobs 4` → `TOTAL 64 PASS 64 FAIL 0`
 - Captures 720×1280 revues (`v2_rook_crop9` montre chemise tissu sombre + armure PBR 2K + peau mains/tête).
 - Revue humaine finale 10/10 non déclarée : les lignes `[~]`/`[ ]` restent à faire.
+
+## Notation objective v7 (2026-12-27) et programme vers 8,5/10
+
+Évaluation fondée sur les métriques du dépôt (38 assets 608–8 084 tris + corps MPFB2 ≤ 22k, 84 FBX,
+9 shaders maison, 9 maps PBR 2048 + 15 sets 512 + 4 sprites 128, 18 probes vertes, smoke 0 exception,
+aucune capture téléphone revue par l'agent) :
+
+| Aspect | vs AAA | vs indé/mobile pro | Écart principal vers 8,5/10 |
+|---|---:|---:|---|
+| Modélisation 3D | 3,5/10 | 6,5/10 | Sculpt high-poly + bakes, LODs partout, mains/visages sculptés |
+| Textures / matériaux | 3,0/10 | 6,0/10 | Bakes uniques par pièce (AO/courbure/usure), 4K, détails décals |
+| Animation | 2,5/10 | 5,5/10 | Mocap UAL2 intégrée, IK pieds/mains, ragdoll, couches additives |
+| Shaders / rendu | 4,0/10 | 7,0/10 | SSAO, GI/sondes, SSR, TAA, volumétriques, DOF/motion blur |
+| VFX | 3,0/10 | 6,0/10 | Particules mesh/rubans/GPU, décals, distorsion écran, volumes authored |
+| Lumière | 3,5/10 | 6,5/10 | Ombres multiples, GI/lightmaps, probes, volumétriques, area lights |
+| **Global présentation** | **≈ 3,3/10** | **≈ 6,2/10** | |
+
+**Verdict** : 8,5/10 vs AAA est hors d'atteinte sans changer de cible (PC/HDRP, assets sculptés et
+bakés, mocap, équipe d'art) ; c'est un programme multi-passes. Cible retenue par défaut : **8,5/10
+vs jeux mobiles/indés professionnels** sur le pipeline URP mobile actuel.
+
+### Programme par phases
+1. **Animation** : retarget UAL2 CC0 (`tools/blender/retarget_ual2_selected.py`) pour Idle/Run/Walk/
+   HitReact, blending de locomotion, IK pieds/mains procédurale, ragdoll à la mort.
+2. **3D / textures** : densification des kits (20k–35k tris) + bakes AO/normal/courbure uniques,
+   sets 4K pour héros/boss, LODs ennemis, variation de matériaux par pièce (usure/arêtes).
+3. **Rendu / lumière** : feature SSAO URP, GI par sondes/lightmaps, TAA/qualité caméra,
+   volumétriques légers, ombres secondaires, cookies de lumière.
+4. **VFX** : système de particules mesh + rubans (traînées de projectiles/dash), décals sol
+   persistants, distorsion écran sur overdrive/explosions, VFX de boss authored.
+5. **Validation** : revue visuelle réelle sur téléphone (captures 720×1280 et 1080×1920) entre
+   chaque phase, gate chiffrée et probes étendues à chaque incrément.
+
+Budget Hermes : plafond journalier 100 $ (85,31 $ consommés aujourd'hui) → une phase complète
+(assets + probes + smoke + APK + release) par session.
