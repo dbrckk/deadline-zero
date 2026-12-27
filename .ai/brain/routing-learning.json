@@ -2,27 +2,6 @@
   "examples": [
     {
       "rejected": [],
-      "task": "feat(godot): align telegraphed attacks with locked 3D body facing",
-      "terms": [
-        "3d",
-        "align",
-        "attacks",
-        "body",
-        "facing",
-        "feat",
-        "godot",
-        "locked",
-        "telegraphed"
-      ],
-      "tests": [],
-      "useful": [
-        "godot/scripts/Enemy.gd",
-        "godot/tests/attack_facing_lock_test.gd",
-        "godot/tests/multihit_silhouette_stability_test.gd"
-      ]
-    },
-    {
-      "rejected": [],
       "task": "feat(godot): layer accessibility-aware 3D muzzle flare geometry",
       "terms": [
         "3d",
@@ -1453,6 +1432,25 @@
         "godot/scripts/Main.gd",
         "godot/scripts/Player.gd"
       ]
+    },
+    {
+      "rejected": [],
+      "task": "feat(art): add headless Eevee review renderer for v3 assets",
+      "terms": [
+        "add",
+        "art",
+        "assets",
+        "eevee",
+        "feat",
+        "headless",
+        "renderer",
+        "review",
+        "v3"
+      ],
+      "tests": [],
+      "useful": [
+        "tools/blender/render_art_review.py"
+      ]
     }
   ],
   "generated_by": "dbrckk/repo-brain-learning-v1",
@@ -2289,6 +2287,7 @@
       "tools/blender/build_v2_armor.py": 8,
       "tools/blender/build_v2_headgear.py": 8,
       "tools/blender/generate_mpfb_character.py": 20,
+      "tools/blender/render_art_review.py": 4,
       "tools/sprites/audit_final_art_status.py": 4,
       "tools/textures/generate_character_textures.py": 12
     },
@@ -2332,6 +2331,7 @@
       "godot/scripts/AssetLibrary.gd": 4,
       "godot/tests/environment_identity_test.gd": 4,
       "godot/tests/industrial_prop_material_test.gd": 4,
+      "tools/blender/render_art_review.py": 4,
       "tools/environment/pack_environment_art.py": 4,
       "tools/environment/test_upsert_environment_atlas.py": 4,
       "tools/environment/test_validate_environment_art_contract.py": 4,
@@ -3623,6 +3623,9 @@
       "godot/scripts/Player.gd": 4,
       "godot/scripts/PostGrade.gd": 4
     },
+    "eevee": {
+      "tools/blender/render_art_review.py": 4
+    },
     "effects": {
       "godot/scripts/BurnStatusFx.gd": 4,
       "godot/scripts/Enemy.gd": 4,
@@ -4508,6 +4511,9 @@
     "hazard": {
       "godot/scripts/AssetLibrary.gd": 4,
       "godot/tests/environment_identity_test.gd": 4
+    },
+    "headless": {
+      "tools/blender/render_art_review.py": 4
     },
     "heat-scorched": {
       "godot/scripts/InfernoBlastFx.gd": 4,
@@ -6415,7 +6421,8 @@
       "godot/tests/android_play_export_contract_test.gd": 4,
       "godot/tests/boss_reveal_camera_test.gd": 4,
       "godot/tests/mobile_orientation_test.gd": 16,
-      "tools/audio/generate_deadline_zero_audio.py": 4
+      "tools/audio/generate_deadline_zero_audio.py": 4,
+      "tools/blender/render_art_review.py": 4
     },
     "rendering": {
       "android/src/androidTest/java/com/deadlinezero/game/android/AndroidResponsiveUiVisualProbeTest.java": 4,
@@ -6572,7 +6579,8 @@
       "core/src/main/java/com/deadlinezero/game/screen/VictoryScreen.java": 4,
       "core/src/main/java/com/deadlinezero/game/services/GameServices.java": 4,
       "core/src/main/java/com/deadlinezero/game/services/ReviewService.java": 4,
-      "core/src/test/java/com/deadlinezero/game/meta/ReviewPromptPolicyTest.java": 4
+      "core/src/test/java/com/deadlinezero/game/meta/ReviewPromptPolicyTest.java": 4,
+      "tools/blender/render_art_review.py": 4
     },
     "revive": {
       "core/src/main/java/com/deadlinezero/game/screen/GameScreen.java": 4
@@ -7655,6 +7663,9 @@
       "tools/blender/generate_mpfb_character.py": 12,
       "tools/blender/import_character_v2.py": 4,
       "tools/textures/generate_character_textures.py": 4
+    },
+    "v3": {
+      "tools/blender/render_art_review.py": 4
     },
     "validate": {
       "godot/scripts/ArcLinkFx.gd": 4,

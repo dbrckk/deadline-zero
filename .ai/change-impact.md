@@ -1,12 +1,15 @@
 # Change impact
 
-Base: 256af1abe4b6c6b3ee754d707193a58301ce45cb
-Head: be46027792554d8171996b5ffbc6340155c63aa9
+Base: b2468caab44afad9e78b087ad4b464b581786ff9
+Head: 6c9a25343d7c1d50437f32b9c7810efc85a18016
 
 ## Changed files
-- A tools/assets/audit_art_v3.py
+- A .github/workflows/blender-art-v3.yml
+- A tools/blender/build_art_v3.sh
+- A tools/blender/render_art_review.py
 
 ## Affected areas
+- .github
 - tools
 
 ## Related test candidates

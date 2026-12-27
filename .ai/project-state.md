@@ -61,36 +61,25 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T00:11:52Z
+Generated: 2026-12-27T00:17:15Z
 
 ### Git
 - Branch: `main`
-- Head: `be4602779255`
-- Commit date: 2026-12-27T01:11:30+01:00
-- Commit: test(art): add blocking v3 mesh/animation audit gate (red)
-- Tracked files: 1732
+- Head: `6c9a25343d7c`
+- Commit date: 2026-12-27T01:16:53+01:00
+- Commit: feat(art): add headless Eevee review renderer for v3 assets
+- Tracked files: 1735
 
 ### Recently changed files
+- `tools/blender/render_art_review.py`
+- `.github/workflows/blender-art-v3.yml`
+- `tools/blender/build_art_v3.sh`
 - `tools/assets/audit_art_v3.py`
 - `README.md`
 - `docs/ANDROID_QA_UNITY.md`
 - `docs/UNITY_MIGRATION.md`
 - `tools/unity/build_local.sh`
 - `unity/Assets/Editor/DzAndroidBuild.cs`
-- `unity/Assets/Editor/DzPlaySmoke.cs`
-- `unity/Assets/TextMesh Pro.meta`
-- `unity/Assets/TextMesh Pro/Fonts.meta`
-- `unity/Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt`
-- `unity/Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt.meta`
-- `unity/Assets/TextMesh Pro/Fonts/LiberationSans.ttf`
-- `unity/Assets/TextMesh Pro/Fonts/LiberationSans.ttf.meta`
-- `unity/Assets/TextMesh Pro/Resources.meta`
-- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials.meta`
-- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat`
-- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat.meta`
-- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset`
-- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset.meta`
-- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat`
 
 ### Project signals
 - `build.gradle`

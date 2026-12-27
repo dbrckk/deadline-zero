@@ -52,6 +52,7 @@ blender/
   add_rex_rifle.py
   animate_v2_character.py
   build_arena_kit.py
+  build_art_v3.sh
   build_enemy_armor.py
   build_enemy_signatures.py
   build_hero_kits.py
@@ -73,6 +74,7 @@ blender/
   promote_kenney_space_kit.py
   refine_rex_rifle_attack.py
   render_actor_8dir.py
+  render_art_review.py
   repair_rex_weights.py
   retarget_ual2_selected.py
   retarget_v2_animations.py
@@ -1888,6 +1890,32 @@ signal = hs.material("M_Signal_Arena", (0.04, 0.32, 0.42), 0.20, 0.5, (0.02, 0.2
 a = math.tau * i / 8 + 0.2
 ⋮----
 a = i * math.pi / 2 + 0.2
+```
+
+## File: blender/build_art_v3.sh
+```bash
+#!/usr/bin/env bash
+# Deterministic Deadline: Zero art v3 pipeline (Blender headless, no external services).
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+BIN="${BLENDER_BIN:-/opt/blender-4.5.18-linux-x64/blender}"
+if [ ! -x "$BIN" ]; then
+  echo "BLENDER_NOT_FOUND: set BLENDER_BIN to a Blender 4.5.18 binary" >&2
+  exit 2
+fi
+cd "$ROOT"
+for script in build_v2_armor.py build_v2_headgear.py build_weapons.py build_enemy_armor.py build_enemy_signatures.py; do
+  "$BIN" -b --factory-startup --python-exit-code 1 -P "tools/blender/$script"
+done
+for hero in rook vesper anvil wraith; do
+  "$BIN" -b --factory-startup --python-exit-code 1 -P tools/blender/animate_v2_character.py -- --hero "$hero"
+  "$BIN" -b --factory-startup --python-exit-code 1 -P tools/blender/import_character_v2.py -- \
+    --source "art_sources/characters_v2/survivor_${hero}.blend" \
+    --output "godot/assets/generated/actors/dz_${hero}_v2.glb" --role survivor
+done
+git checkout -- art_sources/characters_v2
+python3 tools/assets/audit_art_v3.py --json build/art-audit/v3.json
+echo "ART_V3_PIPELINE_DONE"
 ```
 
 ## File: blender/build_enemy_armor.py
@@ -3921,6 +3949,61 @@ radians = math.radians(degrees)
 action = set_action(armature, action_map[animation])
 frames = sample_frames(action, wanted)
 out_dir = root / animation / direction; out_dir.mkdir(parents=True, exist_ok=True)
+```
+
+## File: blender/render_art_review.py
+```python
+#!/usr/bin/env python3
+"""Render deterministic review stills (models + one pose per hero clip) with Eevee."""
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+GEN = ROOT / "godot/assets/generated"
+HERO_CLIPS = ["Idle_Gun", "Walk_Gun", "Run_Gun", "Idle", "Run", "Dash", "HitReact", "Death", "Victory"]
+⋮----
+def parse_args()
+⋮----
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+parser = argparse.ArgumentParser()
+⋮----
+def setup_scene(engine_override: str)
+⋮----
+scene = bpy.context.scene
+engines = [engine_override] if engine_override else ["BLENDER_EEVEE_NEXT", "BLENDER_EEVEE", "BLENDER_WORKBENCH"]
+⋮----
+bg = scene.world.node_tree.nodes.get("Background")
+⋮----
+data = bpy.data.lights.new("ReviewSun", "SUN")
+⋮----
+light = bpy.data.objects.new(f"ReviewSun{idx}", data)
+⋮----
+def setup_camera(objs)
+⋮----
+points = [o.matrix_world @ Vector(corner) for o in objs if o.type == "MESH" for corner in o.bound_box]
+⋮----
+lo = Vector((min(p.x for p in points), min(p.y for p in points), min(p.z for p in points)))
+hi = Vector((max(p.x for p in points), max(p.y for p in points), max(p.z for p in points)))
+center = (lo + hi) * 0.5
+radius = max((hi - lo).length * 0.5, 0.25)
+cam_data = bpy.data.cameras.new("ReviewCam")
+⋮----
+cam = bpy.data.objects.new("ReviewCam", cam_data)
+⋮----
+direction = Vector((0.85, -1.5, 0.75)).normalized()
+⋮----
+def render_one(glb: Path, out_png: Path, clip: str | None, engine: str)
+⋮----
+arm = next((o for o in bpy.data.objects if o.type == "ARMATURE"), None)
+action = bpy.data.actions.get(clip)
+⋮----
+def main()
+⋮----
+args = parse_args()
+out_dir = ROOT / args.out
+targets = sorted(p for sub in ("actors", "weapons", "enemies") for p in (GEN / sub).glob("*.glb"))
+⋮----
+targets = [p for p in targets if args.only in p.name]
+⋮----
+glb = GEN / "actors" / f"dz_{hero}_v2.glb"
 ```
 
 ## File: blender/repair_rex_weights.py

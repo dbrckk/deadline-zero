@@ -4,5 +4,101 @@
   "scope": "symbols defined in changed source files",
   "semantic": false,
   "note": "Dependencies are known symbol names lexically present inside the symbol's AST/source range.",
-  "symbols": {}
+  "symbols": {
+    "parse_args": {
+      "source": {
+        "file": "tools/blender/render_art_review.py",
+        "start": 17,
+        "end": 23
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "setup_scene": {
+      "source": {
+        "file": "tools/blender/render_art_review.py",
+        "start": 26,
+        "end": 52
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "setup_camera": {
+      "source": {
+        "file": "tools/blender/render_art_review.py",
+        "start": 55,
+        "end": 70
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "render_one": {
+      "source": {
+        "file": "tools/blender/render_art_review.py",
+        "start": 73,
+        "end": 89
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "setup_camera",
+          "definitions": [
+            {
+              "file": "tools/blender/render_art_review.py",
+              "line": 55,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "setup_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/render_art_review.py",
+              "line": 26,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 2
+    },
+    "main": {
+      "source": {
+        "file": "tools/blender/render_art_review.py",
+        "start": 92,
+        "end": 212
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "parse_args",
+          "definitions": [
+            {
+              "file": "tools/blender/render_art_review.py",
+              "line": 17,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "render_one",
+          "definitions": [
+            {
+              "file": "tools/blender/render_art_review.py",
+              "line": 73,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 2
+    }
+  }
 }

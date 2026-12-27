@@ -1,17 +1,60 @@
 {
   "schema_version": 1,
   "generated_by": "dbrckk/repo-brain",
-  "base": "d692db750484965620cd693a7bcc817be31284f8",
-  "head": "be46027792554d8171996b5ffbc6340155c63aa9",
+  "base": "be46027792554d8171996b5ffbc6340155c63aa9",
+  "head": "6c9a25343d7c1d50437f32b9c7810efc85a18016",
   "index_mode": "incremental",
   "changed_files": [
     {
-      "path": "tools/assets/audit_art_v3.py",
+      "path": ".github/workflows/blender-art-v3.yml",
+      "status": "A"
+    },
+    {
+      "path": "tools/blender/build_art_v3.sh",
+      "status": "A"
+    },
+    {
+      "path": "tools/blender/render_art_review.py",
       "status": "A"
     }
   ],
-  "changed_source_files": [],
-  "impacted_files": [],
-  "impacted_symbols": [],
+  "changed_source_files": [
+    "tools/blender/render_art_review.py"
+  ],
+  "impacted_files": [
+    "tools/blender/render_art_review.py"
+  ],
+  "impacted_symbols": [
+    {
+      "name": "parse_args",
+      "kind": "function",
+      "file": "tools/blender/render_art_review.py",
+      "line": 17
+    },
+    {
+      "name": "setup_scene",
+      "kind": "function",
+      "file": "tools/blender/render_art_review.py",
+      "line": 26
+    },
+    {
+      "name": "setup_camera",
+      "kind": "function",
+      "file": "tools/blender/render_art_review.py",
+      "line": 55
+    },
+    {
+      "name": "render_one",
+      "kind": "function",
+      "file": "tools/blender/render_art_review.py",
+      "line": 73
+    },
+    {
+      "name": "main",
+      "kind": "function",
+      "file": "tools/blender/render_art_review.py",
+      "line": 92
+    }
+  ],
   "selected_tests": []
 }
