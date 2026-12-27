@@ -19,7 +19,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 22;
+        public const int ProbeCount = 23;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -1142,6 +1142,34 @@ namespace DeadlineZero.EditorTools
             }
         }
 
+        public static void VisualV12Probe()
+        {
+            try
+            {
+                Material armor = DzAssetLibrary.ProductionMaterial("armor_main");
+                if (armor == null || !armor.HasProperty("_MicroStrength"))
+                {
+                    Fail("visual_v12 micro_strength_missing");
+                    return;
+                }
+                Pass("visual_v12 micro_detail=1 anisotropic=force");
+                DzFx.ResetForProbe();
+                DzFx.Scorch(new Vector3(0f, 0.03f, 0f), 1f);
+                int scorch = DzFx.ActiveCount;
+                DzFx.ResetForProbe();
+                if (scorch <= 0)
+                {
+                    Fail("visual_v12 scorch=" + scorch);
+                    return;
+                }
+                Pass("visual_v12 scorch=" + scorch);
+            }
+            catch (Exception ex)
+            {
+                Fail("visual_v12_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+        }
+
         private static int CountArmorBones(GameObject root)
         {
             int count = 0;
@@ -1181,6 +1209,7 @@ namespace DeadlineZero.EditorTools
             VisualV9Probe();
             VisualV10Probe();
             VisualV11Probe();
+            VisualV12Probe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }

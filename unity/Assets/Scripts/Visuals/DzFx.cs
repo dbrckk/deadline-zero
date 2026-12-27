@@ -65,6 +65,7 @@ namespace DeadlineZero.Visuals
             int sparks = (kill ? 8 : 4) / (reduced ? 2 : 1);
             if (kill)
             {
+                Scorch(new Vector3(position.x, 0.03f, position.z), 0.9f * s);
                 int puffs = reduced ? 1 : 3;
                 for (int i = 0; i < puffs; i++)
                 {
@@ -193,6 +194,23 @@ namespace DeadlineZero.Visuals
             Vector3 drift = new Vector3(Random.Range(-0.15f, 0.15f), Random.Range(0.25f, 0.5f), Random.Range(-0.15f, 0.15f)) * s;
             _runner.Spawn("fx_puff", position, drift, color, 0.32f * s, 0.95f * s,
                 Random.Range(0.32f, 0.5f), false, 1f, -0.45f, 1.6f, 0f, Random.Range(0f, 360f));
+        }
+
+        public static void Scorch(Vector3 position, float scale = 1f)
+        {
+            EnsureRunner();
+            if (_runner == null)
+            {
+                return;
+            }
+            float s = Mathf.Max(0.35f, scale);
+            for (int i = 0; i < 2; i++)
+            {
+                Vector3 offset = new Vector3(Random.Range(-0.22f, 0.22f), 0.02f, Random.Range(-0.22f, 0.22f)) * s;
+                _runner.Spawn("fx_puff", position + offset, Vector3.zero,
+                    new Color(0.10f, 0.09f, 0.08f, 0.52f), 0.75f * s, 1.25f * s, 3.4f, true, 1f, 0f, 0.35f,
+                    0f, Random.Range(0f, 360f));
+            }
         }
 
         public static void ResetForProbe()

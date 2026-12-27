@@ -56,6 +56,7 @@ namespace DeadlineZero
             }
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable;
 
             _profile = DzSaveProfile.LoadProfile();
             _settings = DzGameSettings.Load();

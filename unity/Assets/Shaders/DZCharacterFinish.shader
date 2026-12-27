@@ -14,6 +14,7 @@ Shader "DeadlineZero/DZCharacterFinish"
         _RimTint("Rim Tint", Range(0.0, 1.0)) = 0.35
         _DetailScale("Detail Scale", Float) = 4.0
         _DetailStrength("Detail Strength", Float) = 0.18
+        _MicroStrength("Triplanar Micro Strength", Range(0.0, 1.0)) = 0.28
         _SssColor("SSS Color", Color) = (0.55, 0.20, 0.12, 1)
         _SssStrength("SSS Strength", Range(0.0, 1.0)) = 0.0
         _Wetness("Wetness", Range(0.0, 1.0)) = 0.0
@@ -68,6 +69,7 @@ Shader "DeadlineZero/DZCharacterFinish"
                 float _RimTint;
                 float _DetailScale;
                 float _DetailStrength;
+                float _MicroStrength;
                 float _SssStrength;
                 float _Wetness;
                 float _FabricAnisotropy;
@@ -172,6 +174,13 @@ Shader "DeadlineZero/DZCharacterFinish"
                 float3 nTriY = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalTex, sampler_NormalTex, triP.xz), 1.0);
                 float3 nTriZ = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalTex, sampler_NormalTex, triP.xy), 1.0);
                 float3 nTri = normalize(nTriX * triW.x + nTriY * triW.y + nTriZ * triW.z);
+                // v12: second-scale triplanar micro-normal so procedural kits keep close-up detail.
+                float3 microP = triP * max(_DetailScale, 1.0);
+                float3 mX = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalTex, sampler_NormalTex, microP.zy), 1.0);
+                float3 mY = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalTex, sampler_NormalTex, microP.xz), 1.0);
+                float3 mZ = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalTex, sampler_NormalTex, microP.xy), 1.0);
+                float3 nTriMicro = normalize(mX * triW.x + mY * triW.y + mZ * triW.z);
+                nTri = normalize(nTri + (nTriMicro - float3(0.0, 0.0, 1.0)) * _MicroStrength);
                 float triSelect = step(0.5, _Triplanar);
 
                 float4 albedo_sample = lerp(albedoUV, albedoTri, triSelect);
@@ -255,6 +264,7 @@ Shader "DeadlineZero/DZCharacterFinish"
                 float _RimTint;
                 float _DetailScale;
                 float _DetailStrength;
+                float _MicroStrength;
                 float _SssStrength;
                 float _Wetness;
                 float _FabricAnisotropy;

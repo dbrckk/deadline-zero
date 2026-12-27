@@ -406,6 +406,20 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
     https://github.com/dbrckk/deadline-zero/releases/tag/android-test-48).
   - Reste : revue visuelle sur téléphone (force de la vague, densité de la poussière), workflow
     `blender-art-v3.yml`, CI Unity (401).
+- **Passe micro-détail & VFX au sol v12 (2026-12-27, `android-test-49`)** :
+  - Matière : `DZCharacterFinish` ajoute une seconde échelle de normale triplanaire
+    (`_MicroStrength`, 0,28 par défaut, fréquence `_DetailScale`) pour le détail de proximité des
+    kits sans UV ; `QualitySettings.anisotropicFiltering = ForceEnable` dans `GameRoot.Awake`.
+  - VFX : `DzFx.Scorch` (2 quadres alpha au sol, 0,75→1,25×, 3,4 s) déclenché à chaque mise à mort
+    dans `DzFx.Impact` (via `DZFxSmoke`, mode quad au sol du pool).
+  - Validation : `DZ_PROBES_ALL_OK count=23` (`visual_v12 micro_detail=1 anisotropic=force`,
+    `visual_v12 scorch=2`), smoke `DZ_PLAY_SMOKE frames=8147 labels=56 labels_with_text=49
+    labels_with_font=56 enemies=8 animators=9 exceptions=0`, build test `probes=23` →
+    pré-release `android-test-49` (APK 71 761 731 o, sha256
+    `6e350be62311761ce19b577574fed242f7be186d95827aa29fbb1d882406e70a`,
+    https://github.com/dbrckk/deadline-zero/releases/tag/android-test-49).
+  - Reste : revue visuelle sur téléphone (micro-normale trop marquée ?, taches au sol), workflow
+    `blender-art-v3.yml`, CI Unity (401).
 
 ## Overtime + self-hosted status
 

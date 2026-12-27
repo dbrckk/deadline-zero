@@ -68,3 +68,20 @@ vs jeux mobiles/indés professionnels** sur le pipeline URP mobile actuel.
 
 Budget Hermes : plafond journalier 100 $ (85,31 $ consommés aujourd'hui) → une phase complète
 (assets + probes + smoke + APK + release) par session.
+
+### Notation estimée après les passes v8 → v12 (2026-12-27, `android-test-49`)
+
+| Aspect | v7 (AAA / pro) | v12 estimé (AAA / pro) | Provenant de |
+|---|---:|---:|---|
+| Modélisation 3D | 3,5 / 6,5 | 3,8 / 7,0 | silhouette V2Chest/V2Belt enrichie (6 068 tris), LODs |
+| Textures / matériaux | 3,0 / 6,0 | 3,5 / 6,8 | grunge 3D, micro-normale triplanaire, anisotropie |
+| Animation | 2,5 / 5,5 | 3,0 / 6,2 | mouvement secondaire additif, recul d'impact, Idle regen |
+| Shaders / rendu | 4,0 / 7,0 | 4,8 / 8,0 | SSAO BlueNoise demi-rés, distorsion vague, grain/grunge |
+| VFX | 3,0 / 6,0 | 3,7 / 7,0 | fumée alpha, poussière de pas, taches au sol, onde écran |
+| Lumière | 3,5 / 6,5 | 4,2 / 7,4 | cookie gobo, ombre douce de remplissage, SSAO |
+| **Global présentation** | **≈ 3,3 / ≈ 6,2** | **≈ 4,0 / ≈ 7,1** | |
+
+**Écart restant pour 8,5/10 vs pro mobile** : assets sculptés + bakes uniques (pas de géométrie
+procédurale), mocap/IK réelle (UAL2 absente du disque), LODs ennemis, VFX authored (particules
+mesh/rubans), TAA/volumétriques/GI. Ces points exigent du contenu d'art externe et plusieurs
+sessions ; la cible 8,5 vs AAA reste hors d'atteinte sur le pipeline URP mobile procédural actuel.
