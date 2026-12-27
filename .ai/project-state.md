@@ -71,19 +71,27 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T02:22:41Z
+Generated: 2026-12-27T02:28:23Z
 
 ### Git
 - Branch: `main`
-- Head: `822416030e43`
-- Commit date: 2026-12-27T03:21:41+01:00
-- Commit: feat(art): visual pass v6 — armored gauntlets, aura wobble, pickup collect FX, telegraph punch clips, hero fill light
+- Head: `dd55c6400f4d`
+- Commit date: 2026-12-27T03:27:55+01:00
+- Commit: feat(fx): visual pass v7 — status effect embers/shock arcs, boss phase light and impact burst
 - Tracked files: 1784
 
 ### Recently changed files
 - `README.md`
 - `docs/ANDROID_QA_UNITY.md`
 - `docs/UNITY_MIGRATION.md`
+- `unity/Assets/Editor/DzMigrationProbes.cs`
+- `unity/Assets/Scripts/Gameplay/Enemy.cs`
+- `unity/Assets/Scripts/Visuals/DzFx.cs`
+- `play/store/phone-screenshots/01-first-playable.png`
+- `play/store/phone-screenshots/02-midrun-pressure.png`
+- `play/store/phone-screenshots/03-boss-encounter.png`
+- `play/store/phone-screenshots/04-upgrade-choice.png`
+- `play/store/phone-screenshots/05-run-end.png`
 - `godot/assets/generated/actors/dz_v2_armor_anvil.glb`
 - `godot/assets/generated/actors/dz_v2_armor_anvil_lod1.glb`
 - `godot/assets/generated/actors/dz_v2_armor_anvil_lod2.glb`
@@ -93,14 +101,6 @@ Generated: 2026-12-27T02:22:41Z
 - `godot/assets/generated/actors/dz_v2_armor_vesper.glb`
 - `godot/assets/generated/actors/dz_v2_armor_vesper_lod1.glb`
 - `godot/assets/generated/actors/dz_v2_armor_vesper_lod2.glb`
-- `godot/assets/generated/actors/dz_v2_armor_wraith.glb`
-- `godot/assets/generated/actors/dz_v2_armor_wraith_lod1.glb`
-- `godot/assets/generated/actors/dz_v2_armor_wraith_lod2.glb`
-- `tools/blender/build_v2_armor.py`
-- `unity/Assets/Editor/DzMigrationProbes.cs`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_anvil_v2.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_rook_v2.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_anvil.fbx`
 
 ### Project signals
 - `build.gradle`
