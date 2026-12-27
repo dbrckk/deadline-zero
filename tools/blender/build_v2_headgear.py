@@ -37,6 +37,37 @@ def mat_glow(hero: str):
     return hs.material("M_Accent_Glow", (0.35, 0.50, 0.58), 0.0, 0.30, color, 2.0)
 
 
+def decorate_helmet(hero, m, r, g, main, rubber, glow):
+    # Bolts de jupe + rails latéraux + module arrière communs aux 4 héros.
+    for sx in (-1, 1):
+        for zb in (1.640, 1.700):
+            m.append(hs.cylinder(f"HelmBolt_{sx}_{zb}", 0.010, 0.016, (sx * 0.150, -0.075, zb),
+                                 (0.0, math.pi / 2, 0.0), main, vertices=6, bevel=0.0))
+        m.append(hs.box(f"HelmRail_{sx}", (0.020, 0.190, 0.026), (sx * 0.150, -0.030, 1.742), mat=main, bevel=0.005))
+        m.append(hs.pipe(f"HelmHose_{sx}", [(sx * 0.120, 0.070, 1.640), (sx * 0.155, 0.020, 1.590),
+                                            (sx * 0.120, -0.090, 1.560)], 0.010, rubber))
+        r.append(hs.box(f"HelmVent_{sx}", (0.030, 0.086, 0.012), (sx * 0.148, 0.010, 1.640), mat=rubber, bevel=0.003))
+    m.append(hs.cylinder("HelmRearModule", 0.052, 0.040, (0.0, 0.116, 1.672), (math.pi / 2, 0.0, 0.0), main, vertices=10, bevel=0.005))
+    g.append(hs.box("HelmRearLed", (0.026, 0.014, 0.014), (0.0, 0.140, 1.672), mat=glow, bevel=0.003))
+    # Crête spécifique par héros (silhouette lisible à l'échelle téléphone).
+    if hero == "rook":
+        m.append(hs.box("CrestFin", (0.022, 0.170, 0.070), (0.0, -0.040, 1.812), mat=main, bevel=0.006))
+        g.append(hs.box("CrestLamp", (0.014, 0.040, 0.016), (0.0, -0.070, 1.840), mat=glow, bevel=0.003))
+    elif hero == "vesper":
+        for sx in (-1, 1):
+            m.append(hs.box(f"CrestWing_{sx}", (0.020, 0.140, 0.110), (sx * 0.106, -0.010, 1.800), mat=main, bevel=0.006,
+                            rot=(0.0, math.radians(sx * 22), 0.0)))
+    elif hero == "anvil":
+        for i in range(3):
+            m.append(hs.box(f"CrestRib_{i}", (0.036, 0.110, 0.036), (0.0, -0.090 + i * 0.060, 1.826), mat=main, bevel=0.006))
+        m.append(hs.cylinder("CrestBoss", 0.030, 0.024, (0.0, 0.080, 1.800), (0.0, 0.0, 0.0), main, vertices=8, bevel=0.004))
+    else:  # wraith
+        for sx in (-1, 1):
+            m.append(hs.box(f"CrestHorn_{sx}", (0.020, 0.180, 0.030), (sx * 0.128, 0.020, 1.812), mat=main, bevel=0.005,
+                            rot=(math.radians(-18), 0.0, math.radians(sx * 10))))
+        g.append(hs.box("CrestSlit", (0.090, 0.016, 0.010), (0.0, -0.120, 1.800), mat=glow, bevel=0.002))
+
+
 def build_hero(hero: str) -> None:
     hs.reset_scene()
     main, rubber, glow = mat_main(), mat_rubber(), mat_glow(hero)
@@ -102,12 +133,14 @@ def build_hero(hero: str) -> None:
             m.append(hs.cylinder(f"MaskFilter_{sx}", 0.044, 0.075, (sx * 0.060, -0.225, 1.575),
                                  (math.pi / 2, 0, 0), mat=main, vertices=10, bevel=0.005))
             g.append(hs.box(f"MaskEye_{sx}", (0.038, 0.016, 0.016), (sx * 0.050, -0.232, 1.705), mat=glow, bevel=0.003))
+    decorate_helmet(hero, m, r, g, main, rubber, glow)
     obj = hs.join_objects(m + r + g, "V2Helmet")
     obj["dz_bone"] = "Head"
     obj["dz_bone_role"] = "rigid"
     while obj.data.uv_layers:
         obj.data.uv_layers.remove(obj.data.uv_layers[0])
     tris = hs.tri_budget([obj])
+    assert 2100 <= tris <= 2900, f"v2 helmet {hero} tris {tris} out of budget"
     hs.export_glb(OUT / f"dz_v2_helmet_{hero}.glb", [obj], f"dz_v2_helmet_{hero}", "survivor_helmet")
     print(f"V2_HEADGEAR_EXPORTED hero={hero} tris={tris} nodes=1")
 
