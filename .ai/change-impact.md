@@ -1,14 +1,16 @@
 # Change impact
 
-Base: 3b80aa71d0595959f9e4e33bd8cb7646477dbc0c
-Head: c8f8147416640b18ea0cd89259a21d6bff725e33
+Base: e3291efe7b247fa50547a0c42308aa65acff59db
+Head: ada5aa99ffb8f0615c1469bd13b1859457411940
 
 ## Changed files
-- M godot/assets/generated/actors/dz_v2_helmet_anvil.glb
-- M godot/assets/generated/actors/dz_v2_helmet_rook.glb
-- M godot/assets/generated/actors/dz_v2_helmet_vesper.glb
-- M godot/assets/generated/actors/dz_v2_helmet_wraith.glb
-- M tools/blender/build_v2_headgear.py
+- M godot/assets/generated/weapons/dz_weapon_arc.glb
+- M godot/assets/generated/weapons/dz_weapon_cryo.glb
+- M godot/assets/generated/weapons/dz_weapon_inferno.glb
+- M godot/assets/generated/weapons/dz_weapon_rail.glb
+- M godot/assets/generated/weapons/dz_weapon_scatter.glb
+- M godot/assets/generated/weapons/dz_weapon_vanguard.glb
+- M tools/blender/build_weapons.py
 
 ## Affected areas
 - godot

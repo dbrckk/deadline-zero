@@ -61,16 +61,23 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T00:19:09Z
+Generated: 2026-12-27T00:21:02Z
 
 ### Git
 - Branch: `main`
-- Head: `c8f814741664`
-- Commit date: 2026-12-27T01:18:39+01:00
-- Commit: feat(art): enrich survivor v3 helmets with rails, hoses and hero crests
+- Head: `ada5aa99ffb8`
+- Commit date: 2026-12-27T01:20:39+01:00
+- Commit: feat(art): v3 weapon detail pass (rails, vents, foregrips, glow lines)
 - Tracked files: 1735
 
 ### Recently changed files
+- `godot/assets/generated/weapons/dz_weapon_arc.glb`
+- `godot/assets/generated/weapons/dz_weapon_cryo.glb`
+- `godot/assets/generated/weapons/dz_weapon_inferno.glb`
+- `godot/assets/generated/weapons/dz_weapon_rail.glb`
+- `godot/assets/generated/weapons/dz_weapon_scatter.glb`
+- `godot/assets/generated/weapons/dz_weapon_vanguard.glb`
+- `tools/blender/build_weapons.py`
 - `godot/assets/generated/actors/dz_v2_helmet_anvil.glb`
 - `godot/assets/generated/actors/dz_v2_helmet_rook.glb`
 - `godot/assets/generated/actors/dz_v2_helmet_vesper.glb`
@@ -84,13 +91,6 @@ Generated: 2026-12-27T00:19:09Z
 - `godot/assets/generated/actors/dz_v2_armor_rook_lod2.glb`
 - `godot/assets/generated/actors/dz_v2_armor_vesper.glb`
 - `godot/assets/generated/actors/dz_v2_armor_vesper_lod1.glb`
-- `godot/assets/generated/actors/dz_v2_armor_vesper_lod2.glb`
-- `godot/assets/generated/actors/dz_v2_armor_wraith.glb`
-- `godot/assets/generated/actors/dz_v2_armor_wraith_lod1.glb`
-- `godot/assets/generated/actors/dz_v2_armor_wraith_lod2.glb`
-- `tools/blender/build_v2_armor.py`
-- `tools/blender/render_art_review.py`
-- `.github/workflows/blender-art-v3.yml`
 
 ### Project signals
 - `build.gradle`

@@ -1072,12 +1072,13 @@
         "godot/tests/pressure_frame_render_test.gd",
         "tools/audio/generate_deadline_zero_audio.py",
         "tools/blender/build_survivor_armor.py",
+        "tools/blender/build_weapons.py",
         "tools/environment/pack_environment_art.py",
         "tools/environment/qa_environment_candidates.py",
         "tools/environment/test_validate_environment_art_contract.py",
         "tools/environment/validate_environment_art_contract.py"
       ],
-      "in_degree": 38,
+      "in_degree": 39,
       "out_degree": 4
     },
     "core/src/main/java/com/deadlinezero/game/config/AccessibilitySettings.java": {
@@ -8502,11 +8503,12 @@
     },
     "tools/blender/build_weapons.py": {
       "dependencies": [
+        "core/src/main/java/com/deadlinezero/game/combat/WeaponSignatureRuntime.java",
         "tools/blender/dz_hard_surface.py"
       ],
       "dependents": [],
       "in_degree": 0,
-      "out_degree": 1
+      "out_degree": 2
     },
     "tools/blender/dz_hard_surface.py": {
       "dependencies": [

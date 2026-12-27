@@ -3175,6 +3175,8 @@ def add_grip(m, p, trigger_parts, metal, poly, glow, x=0.0, z=0.03, y=-0.05)
 """Common pistol grip, trigger housing/guard and trigger seated under the receiver."""
 gy = y + 0.030
 ⋮----
+"""v3 attachment pack: casing bolts, side rails, vents, foregrip, barrel clamp, glow line."""
+⋮----
 def build_vanguard()
 ⋮----
 # receiver group

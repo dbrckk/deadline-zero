@@ -5,993 +5,2581 @@
   "semantic": false,
   "note": "Occurrences are lexical word matches; verify source/LSP/compiler data before relying on them.",
   "symbols": {
-    "mats": {
+    "B": {
       "definition": {
-        "file": "tools/blender/build_v2_armor.py",
-        "line": 17,
+        "file": "tools/blender/build_weapons.py",
+        "line": 25,
         "kind": "function",
         "language": "python"
       },
       "occurrences": [
         {
-          "file": "tools/assets/audit_art_v3.py",
-          "line": 153,
-          "preview": "for rel, (lo, hi, mats) in sorted(asset_gates().items()):",
+          "file": "core/src/main/java/com/deadlinezero/game/screen/MenuScreen.java",
+          "line": 363,
+          "preview": "if (Gdx.input.isKeyJustPressed(Input.Keys.B)) {",
           "definition_candidate": false
         },
         {
-          "file": "tools/assets/audit_art_v3.py",
-          "line": 162,
-          "preview": "ok = lo <= tris <= hi and (mats is None or mats <= found_mats)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/assets/audit_art_v3.py",
-          "line": 164,
-          "preview": "failures.append(f\"{rel}: tris={tris} bounds=[{lo},{hi}] mats={sorted(found_mats)}\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/assets/audit_art_v3.py",
-          "line": 165,
-          "preview": "print(f\"ART_V3 FAIL {rel} tris={tris} bounds=[{lo},{hi}] mats={sorted(found_mats)}\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/assets/audit_art_v3.py",
-          "line": 173,
-          "preview": "mats = {m.get(\"name\", \"\") for m in doc.get(\"materials\", [])}",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/assets/audit_art_v3.py",
-          "line": 177,
-          "preview": "ok = HERO_TRI[0] <= tris <= HERO_TRI[1] and HERO_MATS <= mats",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/assets/audit_art_v3.py",
-          "line": 179,
-          "preview": "failures.append(f\"{rel}: tris={tris} mats={sorted(mats)}\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/assets/validate_generated_kenney_glb.py",
-          "line": 53,
-          "preview": "mats=len(doc.get(\"materials\",[])); imgs=len(doc.get(\"images\",[]))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/assets/validate_generated_kenney_glb.py",
-          "line": 56,
-          "preview": "if mats>2: errors.append(f\"{name}: {mats} materials > 2\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/assets/validate_generated_kenney_glb.py",
-          "line": 59,
-          "preview": "print(f\"DZ_KENNEY_GLB_OK {name} triangles={tri} materials={mats} bytes={size}\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 44,
-          "preview": "def mats():",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 79,
-          "preview": "armor, strap, glow = mats()",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_landmarks.py",
+          "file": "core/src/test/java/com/deadlinezero/game/config/LocalizationGlyphSanitizerTest.java",
           "line": 11,
-          "preview": "def group_export(asset_id, parts, hooks, mats):",
+          "preview": "String source = \"A \u2022 B \u2039 C \u203a D \u2190 E \u2192 F \u2191 G \u2193 H \u2013 I \u2014 J \u2026 K\";",
           "definition_candidate": false
         },
         {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 17,
-          "preview": "def mats(hero: str):",
+          "file": "core/src/test/java/com/deadlinezero/game/config/LocalizationGlyphSanitizerTest.java",
+          "line": 15,
+          "preview": "assertEquals(\"A | B < C > D <- E -> F ^ G v H - I - J ... K\", sanitized);",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/StageCatalog.gd",
+          "line": 143,
+          "preview": "return \"B\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "godot/scripts/StageCatalog.gd",
+          "line": 149,
+          "preview": "return \"B\"",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/assets/audit_art_v3.py",
+          "line": 44,
+          "preview": "COMPONENT = {5126: (\"f\", 4), 5123: (\"H\", 2), 5125: (\"I\", 4), 5121: (\"B\", 1)}",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 25,
+          "preview": "def B(p):",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 35,
+          "preview": "return hs.box(name, (size[0], size[2], size[1]), B(loc), mat=mat,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 46,
+          "preview": "return hs.cylinder(name, r, depth, B(loc), brot(gr), mat, vertices=vertices,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 55,
+          "preview": "return hs.pipe(name, [B(p) for p in points], radius, mat, resolution=resolution)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 69,
+          "preview": "obj.location = B(loc)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 112,
+          "preview": "verts.append(B(p))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 127,
+          "preview": "return hs.lathe(name, prof, (B(loc)[0], B(loc)[1], B(loc)[2] - r * 0.5), mat=mat,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 133,
+          "preview": "obj.location = B(loc)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 369,
+          "preview": "s.append(hs.lathe(node_name + \"_Body\", prof, B((0, 0, 0)), mat=sac_mat, segments=8, bevel=0.006))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 414,
+          "preview": "B((0, 1.415, 0.060)), mat=metal, segments=10, bevel=0.008))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 552,
+          "preview": "B((0.0, 1.40, -0.52)), mat=glow, segments=12, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 635,
+          "preview": "B((0, 0.0, 0)), mat=trim, segments=8, bevel=0.012))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 638,
+          "preview": "B((0, 0.0, 0)), mat=metal, segments=12, bevel=0.010))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 26,
+          "preview": "def B(p):",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 33,
+          "preview": "return hs.box(name, (size[0], size[2], size[1]), B(loc), mat=mat,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 40,
+          "preview": "return hs.cylinder(name, r, depth, B(loc), (rot_g[0], -rot_g[2], rot_g[1]),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 49,
+          "preview": "return hs.lathe(name, profile, B(loc), mat=mat, segments=segments, bevel=bevel)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 53,
+          "preview": "return hs.pipe(name, [B(p) for p in points], radius, mat, resolution=resolution)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 77,
+          "preview": "obj.location = B(loc)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 105,
+          "preview": "obj.location = B(loc)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 25,
+          "preview": "def B(p):",
           "definition_candidate": true
         },
         {
-          "file": "tools/blender/build_v2_armor.py",
+          "file": "tools/blender/build_weapons.py",
+          "line": 32,
+          "preview": "return hs.box(name, (size[0], size[2], size[1]), B(loc), mat=mat,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 39,
+          "preview": "return hs.cylinder(name, r, depth, B(loc), (rot_g[0], -rot_g[2], rot_g[1]),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 48,
+          "preview": "return hs.pipe(name, [B(p) for p in points], radius, mat, resolution=resolution)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 69,
+          "preview": "obj.location = B(loc)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 98,
+          "preview": "obj.location = B(loc)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
           "line": 130,
-          "preview": "main, rubber, glow = mats(hero)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/style_rex_materials.py",
-          "line": 50,
-          "preview": "mats=[",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/style_rex_materials.py",
-          "line": 59,
-          "preview": "for m in mats: o.data.materials.append(m)",
+          "preview": "socket.location = B(muzzle)",
           "definition_candidate": false
         }
       ],
-      "occurrence_count": 17
+      "occurrence_count": 33
     },
-    "finish": {
+    "gbox": {
       "definition": {
-        "file": "tools/blender/build_v2_armor.py",
+        "file": "tools/blender/build_weapons.py",
         "line": 30,
         "kind": "function",
         "language": "python"
       },
       "occurrences": [
         {
-          "file": "godot/scripts/ArcLinkFx.gd",
-          "line": 28,
-          "preview": "static func spawn_link(parent: Node3D, start: Vector3, finish: Vector3, branch: int = 0) -> DZArcLinkFx:",
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 34,
+          "preview": "def gbox(name, size, loc, mat, bevel=0.014, rot=(0, 0, 0)):",
           "definition_candidate": false
         },
         {
-          "file": "godot/scripts/ArcLinkFx.gd",
-          "line": 31,
-          "preview": "var distance := start.distance_to(finish)",
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 185,
+          "preview": "m.append(gbox(\"CuffTop\", (0.130, 0.050, 0.150), (0, 0.062, -0.130), metal, 0.014))",
           "definition_candidate": false
         },
         {
-          "file": "godot/scripts/ArcLinkFx.gd",
-          "line": 42,
-          "preview": "effect.end_at = finish",
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 186,
+          "preview": "m.append(gbox(\"CuffBottom\", (0.112, 0.040, 0.132), (0, -0.056, -0.130), metal, 0.012))",
           "definition_candidate": false
         },
         {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 244,
-          "preview": "# not primitive stand-ins. Reuse the same bounded six-finish PBR palette.",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 276,
-          "preview": "# batched into seven PBR finish meshes, shared by each placed instance.",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 295,
-          "preview": "var finish := \"steel\"",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 297,
-          "preview": "finish = \"alarm\"",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 299,
-          "preview": "finish = \"recess\"",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 301,
-          "preview": "finish = \"hazard\"",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 303,
-          "preview": "finish = \"signal\"",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 305,
-          "preview": "finish = \"rust\"",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 307,
-          "preview": "finish = \"slat\"",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 308,
-          "preview": "var material := _industrial_kit_material(finish)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 317,
-          "preview": "static func _industrial_kit_material(finish: String) -> StandardMaterial3D:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 318,
-          "preview": "if _industrial_kit_material_cache.has(finish):",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 319,
-          "preview": "return _industrial_kit_material_cache[finish] as StandardMaterial3D",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 321,
-          "preview": "match finish:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 360,
-          "preview": "# across every imported bolt, face and brace of the same finish. This adds",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 364,
-          "preview": "match finish:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 376,
-          "preview": "mat.normal_scale = 0.33 if finish == \"steel\" else 0.47",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 388,
-          "preview": "if finish == \"steel\":",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 390,
-          "preview": "elif finish == \"slat\":",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 394,
-          "preview": "_industrial_kit_material_cache[finish] = mat",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 707,
-          "preview": "static func _production_glow(finish: String, color: Color) -> StandardMaterial3D:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 708,
-          "preview": "if _production_glow_cache.has(finish):",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 709,
-          "preview": "return _production_glow_cache[finish] as StandardMaterial3D",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 718,
-          "preview": "_production_glow_cache[finish] = mat",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 829,
-          "preview": "static func production_material(finish: String) -> StandardMaterial3D:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 830,
-          "preview": "if _production_material_cache.has(finish):",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 831,
-          "preview": "return _production_material_cache[finish] as StandardMaterial3D",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 834,
-          "preview": "match finish:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 870,
-          "preview": "return _production_glow(finish, Color(1.0, 0.30, 0.05))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 872,
-          "preview": "return _production_glow(finish, Color(0.32, 1.0, 0.64))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 874,
-          "preview": "return _production_glow(finish, Color(0.30, 0.78, 1.0))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 876,
-          "preview": "return _production_glow(finish, Color(0.50, 0.72, 1.0))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 878,
-          "preview": "return _production_glow(finish, Color(1.0, 0.56, 0.12))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 880,
-          "preview": "return _production_glow(finish, Color(1.0, 0.36, 0.08))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 882,
-          "preview": "return _production_glow(finish, Color(0.20, 1.0, 0.58))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 884,
-          "preview": "return _production_glow(finish, Color(0.08, 0.42, 0.56))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 911,
-          "preview": "return _production_glow(finish, Color(0.55, 0.75, 0.95))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 918,
-          "preview": "_production_material_cache[finish] = mat",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 1933,
-          "preview": "# and illuminated alarm lenses. Every finish reuses the existing PBR kit.",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/arc_chain_link_fx_test.gd",
-          "line": 20,
-          "preview": "var finish := Vector3(4.0, 0.62, 1.8)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/arc_chain_link_fx_test.gd",
-          "line": 21,
-          "preview": "var first := ARC_FX.spawn_link(root, start, finish)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/arc_chain_link_fx_test.gd",
-          "line": 22,
-          "preview": "var duplicate := ARC_FX.spawn_link(root, start + Vector3.FORWARD, finish + Vector3.FORWARD, 1)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/arc_chain_link_fx_test.gd",
-          "line": 60,
-          "preview": "last_distance = minf(last_distance, vertex.distance_to(finish - start))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/arc_chain_link_fx_test.gd",
-          "line": 130,
-          "preview": "ARC_FX.spawn_link(root, start, finish, index)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/industrial_kit_pbr_budget_test.gd",
-          "line": 48,
-          "preview": "var finish := mesh.get_surface_override_material(surface) as StandardMaterial3D",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/industrial_kit_pbr_budget_test.gd",
-          "line": 50,
-          "preview": "if finish == null or duplicate_finish != finish:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/industrial_kit_pbr_budget_test.gd",
-          "line": 54,
-          "preview": "if maxf(finish.albedo_color.r, maxf(finish.albedo_color.g, finish.albedo_color.b)) > 0.75:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/industrial_kit_pbr_budget_test.gd",
-          "line": 58,
-          "preview": "if finish.roughness < 0.45 or finish.metallic < 0.15:",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/multihit_silhouette_stability_test.gd",
-          "line": 65,
-          "preview": "push_error(\"Repeated hit flash did not finish: %s\" % kind)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/offscreen_threat_priority_test.gd",
-          "line": 12,
-          "preview": "# SceneTree._initialize() runs before initial nodes finish entering the tree.",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 69,
-          "preview": "def finish(piece_objs, name, bone):",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 99,
-          "preview": "objects.append(finish(m + r + g, \"EnemyHelmet\", \"Head\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 123,
-          "preview": "objects.append(finish(m + r + g, \"EnemyChest\", \"Torso\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 134,
-          "preview": "objects.append(finish(m + r + g, \"EnemyBelt\", \"Hips\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 147,
-          "preview": "objects.append(finish(m + g, f\"EnemyShoulder{tag}\", \"UpperArm.L\" if sx > 0 else \"UpperArm.R\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 158,
-          "preview": "objects.append(finish(m + r + g, f\"EnemyBracer{tag}\", \"LowerArm.L\" if sx > 0 else \"LowerArm.R\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 171,
-          "preview": "objects.append(finish(m + r + g, f\"EnemyThigh{tag}\", \"UpperLeg.L\" if sx > 0 else \"UpperLeg.R\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 179,
-          "preview": "objects.append(finish(m + g, f\"EnemyGreave{tag}\", \"LowerLeg.L\" if sx > 0 else \"LowerLeg.R\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 184,
-          "preview": "objects.append(finish(m, f\"EnemyBoot{tag}\", \"Foot.L\" if sx > 0 else \"Foot.R\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 30,
-          "preview": "def finish(parts, name, bone):",
-          "definition_candidate": true
-        },
-        {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 145,
-          "preview": "objects.append(finish(m + r + g, \"V2Chest\", \"Torso\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 154,
-          "preview": "objects.append(finish(m + r + g, \"V2Belt\", \"Hips\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 162,
-          "preview": "objects.append(finish(m + g, f\"V2Pauldron{tag}\", \"UpperArm.L\" if sx > 0 else \"UpperArm.R\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 170,
-          "preview": "objects.append(finish(m + r + g, f\"V2Bracer{tag}\", \"LowerArm.L\" if sx > 0 else \"LowerArm.R\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 176,
-          "preview": "objects.append(finish(m + g, f\"V2Thigh{tag}\", \"UpperLeg.L\" if sx > 0 else \"UpperLeg.R\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 183,
-          "preview": "objects.append(finish(m + r + g, f\"V2Greave{tag}\", \"LowerLeg.L\" if sx > 0 else \"LowerLeg.R\"))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_v2_armor.py",
+          "file": "tools/blender/build_enemy_signatures.py",
           "line": 187,
-          "preview": "objects.append(finish(m, f\"V2Boot{tag}\", \"Foot.L\" if sx > 0 else \"Foot.R\"))",
+          "preview": "m.append(gbox(\"CuffSide\", (0.038, 0.122, 0.150), (sx * 0.062, 0.004, -0.130), metal, 0.010))",
           "definition_candidate": false
         },
         {
-          "file": "tools/environment/generate_cinder_foundry_candidate.py",
-          "line": 52,
-          "preview": "def finish(img,slot,seed):",
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 188,
+          "preview": "m.append(gbox(\"Strap\", (0.146, 0.026, 0.028), (0, 0.0, -0.184), metal, 0.006))",
           "definition_candidate": false
         },
         {
-          "file": "tools/environment/generate_cinder_foundry_candidate.py",
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 189,
+          "preview": "g.append(gbox(\"CuffGlow\", (0.018, 0.012, 0.092), (sx * 0.086, 0.022, -0.130), glow, 0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 191,
+          "preview": "m.append(gbox(\"Guard\", (0.158, 0.056, 0.036), (sx * 0.012, 0.0, 0.006), metal, 0.010))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 228,
+          "preview": "m.append(gbox(\"BruteBasePlate\", (0.270, 0.055, 0.340), (0, -0.060, 0.0), metal, 0.018))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 229,
+          "preview": "m.append(gbox(\"BruteMidPlate\", (0.235, 0.090, 0.300), (0, 0.005, -0.010), metal, 0.020))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 230,
+          "preview": "m.append(gbox(\"BruteTopPlate\", (0.185, 0.062, 0.225), (sx * -0.012, 0.072, -0.025), metal, 0.016,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 232,
+          "preview": "m.append(gbox(\"BruteRidge\", (0.055, 0.050, 0.290), (0, 0.105, -0.010), metal, 0.012))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 233,
+          "preview": "m.append(gbox(\"BruteSideRim\", (0.045, 0.140, 0.315), (sx * 0.118, -0.005, 0.0), metal, 0.012))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 241,
+          "preview": "m.append(gbox(f\"ExhaustShield_{j}\", (0.052, 0.062, 0.070), (ex, 0.000, 0.160), metal, 0.008))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 247,
+          "preview": "edge = gbox(\"BruteEdge\", (0.048, 0.048, 0.270), (0, 0, 0), glow, 0.008)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 266,
+          "preview": "m.append(gbox(\"RamPlate\", (0.520, 0.380, 0.075), (0, 0.0, 0.0), metal, 0.024))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 267,
+          "preview": "m.append(gbox(\"RamBrow\", (0.440, 0.140, 0.075), (0, 0.205, -0.030), metal, 0.018, rot=(-24, 0, 0)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 268,
+          "preview": "m.append(gbox(\"RamChin\", (0.360, 0.095, 0.070), (0, -0.205, -0.020), metal, 0.016, rot=(18, 0, 0)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 270,
+          "preview": "m.append(gbox(f\"RamSideWing_{sx}\", (0.110, 0.290, 0.090), (sx * 0.255, 0.0, 0.020), metal, 0.016,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 272,
+          "preview": "m.append(gbox(f\"RamBrace_{sx}\", (0.060, 0.310, 0.055), (sx * 0.170, 0.030, 0.085), metal, 0.010,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 274,
+          "preview": "m.append(gbox(\"RamBackPlate\", (0.320, 0.250, 0.045), (0, 0.0, 0.095), metal, 0.012))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 275,
+          "preview": "m.append(gbox(\"RamCrossBrace\", (0.400, 0.055, 0.050), (0, 0.155, 0.078), metal, 0.010))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 286,
+          "preview": "h.append(gbox(\"HornFinTop\", (0.050, 0.120, 0.140), (0, 0.075, -0.120), metal, 0.010, rot=(-18, 0, 0)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 289,
+          "preview": "h.append(gbox(f\"HornFinSide_{sx}\", (0.030, 0.110, 0.120), (sx * 0.078, 0.0, -0.130), metal, 0.008,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 296,
+          "preview": "g.append(gbox(f\"RamSlit_{i}\", (0.036, 0.130, 0.020), (gx, 0.030, -0.044), glow, 0.005))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 297,
+          "preview": "g.append(gbox(\"RamBrowGlow\", (0.280, 0.016, 0.018), (0, 0.235, -0.070), glow, 0.004, rot=(-24, 0, 0)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 319,
+          "preview": "m.append(gbox(\"SparLead\", (0.560, 0.040, 0.052), (sx * 0.225, 0.185, 0.010), metal, 0.010,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 321,
+          "preview": "m.append(gbox(\"SparTip\", (0.380, 0.032, 0.046), (sx * 0.610, 0.295, 0.006), metal, 0.008,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 325,
+          "preview": "m.append(gbox(f\"Rib_{i}\", (ln, 0.020, 0.040), (sx * rx, ry, 0.004), metal, 0.006,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 328,
+          "preview": "m.append(gbox(\"WingRoot\", (0.105, 0.130, 0.105), (0, 0.0, 0.0), metal, 0.016))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 338,
+          "preview": "m.append(gbox(\"WingSensor\", (0.120, 0.072, 0.082), (sx * 0.130, 0.130, 0.040), metal, 0.014))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 341,
+          "preview": "g.append(gbox(\"WingEdgeGlow\", (0.340, 0.016, 0.014), (sx * 0.600, 0.300, 0.034), glow, 0.004,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 343,
+          "preview": "g.append(gbox(\"RootGlow\", (0.040, 0.016, 0.014), (sx * 0.030, -0.050, 0.058), glow, 0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 374,
+          "preview": "s.append(gbox(f\"{node_name}_Tendon\", (0.024 * scale, 0.290 * scale, 0.030 * scale),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 377,
+          "preview": "g.append(gbox(f\"{node_name}_GlowSeam\", (0.030 * scale, 0.165 * scale, 0.020 * scale),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 380,
+          "preview": "g.append(gbox(f\"{node_name}_GlowNode\", (0.050 * scale, 0.036 * scale, 0.028 * scale),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 391,
+          "preview": "c.append(gbox(\"SacRack\", (0.430, 0.360, 0.040), (0, 1.12, 0.408), metal, 0.014))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 395,
+          "preview": "c.append(gbox(f\"SacClamp_{sx}\", (0.050, 0.052, 0.045), (sx * 0.315, 1.120, 0.355), metal, 0.008))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 415,
+          "preview": "c.append(gbox(\"CrownNeckPlate\", (0.230, 0.070, 0.030), (0, 1.475, -0.150), metal, 0.012))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 416,
+          "preview": "c.append(gbox(\"CrownBrow\", (0.215, 0.042, 0.085), (0, 1.690, -0.250), metal, 0.012, rot=(-14, 0, 0)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 417,
+          "preview": "c.append(gbox(\"CrownHousing\", (0.165, 0.130, 0.075), (0, 1.500, -0.245), metal, 0.016))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 435,
+          "preview": "m.append(gbox(node_name + \"_Socket\", (width * 1.1, 0.060, thick * 1.9), (0, 0.030, 0), metal, 0.010))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 466,
+          "preview": "y.append(gbox(\"YokeBeam\", (1.100, 0.140, 0.200), (-0.060, 1.580, 0.130), metal, 0.026))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 467,
+          "preview": "y.append(gbox(\"YokeLeftStack\", (0.400, 0.230, 0.300), (-0.610, 1.640, 0.120), metal, 0.026))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 468,
+          "preview": "y.append(gbox(\"YokeLeftPlate\", (0.330, 0.090, 0.230), (-0.640, 1.780, 0.100), trim, 0.020, rot=(0, 0, 8)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 469,
+          "preview": "y.append(gbox(\"YokeRightBlock\", (0.290, 0.170, 0.230), (0.585, 1.545, 0.140), metal, 0.022))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 470,
+          "preview": "y.append(gbox(\"YokeRightPlate\", (0.230, 0.070, 0.170), (0.620, 1.650, 0.130), trim, 0.016, rot=(0, 0, -7)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 472,
+          "preview": "y.append(gbox(f\"YokeBackStrut_{sx}\", (0.070, 0.300, 0.080), (sx * 0.420, 1.380, 0.200), metal, 0.014,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 474,
+          "preview": "y.append(gbox(f\"HornSocket_{sx}\", (0.180, 0.240, 0.180), (sx * 0.585, 1.815, 0.080), metal, 0.024))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 475,
+          "preview": "y.append(gbox(f\"WingStrut_{sx}\", (0.160, 0.230, 0.170), (sx * 0.780, 1.420, 0.095), metal, 0.022,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 485,
+          "preview": "rc.append(gbox(f\"RibSide_{i}_{sx}\", (0.075, 0.105, w), (sx * (0.400 - i * 0.008), yy, -0.080),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 487,
+          "preview": "rc.append(gbox(f\"RibFront_{i}_{sx}\", (0.095, 0.085, 0.320), (sx * 0.240, yy, -0.330),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 489,
+          "preview": "rc.append(gbox(\"Sternum\", (0.165, 0.520, 0.090), (0, 1.255, -0.430), metal, 0.022))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 490,
+          "preview": "rc.append(gbox(\"SternumRidge\", (0.070, 0.420, 0.070), (0, 1.255, -0.470), trim, 0.014))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 491,
+          "preview": "rc.append(gbox(\"SpineColumn\", (0.150, 0.560, 0.130), (0, 1.240, 0.190), metal, 0.020))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 499,
+          "preview": "w.append(gbox(\"WingHub\", (0.180, 0.220, 0.230), (0, 0.0, 0.020), metal, 0.024))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 512,
+          "preview": "w.append(gbox(\"WingRib\", (0.120, 0.060, 0.080), (0.020, 0.010, 0.400), metal, 0.010,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 529,
+          "preview": "hn.append(gbox(\"HornSeg1\", (0.115, 0.240, 0.125), (hx(0.000), 0.180, 0), metal, 0.020,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 531,
+          "preview": "hn.append(gbox(\"HornSeg2\", (0.100, 0.230, 0.110), (hx(0.085), 0.375, 0), trim, 0.018,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 533,
+          "preview": "hn.append(gbox(\"HornSeg3\", (0.080, 0.200, 0.090), (hx(0.205), 0.545, 0), metal, 0.016,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 557,
+          "preview": "cage.append(gbox(f\"CoreClaw_{i}\", (0.045, 0.380, 0.050), (cx, 1.40, -0.52 + cz), metal, 0.010))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 559,
+          "preview": "cage.append(gbox(f\"CoreClawTip_{i}\", (0.055, 0.090, 0.060),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 607,
+          "preview": "h.append(gbox(f\"HaloClamp_{i}_{k}\", (0.075, 0.085, 0.075),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 610,
+          "preview": "h.append(gbox(\"HaloSpindle\", (0.090, 0.980, 0.090), (0, 0.50, 0), metal, 0.018))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 611,
+          "preview": "h.append(gbox(\"HaloBase\", (0.420, 0.070, 0.360), (0, 0.040, 0), metal, 0.018))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 612,
+          "preview": "h.append(gbox(\"HaloCrown\", (0.210, 0.070, 0.190), (0, 1.010, 0), trim, 0.014))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 622,
+          "preview": "g.append(gbox(\"HaloCore\", (0.110, 0.240, 0.110), (0, 0.560, 0), glow, 0.012))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 643,
+          "preview": "c.append(gbox(f\"CrownProng_{i}\", (0.070, 0.270, 0.055), (px, 0.700, pz), metal, 0.010,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 645,
+          "preview": "c.append(gbox(f\"CrownFoot_{i}\", (0.090, 0.070, 0.075),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 653,
+          "preview": "c.append(gbox(f\"VentBracket_{sx}\", (0.060, 0.120, 0.140), (sx * 0.235, 0.360, 0), trim, 0.010))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 660,
+          "preview": "g.append(gbox(f\"EmberVent_{i}\", (0.050, 0.160, 0.020), (math.cos(a) * 0.205, 0.360, math.sin(a) * 0.205),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 675,
+          "preview": "c.append(gbox(f\"CagePost_{i}\", (0.070, 1.020, 0.070), (px, 0.510, pz), metal, 0.014))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 676,
+          "preview": "c.append(gbox(f\"CageFoot_{i}\", (0.120, 0.060, 0.120), (px, 0.030, pz), trim, 0.012))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 678,
+          "preview": "c.append(gbox(\"CageTop\", (0.760, 0.070, 0.760), (0, 1.030, 0), metal, 0.018))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 679,
+          "preview": "c.append(gbox(\"CageBottom\", (0.760, 0.070, 0.760), (0, 0.080, 0), metal, 0.018))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 680,
+          "preview": "c.append(gbox(\"CageCrossTop\", (0.640, 0.045, 0.070), (0, 1.075, 0), trim, 0.010))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 684,
+          "preview": "c.append(gbox(f\"CoilBand_{i}\", (0.560, 0.050, 0.070), (0, yy, 0), metal, 0.010))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 703,
+          "preview": "f.append(gbox(\"SigilBase\", (0.640, 0.080, 0.420), (0, 0.040, 0), metal, 0.018))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 704,
+          "preview": "f.append(gbox(\"SigilBaseRim\", (0.700, 0.040, 0.470), (0, 0.015, 0), trim, 0.012))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 715,
+          "preview": "f.append(gbox(f\"DrownedFinBase_{i}\", (thick + 0.080, 0.070, 0.150), (0, 0.095, zz), trim, 0.010))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 718,
+          "preview": "f.append(gbox(f\"OrbPedestal_{sx}\", (0.160, 0.200, 0.160), (sx * 0.170, 0.170, -0.130), metal, 0.014))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 731,
+          "preview": "g.append(gbox(f\"FinGlow_{sx}\", (0.014, 0.095, 0.150), (sx * 0.100, 0.250, 0.020), glow, 0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 31,
+          "preview": "def gbox(name, size, loc, mat, bevel=0.015, rot=(0, 0, 0)):",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 150,
+          "preview": "m.append(gbox(\"RookBase\", (0.17, 0.060, 0.17), (-0.285, 1.125, 0.200), metal, 0.018))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 151,
+          "preview": "m.append(gbox(\"RookBasePlate\", (0.23, 0.028, 0.22), (-0.285, 1.092, 0.200), metal, 0.010))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 155,
+          "preview": "m.append(gbox(\"RookMastSeg1\", (0.048, 0.175, 0.052), (-0.288, 1.285, 0.200), metal, 0.012))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 157,
+          "preview": "m.append(gbox(\"RookMastSeg2\", (0.042, 0.130, 0.046), (-0.302, 1.462, 0.205), metal, 0.010, rot=(0, 0, -8)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 159,
+          "preview": "m.append(gbox(\"RookMastSeg3\", (0.032, 0.110, 0.036), (-0.330, 1.602, 0.208), metal, 0.008, rot=(0, 0, -6)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 166,
+          "preview": "m.append(gbox(\"RookSeg1Rib\", (0.062, 0.026, 0.060), (-0.288, 1.245, 0.200), metal, 0.006))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 167,
+          "preview": "m.append(gbox(\"RookMastGusset\", (0.10, 0.030, 0.050), (-0.235, 1.170, 0.200), metal, 0.008, rot=(0, 0, 24)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 170,
+          "preview": "m.append(gbox(\"RookPod\", (0.160, 0.092, 0.104), (-0.125, 1.285, 0.250), metal, 0.020, rot=(0, 0, -4)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 171,
+          "preview": "m.append(gbox(\"RookPodHood\", (0.176, 0.024, 0.060), (-0.122, 1.338, 0.278), metal, 0.008, rot=(0, 0, -4)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 176,
+          "preview": "m.append(gbox(f\"RookPodVent_{i}\", (0.014, 0.026, 0.066), (-0.175 + i * 0.050, 1.334, 0.258), metal, 0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 177,
+          "preview": "m.append(gbox(\"RookPodBracket\", (0.125, 0.040, 0.046), (-0.222, 1.252, 0.228), metal, 0.008, rot=(0, 0, 12)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 179,
+          "preview": "g.append(gbox(\"RookPodStatus\", (0.052, 0.014, 0.014), (-0.125, 1.232, 0.300), glow, 0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 182,
+          "preview": "m.append(gbox(\"RookTelemetry\", (0.170, 0.135, 0.088), (-0.100, 1.182, 0.250), metal, 0.016))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
           "line": 184,
-          "preview": "img=finish(GENERATORS[slot](),slot,2000+i*101); img.save(path,\"PNG\",optimize=True); assets.append(str(path).replace(\"\\\\\",\"/\"))",
+          "preview": "m.append(gbox(f\"RookFin_{i}\", (0.016, 0.038, 0.072), (-0.158 + i * 0.038, 1.270, 0.250), metal, 0.004))",
           "definition_candidate": false
         },
         {
-          "file": "tools/environment/generate_cryo_vault_candidate.py",
-          "line": 37,
-          "preview": "def finish(im,slot):",
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 185,
+          "preview": "g.append(gbox(\"RookTelemetryStrip\", (0.014, 0.092, 0.050), (-0.192, 1.182, 0.250), glow, 0.004))",
           "definition_candidate": false
         },
         {
-          "file": "tools/environment/generate_cryo_vault_candidate.py",
-          "line": 110,
-          "preview": "path=a.output/(slot+\".png\"); path.parent.mkdir(parents=True,exist_ok=True); finish(GEN[slot](),slot).save(path,\"PNG\",optimize=True); assets.append(str(path).replace(\"\\\\\",\"/\"))",
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 186,
+          "preview": "g.append(gbox(\"RookTelemetryLED\", (0.104, 0.018, 0.012), (-0.100, 1.222, 0.298), glow, 0.004))",
           "definition_candidate": false
         },
         {
-          "file": "tools/environment/generate_cryogenic_depths_candidate.py",
-          "line": 44,
-          "preview": "def finish(im,slot):",
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 191,
+          "preview": "m.append(gbox(\"RookBackplate\", (0.300, 0.330, 0.040), (0.0, 1.150, 0.196), metal, 0.018))",
           "definition_candidate": false
         },
         {
-          "file": "tools/environment/generate_cryogenic_depths_candidate.py",
-          "line": 169,
-          "preview": "finish(GEN[slot](),slot).save(path,\"PNG\",optimize=True)",
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 193,
+          "preview": "m.append(gbox(f\"RookRib_{sx}\", (0.026, 0.280, 0.030), (sx * 0.075, 1.150, 0.220), metal, 0.006))",
           "definition_candidate": false
         },
         {
-          "file": "tools/environment/generate_null_sector_candidate.py",
-          "line": 44,
-          "preview": "def finish(img,slot):",
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 194,
+          "preview": "m.append(gbox(f\"RookShoulderStrap_{sx}\", (0.055, 0.190, 0.046), (sx * 0.125, 1.315, 0.200), metal, 0.010,",
           "definition_candidate": false
         },
         {
-          "file": "tools/environment/generate_null_sector_candidate.py",
-          "line": 154,
-          "preview": "path=a.output/(slot+\".png\"); path.parent.mkdir(parents=True,exist_ok=True); finish(GEN[slot](),slot).save(path,\"PNG\",optimize=True); assets.append(str(path).replace(\"\\\\\",\"/\"))",
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 199,
+          "preview": "m.append(gbox(\"RookWaistClamp\", (0.250, 0.055, 0.055), (0.0, 0.975, 0.200), metal, 0.012))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 200,
+          "preview": "m.append(gbox(\"RookCableSocket\", (0.060, 0.070, 0.040), (-0.035, 1.060, 0.226), metal, 0.008))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 216,
+          "preview": "m.append(gbox(\"VesperFinRib\", (0.050, 0.390, 0.072), (-0.345, 1.375, 0.252), metal, 0.010, rot=(0, 0, -21)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 217,
+          "preview": "m.append(gbox(\"VesperFinSpar\", (0.030, 0.250, 0.060), (-0.205, 1.255, 0.250), metal, 0.008, rot=(0, 0, -21)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 218,
+          "preview": "g.append(gbox(\"VesperFinTip\", (0.034, 0.165, 0.056), (-0.492, 1.560, 0.252), glow, 0.008, rot=(0, 0, -21)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 219,
+          "preview": "m.append(gbox(\"VesperFinRoot\", (0.105, 0.068, 0.080), (-0.170, 1.160, 0.248), metal, 0.012, rot=(0, 0, -6)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 223,
+          "preview": "m.append(gbox(\"VesperActuatorFoot\", (0.070, 0.040, 0.062), (-0.205, 1.148, 0.278), metal, 0.008))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 227,
+          "preview": "m.append(gbox(\"VesperYoke\", (0.330, 0.058, 0.076), (0.0, 1.150, 0.232), metal, 0.014))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 228,
+          "preview": "m.append(gbox(\"VesperSpine\", (0.170, 0.270, 0.050), (0.0, 1.150, 0.198), metal, 0.016))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 232,
+          "preview": "m.append(gbox(f\"VesperSpineRib_{i}\", (0.112, 0.026, 0.056), (0.0, 1.070 + i * 0.140, 0.238), metal, 0.006))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 236,
+          "preview": "m.append(gbox(\"VesperWaistClamp\", (0.220, 0.050, 0.052), (0.0, 0.995, 0.198), metal, 0.010))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 239,
+          "preview": "m.append(gbox(\"VesperSensor\", (0.150, 0.100, 0.092), (0.190, 1.205, 0.248), metal, 0.018, rot=(0, 0, 5)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 240,
+          "preview": "m.append(gbox(\"VesperSensorHood\", (0.164, 0.022, 0.056), (0.190, 1.262, 0.272), metal, 0.007, rot=(0, 0, 5)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 244,
+          "preview": "m.append(gbox(\"VesperSensorArm\", (0.115, 0.040, 0.052), (0.095, 1.180, 0.240), metal, 0.009, rot=(0, 0, 8)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 245,
+          "preview": "m.append(gbox(\"VesperSensorFin\", (0.014, 0.030, 0.060), (0.160, 1.255, 0.252), metal, 0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 260,
+          "preview": "m.append(gbox(\"VesperVentBlock\", (0.085, 0.070, 0.060), (0.205, 1.065, 0.222), metal, 0.012, rot=(0, 0, -6)))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 261,
+          "preview": "g.append(gbox(\"VesperVentSlit\", (0.050, 0.014, 0.014), (0.205, 1.070, 0.254), glow, 0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 273,
+          "preview": "m.append(gbox(\"AnvilYoke\", (0.490, 0.078, 0.112), (0.0, 1.150, 0.250), metal, 0.020))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 276,
+          "preview": "m.append(gbox(f\"AnvilHandleRiser_{sx}\", (0.042, 0.058, 0.050), (sx * 0.090, 1.218, 0.250), metal, 0.008))",
           "definition_candidate": false
         }
       ],
-      "occurrence_count": 78
+      "occurrence_count": 120
     },
-    "add_to_bone": {
+    "gcyl": {
       "definition": {
-        "file": "tools/blender/build_v2_armor.py",
-        "line": 37,
+        "file": "tools/blender/build_weapons.py",
+        "line": 36,
         "kind": "function",
         "language": "python"
       },
       "occurrences": [
         {
-          "file": "tools/blender/build_v2_armor.py",
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 39,
+          "preview": "def gcyl(name, r, depth, loc, mat, axis=\"y\", vertices=12, bevel=0.008, r_top=None, rot=(0, 0, 0)):",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 51,
+          "preview": "parts.append(gcyl(name, r, depth, loc, mat, axis=axis, vertices=6, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 190,
+          "preview": "m.append(gcyl(\"Hub\", 0.050, 0.058, (0, 0.0, -0.030), metal, axis=\"z\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 238,
+          "preview": "m.append(gcyl(f\"Exhaust_{j}\", 0.027, 0.140, (ex, 0.060, 0.165), metal, axis=\"y\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 239,
+          "preview": "m.append(gcyl(f\"ExhaustCollar_{j}\", 0.036, 0.022, (ex, 0.128, 0.165), metal, axis=\"y\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 283,
+          "preview": "h.append(gcyl(\"HornCollar\", 0.105, 0.040, (0, 0.0, -0.060), metal, axis=\"z\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 284,
+          "preview": "h.append(gcyl(\"HornWedge\", 0.014, 0.300, (0, 0.0, -0.230), metal, axis=\"z\", r_top=0.088))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 285,
+          "preview": "h.append(gcyl(\"HornMidRing\", 0.062, 0.032, (0, 0.0, -0.150), metal, axis=\"z\", bevel=0.006))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 332,
+          "preview": "m.append(gcyl(\"TipSpike\", 0.005, 0.230, (sx * 0.890, 0.250, 0.0), metal, axis=\"x\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 335,
+          "preview": "m.append(gcyl(\"TipSpike\", 0.032, 0.230, (sx * 0.890, 0.250, 0.0), metal, axis=\"x\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 339,
+          "preview": "m.append(gcyl(\"SensorRing\", 0.032, 0.030, (sx * 0.130, 0.130, 0.086), metal, axis=\"z\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 340,
+          "preview": "g.append(gcyl(\"SensorLens\", 0.022, 0.016, (sx * 0.130, 0.130, 0.108), glow, axis=\"z\", bevel=0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 371,
+          "preview": "s.append(gcyl(node_name + \"_Rib\", 0.124 * scale, 0.028 * scale, (0, -0.040 * scale, 0.0), sac_mat,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 425,
+          "preview": "lens.append(gcyl(\"LensFace\", 0.052, 0.022, (0, 1.500, -0.292), glow, axis=\"z\", bevel=0.006))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 500,
+          "preview": "w.append(gcyl(\"WingPivot\", 0.105, 0.170, (0, 0.0, 0.020), metal, axis=\"x\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 516,
+          "preview": "w.append(gcyl(\"WingTipSpike\", 0.042, 0.260, (0.060, 0.300, 0.880), metal, axis=\"z\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 528,
+          "preview": "hn.append(gcyl(\"HornBaseRing\", 0.095, 0.070, (0, 0.030, 0), metal, axis=\"y\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 538,
+          "preview": "hng.append(gcyl(\"HornGlowRing\", 0.064, 0.022, (hx(0.110), 0.400, 0), glow,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 652,
+          "preview": "c.append(gcyl(f\"VentStub_{sx}\", 0.055, 0.150, (sx * 0.285, 0.360, 0), metal, axis=\"x\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 656,
+          "preview": "g.append(gcyl(\"ChimneyMaw\", 0.205, 0.050, (0, 0.770, 0), glow, vertices=12, bevel=0.008))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 657,
+          "preview": "g.append(gcyl(\"ChimneyThroat\", 0.120, 0.030, (0, 0.785, 0), glow, vertices=12, bevel=0.005))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 685,
+          "preview": "c.append(gcyl(\"ReactorPipe\", 0.040, 0.240, (-0.440, 0.530, 0.0), metal, axis=\"y\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 688,
+          "preview": "g.append(gcyl(\"ReactorCore\", 0.125, 0.480, (0, 0.550, 0), glow, vertices=12, bevel=0.010))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
           "line": 37,
-          "preview": "def add_to_bone(objects, bone, parts):",
+          "preview": "def gcyl(name, r, depth, loc, mat, axis=\"y\", vertices=12, bevel=0.01, r_top=None):",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 45,
+          "preview": "parts.append(gcyl(name, r, depth, loc, mat, axis=axis, vertices=6, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 154,
+          "preview": "m.append(gcyl(\"RookSwivel\", 0.054, 0.050, (-0.285, 1.180, 0.200), metal, vertices=14))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 156,
+          "preview": "m.append(gcyl(\"RookHinge1\", 0.036, 0.086, (-0.292, 1.386, 0.200), metal, axis=\"x\", vertices=12))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 158,
+          "preview": "m.append(gcyl(\"RookHinge2\", 0.030, 0.072, (-0.317, 1.536, 0.205), metal, axis=\"x\", vertices=6, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 160,
+          "preview": "m.append(gcyl(\"RookWhipCoil\", 0.022, 0.038, (-0.342, 1.666, 0.210), metal, vertices=12))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 161,
+          "preview": "m.append(gcyl(\"RookWhip\", 0.008, 0.250, (-0.356, 1.808, 0.212), metal, vertices=8, bevel=0.0,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 163,
+          "preview": "m.append(gcyl(\"RookWhipCollar\", 0.014, 0.020, (-0.349, 1.690, 0.210), metal, vertices=6, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 164,
+          "preview": "g.append(gcyl(\"RookWhipTip\", 0.016, 0.034, (-0.366, 1.940, 0.212), glow, vertices=12, bevel=0.008))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 172,
+          "preview": "m.append(gcyl(\"RookLensHousing\", 0.046, 0.044, (-0.125, 1.280, 0.308), metal, axis=\"z\", vertices=14))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 173,
+          "preview": "m.append(gcyl(\"RookLensBezel\", 0.052, 0.016, (-0.125, 1.280, 0.334), metal, axis=\"z\", vertices=14, bevel=0.005))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 174,
+          "preview": "g.append(gcyl(\"RookLens\", 0.032, 0.020, (-0.125, 1.280, 0.346), glow, axis=\"z\", vertices=14, bevel=0.006))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 178,
+          "preview": "m.append(gcyl(\"RookPodClamp\", 0.040, 0.030, (-0.288, 1.252, 0.208), metal, vertices=6, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 221,
+          "preview": "m.append(gcyl(\"VesperActuator\", 0.028, 0.150, (-0.205, 1.225, 0.278), metal, vertices=12))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 222,
+          "preview": "m.append(gcyl(\"VesperPiston\", 0.013, 0.100, (-0.242, 1.335, 0.278), metal, vertices=8, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 224,
+          "preview": "m.append(gcyl(\"VesperActuatorPivot\", 0.030, 0.076, (-0.250, 1.395, 0.264), metal, axis=\"x\", vertices=10))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 229,
+          "preview": "m.append(gcyl(\"VesperGimbal\", 0.052, 0.050, (-0.060, 1.160, 0.272), metal, axis=\"z\", vertices=12))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 230,
+          "preview": "g.append(gcyl(\"VesperGimbalGlow\", 0.024, 0.018, (-0.060, 1.160, 0.302), glow, axis=\"z\", vertices=10, bevel=0.005))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 241,
+          "preview": "m.append(gcyl(\"VesperSensorRing\", 0.044, 0.038, (0.192, 1.205, 0.300), metal, axis=\"z\", vertices=12))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 242,
+          "preview": "m.append(gcyl(\"VesperSensorBezel\", 0.050, 0.014, (0.192, 1.205, 0.324), metal, axis=\"z\", vertices=12, bevel=0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 243,
+          "preview": "g.append(gcyl(\"VesperSensorLens\", 0.030, 0.018, (0.192, 1.205, 0.336), glow, axis=\"z\", vertices=12, bevel=0.006))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 254,
+          "preview": "m.append(gcyl(f\"VesperReservoirStrap_{yy}\", 0.059, 0.024, (0.100, yy, 0.268), metal, vertices=12, bevel=0.006))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 255,
+          "preview": "g.append(gcyl(\"VesperReservoirBand\", 0.056, 0.016, (0.100, 1.030, 0.268), glow, vertices=12, bevel=0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 256,
+          "preview": "m.append(gcyl(\"VesperReservoirValve\", 0.022, 0.038, (0.100, 1.146, 0.268), metal, vertices=6, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 274,
+          "preview": "m.append(gcyl(\"AnvilHandle\", 0.023, 0.235, (0.0, 1.244, 0.250), metal, axis=\"x\", vertices=12))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 287,
+          "preview": "m.append(gcyl(f\"AnvilTankCollar_{sx}_{i}\", 0.103, 0.032, (tx, yy, 0.280), metal,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 289,
+          "preview": "g.append(gcyl(f\"AnvilTankStripe_{sx}\", 0.0985, 0.015, (tx, 1.005, 0.280), glow,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 291,
+          "preview": "m.append(gcyl(f\"AnvilTankNeck_{sx}\", 0.042, 0.034, (tx, 1.176, 0.280), metal, vertices=6, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 292,
+          "preview": "m.append(gcyl(f\"AnvilTankValve_{sx}\", 0.027, 0.062, (tx, 1.214, 0.280), metal, vertices=6, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 293,
+          "preview": "m.append(gcyl(f\"AnvilTankWheel_{sx}\", 0.050, 0.018, (tx, 1.252, 0.280), metal, vertices=12, bevel=0.005))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 300,
+          "preview": "m.append(gcyl(\"AnvilGaugeBody\", 0.058, 0.040, (0.0, 1.115, 0.345), metal, axis=\"z\", vertices=12))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 301,
+          "preview": "m.append(gcyl(\"AnvilGaugeBezel\", 0.064, 0.018, (0.0, 1.115, 0.368), metal, axis=\"z\", vertices=12, bevel=0.005))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 302,
+          "preview": "g.append(gcyl(\"AnvilGaugeFace\", 0.046, 0.014, (0.0, 1.115, 0.382), glow, axis=\"z\", vertices=12, bevel=0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 327,
+          "preview": "m.append(gcyl(\"WraithMountHub\", 0.040, 0.060, (0.0, 1.120, 0.238), metal, axis=\"z\", vertices=12))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 365,
+          "preview": "m.append(gcyl(f\"WraithMountRing_{sx}\", 0.040, 0.034,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 36,
+          "preview": "def gcyl(name, r, depth, loc, mat, axis=\"z\", vertices=12, bevel=0.008, r_top=None):",
           "definition_candidate": true
         },
         {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 70,
-          "preview": "add_to_bone(objects, \"Torso\", t)",
+          "file": "tools/blender/build_weapons.py",
+          "line": 44,
+          "preview": "parts.append(gcyl(name, r, depth, loc, mat, axis=axis, vertices=6, bevel=0.0))",
           "definition_candidate": false
         },
         {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 81,
-          "preview": "add_to_bone(objects, \"Hips\", h)",
+          "file": "tools/blender/build_weapons.py",
+          "line": 174,
+          "preview": "m.append(gcyl(f\"{kind}SlingBar\", 0.011, 0.070, (0.0, top_y - 0.020, side_z + 0.150), metal, axis=\"x\", vertices=8, bevel=0.0))",
           "definition_candidate": false
         },
         {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 93,
-          "preview": "add_to_bone(objects, bone_arm, arm)",
+          "file": "tools/blender/build_weapons.py",
+          "line": 182,
+          "preview": "m.append(gcyl(f\"{kind}ForeGripCap\", 0.024, 0.022, (0.0, fy - 0.062, fz + 0.018), metal, axis=\"y\", vertices=8, bevel=0.0))",
           "definition_candidate": false
         },
         {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 104,
-          "preview": "add_to_bone(objects, bone_fore, fore)",
+          "file": "tools/blender/build_weapons.py",
+          "line": 187,
+          "preview": "m.append(gcyl(f\"{kind}BarrelClamp\", 0.026, 0.030, (0.0, barrel_y, clamp_z), metal, axis=\"z\", vertices=12, bevel=0.004))",
           "definition_candidate": false
         },
         {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 111,
-          "preview": "add_to_bone(objects, bone_thigh, thigh)",
+          "file": "tools/blender/build_weapons.py",
+          "line": 202,
+          "preview": "m.append(gcyl(\"VanguardChargingKnob\", 0.012, 0.032, (-0.068, 0.150, -0.015), metal, axis=\"x\", vertices=6, bevel=0.0))",
           "definition_candidate": false
         },
         {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 120,
-          "preview": "add_to_bone(objects, bone_shin, shin)",
+          "file": "tools/blender/build_weapons.py",
+          "line": 219,
+          "preview": "m.append(gcyl(\"VanguardBarrel\", 0.015, 0.180, (0, 0.150, -0.580), metal))",
           "definition_candidate": false
         },
         {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 125,
-          "preview": "add_to_bone(objects, bone_foot, foot)",
+          "file": "tools/blender/build_weapons.py",
+          "line": 220,
+          "preview": "m.append(gcyl(\"VanguardShroudCollar\", 0.025, 0.050, (0, 0.150, -0.505), metal))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 225,
+          "preview": "m.append(gcyl(\"VanguardMuzzleRing\", 0.021, 0.022, (0, 0.150, -0.722), metal))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 231,
+          "preview": "m.append(gcyl(\"VanguardRearAperture\", 0.013, 0.028, (0, 0.226, 0.010), metal, axis=\"z\", vertices=6, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 245,
+          "preview": "m.append(gcyl(\"VanguardStockPin\", 0.014, 0.062, (0, 0.132, 0.072), metal, axis=\"y\", vertices=6, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 281,
+          "preview": "m.append(gcyl(\"ScatterBarrel\", 0.029, 0.500, (0, 0.136, -0.400), metal))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 282,
+          "preview": "m.append(gcyl(\"ScatterMagTube\", 0.025, 0.420, (0, 0.073, -0.360), metal))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 301,
+          "preview": "m.append(gcyl(\"ScatterBrake\", 0.035, 0.120, (0, 0.136, -0.660), metal))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 303,
+          "preview": "m.append(gcyl(f\"ScatterBrakeRib_{i}\", 0.041, 0.014, (0, 0.136, zz), metal, bevel=0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 304,
+          "preview": "m.append(gcyl(\"ScatterBrakeCrown\", 0.039, 0.030, (0, 0.136, -0.744), metal))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 317,
+          "preview": "m.append(gcyl(f\"ScatterStockShell_{i}\", 0.014, 0.068, (0.064, 0.092, zz), metal, axis=\"y\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 318,
+          "preview": "g.append(gcyl(f\"ScatterStockPrimer_{i}\", 0.009, 0.012, (0.064, 0.130, zz), glow, axis=\"y\", vertices=6, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 322,
+          "preview": "m.append(gcyl(f\"ScatterBoxShell_{i}\", 0.014, 0.070, (-0.078, 0.084, -0.035 - i * 0.070), metal, axis=\"y\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 323,
+          "preview": "g.append(gcyl(f\"ScatterBoxPrimer_{i}\", 0.009, 0.012, (-0.078, 0.122, -0.035 - i * 0.070), glow,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 361,
+          "preview": "m.append(gcyl(f\"RailCoil_{i}\", 0.068, 0.058, (0, 0.102, zz), metal))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 362,
+          "preview": "m.append(gcyl(f\"RailCoilRib_{i}\", 0.076, 0.016, (0, 0.102, zz), metal, bevel=0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 363,
+          "preview": "g.append(gcyl(f\"RailCoilCore_{i}\", 0.040, 0.022, (0, 0.102, zz), glow, bevel=0.005))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 370,
+          "preview": "m.append(gcyl(\"RailScopeTube\", 0.028, 0.240, (0, 0.218, -0.100), metal))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 371,
+          "preview": "m.append(gcyl(\"RailScopeBell\", 0.039, 0.056, (0, 0.218, -0.232), metal))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 372,
+          "preview": "m.append(gcyl(\"RailScopeEyepiece\", 0.035, 0.042, (0, 0.218, 0.032), metal))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 373,
+          "preview": "g.append(gcyl(\"RailScopeLens\", 0.030, 0.012, (0, 0.218, -0.262), glow, bevel=0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 374,
+          "preview": "m.append(gcyl(\"RailScopeTurretTop\", 0.016, 0.038, (0, 0.256, -0.100), metal, axis=\"y\", vertices=6, bevel=0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 375,
+          "preview": "m.append(gcyl(\"RailScopeTurretSide\", 0.016, 0.038, (0.042, 0.218, -0.100), metal, axis=\"x\", vertices=6, bevel=0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 377,
+          "preview": "m.append(gcyl(f\"RailScopeRing_{i}\", 0.034, 0.026, (0, 0.218, zz), metal, bevel=0.005))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 393,
+          "preview": "m.append(gcyl(f\"RailBipodFoot_{sx}\", 0.014, 0.024, (sx * 0.066, 0.050, -0.770), metal, vertices=6, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 424,
+          "preview": "m.append(gcyl(\"InfernoTank\", 0.082, 0.300, (0, 0.048, 0.205), metal))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 425,
+          "preview": "m.append(gcyl(\"InfernoTankFrontCap\", 0.035, 0.070, (0, 0.048, 0.028), metal, r_top=0.082))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 426,
+          "preview": "m.append(gcyl(\"InfernoTankRearCap\", 0.082, 0.060, (0, 0.048, 0.385), metal, r_top=0.032))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 428,
+          "preview": "m.append(gcyl(f\"InfernoTankCollar_{i}\", 0.088, 0.030, (0, 0.048, zz), metal, bevel=0.006))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 429,
+          "preview": "g.append(gcyl(\"InfernoTankStripe\", 0.086, 0.014, (0, 0.048, 0.150), glow, bevel=0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 430,
+          "preview": "m.append(gcyl(\"InfernoTankValve\", 0.022, 0.062, (0, 0.142, 0.070), metal, axis=\"y\", vertices=6, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 431,
+          "preview": "m.append(gcyl(\"InfernoTankWheel\", 0.046, 0.016, (0, 0.182, 0.070), metal, axis=\"y\", bevel=0.005))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 438,
+          "preview": "m.append(gcyl(f\"InfernoHoseClamp_{zz}\", 0.029, 0.030, (0, yy, zz), metal, axis=\"y\", vertices=6, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 441,
+          "preview": "m.append(gcyl(\"InfernoLance\", 0.026, 0.480, (0, 0.125, -0.420), metal))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 446,
+          "preview": "m.append(gcyl(\"InfernoNozzleBody\", 0.046, 0.070, (0, 0.125, -0.690), metal))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 447,
+          "preview": "m.append(gcyl(\"InfernoNozzleRing\", 0.058, 0.026, (0, 0.125, -0.728), metal, bevel=0.006))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 448,
+          "preview": "g.append(gcyl(\"InfernoNozzleCore\", 0.020, 0.034, (0, 0.125, -0.726), glow, bevel=0.005))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 451,
+          "preview": "m.append(gcyl(f\"InfernoJet_{i}\", 0.008, 0.046, (math.cos(a) * 0.032, 0.125 + math.sin(a) * 0.032, -0.742),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 456,
+          "preview": "m.append(gcyl(\"InfernoPilotTube\", 0.010, 0.070, (0, 0.066, -0.690), metal, vertices=6, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 467,
+          "preview": "m.append(gcyl(\"InfernoGaugeBody\", 0.038, 0.026, (-0.060, 0.102, -0.015), metal, axis=\"x\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 468,
+          "preview": "g.append(gcyl(\"InfernoGaugeFace\", 0.027, 0.012, (-0.076, 0.102, -0.015), glow, axis=\"x\", bevel=0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 496,
+          "preview": "m.append(gcyl(f\"CryoTank_{sx}\", 0.056, 0.300, (tx, 0.070, 0.090), metal))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 497,
+          "preview": "m.append(gcyl(f\"CryoTankFrontCap_{sx}\", 0.024, 0.056, (tx, 0.070, -0.088), metal, r_top=0.056))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 498,
+          "preview": "m.append(gcyl(f\"CryoTankRearCap_{sx}\", 0.056, 0.056, (tx, 0.070, 0.268), metal, r_top=0.022))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 499,
+          "preview": "m.append(gcyl(f\"CryoTankCollar_{sx}\", 0.062, 0.028, (tx, 0.070, 0.140), metal, bevel=0.005))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 501,
+          "preview": "m.append(gcyl(f\"CryoTankValve_{sx}\", 0.018, 0.036, (tx, 0.070, -0.126), metal, axis=\"y\", vertices=6, bevel=0.0))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 505,
+          "preview": "m.append(gcyl(f\"CryoFin_{i}\", 0.068, 0.014, (0, 0.120, -0.250 - i * 0.045), metal, bevel=0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 506,
+          "preview": "m.append(gcyl(\"CryoBarrel\", 0.031, 0.560, (0, 0.120, -0.400), metal))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 507,
+          "preview": "m.append(gcyl(\"CryoDiffuser\", 0.064, 0.120, (0, 0.120, -0.715), metal, r_top=0.034))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 508,
+          "preview": "m.append(gcyl(\"CryoNozzleRing\", 0.068, 0.030, (0, 0.120, -0.775), metal, bevel=0.006))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 509,
+          "preview": "g.append(gcyl(\"CryoNozzleGlow\", 0.040, 0.016, (0, 0.120, -0.778), glow, bevel=0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 519,
+          "preview": "m.append(gcyl(\"CryoManometerBody\", 0.040, 0.028, (-0.060, 0.110, 0.010), metal, axis=\"x\"))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 520,
+          "preview": "g.append(gcyl(\"CryoManometerFace\", 0.029, 0.012, (-0.078, 0.110, 0.010), glow, axis=\"x\", bevel=0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 563,
+          "preview": "m.append(gcyl(f\"ArcCoil_{i}\", 0.064, 0.070, (0, 0.130, zz), metal))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 565,
+          "preview": "m.append(gcyl(f\"ArcCoilWind_{i}_{sy}\", 0.072, 0.016, (0, 0.130, zz + sy * 0.022), metal, bevel=0.004))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 566,
+          "preview": "g.append(gcyl(f\"ArcCoilCore_{i}\", 0.036, 0.032, (0, 0.130, zz), glow, bevel=0.005))",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 120
+    },
+    "gbolt": {
+      "definition": {
+        "file": "tools/blender/build_weapons.py",
+        "line": 43,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 50,
+          "preview": "def gbolt(parts, name, loc, mat, r=0.016, depth=0.02, axis=\"z\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 208,
+          "preview": "gbolt(m, f\"CuffBolt_{i}\", (bx, 0.092, bz), metal, r=0.014, depth=0.018, axis=\"y\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 235,
+          "preview": "gbolt(m, f\"PlateBolt_{i}\", (bx, 0.130, bz), metal, r=0.016, depth=0.020, axis=\"y\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 278,
+          "preview": "gbolt(m, f\"RamRivet_{sx}_{sy}\", (sx * 0.195, sy * 0.125, -0.042), metal, r=0.019, depth=0.024)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 288,
+          "preview": "gbolt(h, f\"HornBolt_{sx}\", (sx * 0.072, 0.0, -0.082), metal, r=0.016, depth=0.020)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 329,
+          "preview": "gbolt(m, \"RootBolt\", (0, 0.0, 0.060), metal, r=0.016, depth=0.022)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 396,
+          "preview": "gbolt(c, f\"SacRackBolt_{sx}\", (sx * 0.170, 1.120, 0.432), metal, r=0.016, depth=0.020)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 420,
+          "preview": "gbolt(c, f\"CollarBolt_{sx}_{yy}\", (sx * 0.245, yy, -0.090), metal, r=0.015, depth=0.020)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 440,
+          "preview": "gbolt(m, node_name + \"_Bolt\", (0, 0.030, thick * 0.98), metal, r=0.012, depth=0.016)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 477,
+          "preview": "gbolt(y, \"YokeBolt\", (-0.060, 1.665, 0.030), metal, r=0.032, depth=0.042)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 493,
+          "preview": "gbolt(rc, f\"SternumBolt_{i}\", (0, yy, -0.520), trim, r=0.028, depth=0.032)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 515,
+          "preview": "gbolt(w, f\"WingBolt_{i}\", (0.075, 0.060 - i * 0.120, 0.060), metal, r=0.024, depth=0.030, axis=\"x\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 541,
+          "preview": "gbolt(hn, f\"HornBolt_{i}\", (hx(0.0) + sx * (0.045 if i == 0 else -0.045), 0.030, 0.075),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 616,
+          "preview": "gbolt(h, f\"HaloBolt_{i}\", (bx, 0.085, bz), metal, r=0.024, depth=0.030)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 649,
+          "preview": "gbolt(c, f\"BaseBolt_{i}\", (math.cos(a) * 0.360, 0.075, math.sin(a) * 0.360), metal,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 677,
+          "preview": "gbolt(c, f\"CageBolt_{i}\", (px, 0.980, pz), metal, r=0.026, depth=0.032, axis=\"y\")",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 721,
+          "preview": "gbolt(f, f\"OrbPedestalBolt_{sx}\", (sx * 0.170, 0.070, -0.190), metal, r=0.022, depth=0.028)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 44,
+          "preview": "def gbolt(parts, name, loc, mat, r=0.014, depth=0.02, axis=\"z\"):",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 153,
+          "preview": "gbolt(m, f\"RookBaseBolt_{sx}_{sz}\", (-0.285 + sx * 0.070, 1.160, 0.200 + sz * 0.070), metal)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 188,
+          "preview": "gbolt(m, f\"RookTlmBolt_{sx}\", (-0.100 + sx * 0.068, 1.135, 0.296), metal, r=0.011, depth=0.016)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 198,
+          "preview": "gbolt(m, f\"RookBackBolt_{yy}_{sx}\", (sx * 0.130, yy, 0.219), metal, r=0.012, depth=0.016)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 235,
+          "preview": "gbolt(m, f\"VesperYokeBolt_{sx}_{yy}\", (sx * 0.140, yy, 0.230), metal, r=0.011, depth=0.016)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 246,
+          "preview": "gbolt(m, \"VesperSensorBoltA\", (0.246, 1.238, 0.296), metal, r=0.010, depth=0.014)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 247,
+          "preview": "gbolt(m, \"VesperSensorBoltB\", (0.246, 1.172, 0.296), metal, r=0.010, depth=0.014)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 278,
+          "preview": "gbolt(m, f\"AnvilYokeBolt_{sx}\", (sx * 0.155, 1.150, 0.308), metal, r=0.013, depth=0.018)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 309,
+          "preview": "gbolt(m, f\"AnvilFrameBolt_{sx}_{yy}\", (sx * 0.105, yy, 0.220), metal, r=0.012, depth=0.016)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 330,
+          "preview": "gbolt(m, f\"WraithBackBolt_{sx}_{yy}\", (sx * 0.098, yy, 0.222), metal, r=0.011, depth=0.015)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 368,
+          "preview": "gbolt(m, f\"WraithMountBolt_{sx}\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 43,
+          "preview": "def gbolt(parts, name, loc, mat, r=0.011, depth=0.014, axis=\"x\"):",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 157,
+          "preview": "gbolt(m, f\"{kind}CaseBolt_{sx}_{i}\", (sx * (half_w + 0.004), top_y - 0.075, side_z + 0.100 - i * 0.085),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 165,
+          "preview": "gbolt(m, f\"{kind}PlateBolt_{sx}\", (sx * (half_w + 0.010), top_y - 0.030, side_z + 0.170), metal, r=0.009, depth=0.012)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 168,
+          "preview": "gbolt(m, f\"{kind}LowerBolt_{sx}_{k}\", (sx * (half_w + 0.010), top_y - 0.100, side_z + 0.050 - k * 0.140),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 189,
+          "preview": "gbolt(m, f\"{kind}ClampBolt_{sx}\", (sx * 0.028, barrel_y, clamp_z), metal, r=0.008, depth=0.012)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 254,
+          "preview": "gbolt(m, f\"VanguardBolt_{sx}_{zz}\", (sx * 0.036, 0.115, zz), metal)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 278,
+          "preview": "gbolt(m, f\"ScatterBolt_{sx}_{i}\", (sx * 0.048, 0.090, -0.190 + i * 0.200), metal)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 348,
+          "preview": "gbolt(m, f\"RailBolt_{sx}_{i}\", (sx * 0.060, 0.090, -0.090 + i * 0.150), metal)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 421,
+          "preview": "gbolt(m, f\"InfernoBolt_{sx}_{i}\", (sx * 0.050, 0.090, -0.130 + i * 0.140), metal)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 491,
+          "preview": "gbolt(m, f\"CryoBolt_{sx}_{i}\", (sx * 0.054, 0.092, -0.110 + i * 0.150), metal)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 552,
+          "preview": "gbolt(m, f\"ArcBolt_{sx}_{i}\", (sx * 0.054, 0.092, -0.090 + i * 0.140), metal)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 39
+    },
+    "gpipe": {
+      "definition": {
+        "file": "tools/blender/build_weapons.py",
+        "line": 47,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 54,
+          "preview": "def gpipe(name, points, radius, mat, resolution=2):",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 393,
+          "preview": "c.append(gpipe(f\"SacTube_{sx}\", [(sx * 0.300, 0.880, 0.360), (sx * 0.330, 1.120, 0.330)],",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 566,
+          "preview": "cage.append(gpipe(\"CoreSuspension\", [(0.0, 1.700, 0.060), (0.0, 1.650, -0.200),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 569,
+          "preview": "cage.append(gpipe(f\"CoreCable_{sx}\", [(sx * 0.150, 1.520, -0.380), (sx * 0.100, 1.260, -0.450)],",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 577,
+          "preview": "p.append(gpipe(f\"YokePipe_{sx}\", [(sx * 0.360, 1.520, 0.200), (sx * 0.620, 1.360, 0.180),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 579,
+          "preview": "p.append(gpipe(f\"YokeCable_{sx}\", [(sx * 0.460, 1.650, 0.080), (sx * 0.560, 1.700, 0.060)],",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 52,
+          "preview": "def gpipe(name, points, radius, mat, resolution=2):",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 201,
+          "preview": "m.append(gpipe(\"RookCable\", [(-0.255, 1.105, 0.230), (-0.185, 1.010, 0.262),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 257,
+          "preview": "m.append(gpipe(\"VesperHose\", [(0.100, 1.160, 0.268), (0.060, 1.190, 0.268),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 295,
+          "preview": "m.append(gpipe(f\"AnvilBraidedHose_{sx}\", [(tx, 1.045, 0.358), (sx * 0.150, 0.900, 0.330),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 376,
+          "preview": "m.append(gpipe(\"WraithCable\", [(-0.200, 1.085, 0.262), (-0.100, 0.985, 0.292),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 378,
+          "preview": "m.append(gpipe(\"WraithCableShort\", [(-0.150, 1.060, 0.252), (0.0, 1.160, 0.280),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 47,
+          "preview": "def gpipe(name, points, radius, mat, resolution=2):",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 176,
+          "preview": "g.append(gpipe(f\"{kind}FeedTube\", [(half_w + 0.002, top_y - 0.070, side_z + 0.140),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 183,
+          "preview": "g.append(gpipe(f\"{kind}PowerLine\", [(half_w - 0.010, top_y - 0.040, side_z + 0.060),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 399,
+          "preview": "m.append(gpipe(f\"RailCable_{sx}\", [(sx * 0.064, 0.078, -0.070), (sx * 0.076, 0.070, -0.220),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 435,
+          "preview": "m.append(gpipe(\"InfernoHose\", [(0, 0.030, 0.000), (0, -0.040, -0.190), (0, 0.020, -0.400),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 515,
+          "preview": "m.append(gpipe(f\"CryoFeed_{sx}\", [(sx * 0.072, 0.070, 0.180), (sx * 0.052, 0.092, 0.100),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 586,
+          "preview": "m.append(gpipe(f\"ArcCable_{sx}\", [(sx * 0.056, 0.080, 0.110), (sx * 0.086, 0.074, -0.080),",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 19
+    },
+    "gplate": {
+      "definition": {
+        "file": "tools/blender/build_weapons.py",
+        "line": 51,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 77,
+          "preview": "def gplate(name, pts, thick, loc, mat, bevel=0.008, rot=(0, 0, 0)):",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 316,
+          "preview": "m.append(gplate(\"MembraneInner\", [(sx * x, y) for x, y in inner], 0.030, (0, 0, 0), metal, 0.006))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 317,
+          "preview": "m.append(gplate(\"MembraneOuter\", [(sx * x, y) for x, y in outer], 0.026, (0, 0, 0.006), metal, 0.006))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 434,
+          "preview": "m.append(gplate(node_name + \"_Blade\", pts, thick, (0, 0, 0), metal, 0.010))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 436,
+          "preview": "g.append(gplate(node_name + \"_Edge\",",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 501,
+          "preview": "# wing blades lie in local Y-Z plane (rotated about Y 90 from gplate XY plane)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 503,
+          "preview": "w.append(gplate(\"WingLower\", [(0.00, -0.130), (0.56, -0.050), (0.48, 0.130), (-0.02, 0.105)],",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 505,
+          "preview": "w.append(gplate(\"WingUpper\", [(0.48, 0.130), (0.56, -0.050), (0.84, 0.300), (0.42, 0.265)],",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 507,
+          "preview": "w.append(gplate(\"WingOverlay\", [(0.04, 0.020), (0.44, 0.070), (0.40, 0.170), (0.00, 0.140)],",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 510,
+          "preview": "wg.append(gplate(\"WingGlowEdge\", [(0.060, 0.160), (0.430, 0.290), (0.820, 0.330), (0.400, 0.305)],",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 535,
+          "preview": "hn.append(gplate(\"HornClaw\", [(hx(0.250), 0.610), (hx(0.345), 0.585), (hx(0.455), 0.760),",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 712,
+          "preview": "# fin profile in local Y-Z plane: use gplate XY plane rotated about Y 90",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 713,
+          "preview": "f.append(gplate(f\"DrownedFin_{i}\", pts, thick, (0.0, 0.070, zz), metal, 0.014,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 56,
+          "preview": "def gplate(name, pts, thick, loc, mat, bevel=0.01, rot=(0, 0, 0)):",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 215,
+          "preview": "m.append(gplate(\"VesperFin\", fin_pts, 0.050, (0.0, 0.0, 0.252), metal, bevel=0.010))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 51,
+          "preview": "def gplate(name, pts, thick, loc, mat, bevel=0.008, rot=(0, 0, 0)):",
+          "definition_candidate": true
+        }
+      ],
+      "occurrence_count": 16
+    },
+    "gside": {
+      "definition": {
+        "file": "tools/blender/build_weapons.py",
+        "line": 78,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 78,
+          "preview": "def gside(name, pts_zy, thick, loc, mat, bevel=0.009):",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 238,
+          "preview": "p.append(gside(\"VanguardMagazine\", mag_pts, 0.046, (0, 0, 0), poly, 0.010))",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "weapon_materials": {
+      "definition": {
+        "file": "tools/blender/build_weapons.py",
+        "line": 106,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 106,
+          "preview": "def weapon_materials():",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 194,
+          "preview": "metal, poly, glow = weapon_materials()",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 269,
+          "preview": "metal, poly, glow = weapon_materials()",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 340,
+          "preview": "metal, poly, glow = weapon_materials()",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 413,
+          "preview": "metal, poly, glow = weapon_materials()",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 483,
+          "preview": "metal, poly, glow = weapon_materials()",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 544,
+          "preview": "metal, poly, glow = weapon_materials()",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 7
+    },
+    "strip_uvs": {
+      "definition": {
+        "file": "tools/blender/build_weapons.py",
+        "line": 115,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 150,
+          "preview": "def strip_uvs(objects):",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_enemy_signatures.py",
+          "line": 159,
+          "preview": "strip_uvs(objects)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 126,
+          "preview": "def strip_uvs(objects):",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_hero_kits.py",
+          "line": 137,
+          "preview": "strip_uvs([metal_obj, glow_obj])",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_survivor_armor.py",
+          "line": 59,
+          "preview": "def strip_uvs(objects):",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_survivor_armor.py",
+          "line": 417,
+          "preview": "strip_uvs(objects)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 115,
+          "preview": "def strip_uvs(objects):",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 133,
+          "preview": "strip_uvs([gun_obj, poly_obj, glow_obj])",
           "definition_candidate": false
         }
       ],
       "occurrence_count": 8
     },
-    "decorate_hero": {
+    "export_weapon": {
       "definition": {
-        "file": "tools/blender/build_v2_armor.py",
-        "line": 48,
+        "file": "tools/blender/build_weapons.py",
+        "line": 123,
         "kind": "function",
         "language": "python"
       },
       "occurrences": [
         {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 48,
-          "preview": "def decorate_hero(hero, objects, main, rubber, glow):",
+          "file": "tools/blender/build_weapons.py",
+          "line": 123,
+          "preview": "def export_weapon(asset_id, file_name, gun_parts, poly_parts, glow_parts, muzzle):",
           "definition_candidate": true
         },
         {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 189,
-          "preview": "decorate_hero(hero, objects, main, rubber, glow)",
+          "file": "tools/blender/build_weapons.py",
+          "line": 263,
+          "preview": "tris = export_weapon(\"dz_weapon_vanguard\", \"dz_weapon_vanguard.glb\", m, p, g, (0.0, 0.150, -0.742))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 334,
+          "preview": "tris = export_weapon(\"dz_weapon_scatter\", \"dz_weapon_scatter.glb\", m, p, g, (0.0, 0.136, -0.762))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 407,
+          "preview": "tris = export_weapon(\"dz_weapon_rail\", \"dz_weapon_rail.glb\", m, p, g, (0.0, 0.102, -0.952))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 477,
+          "preview": "tris = export_weapon(\"dz_weapon_inferno\", \"dz_weapon_inferno.glb\", m, p, g, (0.0, 0.125, -0.760))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 538,
+          "preview": "tris = export_weapon(\"dz_weapon_cryo\", \"dz_weapon_cryo.glb\", m, p, g, (0.0, 0.120, -0.792))",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 601,
+          "preview": "tris = export_weapon(\"dz_weapon_arc\", \"dz_weapon_arc.glb\", m, p, g, (0.0, 0.130, -0.910))",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 7
+    },
+    "add_grip": {
+      "definition": {
+        "file": "tools/blender/build_weapons.py",
+        "line": 140,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 140,
+          "preview": "def add_grip(m, p, trigger_parts, metal, poly, glow, x=0.0, z=0.03, y=-0.05):",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 242,
+          "preview": "add_grip(m, p, m, metal, poly, glow)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 329,
+          "preview": "add_grip(m, p, m, metal, poly, glow, z=0.050, y=-0.048)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 402,
+          "preview": "add_grip(m, p, m, metal, poly, glow, z=0.055, y=-0.040)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 471,
+          "preview": "add_grip(m, p, m, metal, poly, glow, z=0.035, y=-0.045)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 533,
+          "preview": "add_grip(m, p, m, metal, poly, glow, z=0.055, y=-0.044)",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 595,
+          "preview": "add_grip(m, p, m, metal, poly, glow, z=0.055, y=-0.042)",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 7
+    },
+    "add_weapon_details": {
+      "definition": {
+        "file": "tools/blender/build_weapons.py",
+        "line": 152,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 152,
+          "preview": "def add_weapon_details(m, p, g, metal, poly, glow, kind, top_y, half_w, barrel_y, clamp_z,",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 261,
+          "preview": "add_weapon_details(m, p, g, metal, poly, glow, \"Vanguard\", top_y=0.192, half_w=0.035,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 332,
+          "preview": "add_weapon_details(m, p, g, metal, poly, glow, \"Scatter\", top_y=0.156, half_w=0.043,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 405,
+          "preview": "add_weapon_details(m, p, g, metal, poly, glow, \"Rail\", top_y=0.161, half_w=0.046,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 475,
+          "preview": "add_weapon_details(m, p, g, metal, poly, glow, \"Inferno\", top_y=0.148, half_w=0.039,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 536,
+          "preview": "add_weapon_details(m, p, g, metal, poly, glow, \"Cryo\", top_y=0.158, half_w=0.041,",
+          "definition_candidate": false
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 599,
+          "preview": "add_weapon_details(m, p, g, metal, poly, glow, \"Arc\", top_y=0.151, half_w=0.043,",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 7
+    },
+    "build_vanguard": {
+      "definition": {
+        "file": "tools/blender/build_weapons.py",
+        "line": 192,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 192,
+          "preview": "def build_vanguard():",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 607,
+          "preview": "build_vanguard()",
           "definition_candidate": false
         }
       ],
       "occurrence_count": 2
     },
-    "bolt": {
+    "build_scatter": {
       "definition": {
-        "file": "tools/blender/build_v2_armor.py",
-        "line": 49,
+        "file": "tools/blender/build_weapons.py",
+        "line": 267,
         "kind": "function",
         "language": "python"
       },
       "occurrences": [
         {
-          "file": "godot/scripts/ArcLinkFx.gd",
-          "line": 5,
-          "preview": "# Each bolt is one unlit ArrayMesh, with three layered ribbons and no",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/ArcLinkFx.gd",
-          "line": 102,
-          "preview": "# Each polygon spans a local side vector perpendicular to the bolt.",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/AssetLibrary.gd",
-          "line": 360,
-          "preview": "# across every imported bolt, face and brace of the same finish. This adds",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/EnemyProjectile.gd",
-          "line": 104,
-          "preview": "var bolt := DZAccessibility.hostile_bolt_color()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/EnemyProjectile.gd",
-          "line": 106,
-          "preview": "_core_material.albedo_color = bolt.lightened(0.08)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/EnemyProjectile.gd",
-          "line": 108,
-          "preview": "_core_material.emission = bolt.darkened(0.12)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/EnemyProjectile.gd",
-          "line": 117,
-          "preview": "var bolt := DZAccessibility.hostile_bolt_color()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/EnemyProjectile.gd",
-          "line": 119,
-          "preview": "_halo_material.albedo_color = Color(bolt.r, bolt.g, bolt.b, 0.18)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/EnemyProjectile.gd",
-          "line": 122,
-          "preview": "_halo_material.emission = bolt.darkened(0.18)",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/EnemyProjectile.gd",
-          "line": 131,
-          "preview": "var bolt := DZAccessibility.hostile_bolt_color()",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/EnemyProjectile.gd",
-          "line": 134,
-          "preview": "material.set_shader_parameter(\"trail_color\", Color(bolt.r, bolt.g, bolt.b, 0.86))",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/scripts/Main.gd",
-          "line": 1751,
-          "preview": "# Each original bevel, panel, slat and bolt stays real 3D geometry with",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 22,
-          "preview": "push_error(\"Harrier bolt should avoid per-projectile dynamic lights on mobile\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 26,
-          "preview": "push_error(\"Harrier bolt is missing emissive travel-direction trail\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 33,
-          "preview": "push_error(\"Harrier bolt core/halo visual is missing\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 38,
-          "preview": "push_error(\"Harrier bolt visuals must not cast mobile-costly shadows\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 44,
-          "preview": "push_error(\"Harrier bolt core geometry budget regressed\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 48,
-          "preview": "push_error(\"Harrier bolt halo geometry budget regressed\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 60,
-          "preview": "push_error(\"Duplicate harrier bolt visual is incomplete\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 64,
-          "preview": "push_error(\"Harrier bolt instances must reuse shared mesh resources\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "godot/tests/enemy_projectile_visual_test.gd",
-          "line": 68,
-          "preview": "push_error(\"Harrier bolt instances must reuse shared materials\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 65,
-          "preview": "def bolt(parts, name, loc, mat, r=0.015, depth=0.02, axis=\"y\"):",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 94,
-          "preview": "bolt(m, f\"HelmRivet_{sx}\", (sx * 0.245 * bulk, hy - 0.07, hz + 0.10), armor, r=0.014, depth=0.022, axis=\"x\")",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_enemy_armor.py",
-          "line": 113,
-          "preview": "bolt(m, f\"ChestBolt_{sx}\", (sx * 0.18 * bulk, ty - 0.375, tz + 0.11), armor, r=0.016, depth=0.022)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 49,
-          "preview": "def bolt(prefix, loc, mat=main, r=0.011, d=0.016, rot=(0.0, 0.0, 0.0)):",
+          "file": "tools/blender/build_weapons.py",
+          "line": 267,
+          "preview": "def build_scatter():",
           "definition_candidate": true
         },
         {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 66,
-          "preview": "t.append(bolt(f\"ChestBolt_{sx}_{zz}\", (sx * 0.104, -0.196, zz)))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 80,
-          "preview": "h.append(bolt(f\"BeltBolt_{sx}\", (sx * 0.060, -0.146, 0.915)))",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 91,
-          "preview": "arm.append(bolt(f\"PauldronBolt_{tag}_{yy}\", (sx * 0.304, yy, 1.462),",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 102,
-          "preview": "fore.append(bolt(f\"BracerBolt_{tag}_{zz}\", (sx * 0.440, -0.070, zz),",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 109,
-          "preview": "thigh.append(bolt(f\"ThighBolt_{tag}_{zz}\", (sx * 0.174, -0.116, zz),",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 30
-    },
-    "build_hero": {
-      "definition": {
-        "file": "tools/blender/build_v2_armor.py",
-        "line": 128,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 128,
-          "preview": "def build_hero(hero: str) -> None:",
-          "definition_candidate": true
-        },
-        {
-          "file": "tools/blender/build_v2_armor.py",
-          "line": 222,
-          "preview": "build_hero(hero)",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_v2_headgear.py",
-          "line": 71,
-          "preview": "def build_hero(hero: str) -> None:",
-          "definition_candidate": false
-        },
-        {
-          "file": "tools/blender/build_v2_headgear.py",
-          "line": 151,
-          "preview": "build_hero(hero)",
-          "definition_candidate": false
-        }
-      ],
-      "occurrence_count": 4
-    },
-    "mat_main": {
-      "definition": {
-        "file": "tools/blender/build_v2_headgear.py",
-        "line": 22,
-        "kind": "function",
-        "language": "python"
-      },
-      "occurrences": [
-        {
-          "file": "tools/blender/build_v2_headgear.py",
-          "line": 22,
-          "preview": "def mat_main():",
-          "definition_candidate": true
-        },
-        {
-          "file": "tools/blender/build_v2_headgear.py",
-          "line": 73,
-          "preview": "main, rubber, glow = mat_main(), mat_rubber(), mat_glow(hero)",
+          "file": "tools/blender/build_weapons.py",
+          "line": 608,
+          "preview": "build_scatter()",
           "definition_candidate": false
         }
       ],
       "occurrence_count": 2
     },
-    "mat_rubber": {
+    "build_rail": {
       "definition": {
-        "file": "tools/blender/build_v2_headgear.py",
-        "line": 26,
+        "file": "tools/blender/build_weapons.py",
+        "line": 338,
         "kind": "function",
         "language": "python"
       },
       "occurrences": [
         {
-          "file": "tools/blender/build_v2_headgear.py",
-          "line": 26,
-          "preview": "def mat_rubber():",
+          "file": "tools/blender/build_weapons.py",
+          "line": 338,
+          "preview": "def build_rail():",
           "definition_candidate": true
         },
         {
-          "file": "tools/blender/build_v2_headgear.py",
-          "line": 73,
-          "preview": "main, rubber, glow = mat_main(), mat_rubber(), mat_glow(hero)",
+          "file": "tools/blender/build_weapons.py",
+          "line": 609,
+          "preview": "build_rail()",
           "definition_candidate": false
         }
       ],
       "occurrence_count": 2
     },
-    "mat_glow": {
+    "build_inferno": {
       "definition": {
-        "file": "tools/blender/build_v2_headgear.py",
-        "line": 30,
+        "file": "tools/blender/build_weapons.py",
+        "line": 411,
         "kind": "function",
         "language": "python"
       },
       "occurrences": [
         {
-          "file": "tools/blender/build_v2_headgear.py",
-          "line": 30,
-          "preview": "def mat_glow(hero: str):",
+          "file": "tools/blender/build_weapons.py",
+          "line": 411,
+          "preview": "def build_inferno():",
           "definition_candidate": true
         },
         {
-          "file": "tools/blender/build_v2_headgear.py",
-          "line": 73,
-          "preview": "main, rubber, glow = mat_main(), mat_rubber(), mat_glow(hero)",
+          "file": "tools/blender/build_weapons.py",
+          "line": 610,
+          "preview": "build_inferno()",
           "definition_candidate": false
         }
       ],
       "occurrence_count": 2
     },
-    "decorate_helmet": {
+    "build_cryo": {
       "definition": {
-        "file": "tools/blender/build_v2_headgear.py",
-        "line": 40,
+        "file": "tools/blender/build_weapons.py",
+        "line": 481,
         "kind": "function",
         "language": "python"
       },
       "occurrences": [
         {
-          "file": "tools/blender/build_v2_headgear.py",
-          "line": 40,
-          "preview": "def decorate_helmet(hero, m, r, g, main, rubber, glow):",
+          "file": "tools/blender/build_weapons.py",
+          "line": 481,
+          "preview": "def build_cryo():",
           "definition_candidate": true
         },
         {
-          "file": "tools/blender/build_v2_headgear.py",
-          "line": 136,
-          "preview": "decorate_helmet(hero, m, r, g, main, rubber, glow)",
+          "file": "tools/blender/build_weapons.py",
+          "line": 611,
+          "preview": "build_cryo()",
+          "definition_candidate": false
+        }
+      ],
+      "occurrence_count": 2
+    },
+    "build_arc": {
+      "definition": {
+        "file": "tools/blender/build_weapons.py",
+        "line": 542,
+        "kind": "function",
+        "language": "python"
+      },
+      "occurrences": [
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 542,
+          "preview": "def build_arc():",
+          "definition_candidate": true
+        },
+        {
+          "file": "tools/blender/build_weapons.py",
+          "line": 612,
+          "preview": "build_arc()",
           "definition_candidate": false
         }
       ],

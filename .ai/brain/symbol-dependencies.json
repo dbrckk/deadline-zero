@@ -5,11 +5,212 @@
   "semantic": false,
   "note": "Dependencies are known symbol names lexically present inside the symbol's AST/source range.",
   "symbols": {
-    "mats": {
+    "B": {
       "source": {
-        "file": "tools/blender/build_v2_armor.py",
-        "start": 17,
+        "file": "tools/blender/build_weapons.py",
+        "start": 25,
         "end": 27
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "gbox": {
+      "source": {
+        "file": "tools/blender/build_weapons.py",
+        "start": 30,
+        "end": 33
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "box",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 53,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 2
+    },
+    "gcyl": {
+      "source": {
+        "file": "tools/blender/build_weapons.py",
+        "start": 36,
+        "end": 40
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "cylinder",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 63,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 2
+    },
+    "gbolt": {
+      "source": {
+        "file": "tools/blender/build_weapons.py",
+        "start": 43,
+        "end": 44
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 36,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "gpipe": {
+      "source": {
+        "file": "tools/blender/build_weapons.py",
+        "start": 47,
+        "end": 48
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "pipe",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 112,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 2
+    },
+    "gplate": {
+      "source": {
+        "file": "tools/blender/build_weapons.py",
+        "start": 51,
+        "end": 75
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_finish",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 30,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 2
+    },
+    "gside": {
+      "source": {
+        "file": "tools/blender/build_weapons.py",
+        "start": 78,
+        "end": 103
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "_finish",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 30,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 2
+    },
+    "weapon_materials": {
+      "source": {
+        "file": "tools/blender/build_weapons.py",
+        "start": 106,
+        "end": 111
       },
       "symbol_dependencies": [
         {
@@ -27,263 +228,28 @@
       ],
       "dependency_count": 1
     },
-    "finish": {
+    "strip_uvs": {
       "source": {
-        "file": "tools/blender/build_v2_armor.py",
-        "start": 30,
-        "end": 34
+        "file": "tools/blender/build_weapons.py",
+        "start": 115,
+        "end": 120
       },
-      "symbol_dependencies": [
-        {
-          "symbol": "join_objects",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 148,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        }
-      ],
-      "dependency_count": 1
+      "symbol_dependencies": [],
+      "dependency_count": 0
     },
-    "add_to_bone": {
+    "export_weapon": {
       "source": {
-        "file": "tools/blender/build_v2_armor.py",
-        "start": 37,
-        "end": 45
+        "file": "tools/blender/build_weapons.py",
+        "start": 123,
+        "end": 137
       },
       "symbol_dependencies": [
         {
-          "symbol": "join_objects",
+          "symbol": "B",
           "definitions": [
             {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 148,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        }
-      ],
-      "dependency_count": 1
-    },
-    "decorate_hero": {
-      "source": {
-        "file": "tools/blender/build_v2_armor.py",
-        "start": 48,
-        "end": 125
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "add_to_bone",
-          "definitions": [
-            {
-              "file": "tools/blender/build_v2_armor.py",
-              "line": 37,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "bolt",
-          "definitions": [
-            {
-              "file": "tools/blender/build_v2_armor.py",
-              "line": 49,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "box",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 53,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "cylinder",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 63,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "pipe",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 112,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        }
-      ],
-      "dependency_count": 5
-    },
-    "bolt": {
-      "source": {
-        "file": "tools/blender/build_v2_armor.py",
-        "start": 49,
-        "end": 169
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "add_to_bone",
-          "definitions": [
-            {
-              "file": "tools/blender/build_v2_armor.py",
-              "line": 37,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "box",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 53,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "build_hero",
-          "definitions": [
-            {
-              "file": "tools/blender/build_v2_armor.py",
-              "line": 128,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "cylinder",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 63,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "finish",
-          "definitions": [
-            {
-              "file": "tools/blender/build_v2_armor.py",
-              "line": 30,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "mats",
-          "definitions": [
-            {
-              "file": "tools/blender/build_v2_armor.py",
-              "line": 17,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "same_file"
-        },
-        {
-          "symbol": "pipe",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 112,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "reset_scene",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 11,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        }
-      ],
-      "dependency_count": 8
-    },
-    "build_hero": {
-      "source": {
-        "file": "tools/blender/build_v2_armor.py",
-        "start": 128,
-        "end": 216
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "box",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 53,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "cylinder",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 63,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        },
-        {
-          "symbol": "decorate_hero",
-          "definitions": [
-            {
-              "file": "tools/blender/build_v2_armor.py",
-              "line": 48,
+              "file": "tools/blender/build_weapons.py",
+              "line": 25,
               "kind": "function",
               "language": "python"
             }
@@ -303,10 +269,90 @@
           "relation": "imported_module"
         },
         {
-          "symbol": "finish",
+          "symbol": "join_objects",
           "definitions": [
             {
-              "file": "tools/blender/build_v2_armor.py",
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 148,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "strip_uvs",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 115,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "tri_budget",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 160,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 5
+    },
+    "add_grip": {
+      "source": {
+        "file": "tools/blender/build_weapons.py",
+        "start": 140,
+        "end": 149
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 30,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "add_weapon_details": {
+      "source": {
+        "file": "tools/blender/build_weapons.py",
+        "start": 152,
+        "end": 189
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 43,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
               "line": 30,
               "kind": "function",
               "language": "python"
@@ -315,11 +361,117 @@
           "relation": "same_file"
         },
         {
-          "symbol": "mats",
+          "symbol": "gcyl",
           "definitions": [
             {
-              "file": "tools/blender/build_v2_armor.py",
-              "line": 17,
+              "file": "tools/blender/build_weapons.py",
+              "line": 36,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gpipe",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 47,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 4
+    },
+    "build_vanguard": {
+      "source": {
+        "file": "tools/blender/build_weapons.py",
+        "start": 192,
+        "end": 264
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "add_grip",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 140,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "add_weapon_details",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 152,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_weapon",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 123,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 43,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 30,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 36,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gside",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 78,
               "kind": "function",
               "language": "python"
             }
@@ -339,93 +491,51 @@
           "relation": "imported_module"
         },
         {
-          "symbol": "tri_budget",
+          "symbol": "weapon_materials",
           "definitions": [
             {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 160,
+              "file": "tools/blender/build_weapons.py",
+              "line": 106,
               "kind": "function",
               "language": "python"
             }
           ],
-          "relation": "imported_module"
+          "relation": "same_file"
         }
       ],
-      "dependency_count": 8
+      "dependency_count": 9
     },
-    "mat_main": {
+    "build_scatter": {
       "source": {
-        "file": "tools/blender/build_v2_headgear.py",
-        "start": 22,
-        "end": 23
+        "file": "tools/blender/build_weapons.py",
+        "start": 267,
+        "end": 335
       },
       "symbol_dependencies": [
         {
-          "symbol": "material",
+          "symbol": "add_grip",
           "definitions": [
             {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 15,
+              "file": "tools/blender/build_weapons.py",
+              "line": 140,
               "kind": "function",
               "language": "python"
             }
           ],
-          "relation": "imported_module"
-        }
-      ],
-      "dependency_count": 1
-    },
-    "mat_rubber": {
-      "source": {
-        "file": "tools/blender/build_v2_headgear.py",
-        "start": 26,
-        "end": 27
-      },
-      "symbol_dependencies": [
+          "relation": "same_file"
+        },
         {
-          "symbol": "material",
+          "symbol": "add_weapon_details",
           "definitions": [
             {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 15,
+              "file": "tools/blender/build_weapons.py",
+              "line": 152,
               "kind": "function",
               "language": "python"
             }
           ],
-          "relation": "imported_module"
-        }
-      ],
-      "dependency_count": 1
-    },
-    "mat_glow": {
-      "source": {
-        "file": "tools/blender/build_v2_headgear.py",
-        "start": 30,
-        "end": 37
-      },
-      "symbol_dependencies": [
-        {
-          "symbol": "material",
-          "definitions": [
-            {
-              "file": "tools/blender/dz_hard_surface.py",
-              "line": 15,
-              "kind": "function",
-              "language": "python"
-            }
-          ],
-          "relation": "imported_module"
-        }
-      ],
-      "dependency_count": 1
-    },
-    "decorate_helmet": {
-      "source": {
-        "file": "tools/blender/build_v2_headgear.py",
-        "start": 40,
-        "end": 68
-      },
-      "symbol_dependencies": [
+          "relation": "same_file"
+        },
         {
           "symbol": "box",
           "definitions": [
@@ -439,11 +549,59 @@
           "relation": "imported_module"
         },
         {
-          "symbol": "cylinder",
+          "symbol": "export_weapon",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 123,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 43,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 30,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 36,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "reset_scene",
           "definitions": [
             {
               "file": "tools/blender/dz_hard_surface.py",
-              "line": 63,
+              "line": 11,
               "kind": "function",
               "language": "python"
             }
@@ -451,19 +609,503 @@
           "relation": "imported_module"
         },
         {
-          "symbol": "pipe",
+          "symbol": "weapon_materials",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 106,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 9
+    },
+    "build_rail": {
+      "source": {
+        "file": "tools/blender/build_weapons.py",
+        "start": 338,
+        "end": 408
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "add_grip",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 140,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "add_weapon_details",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 152,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_weapon",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 123,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 43,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 30,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 36,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gpipe",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 47,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "reset_scene",
           "definitions": [
             {
               "file": "tools/blender/dz_hard_surface.py",
-              "line": 112,
+              "line": 11,
               "kind": "function",
               "language": "python"
             }
           ],
           "relation": "imported_module"
+        },
+        {
+          "symbol": "weapon_materials",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 106,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
         }
       ],
-      "dependency_count": 3
+      "dependency_count": 9
+    },
+    "build_inferno": {
+      "source": {
+        "file": "tools/blender/build_weapons.py",
+        "start": 411,
+        "end": 478
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "add_grip",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 140,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "add_weapon_details",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 152,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "box",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 53,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "export_weapon",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 123,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 43,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 30,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 36,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gpipe",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 47,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 11,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "weapon_materials",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 106,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 10
+    },
+    "build_cryo": {
+      "source": {
+        "file": "tools/blender/build_weapons.py",
+        "start": 481,
+        "end": 539
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "add_grip",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 140,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "add_weapon_details",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 152,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_weapon",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 123,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 43,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 30,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 36,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gpipe",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 47,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 11,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "weapon_materials",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 106,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 9
+    },
+    "build_arc": {
+      "source": {
+        "file": "tools/blender/build_weapons.py",
+        "start": 542,
+        "end": 602
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "add_grip",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 140,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "add_weapon_details",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 152,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_weapon",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 123,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 43,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gbox",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 30,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gcyl",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 36,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "gpipe",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 47,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 11,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "weapon_materials",
+          "definitions": [
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 106,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 9
     }
   }
 }
