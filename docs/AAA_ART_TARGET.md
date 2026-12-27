@@ -85,3 +85,8 @@ Budget Hermes : plafond journalier 100 $ (85,31 $ consommés aujourd'hui) → un
 procédurale), mocap/IK réelle (UAL2 absente du disque), LODs ennemis, VFX authored (particules
 mesh/rubans), TAA/volumétriques/GI. Ces points exigent du contenu d'art externe et plusieurs
 sessions ; la cible 8,5 vs AAA reste hors d'atteinte sur le pipeline URP mobile procédural actuel.
+
+### Mise à jour v13 (`android-test-50`, plan `docs/PLAN_85.md` P1)
+- Rendu : TAA haute qualité + post-traitement URP + HDR caméra, 3e ombre douce (rim), éclats 3D
+  additifs à la mort. Scores estimés pro mobile : shaders/rendu **8,3**, VFX **7,5**, lumière **7,6**.
+- Prochaine phase : P2 animation (mocap UAL2 ou IK/ragdoll, clips authorés).

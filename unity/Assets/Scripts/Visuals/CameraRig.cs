@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using DeadlineZero.Gameplay;
 
 namespace DeadlineZero.Visuals
@@ -82,6 +83,35 @@ namespace DeadlineZero.Visuals
             if (Camera == null)
             {
                 Camera = GetComponent<Camera>();
+            }
+        }
+
+        /// <summary>
+        /// v13: enables URP volume post-processing and temporal anti-aliasing on the gameplay camera
+        /// (SMAA when flashes are reduced). Adds the URP camera data component if missing.
+        /// </summary>
+        public static void ApplyAntiAliasing(Camera camera, bool reduced)
+        {
+            if (camera == null)
+            {
+                return;
+            }
+            UniversalAdditionalCameraData data = camera.GetComponent<UniversalAdditionalCameraData>();
+            if (data == null)
+            {
+                data = camera.gameObject.AddComponent<UniversalAdditionalCameraData>();
+            }
+            data.renderPostProcessing = true;
+            data.renderShadows = true;
+            if (reduced)
+            {
+                data.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+                data.antialiasingQuality = AntialiasingQuality.Medium;
+            }
+            else
+            {
+                data.antialiasing = AntialiasingMode.TemporalAntiAliasing;
+                data.antialiasingQuality = AntialiasingQuality.High;
             }
         }
 

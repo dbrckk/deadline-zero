@@ -420,6 +420,23 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
     https://github.com/dbrckk/deadline-zero/releases/tag/android-test-49).
   - Reste : revue visuelle sur téléphone (micro-normale trop marquée ?, taches au sol), workflow
     `blender-art-v3.yml`, CI Unity (401).
+- **Passe anti-aliasing, ombre rim & éclats 3D v13 (2026-12-27, `android-test-50`)** — phase P1 du
+  plan `docs/PLAN_85.md` (prompt maître `docs/PROMPT_85_ALL.md`) :
+  - Rendu : `CameraRig.ApplyAntiAliasing(camera, reduced)` active le post-traitement URP, les
+    ombres, le TAA haute qualité (SMAA moyen si `EffectsReduced`) ; `GameRoot.CreateCamera` passe
+    `allowMSAA` et `allowHDR` à `true`.
+  - Lumière : première rim light en ombre douce (`shadowStrength` 0,55), coupée sous
+    `EffectsReduced` (3 sources à ombre douce : clé, remplissage, rim gauche).
+  - VFX : `DzFx.ShardBurst` / pool `DebrisField` (28 cubes additifs, gravité −14, rebond sol,
+    rétrécissement/fondu 0,45–0,75 s, 6 éclats, 2 si réduit) émis à chaque mise à mort.
+  - Validation : `DZ_PROBES_ALL_OK count=24` (`visual_v13 taa=1 post=1 shards=6
+    rim_shadow=soft`), smoke `DZ_PLAY_SMOKE frames=9490 labels=56 labels_with_text=49
+    labels_with_font=56 enemies=8 animators=9 exceptions=0`, build test `probes=24` →
+    pré-release `android-test-50` (APK 71 767 475 o, sha256
+    `e0dafb6aafd2f89986cba8d1fa45369bde03af2c369abad3a1c7573b62f09fbb`,
+    https://github.com/dbrckk/deadline-zero/releases/tag/android-test-50).
+  - Reste : revue visuelle sur téléphone (ghosting TAA, coût des 3 ombres, éclats), workflow
+    `blender-art-v3.yml`, CI Unity (401).
 
 ## Overtime + self-hosted status
 

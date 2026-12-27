@@ -116,7 +116,10 @@ namespace DeadlineZero.Visuals
                 rim.color = side < 0f ? theme.RimLeft : theme.RimRight;
                 rim.intensity = theme.RimEnergy;
                 rim.range = theme.RimRange;
-                rim.shadows = LightShadows.None;
+                rim.shadows = i == 0 ? LightShadows.Soft : LightShadows.None;
+                rim.shadowStrength = i == 0 ? 0.55f : 0f;
+                rim.shadowBias = ShadowBias;
+                rim.shadowNormalBias = ShadowNormalBias;
                 rim.renderMode = LightRenderMode.ForcePixel;
                 RimLights.Add(rim);
             }
@@ -236,6 +239,13 @@ namespace DeadlineZero.Visuals
             if (FillLight != null)
             {
                 FillLight.shadows = wantReduced ? LightShadows.None : LightShadows.Soft;
+            }
+            for (int i = 0; i < RimLights.Count; i++)
+            {
+                if (RimLights[i] != null)
+                {
+                    RimLights[i].shadows = wantReduced || i != 0 ? LightShadows.None : LightShadows.Soft;
+                }
             }
             for (int i = 0; i < PracticalLights.Count; i++)
             {

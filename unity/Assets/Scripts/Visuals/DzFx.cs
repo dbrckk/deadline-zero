@@ -18,7 +18,13 @@ namespace DeadlineZero.Visuals
             get { return _runner != null ? _runner.ActiveCount : 0; }
         }
 
+        public static int DebrisActiveCount
+        {
+            get { return _debris != null ? _debris.ActiveCount : 0; }
+        }
+
         private static Runner _runner;
+        private static DebrisField _debris;
         private static Mesh _quad;
 
         public static void Muzzle(Vector3 position, Vector3 direction, Color color, float scale = 1f)
@@ -66,6 +72,7 @@ namespace DeadlineZero.Visuals
             if (kill)
             {
                 Scorch(new Vector3(position.x, 0.03f, position.z), 0.9f * s);
+                ShardBurst(position, color, s);
                 int puffs = reduced ? 1 : 3;
                 for (int i = 0; i < puffs; i++)
                 {
@@ -213,6 +220,18 @@ namespace DeadlineZero.Visuals
             }
         }
 
+        /// <summary>v13: throws additive 3D cube shards that bounce and shrink (kill feedback).</summary>
+        public static void ShardBurst(Vector3 position, Color color, float scale = 1f)
+        {
+            EnsureDebris();
+            if (_debris == null)
+            {
+                return;
+            }
+            bool reduced = DzPerformance.EffectsReduced();
+            _debris.Burst(position, color, Mathf.Max(0.25f, scale), reduced ? 2 : 6);
+        }
+
         public static void ResetForProbe()
         {
             if (_runner != null)
@@ -228,6 +247,34 @@ namespace DeadlineZero.Visuals
                     Object.DestroyImmediate(go);
                 }
             }
+            if (_debris != null)
+            {
+                GameObject go = _debris.gameObject;
+                _debris = null;
+                if (Application.isPlaying)
+                {
+                    Object.Destroy(go);
+                }
+                else
+                {
+                    Object.DestroyImmediate(go);
+                }
+            }
+        }
+
+        private static void EnsureDebris()
+        {
+            if (_debris != null)
+            {
+                return;
+            }
+            GameObject host = new GameObject("DzDebrisPool");
+            if (Application.isPlaying)
+            {
+                Object.DontDestroyOnLoad(host);
+            }
+            _debris = host.AddComponent<DebrisField>();
+            _debris.Configure();
         }
 
         private static void EnsureRunner()
@@ -300,6 +347,159 @@ namespace DeadlineZero.Visuals
             public float Angle;
             public Vector3 Velocity;
             public Color Color;
+        }
+
+        private sealed class DebrisShard
+        {
+            public GameObject Go;
+            public Transform T;
+            public MeshRenderer Renderer;
+            public MaterialPropertyBlock Block;
+            public Vector3 Velocity;
+            public Vector3 Spin;
+            public Color Tint;
+            public float Age;
+            public float Life;
+            public float Scale;
+            public bool Active;
+        }
+
+        /// <summary>Bounded pool of glowing 3D cube shards with gravity and a simple ground bounce.</summary>
+        private sealed class DebrisField : MonoBehaviour
+        {
+            private const int PoolSize = 28;
+            private readonly DebrisShard[] _shards = new DebrisShard[PoolSize];
+            private Mesh _cube;
+            private Material _material;
+            private int _next;
+            private int _active;
+
+            public int ActiveCount
+            {
+                get { return _active; }
+            }
+
+            public void Configure()
+            {
+                GameObject temp = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                MeshFilter filter = temp.GetComponent<MeshFilter>();
+                _cube = filter != null ? filter.sharedMesh : null;
+                Collider collider = temp.GetComponent<Collider>();
+                if (collider != null)
+                {
+                    if (Application.isPlaying) Object.Destroy(collider);
+                    else Object.DestroyImmediate(collider);
+                }
+                if (Application.isPlaying) Object.Destroy(temp);
+                else Object.DestroyImmediate(temp);
+                _material = DzAssetLibrary.FxMaterial("fx_spark");
+            }
+
+            public void Burst(Vector3 position, Color color, float scale, int count)
+            {
+                if (_cube == null)
+                {
+                    return;
+                }
+                for (int i = 0; i < count; i++)
+                {
+                    DebrisShard shard = null;
+                    for (int attempt = 0; attempt < PoolSize; attempt++)
+                    {
+                        int index = (_next + attempt) % PoolSize;
+                        if (_shards[index] == null || !_shards[index].Active)
+                        {
+                            shard = _shards[index];
+                            _next = (index + 1) % PoolSize;
+                            if (shard == null)
+                            {
+                                shard = CreateShard();
+                                _shards[index] = shard;
+                            }
+                            break;
+                        }
+                    }
+                    if (shard == null)
+                    {
+                        return;
+                    }
+                    Vector3 dir = Random.onUnitSphere;
+                    dir.y = Mathf.Abs(dir.y) * 0.9f + 0.35f;
+                    shard.Active = true;
+                    _active++;
+                    shard.Age = 0f;
+                    shard.Life = Random.Range(0.45f, 0.75f);
+                    shard.Scale = Random.Range(0.05f, 0.11f) * scale;
+                    shard.Tint = color;
+                    shard.T.position = position + Random.insideUnitSphere * (0.12f * scale);
+                    shard.T.rotation = Random.rotation;
+                    shard.T.localScale = Vector3.one * shard.Scale;
+                    shard.Velocity = dir.normalized * Random.Range(2.6f, 5.4f) * scale;
+                    shard.Spin = Random.onUnitSphere * Random.Range(260f, 620f);
+                    shard.Go.SetActive(true);
+                    shard.Block.SetColor("_Color", color);
+                    shard.Renderer.SetPropertyBlock(shard.Block);
+                }
+            }
+
+            private DebrisShard CreateShard()
+            {
+                GameObject go = new GameObject("Shard");
+                go.transform.SetParent(transform, false);
+                MeshFilter filter = go.AddComponent<MeshFilter>();
+                filter.sharedMesh = _cube;
+                MeshRenderer renderer = go.AddComponent<MeshRenderer>();
+                renderer.sharedMaterial = _material;
+                renderer.shadowCastingMode = ShadowCastingMode.Off;
+                renderer.receiveShadows = false;
+                DebrisShard shard = new DebrisShard
+                {
+                    Go = go,
+                    T = go.transform,
+                    Renderer = renderer,
+                    Block = new MaterialPropertyBlock()
+                };
+                go.SetActive(false);
+                return shard;
+            }
+
+            private void Update()
+            {
+                float delta = Mathf.Min(Time.deltaTime, 0.05f);
+                int active = 0;
+                for (int i = 0; i < PoolSize; i++)
+                {
+                    DebrisShard shard = _shards[i];
+                    if (shard == null || !shard.Active)
+                    {
+                        continue;
+                    }
+                    shard.Age += delta;
+                    if (shard.Age >= shard.Life)
+                    {
+                        shard.Active = false;
+                        shard.Go.SetActive(false);
+                        continue;
+                    }
+                    active++;
+                    shard.Velocity += new Vector3(0f, -14f, 0f) * delta;
+                    Vector3 position = shard.T.position + shard.Velocity * delta;
+                    if (position.y < 0.06f)
+                    {
+                        position.y = 0.06f;
+                        shard.Velocity = new Vector3(shard.Velocity.x * 0.72f, Mathf.Abs(shard.Velocity.y) * 0.38f, shard.Velocity.z * 0.72f);
+                    }
+                    shard.T.position = position;
+                    shard.T.Rotate(shard.Spin * delta, Space.Self);
+                    float k = 1f - shard.Age / shard.Life;
+                    shard.T.localScale = Vector3.one * (shard.Scale * Mathf.Lerp(0.35f, 1f, k));
+                    Color tint = shard.Tint;
+                    tint.a *= Mathf.Clamp01(k * 1.4f);
+                    shard.Block.SetColor("_Color", tint);
+                    shard.Renderer.SetPropertyBlock(shard.Block);
+                }
+                _active = active;
+            }
         }
 
         private sealed class Runner : MonoBehaviour

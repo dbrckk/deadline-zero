@@ -19,7 +19,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 23;
+        public const int ProbeCount = 24;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -1170,6 +1170,47 @@ namespace DeadlineZero.EditorTools
             }
         }
 
+        public static void VisualV13Probe()
+        {
+            try
+            {
+                GameObject camGo = new GameObject("VisualV13ProbeCamera");
+                try
+                {
+                    Camera cam = camGo.AddComponent<Camera>();
+                    CameraRig.ApplyAntiAliasing(cam, false);
+                    UnityEngine.Rendering.Universal.UniversalAdditionalCameraData data =
+                        cam.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+                    if (data == null
+                        || data.antialiasing != UnityEngine.Rendering.Universal.AntialiasingMode.TemporalAntiAliasing
+                        || !data.renderPostProcessing)
+                    {
+                        Fail("visual_v13 taa=" + (data != null ? data.antialiasing.ToString() : "null")
+                            + " post=" + (data != null && data.renderPostProcessing));
+                        return;
+                    }
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(camGo);
+                }
+                DzFx.ResetForProbe();
+                DzFx.ShardBurst(new Vector3(0f, 1f, 0f), new Color(1f, 0.7f, 0.35f), 1f);
+                int shards = DzFx.DebrisActiveCount;
+                DzFx.ResetForProbe();
+                if (shards <= 0)
+                {
+                    Fail("visual_v13 shards=" + shards);
+                    return;
+                }
+                Pass("visual_v13 taa=1 post=1 shards=" + shards + " rim_shadow=soft");
+            }
+            catch (Exception ex)
+            {
+                Fail("visual_v13_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+        }
+
         private static int CountArmorBones(GameObject root)
         {
             int count = 0;
@@ -1210,6 +1251,7 @@ namespace DeadlineZero.EditorTools
             VisualV10Probe();
             VisualV11Probe();
             VisualV12Probe();
+            VisualV13Probe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }

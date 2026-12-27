@@ -331,11 +331,12 @@ namespace DeadlineZero
             _camera.nearClipPlane = 0.1f;
             _camera.farClipPlane = 100f;
             _camera.fieldOfView = CameraRig.BaseFov;
-            _camera.allowMSAA = false;
-            _camera.allowHDR = false;
+            _camera.allowMSAA = true;
+            _camera.allowHDR = true;
             camObject.AddComponent<AudioListener>();
             _cameraRig = camObject.AddComponent<CameraRig>();
             _cameraRig.Initialize(_camera);
+            CameraRig.ApplyAntiAliasing(_camera, DzPerformance.EffectsReduced());
         }
 
         private void WireHud()
