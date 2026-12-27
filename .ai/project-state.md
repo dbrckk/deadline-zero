@@ -61,36 +61,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T00:27:25Z
+Generated: 2026-12-27T00:35:10Z
 
 ### Git
 - Branch: `main`
-- Head: `4a07c50ce75d`
-- Commit date: 2026-12-27T01:27:03+01:00
-- Commit: feat(art): v3 enemy signatures and boss frame/sigils detail pass
+- Head: `8e73c3ab1ed4`
+- Commit date: 2026-12-27T01:34:38+01:00
+- Commit: assets(art): regenerate v3 GLB sources and Unity FBX imports
 - Tracked files: 1735
 
 ### Recently changed files
-- `godot/assets/generated/enemies/dz_boss_frame.glb`
-- `godot/assets/generated/enemies/dz_boss_sigil_cinder.glb`
-- `godot/assets/generated/enemies/dz_boss_sigil_drowned.glb`
-- `godot/assets/generated/enemies/dz_boss_sigil_quarantine.glb`
-- `godot/assets/generated/enemies/dz_boss_sigil_reactor.glb`
-- `godot/assets/generated/enemies/dz_enemy_brute_shoulders.glb`
-- `godot/assets/generated/enemies/dz_enemy_charger_ram.glb`
-- `godot/assets/generated/enemies/dz_enemy_elite_crown.glb`
-- `godot/assets/generated/enemies/dz_enemy_harrier_wings.glb`
-- `godot/assets/generated/enemies/dz_enemy_regenerator_sacs.glb`
-- `godot/assets/generated/enemies/dz_enemy_runner_blades.glb`
-- `tools/blender/build_enemy_signatures.py`
-- `play/store/feature-graphic.png`
-- `play/store/phone-screenshots/01-first-playable.png`
-- `play/store/phone-screenshots/02-midrun-pressure.png`
-- `play/store/phone-screenshots/03-boss-encounter.png`
-- `play/store/phone-screenshots/04-upgrade-choice.png`
-- `play/store/phone-screenshots/05-run-end.png`
-- `godot/assets/generated/enemies/dz_enemy_armor_basic.glb`
-- `godot/assets/generated/enemies/dz_enemy_armor_chubby.glb`
+- `tools/blender/render_art_review.py`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_anvil_v2.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_rook_v2.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_anvil.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_rook.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_vesper.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_wraith.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil_lod1.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil_lod2.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_rook.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_rook_lod1.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_rook_lod2.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_vesper.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_vesper_lod1.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_vesper_lod2.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_wraith.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_wraith_lod1.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_wraith_lod2.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_helmet_anvil.fbx`
 
 ### Project signals
 - `build.gradle`
