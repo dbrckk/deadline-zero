@@ -1,18 +1,14 @@
 # CI status
 
-Summary: 1 success / 1 failure / 4 active
+Summary: 4 success / 0 failure / 2 active
 
-- Responsive UI QA: in_progress / pending (3bebda74)
-- Verify: in_progress / pending (3bebda74)
-- Rex Animation Smoke: in_progress / pending (0ea596f0)
+- Verify: in_progress / pending (8268fc75)
+- Responsive UI QA: in_progress / pending (8268fc75)
+- Rex Android Acceptance: completed / success (c90c9d1b)
+- Rex Android Acceptance: completed / cancelled (c90c9d1b)
+- Responsive UI QA: completed / success (3bebda74)
+- Verify: completed / success (3bebda74)
+- Rex Animation Smoke: completed / success (0ea596f0)
 - Verify: completed / cancelled (0ea596f0)
-- Responsive UI QA: completed / success (0ea596f0)
-- Shambler Android Acceptance: completed / skipped (7769fe36)
-- Rex Animation Smoke: in_progress / pending (2b6a071f)
-- Shambler Animation Smoke: completed / failure (2b6a071f)
-
-## Latest failed run structure
-- Job: render
-  - Failed step: Download locked CC0 Shambler source
 
 > Generated summary only; inspect GitHub Actions for full logs when needed.

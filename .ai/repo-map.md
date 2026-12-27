@@ -47714,6 +47714,18 @@ Repository-specific rules:
 - Never reproduce suspected secret values.
 - Update manual project-state sections when status, blockers, or next priority materially changes.
 - Maintain `.ai/session-state.json` for substantial multi-turn work so a later "Continue" can resume without reconstructing the repository.
+
+## Local Android build & test (Hermes host)
+
+- Toolchain pinned to CI: **Unity 6000.0.40f1** (`~/Unity/Hub/Editor/6000.0.40f1/Editor/Unity`, Android Build Support + embedded SDK/NDK), **Godot 4.7.2** (`/usr/local/bin/godot`; export templates `4.7.2.stable` installed; Godot 4.8 kept as `godot-4.8`), **Blender 4.5.18** (`/usr/local/bin/blender` → `/opt/blender-4.5.18-linux-x64/blender`; 5.3 kept as `blender-5.3`).
+- Standalone Android SDK for Godot/CLI: `/root/Android/Sdk` (platform-tools 37.0.3, build-tools 35.0.0, platforms;android-35, emulator 37.3.10). Keep it separate from Unity's embedded SDK. `ANDROID_HOME` / `ANDROID_SDK_ROOT` are exported from `/etc/profile.d/android.sh`. JDK 17: `/usr/lib/jvm/java-17-openjdk-amd64`. Godot editor settings: `~/.config/godot/editor_settings-4.7.tres`.
+- **No `/dev/kvm` on this host**: local x86_64 emulator/AVD is unusable. Test on a physical phone over USB (`adb devices`; `android-pilot` + `glance`) or in the GitHub Actions emulator workflows. Debug keystore: `~/.android/debug.keystore` (alias `androiddebugkey`, store/key pass `android`).
+- Local Unity build:
+  - CI/dev APK: `export PATH=$HOME/.local/bin:$PATH; export DZ_SCRATCH=/root/.hermes/cache/scratch/unity; bash tools/unity/build_local.sh`
+  - Test APK: prefix `DZ_BUILD_METHOD=DeadlineZero.EditorTools.DzAndroidBuild.BuildTest`
+  - Art gate: `python3 tools/assets/audit_art_v3.py`
+- Godot headless checks mirror `.github/workflows/godot-verify.yml` (Godot 4.7.2, `--headless --path godot --script res://tests/...`).
+- `.hermes/` (plan-mode plans) is local-only and gitignored; never commit it.
 ````
 
 ## File: build.gradle

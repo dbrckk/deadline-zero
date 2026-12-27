@@ -63,36 +63,23 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T00:49:29Z
+Generated: 2026-12-27T01:49:10Z
 
 ### Git
 - Branch: `main`
-- Head: `3bebda748851`
-- Commit date: 2026-12-27T01:48:50+01:00
-- Commit: chore(art): ignore Blender .blend1 autosave backups
+- Head: `8268fc752bd7`
+- Commit date: 2026-12-27T02:48:47+01:00
+- Commit: chore(dev): ignore local .hermes plans and document local Android toolchain
 - Tracked files: 1735
 
 ### Recently changed files
 - `.gitignore`
+- `AGENTS.md`
 - `docs/UNITY_MIGRATION.md`
 - `README.md`
 - `docs/AAA_ART_TARGET.md`
 - `docs/ANDROID_QA_UNITY.md`
 - `unity/Assets/Editor/DzMigrationProbes.cs`
-- `tools/blender/render_art_review.py`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_anvil_v2.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_rook_v2.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_anvil.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_rook.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_vesper.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_wraith.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil_lod1.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil_lod2.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_rook.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_rook_lod1.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_rook_lod2.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_vesper.fbx`
 
 ### Project signals
 - `build.gradle`
