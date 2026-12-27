@@ -470,6 +470,7 @@ tools/
     validate_aaa_art.py
   assets/
     acquire_polyhaven.py
+    audit_art_v3.py
     validate_acquired_pbr.py
     validate_asset_stack.py
     validate_generated_glb.py
@@ -40398,6 +40399,118 @@ target = args.output / asset_id
 metadata = {
 ⋮----
 dest = target / filename
+````
+
+## File: tools/assets/audit_art_v3.py
+````python
+#!/usr/bin/env python3
+"""Blocking v3 art gate for Deadline: Zero (pure stdlib, Blender not required).
+
+Checks triangle budgets, material sets and hero animation richness measured from the
+exported GLB files: rotation travel of the 13 gameplay bones, active-bone count, loop
+seams and clip durations.
+"""
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+GEN = ROOT / "godot/assets/generated"
+⋮----
+HEROES = ["rook", "vesper", "anvil", "wraith"]
+WEAPONS = ["vanguard", "scatter", "rail", "inferno", "cryo", "arc"]
+SIGNATURES = ["dz_enemy_runner_blades", "dz_enemy_brute_shoulders", "dz_enemy_charger_ram",
+SIGILS = ["dz_boss_sigil_quarantine", "dz_boss_sigil_cinder", "dz_boss_sigil_reactor",
+GAME_BONES = ["Hips", "Torso", "Head", "UpperArm.L", "UpperArm.R", "LowerArm.L", "LowerArm.R",
+⋮----
+# clip: (loop, min_active_bones, min_travel_deg, min_duration_s, max_seam_deg, max_duration_s)
+HERO_CLIPS = {
+HERO_TRI = (12000, 22000)
+HERO_MATS = {"M_Hero_Skin", "M_Hero_Fabric"}
+⋮----
+COMPONENT = {5126: ("f", 4), 5123: ("H", 2), 5125: ("I", 4), 5121: ("B", 1)}
+NCOMP = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
+⋮----
+def asset_gates()
+⋮----
+gates = {}
+⋮----
+def load_glb(path: Path)
+⋮----
+data = path.read_bytes()
+⋮----
+doc = json.loads(data[20:20 + jlen])
+⋮----
+def count_tris(doc)
+⋮----
+acc = doc.get("accessors", [])
+total = 0
+⋮----
+pos = prim.get("attributes", {}).get("POSITION")
+⋮----
+def read_accessor(doc, binbuf, index)
+⋮----
+acc = doc["accessors"][index]
+bv = doc["bufferViews"][acc["bufferView"]]
+⋮----
+ncomp = NCOMP[acc["type"]]
+stride = bv.get("byteStride") or (size * ncomp)
+off = bv.get("byteOffset", 0) + acc.get("byteOffset", 0)
+out = []
+⋮----
+vals = struct.unpack_from("<" + fmt * ncomp, binbuf, off + i * stride)
+⋮----
+def quat_angle_deg(q1, q2)
+⋮----
+dot = abs(sum(a * b for a, b in zip(q1, q2)))
+⋮----
+def clip_metrics(doc, binbuf)
+⋮----
+nodes = doc.get("nodes", [])
+⋮----
+metrics = {}
+⋮----
+bone_q = {}
+duration = 0.0
+⋮----
+target = ch.get("target", {})
+⋮----
+node = nodes[target.get("node", 0)] if nodes else {}
+⋮----
+sampler = anim["samplers"][ch["sampler"]]
+⋮----
+inp = acc[sampler["input"]]
+⋮----
+duration = max(duration, float(inp["max"][0]))
+travel = {}
+seam = 0.0
+⋮----
+seam = max(seam, quat_angle_deg(q[0], q[-1]))
+⋮----
+def main()
+⋮----
+parser = argparse.ArgumentParser()
+⋮----
+args = parser.parse_args()
+failures = []
+report = {"assets": {}, "heroes": {}}
+⋮----
+path = GEN / rel
+⋮----
+tris = count_tris(doc)
+found_mats = {m.get("name", "") for m in doc.get("materials", [])}
+⋮----
+ok = lo <= tris <= hi and (mats is None or mats <= found_mats)
+⋮----
+rel = f"actors/dz_{hero}_v2.glb"
+⋮----
+mats = {m.get("name", "") for m in doc.get("materials", [])}
+metrics = clip_metrics(doc, binbuf)
+⋮----
+ok = HERO_TRI[0] <= tris <= HERO_TRI[1] and HERO_MATS <= mats
+⋮----
+m = metrics.get(clip)
+⋮----
+bad = []
+⋮----
+out = ROOT / args.json
 ````
 
 ## File: tools/assets/validate_acquired_pbr.py

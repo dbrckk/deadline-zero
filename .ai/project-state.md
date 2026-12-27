@@ -61,16 +61,17 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-26T23:37:48Z
+Generated: 2026-12-27T00:11:52Z
 
 ### Git
 - Branch: `main`
-- Head: `d692db750484`
-- Commit date: 2026-12-27T00:37:20+01:00
-- Commit: docs(unity): record android-test-39 runtime fixes and verification
-- Tracked files: 1731
+- Head: `be4602779255`
+- Commit date: 2026-12-27T01:11:30+01:00
+- Commit: test(art): add blocking v3 mesh/animation audit gate (red)
+- Tracked files: 1732
 
 ### Recently changed files
+- `tools/assets/audit_art_v3.py`
 - `README.md`
 - `docs/ANDROID_QA_UNITY.md`
 - `docs/UNITY_MIGRATION.md`
@@ -90,7 +91,6 @@ Generated: 2026-12-26T23:37:48Z
 - `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset`
 - `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset.meta`
 - `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat`
-- `unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat.meta`
 
 ### Project signals
 - `build.gradle`

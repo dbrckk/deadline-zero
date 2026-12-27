@@ -1,14 +1,18 @@
 # CI status
 
-Summary: 3 success / 0 failure / 4 active
+Summary: 4 success / 1 failure / 2 active
 
-- Verify: in_progress / pending (d692db75)
-- Responsive UI QA: in_progress / pending (d692db75)
+- Responsive UI QA: in_progress / pending (be460277)
+- Verify: in_progress / pending (be460277)
+- Rex Android Acceptance: completed / success (256af1ab)
+- Rex Android Acceptance: completed / success (256af1ab)
+- Rex Animation Smoke: completed / success (d692db75)
+- Verify: completed / failure (d692db75)
+- Responsive UI QA: completed / success (d692db75)
 - Shambler Android Acceptance: completed / skipped (bc3694c2)
-- Rex Animation Smoke: in_progress / pending (15504b96)
-- Cryo Vault Candidate Pack: completed / success (15504b96)
-- Cinder Foundry Candidate Pack: completed / success (15504b96)
-- Quarantine Yard Candidate Pack: completed / success (15504b96)
-- Cryogenic Depths Candidate Pack: in_progress / pending (15504b96)
+
+## Latest failed run structure
+- Job: android-runtime
+  - Failed step: Smoke-test Android runtime and capture gameplay
 
 > Generated summary only; inspect GitHub Actions for full logs when needed.
