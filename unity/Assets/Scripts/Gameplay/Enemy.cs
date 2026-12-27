@@ -181,6 +181,7 @@ namespace DeadlineZero.Gameplay
         private Quaternion _flinchBaseRotation = Quaternion.identity;
         private float _animHoldLeft;
         private float _hitAnimCooldown;
+        private float _statusFxClock;
 
         private Transform _enemyArmorRoot;
         private readonly List<Renderer> _enemyArmorPieces = new List<Renderer>();
@@ -571,6 +572,26 @@ namespace DeadlineZero.Gameplay
             ProcessStatusEffects(delta);
             bool shockWasActive = ShockLeft > 0f;
             ShockLeft = Mathf.Max(0f, ShockLeft - Mathf.Max(delta, 0f));
+            if ((ShockLeft > 0f || BurnLeft > 0f) && !Dead)
+            {
+                _statusFxClock -= Mathf.Max(delta, 0f);
+                if (_statusFxClock <= 0f)
+                {
+                    _statusFxClock = DzPerformance.EffectsReduced() ? 0.30f : 0.16f;
+                    Vector3 statusAt = transform.position + new Vector3(
+                        UnityEngine.Random.Range(-0.24f, 0.24f),
+                        UnityEngine.Random.Range(0.32f, 0.95f),
+                        UnityEngine.Random.Range(-0.24f, 0.24f));
+                    if (ShockLeft > 0f)
+                    {
+                        DzFx.Shock(statusAt, new Color(0.62f, 0.88f, 1f), 0.85f);
+                    }
+                    else
+                    {
+                        DzFx.Ember(statusAt, new Color(1f, 0.42f, 0.12f), 0.85f);
+                    }
+                }
+            }
             if (Dead || Target == null)
             {
                 return;
@@ -1041,6 +1062,10 @@ namespace DeadlineZero.Gameplay
                 RecoveryLeft = Mathf.Max(RecoveryLeft, 0.72f);
                 AttackCooldown = Mathf.Max(AttackCooldown, 1.05f);
                 ShowBossAftershock(transform.position, 3.35f, 0.72f, 0.52f);
+                Vector3 phaseAt = transform.position + new Vector3(0f, 0.75f, 0f);
+                DzFlashLight.Flash(phaseAt, BossPhase == 2 ? new Color(1f, 0.44f, 0.16f) : new Color(1f, 0.20f, 0.22f),
+                    3.2f, 9.5f, 0.24f);
+                DzFx.Impact(phaseAt, BossPhase == 2 ? new Color(1f, 0.42f, 0.14f) : new Color(1f, 0.18f, 0.20f), 2.2f, true);
             }
             else
             {

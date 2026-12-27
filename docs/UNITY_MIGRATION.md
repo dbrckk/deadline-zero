@@ -328,6 +328,20 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
     https://github.com/dbrckk/deadline-zero/releases/tag/android-test-43).
   - Reste : revue visuelle sur téléphone (gantelets, fill light, timings Punch), workflow
     `blender-art-v3.yml`, CI Unity (401).
+- **Passe lisibilité combat v7 (2026-12-27, `android-test-44`)** :
+  - VFX de statut : `DzFx.Ember` (braise ascendante) et `DzFx.Shock` (flare + 1–2 éclairs
+    `fx_streak`) émis toutes les 0,16 s (0,30 s si `EffectsReduced`) sur les ennemis brûlés
+    (orange) ou étourdis (cyan), avant le gel de l'étourdissement.
+  - VFX + lumière de phase de boss : au passage en phase 2/3, `UpdateBossPhase` déclenche en plus
+    `DzFlashLight.Flash` (3,2 / 9,5 m / 0,24 s, orange puis rouge) et `DzFx.Impact` ×2,2 avec
+    anneau + étincelles.
+  - Validation : `DZ_PROBES_ALL_OK count=18` (`visual_v7 ember=1 shock=+3 boss_phase_fx=1`),
+    smoke `DZ_PLAY_SMOKE frames=8846 labels=56 labels_with_text=49 labels_with_font=56 enemies=8
+    animators=9 exceptions=0`, build test `probes=18` → pré-release `android-test-44`
+    (APK 71 210 699 o, sha256 `e777f3fa6a4222f40ace223c33ac7e6da846aa4e068ef08521beda792cfb7d31`,
+    https://github.com/dbrckk/deadline-zero/releases/tag/android-test-44).
+  - Reste : revue visuelle sur téléphone (densité des braises/éclairs, lisibilité du burst de
+    phase), workflow `blender-art-v3.yml`, CI Unity (401).
 
 ## Overtime + self-hosted status
 

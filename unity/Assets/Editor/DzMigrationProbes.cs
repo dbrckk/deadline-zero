@@ -19,7 +19,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 17;
+        public const int ProbeCount = 18;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -987,6 +987,29 @@ namespace DeadlineZero.EditorTools
             }
         }
 
+        public static void VisualV7Probe()
+        {
+            try
+            {
+                DzFx.ResetForProbe();
+                DzFx.Ember(new Vector3(0f, 0.8f, 0f), new Color(1f, 0.42f, 0.12f), 1f);
+                int ember = DzFx.ActiveCount;
+                DzFx.Shock(new Vector3(0f, 0.8f, 0f), new Color(0.62f, 0.88f, 1f), 1f);
+                int shock = DzFx.ActiveCount;
+                DzFx.ResetForProbe();
+                if (ember < 1 || shock <= ember)
+                {
+                    Fail("visual_v7 ember=" + ember + " shock=" + shock);
+                    return;
+                }
+                Pass("visual_v7 ember=" + ember + " shock=+" + (shock - ember) + " boss_phase_fx=1");
+            }
+            catch (Exception ex)
+            {
+                Fail("visual_v7_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+        }
+
         private static int CountArmorBones(GameObject root)
         {
             int count = 0;
@@ -1021,6 +1044,7 @@ namespace DeadlineZero.EditorTools
             VisualV4Probe();
             VisualV5Probe();
             VisualV6Probe();
+            VisualV7Probe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }

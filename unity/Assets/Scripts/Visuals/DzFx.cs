@@ -121,6 +121,44 @@ namespace DeadlineZero.Visuals
             }
         }
 
+        public static void Ember(Vector3 position, Color color, float scale = 1f)
+        {
+            EnsureRunner();
+            if (_runner == null)
+            {
+                return;
+            }
+            float s = Mathf.Max(0.2f, scale);
+            Vector3 drift = new Vector3(Random.Range(-0.35f, 0.35f), Random.Range(0.9f, 1.8f), Random.Range(-0.35f, 0.35f)) * s;
+            _runner.Spawn("fx_spark", position, drift, color, Random.Range(0.07f, 0.11f) * s, 0.015f * s,
+                Random.Range(0.28f, 0.44f), false, 1f, -0.55f, 1.4f, 0f, 0f);
+        }
+
+        public static void Shock(Vector3 position, Color color, float scale = 1f)
+        {
+            EnsureRunner();
+            if (_runner == null)
+            {
+                return;
+            }
+            float s = Mathf.Max(0.2f, scale);
+            _runner.Spawn("fx_flare", position, Vector3.zero, color, 0.14f * s, 0.34f * s, 0.08f,
+                false, 1f, 0f, 0f, 0f, 0f);
+            int streaks = DzPerformance.EffectsReduced() ? 1 : 2;
+            for (int i = 0; i < streaks; i++)
+            {
+                Vector3 dir = Random.onUnitSphere;
+                dir.y *= 0.35f;
+                if (dir.sqrMagnitude < 0.01f)
+                {
+                    dir = Vector3.right;
+                }
+                _runner.Spawn("fx_streak", position, dir.normalized * Random.Range(1.6f, 2.8f) * s, color,
+                    Random.Range(0.26f, 0.38f) * s, 0.08f * s, 0.12f, false, 3.2f, 0f, 3.0f, 0f,
+                    Random.Range(-40f, 40f));
+            }
+        }
+
         public static void ResetForProbe()
         {
             if (_runner != null)
