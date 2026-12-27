@@ -1,13 +1,20 @@
 # Change impact
 
-Base: 6625b9ed410f2afe1278b5f399bbe92889b55b28
-Head: 01dc8020d398c1a442a4564721f058c993954c4d
+Base: e9bd60184a390c187a07d7b2e7aca0a1d83722a4
+Head: 67f84da079a7adb858857571269abf8d33dda180
 
 ## Changed files
-- M docs/AAA_ART_TARGET.md
+- M README.md
+- M docs/ANDROID_QA_UNITY.md
+- M docs/UNITY_MIGRATION.md
+- M unity/Assets/Editor/DzMigrationProbes.cs
+- M unity/Assets/Editor/DzProjectSetup.cs
+- A unity/Assets/Editor/DzRendererUpgrade.cs
 
 ## Affected areas
+- (root)
 - docs
+- unity
 
 ## Related test candidates
 - No direct filename-based test match detected.

@@ -6758,6 +6758,31 @@ body = np.exp(-(v * v) / 0.020) * np.clip(1.0 - np.abs(u), 0.0, 1.0) ** 1.4
 head = np.exp(-((u + 0.45) * (u + 0.45)) / 0.08) * np.exp(-(v * v) / 0.05)
 alpha = np.clip(body * 0.85 + head * 0.65, 0.0, 1.0)
 ⋮----
+def make_puff()
+⋮----
+# Deterministic fbm-like clumpiness from a fixed seed so smoke reads as wispy, not a disc.
+rng = np.random.default_rng(20261227)
+coarse = rng.standard_normal((8, 8)).astype(np.float32)
+clump = np.zeros((SIZE, SIZE), dtype=np.float32)
+fy = np.linspace(0.0, 7.999, SIZE)
+fx = np.linspace(0.0, 7.999, SIZE)
+y0 = fy.astype(int)
+x0 = fx.astype(int)
+ty = (fy - y0)[:, None]
+tx = (fx - x0)[None, :]
+ty = ty * ty * (3.0 - 2.0 * ty)
+tx = tx * tx * (3.0 - 2.0 * tx)
+c00 = coarse[np.ix_(y0, x0)]
+c10 = coarse[np.ix_((y0 + 1) % 8, x0)]
+c01 = coarse[np.ix_(y0, (x0 + 1) % 8)]
+c11 = coarse[np.ix_((y0 + 1) % 8, (x0 + 1) % 8)]
+clump = (c00 * (1 - tx) + c01 * tx) * (1 - ty) + (c10 * (1 - tx) + c11 * tx) * ty
+clump = np.clip(0.5 + clump * 0.35, 0.0, 1.0)
+body = np.clip(1.0 - r * 1.08, 0.0, 1.0) ** 1.6
+alpha = np.clip(body * (0.35 + 0.75 * clump), 0.0, 1.0) * np.clip((1.0 - r) * 6.0, 0.0, 1.0)
+shade = 0.55 + 0.32 * clump
+rgb = np.stack([shade, shade * 0.98, shade * 0.95], axis=-1)
+⋮----
 def main() -> int
 ⋮----
 builders = {
