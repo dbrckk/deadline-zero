@@ -61,16 +61,17 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T00:35:10Z
+Generated: 2026-12-27T00:36:59Z
 
 ### Git
 - Branch: `main`
-- Head: `8e73c3ab1ed4`
-- Commit date: 2026-12-27T01:34:38+01:00
-- Commit: assets(art): regenerate v3 GLB sources and Unity FBX imports
+- Head: `b410ee31a16d`
+- Commit date: 2026-12-27T01:36:28+01:00
+- Commit: test(unity): add ArtV3Probe for hero clips and v3 models
 - Tracked files: 1735
 
 ### Recently changed files
+- `unity/Assets/Editor/DzMigrationProbes.cs`
 - `tools/blender/render_art_review.py`
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_anvil_v2.fbx`
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_rook_v2.fbx`
@@ -90,7 +91,6 @@ Generated: 2026-12-27T00:35:10Z
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_wraith.fbx`
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_wraith_lod1.fbx`
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_wraith_lod2.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_helmet_anvil.fbx`
 
 ### Project signals
 - `build.gradle`
