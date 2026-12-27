@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_by": "dbrckk/repo-brain",
   "base": "HEAD~1",
-  "head": "409efe56ee48376a68f48456ad627b632f387d88",
+  "head": "822416030e4377be0fef286e7070b33bd9085900",
   "index_mode": "full",
   "changed_files": [
     {
@@ -18,32 +18,56 @@
       "status": "M"
     },
     {
-      "path": "godot/assets/generated/textures/fx_flare.png",
-      "status": "A"
-    },
-    {
-      "path": "godot/assets/generated/textures/fx_ring.png",
-      "status": "A"
-    },
-    {
-      "path": "godot/assets/generated/textures/fx_spark.png",
-      "status": "A"
-    },
-    {
-      "path": "godot/assets/generated/textures/fx_streak.png",
-      "status": "A"
-    },
-    {
-      "path": "tools/assets/audit_art_v3.py",
+      "path": "godot/assets/generated/actors/dz_v2_armor_anvil.glb",
       "status": "M"
     },
     {
-      "path": "tools/blender/build_art_v3.sh",
+      "path": "godot/assets/generated/actors/dz_v2_armor_anvil_lod1.glb",
       "status": "M"
     },
     {
-      "path": "tools/textures/generate_fx_textures.py",
-      "status": "A"
+      "path": "godot/assets/generated/actors/dz_v2_armor_anvil_lod2.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_rook.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_rook_lod1.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_rook_lod2.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_vesper.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_vesper_lod1.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_vesper_lod2.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_wraith.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_wraith_lod1.glb",
+      "status": "M"
+    },
+    {
+      "path": "godot/assets/generated/actors/dz_v2_armor_wraith_lod2.glb",
+      "status": "M"
+    },
+    {
+      "path": "tools/blender/build_v2_armor.py",
+      "status": "M"
     },
     {
       "path": "unity/Assets/Editor/DzMigrationProbes.cs",
@@ -386,23 +410,15 @@
       "status": "M"
     },
     {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/fx_flare.png",
-      "status": "A"
-    },
-    {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/fx_ring.png",
-      "status": "A"
-    },
-    {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/fx_spark.png",
-      "status": "A"
-    },
-    {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/fx_streak.png",
-      "status": "A"
-    },
-    {
       "path": "unity/Assets/Scripts/Gameplay/Enemy.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Scripts/Gameplay/FieldCache.cs",
+      "status": "M"
+    },
+    {
+      "path": "unity/Assets/Scripts/Gameplay/MedKitDrop.cs",
       "status": "M"
     },
     {
@@ -410,78 +426,60 @@
       "status": "M"
     },
     {
-      "path": "unity/Assets/Scripts/Visuals/DzAssetLibrary.cs",
-      "status": "M"
-    },
-    {
-      "path": "unity/Assets/Scripts/Visuals/DzEnemyAnimator.cs",
+      "path": "unity/Assets/Scripts/Gameplay/XpOrb.cs",
       "status": "M"
     },
     {
       "path": "unity/Assets/Scripts/Visuals/DzFx.cs",
-      "status": "A"
-    },
-    {
-      "path": "unity/Assets/Scripts/Visuals/LightingDirector.cs",
       "status": "M"
     },
     {
       "path": "unity/Assets/Shaders/DZEnergyAura.shader",
-      "status": "A"
-    },
-    {
-      "path": "unity/Assets/Shaders/DZFxBillboard.shader",
-      "status": "A"
+      "status": "M"
     }
   ],
   "changed_source_files": [
-    "tools/textures/generate_fx_textures.py"
+    "tools/blender/build_v2_armor.py"
   ],
   "impacted_files": [
-    "tools/textures/generate_fx_textures.py"
+    "tools/blender/build_v2_armor.py"
   ],
   "impacted_symbols": [
     {
-      "name": "grid",
+      "name": "mats",
       "kind": "function",
-      "file": "tools/textures/generate_fx_textures.py",
-      "line": 24
+      "file": "tools/blender/build_v2_armor.py",
+      "line": 17
     },
     {
-      "name": "save",
+      "name": "finish",
       "kind": "function",
-      "file": "tools/textures/generate_fx_textures.py",
-      "line": 32
+      "file": "tools/blender/build_v2_armor.py",
+      "line": 30
     },
     {
-      "name": "make_spark",
+      "name": "add_to_bone",
       "kind": "function",
-      "file": "tools/textures/generate_fx_textures.py",
-      "line": 41
+      "file": "tools/blender/build_v2_armor.py",
+      "line": 37
     },
     {
-      "name": "make_ring",
+      "name": "decorate_hero",
       "kind": "function",
-      "file": "tools/textures/generate_fx_textures.py",
-      "line": 55
+      "file": "tools/blender/build_v2_armor.py",
+      "line": 48
     },
     {
-      "name": "make_flare",
+      "name": "bolt",
       "kind": "function",
-      "file": "tools/textures/generate_fx_textures.py",
-      "line": 70
+      "file": "tools/blender/build_v2_armor.py",
+      "line": 49
     },
     {
-      "name": "make_streak",
+      "name": "build_hero",
       "kind": "function",
-      "file": "tools/textures/generate_fx_textures.py",
-      "line": 88
-    },
-    {
-      "name": "main",
-      "kind": "function",
-      "file": "tools/textures/generate_fx_textures.py",
-      "line": 100
+      "file": "tools/blender/build_v2_armor.py",
+      "line": 134
     }
   ],
   "selected_tests": []

@@ -1,19 +1,25 @@
 # Change impact
 
-Base: 3ba6679e23fb0ccabde560aa3776cd4b9595e7b4
-Head: 409efe56ee48376a68f48456ad627b632f387d88
+Base: bd864741755a7f314dafabbfbb2831854e54b7d5
+Head: 822416030e4377be0fef286e7070b33bd9085900
 
 ## Changed files
 - M README.md
 - M docs/ANDROID_QA_UNITY.md
 - M docs/UNITY_MIGRATION.md
-- A godot/assets/generated/textures/fx_flare.png
-- A godot/assets/generated/textures/fx_ring.png
-- A godot/assets/generated/textures/fx_spark.png
-- A godot/assets/generated/textures/fx_streak.png
-- M tools/assets/audit_art_v3.py
-- M tools/blender/build_art_v3.sh
-- A tools/textures/generate_fx_textures.py
+- M godot/assets/generated/actors/dz_v2_armor_anvil.glb
+- M godot/assets/generated/actors/dz_v2_armor_anvil_lod1.glb
+- M godot/assets/generated/actors/dz_v2_armor_anvil_lod2.glb
+- M godot/assets/generated/actors/dz_v2_armor_rook.glb
+- M godot/assets/generated/actors/dz_v2_armor_rook_lod1.glb
+- M godot/assets/generated/actors/dz_v2_armor_rook_lod2.glb
+- M godot/assets/generated/actors/dz_v2_armor_vesper.glb
+- M godot/assets/generated/actors/dz_v2_armor_vesper_lod1.glb
+- M godot/assets/generated/actors/dz_v2_armor_vesper_lod2.glb
+- M godot/assets/generated/actors/dz_v2_armor_wraith.glb
+- M godot/assets/generated/actors/dz_v2_armor_wraith_lod1.glb
+- M godot/assets/generated/actors/dz_v2_armor_wraith_lod2.glb
+- M tools/blender/build_v2_armor.py
 - M unity/Assets/Editor/DzMigrationProbes.cs
 - M unity/Assets/Resources/Art/Converted/generated/actors/dz_anvil_v2.fbx
 - M unity/Assets/Resources/Art/Converted/generated/actors/dz_rook_v2.fbx
@@ -58,13 +64,7 @@ Head: 409efe56ee48376a68f48456ad627b632f387d88
 - M unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_regenerator_sacs.fbx
 - M unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_runner_blades.fbx
 - M unity/Assets/Resources/Art/Converted/generated/hazards/dz_sector_vent.fbx
-- M unity/Assets/Resources/Art/Converted/generated/heroes/dz_hero_kit_anvil.fbx
-- M unity/Assets/Resources/Art/Converted/generated/heroes/dz_hero_kit_rook.fbx
-- M unity/Assets/Resources/Art/Converted/generated/heroes/dz_hero_kit_vesper.fbx
-- M unity/Assets/Resources/Art/Converted/generated/heroes/dz_hero_kit_wraith.fbx
-- M unity/Assets/Resources/Art/Converted/generated/home/dz_diorama_plinth.fbx
-- M unity/Assets/Resources/Art/Converted/generated/industrial/dz_bulkhead_panel.fbx
-- ... 47 more
+- ... 48 more
 
 ## Affected areas
 - (root)

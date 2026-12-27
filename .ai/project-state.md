@@ -69,36 +69,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T02:13:53Z
+Generated: 2026-12-27T02:22:41Z
 
 ### Git
 - Branch: `main`
-- Head: `409efe56ee48`
-- Commit date: 2026-12-27T03:13:24+01:00
-- Commit: feat(fx): visual pass v5 — additive energy aura, pooled combat sprites, enemy clip set expansion, reactive lighting
-- Tracked files: 1783
+- Head: `822416030e43`
+- Commit date: 2026-12-27T03:21:41+01:00
+- Commit: feat(art): visual pass v6 — armored gauntlets, aura wobble, pickup collect FX, telegraph punch clips, hero fill light
+- Tracked files: 1784
 
 ### Recently changed files
 - `README.md`
 - `docs/ANDROID_QA_UNITY.md`
 - `docs/UNITY_MIGRATION.md`
-- `godot/assets/generated/textures/fx_flare.png`
-- `godot/assets/generated/textures/fx_ring.png`
-- `godot/assets/generated/textures/fx_spark.png`
-- `godot/assets/generated/textures/fx_streak.png`
-- `tools/assets/audit_art_v3.py`
-- `tools/blender/build_art_v3.sh`
-- `tools/textures/generate_fx_textures.py`
+- `godot/assets/generated/actors/dz_v2_armor_anvil.glb`
+- `godot/assets/generated/actors/dz_v2_armor_anvil_lod1.glb`
+- `godot/assets/generated/actors/dz_v2_armor_anvil_lod2.glb`
+- `godot/assets/generated/actors/dz_v2_armor_rook.glb`
+- `godot/assets/generated/actors/dz_v2_armor_rook_lod1.glb`
+- `godot/assets/generated/actors/dz_v2_armor_rook_lod2.glb`
+- `godot/assets/generated/actors/dz_v2_armor_vesper.glb`
+- `godot/assets/generated/actors/dz_v2_armor_vesper_lod1.glb`
+- `godot/assets/generated/actors/dz_v2_armor_vesper_lod2.glb`
+- `godot/assets/generated/actors/dz_v2_armor_wraith.glb`
+- `godot/assets/generated/actors/dz_v2_armor_wraith_lod1.glb`
+- `godot/assets/generated/actors/dz_v2_armor_wraith_lod2.glb`
+- `tools/blender/build_v2_armor.py`
 - `unity/Assets/Editor/DzMigrationProbes.cs`
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_anvil_v2.fbx`
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_rook_v2.fbx`
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_anvil.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_rook.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_vesper.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_wraith.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil_lod1.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil_lod2.fbx`
 
 ### Project signals
 - `build.gradle`
