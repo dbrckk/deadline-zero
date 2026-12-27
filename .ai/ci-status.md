@@ -1,14 +1,14 @@
 # CI status
 
-Summary: 0 success / 0 failure / 8 active
+Summary: 0 success / 0 failure / 7 active
 
-- Unity Android Build: in_progress / pending (03752416)
-- Verify: in_progress / pending (03752416)
-- Godot Android First Playable: in_progress / pending (03752416)
-- Responsive UI QA: in_progress / pending (03752416)
-- Godot Play Screenshots: in_progress / pending (03752416)
-- Godot 3D Verify: in_progress / pending (03752416)
-- Godot Play AAB Verify: in_progress / pending (03752416)
-- Rex Animation Smoke: in_progress / pending (93182edf)
+- Godot Android First Playable: in_progress / pending (409efe56)
+- Godot Play AAB Verify: in_progress / pending (409efe56)
+- Responsive UI QA: in_progress / pending (409efe56)
+- Godot Play Screenshots: in_progress / pending (409efe56)
+- Godot 3D Verify: in_progress / pending (409efe56)
+- Unity Android Build: in_progress / pending (409efe56)
+- Verify: in_progress / pending (409efe56)
+- Shambler Android Acceptance: completed / skipped (3ba6679e)
 
 > Generated summary only; inspect GitHub Actions for full logs when needed.

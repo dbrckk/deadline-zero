@@ -1,38 +1,20 @@
 # Change impact
 
-Base: 93182edf9bf6ac8ac03d5d546cd27189e84f757e
-Head: 03752416d785628b1ebad3c08e47e936e1e3bff9
+Base: 3ba6679e23fb0ccabde560aa3776cd4b9595e7b4
+Head: 409efe56ee48376a68f48456ad627b632f387d88
 
 ## Changed files
-- M .github/workflows/blender-art-v3.yml
 - M README.md
 - M docs/ANDROID_QA_UNITY.md
 - M docs/UNITY_MIGRATION.md
-- A godot/assets/generated/pickups/dz_field_cache.glb
-- M godot/assets/generated/pickups/dz_medkit.glb
-- M godot/assets/generated/pickups/dz_xp_orb.glb
-- A godot/assets/generated/textures/boss_metal_albedo.png
-- A godot/assets/generated/textures/boss_metal_normal.png
-- A godot/assets/generated/textures/boss_metal_orm.png
-- A godot/assets/generated/textures/enemy_armor_albedo.png
-- A godot/assets/generated/textures/enemy_armor_normal.png
-- A godot/assets/generated/textures/enemy_armor_orm.png
-- A godot/assets/generated/textures/gear_metal_albedo.png
-- A godot/assets/generated/textures/gear_metal_normal.png
-- A godot/assets/generated/textures/gear_metal_orm.png
-- A godot/assets/generated/textures/gear_polymer_albedo.png
-- A godot/assets/generated/textures/gear_polymer_normal.png
-- A godot/assets/generated/textures/gear_polymer_orm.png
-- A godot/assets/generated/textures/gear_rubber_albedo.png
-- A godot/assets/generated/textures/gear_rubber_normal.png
-- A godot/assets/generated/textures/gear_rubber_orm.png
+- A godot/assets/generated/textures/fx_flare.png
+- A godot/assets/generated/textures/fx_ring.png
+- A godot/assets/generated/textures/fx_spark.png
+- A godot/assets/generated/textures/fx_streak.png
 - M tools/assets/audit_art_v3.py
 - M tools/blender/build_art_v3.sh
-- A tools/blender/build_pickups.py
-- M tools/blender/render_art_review.py
-- A tools/textures/generate_gear_textures.py
+- A tools/textures/generate_fx_textures.py
 - M unity/Assets/Editor/DzMigrationProbes.cs
-- M unity/Assets/Editor/DzProjectSetup.cs
 - M unity/Assets/Resources/Art/Converted/generated/actors/dz_anvil_v2.fbx
 - M unity/Assets/Resources/Art/Converted/generated/actors/dz_rook_v2.fbx
 - M unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_anvil.fbx
@@ -64,10 +46,27 @@ Head: 03752416d785628b1ebad3c08e47e936e1e3bff9
 - M unity/Assets/Resources/Art/Converted/generated/arena/dz_service_pylon.fbx
 - M unity/Assets/Resources/Art/Converted/generated/enemies/dz_boss_frame.fbx
 - M unity/Assets/Resources/Art/Converted/generated/enemies/dz_boss_sigil_cinder.fbx
-- ... 81 more
+- M unity/Assets/Resources/Art/Converted/generated/enemies/dz_boss_sigil_drowned.fbx
+- M unity/Assets/Resources/Art/Converted/generated/enemies/dz_boss_sigil_quarantine.fbx
+- M unity/Assets/Resources/Art/Converted/generated/enemies/dz_boss_sigil_reactor.fbx
+- M unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_armor_basic.fbx
+- M unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_armor_chubby.fbx
+- M unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_brute_shoulders.fbx
+- M unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_charger_ram.fbx
+- M unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_elite_crown.fbx
+- M unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_harrier_wings.fbx
+- M unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_regenerator_sacs.fbx
+- M unity/Assets/Resources/Art/Converted/generated/enemies/dz_enemy_runner_blades.fbx
+- M unity/Assets/Resources/Art/Converted/generated/hazards/dz_sector_vent.fbx
+- M unity/Assets/Resources/Art/Converted/generated/heroes/dz_hero_kit_anvil.fbx
+- M unity/Assets/Resources/Art/Converted/generated/heroes/dz_hero_kit_rook.fbx
+- M unity/Assets/Resources/Art/Converted/generated/heroes/dz_hero_kit_vesper.fbx
+- M unity/Assets/Resources/Art/Converted/generated/heroes/dz_hero_kit_wraith.fbx
+- M unity/Assets/Resources/Art/Converted/generated/home/dz_diorama_plinth.fbx
+- M unity/Assets/Resources/Art/Converted/generated/industrial/dz_bulkhead_panel.fbx
+- ... 47 more
 
 ## Affected areas
-- .github
 - (root)
 - docs
 - godot

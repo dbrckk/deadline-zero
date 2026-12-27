@@ -116,6 +116,7 @@ sprites/
   validate_ranged_attack_readability.py
 textures/
   generate_character_textures.py
+  generate_fx_textures.py
   generate_gear_textures.py
 unity/
   build_local.sh
@@ -1962,6 +1963,7 @@ if [ ! -x "$BIN" ]; then
 fi
 cd "$ROOT"
 python3 tools/textures/generate_gear_textures.py
+python3 tools/textures/generate_fx_textures.py
 for script in build_v2_armor.py build_v2_headgear.py build_weapons.py build_enemy_armor.py build_enemy_signatures.py build_pickups.py; do
   "$BIN" -b --factory-startup --python-exit-code 1 -P "tools/blender/$script"
 done
@@ -6691,6 +6693,77 @@ arr = np.asarray(im, dtype=np.float32) / 255.0
 arr = np.clip(arr * np.array([0.90, 0.82, 0.78], dtype=np.float32), 0.0, 1.0)
 ⋮----
 files = sorted(p.name for p in OUT.glob("hero_*_*.png"))
+```
+
+## File: textures/generate_fx_textures.py
+```python
+#!/usr/bin/env python3
+"""Deterministic additive VFX sprite textures for Deadline: Zero (v5 visual pass).
+
+Generates 128 px RGBA sprites into godot/assets/generated/textures/:
+  fx_spark.png   soft hot core with falloff (impact/muzzle sparks)
+  fx_ring.png    thin expanding shock ring (ground bursts / dash)
+  fx_flare.png   star flare with 4 streaks (muzzle flash / kill flash)
+  fx_streak.png  elongated speed streak (dash burst)
+Sampled with DeadlineZero/DZFxBillboard (additive) via billboarded quads.
+"""
+⋮----
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "godot/assets/generated/textures"
+SIZE = 128
+⋮----
+def grid()
+⋮----
+cx = (SIZE - 1) * 0.5
+u = (xx - cx) / cx
+v = (yy - cx) / cx
+⋮----
+def save(name: str, rgb: np.ndarray, alpha: np.ndarray) -> float
+⋮----
+arr = np.zeros((SIZE, SIZE, 4), dtype=np.float32)
+⋮----
+path = OUT / f"{name}.png"
+⋮----
+def make_spark()
+⋮----
+r = np.sqrt(u * u + v * v)
+core = np.exp(-(r * r) / 0.012)
+halo = np.exp(-(r * r) / 0.16)
+alpha = np.clip(core * 1.15 + halo * 0.55, 0.0, 1.0) * np.clip(1.0 - r, 0.0, 1.0) ** 0.35
+hot = np.clip(core, 0.0, 1.0)
+rgb = np.zeros((SIZE, SIZE, 3), dtype=np.float32)
+⋮----
+def make_ring()
+⋮----
+dist = np.abs(r - 0.80)
+band = np.exp(-(dist * dist) / 0.0022)
+glow = np.exp(-(dist * dist) / 0.020)
+inner = np.clip(0.10 - np.abs(r - 0.68) * 0.25, 0.0, 1.0)
+alpha = np.clip(band * 1.0 + glow * 0.35 + inner * 0.25, 0.0, 1.0) * np.clip((1.0 - r) * 12.0, 0.0, 1.0)
+⋮----
+def make_flare()
+⋮----
+core = np.exp(-(r * r) / 0.010)
+horiz = np.exp(-(v * v) / 0.0025) * np.exp(-(u * u) / 0.30)
+vert = np.exp(-(u * u) / 0.0025) * np.exp(-(v * v) / 0.18)
+diag_a = np.exp(-((u - v) * (u - v)) / 0.006) * np.exp(-(r * r) / 0.12) * 0.30
+diag_b = np.exp(-((u + v) * (u + v)) / 0.006) * np.exp(-(r * r) / 0.12) * 0.30
+alpha = np.clip(core * 1.1 + horiz * 0.55 + vert * 0.45 + diag_a + diag_b, 0.0, 1.0)
+⋮----
+hot = np.clip(core + horiz * 0.4, 0.0, 1.0)
+⋮----
+def make_streak()
+⋮----
+body = np.exp(-(v * v) / 0.020) * np.clip(1.0 - np.abs(u), 0.0, 1.0) ** 1.4
+head = np.exp(-((u + 0.45) * (u + 0.45)) / 0.08) * np.exp(-(v * v) / 0.05)
+alpha = np.clip(body * 0.85 + head * 0.65, 0.0, 1.0)
+⋮----
+def main() -> int
+⋮----
+builders = {
+count = 0
+⋮----
+size = save(name, rgb, alpha)
 ```
 
 ## File: textures/generate_gear_textures.py
