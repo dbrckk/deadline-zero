@@ -1,0 +1,87 @@
+# PLAN D'EXÉCUTION — viser 8,5/10 par aspect (pro mobile)
+
+Prompt maître associé : `docs/PROMPT_85_ALL.md`. Chaque phase = une passe vérifiée (gate art →
+conversion → probes → smoke → APK test → release → docs → commit/push). Les scores sont mis à jour
+dans `docs/AAA_ART_TARGET.md` (aspects présentation) et dans ce fichier (tous aspects).
+
+## État des phases
+
+| Phase | Aspect(s) | Cible | Score départ | Statut | Preuve / release |
+|---|---|---|---:|---|---|
+| P0 | Prompt + plan | — | — | fait | `docs/PROMPT_85_ALL.md`, `docs/PLAN_85.md` |
+| P1 | Shaders/rendu + VFX (v13) | 8,5 | 8,0 / 7,0 | en cours | TAA caméra + ombre rim + éclats 3D |
+| P2 | Animation (v14) | 8,5 | 6,2 | à faire | mocap/IK/ragdoll, clips authorés, blending |
+| P3 | 3D (v15) | 8,5 | 7,0 | à faire | LODs armes/ennemis, détail armes, set-dressing |
+| P4 | Textures/matériaux (v16) | 8,5 | 6,8 | à faire | bakes/cavity, sets 1024, émissifs |
+| P5 | Lumière (v17) | 8,5 | 7,4 | à faire | 3e ombre, shafts volumétriques, sondes |
+| P6 | VFX authored (v18) | 8,5 | 7,0 | à faire | rubans projectiles, débris, décals, VFX boss |
+| P7 | Audio (v19) | 8,5 | 7,0 | à faire | ≥ 45 clips, variantes, mix, pas/ennemis |
+| P8 | Level design/DA (v20) | 8,5 | 6,5 | à faire | set-dressing authored par scène, points d'intérêt |
+| P9 | Équilibrage/télémétrie (v21) | 8,5 | 6,8 | à faire | simulation de run, courbes documentées |
+| P10 | UI/UX/onboarding (v22) | 8,5 | 7,6 | à faire | tutoriel, safe area, lisibilité |
+| P11 | QA appareil + notation finale | 8,5 | — | bloqué hôte | nécessite téléphone USB ou CI émulateur |
+
+## Détail des phases
+
+### P1 — Rendu & VFX (v13)
+- **TAA** : helper `CameraRig.ApplyAntiAliasing` (TAA haute qualité, SMAA si flashs réduits) +
+  `allowMSAA`/`HDR` caméra ; probe vérifiant le composant `UniversalAdditionalCameraData`.
+- **Ombre rim** : première rim light en ombre douce (coupée sous `EffectsReduced`).
+- **Éclats 3D** : pool borné de cubes additifs projetés à la mort des ennemis (physique simple,
+  rebond sol, fondu), compteur `DzFx.DebrisActiveCount`.
+- Gate : probe v13 (`taa=1 shards=N rim_shadow=soft`), smoke 0 exception, build + release.
+- Cible après P1 : rendu ≈ 8,4–8,5, VFX ≈ 7,5.
+
+### P2 — Animation (v14)
+- Tenter l'acquisition UAL2 CC0 (source absente du disque) ; sinon enrichir les clips procéduraux
+  (poids, foot planting, contre-rotation, armes à deux mains, variantes).
+- IK procédurale pieds/mains ou ragdoll léger à la mort ; blending locomotion idle↔run↔strafe.
+- Gate : probe clips/compteurs, smoke.
+
+### P3 — 3D (v15)
+- Détail armes + LODs armes ; LODs ennemis (décimation Blender) câblés dans `DzAssetLibrary`.
+- Set-dressing authored par arène (crates, conduites, bornes) ; budget tri maîtrisé.
+- Gate : `ART_V3_GATE_OK` mis à jour, audit tris, probe LOD.
+
+### P4 — Textures / matériaux (v16)
+- Bakes cycles AO/courbure ou masques procéduraux par kit, sets 1024 pour héros/armes, émissifs
+  dédiés, variations de palette par héros/ennemi.
+- Gate : `ART_V3_GATE_OK textures=…`, conversion, probe textures.
+
+### P5 — Lumière (v17)
+- 3e source à ombre, shafts volumétriques (quads additifs ou post), sondes de réflexion/lumière
+  runtime, réglage des thèmes ; garde-fous reduced.
+- Gate : probe lighting étendue, smoke.
+
+### P6 — VFX authored (v18)
+- Rubans projectiles/dash, particules mesh, décals persistants, VFX de boss scénarisés.
+- Gate : probe VFX, smoke.
+
+### P7 — Audio (v19)
+- Générer/authored ≥ 8 clips manquants (pas, attaques ennemies, morts, variantes d'impact),
+  randomisation de hauteur, mix par bus, hook événements restants.
+- Gate : `audio=` dans conversion, probe `CombatAudio` + smoke.
+
+### P8 — Level design / DA (v20)
+- Placement authored de props/landmarks par scène, points d'intérêt, variations de palette,
+  lisibilité hazards.
+- Gate : probe positions/props, smoke.
+
+### P9 — Équilibrage / télémétrie (v21)
+- Simulateur de run headless (bot) pour mesurer TTK, temps de survie, dominance d'arme ;
+  ajuster constantes, documenter courbes.
+- Gate : sortie simulation reproductible dans les probes, doc chiffrée.
+
+### P10 — UI/UX / onboarding (v22)
+- Tutoriel contextuel 3 étapes, safe area, tailles de texte, raccourcis, états vides.
+- Gate : probe UI, smoke (labels + textes).
+
+### P11 — QA appareil + notation finale
+- Installer l'APK sur téléphone USB (`adb`), capturer 720×1280 et 1080×1920, mesurer FPS
+  (`dumpsys gfxinfo`), vérifier audio/tactile, puis figer la notation 8,5 ou lister les écarts.
+- Bloqué sur l'hôte actuel : pas de `/dev/kvm`, pas d'appareil connecté, CI Unity en 401.
+
+## Boucle d'exécution
+Chaque passe suit : implémentation → `audit_art_v3.py` (si assets) → conversion Blender → probes
+`DzMigrationProbes.RunAll` → smoke `DzPlaySmoke.Run` → build `DzAndroidBuild.BuildTest` →
+release `android-test-<N>` → docs → commit ciblé → `git push origin main`.
