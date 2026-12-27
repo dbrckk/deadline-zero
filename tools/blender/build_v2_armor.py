@@ -34,6 +34,97 @@ def finish(parts, name, bone):
     return obj
 
 
+def add_to_bone(objects, bone, parts):
+    for i, obj in enumerate(objects):
+        if obj["dz_bone"] == bone:
+            joined = hs.join_objects([obj] + parts, obj.name)
+            joined["dz_bone"] = bone
+            joined["dz_bone_role"] = "rigid"
+            objects[i] = joined
+            return joined
+    raise SystemExit(f"BONE_NOT_FOUND {bone}")
+
+
+def decorate_hero(hero, objects, main, rubber, glow):
+    def bolt(prefix, loc, mat=main, r=0.011, d=0.016, rot=(0.0, 0.0, 0.0)):
+        return hs.cylinder(prefix, r, d, loc, rot, mat, vertices=6, bevel=0.0)
+
+    # --- Torso: layered keel plate, vents, harness, pack, conduits -------------------
+    t = [hs.box("TorsoKeel", (0.150, 0.052, 0.250), (0.0, -0.172, 1.240), mat=main, bevel=0.012),
+         hs.box("HarnessStrapL", (0.052, 0.030, 0.330), (0.135, -0.168, 1.265), mat=rubber, bevel=0.006,
+                rot=(0.0, 0.0, math.radians(-9))),
+         hs.box("HarnessStrapR", (0.052, 0.030, 0.330), (-0.135, -0.168, 1.265), mat=rubber, bevel=0.006,
+                rot=(0.0, 0.0, math.radians(9))),
+         hs.box("SternumLamp", (0.034, 0.018, 0.026), (0.0, -0.204, 1.322), mat=glow, bevel=0.004)]
+    for sx in (-1, 1):
+        for i in range(2):
+            t.append(hs.box(f"ChestVent_{sx}_{i}", (0.066, 0.018, 0.014),
+                            (sx * 0.118, -0.158, 1.130 + i * 0.036), mat=rubber, bevel=0.003))
+        t.append(hs.pipe(f"ChestCable_{sx}", [(sx * 0.150, -0.110, 1.390), (sx * 0.172, -0.164, 1.290),
+                                              (sx * 0.132, -0.170, 1.190)], 0.010, rubber))
+        for zz in (1.170, 1.320):
+            t.append(bolt(f"ChestBolt_{sx}_{zz}", (sx * 0.104, -0.196, zz)))
+    t.append(hs.box("PackSpine", (0.060, 0.070, 0.300), (0.0, 0.226, 1.250), mat=main, bevel=0.010))
+    t.append(hs.cylinder("PackAntenna", 0.008, 0.200, (0.092, 0.205, 1.520), mat=main, vertices=6, bevel=0.002))
+    t.append(hs.box("PackAntennaTip", (0.020, 0.020, 0.018), (0.092, 0.205, 1.628), mat=glow, bevel=0.004))
+    add_to_bone(objects, "Torso", t)
+
+    # --- Hips: dump pouches, canisters, thigh rig, buckle bolts ----------------------
+    h = [hs.box("HipPlateFront", (0.120, 0.036, 0.086), (0.0, -0.146, 0.910), mat=main, bevel=0.008),
+         hs.cylinder("BeltCanisterL", 0.030, 0.110, (0.150, 0.100, 0.900), (0.0, 0.0, 0.0), main, vertices=8, bevel=0.006),
+         hs.cylinder("BeltCanisterR", 0.030, 0.110, (-0.150, 0.100, 0.900), (0.0, 0.0, 0.0), main, vertices=8, bevel=0.006),
+         hs.box("BeltCanisterCapL", (0.044, 0.044, 0.016), (0.150, 0.100, 0.962), mat=glow, bevel=0.004),
+         hs.box("BeltCanisterCapR", (0.044, 0.044, 0.016), (-0.150, 0.100, 0.962), mat=glow, bevel=0.004)]
+    for sx in (-1, 1):
+        h.append(hs.box(f"HipPouch_{sx}", (0.100, 0.080, 0.090), (sx * 0.150, -0.090, 0.860), mat=rubber, bevel=0.008))
+        h.append(bolt(f"BeltBolt_{sx}", (sx * 0.060, -0.146, 0.915)))
+    add_to_bone(objects, "Hips", h)
+
+    for tag, sx in (("L", 1), ("R", -1)):
+        bone_arm = "UpperArm.L" if sx > 0 else "UpperArm.R"
+        arm = [hs.box(f"PauldronLayer_{tag}", (0.150, 0.200, 0.062), (sx * 0.252, 0.0, 1.512), mat=main, bevel=0.010,
+                      rot=(0.0, math.radians(sx * -16), 0.0)),
+               hs.box(f"PauldronEdge_{tag}", (0.128, 0.170, 0.030), (sx * 0.262, 0.0, 1.546), mat=rubber, bevel=0.006,
+                      rot=(0.0, math.radians(sx * -16), 0.0)),
+               hs.box(f"PauldronLamp_{tag}", (0.026, 0.052, 0.020), (sx * 0.300, -0.070, 1.470), mat=glow, bevel=0.004)]
+        for yy in (-0.070, 0.070):
+            arm.append(bolt(f"PauldronBolt_{tag}_{yy}", (sx * 0.304, yy, 1.462),
+                            rot=(0.0, math.radians(sx * 90), 0.0)))
+        add_to_bone(objects, bone_arm, arm)
+
+        bone_fore = "LowerArm.L" if sx > 0 else "LowerArm.R"
+        fore = [hs.box(f"BracerRail_{tag}", (0.030, 0.116, 0.200), (sx * 0.408, -0.070, 1.145), mat=rubber, bevel=0.006),
+                hs.box(f"BracerDisplay_{tag}", (0.012, 0.060, 0.070), (sx * 0.444, -0.030, 1.150), mat=glow, bevel=0.003)]
+        for i in range(2):
+            fore.append(hs.box(f"BracerVent_{tag}_{i}", (0.022, 0.080, 0.012),
+                               (sx * 0.398, 0.010, 1.105 + i * 0.060), mat=rubber, bevel=0.003))
+        for zz in (1.070, 1.220):
+            fore.append(bolt(f"BracerBolt_{tag}_{zz}", (sx * 0.440, -0.070, zz),
+                             rot=(0.0, math.radians(sx * 90), 0.0)))
+        add_to_bone(objects, bone_fore, fore)
+
+        bone_thigh = "UpperLeg.L" if sx > 0 else "UpperLeg.R"
+        thigh = [hs.box(f"ThighStrap_{tag}", (0.130, 0.128, 0.044), (sx * 0.122, -0.052, 0.700), mat=rubber, bevel=0.008)]
+        for zz in (0.640, 0.850):
+            thigh.append(bolt(f"ThighBolt_{tag}_{zz}", (sx * 0.174, -0.116, zz),
+                              rot=(math.radians(90), 0.0, 0.0)))
+        add_to_bone(objects, bone_thigh, thigh)
+
+        bone_shin = "LowerLeg.L" if sx > 0 else "LowerLeg.R"
+        shin = [hs.box(f"GreaveFin_{tag}", (0.026, 0.090, 0.210), (sx * 0.180, -0.052, 0.345), mat=main, bevel=0.008,
+                       rot=(0.0, math.radians(sx * 4), 0.0)),
+                hs.box(f"KneeStrap_{tag}", (0.140, 0.132, 0.036), (sx * 0.124, -0.050, 0.628), mat=rubber, bevel=0.007)]
+        for i in range(1):
+            shin.append(hs.cylinder(f"ShinVent_{tag}_{i}", 0.018, 0.020, (sx * 0.140, -0.112, 0.270),
+                                    (math.pi / 2, 0.0, 0.0), rubber, vertices=8, bevel=0.0))
+        add_to_bone(objects, bone_shin, shin)
+
+        bone_foot = "Foot.L" if sx > 0 else "Foot.R"
+        foot = [hs.box(f"BootTread_{tag}", (0.130, 0.230, 0.026), (sx * 0.135, -0.075, 0.014), mat=rubber, bevel=0.005),
+                hs.box(f"BootToeGlow_{tag}", (0.060, 0.012, 0.014), (sx * 0.135, -0.176, 0.062), mat=glow, bevel=0.003)]
+        add_to_bone(objects, bone_foot, foot)
+
+
 def build_hero(hero: str) -> None:
     hs.reset_scene()
     main, rubber, glow = mats(hero)
@@ -95,11 +186,12 @@ def build_hero(hero: str) -> None:
         m.append(hs.box(f"BootCap_{tag}", (0.125, 0.210, 0.090), (sx * 0.135, -0.075, 0.060), mat=main, bevel=0.014))
         objects.append(finish(m, f"V2Boot{tag}", "Foot.L" if sx > 0 else "Foot.R"))
 
+    decorate_hero(hero, objects, main, rubber, glow)
     for obj in objects:
         while obj.data.uv_layers:
             obj.data.uv_layers.remove(obj.data.uv_layers[0])
     tris = hs.tri_budget(objects)
-    assert 1500 <= tris <= 7000, f"v2 armor {hero} tris {tris} out of budget"
+    assert 4500 <= tris <= 6200, f"v2 armor {hero} tris {tris} out of budget"
     hs.export_glb(OUT / f"dz_v2_armor_{hero}.glb", objects, f"dz_v2_armor_{hero}", "survivor_v2_armor")
     print(f"V2_ARMOR_EXPORTED hero={hero} tris={tris} nodes={len(objects)}")
     for suffix, ratio in (("lod1", 0.40), ("lod2", 0.15)):
