@@ -132,7 +132,7 @@ def export_weapon(asset_id, file_name, gun_parts, poly_parts, glow_parts, muzzle
     socket["dz_hook"] = "muzzle"
     strip_uvs([gun_obj, poly_obj, glow_obj])
     tris = hs.tri_budget([gun_obj, poly_obj, glow_obj])
-    assert 2500 <= tris <= 5000, f"{asset_id} triangles {tris} out of budget"
+    assert 4200 <= tris <= 7000, f"{asset_id} triangles {tris} out of budget"
     hs.export_glb(OUT / file_name, [gun_obj, poly_obj, glow_obj, socket], asset_id, "weapon")
     return tris
 
@@ -147,6 +147,46 @@ def add_grip(m, p, trigger_parts, metal, poly, glow, x=0.0, z=0.03, y=-0.05):
     p.append(gbox("TriggerGuardFront", (0.016, 0.096, 0.014), (x, -0.015, z - 0.128), poly, 0.005))
     p.append(gbox("TriggerGuardBottom", (0.016, 0.012, 0.150), (x, -0.062, z - 0.052), poly, 0.005))
     trigger_parts.append(gbox("Trigger", (0.010, 0.058, 0.012), (x, -0.024, z - 0.070), metal, 0.003, rot=(16, 0, 0)))
+
+
+def add_weapon_details(m, p, g, metal, poly, glow, kind, top_y, half_w, barrel_y, clamp_z,
+                       side_z, foregrip=None, extra_plate=True):
+    """v3 attachment pack: casing bolts, side rails, vents, foregrip, barrel clamp, glow line."""
+    for sx in (-1, 1):
+        for i in range(3):
+            gbolt(m, f"{kind}CaseBolt_{sx}_{i}", (sx * (half_w + 0.004), top_y - 0.075, side_z + 0.100 - i * 0.085),
+                  metal, r=0.009, depth=0.012)
+        m.append(gbox(f"{kind}SideRail_{sx}", (0.012, 0.022, 0.230), (sx * (half_w + 0.006), top_y - 0.060, side_z), metal, 0.003))
+        for i in range(3):
+            p.append(gbox(f"{kind}SideVent_{sx}_{i}", (0.010, 0.030, 0.034),
+                          (sx * (half_w + 0.005), top_y - 0.105, side_z + 0.075 - i * 0.070), poly, 0.003))
+        if extra_plate:
+            m.append(gbox(f"{kind}SidePlate2_{sx}", (0.012, 0.066, 0.150), (sx * (half_w + 0.004), top_y - 0.030, side_z + 0.170), metal, 0.006))
+            gbolt(m, f"{kind}PlateBolt_{sx}", (sx * (half_w + 0.010), top_y - 0.030, side_z + 0.170), metal, r=0.009, depth=0.012)
+        m.append(gbox(f"{kind}LowerRail_{sx}", (0.012, 0.026, 0.190), (sx * (half_w + 0.006), top_y - 0.100, side_z - 0.020), metal, 0.003))
+        for k in range(2):
+            gbolt(m, f"{kind}LowerBolt_{sx}_{k}", (sx * (half_w + 0.010), top_y - 0.100, side_z + 0.050 - k * 0.140),
+                  metal, r=0.008, depth=0.012)
+        m.append(gbox(f"{kind}SideFin_{sx}", (0.011, 0.050, 0.120), (sx * (half_w + 0.004), top_y - 0.015, side_z - 0.160), metal, 0.004))
+        m.append(gbox(f"{kind}SideRib_{sx}", (0.010, 0.016, 0.140), (sx * (half_w + 0.005), top_y - 0.050, side_z - 0.090), metal, 0.002))
+    m.append(gbox(f"{kind}TopCover", (0.022, 0.014, 0.200), (0.0, top_y + 0.004, side_z), metal, 0.003))
+    g.append(gbox(f"{kind}TopLed", (0.012, 0.006, 0.026), (0.0, top_y + 0.014, side_z + 0.060), glow, 0.002))
+    m.append(gcyl(f"{kind}SlingBar", 0.011, 0.070, (0.0, top_y - 0.020, side_z + 0.150), metal, axis="x", vertices=8, bevel=0.0))
+    g.append(gbox(f"{kind}AmmoLed", (0.008, 0.020, 0.028), (half_w + 0.004, top_y - 0.092, side_z + 0.125), glow, 0.003))
+    g.append(gpipe(f"{kind}FeedTube", [(half_w + 0.002, top_y - 0.070, side_z + 0.140),
+                                       (half_w + 0.008, top_y - 0.100, side_z + 0.020),
+                                       (half_w + 0.002, top_y - 0.085, side_z - 0.100)], 0.007, metal))
+    if foregrip is not None:
+        fz, fy = foregrip
+        m.append(gbox(f"{kind}ForeGrip", (0.044, 0.125, 0.056), (0.0, fy, fz), poly, 0.010, rot=(16, 0, 0)))
+        m.append(gcyl(f"{kind}ForeGripCap", 0.024, 0.022, (0.0, fy - 0.062, fz + 0.018), metal, axis="y", vertices=8, bevel=0.0))
+    g.append(gpipe(f"{kind}PowerLine", [(half_w - 0.010, top_y - 0.040, side_z + 0.060),
+                                        (half_w - 0.004, top_y - 0.095, side_z - 0.035),
+                                        (half_w - 0.010, top_y - 0.066, side_z - 0.140)], 0.006, glow))
+    if clamp_z is not None:
+        m.append(gcyl(f"{kind}BarrelClamp", 0.026, 0.030, (0.0, barrel_y, clamp_z), metal, axis="z", vertices=12, bevel=0.004))
+        for sx in (-1, 1):
+            gbolt(m, f"{kind}ClampBolt_{sx}", (sx * 0.028, barrel_y, clamp_z), metal, r=0.008, depth=0.012)
 
 
 def build_vanguard():
@@ -218,6 +258,8 @@ def build_vanguard():
                   rot=(-16, 0, 0)))
     g.append(gbox("VanguardTopIndicator", (0.018, 0.010, 0.034), (0, 0.206, -0.320), glow, 0.003))
 
+    add_weapon_details(m, p, g, metal, poly, glow, "Vanguard", top_y=0.192, half_w=0.035,
+                       barrel_y=0.150, clamp_z=-0.545, side_z=-0.330, foregrip=(-0.360, 0.005))
     tris = export_weapon("dz_weapon_vanguard", "dz_weapon_vanguard.glb", m, p, g, (0.0, 0.150, -0.742))
     print(f"WEAPON vanguard tris={tris}")
 
@@ -287,6 +329,8 @@ def build_scatter():
     add_grip(m, p, m, metal, poly, glow, z=0.050, y=-0.048)
     g.append(gbox("ScatterReceiverStrip", (0.010, 0.014, 0.120), (0.052, 0.112, -0.030), glow, 0.004))
 
+    add_weapon_details(m, p, g, metal, poly, glow, "Scatter", top_y=0.156, half_w=0.043,
+                       barrel_y=0.136, clamp_z=-0.430, side_z=-0.080, foregrip=None)
     tris = export_weapon("dz_weapon_scatter", "dz_weapon_scatter.glb", m, p, g, (0.0, 0.136, -0.762))
     print(f"WEAPON scatter tris={tris}")
 
@@ -358,6 +402,8 @@ def build_rail():
     add_grip(m, p, m, metal, poly, glow, z=0.055, y=-0.040)
     g.append(gbox("RailAmmoIndicator", (0.034, 0.012, 0.012), (0, 0.168, 0.070), glow, 0.003))
 
+    add_weapon_details(m, p, g, metal, poly, glow, "Rail", top_y=0.161, half_w=0.046,
+                       barrel_y=0.102, clamp_z=-0.190, side_z=-0.020, foregrip=None)
     tris = export_weapon("dz_weapon_rail", "dz_weapon_rail.glb", m, p, g, (0.0, 0.102, -0.952))
     print(f"WEAPON rail tris={tris}")
 
@@ -426,6 +472,8 @@ def build_inferno():
     p.append(gbox("InfernoButtRest", (0.062, 0.110, 0.032), (0, 0.080, 0.442), poly, 0.010))
     m.append(gbox("InfernoButtStrut", (0.036, 0.034, 0.070), (0, 0.085, 0.405), metal, 0.006))
 
+    add_weapon_details(m, p, g, metal, poly, glow, "Inferno", top_y=0.148, half_w=0.039,
+                       barrel_y=0.125, clamp_z=-0.565, side_z=-0.060, foregrip=None)
     tris = export_weapon("dz_weapon_inferno", "dz_weapon_inferno.glb", m, p, g, (0.0, 0.125, -0.760))
     print(f"WEAPON inferno tris={tris}")
 
@@ -485,6 +533,8 @@ def build_cryo():
     add_grip(m, p, m, metal, poly, glow, z=0.055, y=-0.044)
     g.append(gbox("CryoStatusStrip", (0.010, 0.014, 0.110), (0.055, 0.118, -0.100), glow, 0.004))
 
+    add_weapon_details(m, p, g, metal, poly, glow, "Cryo", top_y=0.158, half_w=0.041,
+                       barrel_y=0.120, clamp_z=-0.565, side_z=-0.040, foregrip=(-0.460, 0.040))
     tris = export_weapon("dz_weapon_cryo", "dz_weapon_cryo.glb", m, p, g, (0.0, 0.120, -0.792))
     print(f"WEAPON cryo tris={tris}")
 
@@ -546,6 +596,8 @@ def build_arc():
     g.append(gbox("ArcStatusStrip", (0.010, 0.014, 0.100), (0.054, 0.114, -0.060), glow, 0.004))
     g.append(gbox("ArcTopIndicator", (0.020, 0.010, 0.030), (0, 0.198, -0.150), glow, 0.003))
 
+    add_weapon_details(m, p, g, metal, poly, glow, "Arc", top_y=0.151, half_w=0.043,
+                       barrel_y=0.130, clamp_z=None, side_z=-0.020, foregrip=None)
     tris = export_weapon("dz_weapon_arc", "dz_weapon_arc.glb", m, p, g, (0.0, 0.130, -0.910))
     print(f"WEAPON arc tris={tris}")
 
