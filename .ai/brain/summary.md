@@ -3,9 +3,9 @@
 - Index mode: full
 - Files indexed: 620
 - Files reparsed this run: 620
-- Symbols: 3591
+- Symbols: 3592
 - Internal import edges: 832
-- Impacted files: 0
+- Impacted files: 2
 - Selected tests: 0
 
 ## Languages
@@ -46,7 +46,7 @@
 - AST index mode: full
 - AST files reparsed this run: 505
 - outline files retained: 505
-- top-level items retained: 3619
+- top-level items retained: 3620
 - direct members retained: 3472
 - symbol shards: 27
 - route named symbols via ast-routing.json, then fetch one ast-symbols/<initial>.json shard

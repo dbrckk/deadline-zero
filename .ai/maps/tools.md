@@ -3199,6 +3199,8 @@ def build_hero(hero: str) -> None
 ⋮----
 objects = []
 ⋮----
+# v10 silhouette pass: antenna mast + twin radiator fins + sternum ridge.
+⋮----
 m = []
 ⋮----
 tris = hs.tri_budget(objects)
@@ -6782,6 +6784,15 @@ body = np.clip(1.0 - r * 1.08, 0.0, 1.0) ** 1.6
 alpha = np.clip(body * (0.35 + 0.75 * clump), 0.0, 1.0) * np.clip((1.0 - r) * 6.0, 0.0, 1.0)
 shade = 0.55 + 0.32 * clump
 rgb = np.stack([shade, shade * 0.98, shade * 0.95], axis=-1)
+⋮----
+def make_cookie()
+⋮----
+bars = (0.5 + 0.5 * np.cos(u * np.pi * 4.0)) ** 0.8
+cross = 0.5 + 0.5 * np.cos(v * np.pi * 3.0)
+grate = 0.55 + 0.30 * bars + 0.15 * cross
+edge = np.clip(1.0 - 0.35 * np.maximum(np.abs(u), np.abs(v)), 0.55, 1.0)
+gray = np.clip(0.72 + 0.28 * grate * edge, 0.0, 1.0)
+rgb = np.stack([gray, gray, gray], axis=-1)
 ⋮----
 def main() -> int
 ⋮----

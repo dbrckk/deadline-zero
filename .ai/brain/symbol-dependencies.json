@@ -4,5 +4,622 @@
   "scope": "symbols defined in changed source files",
   "semantic": false,
   "note": "Dependencies are known symbol names lexically present inside the symbol's AST/source range.",
-  "symbols": {}
+  "symbols": {
+    "mats": {
+      "source": {
+        "file": "tools/blender/build_v2_armor.py",
+        "start": 17,
+        "end": 27
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "material",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 15,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "finish": {
+      "source": {
+        "file": "tools/blender/build_v2_armor.py",
+        "start": 30,
+        "end": 34
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "join_objects",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 148,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "add_to_bone": {
+      "source": {
+        "file": "tools/blender/build_v2_armor.py",
+        "start": 37,
+        "end": 45
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "join_objects",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 148,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "decorate_hero": {
+      "source": {
+        "file": "tools/blender/build_v2_armor.py",
+        "start": 48,
+        "end": 131
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "add_to_bone",
+          "definitions": [
+            {
+              "file": "tools/blender/build_v2_armor.py",
+              "line": 37,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "bolt",
+          "definitions": [
+            {
+              "file": "tools/blender/build_v2_armor.py",
+              "line": 49,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "box",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 53,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "cylinder",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 63,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "pipe",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 112,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 5
+    },
+    "bolt": {
+      "source": {
+        "file": "tools/blender/build_v2_armor.py",
+        "start": 49,
+        "end": 169
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "add_to_bone",
+          "definitions": [
+            {
+              "file": "tools/blender/build_v2_armor.py",
+              "line": 37,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "box",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 53,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "build_hero",
+          "definitions": [
+            {
+              "file": "tools/blender/build_v2_armor.py",
+              "line": 134,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "cylinder",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 63,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "finish",
+          "definitions": [
+            {
+              "file": "tools/blender/build_v2_armor.py",
+              "line": 30,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "mats",
+          "definitions": [
+            {
+              "file": "tools/blender/build_v2_armor.py",
+              "line": 17,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "pipe",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 112,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 11,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 8
+    },
+    "build_hero": {
+      "source": {
+        "file": "tools/blender/build_v2_armor.py",
+        "start": 134,
+        "end": 231
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "box",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 53,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "cylinder",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 63,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "decorate_hero",
+          "definitions": [
+            {
+              "file": "tools/blender/build_v2_armor.py",
+              "line": 48,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "export_glb",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 168,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "finish",
+          "definitions": [
+            {
+              "file": "tools/blender/build_v2_armor.py",
+              "line": 30,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "mats",
+          "definitions": [
+            {
+              "file": "tools/blender/build_v2_armor.py",
+              "line": 17,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "reset_scene",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 11,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        },
+        {
+          "symbol": "tri_budget",
+          "definitions": [
+            {
+              "file": "tools/blender/dz_hard_surface.py",
+              "line": 160,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "imported_module"
+        }
+      ],
+      "dependency_count": 8
+    },
+    "grid": {
+      "source": {
+        "file": "tools/textures/generate_fx_textures.py",
+        "start": 24,
+        "end": 29
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "save": {
+      "source": {
+        "file": "tools/textures/generate_fx_textures.py",
+        "start": 32,
+        "end": 38
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "make_spark": {
+      "source": {
+        "file": "tools/textures/generate_fx_textures.py",
+        "start": 41,
+        "end": 52
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "grid",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_fx_textures.py",
+              "line": 24,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "make_ring": {
+      "source": {
+        "file": "tools/textures/generate_fx_textures.py",
+        "start": 55,
+        "end": 67
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "grid",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_fx_textures.py",
+              "line": 24,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "make_flare": {
+      "source": {
+        "file": "tools/textures/generate_fx_textures.py",
+        "start": 70,
+        "end": 85
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "grid",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_fx_textures.py",
+              "line": 24,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "make_streak": {
+      "source": {
+        "file": "tools/textures/generate_fx_textures.py",
+        "start": 88,
+        "end": 97
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "grid",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_fx_textures.py",
+              "line": 24,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "make_puff": {
+      "source": {
+        "file": "tools/textures/generate_fx_textures.py",
+        "start": 100,
+        "end": 125
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "grid",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_fx_textures.py",
+              "line": 24,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "make_cookie": {
+      "source": {
+        "file": "tools/textures/generate_fx_textures.py",
+        "start": 128,
+        "end": 136
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "grid",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_fx_textures.py",
+              "line": 24,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 1
+    },
+    "main": {
+      "source": {
+        "file": "tools/textures/generate_fx_textures.py",
+        "start": 139,
+        "end": 259
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            },
+            {
+              "file": "tools/blender/build_hero_kits.py",
+              "line": 26,
+              "kind": "function",
+              "language": "python"
+            },
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "make_cookie",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_fx_textures.py",
+              "line": 128,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "make_flare",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_fx_textures.py",
+              "line": 70,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "make_puff",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_fx_textures.py",
+              "line": 100,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "make_ring",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_fx_textures.py",
+              "line": 55,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "make_spark",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_fx_textures.py",
+              "line": 41,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "make_streak",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_fx_textures.py",
+              "line": 88,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "save",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_fx_textures.py",
+              "line": 32,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 8
+    }
+  }
 }
