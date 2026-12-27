@@ -71,16 +71,17 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T02:28:23Z
+Generated: 2026-12-27T02:40:12Z
 
 ### Git
 - Branch: `main`
-- Head: `dd55c6400f4d`
-- Commit date: 2026-12-27T03:27:55+01:00
-- Commit: feat(fx): visual pass v7 — status effect embers/shock arcs, boss phase light and impact burst
+- Head: `01dc8020d398`
+- Commit date: 2026-12-27T03:39:44+01:00
+- Commit: docs(art): record objective v7 scores against AAA/pro-mobile bars and the 8.5/10 phased program
 - Tracked files: 1784
 
 ### Recently changed files
+- `docs/AAA_ART_TARGET.md`
 - `README.md`
 - `docs/ANDROID_QA_UNITY.md`
 - `docs/UNITY_MIGRATION.md`
@@ -100,7 +101,6 @@ Generated: 2026-12-27T02:28:23Z
 - `godot/assets/generated/actors/dz_v2_armor_rook_lod2.glb`
 - `godot/assets/generated/actors/dz_v2_armor_vesper.glb`
 - `godot/assets/generated/actors/dz_v2_armor_vesper_lod1.glb`
-- `godot/assets/generated/actors/dz_v2_armor_vesper_lod2.glb`
 
 ### Project signals
 - `build.gradle`

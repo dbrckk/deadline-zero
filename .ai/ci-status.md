@@ -1,18 +1,14 @@
 # CI status
 
-Summary: 1 success / 1 failure / 5 active
+Summary: 2 success / 0 failure / 2 active
 
+- Verify: in_progress / pending (01dc8020)
+- Responsive UI QA: in_progress / pending (01dc8020)
+- Rex Android Acceptance: completed / success (6625b9ed)
+- Rex Android Acceptance: completed / cancelled (6625b9ed)
+- Rex Android Acceptance: completed / cancelled (6625b9ed)
+- Rex Android Acceptance: completed / cancelled (6625b9ed)
+- Rex Animation Smoke: completed / success (dd55c640)
 - Shambler Android Acceptance: completed / skipped (dd55c640)
-- Unity Android Build: in_progress / pending (dd55c640)
-- Responsive UI QA: in_progress / pending (dd55c640)
-- Verify: pending / pending (dd55c640)
-- Shambler Animation Smoke: completed / failure (4d2cd0a7)
-- Cinder Foundry Candidate Pack: completed / success (4d2cd0a7)
-- Integrate Environment Candidates: in_progress / pending (4d2cd0a7)
-- Null Sector Candidate Pack: in_progress / pending (4d2cd0a7)
-
-## Latest failed run structure
-- Job: render
-  - Failed step: Download locked CC0 Shambler source
 
 > Generated summary only; inspect GitHub Actions for full logs when needed.

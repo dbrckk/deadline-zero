@@ -1,20 +1,13 @@
 # Change impact
 
-Base: 4d2cd0a7999affbffa4c64a796864b11a3701029
-Head: dd55c6400f4dbd7cd10ef83387116d95dbb5dd74
+Base: 6625b9ed410f2afe1278b5f399bbe92889b55b28
+Head: 01dc8020d398c1a442a4564721f058c993954c4d
 
 ## Changed files
-- M README.md
-- M docs/ANDROID_QA_UNITY.md
-- M docs/UNITY_MIGRATION.md
-- M unity/Assets/Editor/DzMigrationProbes.cs
-- M unity/Assets/Scripts/Gameplay/Enemy.cs
-- M unity/Assets/Scripts/Visuals/DzFx.cs
+- M docs/AAA_ART_TARGET.md
 
 ## Affected areas
-- (root)
 - docs
-- unity
 
 ## Related test candidates
 - No direct filename-based test match detected.
