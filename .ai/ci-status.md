@@ -1,14 +1,14 @@
 # CI status
 
-Summary: 0 success / 0 failure / 7 active
+Summary: 2 success / 0 failure / 5 active
 
-- Unity Android Build: in_progress / pending (88d03079)
-- Responsive UI QA: in_progress / pending (88d03079)
-- Godot 3D Verify: in_progress / pending (88d03079)
-- Godot Android First Playable: in_progress / pending (88d03079)
-- Godot Play AAB Verify: in_progress / pending (88d03079)
-- Verify: in_progress / pending (88d03079)
-- Godot Play Screenshots: in_progress / pending (88d03079)
-- Shambler Android Acceptance: completed / skipped (bc25f77f)
+- Shambler Android Acceptance: completed / skipped (a2ad010b)
+- Responsive UI QA: in_progress / pending (a2ad010b)
+- Unity Android Build: in_progress / pending (a2ad010b)
+- Verify: queued / pending (a2ad010b)
+- Integrate Environment Candidates: completed / success (6845757e)
+- Environment Semantic QA: completed / success (6845757e)
+- Null Sector Candidate Pack: in_progress / pending (6845757e)
+- Rex Auto-Rig: in_progress / pending (6845757e)
 
 > Generated summary only; inspect GitHub Actions for full logs when needed.

@@ -79,19 +79,29 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T03:13:51Z
+Generated: 2026-12-27T03:18:17Z
 
 ### Git
 - Branch: `main`
-- Head: `88d03079521e`
-- Commit date: 2026-12-27T04:12:57+01:00
-- Commit: feat(light,art): visual pass v10 — key light gobo cookie, soft fill shadow, richer hero silhouette
+- Head: `a2ad010b6e05`
+- Commit date: 2026-12-27T04:17:32+01:00
+- Commit: feat(fx,anim): visual pass v11 — full-screen shockwave distortion, footstep dust, regeneration idle
 - Tracked files: 1790
 
 ### Recently changed files
 - `README.md`
 - `docs/ANDROID_QA_UNITY.md`
 - `docs/UNITY_MIGRATION.md`
+- `unity/Assets/Editor/DzMigrationProbes.cs`
+- `unity/Assets/Scripts/Gameplay/Enemy.cs`
+- `unity/Assets/Scripts/Gameplay/PlayerController.cs`
+- `unity/Assets/Scripts/Visuals/PostGradeController.cs`
+- `unity/Assets/Shaders/DZPostGrade.shader`
+- `play/store/phone-screenshots/01-first-playable.png`
+- `play/store/phone-screenshots/02-midrun-pressure.png`
+- `play/store/phone-screenshots/03-boss-encounter.png`
+- `play/store/phone-screenshots/04-upgrade-choice.png`
+- `play/store/phone-screenshots/05-run-end.png`
 - `godot/assets/generated/actors/dz_v2_armor_anvil.glb`
 - `godot/assets/generated/actors/dz_v2_armor_anvil_lod1.glb`
 - `godot/assets/generated/actors/dz_v2_armor_anvil_lod2.glb`
@@ -99,16 +109,6 @@ Generated: 2026-12-27T03:13:51Z
 - `godot/assets/generated/actors/dz_v2_armor_rook_lod1.glb`
 - `godot/assets/generated/actors/dz_v2_armor_rook_lod2.glb`
 - `godot/assets/generated/actors/dz_v2_armor_vesper.glb`
-- `godot/assets/generated/actors/dz_v2_armor_vesper_lod1.glb`
-- `godot/assets/generated/actors/dz_v2_armor_vesper_lod2.glb`
-- `godot/assets/generated/actors/dz_v2_armor_wraith.glb`
-- `godot/assets/generated/actors/dz_v2_armor_wraith_lod1.glb`
-- `godot/assets/generated/actors/dz_v2_armor_wraith_lod2.glb`
-- `godot/assets/generated/textures/cookie_key.png`
-- `tools/assets/audit_art_v3.py`
-- `tools/blender/build_v2_armor.py`
-- `tools/textures/generate_fx_textures.py`
-- `unity/Assets/Editor/DzMigrationProbes.cs`
 
 ### Project signals
 - `build.gradle`
