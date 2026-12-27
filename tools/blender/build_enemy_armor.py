@@ -96,6 +96,13 @@ def build_kit(asset_id: str, src: Path, bulk: float):
     box(g, "VisorSlit", (0.23 * bulk, 0.014, 0.020 * bulk), (0.0, hy - 0.244 * bulk, hz + 0.025), glow, 0.003)
     box(m, "HelmCrest", (0.060, 0.26 * bulk, 0.045), (0.0, hy + 0.02, hz + 0.175), armor, 0.008)
     box(r, "RespiratorHose", (0.060, 0.10, 0.075 * bulk), (0.15 * bulk, hy - 0.19, hz - 0.075), strap, 0.006)
+    for i in range(3):
+        box(m, f"JawSlat_{i}", (0.060 * bulk, 0.030, 0.080 * bulk),
+            (-0.110 * bulk + i * 0.110 * bulk, hy - 0.205 * bulk, hz - 0.095), armor, 0.006)
+    box(m, "HelmSpike", (0.045, 0.12 * bulk, 0.045), (0.0, hy + 0.02, hz + 0.215 * bulk), armor, 0.012,
+        rot=(math.radians(18), 0.0, 0.0))
+    for sx in (-1, 1):
+        bolt(m, f"CrestBolt_{sx}", (sx * 0.10 * bulk, hy + 0.02, hz + 0.17), armor, r=0.012, depth=0.016, axis="y")
     objects.append(finish(m + r + g, "EnemyHelmet", "Head"))
 
     t = j["Torso"][0]
@@ -120,6 +127,17 @@ def build_kit(asset_id: str, src: Path, bulk: float):
             armor, axis="y", vertices=8)
         cyl(g, f"BackVentGlow_{i}", 0.026 * bulk, 0.020, (0.0, ty + 0.352, tz + 0.03 + i * 0.10 * bulk),
             glow, axis="y", vertices=8)
+    for sx in (-1, 1):
+        for i in range(2):
+            box(m, f"RibPlate_{sx}_{i}", (0.150 * bulk, 0.045, 0.062),
+                (sx * 0.235 * bulk, ty - 0.16, tz - 0.09 + i * 0.125), armor, 0.010, rot=(0.0, sx * 0.14, 0.0))
+        cyl(m, f"HarnessRing_{sx}", 0.055 * bulk, 0.030, (sx * 0.16 * bulk, ty - 0.195, tz + 0.17), armor,
+            axis="y", vertices=10)
+        cyl(g, f"HarnessGlow_{sx}", 0.026 * bulk, 0.016, (sx * 0.16 * bulk, ty - 0.222, tz + 0.17), glow,
+            axis="y", vertices=8, bevel=0.0)
+        box(m, f"TankStrap_{sx}", (0.05, 0.10, 0.26 * bulk), (sx * 0.13 * bulk, ty + 0.30, tz + 0.09), armor, 0.008)
+    for i in range(3):
+        box(g, f"SpineLed_{i}", (0.035, 0.018, 0.026), (0.0, ty + 0.345, tz - 0.03 + i * 0.075), glow, 0.004)
     objects.append(finish(m + r + g, "EnemyChest", "Torso"))
 
     hip = j["Hips"][0]
@@ -131,6 +149,9 @@ def build_kit(asset_id: str, src: Path, bulk: float):
         box(m, f"BeltSide_{sx}", (0.075, 0.28, 0.085), (sx * 0.21 * bulk, hip[1] - 0.01, hipz), armor, 0.012)
     box(m, "BeltBuckle", (0.10, 0.045, 0.085), (0.0, hip[1] - 0.325, hipz), armor, 0.010)
     box(g, "BuckleGlow", (0.045, 0.018, 0.032), (0.0, hip[1] - 0.350, hipz), glow, 0.004)
+    for sx in (-1, 1):
+        box(r, f"BeltPouch_{sx}", (0.10, 0.09, 0.11), (sx * 0.20 * bulk, hip[1] - 0.06, hipz - 0.085), strap, 0.010)
+        bolt(m, f"BeltRivet_{sx}", (sx * 0.26 * bulk, hip[1] - 0.27, hipz), armor, r=0.014, depth=0.018, axis="y")
     objects.append(finish(m + r + g, "EnemyBelt", "Hips"))
 
     ua = j["UpperArm.L"][0]
@@ -144,6 +165,12 @@ def build_kit(asset_id: str, src: Path, bulk: float):
             (ax + sx * 0.06 * bulk, ua[1] - 0.01, ua[2] + 0.115), armor, 0.012)
         box(g, f"ShoulderGlow_{tag}", (0.022, 0.14 * bulk, 0.026),
             (ax + sx * 0.155 * bulk, ua[1] - 0.05, ua[2] + 0.065), glow, 0.004)
+        box(m, f"ShoulderSpike_{tag}", (0.055, 0.075 * bulk, 0.150),
+            (ax + sx * 0.150 * bulk, ua[1] - 0.01, ua[2] + 0.145), armor, 0.010, rot=(0.0, sx * 0.38, 0.0))
+        for k in range(2):
+            bolt(m, f"ShoulderRivet_{tag}_{k}",
+                 (ax + sx * 0.085 * bulk, ua[1] - 0.01 + (k - 0.5) * 0.09 * bulk, ua[2] + 0.145),
+                 armor, r=0.012, depth=0.016, axis="y")
         objects.append(finish(m + g, f"EnemyShoulder{tag}", "UpperArm.L" if sx > 0 else "UpperArm.R"))
 
         m, r, g = [], [], []
@@ -155,6 +182,9 @@ def build_kit(asset_id: str, src: Path, bulk: float):
         cyl(r, f"WristBand_{tag}", 0.085 * bulk, 0.045, (lx + sx * 0.265, la[1], la[2] + 0.004), strap, axis="x", vertices=8, bevel=0.004)
         box(g, f"BracerGlow_{tag}", (0.13 * bulk, 0.018, 0.018),
             (lx + sx * 0.14, la[1] - 0.10 * bulk, la[2] + 0.015), glow, 0.003)
+        for k in range(2):
+            box(r, f"BracerStrap_{tag}_{k}", (0.20 * bulk, 0.12 * bulk, 0.026),
+                (lx + sx * 0.14, la[1] - 0.01, la[2] - 0.04 + k * 0.08), strap, 0.006)
         objects.append(finish(m + r + g, f"EnemyBracer{tag}", "LowerArm.L" if sx > 0 else "LowerArm.R"))
 
     ul = j["UpperLeg.L"][0]
@@ -168,6 +198,8 @@ def build_kit(asset_id: str, src: Path, bulk: float):
             (x, ul[1] - 0.17, z), armor, 0.014)
         box(g, f"ThighGlow_{tag}", (0.045, 0.018, 0.065), (x, ul[1] - 0.16 * bulk, z + 0.01), glow, 0.004)
         cyl(r, f"ThighStrap_{tag}", 0.112 * bulk, 0.05, (x, ul[1] - 0.01, ul[2] + 0.02), strap, axis="z", vertices=8, bevel=0.004)
+        box(r, f"ThighBand_{tag}", (0.185 * bulk, 0.17 * bulk, 0.036), (x, ul[1] - 0.12, ul[2] - 0.17), strap, 0.006)
+        box(m, f"ThighHolster_{tag}", (0.055, 0.09, 0.15), (x + sx * 0.105 * bulk, ul[1] - 0.10, ul[2] - 0.13), armor, 0.010)
         objects.append(finish(m + r + g, f"EnemyThigh{tag}", "UpperLeg.L" if sx > 0 else "UpperLeg.R"))
 
         m, g = [], []
@@ -176,18 +208,23 @@ def build_kit(asset_id: str, src: Path, bulk: float):
         box(m, f"ShinPlate_{tag}", (0.16 * bulk, 0.08, 0.23 * bulk),
             (lx, ll[1] - 0.15, ll[2] - 0.08), armor, 0.014)
         box(g, f"ShinGlow_{tag}", (0.032, 0.018, 0.085), (lx, ll[1] - 0.115, ll[2] - 0.08), glow, 0.004)
+        box(m, f"ShinFin_{tag}", (0.035, 0.075, 0.19), (lx + sx * 0.095 * bulk, ll[1] - 0.09, ll[2] - 0.09), armor, 0.008,
+            rot=(0.0, sx * 0.10, 0.0))
+        bolt(m, f"KneeRivet_{tag}", (lx, ll[1] - 0.115, ll[2] + 0.02), armor, r=0.013, depth=0.018, axis="y")
         objects.append(finish(m + g, f"EnemyGreave{tag}", "LowerLeg.L" if sx > 0 else "LowerLeg.R"))
 
-        m = []
+        m, r = [], []
         fx = ft[0] * sx
         box(m, f"BootCap_{tag}", (0.155 * bulk, 0.25, 0.085), (fx, ft[1] - 0.075, ft[2] + 0.035), armor, 0.014)
-        objects.append(finish(m, f"EnemyBoot{tag}", "Foot.L" if sx > 0 else "Foot.R"))
+        box(r, f"BootTread_{tag}", (0.16 * bulk, 0.25, 0.028), (fx, ft[1] - 0.075, ft[2] + 0.005), strap, 0.005)
+        box(m, f"HeelBlock_{tag}", (0.12 * bulk, 0.08, 0.075), (fx, ft[1] + 0.035, ft[2] + 0.05), armor, 0.008)
+        objects.append(finish(m + r, f"EnemyBoot{tag}", "Foot.L" if sx > 0 else "Foot.R"))
 
     for obj in objects:
         while obj.data.uv_layers:
             obj.data.uv_layers.remove(obj.data.uv_layers[0])
     tris = hs.tri_budget(objects)
-    assert 1000 <= tris <= 5000, f"{asset_id} tris {tris} out of budget"
+    assert 4200 <= tris <= 6500, f"{asset_id} tris {tris} out of budget"
     hs.export_glb(OUT / f"{asset_id}.glb", objects, asset_id, "enemy_armor")
     print(f"ENEMY_ARMOR {asset_id} tris={tris} nodes={len(objects)}")
 
