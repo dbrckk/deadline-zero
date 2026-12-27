@@ -61,16 +61,24 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T00:21:02Z
+Generated: 2026-12-27T00:24:12Z
 
 ### Git
 - Branch: `main`
-- Head: `ada5aa99ffb8`
-- Commit date: 2026-12-27T01:20:39+01:00
-- Commit: feat(art): v3 weapon detail pass (rails, vents, foregrips, glow lines)
+- Head: `2c9c7a3d1cdd`
+- Commit date: 2026-12-27T01:23:34+01:00
+- Commit: feat(art): v3 enemy armor kits (rib plates, harness, back tank, straps)
 - Tracked files: 1735
 
 ### Recently changed files
+- `godot/assets/generated/enemies/dz_enemy_armor_basic.glb`
+- `godot/assets/generated/enemies/dz_enemy_armor_chubby.glb`
+- `tools/blender/build_enemy_armor.py`
+- `godot/assets/generated/actors/dz_anvil_v2.glb`
+- `godot/assets/generated/actors/dz_rook_v2.glb`
+- `godot/assets/generated/actors/dz_vesper_v2.glb`
+- `godot/assets/generated/actors/dz_wraith_v2.glb`
+- `tools/blender/animate_v2_character.py`
 - `godot/assets/generated/weapons/dz_weapon_arc.glb`
 - `godot/assets/generated/weapons/dz_weapon_cryo.glb`
 - `godot/assets/generated/weapons/dz_weapon_inferno.glb`
@@ -83,14 +91,6 @@ Generated: 2026-12-27T00:21:02Z
 - `godot/assets/generated/actors/dz_v2_helmet_vesper.glb`
 - `godot/assets/generated/actors/dz_v2_helmet_wraith.glb`
 - `tools/blender/build_v2_headgear.py`
-- `godot/assets/generated/actors/dz_v2_armor_anvil.glb`
-- `godot/assets/generated/actors/dz_v2_armor_anvil_lod1.glb`
-- `godot/assets/generated/actors/dz_v2_armor_anvil_lod2.glb`
-- `godot/assets/generated/actors/dz_v2_armor_rook.glb`
-- `godot/assets/generated/actors/dz_v2_armor_rook_lod1.glb`
-- `godot/assets/generated/actors/dz_v2_armor_rook_lod2.glb`
-- `godot/assets/generated/actors/dz_v2_armor_vesper.glb`
-- `godot/assets/generated/actors/dz_v2_armor_vesper_lod1.glb`
 
 ### Project signals
 - `build.gradle`

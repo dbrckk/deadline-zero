@@ -1,153 +1,165 @@
 {
   "schema_version": 1,
   "generated_by": "dbrckk/repo-brain",
-  "base": "c8f8147416640b18ea0cd89259a21d6bff725e33",
-  "head": "ada5aa99ffb8f0615c1469bd13b1859457411940",
+  "base": "ada5aa99ffb8f0615c1469bd13b1859457411940",
+  "head": "2c9c7a3d1cdda7cde7aefb389c36eb16a479780f",
   "index_mode": "incremental",
   "changed_files": [
     {
-      "path": "godot/assets/generated/weapons/dz_weapon_arc.glb",
+      "path": "godot/assets/generated/actors/dz_anvil_v2.glb",
       "status": "M"
     },
     {
-      "path": "godot/assets/generated/weapons/dz_weapon_cryo.glb",
+      "path": "godot/assets/generated/actors/dz_rook_v2.glb",
       "status": "M"
     },
     {
-      "path": "godot/assets/generated/weapons/dz_weapon_inferno.glb",
+      "path": "godot/assets/generated/actors/dz_vesper_v2.glb",
       "status": "M"
     },
     {
-      "path": "godot/assets/generated/weapons/dz_weapon_rail.glb",
+      "path": "godot/assets/generated/actors/dz_wraith_v2.glb",
       "status": "M"
     },
     {
-      "path": "godot/assets/generated/weapons/dz_weapon_scatter.glb",
+      "path": "godot/assets/generated/enemies/dz_enemy_armor_basic.glb",
       "status": "M"
     },
     {
-      "path": "godot/assets/generated/weapons/dz_weapon_vanguard.glb",
+      "path": "godot/assets/generated/enemies/dz_enemy_armor_chubby.glb",
       "status": "M"
     },
     {
-      "path": "tools/blender/build_weapons.py",
+      "path": "tools/blender/animate_v2_character.py",
+      "status": "M"
+    },
+    {
+      "path": "tools/blender/build_enemy_armor.py",
       "status": "M"
     }
   ],
   "changed_source_files": [
-    "tools/blender/build_weapons.py"
+    "tools/blender/animate_v2_character.py",
+    "tools/blender/build_enemy_armor.py"
   ],
   "impacted_files": [
-    "tools/blender/build_weapons.py"
+    "tools/blender/animate_v2_character.py",
+    "tools/blender/build_enemy_armor.py"
   ],
   "impacted_symbols": [
     {
-      "name": "B",
+      "name": "sin01",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
+      "file": "tools/blender/animate_v2_character.py",
       "line": 25
     },
     {
-      "name": "gbox",
+      "name": "ease",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
-      "line": 30
+      "file": "tools/blender/animate_v2_character.py",
+      "line": 29
     },
     {
-      "name": "gcyl",
+      "name": "pulse",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
-      "line": 36
+      "file": "tools/blender/animate_v2_character.py",
+      "line": 34
     },
     {
-      "name": "gbolt",
+      "name": "deg3",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
+      "file": "tools/blender/animate_v2_character.py",
+      "line": 39
+    },
+    {
+      "name": "gait",
+      "kind": "function",
+      "file": "tools/blender/animate_v2_character.py",
       "line": 43
     },
     {
-      "name": "gpipe",
+      "name": "idle",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
-      "line": 47
+      "file": "tools/blender/animate_v2_character.py",
+      "line": 66
     },
     {
-      "name": "gplate",
+      "name": "idle_gun",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
-      "line": 51
+      "file": "tools/blender/animate_v2_character.py",
+      "line": 87
     },
     {
-      "name": "gside",
+      "name": "dash",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
-      "line": 78
+      "file": "tools/blender/animate_v2_character.py",
+      "line": 108
     },
     {
-      "name": "weapon_materials",
+      "name": "hit_react",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
-      "line": 106
+      "file": "tools/blender/animate_v2_character.py",
+      "line": 127
     },
     {
-      "name": "strip_uvs",
+      "name": "death",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
-      "line": 115
+      "file": "tools/blender/animate_v2_character.py",
+      "line": 146
     },
     {
-      "name": "export_weapon",
+      "name": "victory",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
-      "line": 123
+      "file": "tools/blender/animate_v2_character.py",
+      "line": 169
     },
     {
-      "name": "add_grip",
+      "name": "main",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
-      "line": 140
+      "file": "tools/blender/animate_v2_character.py",
+      "line": 209
     },
     {
-      "name": "add_weapon_details",
+      "name": "read_joints",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
-      "line": 152
+      "file": "tools/blender/build_enemy_armor.py",
+      "line": 28
     },
     {
-      "name": "build_vanguard",
+      "name": "mats",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
-      "line": 192
+      "file": "tools/blender/build_enemy_armor.py",
+      "line": 44
     },
     {
-      "name": "build_scatter",
+      "name": "box",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
-      "line": 267
+      "file": "tools/blender/build_enemy_armor.py",
+      "line": 54
     },
     {
-      "name": "build_rail",
+      "name": "cyl",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
-      "line": 338
+      "file": "tools/blender/build_enemy_armor.py",
+      "line": 58
     },
     {
-      "name": "build_inferno",
+      "name": "bolt",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
-      "line": 411
+      "file": "tools/blender/build_enemy_armor.py",
+      "line": 65
     },
     {
-      "name": "build_cryo",
+      "name": "finish",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
-      "line": 481
+      "file": "tools/blender/build_enemy_armor.py",
+      "line": 69
     },
     {
-      "name": "build_arc",
+      "name": "build_kit",
       "kind": "function",
-      "file": "tools/blender/build_weapons.py",
-      "line": 542
+      "file": "tools/blender/build_enemy_armor.py",
+      "line": 76
     }
   ],
   "selected_tests": []

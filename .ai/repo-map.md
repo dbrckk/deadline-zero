@@ -42052,21 +42052,71 @@ grip_error = (rifle.matrix_world.translation - desired.translation).length
 ## File: tools/blender/animate_v2_character.py
 ````python
 #!/usr/bin/env python3
-"""Author procedural MPFB2-native clips (no Quaternius retarget needed).
+"""Author dense, loop-clean hero clips on the MPFB2 v2 survivor rig.
 
-Creates Idle_Gun, Run_Gun, HitReact, Death plus Idle/Walk/Run NLA tracks on the
-v2 survivor rig. Inputs are Blender pose-bone euler rotations in radians.
+Replaces the sparse 3-4 key pose stubs with procedural per-frame clips covering all
+13 gameplay bones (Hips, Torso, Head, arms, legs, feet).
 Run with:
-  blender -b -P tools/blender/animate_v2_character.py -- --hero rook
+  blender -b --factory-startup -P tools/blender/animate_v2_character.py -- --hero rook
 """
 ⋮----
 ROOT = Path(__file__).resolve().parents[2]
 HEROES = ["rook", "vesper", "anvil", "wraith"]
-D = math.radians
+FPS = 24
+GAME_BONES = ["Hips", "Torso", "Head", "UpperArm.L", "UpperArm.R", "LowerArm.L", "LowerArm.R",
 ⋮----
-def r(x=0.0, y=0.0, z=0.0)
+def sin01(t, phase=0.0, k=1.0)
 ⋮----
-def clips() -> dict
+def ease(u)
+⋮----
+u = max(0.0, min(1.0, u))
+⋮----
+def pulse(u)
+⋮----
+def deg3(x=0.0, y=0.0, z=0.0)
+⋮----
+def gait(t, stride, lift, lean, twist, bob, arm_base, arm_swing, arm_bend)
+⋮----
+"""Shared biped cycle, t in [0,1]. Sign conventions match the legacy clips."""
+s = sin01(t)
+c = math.cos(math.tau * t)
+l_knee = lift * max(0.0, -sin01(t, -0.08))
+r_knee = lift * max(0.0, sin01(t, -0.08))
+⋮----
+def idle(t)
+⋮----
+br = sin01(t)
+br2 = sin01(t, 0.0, 2.0)
+sway = sin01(t, 0.18)
+⋮----
+def idle_gun(t)
+⋮----
+scan = sin01(t, 0.18)
+⋮----
+def dash(t)
+⋮----
+def hit_react(t)
+⋮----
+p = pulse(t)
+⋮----
+def death(t)
+⋮----
+stagger = ease(min(1.0, t / 0.28))
+fall = ease(min(1.0, max(0.0, (t - 0.18) / 0.58)))
+settle = ease(min(1.0, max(0.0, (t - 0.74) / 0.22)))
+hips_x = -14.0 * stagger - 82.0 * fall - 8.0 * settle
+torso_x = -20.0 * stagger * (1.0 - fall) - 12.0 * fall
+⋮----
+def victory(t)
+⋮----
+raise_ = ease(min(1.0, t / 0.25))
+drop = ease(min(1.0, max(0.0, (t - 0.80) / 0.20)))
+a = raise_ * (1.0 - 0.25 * drop)
+hop = 4.0 * pulse(min(1.0, t / 0.25)) + 1.6 * sin01(t, 0.0, 2.0) * (1.0 - drop)
+pump = sin01(t, 0.25)
+⋮----
+# name: (loop, frame_count, pose_fn)
+CLIP_SPECS = {
 ⋮----
 def main() -> None
 ⋮----
@@ -42081,11 +42131,16 @@ built = []
 ⋮----
 action = bpy.data.actions.new(name)
 ⋮----
+last = frames + 1 if loop else frames
+⋮----
+t = (frame - 1) / float(frames)
+poses = pose_fn(t % 1.0)
+⋮----
 pb = rig.pose.bones.get(bone_name)
 ⋮----
 track = rig.animation_data.nla_tracks.new()
 ⋮----
-strip = track.strips.new(name, int(spec["range"][0]), action)
+strip = track.strips.new(name, 1, action)
 ````
 
 ## File: tools/blender/build_arena_kit.py
@@ -42275,7 +42330,6 @@ z = ul[2] - 0.07
 ⋮----
 lx = ll[0] * sx
 ⋮----
-m = []
 fx = ft[0] * sx
 ⋮----
 tris = hs.tri_budget(objects)
