@@ -362,6 +362,21 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
     https://github.com/dbrckk/deadline-zero/releases/tag/android-test-45).
   - Reste : revue visuelle sur téléphone (subtilité de la grunge, densité des panaches, amplitude
     du secondaire), workflow `blender-art-v3.yml`, CI Unity (401).
+- **Passe rendu v9 — SSAO URP (2026-12-27, `android-test-46`)** :
+  - `unity/Assets/Editor/DzRendererUpgrade.cs` (`AddSsao`) ajoute de façon idempotente la feature
+    `ScreenSpaceAmbientOcclusion` sur `DZ_Renderer.asset` via SerializedObject, règle
+    `m_Settings` (AOMethod BlueNoise, Downsample 1, Source Depth, NormalSamples Medium,
+    Intensity 2, DirectLightingStrength 0,4, Radius 0,4, Samples Medium, Blur Medium,
+    Falloff 70) puis appelle `Create()` pour sérialiser le shader SSAO et les 8 textures
+    BlueNoise256.
+  - Validation : `DZ_PROBES_ALL_OK count=20` (`visual_v9 ssao=1 shader=1 intensity=2
+    downsample=1`), smoke `DZ_PLAY_SMOKE frames=9551 labels=56 labels_with_text=49
+    labels_with_font=56 enemies=8 animators=9 exceptions=0` (aucune erreur de matériau SSAO),
+    build test `probes=20` → pré-release `android-test-46` (APK 71 733 701 o, sha256
+    `2e15a5d7e085717d86a667f4d41856a877f8e6670218fb60d7826698e77ad4ee`,
+    https://github.com/dbrckk/deadline-zero/releases/tag/android-test-46).
+  - Reste : revue visuelle sur téléphone (coût GPU du SSAO demi-résolution, intensité), workflow
+    `blender-art-v3.yml`, CI Unity (401).
 
 ## Overtime + self-hosted status
 

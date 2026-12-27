@@ -67,6 +67,7 @@ namespace DeadlineZero.EditorTools
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene("Assets/Scenes/Boot.unity", true) };
             AssetDatabase.SaveAssets();
             DzPostGradeFeatureSetup.Install();
+            DzRendererUpgrade.AddSsao();
             Debug.Log("DZ_SETUP_OK product=Deadline Zero width=720 height=1280 orientation=Portrait urp=Assets/Settings/DZ_URP_Mobile.asset");
         }
 

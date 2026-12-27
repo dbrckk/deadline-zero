@@ -19,7 +19,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 19;
+        public const int ProbeCount = 20;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -1069,6 +1069,35 @@ namespace DeadlineZero.EditorTools
             }
         }
 
+        public static void VisualV9Probe()
+        {
+            try
+            {
+                string path = System.IO.Path.Combine(Application.dataPath, "Settings/DZ_Renderer.asset");
+                if (!System.IO.File.Exists(path))
+                {
+                    Fail("visual_v9 renderer_missing");
+                    return;
+                }
+                string yaml = System.IO.File.ReadAllText(path);
+                bool featurePresent = yaml.Contains("f62c9c65cf3354c93be831c8bc075510");
+                bool shaderBound = yaml.Contains("0849e84e3d62649e8882e9d6f056a017");
+                bool settingsOk = yaml.Contains("Downsample: 1") && yaml.Contains("Intensity: 2")
+                    && yaml.Contains("Radius: 0.4");
+                if (!featurePresent || !shaderBound || !settingsOk)
+                {
+                    Fail("visual_v9 ssao feature=" + featurePresent + " shader=" + shaderBound
+                        + " settings=" + settingsOk);
+                    return;
+                }
+                Pass("visual_v9 ssao=1 shader=1 intensity=2 downsample=1");
+            }
+            catch (Exception ex)
+            {
+                Fail("visual_v9_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+        }
+
         private static int CountArmorBones(GameObject root)
         {
             int count = 0;
@@ -1105,6 +1134,7 @@ namespace DeadlineZero.EditorTools
             VisualV6Probe();
             VisualV7Probe();
             VisualV8Probe();
+            VisualV9Probe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }
