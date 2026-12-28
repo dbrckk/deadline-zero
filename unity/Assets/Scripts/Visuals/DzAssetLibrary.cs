@@ -2034,10 +2034,33 @@ namespace DeadlineZero.Visuals
             GameObject armor = SurvivorV2Armor(heroId);
             if (armor != null)
             {
+                Renderer[] armorRenderers = armor.GetComponentsInChildren<Renderer>(true);
                 armor.transform.SetParent(container.transform, false);
                 armor.transform.localPosition = Vector3.zero;
                 armor.transform.localRotation = Quaternion.identity;
                 BindBoneExtras(armor, body);
+                Renderer[] lod1Renderers = null;
+                Renderer[] lod2Renderers = null;
+                GameObject armorLod1 = SurvivorV2ArmorLod(heroId, 1);
+                if (armorLod1 != null)
+                {
+                    lod1Renderers = armorLod1.GetComponentsInChildren<Renderer>(true);
+                    armorLod1.transform.SetParent(container.transform, false);
+                    armorLod1.transform.localPosition = Vector3.zero;
+                    armorLod1.transform.localRotation = Quaternion.identity;
+                    BindBoneExtras(armorLod1, body);
+                }
+                GameObject armorLod2 = SurvivorV2ArmorLod(heroId, 2);
+                if (armorLod2 != null)
+                {
+                    lod2Renderers = armorLod2.GetComponentsInChildren<Renderer>(true);
+                    armorLod2.transform.SetParent(container.transform, false);
+                    armorLod2.transform.localPosition = Vector3.zero;
+                    armorLod2.transform.localRotation = Quaternion.identity;
+                    BindBoneExtras(armorLod2, body);
+                }
+                DzGearLod gearLod = container.AddComponent<DzGearLod>();
+                gearLod.Configure(armorRenderers, lod1Renderers, lod2Renderers);
             }
             GameObject helmet = SurvivorHelmetV2(heroId);
             if (helmet != null)
@@ -2166,6 +2189,22 @@ namespace DeadlineZero.Visuals
             {
                 return null;
             }
+            return ProductionAsset(path);
+        }
+
+        /// <summary>Loads a generated armor LOD tier (1 or 2) for the v17 distance LOD switcher.</summary>
+        public static GameObject SurvivorV2ArmorLod(string heroId, int level)
+        {
+            if (level != 1 && level != 2)
+            {
+                return null;
+            }
+            string path;
+            if (string.IsNullOrEmpty(heroId) || !SurvivorV2ArmorModels.TryGetValue(heroId, out path))
+            {
+                path = SurvivorV2ArmorModels["rook"];
+            }
+            path = path.Replace(".fbx", "_lod" + level + ".fbx");
             return ProductionAsset(path);
         }
 

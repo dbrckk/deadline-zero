@@ -19,7 +19,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 27;
+        public const int ProbeCount = 28;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -1379,6 +1379,103 @@ namespace DeadlineZero.EditorTools
             Pass("materials_v16 resolution=1024 sets=5 maps=" + checkedCount + " micro=" + micro.ToString("0.00", CultureInfo.InvariantCulture));
         }
 
+        public static void VisualV17Probe()
+        {
+            GameObject armor = null;
+            GameObject lod1 = null;
+            GameObject lod2 = null;
+            GameObject testRoot = null;
+            try
+            {
+                armor = DzAssetLibrary.SurvivorV2Armor("rook");
+                lod1 = DzAssetLibrary.SurvivorV2ArmorLod("rook", 1);
+                lod2 = DzAssetLibrary.SurvivorV2ArmorLod("rook", 2);
+                if (armor == null || lod1 == null || lod2 == null)
+                {
+                    Fail("visual_v17 lod_assets armor=" + (armor != null) + " lod1=" + (lod1 != null) + " lod2=" + (lod2 != null));
+                    return;
+                }
+                int tris0 = CountMeshTriangles(armor);
+                int tris1 = CountMeshTriangles(lod1);
+                int tris2 = CountMeshTriangles(lod2);
+                if (!(tris0 > tris1 && tris1 > tris2 && tris1 > 0))
+                {
+                    Fail("visual_v17 tris=" + tris0 + "/" + tris1 + "/" + tris2);
+                    return;
+                }
+                testRoot = new GameObject("VisualV17LodTest");
+                GameObject cube0 = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                GameObject cube1 = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                GameObject cube2 = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                cube0.transform.SetParent(testRoot.transform, false);
+                cube1.transform.SetParent(testRoot.transform, false);
+                cube2.transform.SetParent(testRoot.transform, false);
+                Renderer r0 = cube0.GetComponent<Renderer>();
+                Renderer r1 = cube1.GetComponent<Renderer>();
+                Renderer r2 = cube2.GetComponent<Renderer>();
+                DzGearLod lod = testRoot.AddComponent<DzGearLod>();
+                lod.Configure(new Renderer[] { r0 }, new Renderer[] { r1 }, new Renderer[] { r2 }, 15f, 21.5f);
+                lod.ApplyForDistance(10f);
+                if (lod.CurrentLod != 0 || !r0.enabled || r1.enabled || r2.enabled)
+                {
+                    Fail("visual_v17 switch0 lod=" + lod.CurrentLod + " flags=" + r0.enabled + "/" + r1.enabled + "/" + r2.enabled);
+                    return;
+                }
+                lod.ApplyForDistance(18f);
+                if (lod.CurrentLod != 1 || r0.enabled || !r1.enabled || r2.enabled)
+                {
+                    Fail("visual_v17 switch1 lod=" + lod.CurrentLod + " flags=" + r0.enabled + "/" + r1.enabled + "/" + r2.enabled);
+                    return;
+                }
+                lod.ApplyForDistance(25f);
+                if (lod.CurrentLod != 2 || r0.enabled || r1.enabled || !r2.enabled)
+                {
+                    Fail("visual_v17 switch2 lod=" + lod.CurrentLod + " flags=" + r0.enabled + "/" + r1.enabled + "/" + r2.enabled);
+                    return;
+                }
+                Pass("visual_v17 armor_lod=1 tris=" + tris0 + "/" + tris1 + "/" + tris2 + " lod_switch=0/1/2");
+            }
+            catch (Exception ex)
+            {
+                Fail("visual_v17_exception=" + ex.GetType().Name + ":" + ex.Message);
+            }
+            finally
+            {
+                if (armor != null) UnityEngine.Object.DestroyImmediate(armor);
+                if (lod1 != null) UnityEngine.Object.DestroyImmediate(lod1);
+                if (lod2 != null) UnityEngine.Object.DestroyImmediate(lod2);
+                if (testRoot != null) UnityEngine.Object.DestroyImmediate(testRoot);
+            }
+        }
+
+        private static int CountMeshTriangles(GameObject root)
+        {
+            int tris = 0;
+            if (root == null)
+            {
+                return 0;
+            }
+            MeshFilter[] filters = root.GetComponentsInChildren<MeshFilter>(true);
+            for (int i = 0; i < filters.Length; i++)
+            {
+                Mesh mesh = filters[i] != null ? filters[i].sharedMesh : null;
+                if (mesh != null)
+                {
+                    tris += (int)(mesh.GetIndexCount(0) / 3u);
+                }
+            }
+            SkinnedMeshRenderer[] skinned = root.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            for (int i = 0; i < skinned.Length; i++)
+            {
+                Mesh mesh = skinned[i] != null ? skinned[i].sharedMesh : null;
+                if (mesh != null)
+                {
+                    tris += (int)(mesh.GetIndexCount(0) / 3u);
+                }
+            }
+            return tris;
+        }
+
         private static int CountArmorBones(GameObject root)
         {
             int count = 0;
@@ -1423,6 +1520,7 @@ namespace DeadlineZero.EditorTools
             VisualV14Probe();
             StageIdentityProbe();
             MaterialsV16Probe();
+            VisualV17Probe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }

@@ -11,7 +11,7 @@ dans `docs/AAA_ART_TARGET.md` (aspects présentation) et dans ce fichier (tous a
 | P0 | Prompt + plan | — | — | fait | `docs/PROMPT_85_ALL.md`, `docs/PLAN_85.md` |
 | P1 | Shaders/rendu + VFX (v13) | 8,5 | 8,0 / 7,0 | fait | TAA + post URP, rim shadow, éclats 3D — release `android-test-50` (APK 71 767 475 o, sha256 `e0dafb6a…9fbb`, probes 24/24, smoke 9490 frames 0 exception) |
 | P2 | Animation (v14) | 8,5 | 6,2 | partiel | v14 : port d'arme asymétrique + foot roll, palier Walk_Gun, aim offset, recul additif — reste mocap/IK/ragdoll |
-| P3 | 3D (v15) | 8,5 | 7,0 | à faire | LODs armes/ennemis, détail armes, set-dressing |
+| P3 | 3D (v17) | 8,5 | 7,0 | partiel | v17 : LODs armure héros câblés (DzGearLod 0/1/2) + 6 armes enrichies (laser/batterie/viseur), budget tris OK — reste LODs ennemis/armes, sculpt/détail poussé |
 | P4 | Textures/matériaux (v16) | 8,5 | 6,8 | partiel | v16 : sets gear 1024 px (15 maps) + rayures/éclats déterministes + `_MicroStrength` 0,32 — reste bakes uniques, émissifs dédiés, variations par héros |
 | P5 | Lumière (v17) | 8,5 | 7,4 | à faire | 3e ombre, shafts volumétriques, sondes |
 | P6 | VFX authored (v18) | 8,5 | 7,0 | à faire | rubans projectiles, débris, décals, VFX boss |
@@ -38,10 +38,16 @@ dans `docs/AAA_ART_TARGET.md` (aspects présentation) et dans ce fichier (tous a
 - IK procédurale pieds/mains ou ragdoll léger à la mort ; blending locomotion idle↔run↔strafe.
 - Gate : probe clips/compteurs, smoke.
 
-### P3 — 3D (v15)
+### P3 — 3D (v17 partiel)
 - Détail armes + LODs armes ; LODs ennemis (décimation Blender) câblés dans `DzAssetLibrary`.
 - Set-dressing authored par arène (crates, conduites, bornes) ; budget tri maîtrisé.
 - Gate : `ART_V3_GATE_OK` mis à jour, audit tris, probe LOD.
+- **Fait v17** : `DzGearLod` (nouveau composant) bascule les renderers d'armure héros LOD0/1/2
+  à 15 / 21,5 m ; `DzAssetLibrary.SurvivorV2ArmorLod` charge les FBX `_lod1/_lod2` existants,
+  `MountHeroGear` les lie aux os (4 héros) ; `add_weapon_details` ajoute laser gauche + lentille,
+  batterie droite + sangles, viseur de secours (6 armes, tris 4624–5892, budget 4200–7000) ;
+  `VisualV17Probe` vérifie tris 2512/1400/488 et bascule 0/1/2.
+  Reste : LODs ennemis et armes, détail sculpté, set-dressing avancé.
 
 ### P4 — Textures / matériaux (v16 partiel)
 - Bakes cycles AO/courbure ou masques procéduraux par kit, sets 1024 pour héros/armes, émissifs

@@ -134,3 +134,9 @@ ensemble des 12 aspects ≈ **4,0/10 AAA** · ≈ **7,3/10 pro mobile**. Aucun a
 encore 8,5 ; le plus proche est le rendu (8,3). La notation reste plafonnée par l'absence de
 validation sur téléphone réel (P11) : tous les scores sont éditeur/scripts, pas une preuve
 visuelle appareil. Le détail des preuves et gates est dans `docs/UNITY_MIGRATION.md`.
+
+### Mise à jour v17 (`android-test-54`, plan P3 partiel)
+- 3D : LODs d'armure héros câblés en runtime (`DzGearLod`, seuils 15 m / 21,5 m, 4 héros ;
+  tris 2512/1400/488), 6 armes enrichies (laser + lentille, batterie + sangles, viseur de secours ;
+  tris 4624–5892 sous budget 7000). Score estimé pro mobile 3D : **7,3** ; présentation ≈ **7,5**.
+- Prochaine phase : LODs ennemis/armes, P5 lumière ou P7 audio.

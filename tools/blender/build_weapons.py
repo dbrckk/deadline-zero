@@ -187,6 +187,16 @@ def add_weapon_details(m, p, g, metal, poly, glow, kind, top_y, half_w, barrel_y
         m.append(gcyl(f"{kind}BarrelClamp", 0.026, 0.030, (0.0, barrel_y, clamp_z), metal, axis="z", vertices=12, bevel=0.004))
         for sx in (-1, 1):
             gbolt(m, f"{kind}ClampBolt_{sx}", (sx * 0.028, barrel_y, clamp_z), metal, r=0.008, depth=0.012)
+    # v17 accessory pack: left laser module, right battery cell, folded backup sight.
+    laser_x = -(half_w + 0.016)
+    m.append(gbox(f"{kind}LaserBody", (0.022, 0.026, 0.078), (laser_x, top_y - 0.055, side_z + 0.030), metal, 0.004))
+    g.append(gbox(f"{kind}LaserLens", (0.008, 0.012, 0.012), (laser_x - 0.006, top_y - 0.055, side_z - 0.012), glow, 0.002))
+    cell_x = half_w + 0.016
+    m.append(gcyl(f"{kind}SideCell", 0.011, 0.080, (cell_x, top_y - 0.055, side_z + 0.040), metal, axis="z", vertices=8, bevel=0.003))
+    for k in range(2):
+        m.append(gcyl(f"{kind}CellBand_{k}", 0.013, 0.008, (cell_x, top_y - 0.055, side_z + 0.012 + k * 0.055), poly, axis="z", vertices=8, bevel=0.0))
+    m.append(gbox(f"{kind}BackupSightBase", (0.030, 0.014, 0.034), (0.0, top_y + 0.014, side_z - 0.190), metal, 0.003))
+    m.append(gcyl(f"{kind}BackupSightRing", 0.012, 0.018, (0.0, top_y + 0.038, side_z - 0.190), metal, axis="z", vertices=8, bevel=0.0))
 
 
 def build_vanguard():

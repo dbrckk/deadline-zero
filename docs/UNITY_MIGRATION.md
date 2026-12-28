@@ -487,6 +487,25 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
     https://github.com/dbrckk/deadline-zero/releases/tag/android-test-53).
   - Reste pour P4 à 8,5 : bakes uniques AO/courbure, émissifs dédiés, variations de palette
     par héros/ennemi ; revue visuelle téléphone.
+- **Passe 3D & LODs v17 (2026-12-27, `android-test-54`)** — phase P3 partielle du plan
+  `docs/PLAN_85.md` :
+  - `DzGearLod` (nouveau composant `Visuals/DzGearLod.cs`) : bascule des renderers d'armure
+    héros LOD0/LOD1/LOD2 selon la distance caméra (15 m / 21,5 m, contrôle 0,15 s) ;
+    `DzAssetLibrary.SurvivorV2ArmorLod` charge les FBX `dz_v2_armor_<hero>_lod1/2` existants et
+    `MountHeroGear` les lie aux os pour les 4 héros (renderers collectés avant `BindBoneExtras`).
+  - `tools/blender/build_weapons.py` (`add_weapon_details`) : module laser gauche + lentille
+    émissive, cellule batterie droite + 2 sangles, viseur de secours replié sur les 6 armes
+    (tris : vanguard 4624, scatter 5148, rail 5808, inferno 4928, cryo 5304, arc 5892).
+  - Validation : `ART_V3_GATE_OK assets=38 heroes=4 textures=21`,
+    `UNITY_ASSET_CONVERSION_OK fbx=84 textures=58 audio=0`, `DZ_PROBES_ALL_OK count=28`
+    (`visual_v17 armor_lod=1 tris=2512/1400/488 lod_switch=0/1/2`), smoke
+    `DZ_PLAY_SMOKE frames=3592 labels=56 labels_with_text=49 labels_with_font=56 enemies=7
+    animators=8 exceptions=0`, build test `probes=28` → pré-release `android-test-54`
+    (APK 78 033 723 o, sha256
+    `0b7682897ca58f73aef50133e6081e6f0dabe02ce2335f86e47f236ce4bacdf2`,
+    https://github.com/dbrckk/deadline-zero/releases/tag/android-test-54).
+  - Reste pour P3 à 8,5 : LODs ennemis/armes, détail sculpté, set-dressing avancé ; revue
+    visuelle téléphone.
 
 ## Overtime + self-hosted status
 
