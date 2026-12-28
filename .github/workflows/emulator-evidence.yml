@@ -1,6 +1,9 @@
 name: Emulator evidence
 
 on:
+  push:
+    branches:
+      - qa/emulator-0643
   workflow_dispatch:
     inputs:
       release_tag:
@@ -25,8 +28,8 @@ jobs:
       - name: Fetch APK from release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.release_tag }}
-          EXPECTED: ${{ inputs.expected_sha256 }}
+          TAG: ${{ inputs.release_tag || 'emulator-0643' }}
+          EXPECTED: ${{ inputs.expected_sha256 || '0643ad88394e07543e072041bfb59cc40fe4f1f80e91e03547072daedc6e4ca6' }}
         run: |
           set -euo pipefail
           mkdir -p apk
