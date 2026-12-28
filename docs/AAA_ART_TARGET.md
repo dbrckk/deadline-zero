@@ -101,7 +101,7 @@ sessions ; la cible 8,5 vs AAA reste hors d'atteinte sur le pipeline URP mobile 
   recettes authored distinctes par secteur : caisses/cônes/barrières en quarantaine, racks à
   conduites/fûts en fonderie, piliers/boîtiers/trappes/bornes au réacteur, caisses/palettes/
   cloisons/sacs au relais), 20/16/20/20 props, couloir central de 9 m libre.
-  Score estimé pro mobile level design/DA : **7,4** ; global pro mobile ≈ **7,2**.
+  Score estimé pro mobile level design/DA : **7,4** ; présentation globale ≈ **7,4** (7 aspects).
 - Prochaine phase : P3 3D (LODs câblés, détail armes) ou P4 textures/matériaux.
 
 ### Notation complète v15 (tous aspects, 2026-12-27, `android-test-52`)
