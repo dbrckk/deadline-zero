@@ -89,36 +89,36 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-28T00:40:11Z
+Generated: 2026-12-28T00:54:05Z
 
 ### Git
 - Branch: `main`
-- Head: `fecc801a6ef9`
-- Commit date: 2026-12-28T01:39:47+01:00
-- Commit: docs(art): align v15 global presentation estimate at 7.4
+- Head: `dddd2e17f5ca`
+- Commit date: 2026-12-28T01:53:24+01:00
+- Commit: feat(mat): visual pass v16 — 1024 px gear PBR sets, scratches/chips, stronger micro-normal
 - Tracked files: 1792
 
 ### Recently changed files
-- `docs/AAA_ART_TARGET.md`
 - `README.md`
+- `docs/AAA_ART_TARGET.md`
 - `docs/ANDROID_QA_UNITY.md`
 - `docs/PLAN_85.md`
 - `docs/UNITY_MIGRATION.md`
-- `unity/Assets/Editor/DzMigrationProbes.cs`
-- `unity/Assets/Scripts/Visuals/ArenaBuilder.cs`
-- `play/store/phone-screenshots/01-first-playable.png`
-- `play/store/phone-screenshots/02-midrun-pressure.png`
-- `play/store/phone-screenshots/03-boss-encounter.png`
-- `play/store/phone-screenshots/04-upgrade-choice.png`
-- `play/store/phone-screenshots/05-run-end.png`
-- `godot/assets/generated/actors/dz_anvil_v2.glb`
-- `godot/assets/generated/actors/dz_rook_v2.glb`
-- `godot/assets/generated/actors/dz_vesper_v2.glb`
-- `godot/assets/generated/actors/dz_wraith_v2.glb`
-- `tools/blender/animate_v2_character.py`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_anvil_v2.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_rook_v2.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_anvil.fbx`
+- `godot/assets/generated/textures/boss_metal_albedo.png`
+- `godot/assets/generated/textures/boss_metal_normal.png`
+- `godot/assets/generated/textures/boss_metal_orm.png`
+- `godot/assets/generated/textures/enemy_armor_albedo.png`
+- `godot/assets/generated/textures/enemy_armor_normal.png`
+- `godot/assets/generated/textures/enemy_armor_orm.png`
+- `godot/assets/generated/textures/gear_metal_albedo.png`
+- `godot/assets/generated/textures/gear_metal_normal.png`
+- `godot/assets/generated/textures/gear_metal_orm.png`
+- `godot/assets/generated/textures/gear_polymer_albedo.png`
+- `godot/assets/generated/textures/gear_polymer_normal.png`
+- `godot/assets/generated/textures/gear_polymer_orm.png`
+- `godot/assets/generated/textures/gear_rubber_albedo.png`
+- `godot/assets/generated/textures/gear_rubber_normal.png`
+- `godot/assets/generated/textures/gear_rubber_orm.png`
 
 ### Project signals
 - `build.gradle`

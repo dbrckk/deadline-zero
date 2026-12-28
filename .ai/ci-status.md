@@ -1,18 +1,14 @@
 # CI status
 
-Summary: 0 success / 1 failure / 3 active
+Summary: 0 success / 0 failure / 7 active
 
-- Responsive UI QA: in_progress / pending (fecc801a)
-- Verify: in_progress / pending (fecc801a)
-- Responsive UI QA: completed / cancelled (45694a82)
-- Verify: completed / cancelled (45694a82)
-- Rex Android Acceptance: in_progress / pending (c6186f91)
-- Verify: completed / cancelled (058e9ed3)
-- Responsive UI QA: completed / cancelled (058e9ed3)
-- Unity Android Build: completed / failure (058e9ed3)
-
-## Latest failed run structure
-- Job: unity-android
-  - Failed step: Build Android debug APK (Unity 6 URP + probes)
+- Godot Android First Playable: in_progress / pending (dddd2e17)
+- Godot Play AAB Verify: in_progress / pending (dddd2e17)
+- Godot Play Screenshots: in_progress / pending (dddd2e17)
+- Responsive UI QA: in_progress / pending (dddd2e17)
+- Unity Android Build: in_progress / pending (dddd2e17)
+- Godot 3D Verify: in_progress / pending (dddd2e17)
+- Verify: in_progress / pending (dddd2e17)
+- Shambler Android Acceptance: completed / skipped (3a4e2f33)
 
 > Generated summary only; inspect GitHub Actions for full logs when needed.

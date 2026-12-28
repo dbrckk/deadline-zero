@@ -4,5 +4,125 @@
   "scope": "symbols defined in changed source files",
   "semantic": false,
   "note": "Dependencies are known symbol names lexically present inside the symbol's AST/source range.",
-  "symbols": {}
+  "symbols": {
+    "periodic_noise": {
+      "source": {
+        "file": "tools/textures/generate_gear_textures.py",
+        "start": 31,
+        "end": 39
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "seam_lines": {
+      "source": {
+        "file": "tools/textures/generate_gear_textures.py",
+        "start": 42,
+        "end": 46
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "rivets": {
+      "source": {
+        "file": "tools/textures/generate_gear_textures.py",
+        "start": 49,
+        "end": 54
+      },
+      "symbol_dependencies": [],
+      "dependency_count": 0
+    },
+    "make_set": {
+      "source": {
+        "file": "tools/textures/generate_gear_textures.py",
+        "start": 57,
+        "end": 162
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "periodic_noise",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_gear_textures.py",
+              "line": 31,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "rivets",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_gear_textures.py",
+              "line": 49,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        },
+        {
+          "symbol": "seam_lines",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_gear_textures.py",
+              "line": 42,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 3
+    },
+    "main": {
+      "source": {
+        "file": "tools/textures/generate_gear_textures.py",
+        "start": 165,
+        "end": 285
+      },
+      "symbol_dependencies": [
+        {
+          "symbol": "B",
+          "definitions": [
+            {
+              "file": "tools/blender/build_enemy_signatures.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            },
+            {
+              "file": "tools/blender/build_hero_kits.py",
+              "line": 26,
+              "kind": "function",
+              "language": "python"
+            },
+            {
+              "file": "tools/blender/build_weapons.py",
+              "line": 25,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "class_like"
+        },
+        {
+          "symbol": "make_set",
+          "definitions": [
+            {
+              "file": "tools/textures/generate_gear_textures.py",
+              "line": 57,
+              "kind": "function",
+              "language": "python"
+            }
+          ],
+          "relation": "same_file"
+        }
+      ],
+      "dependency_count": 2
+    }
+  }
 }

@@ -6815,9 +6815,9 @@ size = save(name, rgb, alpha)
 ## File: textures/generate_gear_textures.py
 ```python
 #!/usr/bin/env python3
-"""Deterministic procedural PBR gear texture sets for Deadline: Zero (v4 visual pass).
+"""Deterministic procedural PBR gear texture sets for Deadline: Zero (v4 visual pass, v16 1024 px).
 
-Generates 5 sets x {albedo, normal, orm} at 512 px into godot/assets/generated/textures/.
+Generates 5 sets x {albedo, normal, orm} at 1024 px into godot/assets/generated/textures/.
 Albedo maps are near-white grayscale detail so DZCharacterFinish _Tint colours stay meaningful
 (metal panel lines, polymer ribs, rubber grain, enemy corrosion, boss grooves).
 Sampling in Unity is triplanar (object space) because v3 GLBs are exported without UVs.
@@ -6825,7 +6825,7 @@ Sampling in Unity is triplanar (object space) because v3 GLBs are exported witho
 ⋮----
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "godot/assets/generated/textures"
-SIZE = 512
+SIZE = 1024
 ⋮----
 SETS = {
 ⋮----
@@ -6853,6 +6853,7 @@ dist = np.sqrt(gx * gx + gy * gy)
 def make_set(name: str, cfg: dict) -> list[Path]
 ⋮----
 rng = np.random.RandomState(int(cfg["seed"]))
+scale = SIZE / 512.0
 ⋮----
 u = xx / SIZE
 v = yy / SIZE
@@ -6869,10 +6870,10 @@ ao = np.ones((SIZE, SIZE), dtype=np.float32)
 rough = np.full((SIZE, SIZE), (cfg["rough"][0] + cfg["rough"][1]) * 0.5, dtype=np.float32)
 metal = np.full((SIZE, SIZE), cfg["metal"], dtype=np.float32)
 ⋮----
-spacing = 128 if style != "boss" else 170
-seams = seam_lines(SIZE, spacing, 3.2 if style != "boss" else 6.0)
-rivet = rivets(SIZE, spacing, 5.0 if style != "boss" else 7.0)
-brush = 0.5 + 0.5 * np.sin(yy * (0.55 if style != "boss" else 0.22) + mid * 5.0)
+spacing = int(round((128 if style != "boss" else 170) * scale))
+seams = seam_lines(SIZE, spacing, (3.2 if style != "boss" else 6.0) * scale)
+rivet = rivets(SIZE, spacing, (5.0 if style != "boss" else 7.0) * scale)
+brush = 0.5 + 0.5 * np.sin(yy / scale * (0.55 if style != "boss" else 0.22) + mid * 5.0)
 ⋮----
 grooves = 0.5 + 0.5 * np.sin(v * np.pi * 26.0)
 groove_mask = np.clip((grooves - 0.72) * 4.0, 0.0, 1.0)
@@ -6889,6 +6890,16 @@ grain = periodic_noise(rng, 180.0)
 ridges = 0.5 + 0.5 * np.sin((u + v) * np.pi * 90.0)
 ⋮----
 metal = np.zeros((SIZE, SIZE), dtype=np.float32)
+⋮----
+# v16: directional scratches + chipped paint/pitting, deterministic and scale-normalized.
+⋮----
+angle = 0.24 if style == "metal" else (-0.31 if style == "boss" else 0.42)
+⋮----
+warp = periodic_noise(rng, 24.0)
+line_coord = (u * ca + v * sa) * 90.0 + warp * 1.4
+streak = 0.5 + 0.5 * np.sin(line_coord * np.pi * 2.0)
+scratch = np.clip((streak - 0.90) * 10.0, 0.0, 1.0) * np.clip((mid - 0.38) * 2.4, 0.0, 1.0)
+chips = np.clip((high - 0.74) * 4.5, 0.0, 1.0) * np.clip((low - 0.42) * 2.5, 0.0, 1.0)
 ⋮----
 albedo = np.clip(albedo, 0.0, 1.0)
 rough = np.clip(rough, 0.06, 0.98)

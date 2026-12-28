@@ -1,11 +1,11 @@
 # Repo Brain
 
-- Index mode: incremental
+- Index mode: full
 - Files indexed: 620
-- Files reparsed this run: 0
+- Files reparsed this run: 620
 - Symbols: 3592
 - Internal import edges: 832
-- Impacted files: 0
+- Impacted files: 1
 - Selected tests: 0
 
 ## Languages
@@ -43,10 +43,10 @@
 
 ## ast-grep enrichment
 - ast-grep outline: available
-- AST index mode: incremental
-- AST files reparsed this run: 0
+- AST index mode: full
+- AST files reparsed this run: 505
 - outline files retained: 505
-- top-level items retained: 3620
+- top-level items retained: 3621
 - direct members retained: 3472
 - symbol shards: 27
 - route named symbols via ast-routing.json, then fetch one ast-symbols/<initial>.json shard
