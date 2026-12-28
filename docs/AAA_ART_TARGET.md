@@ -103,3 +103,27 @@ sessions ; la cible 8,5 vs AAA reste hors d'atteinte sur le pipeline URP mobile 
   cloisons/sacs au relais), 20/16/20/20 props, couloir central de 9 m libre.
   Score estimé pro mobile level design/DA : **7,4** ; global pro mobile ≈ **7,2**.
 - Prochaine phase : P3 3D (LODs câblés, détail armes) ou P4 textures/matériaux.
+
+### Notation complète v15 (tous aspects, 2026-12-27, `android-test-52`)
+
+| Aspect | vs AAA | vs pro mobile | Preuve / état actuel | Écart principal vers 8,5 |
+|---|---:|---:|---|---|
+| Modélisation 3D | 3,8 | 7,0 | Kits v2/v3, armure héros 6 068 tris, LOD1/LOD2 générés (non câblés), ennemis Quaternius | LODs actifs, détail armes/ennemis, sculpt/bakes |
+| Textures / matériaux | 3,5 | 6,8 | 9 maps 2048 héros, 15 sets 512, grunge + micro-normale triplanaire, aniso | Bakes uniques AO/courbure, sets 1024, émissifs |
+| Animation | 3,2 | 6,9 | 9 clips procéduraux 13 os, `Walk_Gun` asymétrique + foot roll, offset visée, recul | Mocap/IK, ragdoll, blending continu |
+| Shaders / rendu | 4,8 | 8,3 | TAA + post URP + HDR, SSAO BlueNoise, shader perso PBR triplanaire | GI, SSR, volumétriques, DOF/motion blur |
+| VFX | 3,9 | 7,5 | Pool quads additifs/alpha (fumée, poussière, taches), éclats 3D, onde écran | Rubans, particules mesh, VFX boss authored |
+| Lumière | 4,2 | 7,6 | Cookie gobo clé, ombres douces fill/rim, SSAO | 3e ombre, GI/sondes, volumétriques, lightmaps |
+| Level design / DA | 3,5 | 7,4 | 4 thèmes, 4 signatures secteur (20/16/20/20 props), landmarks, décals, 3 météo | Layouts distincts, verticalité/cover, lisibilité hazards |
+| Audio | 4,0 | 7,0 | 37 clips WAV (UI, tirs, impacts, ambiances), randomisation de base | Variantes pas/ennemis, mix bus, pitch, hooks restants |
+| Gameplay / équilibrage | 4,0 | 6,8 | 4 héros, 6 armes, 4 secteurs, boss, endless, overtime, méta | Simulation TTK/dominance, courbes documentées |
+| Contenu / progression | 5,2 | 7,6 | 4 secteurs, 4 héros, 6 armes, boss + endless + améliorations | Modes/contenu narratif, objectifs variés |
+| UI/UX / onboarding | 4,5 | 7,6 | 56 labels, 49 textes, 56 polices chargées, home/onglets/pause | Tutoriel contextuel, safe area, accessibilité |
+| Technique / stabilité (éditeur) | 4,0 | 7,5 | 26/26 probes, smoke 3 928 frames 0 exception, APK 71,8 Mo, gate art | FPS/température réels, CI Unity 401 |
+| QA appareil physique | — | **non validé** | Aucune capture/installation téléphone (pas d'adb/émulateur/KVM) | Revue 720×1280 et 1080×1920, FPS `gfxinfo`, tactile |
+
+**Bilan** : présentation (7 aspects visuels) ≈ **4,1/10 AAA** · ≈ **7,4/10 pro mobile** ;
+ensemble des 12 aspects ≈ **4,0/10 AAA** · ≈ **7,3/10 pro mobile**. Aucun aspect n'atteint
+encore 8,5 ; le plus proche est le rendu (8,3). La notation reste plafonnée par l'absence de
+validation sur téléphone réel (P11) : tous les scores sont éditeur/scripts, pas une preuve
+visuelle appareil. Le détail des preuves et gates est dans `docs/UNITY_MIGRATION.md`.
