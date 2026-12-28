@@ -16,7 +16,7 @@ dans `docs/AAA_ART_TARGET.md` (aspects présentation) et dans ce fichier (tous a
 | P5 | Lumière (v17) | 8,5 | 7,4 | à faire | 3e ombre, shafts volumétriques, sondes |
 | P6 | VFX authored (v18) | 8,5 | 7,0 | à faire | rubans projectiles, débris, décals, VFX boss |
 | P7 | Audio (v19) | 8,5 | 7,0 | à faire | ≥ 45 clips, variantes, mix, pas/ennemis |
-| P8 | Level design/DA (v20) | 8,5 | 6,5 | à faire | set-dressing authored par scène, points d'intérêt |
+| P8 | Level design/DA (v15) | 8,5 | 6,5 | partiel | v15 : set-dressing signature par secteur (20/16/20/20 props), probe `stage_identity` 4/4, couloir central 9 m libre — reste points d'intérêt/lisibilité hazards |
 | P9 | Équilibrage/télémétrie (v21) | 8,5 | 6,8 | à faire | simulation de run, courbes documentées |
 | P10 | UI/UX/onboarding (v22) | 8,5 | 7,6 | à faire | tutoriel, safe area, lisibilité |
 | P11 | QA appareil + notation finale | 8,5 | — | bloqué hôte | nécessite téléphone USB ou CI émulateur |
@@ -62,10 +62,16 @@ dans `docs/AAA_ART_TARGET.md` (aspects présentation) et dans ce fichier (tous a
   randomisation de hauteur, mix par bus, hook événements restants.
 - Gate : `audio=` dans conversion, probe `CombatAudio` + smoke.
 
-### P8 — Level design / DA (v20)
+### P8 — Level design / DA (v15 partiel)
 - Placement authored de props/landmarks par scène, points d'intérêt, variations de palette,
   lisibilité hazards.
 - Gate : probe positions/props, smoke.
+- **Fait v15** : `ArenaBuilder.BuildStageSignatureDressing` ajoute 4 signatures distinctes
+  (checkpoint `quarantine_yard` : caisses/cônes/barrières ; fonderie `cinder_foundry` :
+  racks à conduites/fûts ; réacteur `reactor_core` : piliers/boîtiers/trappes/bornes ;
+  `drowned_relay` : caisses/palettes/cloisons/sacs) sur 8 ancres fixes hors couloir central ;
+  `StageIdentityProbe` vérifie ≥ 12 props/secteur, jetons exclusifs et rayon ≥ 9 m.
+  Reste : points d'intérêt scénarisés (cover, verticalité), lisibilité des hazards.
 
 ### P9 — Équilibrage / télémétrie (v21)
 - Simulateur de run headless (bot) pour mesurer TTK, temps de survie, dominance d'arme ;

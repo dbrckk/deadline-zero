@@ -453,6 +453,23 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
     https://github.com/dbrckk/deadline-zero/releases/tag/android-test-51).
   - Reste pour P2 à 8,5 : mocap réelle (UAL2 absente du disque), IK pieds/mains, ragdoll, blending
     de locomotion continu ; revue visuelle téléphone.
+- **Passe identité d'arène v15 (2026-12-27, `android-test-52`)** — phase P8 partielle du plan
+  `docs/PLAN_85.md` :
+  - `ArenaBuilder.BuildStageSignatureDressing()` ajoute un set-dressing signature déterministe par
+    secteur sur 8 ancres fixes hors couloir central (rayon ≥ 9 m, compteur
+    `ArenaBuilder.StageSignatureCount`), à partir des factories existantes : `quarantine_yard`
+    caisses/cônes/barrières (20 props), `cinder_foundry` racks à conduites/caisses/fûts (16),
+    `reactor_core` piliers/boîtiers/trappes/bornes (20), `drowned_relay`
+    caisses/palettes/cloisons/sacs (20) ; aucun asset régénéré, aucun collider gameplay ajouté.
+  - Validation : `ART_V3_GATE_OK assets=38 heroes=4 textures=21`, `DZ_PROBES_ALL_OK count=26`
+    (`stage_identity stages=4 counts=20,16,20,20 unique=4 lane_clear=1`), smoke
+    `DZ_PLAY_SMOKE frames=3928 labels=56 labels_with_text=49 labels_with_font=56 enemies=7
+    animators=8 exceptions=0`, build test `probes=26` → pré-release `android-test-52`
+    (APK 71 779 643 o, sha256
+    `94a417665cc0de064e473f7ade69caab5abffc1902970417d6e898fde184f338`,
+    https://github.com/dbrckk/deadline-zero/releases/tag/android-test-52).
+  - Reste pour P8 à 8,5 : points d'intérêt scénarisés (cover, verticalité), lisibilité hazards ;
+    revue visuelle téléphone.
 
 ## Overtime + self-hosted status
 

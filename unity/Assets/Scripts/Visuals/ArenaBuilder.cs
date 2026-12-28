@@ -40,6 +40,7 @@ namespace DeadlineZero.Visuals
         public int DecalCount { get; private set; }
         public int LightPoolCount { get; private set; }
         public int CrackCount { get; private set; }
+        public int StageSignatureCount { get; private set; }
 
         private static Mesh _floorMesh;
         private static Mesh _unitXzQuad;
@@ -86,8 +87,139 @@ namespace DeadlineZero.Visuals
             BuildAuthoredFloorDecals();
             BuildAuthoredBarrierClusters();
             BuildAuthoredWorldDressing();
+            BuildStageSignatureDressing();
             BuildLightPoolDecals();
             BuildAmbientMotes();
+        }
+
+        // ------------------------------------------------------------------
+        // Stage signature set-dressing (v15): deterministic per-sector clusters
+        // outside the central 9 m lane, built from existing authored factories.
+        // ------------------------------------------------------------------
+        public const float SignatureLaneRadius = 9.0f;
+
+        private static readonly Vector2[] SignatureAnchors =
+        {
+            new Vector2(-18.5f, -13.5f),
+            new Vector2(18.5f, 13.5f),
+            new Vector2(-19.0f, 14.5f),
+            new Vector2(19.0f, -14.5f),
+            new Vector2(0.0f, -18.5f),
+            new Vector2(0.0f, 18.5f),
+            new Vector2(-14.5f, -17.5f),
+            new Vector2(14.5f, 17.5f)
+        };
+
+        public void BuildStageSignatureDressing()
+        {
+            switch (StageId)
+            {
+                case "cinder_foundry":
+                    BuildCinderFoundrySignature();
+                    break;
+                case "reactor_core":
+                    BuildReactorCoreSignature();
+                    break;
+                case "drowned_relay":
+                    BuildDrownedRelaySignature();
+                    break;
+                default:
+                    BuildQuarantineYardSignature();
+                    break;
+            }
+        }
+
+        private void BuildQuarantineYardSignature()
+        {
+            for (int i = 0; i < SignatureAnchors.Length; i++)
+            {
+                float yaw = ((i * 17) % 30) - 15f;
+                PlaceSignature(DzAssetLibrary.IndustrialCrate(), "crate", i, Vector2.zero, yaw, Vector3.one * (0.95f + (i % 3) * 0.05f));
+                PlaceSignature(DzAssetLibrary.TrafficCone(), "cone", i, new Vector2(1.35f, 0f), 0f, Vector3.one);
+                if (i < 4)
+                {
+                    PlaceSignature(DzAssetLibrary.Barrier(), "barrier", i, new Vector2(0f, -1.25f), 0.05f * Mathf.Rad2Deg, Vector3.one * 0.24f);
+                }
+            }
+        }
+
+        private void BuildCinderFoundrySignature()
+        {
+            for (int i = 0; i < SignatureAnchors.Length; i++)
+            {
+                if (i % 2 == 0)
+                {
+                    PlaceSignature(DzAssetLibrary.IndustrialPipeRack(), "piperack", i, Vector2.zero, 0f, Vector3.one);
+                    PlaceSignature(DzAssetLibrary.IndustrialCrate(), "crate", i, new Vector2(0f, -1.35f), 0f, Vector3.one * 0.9f);
+                }
+                else
+                {
+                    PlaceSignature(DzAssetLibrary.Barrel(), "barrel", i, new Vector2(-0.55f, 0f), 0f, Vector3.one * 0.9f);
+                    PlaceSignature(DzAssetLibrary.Barrel(), "barrel", i, new Vector2(0.55f, 0f), 0f, Vector3.one * 0.9f);
+                }
+            }
+        }
+
+        private void BuildReactorCoreSignature()
+        {
+            for (int i = 0; i < SignatureAnchors.Length; i++)
+            {
+                if (i % 2 == 0)
+                {
+                    PlaceSignature(DzAssetLibrary.IndustrialServicePillar(), "pillar", i, Vector2.zero, 0f, Vector3.one);
+                    PlaceSignature(DzAssetLibrary.IndustrialJunctionBox(), "junction", i, new Vector2(1.15f, 0f), 0f, Vector3.one);
+                }
+                else
+                {
+                    GameObject hatch = PlaceSignature(DzAssetLibrary.IndustrialFloorHatch(), "hatch", i, Vector2.zero, 45f, Vector3.one);
+                    if (hatch != null)
+                    {
+                        hatch.transform.localPosition += new Vector3(0f, 0.012f, 0f);
+                    }
+                    PlaceSignature(DzAssetLibrary.IndustrialHazardBollard(), "bollard", i, new Vector2(-1.1f, 0f), 0f, Vector3.one);
+                    PlaceSignature(DzAssetLibrary.IndustrialHazardBollard(), "bollard", i, new Vector2(1.1f, 0f), 0f, Vector3.one);
+                }
+            }
+        }
+
+        private void BuildDrownedRelaySignature()
+        {
+            for (int i = 0; i < SignatureAnchors.Length; i++)
+            {
+                if (i < 4)
+                {
+                    float yaw = ((i * 23) % 40) - 20f;
+                    PlaceSignature(DzAssetLibrary.IndustrialCrate(), "crate", i, Vector2.zero, yaw, Vector3.one * 0.95f);
+                    PlaceSignature(DzAssetLibrary.Pallet(), "pallet", i, new Vector2(1.05f, 0f), 0f, Vector3.one * 0.85f);
+                }
+                else
+                {
+                    PlaceSignature(DzAssetLibrary.IndustrialBulkhead(), "bulkhead", i, new Vector2(0f, 1.45f), 0f, Vector3.one * 0.95f);
+                    PlaceSignature(DzAssetLibrary.TrashBag(), "trash", i, new Vector2(-0.55f, 0f), 0f, Vector3.one * 0.8f);
+                    PlaceSignature(DzAssetLibrary.TrashBag(), "trash", i, new Vector2(0.55f, 0f), 0f, Vector3.one * 0.8f);
+                }
+            }
+        }
+
+        private GameObject PlaceSignature(GameObject prop, string kind, int anchorIndex, Vector2 tangentOffset, float yawDeg, Vector3 scale)
+        {
+            if (prop == null)
+            {
+                return null;
+            }
+            Vector2 anchor = SignatureAnchors[anchorIndex];
+            Vector2 radial = anchor.sqrMagnitude > 0.0001f ? anchor.normalized : Vector2.up;
+            Vector2 tangent = new Vector2(-radial.y, radial.x);
+            Vector3 position = new Vector3(
+                anchor.x + tangent.x * tangentOffset.x + radial.x * tangentOffset.y,
+                0f,
+                anchor.y + tangent.y * tangentOffset.x + radial.y * tangentOffset.y);
+            float anchorYaw = Mathf.Atan2(anchor.x, anchor.y) * Mathf.Rad2Deg;
+            string propName = "Signature_" + StageId + "_" + kind + "_" + StageSignatureCount.ToString("00");
+            Place(prop, propName, position, (anchorYaw + yawDeg) * Mathf.Deg2Rad, scale);
+            StageSignatureCount++;
+            DressingCount++;
+            return prop;
         }
 
         // ------------------------------------------------------------------

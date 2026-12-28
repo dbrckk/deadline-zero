@@ -95,3 +95,11 @@ sessions ; la cible 8,5 vs AAA reste hors d'atteinte sur le pipeline URP mobile 
 - Animation : port d'arme asymétrique + roulis de pied sur `Walk_Gun`/`Run_Gun` (clips Blender
   régénérés), palier de locomotion `Walk_Gun`, offset de visée tête/torse et recul additif au tir.
   Score estimé pro mobile animation : **6,9** (reste mocap, IK, ragdoll).
+
+### Mise à jour v15 (`android-test-52`, plan P8 partiel)
+- Level design/DA : set-dressing signature par secteur dans `ArenaBuilder` (8 ancres fixes,
+  recettes authored distinctes par secteur : caisses/cônes/barrières en quarantaine, racks à
+  conduites/fûts en fonderie, piliers/boîtiers/trappes/bornes au réacteur, caisses/palettes/
+  cloisons/sacs au relais), 20/16/20/20 props, couloir central de 9 m libre.
+  Score estimé pro mobile level design/DA : **7,4** ; global pro mobile ≈ **7,2**.
+- Prochaine phase : P3 3D (LODs câblés, détail armes) ou P4 textures/matériaux.

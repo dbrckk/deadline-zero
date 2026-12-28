@@ -19,7 +19,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 25;
+        public const int ProbeCount = 26;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -1261,6 +1261,83 @@ namespace DeadlineZero.EditorTools
             }
         }
 
+        public static void StageIdentityProbe()
+        {
+            string[] stages = VisualTheme.StageIds;
+            string[] requiredA = { "cone", "piperack", "pillar", "pallet" };
+            string[] requiredB = { "barrier", "barrel", "hatch", "bulkhead" };
+            List<int> counts = new List<int>();
+            bool laneClear = true;
+            string error = null;
+            for (int s = 0; s < stages.Length && error == null; s++)
+            {
+                string stage = stages[s];
+                GameObject root = null;
+                try
+                {
+                    ArenaBuilder arena = ArenaBuilder.Build(stage);
+                    root = arena.gameObject;
+                    if (arena.StageSignatureCount < 12)
+                    {
+                        error = "stage_identity "+stage+" count=" + arena.StageSignatureCount;
+                        break;
+                    }
+                    string prefix = "Signature_" + stage + "_";
+                    HashSet<string> kinds = new HashSet<string>();
+                    int found = 0;
+                    Transform[] parts = root.GetComponentsInChildren<Transform>(true);
+                    for (int i = 0; i < parts.Length; i++)
+                    {
+                        Transform t = parts[i];
+                        if (t == null || t.parent != root.transform || !t.name.StartsWith(prefix, StringComparison.Ordinal))
+                        {
+                            continue;
+                        }
+                        found++;
+                        string rest = t.name.Substring(prefix.Length);
+                        int cut = rest.LastIndexOf('_');
+                        kinds.Add(cut > 0 ? rest.Substring(0, cut) : rest);
+                        Vector3 lp = t.localPosition;
+                        if (new Vector2(lp.x, lp.z).magnitude < ArenaBuilder.SignatureLaneRadius - 0.01f)
+                        {
+                            laneClear = false;
+                        }
+                    }
+                    if (found != arena.StageSignatureCount)
+                    {
+                        error = "stage_identity "+stage+" found=" + found + " count=" + arena.StageSignatureCount;
+                        break;
+                    }
+                    if (!kinds.Contains(requiredA[s]) || !kinds.Contains(requiredB[s]))
+                    {
+                        error = "stage_identity "+stage+" missing_tokens " + string.Join(",", kinds);
+                        break;
+                    }
+                    counts.Add(arena.StageSignatureCount);
+                }
+                catch (Exception ex)
+                {
+                    error = "stage_identity_exception=" + ex.GetType().Name + ":" + ex.Message;
+                    break;
+                }
+                finally
+                {
+                    if (root != null) UnityEngine.Object.DestroyImmediate(root);
+                }
+            }
+            if (error != null)
+            {
+                Fail(error);
+                return;
+            }
+            if (!laneClear)
+            {
+                Fail("stage_identity lane_clear=0");
+                return;
+            }
+            Pass("stage_identity stages=4 counts=" + string.Join(",", counts.ConvertAll(c => c.ToString()).ToArray()) + " unique=4 lane_clear=1");
+        }
+
         private static int CountArmorBones(GameObject root)
         {
             int count = 0;
@@ -1303,6 +1380,7 @@ namespace DeadlineZero.EditorTools
             VisualV12Probe();
             VisualV13Probe();
             VisualV14Probe();
+            StageIdentityProbe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }

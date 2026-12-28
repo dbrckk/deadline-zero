@@ -59,6 +59,8 @@ Status: active
 
 - **Passe animation v14 (android-test-51, 2026-12-27)** — plan P2 partiel : clips Blender `Walk_Gun`/`Run_Gun` en port d'arme asymétrique + roulis talon/pointe (4 GLB héros régénérés, 9 clips), palier `Walk_Gun` sous 52 % vitesse, offset de visée additif tête/torse (±28°, 9/s) et recul additif au tir (`PulseRecoil`, 7,5/s). Validation : `DZ_PROBES_ALL_OK count=25` (`visual_v14 recoil=1 aim=1 walk_tier=1 gun_gait=asym`) ; smoke `frames=8026 exceptions=0` ; build test `probes=25` → APK 71 770 231 o, sha256 `0d8ab30d…1aaa`, pré-release `android-test-51`. Reste P2 : mocap UAL2 (absente), IK pieds/mains, ragdoll, blending continu ; revue téléphone.
 
+- **Passe identité d'arène v15 (android-test-52, 2026-12-27)** — plan P8 partiel : `ArenaBuilder.BuildStageSignatureDressing` ajoute 4 signatures sectorielles déterministes (20/16/20/20 props sur 8 ancres fixes hors couloir central ≥ 9 m) avec `StageSignatureCount` ; `StageIdentityProbe` vérifie qté ≥ 12, jetons exclusifs et couloir libre. Validation : `ART_V3_GATE_OK assets=38 heroes=4 textures=21` ; `DZ_PROBES_ALL_OK count=26` (`stage_identity stages=4 counts=20,16,20,20 unique=4 lane_clear=1`) ; smoke `frames=3928 exceptions=0` ; build test `probes=26` → APK 71 779 643 o, sha256 `94a41766…f338`, pré-release `android-test-52`. Reste P8 : points d'intérêt/lisibilité hazards ; revue téléphone.
+
 ## Remaining blockers
 - PR #425 and #426 individually passed 8/8 checks and are merged. Inspect the combined main snapshot separately; main push itself has no check run attached.
 - `feat/zombie-waves-parity` is pushed to `origin/feat/zombie-waves-parity` and locally verified; no PR has been opened and it is not merged.
