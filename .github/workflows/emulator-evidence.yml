@@ -54,53 +54,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-snapshot -no-window -no-boot-anim -gpu swiftshader_indirect
-          script: |
-            set -euo pipefail
-            OUT="$GITHUB_WORKSPACE/emulator-out"
-            mkdir -p "$OUT"
-            adb wait-for-device
-            adb shell input keyevent KEYCODE_WAKEUP || true
-            adb shell wm dismiss-keyguard || true
-
-            {
-              echo "timestamp_utc=$(date -u +%FT%TZ)"
-              echo "runner=$RUNNER_NAME"
-              echo "model=$(adb shell getprop ro.product.model | tr -d '\r')"
-              echo "api=$(adb shell getprop ro.build.version.sdk | tr -d '\r')"
-              echo "abi=$(adb shell getprop ro.product.cpu.abi | tr -d '\r')"
-              echo "qemu=$(adb shell getprop ro.kernel.qemu | tr -d '\r')"
-              echo "fingerprint=$(adb shell getprop ro.build.fingerprint | tr -d '\r')"
-              echo "wm_size=$(adb shell wm size | tr -d '\r')"
-              echo "apk_sha256=$(sha256sum apk/app.apk | awk '{print $1}')"
-              echo "physical_device=false"
-            } > "$OUT/device-info.txt"
-
-            adb install -r -t apk/app.apk | tee "$OUT/install.txt"
-            adb shell pm path com.deadlinezero.game | tee "$OUT/package-path.txt"
-            adb logcat -c || true
-            adb shell am force-stop com.deadlinezero.game || true
-            adb shell am start -W -n com.deadlinezero.game/com.unity3d.player.UnityPlayerGameActivity | tee "$OUT/launch.txt"
-
-            for _ in $(seq 1 60); do
-              if adb shell dumpsys window 2>/dev/null | grep -q 'mCurrentFocus=.*com.deadlinezero.game'; then
-                break
-              fi
-              sleep 5
-            done
-            sleep 30
-
-            adb exec-out screencap -p > "$OUT/home.png"
-            adb logcat -d -v threadtime > "$OUT/logcat-home.txt"
-            adb shell dumpsys window > "$OUT/window.txt" || true
-            adb shell uiautomator dump /sdcard/ui-home.xml > "$OUT/ui-dump.txt" 2>&1 || true
-            adb pull /sdcard/ui-home.xml "$OUT/ui-home.xml" >/dev/null 2>&1 || true
-            adb shell dumpsys package com.deadlinezero.game > "$OUT/package.txt" || true
-
-            if grep -E 'FATAL EXCEPTION|AndroidRuntime|UnityException|NullReferenceException|DllNotFoundException' "$OUT/logcat-home.txt"; then
-              echo "EMULATOR_SMOKE_FAIL"
-              exit 1
-            fi
-            echo "EMULATOR_SMOKE_OK"
+          script: bash scripts/ci/emulator-smoke.sh
 
       - name: Upload emulator evidence
         if: always()
