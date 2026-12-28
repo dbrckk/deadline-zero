@@ -20,7 +20,7 @@ The libGDX modules (`core/`, `android/`, `desktop/`) are historical/legacy.
   Unity ID in the `UNITY_EMAIL` / `UNITY_PASSWORD` repository secrets; see
   `docs/UNITY_MIGRATION.md`).
 - Local build: `tools/unity/build_local.sh` (see `docs/UNITY_MIGRATION.md`).
-- Editor probes: `DeadlineZero.EditorTools.DzMigrationProbes.RunAll` (`DZ_PROBES_ALL_OK count=26`).
+- Editor probes: `DeadlineZero.EditorTools.DzMigrationProbes.RunAll` (`DZ_PROBES_ALL_OK count=27`).
 
 ## Status
 

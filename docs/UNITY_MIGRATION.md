@@ -470,6 +470,23 @@ plan) and the table below for the mapping of Godot scripts to Unity C# scripts.
     https://github.com/dbrckk/deadline-zero/releases/tag/android-test-52).
   - Reste pour P8 à 8,5 : points d'intérêt scénarisés (cover, verticalité), lisibilité hazards ;
     revue visuelle téléphone.
+- **Passe matières PBR v16 (2026-12-27, `android-test-53`)** — phase P4 partielle du plan
+  `docs/PLAN_85.md` :
+  - `tools/textures/generate_gear_textures.py` : 5 sets passés de 512 à 1024 px (15 maps
+    albedo/normal/ORM), échelle panneaux/rivets normalisée, ajout de rayures directionnelles
+    et d'éclats de peinture/pitting déterministes sur `metal`, `boss`, `enemy`.
+  - `DZCharacterFinish.shader` : `_MicroStrength` 0,28 → 0,32 ; `DzAssetLibrary.CharacterFinishMaterial`
+    applique 0,32 explicitement.
+  - Validation : `GEAR_TEXTURES_OK sets=5 files=15`, `UNITY_ASSET_CONVERSION_OK fbx=84
+    textures=58 audio=0`, `ART_V3_GATE_OK assets=38 heroes=4 textures=21`,
+    `DZ_PROBES_ALL_OK count=27` (`materials_v16 resolution=1024 sets=5 maps=15 micro=0.32`),
+    smoke `DZ_PLAY_SMOKE frames=3429 labels=56 labels_with_text=49 labels_with_font=56 enemies=7
+    animators=8 exceptions=0`, build test `probes=27` → pré-release `android-test-53`
+    (APK 78 019 239 o, sha256
+    `a88389127919d325d67dea59cefc906db3463885465e4c3d4fdfb04684066587`,
+    https://github.com/dbrckk/deadline-zero/releases/tag/android-test-53).
+  - Reste pour P4 à 8,5 : bakes uniques AO/courbure, émissifs dédiés, variations de palette
+    par héros/ennemi ; revue visuelle téléphone.
 
 ## Overtime + self-hosted status
 

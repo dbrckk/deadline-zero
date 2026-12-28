@@ -14,7 +14,7 @@ Shader "DeadlineZero/DZCharacterFinish"
         _RimTint("Rim Tint", Range(0.0, 1.0)) = 0.35
         _DetailScale("Detail Scale", Float) = 4.0
         _DetailStrength("Detail Strength", Float) = 0.18
-        _MicroStrength("Triplanar Micro Strength", Range(0.0, 1.0)) = 0.28
+        _MicroStrength("Triplanar Micro Strength", Range(0.0, 1.0)) = 0.32
         _SssColor("SSS Color", Color) = (0.55, 0.20, 0.12, 1)
         _SssStrength("SSS Strength", Range(0.0, 1.0)) = 0.0
         _Wetness("Wetness", Range(0.0, 1.0)) = 0.0

@@ -19,7 +19,7 @@ namespace DeadlineZero.EditorTools
     /// </summary>
     public static class DzMigrationProbes
     {
-        public const int ProbeCount = 26;
+        public const int ProbeCount = 27;
 
         static void Pass(string message) { Debug.Log("DZ_PROBE_OK " + message); }
         static void Fail(string message) { Debug.LogError("DZ_PROBE_FAIL " + message); EditorApplication.Exit(1); }
@@ -1338,6 +1338,47 @@ namespace DeadlineZero.EditorTools
             Pass("stage_identity stages=4 counts=" + string.Join(",", counts.ConvertAll(c => c.ToString()).ToArray()) + " unique=4 lane_clear=1");
         }
 
+        public static void MaterialsV16Probe()
+        {
+            string[] sets = { "gear_metal", "gear_polymer", "gear_rubber", "enemy_armor", "boss_metal" };
+            string[] suffixes = { "albedo", "normal", "orm" };
+            int checkedCount = 0;
+            for (int s = 0; s < sets.Length; s++)
+            {
+                for (int f = 0; f < suffixes.Length; f++)
+                {
+                    string path = DzAssetLibrary.GeneratedTextureRoot + sets[s] + "_" + suffixes[f] + ".png";
+                    Texture2D texture = DzAssetLibrary.LoadTexture(path);
+                    if (texture == null)
+                    {
+                        Fail("materials_v16 missing=" + sets[s] + "_" + suffixes[f]);
+                        return;
+                    }
+                    if (texture.width != 1024 || texture.height != 1024)
+                    {
+                        Fail("materials_v16 size=" + sets[s] + "_" + suffixes[f] + "=" + texture.width + "x" + texture.height);
+                        return;
+                    }
+                    checkedCount++;
+                }
+            }
+            Shader shader = DzAssetLibrary.GetShader(DzAssetLibrary.CharacterFinishShaderName);
+            if (shader == null)
+            {
+                Fail("materials_v16 shader=null");
+                return;
+            }
+            Material mat = new Material(shader);
+            float micro = mat.GetFloat("_MicroStrength");
+            UnityEngine.Object.DestroyImmediate(mat);
+            if (micro < 0.30f)
+            {
+                Fail("materials_v16 micro=" + micro.ToString("0.00", CultureInfo.InvariantCulture));
+                return;
+            }
+            Pass("materials_v16 resolution=1024 sets=5 maps=" + checkedCount + " micro=" + micro.ToString("0.00", CultureInfo.InvariantCulture));
+        }
+
         private static int CountArmorBones(GameObject root)
         {
             int count = 0;
@@ -1381,6 +1422,7 @@ namespace DeadlineZero.EditorTools
             VisualV13Probe();
             VisualV14Probe();
             StageIdentityProbe();
+            MaterialsV16Probe();
             Debug.Log("DZ_PROBES_ALL_OK count=" + ProbeCount);
         }
     }

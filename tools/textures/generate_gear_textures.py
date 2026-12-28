@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Deterministic procedural PBR gear texture sets for Deadline: Zero (v4 visual pass).
+"""Deterministic procedural PBR gear texture sets for Deadline: Zero (v4 visual pass, v16 1024 px).
 
-Generates 5 sets x {albedo, normal, orm} at 512 px into godot/assets/generated/textures/.
+Generates 5 sets x {albedo, normal, orm} at 1024 px into godot/assets/generated/textures/.
 Albedo maps are near-white grayscale detail so DZCharacterFinish _Tint colours stay meaningful
 (metal panel lines, polymer ribs, rubber grain, enemy corrosion, boss grooves).
 Sampling in Unity is triplanar (object space) because v3 GLBs are exported without UVs.
 """
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 
@@ -16,7 +17,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "godot/assets/generated/textures"
-SIZE = 512
+SIZE = 1024
 
 SETS = {
     "gear_metal": dict(seed=11, base=(0.86, 0.88, 0.92), rough=(0.34, 0.52), metal=0.88, style="metal"),
@@ -55,6 +56,7 @@ def rivets(size: int, spacing: int, radius: float) -> np.ndarray:
 
 def make_set(name: str, cfg: dict) -> list[Path]:
     rng = np.random.RandomState(int(cfg["seed"]))
+    scale = SIZE / 512.0
     yy, xx = np.mgrid[0:SIZE, 0:SIZE].astype(np.float32)
     u = xx / SIZE
     v = yy / SIZE
@@ -72,10 +74,10 @@ def make_set(name: str, cfg: dict) -> list[Path]:
     metal = np.full((SIZE, SIZE), cfg["metal"], dtype=np.float32)
 
     if style in ("metal", "boss", "enemy"):
-        spacing = 128 if style != "boss" else 170
-        seams = seam_lines(SIZE, spacing, 3.2 if style != "boss" else 6.0)
-        rivet = rivets(SIZE, spacing, 5.0 if style != "boss" else 7.0)
-        brush = 0.5 + 0.5 * np.sin(yy * (0.55 if style != "boss" else 0.22) + mid * 5.0)
+        spacing = int(round((128 if style != "boss" else 170) * scale))
+        seams = seam_lines(SIZE, spacing, (3.2 if style != "boss" else 6.0) * scale)
+        rivet = rivets(SIZE, spacing, (5.0 if style != "boss" else 7.0) * scale)
+        brush = 0.5 + 0.5 * np.sin(yy / scale * (0.55 if style != "boss" else 0.22) + mid * 5.0)
         albedo *= 0.80 + 0.16 * low + 0.08 * high - 0.20 * seams + 0.14 * rivet
         height += 0.35 * rivet - 0.55 * seams + 0.10 * brush + 0.12 * mid
         ao *= 1.0 - 0.45 * seams
@@ -117,6 +119,21 @@ def make_set(name: str, cfg: dict) -> list[Path]:
         ao *= 0.88 + 0.12 * grain
         rough += (grain - 0.5) * 0.10
         metal = np.zeros((SIZE, SIZE), dtype=np.float32)
+
+    # v16: directional scratches + chipped paint/pitting, deterministic and scale-normalized.
+    if style in ("metal", "boss", "enemy"):
+        angle = 0.24 if style == "metal" else (-0.31 if style == "boss" else 0.42)
+        ca, sa = math.cos(angle), math.sin(angle)
+        warp = periodic_noise(rng, 24.0)
+        line_coord = (u * ca + v * sa) * 90.0 + warp * 1.4
+        streak = 0.5 + 0.5 * np.sin(line_coord * np.pi * 2.0)
+        scratch = np.clip((streak - 0.90) * 10.0, 0.0, 1.0) * np.clip((mid - 0.38) * 2.4, 0.0, 1.0)
+        chips = np.clip((high - 0.74) * 4.5, 0.0, 1.0) * np.clip((low - 0.42) * 2.5, 0.0, 1.0)
+        albedo *= 1.0 - 0.16 * scratch - 0.20 * chips
+        height -= 0.30 * scratch + 0.22 * chips
+        rough += 0.12 * scratch + 0.16 * chips
+        metal *= 1.0 - 0.28 * chips
+        ao *= 1.0 - 0.10 * chips
 
     albedo = np.clip(albedo, 0.0, 1.0)
     rough = np.clip(rough, 0.06, 0.98)

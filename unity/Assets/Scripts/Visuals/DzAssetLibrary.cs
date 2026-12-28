@@ -1273,6 +1273,7 @@ namespace DeadlineZero.Visuals
                 mat.SetFloat("_RimTint", 0.35f);
                 mat.SetFloat("_DetailScale", 4.0f);
                 mat.SetFloat("_DetailStrength", 0.18f);
+                mat.SetFloat("_MicroStrength", 0.32f);
                 mat.SetColor("_SssColor", new Color(0.55f, 0.20f, 0.12f, 1f));
                 mat.SetFloat("_SssStrength", sss);
                 mat.SetFloat("_Wetness", wetness);

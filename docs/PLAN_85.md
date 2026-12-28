@@ -12,7 +12,7 @@ dans `docs/AAA_ART_TARGET.md` (aspects présentation) et dans ce fichier (tous a
 | P1 | Shaders/rendu + VFX (v13) | 8,5 | 8,0 / 7,0 | fait | TAA + post URP, rim shadow, éclats 3D — release `android-test-50` (APK 71 767 475 o, sha256 `e0dafb6a…9fbb`, probes 24/24, smoke 9490 frames 0 exception) |
 | P2 | Animation (v14) | 8,5 | 6,2 | partiel | v14 : port d'arme asymétrique + foot roll, palier Walk_Gun, aim offset, recul additif — reste mocap/IK/ragdoll |
 | P3 | 3D (v15) | 8,5 | 7,0 | à faire | LODs armes/ennemis, détail armes, set-dressing |
-| P4 | Textures/matériaux (v16) | 8,5 | 6,8 | à faire | bakes/cavity, sets 1024, émissifs |
+| P4 | Textures/matériaux (v16) | 8,5 | 6,8 | partiel | v16 : sets gear 1024 px (15 maps) + rayures/éclats déterministes + `_MicroStrength` 0,32 — reste bakes uniques, émissifs dédiés, variations par héros |
 | P5 | Lumière (v17) | 8,5 | 7,4 | à faire | 3e ombre, shafts volumétriques, sondes |
 | P6 | VFX authored (v18) | 8,5 | 7,0 | à faire | rubans projectiles, débris, décals, VFX boss |
 | P7 | Audio (v19) | 8,5 | 7,0 | à faire | ≥ 45 clips, variantes, mix, pas/ennemis |
@@ -43,10 +43,16 @@ dans `docs/AAA_ART_TARGET.md` (aspects présentation) et dans ce fichier (tous a
 - Set-dressing authored par arène (crates, conduites, bornes) ; budget tri maîtrisé.
 - Gate : `ART_V3_GATE_OK` mis à jour, audit tris, probe LOD.
 
-### P4 — Textures / matériaux (v16)
+### P4 — Textures / matériaux (v16 partiel)
 - Bakes cycles AO/courbure ou masques procéduraux par kit, sets 1024 pour héros/armes, émissifs
   dédiés, variations de palette par héros/ennemi.
 - Gate : `ART_V3_GATE_OK textures=…`, conversion, probe textures.
+- **Fait v16** : `tools/textures/generate_gear_textures.py` génère les 5 sets
+  (`gear_metal`, `gear_polymer`, `gear_rubber`, `enemy_armor`, `boss_metal`) en 1024 px
+  (15 maps albedo/normal/ORM), avec rayures directionnelles + éclats de peinture déterministes
+  sur metal/boss/enemy et échelle panneaux/rivets normalisée ; `DZCharacterFinish._MicroStrength`
+  passe à 0,32 ; `MaterialsV16Probe` vérifie 15 maps 1024 et la force micro.
+  Reste : bakes uniques par pièce, émissifs dédiés, variations de palette héros/ennemi.
 
 ### P5 — Lumière (v17)
 - 3e source à ombre, shafts volumétriques (quads additifs ou post), sondes de réflexion/lumière

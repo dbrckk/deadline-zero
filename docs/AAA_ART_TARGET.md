@@ -104,6 +104,13 @@ sessions ; la cible 8,5 vs AAA reste hors d'atteinte sur le pipeline URP mobile 
   Score estimé pro mobile level design/DA : **7,4** ; présentation globale ≈ **7,4** (7 aspects).
 - Prochaine phase : P3 3D (LODs câblés, détail armes) ou P4 textures/matériaux.
 
+### Mise à jour v16 (`android-test-53`, plan P4 partiel)
+- Textures/matériaux : sets gear 512 → **1024 px** (5 sets × albedo/normal/ORM = 15 maps),
+  échelle panneaux/rivets conservée, rayures directionnelles + éclats de peinture/pitting
+  déterministes sur `gear_metal`, `boss_metal`, `enemy_armor` ; `_MicroStrength` 0,28 → 0,32.
+  Score estimé pro mobile textures/matériaux : **7,6** ; présentation globale ≈ **7,5** (7 aspects).
+- Prochaine phase : P3 3D (LODs câblés, détail armes) ou P9 équilibrage.
+
 ### Notation complète v15 (tous aspects, 2026-12-27, `android-test-52`)
 
 | Aspect | vs AAA | vs pro mobile | Preuve / état actuel | Écart principal vers 8,5 |
