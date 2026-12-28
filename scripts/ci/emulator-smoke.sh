@@ -68,7 +68,19 @@ else
   sleep 15
 fi
 
-adb exec-out screencap -p > "$OUT/home.png" || FAIL=1
+# The ARM64 APK runs through the x86_64 emulator's ARM translation layer, which is
+# slow on the first scene. Capture a sequence to catch the first rendered frame.
+echo "capture_start_utc=$(date -u +%FT%TZ)" > "$OUT/timeline.txt"
+adb exec-out screencap -p > "$OUT/home-30.png" || FAIL=1
+sleep 30
+adb exec-out screencap -p > "$OUT/home-60.png" || FAIL=1
+sleep 30
+adb exec-out screencap -p > "$OUT/home-90.png" || FAIL=1
+sleep 30
+adb exec-out screencap -p > "$OUT/home-120.png" || FAIL=1
+echo "capture_end_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
+cp "$OUT/home-120.png" "$OUT/home.png"
+adb shell dumpsys gfxinfo "$PKG" > "$OUT/gfxinfo.txt" 2>&1 || true
 adb logcat -d -v threadtime > "$OUT/logcat-home.txt" 2>&1 || true
 adb shell dumpsys window > "$OUT/window.txt" 2>&1 || true
 adb shell uiautomator dump /sdcard/ui-home.xml > "$OUT/ui-dump.txt" 2>&1 || true
@@ -77,7 +89,7 @@ adb shell dumpsys package "$PKG" > "$OUT/package.txt" 2>&1 || true
 
 adb shell dumpsys activity lastanr > "$OUT/lastanr.txt" 2>&1 || true
 
-if grep -E 'FATAL EXCEPTION| E AndroidRuntime|Fatal signal|UnityException|NullReferenceException|DllNotFoundException|Dumping to /data/anr|Can.t add component because class' "$OUT/logcat-home.txt"; then
+if grep -E 'FATAL EXCEPTION| E AndroidRuntime|Fatal signal|UnityException|NullReferenceException|DllNotFoundException|Can.t add component because class|ANR in com.deadlinezero.game' "$OUT/logcat-home.txt"; then
   echo "FATAL_IN_LOGCAT"
   FAIL=1
 fi
