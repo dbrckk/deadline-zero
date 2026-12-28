@@ -87,18 +87,18 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-28T00:37:12Z
+Generated: 2026-12-28T00:40:11Z
 
 ### Git
 - Branch: `main`
-- Head: `058e9ed3e085`
-- Commit date: 2026-12-28T01:36:44+01:00
-- Commit: feat(level): visual pass v15 — per-sector arena signature set-dressing
+- Head: `fecc801a6ef9`
+- Commit date: 2026-12-28T01:39:47+01:00
+- Commit: docs(art): align v15 global presentation estimate at 7.4
 - Tracked files: 1792
 
 ### Recently changed files
-- `README.md`
 - `docs/AAA_ART_TARGET.md`
+- `README.md`
 - `docs/ANDROID_QA_UNITY.md`
 - `docs/PLAN_85.md`
 - `docs/UNITY_MIGRATION.md`

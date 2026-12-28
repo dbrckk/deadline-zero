@@ -1,21 +1,13 @@
 # Change impact
 
-Base: 159eaa8c0a22b2c9f9ff73086349ea838980e5ca
-Head: 058e9ed3e0850c7a844a2d02b053a6d8216fb37d
+Base: 45694a82873b57134f6ba5af9eac6290475a7680
+Head: fecc801a6ef9fa65476cdceb1dcc3a613ea73617
 
 ## Changed files
-- M README.md
 - M docs/AAA_ART_TARGET.md
-- M docs/ANDROID_QA_UNITY.md
-- M docs/PLAN_85.md
-- M docs/UNITY_MIGRATION.md
-- M unity/Assets/Editor/DzMigrationProbes.cs
-- M unity/Assets/Scripts/Visuals/ArenaBuilder.cs
 
 ## Affected areas
-- (root)
 - docs
-- unity
 
 ## Related test candidates
 - No direct filename-based test match detected.
