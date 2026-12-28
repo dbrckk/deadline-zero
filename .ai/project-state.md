@@ -87,13 +87,13 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-27T04:29:01Z
+Generated: 2026-12-28T00:37:12Z
 
 ### Git
 - Branch: `main`
-- Head: `c5d03bfe2527`
-- Commit date: 2026-12-27T05:28:26+01:00
-- Commit: feat(anim): visual pass v14 — asymmetric weapon gait, Walk_Gun tier, aim offset and firing recoil
+- Head: `058e9ed3e085`
+- Commit date: 2026-12-28T01:36:44+01:00
+- Commit: feat(level): visual pass v15 — per-sector arena signature set-dressing
 - Tracked files: 1792
 
 ### Recently changed files
@@ -102,21 +102,21 @@ Generated: 2026-12-27T04:29:01Z
 - `docs/ANDROID_QA_UNITY.md`
 - `docs/PLAN_85.md`
 - `docs/UNITY_MIGRATION.md`
+- `unity/Assets/Editor/DzMigrationProbes.cs`
+- `unity/Assets/Scripts/Visuals/ArenaBuilder.cs`
+- `play/store/phone-screenshots/01-first-playable.png`
+- `play/store/phone-screenshots/02-midrun-pressure.png`
+- `play/store/phone-screenshots/03-boss-encounter.png`
+- `play/store/phone-screenshots/04-upgrade-choice.png`
+- `play/store/phone-screenshots/05-run-end.png`
 - `godot/assets/generated/actors/dz_anvil_v2.glb`
 - `godot/assets/generated/actors/dz_rook_v2.glb`
 - `godot/assets/generated/actors/dz_vesper_v2.glb`
 - `godot/assets/generated/actors/dz_wraith_v2.glb`
 - `tools/blender/animate_v2_character.py`
-- `unity/Assets/Editor/DzMigrationProbes.cs`
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_anvil_v2.fbx`
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_rook_v2.fbx`
 - `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_anvil.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_rook.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_vesper.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_wraith.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil_lod1.fbx`
-- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil_lod2.fbx`
 
 ### Project signals
 - `build.gradle`
