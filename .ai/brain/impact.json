@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_by": "dbrckk/repo-brain",
   "base": "HEAD~1",
-  "head": "dddd2e17f5ca9f9f720f3680e14690ea9a624fb1",
+  "head": "c22af1f122d1dff4d393bee83a539f9cda1b35ad",
   "index_mode": "full",
   "changed_files": [
     {
@@ -26,67 +26,31 @@
       "status": "M"
     },
     {
-      "path": "godot/assets/generated/textures/boss_metal_albedo.png",
+      "path": "godot/assets/generated/weapons/dz_weapon_arc.glb",
       "status": "M"
     },
     {
-      "path": "godot/assets/generated/textures/boss_metal_normal.png",
+      "path": "godot/assets/generated/weapons/dz_weapon_cryo.glb",
       "status": "M"
     },
     {
-      "path": "godot/assets/generated/textures/boss_metal_orm.png",
+      "path": "godot/assets/generated/weapons/dz_weapon_inferno.glb",
       "status": "M"
     },
     {
-      "path": "godot/assets/generated/textures/enemy_armor_albedo.png",
+      "path": "godot/assets/generated/weapons/dz_weapon_rail.glb",
       "status": "M"
     },
     {
-      "path": "godot/assets/generated/textures/enemy_armor_normal.png",
+      "path": "godot/assets/generated/weapons/dz_weapon_scatter.glb",
       "status": "M"
     },
     {
-      "path": "godot/assets/generated/textures/enemy_armor_orm.png",
+      "path": "godot/assets/generated/weapons/dz_weapon_vanguard.glb",
       "status": "M"
     },
     {
-      "path": "godot/assets/generated/textures/gear_metal_albedo.png",
-      "status": "M"
-    },
-    {
-      "path": "godot/assets/generated/textures/gear_metal_normal.png",
-      "status": "M"
-    },
-    {
-      "path": "godot/assets/generated/textures/gear_metal_orm.png",
-      "status": "M"
-    },
-    {
-      "path": "godot/assets/generated/textures/gear_polymer_albedo.png",
-      "status": "M"
-    },
-    {
-      "path": "godot/assets/generated/textures/gear_polymer_normal.png",
-      "status": "M"
-    },
-    {
-      "path": "godot/assets/generated/textures/gear_polymer_orm.png",
-      "status": "M"
-    },
-    {
-      "path": "godot/assets/generated/textures/gear_rubber_albedo.png",
-      "status": "M"
-    },
-    {
-      "path": "godot/assets/generated/textures/gear_rubber_normal.png",
-      "status": "M"
-    },
-    {
-      "path": "godot/assets/generated/textures/gear_rubber_orm.png",
-      "status": "M"
-    },
-    {
-      "path": "tools/textures/generate_gear_textures.py",
+      "path": "tools/blender/build_weapons.py",
       "status": "M"
     },
     {
@@ -430,110 +394,128 @@
       "status": "M"
     },
     {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/boss_metal_albedo.png",
-      "status": "M"
-    },
-    {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/boss_metal_normal.png",
-      "status": "M"
-    },
-    {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/boss_metal_orm.png",
-      "status": "M"
-    },
-    {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/enemy_armor_albedo.png",
-      "status": "M"
-    },
-    {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/enemy_armor_normal.png",
-      "status": "M"
-    },
-    {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/enemy_armor_orm.png",
-      "status": "M"
-    },
-    {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_metal_albedo.png",
-      "status": "M"
-    },
-    {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_metal_normal.png",
-      "status": "M"
-    },
-    {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_metal_orm.png",
-      "status": "M"
-    },
-    {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_polymer_albedo.png",
-      "status": "M"
-    },
-    {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_polymer_normal.png",
-      "status": "M"
-    },
-    {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_polymer_orm.png",
-      "status": "M"
-    },
-    {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_rubber_albedo.png",
-      "status": "M"
-    },
-    {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_rubber_normal.png",
-      "status": "M"
-    },
-    {
-      "path": "unity/Assets/Resources/Art/Textures/generated/textures/gear_rubber_orm.png",
-      "status": "M"
-    },
-    {
       "path": "unity/Assets/Scripts/Visuals/DzAssetLibrary.cs",
       "status": "M"
     },
     {
-      "path": "unity/Assets/Shaders/DZCharacterFinish.shader",
-      "status": "M"
+      "path": "unity/Assets/Scripts/Visuals/DzGearLod.cs",
+      "status": "A"
     }
   ],
   "changed_source_files": [
-    "tools/textures/generate_gear_textures.py"
+    "tools/blender/build_weapons.py"
   ],
   "impacted_files": [
-    "tools/textures/generate_gear_textures.py"
+    "tools/blender/build_weapons.py"
   ],
   "impacted_symbols": [
     {
-      "name": "periodic_noise",
+      "name": "B",
       "kind": "function",
-      "file": "tools/textures/generate_gear_textures.py",
-      "line": 31
+      "file": "tools/blender/build_weapons.py",
+      "line": 25
     },
     {
-      "name": "seam_lines",
+      "name": "gbox",
       "kind": "function",
-      "file": "tools/textures/generate_gear_textures.py",
-      "line": 42
+      "file": "tools/blender/build_weapons.py",
+      "line": 30
     },
     {
-      "name": "rivets",
+      "name": "gcyl",
       "kind": "function",
-      "file": "tools/textures/generate_gear_textures.py",
-      "line": 49
+      "file": "tools/blender/build_weapons.py",
+      "line": 36
     },
     {
-      "name": "make_set",
+      "name": "gbolt",
       "kind": "function",
-      "file": "tools/textures/generate_gear_textures.py",
-      "line": 57
+      "file": "tools/blender/build_weapons.py",
+      "line": 43
     },
     {
-      "name": "main",
+      "name": "gpipe",
       "kind": "function",
-      "file": "tools/textures/generate_gear_textures.py",
-      "line": 165
+      "file": "tools/blender/build_weapons.py",
+      "line": 47
+    },
+    {
+      "name": "gplate",
+      "kind": "function",
+      "file": "tools/blender/build_weapons.py",
+      "line": 51
+    },
+    {
+      "name": "gside",
+      "kind": "function",
+      "file": "tools/blender/build_weapons.py",
+      "line": 78
+    },
+    {
+      "name": "weapon_materials",
+      "kind": "function",
+      "file": "tools/blender/build_weapons.py",
+      "line": 106
+    },
+    {
+      "name": "strip_uvs",
+      "kind": "function",
+      "file": "tools/blender/build_weapons.py",
+      "line": 115
+    },
+    {
+      "name": "export_weapon",
+      "kind": "function",
+      "file": "tools/blender/build_weapons.py",
+      "line": 123
+    },
+    {
+      "name": "add_grip",
+      "kind": "function",
+      "file": "tools/blender/build_weapons.py",
+      "line": 140
+    },
+    {
+      "name": "add_weapon_details",
+      "kind": "function",
+      "file": "tools/blender/build_weapons.py",
+      "line": 152
+    },
+    {
+      "name": "build_vanguard",
+      "kind": "function",
+      "file": "tools/blender/build_weapons.py",
+      "line": 202
+    },
+    {
+      "name": "build_scatter",
+      "kind": "function",
+      "file": "tools/blender/build_weapons.py",
+      "line": 277
+    },
+    {
+      "name": "build_rail",
+      "kind": "function",
+      "file": "tools/blender/build_weapons.py",
+      "line": 348
+    },
+    {
+      "name": "build_inferno",
+      "kind": "function",
+      "file": "tools/blender/build_weapons.py",
+      "line": 421
+    },
+    {
+      "name": "build_cryo",
+      "kind": "function",
+      "file": "tools/blender/build_weapons.py",
+      "line": 491
+    },
+    {
+      "name": "build_arc",
+      "kind": "function",
+      "file": "tools/blender/build_weapons.py",
+      "line": 552
     }
   ],
   "selected_tests": []

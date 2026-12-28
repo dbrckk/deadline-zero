@@ -3352,6 +3352,11 @@ gy = y + 0.030
 ⋮----
 """v3 attachment pack: casing bolts, side rails, vents, foregrip, barrel clamp, glow line."""
 ⋮----
+# v17 accessory pack: left laser module, right battery cell, folded backup sight.
+laser_x = -(half_w + 0.016)
+⋮----
+cell_x = half_w + 0.016
+⋮----
 def build_vanguard()
 ⋮----
 # receiver group

@@ -91,14 +91,14 @@ Status: active
 <!-- AUTO:START -->
 ## Automatic repository state
 
-Generated: 2026-12-28T00:54:05Z
+Generated: 2026-12-28T01:12:13Z
 
 ### Git
 - Branch: `main`
-- Head: `dddd2e17f5ca`
-- Commit date: 2026-12-28T01:53:24+01:00
-- Commit: feat(mat): visual pass v16 — 1024 px gear PBR sets, scratches/chips, stronger micro-normal
-- Tracked files: 1792
+- Head: `c22af1f122d1`
+- Commit date: 2026-12-28T02:11:10+01:00
+- Commit: feat(3d): visual pass v17 — runtime hero armor LODs, weapon accessory pack
+- Tracked files: 1793
 
 ### Recently changed files
 - `README.md`
@@ -106,21 +106,21 @@ Generated: 2026-12-28T00:54:05Z
 - `docs/ANDROID_QA_UNITY.md`
 - `docs/PLAN_85.md`
 - `docs/UNITY_MIGRATION.md`
-- `godot/assets/generated/textures/boss_metal_albedo.png`
-- `godot/assets/generated/textures/boss_metal_normal.png`
-- `godot/assets/generated/textures/boss_metal_orm.png`
-- `godot/assets/generated/textures/enemy_armor_albedo.png`
-- `godot/assets/generated/textures/enemy_armor_normal.png`
-- `godot/assets/generated/textures/enemy_armor_orm.png`
-- `godot/assets/generated/textures/gear_metal_albedo.png`
-- `godot/assets/generated/textures/gear_metal_normal.png`
-- `godot/assets/generated/textures/gear_metal_orm.png`
-- `godot/assets/generated/textures/gear_polymer_albedo.png`
-- `godot/assets/generated/textures/gear_polymer_normal.png`
-- `godot/assets/generated/textures/gear_polymer_orm.png`
-- `godot/assets/generated/textures/gear_rubber_albedo.png`
-- `godot/assets/generated/textures/gear_rubber_normal.png`
-- `godot/assets/generated/textures/gear_rubber_orm.png`
+- `godot/assets/generated/weapons/dz_weapon_arc.glb`
+- `godot/assets/generated/weapons/dz_weapon_cryo.glb`
+- `godot/assets/generated/weapons/dz_weapon_inferno.glb`
+- `godot/assets/generated/weapons/dz_weapon_rail.glb`
+- `godot/assets/generated/weapons/dz_weapon_scatter.glb`
+- `godot/assets/generated/weapons/dz_weapon_vanguard.glb`
+- `tools/blender/build_weapons.py`
+- `unity/Assets/Editor/DzMigrationProbes.cs`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_anvil_v2.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_rook_v2.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_anvil.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_rook.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_vesper.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_survivor_armor_wraith.fbx`
+- `unity/Assets/Resources/Art/Converted/generated/actors/dz_v2_armor_anvil.fbx`
 
 ### Project signals
 - `build.gradle`
