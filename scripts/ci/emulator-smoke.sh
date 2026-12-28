@@ -54,7 +54,19 @@ for _ in $(seq 1 60); do
   fi
   sleep 5
 done
-sleep 30
+sleep 20
+adb exec-out screencap -p > "$OUT/launch-state.png" || FAIL=1
+adb shell uiautomator dump /sdcard/ui-launch.xml > "$OUT/ui-launch-dump.txt" 2>&1 || true
+adb pull /sdcard/ui-launch.xml "$OUT/ui-launch.xml" >/dev/null 2>&1 || true
+
+# Android 15 shows a one-time "Viewing full screen / Got it" immersive cling over
+# the first launch. Dismiss it before capturing the actual app screen.
+if grep -q 'android:id/immersive_cling_title' "$OUT/ui-launch.xml" 2>/dev/null; then
+  adb shell input tap 926 627 || FAIL=1
+  sleep 20
+else
+  sleep 15
+fi
 
 adb exec-out screencap -p > "$OUT/home.png" || FAIL=1
 adb logcat -d -v threadtime > "$OUT/logcat-home.txt" 2>&1 || true
