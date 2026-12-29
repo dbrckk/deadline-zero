@@ -71,6 +71,7 @@ jobs:
           DZ_WM_SIZE: ${{ inputs.screen_size }}
           DZ_WM_DENSITY: ${{ inputs.screen_density }}
           DZ_SWIPE: ${{ inputs.swipe }}
+          DZ_MODE: ${{ inputs.mode }}
         with:
           api-level: 35
           target: google_apis
@@ -78,12 +79,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-snapshot -no-window -no-boot-anim -no-audio -gpu swangle
-          script: |
-            if [ "${{ inputs.mode }}" = "gate" ]; then
-              bash scripts/ci/emulator-gate.sh
-            else
-              bash scripts/ci/emulator-smoke.sh
-            fi
+          script: bash scripts/ci/emulator-entry.sh
 
       - name: Upload emulator evidence
         if: always()
