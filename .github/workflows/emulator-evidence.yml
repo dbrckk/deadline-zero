@@ -49,11 +49,11 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
-          target: google_apis
+          target: default
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          emulator-options: -no-snapshot -no-window -no-boot-anim -gpu swiftshader_indirect -skin 720x1600
+          emulator-options: -no-snapshot -no-window -no-boot-anim -gpu swiftshader_indirect -skin 720x1600 -memory 4096 -cores 4
           script: bash scripts/ci/emulator-smoke.sh
 
       - name: Upload emulator evidence

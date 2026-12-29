@@ -23,11 +23,6 @@ H="${SIZE#*x}"
 case "$W" in ''|*[!0-9]*) W=1080 ;; esac
 case "$H" in ''|*[!0-9]*) H=2400 ;; esac
 
-# The workflow boots the pixel_6 profile with -skin 720x1600 to cut software-GPU
-# cost. Use 280 dpi so the 411x914 dp layout matches the 1080x2400 @ 420 dpi one.
-if [ "$W" -le 800 ]; then
-  timeout 20 adb shell wm density 280 >/dev/null 2>&1 || true
-fi
 TAP_X=$((W / 2))
 TAP_Y=$((H * 95 / 100))
 CLING_X=$((W * 926 / 1080))
