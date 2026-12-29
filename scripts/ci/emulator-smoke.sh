@@ -40,6 +40,16 @@ do_swipe() {
   echo "swipe_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
 }
 
+do_dash() {
+  [ -n "${DZ_SWIPE:-}" ] || return 0
+  local dx=$((W * 492 / 720))
+  local dy=$((H * 1208 / 1280))
+  timeout 10 adb shell input tap "$dx" "$dy" || true
+  echo "dash_tap_utc=$(date -u +%FT%TZ) xy=${dx},${dy}" >> "$OUT/timeline.txt"
+  sleep 1
+  capture_timeout "$OUT/coach-step-3.png" 30 || true
+}
+
 TAP_X=$((W / 2))
 TAP_Y=$((H * 95 / 100))
 CLING_X=$((W * 926 / 1080))
@@ -210,6 +220,7 @@ if [ "$HOME_OK" -eq 1 ]; then
   if [ "$RUN_OK" -eq 1 ]; then
     sleep 5
     do_swipe
+    do_dash
     PULSE_X=$((W * 910 / 1080))
     PULSE_Y=$((H * 2248 / 2400))
     timeout 10 adb shell input tap "$PULSE_X" "$PULSE_Y" || FAIL=1
