@@ -29,6 +29,11 @@ on:
         required: false
         default: ""
         type: string
+      mode:
+        description: "smoke or gate"
+        required: false
+        default: "smoke"
+        type: string
 
 permissions:
   contents: read
@@ -73,7 +78,12 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-snapshot -no-window -no-boot-anim -no-audio -gpu swangle
-          script: bash scripts/ci/emulator-smoke.sh
+          script: |
+            if [ "${{ inputs.mode }}" = "gate" ]; then
+              bash scripts/ci/emulator-gate.sh
+            else
+              bash scripts/ci/emulator-smoke.sh
+            fi
 
       - name: Upload emulator evidence
         if: always()
@@ -82,5 +92,6 @@ jobs:
           name: emulator-4492-${{ github.run_id }}
           path: |
             emulator-out/
+            gate-out/
             apk/apk.sha256
           if-no-files-found: warn
