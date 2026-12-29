@@ -55,9 +55,24 @@ if ! grep -q '^Success' "$OUT/install.txt" 2>/dev/null; then
 fi
 
 timeout 20 adb shell pm path "$PKG" > "$OUT/package-path.txt" 2>&1 || true
+# Stop the heavy background Google apps for the duration of the test. This is
+# only am force-stop (no package-state change, no GMS disable) so the framework
+# stays stable while Unity gets the ARM-translation CPU budget.
+for p in \
+  com.google.android.apps.messaging \
+  com.google.android.googlequicksearchbox \
+  com.google.android.apps.wellbeing \
+  com.google.android.apps.photos \
+  com.google.android.youtube \
+  com.google.android.apps.youtube.music \
+  com.google.android.apps.maps \
+  com.google.android.gm \
+  com.android.chrome; do
+  timeout 15 adb shell am force-stop "$p" >/dev/null 2>&1 || true
+done
 adb logcat -c || true
 timeout 20 adb shell am force-stop "$PKG" || true
-LOGCAT_FILTER=(Unity:V AndroidRuntime:E DEBUG:F libc:F)
+LOGCAT_FILTER=(Unity:V AndroidRuntime:E DEBUG:F libc:F '*:S')
 # Capture the live stream so the cause survives a frozen adb/screencap later.
 ( timeout 1050 adb logcat -v threadtime "${LOGCAT_FILTER[@]}" > "$OUT/logcat-live.txt" 2>&1 ) &
 LOGCAT_PID=$!
