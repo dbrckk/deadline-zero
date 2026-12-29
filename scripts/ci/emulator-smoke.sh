@@ -184,11 +184,33 @@ if [ "$HOME_OK" -eq 1 ]; then
   done
   echo "run_ok=$RUN_OK at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
   if [ "$RUN_OK" -eq 1 ]; then
-    sleep 30
-    capture_timeout "$OUT/run-later.png" 30 || true
-    sleep 90
-    capture_timeout "$OUT/run-late.png" 30 || true
-    timeout 10 adb shell pidof "$PKG" > "$OUT/pid-after-late.txt" 2>&1 || true
+    sleep 5
+    PULSE_X=$((W * 910 / 1080))
+    PULSE_Y=$((H * 2248 / 2400))
+    timeout 10 adb shell input tap "$PULSE_X" "$PULSE_Y" || FAIL=1
+    echo "pulse_tap_utc=$(date -u +%FT%TZ) xy=${PULSE_X},${PULSE_Y}" >> "$OUT/timeline.txt"
+    OVERLAY=0
+    for i in $(seq 1 6); do
+      sleep 10
+      capture_timeout "$OUT/pulse-wait-$i.png" 30 || { FAIL=1; break; }
+      size=$(stat -c%s "$OUT/pulse-wait-$i.png" 2>/dev/null || echo 0)
+      echo "pulse_wait_${i}_size=$size at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
+      timeout 10 adb shell pidof "$PKG" > "$OUT/pid-after-pulse-$i.txt" 2>&1 || true
+      if [ "$size" -lt 2500000 ]; then
+        OVERLAY=1
+        cp "$OUT/pulse-wait-$i.png" "$OUT/overlay.png"
+        break
+      fi
+      if [ "$i" -lt 6 ]; then
+        timeout 10 adb shell input tap "$PULSE_X" "$PULSE_Y" || FAIL=1
+      fi
+    done
+    echo "overlay_ok=$OVERLAY at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
+    if [ "$OVERLAY" -eq 0 ]; then
+      sleep 60
+      capture_timeout "$OUT/run-late.png" 30 || true
+      timeout 10 adb shell pidof "$PKG" > "$OUT/pid-after-late.txt" 2>&1 || true
+    fi
   fi
 else
   echo "HOME_NOT_RENDERED" >> "$OUT/timeline.txt"
