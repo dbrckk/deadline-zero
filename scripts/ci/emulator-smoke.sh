@@ -165,7 +165,28 @@ for i in $(seq 1 12); do
 done
 echo "home_ok=$HOME_OK at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
 
+HOST_MON_PID=""
 if [ "$HOME_OK" -eq 1 ]; then
+  free -m > "$OUT/host-mem-before.txt" 2>&1 || true
+  nproc >> "$OUT/host-mem-before.txt" 2>&1 || true
+  ps -eo pid,rss,comm --sort=-rss | head -n 15 > "$OUT/host-ps-before.txt" 2>&1 || true
+  timeout 20 adb shell dumpsys meminfo "$PKG" > "$OUT/meminfo-before.txt" 2>&1 || true
+  EMU_PID="$(pgrep -f 'qemu-system-x86_64' | head -n 1 || true)"
+  echo "emu_pid=$EMU_PID" >> "$OUT/host-mem-before.txt"
+  : > "$OUT/host-monitor.txt"
+  ( while true; do
+      stamp="$(date -u +%T)"
+      memline="$(free -m | awk 'NR==2{print $3"/"$2}')"
+      if [ -n "$EMU_PID" ] && kill -0 "$EMU_PID" 2>/dev/null; then
+        rssline="$(ps -o rss= -p "$EMU_PID" 2>/dev/null | tr -d ' ')"
+        echo "$stamp host_used_mb=$memline emu_rss_kb=$rssline" >> "$OUT/host-monitor.txt"
+      else
+        echo "$stamp emulator_process_gone" >> "$OUT/host-monitor.txt"
+        break
+      fi
+      sleep 2
+    done ) &
+  HOST_MON_PID=$!
   timeout 20 adb shell input tap "$TAP_X" "$TAP_Y" || FAIL=1
   echo "deploy_tap_utc=$(date -u +%FT%TZ) xy=${TAP_X},${TAP_Y}" >> "$OUT/timeline.txt"
   sleep 30
@@ -182,6 +203,11 @@ else
   echo "HOME_NOT_RENDERED" >> "$OUT/timeline.txt"
   FAIL=1
 fi
+
+if [ -n "$HOST_MON_PID" ]; then kill "$HOST_MON_PID" >/dev/null 2>&1 || true; fi
+free -m > "$OUT/host-mem-after.txt" 2>&1 || true
+ps -eo pid,rss,comm --sort=-rss | head -n 15 > "$OUT/host-ps-after.txt" 2>&1 || true
+sudo dmesg 2>/dev/null | tail -n 250 > "$OUT/host-dmesg.txt" || true
 
 timeout 25 adb shell dumpsys gfxinfo "$PKG" > "$OUT/gfxinfo.txt" 2>&1 || true
 timeout 30 adb logcat -d -v threadtime "${LOGCAT_FILTER[@]}" > "$OUT/logcat-home.txt" 2>&1 || true
