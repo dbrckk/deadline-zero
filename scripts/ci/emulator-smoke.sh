@@ -231,6 +231,24 @@ if [ "$HOME_OK" -eq 1 ]; then
       sleep 30
       capture_timeout "$OUT/run-after-upgrade.png" 30 || true
       timeout 10 adb shell pidof "$PKG" > "$OUT/pid-after-upgrade-late.txt" 2>&1 || true
+      ENDED=0
+      for j in $(seq 1 10); do
+        sleep 30
+        capture_timeout "$OUT/post-run-$j.png" 30 || true
+        size=$(stat -c%s "$OUT/post-run-$j.png" 2>/dev/null || echo 0)
+        echo "post_run_${j}_size=$size at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
+        timeout 10 adb shell pidof "$PKG" > "$OUT/pid-after-post-run-$j.txt" 2>&1 || true
+        if [ "$size" -ge 1400000 ] && [ "$size" -lt 2500000 ]; then
+          ENDED=1
+          cp "$OUT/post-run-$j.png" "$OUT/run-end.png"
+          break
+        fi
+        if [ "$size" -lt 1400000 ]; then
+          timeout 10 adb shell input tap "$CARD_X" "$CARD_Y" || FAIL=1
+          echo "upgrade_tap_again_${j}_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
+        fi
+      done
+      echo "run_end_captured=$ENDED at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
     fi
     if [ "$OVERLAY" -eq 0 ]; then
       sleep 60
