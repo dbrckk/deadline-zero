@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CI emulator smoke for candidate 78284743dd0b. Supplementary evidence only:
+# CI emulator smoke for candidate 449268052ba6. Supplementary evidence only:
 # this is an emulator, not a physical Android phone.
 set -uo pipefail
 
@@ -186,6 +186,9 @@ if [ "$HOME_OK" -eq 1 ]; then
   if [ "$RUN_OK" -eq 1 ]; then
     sleep 30
     capture_timeout "$OUT/run-later.png" 30 || true
+    sleep 90
+    capture_timeout "$OUT/run-late.png" 30 || true
+    timeout 10 adb shell pidof "$PKG" > "$OUT/pid-after-late.txt" 2>&1 || true
   fi
 else
   echo "HOME_NOT_RENDERED" >> "$OUT/timeline.txt"

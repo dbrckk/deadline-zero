@@ -9,7 +9,7 @@ on:
       release_tag:
         description: Release carrying deadline-zero-unity-test.apk
         required: true
-        default: emulator-78284743dd0b
+        default: emulator-449268052ba6
       expected_sha256:
         description: Expected APK SHA-256
         required: true
@@ -28,8 +28,8 @@ jobs:
       - name: Fetch APK from release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.release_tag || 'emulator-78284743dd0b' }}
-          EXPECTED: ${{ inputs.expected_sha256 || '78284743dd0b784d234e7fb1dc3663fa628dbf920ef5f51a336e3698b90f5a48' }}
+          TAG: ${{ inputs.release_tag || 'emulator-449268052ba6' }}
+          EXPECTED: ${{ inputs.expected_sha256 || '449268052ba6f17a6cc8ce3278e195aa6d9c5aba5639c1abc4deb98b87f98814' }}
         run: |
           set -euo pipefail
           mkdir -p apk
@@ -60,7 +60,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: emulator-7828-${{ github.run_id }}
+          name: emulator-4492-${{ github.run_id }}
           path: |
             emulator-out/
             apk/apk.sha256
