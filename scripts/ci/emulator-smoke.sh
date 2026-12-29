@@ -42,8 +42,9 @@ do_swipe() {
 
 do_dash() {
   [ -n "${DZ_SWIPE:-}" ] || return 0
-  local dx=$((W * 492 / 720))
-  local dy=$((H * 1198 / 1280))
+  sleep 3
+  local dx=$((W * 505 / 720))
+  local dy=$((H * 1210 / 1280))
   timeout 10 adb shell input tap "$dx" "$dy" || true
   echo "dash_tap_utc=$(date -u +%FT%TZ) xy=${dx},${dy}" >> "$OUT/timeline.txt"
   sleep 1
