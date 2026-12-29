@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CI emulator smoke for candidate 58e118b20003. Supplementary evidence only:
+# CI emulator smoke for candidate 78284743dd0b. Supplementary evidence only:
 # this is an emulator, not a physical Android phone.
 set -uo pipefail
 
