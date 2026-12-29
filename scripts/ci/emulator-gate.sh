@@ -14,6 +14,7 @@ cd "$ROOT"
 adb wait-for-device
 adb shell input keyevent KEYCODE_WAKEUP || true
 adb shell wm dismiss-keyguard || true
+adb shell settings put secure immersive_mode_confirmations confirmed || true
 if [ -n "${DZ_WM_SIZE:-}" ]; then adb shell wm size "$DZ_WM_SIZE" || true; fi
 if [ -n "${DZ_WM_DENSITY:-}" ]; then adb shell wm density "$DZ_WM_DENSITY" || true; fi
 
@@ -60,7 +61,7 @@ for i in 1 2 3; do
   OK=0
   BYTES=0
   FOCUS=""
-  for n in $(seq 1 120); do
+  for n in $(seq 1 60); do
     FOCUS=$(adb shell dumpsys window 2>/dev/null | tr -d '\r' | grep -m1 'mCurrentFocus' || true)
     adb shell screencap -p /sdcard/dz-gate-$i.png >/dev/null 2>&1 || true
     adb pull /sdcard/dz-gate-$i.png "$OUT/cold-start-$i.png" >/dev/null 2>&1 || true
