@@ -14,6 +14,16 @@ on:
         description: Expected APK SHA-256
         required: true
         type: string
+      screen_size:
+        description: "Optional wm size override, e.g. 720x1280"
+        required: false
+        default: ""
+        type: string
+      screen_density:
+        description: "Optional wm density override, e.g. 320"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -47,6 +57,9 @@ jobs:
 
       - name: Emulator smoke
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          DZ_WM_SIZE: ${{ inputs.screen_size }}
+          DZ_WM_DENSITY: ${{ inputs.screen_density }}
         with:
           api-level: 35
           target: google_apis

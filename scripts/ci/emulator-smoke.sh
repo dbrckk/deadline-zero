@@ -15,6 +15,12 @@ cd "$ROOT"
 adb wait-for-device
 adb shell input keyevent KEYCODE_WAKEUP || true
 adb shell wm dismiss-keyguard || true
+if [ -n "${DZ_WM_SIZE:-}" ]; then
+  adb shell wm size "$DZ_WM_SIZE" || true
+fi
+if [ -n "${DZ_WM_DENSITY:-}" ]; then
+  adb shell wm density "$DZ_WM_DENSITY" || true
+fi
 
 RAW_SIZE="$(adb shell wm size | tr -d '\r')"
 SIZE="$(printf '%s\n' "$RAW_SIZE" | awk -F': ' '/Physical size|Override size/{last=$2} END{print last}')"
@@ -22,6 +28,11 @@ W="${SIZE%x*}"
 H="${SIZE#*x}"
 case "$W" in ''|*[!0-9]*) W=1080 ;; esac
 case "$H" in ''|*[!0-9]*) H=2400 ;; esac
+AREA_PCT=$((W * H * 100 / 2592000))
+[ "$AREA_PCT" -lt 1 ] && AREA_PCT=1
+RUN_MIN=$((1000000 * AREA_PCT / 100))
+OVERLAY_MAX=$((2500000 * AREA_PCT / 100))
+END_MIN=$((1400000 * AREA_PCT / 100))
 
 TAP_X=$((W / 2))
 TAP_Y=$((H * 95 / 100))
@@ -182,7 +193,7 @@ if [ "$HOME_OK" -eq 1 ]; then
     size=$(stat -c%s "$OUT/run-wait-$i.png" 2>/dev/null || echo 0)
     echo "run_wait_${i}_size=$size at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
     timeout 10 adb shell pidof "$PKG" > "$OUT/pid-after-$i.txt" 2>&1 || true
-    if [ "$size" -gt 1000000 ]; then
+    if [ "$size" -gt "$RUN_MIN" ]; then
       RUN_OK=1
       cp "$OUT/run-wait-$i.png" "$OUT/run.png"
       break
@@ -203,7 +214,7 @@ if [ "$HOME_OK" -eq 1 ]; then
       size=$(stat -c%s "$OUT/pulse-wait-$i.png" 2>/dev/null || echo 0)
       echo "pulse_wait_${i}_size=$size at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
       timeout 10 adb shell pidof "$PKG" > "$OUT/pid-after-pulse-$i.txt" 2>&1 || true
-      if [ "$size" -lt 2500000 ]; then
+      if [ "$size" -lt "$OVERLAY_MAX" ]; then
         OVERLAY=1
         cp "$OUT/pulse-wait-$i.png" "$OUT/overlay.png"
         break
@@ -225,7 +236,7 @@ if [ "$HOME_OK" -eq 1 ]; then
         size=$(stat -c%s "$OUT/post-upgrade-wait-$i.png" 2>/dev/null || echo 0)
         echo "post_upgrade_wait_${i}_size=$size at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
         timeout 10 adb shell pidof "$PKG" > "$OUT/pid-after-upgrade-$i.txt" 2>&1 || true
-        if [ "$size" -gt 2500000 ]; then
+        if [ "$size" -gt "$OVERLAY_MAX" ]; then
           SELECTED=1
           cp "$OUT/post-upgrade-wait-$i.png" "$OUT/post-upgrade.png"
           break
@@ -245,12 +256,12 @@ if [ "$HOME_OK" -eq 1 ]; then
         size=$(stat -c%s "$OUT/post-run-$j.png" 2>/dev/null || echo 0)
         echo "post_run_${j}_size=$size at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
         timeout 10 adb shell pidof "$PKG" > "$OUT/pid-after-post-run-$j.txt" 2>&1 || true
-        if [ "$size" -ge 1400000 ] && [ "$size" -lt 2500000 ]; then
+        if [ "$size" -ge "$END_MIN" ] && [ "$size" -lt "$OVERLAY_MAX" ]; then
           ENDED=1
           cp "$OUT/post-run-$j.png" "$OUT/run-end.png"
           break
         fi
-        if [ "$size" -lt 1400000 ]; then
+        if [ "$size" -lt "$END_MIN" ]; then
           timeout 10 adb shell input tap "$CARD_X" "$CARD_Y" || FAIL=1
           echo "upgrade_tap_again_${j}_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
         fi
