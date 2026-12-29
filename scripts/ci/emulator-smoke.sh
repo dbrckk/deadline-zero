@@ -208,6 +208,8 @@ if [ -n "$HOST_MON_PID" ]; then kill "$HOST_MON_PID" >/dev/null 2>&1 || true; fi
 free -m > "$OUT/host-mem-after.txt" 2>&1 || true
 ps -eo pid,rss,comm --sort=-rss | head -n 15 > "$OUT/host-ps-after.txt" 2>&1 || true
 sudo dmesg 2>/dev/null | tail -n 250 > "$OUT/host-dmesg.txt" || true
+ls -laR /tmp/android-runner > "$OUT/host-android-runner-files.txt" 2>&1 || true
+mkdir -p "$OUT/host-android-runner" && cp -a /tmp/android-runner/. "$OUT/host-android-runner/" 2>/dev/null || true
 
 timeout 25 adb shell dumpsys gfxinfo "$PKG" > "$OUT/gfxinfo.txt" 2>&1 || true
 timeout 30 adb logcat -d -v threadtime "${LOGCAT_FILTER[@]}" > "$OUT/logcat-home.txt" 2>&1 || true
