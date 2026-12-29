@@ -16,28 +16,6 @@ adb wait-for-device
 adb shell input keyevent KEYCODE_WAKEUP || true
 adb shell wm dismiss-keyguard || true
 
-# The google_apis image carries the ARM translation layer needed by the ARM64 APK,
-# but GMS and Google apps flood logd and burn CPU on a 4-core software-GPU VM.
-# Disable the heavy non-essential packages before launching the game.
-: > "$OUT/disabled-apps.txt"
-for p in \
-  com.google.android.apps.messaging \
-  com.google.android.googlequicksearchbox \
-  com.google.android.apps.wellbeing \
-  com.google.android.apps.photos \
-  com.google.android.gm \
-  com.google.android.youtube \
-  com.google.android.apps.youtube.music \
-  com.google.android.apps.maps \
-  com.google.android.apps.tachyon \
-  com.android.chrome \
-  com.google.android.apps.nbu.files \
-  com.google.android.apps.docs; do
-  echo "--- $p" >> "$OUT/disabled-apps.txt"
-  timeout 20 adb shell pm disable-user --user 0 "$p" >> "$OUT/disabled-apps.txt" 2>&1 || true
-done
-timeout 20 adb shell am kill-all >/dev/null 2>&1 || true
-
 RAW_SIZE="$(adb shell wm size | tr -d '\r')"
 SIZE="$(printf '%s\n' "$RAW_SIZE" | awk -F': ' '/Physical size|Override size/{last=$2} END{print last}')"
 W="${SIZE%x*}"
@@ -79,7 +57,7 @@ fi
 timeout 20 adb shell pm path "$PKG" > "$OUT/package-path.txt" 2>&1 || true
 adb logcat -c || true
 timeout 20 adb shell am force-stop "$PKG" || true
-LOGCAT_FILTER=(Unity:V AndroidRuntime:E DEBUG:F libc:F ActivityManager:I ActivityTaskManager:I WindowManager:I)
+LOGCAT_FILTER=(Unity:V AndroidRuntime:E DEBUG:F libc:F)
 # Capture the live stream so the cause survives a frozen adb/screencap later.
 ( timeout 1050 adb logcat -v threadtime "${LOGCAT_FILTER[@]}" > "$OUT/logcat-live.txt" 2>&1 ) &
 LOGCAT_PID=$!
