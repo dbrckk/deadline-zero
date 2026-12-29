@@ -190,7 +190,7 @@ if [ "$HOME_OK" -eq 1 ]; then
     timeout 10 adb shell input tap "$PULSE_X" "$PULSE_Y" || FAIL=1
     echo "pulse_tap_utc=$(date -u +%FT%TZ) xy=${PULSE_X},${PULSE_Y}" >> "$OUT/timeline.txt"
     OVERLAY=0
-    for i in $(seq 1 6); do
+    for i in $(seq 1 8); do
       sleep 10
       capture_timeout "$OUT/pulse-wait-$i.png" 30 || { FAIL=1; break; }
       size=$(stat -c%s "$OUT/pulse-wait-$i.png" 2>/dev/null || echo 0)
@@ -201,7 +201,7 @@ if [ "$HOME_OK" -eq 1 ]; then
         cp "$OUT/pulse-wait-$i.png" "$OUT/overlay.png"
         break
       fi
-      if [ "$i" -lt 6 ]; then
+      if [ "$i" -lt 8 ]; then
         timeout 10 adb shell input tap "$PULSE_X" "$PULSE_Y" || FAIL=1
       fi
     done
