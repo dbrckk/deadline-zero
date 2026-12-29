@@ -53,7 +53,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          emulator-options: -no-snapshot -no-window -no-boot-anim -gpu swiftshader_indirect -memory 4096 -cores 4
+          emulator-options: -no-snapshot -no-window -no-boot-anim -no-audio -gpu swiftshader_indirect -memory 4096 -cores 4
           script: bash scripts/ci/emulator-smoke.sh
 
       - name: Upload emulator evidence

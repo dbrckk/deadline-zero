@@ -21,7 +21,6 @@ adb shell wm dismiss-keyguard || true
 # Disable the heavy non-essential packages before launching the game.
 : > "$OUT/disabled-apps.txt"
 for p in \
-  com.google.android.gms \
   com.google.android.apps.messaging \
   com.google.android.googlequicksearchbox \
   com.google.android.apps.wellbeing \
