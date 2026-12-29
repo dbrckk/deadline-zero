@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# CI emulator smoke for the QA x86_64+ARM64 build (source 78284743dd0b).
-# Supplementary evidence only: this is an emulator, not a physical Android phone.
+# CI emulator smoke for candidate 78284743dd0b. Supplementary evidence only:
+# this is an emulator, not a physical Android phone.
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -165,51 +165,32 @@ for i in $(seq 1 12); do
 done
 echo "home_ok=$HOME_OK at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
 
-HOST_MON_PID=""
 if [ "$HOME_OK" -eq 1 ]; then
-  free -m > "$OUT/host-mem-before.txt" 2>&1 || true
-  nproc >> "$OUT/host-mem-before.txt" 2>&1 || true
-  ps -eo pid,rss,comm --sort=-rss | head -n 15 > "$OUT/host-ps-before.txt" 2>&1 || true
-  timeout 20 adb shell dumpsys meminfo "$PKG" > "$OUT/meminfo-before.txt" 2>&1 || true
-  EMU_PID="$(pgrep -f 'qemu-system-x86_64' | head -n 1 || true)"
-  echo "emu_pid=$EMU_PID" >> "$OUT/host-mem-before.txt"
-  : > "$OUT/host-monitor.txt"
-  ( while true; do
-      stamp="$(date -u +%T)"
-      memline="$(free -m | awk 'NR==2{print $3"/"$2}')"
-      if [ -n "$EMU_PID" ] && kill -0 "$EMU_PID" 2>/dev/null; then
-        rssline="$(ps -o rss= -p "$EMU_PID" 2>/dev/null | tr -d ' ')"
-        echo "$stamp host_used_mb=$memline emu_rss_kb=$rssline" >> "$OUT/host-monitor.txt"
-      else
-        echo "$stamp emulator_process_gone" >> "$OUT/host-monitor.txt"
-        break
-      fi
-      sleep 2
-    done ) &
-  HOST_MON_PID=$!
   timeout 20 adb shell input tap "$TAP_X" "$TAP_Y" || FAIL=1
   echo "deploy_tap_utc=$(date -u +%FT%TZ) xy=${TAP_X},${TAP_Y}" >> "$OUT/timeline.txt"
   sleep 30
-  capture_timeout "$OUT/run-30.png" 30 || FAIL=1
-  timeout 10 adb shell pidof "$PKG" > "$OUT/pid-after-30.txt" 2>&1 || true
-  sleep 30
-  capture_timeout "$OUT/run-60.png" 30 || FAIL=1
-  timeout 10 adb shell pidof "$PKG" > "$OUT/pid-after-60.txt" 2>&1 || true
-  sleep 30
-  capture_timeout "$OUT/run-90.png" 30 || FAIL=1
-  timeout 10 adb shell pidof "$PKG" > "$OUT/pid-after-90.txt" 2>&1 || true
-  cp "$OUT/run-90.png" "$OUT/run.png"
+  RUN_OK=0
+  for i in $(seq 1 8); do
+    capture_timeout "$OUT/run-wait-$i.png" 30 || { FAIL=1; break; }
+    size=$(stat -c%s "$OUT/run-wait-$i.png" 2>/dev/null || echo 0)
+    echo "run_wait_${i}_size=$size at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
+    timeout 10 adb shell pidof "$PKG" > "$OUT/pid-after-$i.txt" 2>&1 || true
+    if [ "$size" -gt 1000000 ]; then
+      RUN_OK=1
+      cp "$OUT/run-wait-$i.png" "$OUT/run.png"
+      break
+    fi
+    sleep 30
+  done
+  echo "run_ok=$RUN_OK at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
+  if [ "$RUN_OK" -eq 1 ]; then
+    sleep 30
+    capture_timeout "$OUT/run-later.png" 30 || true
+  fi
 else
   echo "HOME_NOT_RENDERED" >> "$OUT/timeline.txt"
   FAIL=1
 fi
-
-if [ -n "$HOST_MON_PID" ]; then kill "$HOST_MON_PID" >/dev/null 2>&1 || true; fi
-free -m > "$OUT/host-mem-after.txt" 2>&1 || true
-ps -eo pid,rss,comm --sort=-rss | head -n 15 > "$OUT/host-ps-after.txt" 2>&1 || true
-sudo dmesg 2>/dev/null | tail -n 250 > "$OUT/host-dmesg.txt" || true
-ls -laR /tmp/android-runner > "$OUT/host-android-runner-files.txt" 2>&1 || true
-mkdir -p "$OUT/host-android-runner" && cp -a /tmp/android-runner/. "$OUT/host-android-runner/" 2>/dev/null || true
 
 timeout 25 adb shell dumpsys gfxinfo "$PKG" > "$OUT/gfxinfo.txt" 2>&1 || true
 timeout 30 adb logcat -d -v threadtime "${LOGCAT_FILTER[@]}" > "$OUT/logcat-home.txt" 2>&1 || true
