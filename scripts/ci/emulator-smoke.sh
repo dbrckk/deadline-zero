@@ -49,6 +49,10 @@ if ! timeout 180 adb install -r -t "$APK" > "$OUT/install.txt" 2>&1; then
   tail -n 20 "$OUT/install.txt"
   FAIL=1
 fi
+if ! grep -q '^Success' "$OUT/install.txt" 2>/dev/null; then
+  echo "INSTALL_NOT_SUCCESS"
+  exit 1
+fi
 
 timeout 20 adb shell pm path "$PKG" > "$OUT/package-path.txt" 2>&1 || true
 adb logcat -c || true
@@ -127,6 +131,12 @@ THRESHOLD=45000
 [ "$W" -gt 800 ] && THRESHOLD=100000
 HOME_OK=0
 for i in $(seq 1 12); do
+  FOCUS="$(timeout 12 adb shell dumpsys window 2>/dev/null | grep -m1 'mCurrentFocus' | tr -d '\r')"
+  echo "home_wait_${i}_focus=$FOCUS" >> "$OUT/timeline.txt"
+  if ! printf '%s' "$FOCUS" | grep -q 'com.deadlinezero.game'; then
+    sleep 15
+    continue
+  fi
   capture_timeout "$OUT/home-wait-$i.png" 30 || true
   size=$(stat -c%s "$OUT/home-wait-$i.png" 2>/dev/null || echo 0)
   echo "home_wait_${i}_size=$size" >> "$OUT/timeline.txt"
