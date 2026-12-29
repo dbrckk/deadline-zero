@@ -43,7 +43,7 @@ do_swipe() {
 do_dash() {
   [ -n "${DZ_SWIPE:-}" ] || return 0
   local dx=$((W * 492 / 720))
-  local dy=$((H * 1208 / 1280))
+  local dy=$((H * 1198 / 1280))
   timeout 10 adb shell input tap "$dx" "$dy" || true
   echo "dash_tap_utc=$(date -u +%FT%TZ) xy=${dx},${dy}" >> "$OUT/timeline.txt"
   sleep 1
@@ -246,9 +246,9 @@ if [ "$HOME_OK" -eq 1 ]; then
     if [ "$OVERLAY" -eq 1 ]; then
       CARD_X=$((W * 540 / 1080))
       if [ "$H" -le 1400 ]; then
-        CARD_Y=$((H * 226 / 1280))
-        CARD_Y_ALT1=$((H * 202 / 1280))
-        CARD_Y_ALT2=$((H * 441 / 1280))
+        CARD_Y=$((H * 441 / 1280))
+        CARD_Y_ALT1=$((H * 430 / 1280))
+        CARD_Y_ALT2=$((H * 450 / 1280))
       else
         CARD_Y=$((H * 803 / 2400))
         CARD_Y_ALT1="$CARD_Y"
