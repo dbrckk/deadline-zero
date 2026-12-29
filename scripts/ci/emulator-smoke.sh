@@ -170,6 +170,11 @@ echo "home_ok=$HOME_OK at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
 if [ "$HOME_OK" -eq 1 ]; then
   timeout 20 adb shell input tap "$TAP_X" "$TAP_Y" || FAIL=1
   echo "deploy_tap_utc=$(date -u +%FT%TZ) xy=${TAP_X},${TAP_Y}" >> "$OUT/timeline.txt"
+  sleep 1
+  capture_timeout "$OUT/coach-step-1.png" 30 || true
+  sleep 1
+  capture_timeout "$OUT/coach-step-2.png" 30 || true
+  echo "coach_capture_utc=$(date -u +%FT%TZ) sizes=$(stat -c%s "$OUT/coach-step-1.png" 2>/dev/null || echo 0),$(stat -c%s "$OUT/coach-step-2.png" 2>/dev/null || echo 0)" >> "$OUT/timeline.txt"
   sleep 30
   RUN_OK=0
   for i in $(seq 1 8); do
