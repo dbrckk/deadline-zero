@@ -24,6 +24,11 @@ on:
         required: false
         default: ""
         type: string
+      swipe:
+        description: "Optional player swipe to move and collect XP"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -60,6 +65,7 @@ jobs:
         env:
           DZ_WM_SIZE: ${{ inputs.screen_size }}
           DZ_WM_DENSITY: ${{ inputs.screen_density }}
+          DZ_SWIPE: ${{ inputs.swipe }}
         with:
           api-level: 35
           target: google_apis

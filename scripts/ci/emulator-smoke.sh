@@ -34,6 +34,12 @@ RUN_MIN=$((1000000 * AREA_PCT / 100))
 OVERLAY_MAX=$((2500000 * AREA_PCT / 100))
 END_MIN=$((1400000 * AREA_PCT / 100))
 
+do_swipe() {
+  [ -n "${DZ_SWIPE:-}" ] || return 0
+  timeout 15 adb shell input swipe $((W * 50 / 100)) $((H * 74 / 100)) $((W * 50 / 100)) $((H * 56 / 100)) 400 || true
+  echo "swipe_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
+}
+
 TAP_X=$((W / 2))
 TAP_Y=$((H * 95 / 100))
 CLING_X=$((W * 926 / 1080))
@@ -203,6 +209,7 @@ if [ "$HOME_OK" -eq 1 ]; then
   echo "run_ok=$RUN_OK at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
   if [ "$RUN_OK" -eq 1 ]; then
     sleep 5
+    do_swipe
     PULSE_X=$((W * 910 / 1080))
     PULSE_Y=$((H * 2248 / 2400))
     timeout 10 adb shell input tap "$PULSE_X" "$PULSE_Y" || FAIL=1
@@ -220,13 +227,22 @@ if [ "$HOME_OK" -eq 1 ]; then
         break
       fi
       if [ "$i" -lt 8 ]; then
+        do_swipe
         timeout 10 adb shell input tap "$PULSE_X" "$PULSE_Y" || FAIL=1
       fi
     done
     echo "overlay_ok=$OVERLAY at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
     if [ "$OVERLAY" -eq 1 ]; then
       CARD_X=$((W * 540 / 1080))
-      CARD_Y=$((H * 803 / 2400))
+      if [ "$H" -le 1400 ]; then
+        CARD_Y=$((H * 226 / 1280))
+        CARD_Y_ALT1=$((H * 202 / 1280))
+        CARD_Y_ALT2=$((H * 441 / 1280))
+      else
+        CARD_Y=$((H * 803 / 2400))
+        CARD_Y_ALT1="$CARD_Y"
+        CARD_Y_ALT2="$CARD_Y"
+      fi
       timeout 10 adb shell input tap "$CARD_X" "$CARD_Y" || FAIL=1
       echo "upgrade_tap_utc=$(date -u +%FT%TZ) xy=${CARD_X},${CARD_Y}" >> "$OUT/timeline.txt"
       SELECTED=0
@@ -242,7 +258,10 @@ if [ "$HOME_OK" -eq 1 ]; then
           break
         fi
         if [ "$i" -lt 6 ]; then
-          timeout 10 adb shell input tap "$CARD_X" "$CARD_Y" || FAIL=1
+          TY="$CARD_Y"
+          [ "$i" -eq 1 ] && TY="$CARD_Y_ALT1"
+          [ "$i" -eq 2 ] && TY="$CARD_Y_ALT2"
+          timeout 10 adb shell input tap "$CARD_X" "$TY" || FAIL=1
         fi
       done
       echo "upgrade_selected=$SELECTED at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
