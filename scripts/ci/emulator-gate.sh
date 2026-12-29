@@ -50,6 +50,21 @@ if ! grep -q '^Success' "$OUT/install.txt" 2>/dev/null; then
 fi
 echo "G01_FRESH_INSTALL_OK" | tee -a "$OUT/gate.txt"
 
+echo "--- warm-up launch after fresh install"
+adb shell am start -W -n "$ACT" > "$OUT/warmup.txt" 2>&1 || true
+WBYTES=0
+for n in $(seq 1 60); do
+  FOCUS=$(adb shell dumpsys window 2>/dev/null | tr -d '\r' | grep -m1 'mCurrentFocus' || true)
+  adb shell screencap -p /sdcard/dz-warmup.png >/dev/null 2>&1 || true
+  adb pull /sdcard/dz-warmup.png "$OUT/warmup.png" >/dev/null 2>&1 || true
+  WBYTES=$(stat -c %s "$OUT/warmup.png" 2>/dev/null || echo 0)
+  if printf '%s' "$FOCUS" | grep -q 'com.deadlinezero.game' && [ "$WBYTES" -ge "$HOME_MIN" ]; then break; fi
+  sleep 0.5
+done
+echo "warmup_bytes=$WBYTES" | tee -a "$OUT/gate.txt"
+adb shell am force-stop "$PKG" || true
+sleep 2
+
 echo "--- G-02 cold starts"
 : > "$OUT/cold-starts.txt"
 for i in 1 2 3; do
