@@ -206,6 +206,32 @@ if [ "$HOME_OK" -eq 1 ]; then
       fi
     done
     echo "overlay_ok=$OVERLAY at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
+    if [ "$OVERLAY" -eq 1 ]; then
+      CARD_X=$((W * 540 / 1080))
+      CARD_Y=$((H * 887 / 2400))
+      timeout 10 adb shell input tap "$CARD_X" "$CARD_Y" || FAIL=1
+      echo "upgrade_tap_utc=$(date -u +%FT%TZ) xy=${CARD_X},${CARD_Y}" >> "$OUT/timeline.txt"
+      SELECTED=0
+      for i in $(seq 1 6); do
+        sleep 10
+        capture_timeout "$OUT/post-upgrade-wait-$i.png" 30 || { FAIL=1; break; }
+        size=$(stat -c%s "$OUT/post-upgrade-wait-$i.png" 2>/dev/null || echo 0)
+        echo "post_upgrade_wait_${i}_size=$size at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
+        timeout 10 adb shell pidof "$PKG" > "$OUT/pid-after-upgrade-$i.txt" 2>&1 || true
+        if [ "$size" -gt 2500000 ]; then
+          SELECTED=1
+          cp "$OUT/post-upgrade-wait-$i.png" "$OUT/post-upgrade.png"
+          break
+        fi
+        if [ "$i" -lt 6 ]; then
+          timeout 10 adb shell input tap "$CARD_X" "$CARD_Y" || FAIL=1
+        fi
+      done
+      echo "upgrade_selected=$SELECTED at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
+      sleep 30
+      capture_timeout "$OUT/run-after-upgrade.png" 30 || true
+      timeout 10 adb shell pidof "$PKG" > "$OUT/pid-after-upgrade-late.txt" 2>&1 || true
+    fi
     if [ "$OVERLAY" -eq 0 ]; then
       sleep 60
       capture_timeout "$OUT/run-late.png" 30 || true
