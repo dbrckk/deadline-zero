@@ -21,7 +21,7 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -53,7 +53,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          emulator-options: -no-snapshot -no-window -no-boot-anim -gpu swiftshader_indirect
+          emulator-options: -no-snapshot -no-window -no-boot-anim -gpu swiftshader_indirect -skin 720x1600
           script: bash scripts/ci/emulator-smoke.sh
 
       - name: Upload emulator evidence
