@@ -55,6 +55,8 @@ if ! grep -q '^Success' "$OUT/install.txt" 2>/dev/null; then
 fi
 
 timeout 20 adb shell pm path "$PKG" > "$OUT/package-path.txt" 2>&1 || true
+# Fresh first-run state: clear saved TutorialSeen/records so the contextual coach is exercised.
+timeout 20 adb shell pm clear "$PKG" > "$OUT/pm-clear.txt" 2>&1 || true
 # Stop the heavy background Google apps for the duration of the test. This is
 # only am force-stop (no package-state change, no GMS disable) so the framework
 # stays stable while Unity gets the ARM-translation CPU budget.
