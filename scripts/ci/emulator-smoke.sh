@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# CI emulator smoke for candidate 78284743dd0b. Supplementary evidence only:
-# this is an emulator, not a physical Android phone.
+# CI emulator smoke for the QA x86_64+ARM64 build (source 78284743dd0b).
+# Supplementary evidence only: this is an emulator, not a physical Android phone.
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
