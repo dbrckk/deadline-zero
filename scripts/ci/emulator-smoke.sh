@@ -82,8 +82,27 @@ timeout 30 adb shell uiautomator dump /sdcard/ui-launch.xml > "$OUT/ui-launch-du
 timeout 20 adb pull /sdcard/ui-launch.xml "$OUT/ui-launch.xml" >/dev/null 2>&1 || true
 
 # Android 15 shows a one-time "Viewing full screen / Got it" immersive cling over
-# the first launch. Dismiss it before capturing the actual app screen.
+# the first launch. Read the real button bounds from the uiautomator dump instead of
+# hardcoding coordinates (the 720x1600 @ 280 dpi layout moves it).
+CLING_XY="$(python3 - "$OUT/ui-launch.xml" <<'PY'
+import re, sys
+try:
+    text = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+except OSError:
+    sys.exit(0)
+m = re.search(r'resource-id="android:id/ok".*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', text)
+if m:
+    x1, y1, x2, y2 = map(int, m.groups())
+    print(f"{(x1 + x2) // 2} {(y1 + y2) // 2}")
+PY
+)"
 if grep -q 'android:id/immersive_cling_title' "$OUT/ui-launch.xml" 2>/dev/null; then
+  if [ -n "$CLING_XY" ]; then
+    set -- $CLING_XY
+    CLING_X="$1"
+    CLING_Y="$2"
+  fi
+  echo "cling_tap=${CLING_X}x${CLING_Y}" > "$OUT/cling.txt"
   timeout 20 adb shell input tap "$CLING_X" "$CLING_Y" || FAIL=1
   sleep 20
 else
