@@ -208,7 +208,7 @@ if [ "$HOME_OK" -eq 1 ]; then
     echo "overlay_ok=$OVERLAY at_utc=$(date -u +%FT%TZ)" >> "$OUT/timeline.txt"
     if [ "$OVERLAY" -eq 1 ]; then
       CARD_X=$((W * 540 / 1080))
-      CARD_Y=$((H * 887 / 2400))
+      CARD_Y=$((H * 803 / 2400))
       timeout 10 adb shell input tap "$CARD_X" "$CARD_Y" || FAIL=1
       echo "upgrade_tap_utc=$(date -u +%FT%TZ) xy=${CARD_X},${CARD_Y}" >> "$OUT/timeline.txt"
       SELECTED=0
