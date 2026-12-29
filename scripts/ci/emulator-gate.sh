@@ -75,7 +75,8 @@ for i in 1 2 3; do
   [ "$OK" -eq 1 ] || FAIL=1
 done
 
-MED=$(awk -F'[= ]' '/cold_start_.*_ms/{v[++n]=$2} END{if(n<3){print 999999}else{asort(v); print v[2]}}' "$OUT/cold-starts.txt")
+MED=$(awk -F'[= ]' '/cold_start_.*_ms/{print $2}' "$OUT/cold-starts.txt" | sort -n | sed -n '2p')
+[ -n "$MED" ] || MED=999999
 MAX=$(awk -F'[= ]' '/cold_start_.*_ms/{if($2>m)m=$2} END{print (m?m:999999)}' "$OUT/cold-starts.txt")
 echo "g02_median_ms=$MED g02_max_ms=$MAX"
 if [ "$MED" -le 8000 ] && [ "$MAX" -le 8000 ] && [ "$FAIL" -eq 0 ]; then
